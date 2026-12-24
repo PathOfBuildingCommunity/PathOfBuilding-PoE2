@@ -1118,6 +1118,22 @@ local function applySocketGroupReimportState(socketGroup, state)
 	end
 end
 
+local function selectOnlyEquippedWeaponSet(itemsTab)
+	local itemSet = itemsTab.activeItemSet
+	local equippedSet
+	for set = 1, itemsTab:GetWeaponSetCount() do
+		if itemSet[weaponSetSlotName("Weapon 1", set)].selItemId ~= 0 or itemSet[weaponSetSlotName("Weapon 2", set)].selItemId ~= 0 then
+			if equippedSet then
+				return
+			end
+			equippedSet = set
+		end
+	end
+	if equippedSet then
+		itemSet.weaponSet = equippedSet
+	end
+end
+
 function ImportTabClass:ImportItemsAndSkills(charData)
 	local charItemData = charData.equipment
 	if self.controls.charImportItemsClearItems.state then
@@ -1426,6 +1442,7 @@ function ImportTabClass:ImportItemsAndSkills(charData)
 	if mainSkillEmpty then
 		self.build.mainSocketGroup = self:GuessMainSocketGroup()
 	end
+	selectOnlyEquippedWeaponSet(self.build.itemsTab)
 	self.build.calcsTab:BuildOutput(true)
 	self.build.itemsTab:PopulateSlots()
 	self.build.itemsTab:AddUndoState()

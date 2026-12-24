@@ -86,6 +86,44 @@ describe("TestImportReimport", function()
 		assert.are.equal(fieldValue, srcInstance[fieldName.."Calcs"])
 	end
 
+	it("selects the only equipped weapon set on import and reimport", function()
+		local shield = makeImportItem("Glacial Fortress", "Offhand2", "shield")
+		local bow = makeImportItem("Crude Bow", "Weapon", "bow")
+		build.importTab:ImportItemsAndSkills(buildImportPayload({ shield }, {}))
+		assert.are.equals(2, build.itemsTab.activeItemSet.weaponSet)
+		assert.are.equals(2, build.calcsTab.mainEnv.weaponSet)
+
+		build.importTab:ImportItemsAndSkills(buildImportPayload({ bow }, {}))
+		assert.are.equals(1, build.itemsTab.activeItemSet.weaponSet)
+	end)
+
+	it("keeps the selected weapon set when both or neither are equipped", function()
+		build.itemsTab.activeItemSet.weaponSet = 2
+		build.importTab:ImportItemsAndSkills(buildImportPayload({
+			makeImportItem("Crude Bow", "Weapon", "bow"),
+			makeImportItem("Grand Spear", "Weapon2", "spear"),
+		}, {}))
+		assert.are.equals(2, build.itemsTab.activeItemSet.weaponSet)
+
+		build.importTab:ImportItemsAndSkills(buildImportPayload({}, {}))
+		assert.are.equals(2, build.itemsTab.activeItemSet.weaponSet)
+	end)
+
+	it("selects an available third weapon set and respects Ignore weapon swap", function()
+		build.configTab.input.customMods = "Gain an additional Weapon Set"
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		local bow = makeImportItem("Crude Bow", "Weapon3", "bow")
+		build.importTab:ImportItemsAndSkills(buildImportPayload({ bow }, {}))
+		assert.are.equals(3, build.itemsTab.activeItemSet.weaponSet)
+
+		build.importTab.controls.charImportItemsIgnoreWeaponSwap.state = true
+		local spear = makeImportItem("Grand Spear", "Weapon", "spear")
+		build.importTab:ImportItemsAndSkills(buildImportPayload({ spear, bow }, {}))
+		assert.are.equals(1, build.itemsTab.activeItemSet.weaponSet)
+	end)
+
 	it("imports character runes into their Chakra slot", function()
 		build.importTab:ImportItem({
 			inventoryId = "Chakra",
