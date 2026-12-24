@@ -48,7 +48,11 @@ function loadStatFile(fileName)
 			elseif not line:match('table_only') then
 				local statLimits, quality, text, special = line:match('([%d%-#| !]+)%s*([%w_]*)%s*"(.-)"%s*(.*)')
 				if statLimits then
-					local desc = { text = escapeGGGString(text):gsub("\\([^nb])", "\\n%1"), limit = { } }
+					local desc = { text = escapeGGGString(text):gsub("\\([^nb])", "\\n%1"), limit = { }, keywords = { } }
+					-- GGG tags keywords as [id] or [id|displayed text]
+					for id, display in text:gmatch("%[([^|%]]+)|?([^%]]*)%]") do
+						desc.keywords[display ~= "" and display or id] = id
+					end
 					for statLimit in statLimits:gmatch("[!%d%-#|]+") do
 						local limit = { }
 						
@@ -156,9 +160,11 @@ function describeModTags(modTags)
 	return modTagsText
 end
 
+-- keywords maps the displayed text of each keyword in the output to its KeywordPopups id
 function describeStats(stats)
 	local out = { }
 	local orders = { }
+	local keywords = { }
 	local descriptors = { }
 	local missing = {false}
 	for s, v in pairs(stats) do
@@ -421,9 +427,12 @@ function describeStats(stats)
 				table.insert(orders, order)
 				order = order + 0.1
 			end
+			for display, id in pairs(desc.keywords) do
+				keywords[display] = id
+			end
 		end
 	end
-	return out, orders, missing
+	return out, orders, missing, keywords
 end
 
 function describeMod(mod)

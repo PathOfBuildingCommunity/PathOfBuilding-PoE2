@@ -124,7 +124,17 @@ directiveTable.base = function(state, args, out)
 	if hidden then
 		out:write('\thidden = true,\n')
 	end
-	if state.socketLimit then
+	-- Bejewelled bases have one augment socket and one jewel socket
+	local isBejewelled
+	for _, mod in ipairs(baseItemType.ImplicitMods) do
+		if mod.Type and mod.Type.Id == "DummyBejewelledDescription" then
+			isBejewelled = true
+		end
+	end
+	if isBejewelled then
+		out:write('\tsocketLimit = 1,\n')
+		out:write('\tjewelSocketLimit = 1,\n')
+	elseif state.socketLimit then
 		out:write('\tsocketLimit = ', state.socketLimit, ',\n')
 	end
 	out:write('\ttags = { ')

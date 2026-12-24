@@ -1182,14 +1182,6 @@ statMap = {
 #set ThunderstormPlayer
 #flags auto
 statMap = {
-	["lightning_storm_hit_frequency_ms"] = {
-		skill("hitTimeOverride", nil),
-		div = 1000,
-	},
-	["lightning_storm_hit_prevention_duration_ms"] = {
-		skill("maxHitRatePerEnemy", nil),
-		div = 1000,
-	},
 	["thunderstorm_wet_debuff_shock_chance_on_+%_final"] = {
 		mod("EnemyShockChance", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Thunderstorm"}),
 	},
@@ -1389,6 +1381,7 @@ statMap = {
 #mods
 #set BladePlungeSandDisksPlayer
 #flags auto
+infoMessage = "DPS of a single disk",
 #mods
 #skillEnd
 
@@ -1567,6 +1560,7 @@ statMap = {
 #mods
 #set GladiatorsProwessSandSlashPlayer
 #flags auto
+infoMessage = "DPS of a single disk",
 #mods
 #skillEnd
 
@@ -1647,12 +1641,6 @@ infoMessage = "Damage of every wave hitting",
 #set PerforateFinalStrikeMiniSandPlayer
 #flags auto
 infoMessage = "DPS of a single disk",
-statMap = {
-	["sand_disk_hit_frequency_ms"] = {
-		skill("hitTimeOverride", nil),
-		div = 1000,
-	},
-},
 #mods
 #skillEnd
 
@@ -1683,6 +1671,7 @@ statMap = {
 #mods
 #set ChannelledSandScourSandSlashPlayer
 #flags auto
+infoMessage = "DPS of a single disk",
 #mods
 #skillEnd
 
@@ -1692,6 +1681,7 @@ statMap = {
 #mods
 #set SandblastSandDiskPlayer
 #flags auto
+infoMessage = "DPS of a single disk",
 #mods
 #skillEnd
 
@@ -1767,6 +1757,7 @@ statMap = {
 #mods
 #set WorldcutterSandPlayer
 #flags auto -channelRelease
+infoMessage = "DPS while the sandstorm hits the enemy",
 statMap = {
 	["world_cutter_damage_+%_final_per_additional_stage"] = {
 		mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "WorldcutterStageAfterFirst" }),

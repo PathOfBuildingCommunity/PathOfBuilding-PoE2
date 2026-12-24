@@ -20,8 +20,13 @@ return function(skills, mod, flag, skill)
 #set AcidicConcoctionCloudPlayer
 #flags auto -projectile
 statMap = {
+	-- The quality radius belongs to the flask only.
+	["active_skill_base_area_of_effect_radius"] = { },
+	["poisonous_concoction_damage_+%_final_per_active_poison_consumed"] = {
+		mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", actor = "enemy", var = "PoisonsConverted" }),
+	},
 	["poisonous_concoction_area_of_effect_+%_final_per_active_poison_consumed"] = {
-		mod("AreaOfEffect", "MORE", nil, 0, 0, { type = "Multiplier", actor = "enemy", var = "PoisonStacks" }),
+		mod("AreaOfEffect", "MORE", nil, 0, 0, { type = "Multiplier", actor = "enemy", var = "PoisonsConverted" }),
 	},
 	["active_skill_base_secondary_area_of_effect_radius"] = {
 		skill("radius", nil),
@@ -30,6 +35,9 @@ statMap = {
 #mods
 #set AcidicConcoctionCloudExplosionPlayer
 #flags auto -projectile
+statMap = {
+	["active_skill_base_area_of_effect_radius"] = { },
+},
 #mods
 #skillEnd
 
@@ -413,6 +421,10 @@ statMap = {
 #skill ExplosiveConcoctionPlayer
 #set ExplosiveConcoctionPlayer
 #flags auto duration
+#mods
+#set ExplosiveConcoctionSecondPlayer
+#flags auto
+infoMessage = "DPS of one Mini Flask",
 #mods
 #skillEnd
 
@@ -1719,6 +1731,7 @@ skills["ThornsPlayer"] = {
 #skill BatwingBrumePlayer
 #set BatwingBrumePlayer
 #flags auto
+infoMessage = "DPS of one active storm",
 #mods
 #skillEnd
 
@@ -1941,11 +1954,24 @@ statMap = {
 #skill EnduringLegacyReservationPlayer
 #set EnduringLegacyReservationPlayer
 #flags auto
+statMap = {
+	["enduring_legacy_base_spirit_reservation_per_socketed_banner"] = {
+		mod("SkillData", "LIST", { key = "enduringLegacyReservationFlatSpirit", value = nil })
+	},
+},
 #mods
 #skillEnd
 
 #skill SupportEnduringLegacyReservationPlayer
 #set SupportEnduringLegacyReservationPlayer
+statMap =  {
+	["enduring_legacy_banner_area_of_effect_+%_final"] = {
+		mod("AreaOfEffect", "MORE", nil),
+	},
+	["enduring_legacy_aura_effect_+%_final"] = {
+		mod("AuraEffect", "MORE", nil),
+	},
+},
 #mods
 #skillEnd
 
@@ -2077,6 +2103,9 @@ statMap = {
 	},
 	["passions_rebuke_base_flicker_count"] = {
 		skill("baseFlickers", nil)
+	},
+	["base_skill_show_average_damage_instead_of_dps"] = {
+		-- Override
 	},
 },
 #mods
@@ -2262,9 +2291,11 @@ statMap = {
 #mods
 #set PerfectSquallLargePlayer
 #flags auto
+infoMessage = "DPS while the squall stays on target",
 #mods
 #set PerfectSquallSmallPlayer
 #flags auto
+infoMessage = "DPS while squalls from one burst stay on target",
 #mods
 #skillEnd
 
@@ -2299,7 +2330,13 @@ statMap = {
 
 #skill RadiancePlayer
 #set RadiancePlayer
-#flags auto
+#flags auto fakeHit
+statMap = {
+	["base_skill_show_average_damage_instead_of_dps"] = {
+	},
+},
+#baseMod mod("EnemyIgniteChance", "BASE", 100)
+#baseMod flag("NeverCrit")
 #mods
 #skillEnd
 
@@ -2478,6 +2515,7 @@ statMap = {
 #skill StormshroudPlayer
 #set StormshroudPlayer
 #flags auto
+infoMessage = "Maximum DPS against one enemy in the storm",
 #mods
 #skillEnd
 

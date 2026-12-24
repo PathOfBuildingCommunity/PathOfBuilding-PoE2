@@ -214,6 +214,15 @@ for row in dat("Expedition2VerisiumCrafts"):Rows() do
 	table.insert(verisiumCrafts[sourceBase], { baseTypeId = row.NewBaseType.Id, name = row.NewBaseType.Name })
 end
 utils.saveTableToFile("../Data/VerisiumCrafts.lua", verisiumCrafts, "A list of possible base type transformations in runeforging/mastering.")
+
+local keywordPopups = { }
+for row in dat("KeywordPopups"):Rows() do
+	keywordPopups[row.Id] = { name = row.Name, description = row.Description }
+end
+
+-- tweak to allow multiline to maintain GGG's paragraph breaks
+utils.saveTableToFile("../Data/KeywordPopups.lua", keywordPopups, "This file contains the GGG keyword popup descriptions.", true)
+
 if not loadStatFile then
 	dofile("statdesc.lua")
 end
