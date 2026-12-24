@@ -1605,7 +1605,7 @@ describe("TestSkills", function()
 		build.configTab:BuildModList()
 		runCallback("OnFrame")
 
-		assert.are.equals(20, build.calcsTab.mainEnv.enemyDB:Sum("BASE", nil, "LightningExposure"))
+		assert.are.equals(30, build.calcsTab.mainEnv.enemyDB:Sum("BASE", nil, "LightningExposure"))
 	end)
 
 	it("Test Potent Exposure only scales exposure from supported skills", function()
@@ -1628,7 +1628,7 @@ describe("TestSkills", function()
 		build.configTab.input.conditionEnemyFireExposure = true
 		build.configTab:BuildModList()
 		runCallback("OnFrame")
-		assert.are.equals(20, build.calcsTab.mainEnv.enemyDB:Sum("BASE", nil, "FireExposure"))
+		assert.are.equals(30, build.calcsTab.mainEnv.enemyDB:Sum("BASE", nil, "FireExposure"))
 		assert.True(build.calcsTab.mainEnv.enemyDB:Sum("BASE", nil, "FireResist") < fireResistWithoutPotentExposure)
 	end)
 
