@@ -219,6 +219,13 @@ describe("Power Report workers", function()
 		return { override = { addNodes = { [{ id = id }] = true } } }
 	end
 
+	it("preserves an infinite maximum hit for an immune character", function()
+		local stats = LoadModule("Modules/PowerReportStats")
+		local metric = { stat = "ChaosMaximumHitTaken" }
+		local encoded = stats.encode({ ChaosMaximumHitTaken = math.huge }, metric)
+		assert.are.equal(math.huge, stats.decode(encoded, metric.stat).ChaosMaximumHitTaken)
+	end)
+
 	it("preserves minion values and applies damage-taken transforms only once", function()
 		local stats = LoadModule("Modules/PowerReportStats")
 		local output = { Life = 300, Minion = { Life = 70 }, FireTakenHit = 12.25 }

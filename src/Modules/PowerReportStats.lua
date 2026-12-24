@@ -7,7 +7,10 @@ local combinedFields = {
 }
 
 local function encode(n)
-	assert(n == n and math.abs(n) ~= math.huge, "non-finite Power Report value")
+	-- Immunity can make a maximum hit or EHP infinite. JSON has no such number.
+	if n == math.huge then return "+inf" end
+	if n == -math.huge then return "-inf" end
+	assert(n == n, "NaN Power Report value")
 	return string.format("%.17g", n)
 end
 
@@ -26,6 +29,8 @@ function stats.encode(output, metric)
 end
 
 local function number(value)
+	if value == "+inf" then return math.huge end
+	if value == "-inf" then return -math.huge end
 	local n = tonumber(value)
 	if n and n == n and math.abs(n) ~= math.huge then return n end
 end
@@ -42,8 +47,10 @@ function stats.decode(value, stat)
 				output[combinedFields[index]] = n
 			elseif index == #combinedFields + 1 then
 				output.EnergyShieldRecoveryCap = n
-			else
+			elseif index == #combinedFields + 2 then
 				output.Minion = { CombinedDPS = n }
+			else
+				return
 			end
 		end
 		if index == #combinedFields + 2 then return output end
