@@ -770,6 +770,39 @@ local function defaultRadiusJewelFunc(node, out, data)
 	end
 end
 
+-- The discarded skill build can still change saved gem selections or enemy mine counts.
+local function canReplaceWeaponSetSkillGroup(group, supportList)
+	for _, gem in ipairs(group.gemList) do
+		if gem.enabled then
+			if gem.skillMineCount or gem.skillMineCountCalcs or gem.skillStageCount or gem.skillStageCountCalcs
+				or gem.skillMinion or gem.skillMinionCalcs or gem.skillMinionItemSet or gem.skillMinionItemSetCalcs
+				or gem.skillMinionSkill or gem.skillMinionSkillCalcs then
+				return false
+			end
+			local gemData = gem.gemData
+			local grantedEffects = gemData and gemData.grantedEffectList or { gem.grantedEffect }
+			local hasAdditionalEffects = gemData and #gemData.additionalGrantedEffects > 0
+			for index, effect in ipairs(grantedEffects) do
+				if not effect.support and not effect.hideFromSideBar and (not effect.hasGlobalEffect or gem["enableGlobal"..index]) then
+					local partCount = effect.parts and #effect.parts or 0
+					if effect.supportContext or effect.minionList or (partCount > 1 and gem.skillPart ~= m_min(partCount, gem.skillPart or 1))
+						or (partCount <= 1 and not hasAdditionalEffects and (gem.skillPart or gem.skillPartCalcs)) then
+						return false
+					end
+				end
+			end
+		end
+	end
+	if not group.noSupports then
+		for _, support in ipairs(supportList or { }) do
+			if support.grantedEffect.addMinionList then
+				return false
+			end
+		end
+	end
+	return true
+end
+
 local function replaceWeaponSetActiveSkills(targetEnv, sourceEnv, sourceSet)
 	local replacements = { }
 	for _, activeSkill in ipairs(sourceEnv.player.activeSkillList) do
@@ -2433,6 +2466,11 @@ function calcs.initEnv(build, mode, override, specEnv)
 		end
 
 		-- Process active skills adding the applicable supports
+		local replacedGroups = specEnv and specEnv.replacedGroups
+		if replacedGroups and next(env.crossLinkedSupportGroups) then
+			replacedGroups = nil
+		end
+		local omittedGroups = replacedGroups and { }
 		local socketGroupSkillListList = { }
 		for index, group in ipairs(build.skillsTab.socketGroupList) do
 			if index == env.mainSocketGroup or group.enabled then
@@ -2446,6 +2484,15 @@ function calcs.initEnv(build, mode, override, specEnv)
 				socketGroupSkillListList[slotName or "noSlot"] = socketGroupSkillListList[slotName or "noSlot"] or {}
 				socketGroupSkillListList[slotName or "noSlot"][group] = socketGroupSkillListList[slotName or "noSlot"][group] or {}
 				local socketGroupSkillList = socketGroupSkillListList[slotName or "noSlot"][group]
+				local replacement = replacedGroups and replacedGroups[group]
+				if replacement and index ~= env.mainSocketGroup then
+					local supports = supportLists[group] or (slotName and supportLists[slotName] and supportLists[slotName][group])
+					if not canReplaceWeaponSetSkillGroup(group, supports) then
+						replacement = nil
+					end
+				else
+					replacement = nil
+				end
 				local slotHasActiveSkill = false
 
 				-- Create active skills
@@ -2513,7 +2560,9 @@ function calcs.initEnv(build, mode, override, specEnv)
 								end
 								local appliedSupportList = {}
 								if not group.noSupports then
-									appliedSupportList = copyTable(supportLists[group] or supportLists[slotName][group], true)
+									if not replacement then
+										appliedSupportList = copyTable(supportLists[group] or supportLists[slotName][group], true)
+									end
 									-- add displayGemList for tooltip to display all gems linked to active skills
 									group.displayGemList = copyTable(group.gemList, true)
 									-- then add supports from crossLinked socketGroups
@@ -2538,12 +2587,14 @@ function calcs.initEnv(build, mode, override, specEnv)
 										end
 									end
 								end
-								local activeSkill = calcs.createActiveSkill(activeEffect, appliedSupportList, env, env.player, group)
-								if gemInstance.gemData then
-									activeSkill.slotName = groupCfg.slotName
+								if not replacement then
+									local activeSkill = calcs.createActiveSkill(activeEffect, appliedSupportList, env, env.player, group)
+									if gemInstance.gemData then
+										activeSkill.slotName = groupCfg.slotName
+									end
+									t_insert(socketGroupSkillList, activeSkill)
+									t_insert(env.player.activeSkillList, activeSkill)
 								end
-								t_insert(socketGroupSkillList, activeSkill)
-								t_insert(env.player.activeSkillList, activeSkill)
 							end
 						end
 						if gemInstance.gemData and not (accelerate.requirementsGems or group.gemList[gemIndex].fromNode or group.gemList[gemIndex].fromTree or group.gemList[gemIndex].fromItem) then
@@ -2604,7 +2655,11 @@ function calcs.initEnv(build, mode, override, specEnv)
 					end
 				end
 
-				if not slotHasActiveSkill and group.displayGemList then
+				if replacement and slotHasActiveSkill then
+					-- Preserve the group's position until composition inserts its full list.
+					omittedGroups[group] = true
+					t_insert(env.player.activeSkillList, replacement)
+				elseif not slotHasActiveSkill and group.displayGemList then
 					group.displayGemList = nil
 				end
 			end
@@ -2710,12 +2765,14 @@ function calcs.initEnv(build, mode, override, specEnv)
 		-- some active skills, like those granted by support gems depend on the stats of other gems,
 		-- which means we have to do them last.
 		local deferredActiveSkills = {}
-		-- Build skill modifier lists
 		for _, activeSkill in pairs(env.player.activeSkillList) do
-			if activeSkill.activeEffect.gemData and activeSkill.activeEffect.gemData.grantedEffect.support then
-				table.insert(deferredActiveSkills, activeSkill)
-			else
-				calcs.buildActiveSkillModList(env, activeSkill)
+			local group = activeSkill.socketGroup
+			if not (omittedGroups and omittedGroups[group]) then
+				if activeSkill.activeEffect.gemData and activeSkill.activeEffect.gemData.grantedEffect.support then
+					table.insert(deferredActiveSkills, activeSkill)
+				else
+					calcs.buildActiveSkillModList(env, activeSkill)
+				end
 			end
 		end
 		for _, activeSkill in ipairs(deferredActiveSkills) do
@@ -2737,6 +2794,19 @@ function calcs.initEnv(build, mode, override, specEnv)
 			end
 			if next(otherSetMainGroups) then
 				local contextMode = env.mode == "CALCS" and "CALCS" or "CALCULATOR"
+				-- Only skip work in private contexts whose uncomposed lists are not used
+				-- for weapon-set validation. Always require a real replacement group.
+				local alternateOptions
+				if mode == "CALCULATOR" and (override.addNodes or override.removeNodes) then
+					local groups = { }
+					for _, skill in ipairs(env.player.activeSkillList) do
+						local group = skill.socketGroup
+						if group and group.usingSkillSet == env.weaponSet then
+							groups[group] = skill
+						end
+					end
+					alternateOptions = { replacedGroups = groups }
+				end
 				local setEnvs = { [env.weaponSet] = env }
 				env.weaponSetEnvs = { }
 				for otherSet, otherSetMainGroup in pairs(otherSetMainGroups) do
@@ -2744,14 +2814,16 @@ function calcs.initEnv(build, mode, override, specEnv)
 					contextOverride.weaponSet = otherSet
 					contextOverride.mainSocketGroup = otherSetMainGroup
 					contextOverride.skipWeaponSetContexts = true
-					local weaponSetEnv = calcs.initEnv(build, contextMode, contextOverride)
+					local weaponSetEnv = calcs.initEnv(build, contextMode, contextOverride, alternateOptions)
 					env.weaponSetEnvs[otherSet] = weaponSetEnv
 					setEnvs[otherSet] = weaponSetEnv
 				end
 				-- Preserve the uncomposed lists for checkbox validation; the composed lists
 				-- below intentionally replace groups with their assigned-set versions.
 				for _, setEnv in pairs(setEnvs) do
-					setEnv.weaponSetValidationSkillList = setEnv.player.activeSkillList
+					if setEnv == env or not alternateOptions then
+						setEnv.weaponSetValidationSkillList = setEnv.player.activeSkillList
+					end
 				end
 				for _, targetEnv in pairs(setEnvs) do
 					for sourceSet, sourceEnv in pairs(setEnvs) do
