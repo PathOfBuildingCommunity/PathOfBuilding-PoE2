@@ -2304,6 +2304,9 @@ skills["ExplosiveSpearPlayer"] = {
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				projectile = true, -- base_is_projectile stat on a hit/projectile skill
 			},
+			baseMods = {
+				flag("Condition:BeforeDetonation"),
+			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -50 },
 				{ "movement_speed_acceleration_+%_per_second_while_performing_action", 160 },
@@ -9698,6 +9701,9 @@ skills["ToxicGrowthPlayer"] = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+			},
+			baseMods = {
+				flag("Condition:BeforeDetonation"),
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 8 },

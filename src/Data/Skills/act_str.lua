@@ -4161,6 +4161,7 @@ skills["EarthquakePlayer"] = {
 			},
 			baseMods = {
 				skill("cannotCauseAftershock", true),
+				flag("Condition:BeforeDetonation"),
 			},
 			constantStats = {
 				{ "base_skill_detonation_time", 4000 },
@@ -6835,6 +6836,9 @@ skills["ToxicGrenadePlayer"] = {
 				fakeHit = true, -- display_skill_poisons_without_hit stat
 				projectile = true, -- base_is_projectile stat on a hit/projectile skill
 			},
+			baseMods = {
+				flag("Condition:BeforeDetonation"),
+			},
 			constantStats = {
 				{ "action_allowed_queue_time_override_ms", 1000 },
 				{ "action_required_target_facing_angle_tolerance_degrees", 90 },
@@ -6919,6 +6923,9 @@ skills["ToxicGrenadePlayer"] = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+			},
+			baseMods = {
+				flag("Condition:BeforeDetonation"),
 			},
 			constantStats = {
 				{ "action_allowed_queue_time_override_ms", 1000 },
@@ -14924,6 +14931,9 @@ skills["OilGrenadePlayer"] = {
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				duration = true, -- duration stat with Duration type
 				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+			},
+			baseMods = {
+				flag("Condition:BeforeDetonation"),
 			},
 			constantStats = {
 				{ "action_allowed_queue_time_override_ms", 1000 },

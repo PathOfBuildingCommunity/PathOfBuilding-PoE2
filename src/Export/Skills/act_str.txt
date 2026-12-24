@@ -306,6 +306,7 @@ statMap = {
 	},
 },
 #baseMod skill("cannotCauseAftershock", true)
+#baseMod flag("Condition:BeforeDetonation")
 #mods
 #set EarthquakeAftershockPlayer
 #flags auto
@@ -446,9 +447,11 @@ statMap = {
 #mods
 #set ToxicGrenadeCloudPlayer
 #flags auto
+#baseMod flag("Condition:BeforeDetonation")
 #mods
 #set ToxicGrenadeCloudExplosionPlayer
 #flags auto
+#baseMod flag("Condition:BeforeDetonation")
 #mods
 #skillEnd
 
@@ -871,6 +874,7 @@ statMap = {
 #mods
 #set OilGrenadeOilGroundPlayer
 #flags auto
+#baseMod flag("Condition:BeforeDetonation")
 #mods
 #skillEnd
 

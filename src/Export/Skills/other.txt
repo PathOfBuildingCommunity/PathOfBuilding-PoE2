@@ -2219,6 +2219,7 @@ statMap = {
 #skill GravenStakesPlayer
 #set GravenStakesPlayer
 #flags auto
+#baseMod flag("Condition:BeforeDetonation")
 #mods
 #set GravenStakesExplosionPlayer
 #flags auto
