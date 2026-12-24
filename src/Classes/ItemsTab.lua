@@ -2973,6 +2973,9 @@ function ItemsTabClass:CraftItem()
 				item.itemSocketCount = #item.sockets
 			end
 		end
+		if base.base.jewelSocketLimit then
+			item.jewelSocketCount = base.base.jewelSocketLimit
+		end
 		local raritySel = controls.rarity.selIndex
 		if base.base.flask
 				or (base.base.type == "Jewel" and base.base.subType == "Charm")
