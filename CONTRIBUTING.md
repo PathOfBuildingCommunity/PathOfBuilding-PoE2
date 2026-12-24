@@ -325,6 +325,11 @@ More tests can be added to this folder to test specific functionality, or new te
 2. Run `docker-compose up` from the command line
 3. Review the results in the terminal
 
+To run the full suite in parallel, use `docker compose run --rm busted-tests-parallel` from the repository root.
+The container splits the specs across four Busted processes by file size. It copies `src/Modules` into the container once per run to speed up repeated reads, especially on Docker Desktop with a Windows checkout.
+
+To use fewer workers, run `docker compose run --rm -e WORKERS=2 busted-tests-parallel`. Each worker prints a separate summary. The command fails if any worker fails. If you suspect a test depends on execution order, rerun the serial suite with `docker compose up`.
+
 Please try to include tests for your new features in your pull request. Additionally, if your pr breaks a test that should be passing please update it accordingly.
 
 It is a good idea to prefer Docker due to it having a very reliable Lua setup. But if you have performance problems with it, installing `busted` locally might help as it tends to be faster to execute:
