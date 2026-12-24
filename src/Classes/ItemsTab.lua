@@ -4740,11 +4740,13 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 				selItem, output = getReplacedItemAndOutput(compareSlot)
 			end
 			local header
+			-- The label of a jewel socket doesn't say which item it is in
+			local slotLabel = compareSlot.parentSlot and baseWeaponSlotName(compareSlot.slotName) or compareSlot.label or compareSlot.slotName
 			if item == selItem then
-				header = "^7Removing this item from " .. compareSlot.label .. " will give you:"
+				header = "^7Removing this item from " .. slotLabel .. " will give you:"
 			else
 				header = string.format("^7Equipping this item in %s will give you:%s",
-					compareSlot.label or compareSlot.slotName,
+					slotLabel,
 					selItem and "\n(replacing " .. colorCodes[selItem.rarity] .. selItem.name .. "^7)" or "")
 			end
 			self.build:AddStatComparesToTooltip(tooltip, calcBase, output, header)
