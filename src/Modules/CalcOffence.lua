@@ -1455,6 +1455,8 @@ function calcs.offence(env, actor, activeSkill)
 	end
 
 	-- Dual wield DPS multiplier
+	-- doubleHitFraction is the fraction of attacks that hit with both weapons, assuming the player completes the sequence.
+	local doubleHitFraction = skillFlags.bothWeaponAttack and skillData.doubleHitFraction
 	if skillFlags.bothWeaponAttack and skillData.doubleHitsWhenDualWielding then
 		skillModList:NewMod("DPS", "MORE", 100, "Hits with both weapons")
 	end
@@ -3475,7 +3477,7 @@ function calcs.offence(env, actor, activeSkill)
 					}
 				else
 					breakdown.Speed = {
-						"Alternating both weapons:",
+						doubleHitFraction and "Attack sequence with both weapons:" or "Alternating both weapons:",
 						s_format("2 / (1 / %.2f + 1 / %.2f)", output.MainHand.Speed, output.OffHand.Speed),
 						s_format("= %.2f", output.Speed),
 					}
@@ -4345,6 +4347,10 @@ function calcs.offence(env, actor, activeSkill)
 		end
 
 		output.DpsMultiplier = ( skillData.dpsMultiplier or 1 ) * calcLib.mod(skillModList, skillCfg, "DPS") * output.AftershockEffect
+		-- Keep fractional hit counts exact. A MORE modifier would round 5/3 to 1.67.
+		if doubleHitFraction then
+			output.DpsMultiplier = output.DpsMultiplier * (1 + doubleHitFraction)
+		end
 		-- Triggered skills that keep hitting for their duration overlap instead of replacing each other
 		if skillData.triggerOverlapsDuration and skillData.triggerRate and globalOutput.Duration then
 			globalOutput.TriggerOverlaps = skillData.triggerRate * globalOutput.Duration
@@ -5165,7 +5171,8 @@ function calcs.offence(env, actor, activeSkill)
 				elseif skillData.doubleHitsWhenDualWielding then
 					t_insert(breakdown.AverageDamage, s_format("(%.1f + %.1f) / 2 ^8(skill hits once with each weapon)", output.MainHand.AverageDamage, output.OffHand.AverageDamage))
 				else
-					t_insert(breakdown.AverageDamage, s_format("(%.1f + %.1f) / 2 ^8(skill alternates weapons)", output.MainHand.AverageDamage, output.OffHand.AverageDamage))
+					local note = doubleHitFraction and "average hit across the sequence" or "skill alternates weapons"
+					t_insert(breakdown.AverageDamage, s_format("(%.1f + %.1f) / 2 ^8(%s)", output.MainHand.AverageDamage, output.OffHand.AverageDamage, note))
 				end
 				t_insert(breakdown.AverageDamage, s_format("= %.1f", output.AverageDamage))
 				if skillFlags.isPvP then
@@ -5186,6 +5193,8 @@ function calcs.offence(env, actor, activeSkill)
 	if skillFlags.bothWeaponAttack and skillData.doubleHitsWhenDualWielding then
 		-- AverageDamage is the average of both weapons, but each strike hits once with each of them
 		output.AverageBurstHits = output.AverageBurstHits * 2
+	elseif doubleHitFraction then
+		output.AverageBurstHits = output.AverageBurstHits * (1 + doubleHitFraction)
 	end
 	output.ShowBurst = output.AverageBurstHits > 1
 	local repeatPenalty = skillModList:Flag(nil, "HasSeals") and skillModList:Flag(nil, "DamageSeal") and not skillModList:Flag(nil, "NoRepeatBonuses") and calcLib.mod(skillModList, skillCfg, "SealRepeatPenalty") or 1
