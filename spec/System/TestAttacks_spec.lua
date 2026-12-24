@@ -20,6 +20,23 @@ describe("TestAttacks", function()
 		-- newBuild() takes care of resetting everything in setup()
 	end)
 
+	it("uses both swords for Eviscerate's average burst damage", function()
+		for _, base in ipairs({ "Kopis", "Shortsword" }) do
+			build.itemsTab:CreateDisplayItemFromRaw("New Item\n" .. base)
+			build.itemsTab:AddDisplayItem()
+		end
+		build.skillsTab:PasteSocketGroup("Eviscerate 20/0  1")
+		build.configTab.input.useFrenzyCharges = true
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+
+		local output = build.calcsTab.mainOutput
+		assert.True(output.AverageBurstHits > 1)
+		assert.True(output.MainHand.AverageDamage > output.OffHand.AverageDamage)
+		local average = (output.MainHand.AverageDamage + output.OffHand.AverageDamage) / 2
+		assert.are.near(average * output.AverageBurstHits, output.AverageBurstDamage, 0.0001)
+	end)
+
 	it("adds Blade of Night's Ambushing attack speed to the gem's attack speed multiplier", function()
 		build.itemsTab:CreateDisplayItemFromRaw([[
 			New Item

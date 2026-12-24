@@ -2919,20 +2919,223 @@ describe("TestSkills", function()
 		assert.are.equals("Flame Wall", build.calcsTab.calcsOutput.BuffList)
 	end)
 
-	it("Test Ancestral Call - Ancestral Boost calcs", function()
-		build.itemsTab:CreateDisplayItemFromRaw([[
-			New Item
-			Fanatic Greathammer
-			Quality: 0
-		]])
+	local function boostedStrike(weapon, skill, support)
+		build.itemsTab:CreateDisplayItemFromRaw("New Item\n" .. weapon .. "\nQuality: 0")
 		build.itemsTab:AddDisplayItem()
-
-		build.skillsTab:PasteSocketGroup("Boneshatter 20/0  1\nAncestral Call I 1/0  1")
+		build.skillsTab:PasteSocketGroup(skill .. " 20/0  1\n" .. support .. " 1/0  1")
+		build.configTab.input.enemyArmour = 0
+		build.configTab:BuildModList()
 		runCallback("OnFrame")
+		return build.calcsTab.mainOutput
+	end
 
-		assert.True(build.calcsTab.calcsOutput.AvgAncestralCallDamageEffect ~= nil)
-		assert.True(build.calcsTab.calcsOutput.AncestralCallUptimeRatio ~= nil)
-		assert.are.equal(3, build.calcsTab.calcsOutput.StrikeTargets)
+	it("Ancestral Call averages two half-damage hits without changing the player's hit", function()
+		local out = boostedStrike("Fanatic Greathammer", "Boneshatter", "Ancestral Call I")
+		local hit, speed = out.AverageDamage, out.Speed
+		assert.are.equal(3, out.StrikeTargets)
+		assert.are.equal(2, out.AncestralSpiritCount)
+		assert.are.equal(hit / 2, out.AncestralSpiritDamage)
+		assert.near(hit * speed + hit / 5, out.TotalDPS, 0.0001)
+		assert.are.equal(2, out.MaxAncestralCallDamageEffect)
+
+		build.configTab.input.warcryMode = "MAX"
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		out = build.calcsTab.mainOutput
+		assert.are.equal(hit, out.AverageDamage)
+		assert.near(hit * speed * 2, out.TotalDPS, 0.0001)
+	end)
+
+	it("Ancestral Call boosts a full Infernal Step burst without multiplying its strike rate", function()
+		build.configTab.input.multiplierSacrificialFlame = 1
+		local out = boostedStrike("Twilight Longsword", "skillId:InfernalStepPlayer Infernal Step", "Ancestral Call I")
+		local useTime = 5 / out.Speed -- Two base strikes plus three from one Sacrificial Flame.
+		local uptime = useTime / 5 -- Ancestral Call I boosts once every five seconds.
+		assert.True(uptime > 0 and uptime < 1)
+		assert.near(100 * uptime, out.AncestralCallUptimeRatio, 0.0001)
+		local damage = out.AverageDamage * (1 + uptime)
+		assert.near(5 * damage, out.AverageBurstDamage, 0.0001)
+		assert.near(damage * out.Speed, out.TotalDPS, 0.0001)
+
+		build.configTab.input.warcryMode = "MAX"
+		build.configTab:BuildModList()
+		recalculate()
+		out = build.calcsTab.mainOutput
+		assert.near(5 * out.AverageDamage * 2, out.AverageBurstDamage, 0.0001)
+
+		build.configTab.input.warcryMode = "AVERAGE"
+		build.configTab.input.multiplierSacrificialFlame = 3
+		build.configTab:BuildModList()
+		recalculate()
+		out = build.calcsTab.mainOutput
+		assert.are.equal(100, out.AncestralCallUptimeRatio)
+		assert.near(11 * out.AverageDamage * 2, out.AverageBurstDamage, 0.0001)
+	end)
+
+	it("Ancestral Call includes both swords in Infernal Step's boosted burst", function()
+		build.configTab.input.customMods = "You can wield Two-Handed Axes, Maces and Swords in one hand"
+		build.configTab.input.multiplierSacrificialFlame = 3
+		boostedStrike("Twilight Longsword", "skillId:InfernalStepPlayer Infernal Step", "Ancestral Call II")
+		local sword = new("Item"):Item("New Item\nGreatsword\nQuality: 0")
+		build.itemsTab:AddItem(sword, true)
+		build.itemsTab.slots["Weapon 2"]:SetSelItemId(sword.id)
+		recalculate()
+		local out = build.calcsTab.mainOutput
+		assert.True(out.MainHand.AverageDamage ~= out.OffHand.AverageDamage and out.OffHand.AverageDamage > 0)
+		assert.are.equal(100, out.AncestralCallUptimeRatio)
+		local average = (out.MainHand.AverageDamage + out.OffHand.AverageDamage) / 2
+		assert.near(11 * average * 2, out.AverageBurstDamage, 0.0001)
+	end)
+
+	it("Ancestral Call uses attack time for Perforate's independently timed drill hits", function()
+		boostedStrike("Greatsword", "Perforate", "Ancestral Call II")
+		build.skillsTab.socketGroupList[1].gemList[1].statSet = { PerforatePlayer = 2 }
+		recalculate()
+		local out = build.calcsTab.mainOutput
+		assert.True(out.AverageBurstHits > 1 and out.HitSpeed > out.Speed)
+		assert.near(100 / (out.Speed * 3), out.AncestralCallUptimeRatio, 0.0001)
+		assert.near(out.AverageDamage * out.AverageBurstHits, out.AverageBurstDamage, 0.0001)
+	end)
+
+	it("Ancestral Call copies the full boosted damage on each proc in Average mode", function()
+		build.configTab.input.customMods = "Ancestrally Boosted Attacks deal 100% increased Damage\nEmpowered Attacks deal 30% increased Damage\n40% of Physical Damage Converted to Fire Damage"
+		local out = boostedStrike("Fanatic Greathammer", "Boneshatter", "Ancestral Call II")
+		assert.True(out.MainHand.FireHitAverage > 0)
+		local spirit = out.AncestralSpiritDamage
+		assert.True(spirit > out.AverageDamage / 2)
+		assert.near(2, out.MaxAncestralCallDamageEffect, 0.0001)
+		assert.near(out.AverageDamage * out.Speed + 2 * spirit / 3, out.TotalDPS, 0.0001)
+		build.configTab.input.warcryMode = "MAX"
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.near(build.calcsTab.mainOutput.AverageDamage / 2, spirit, 0.0001)
+	end)
+
+	it("Ahuana's Aid applies its penalty before the Ancestors copy the Strike", function()
+		local out = boostedStrike("Fanatic Greathammer", "Boneshatter", "Ahuana's Aid")
+		assert.are.equal(100, out.AncestralCallUptimeRatio)
+		assert.are.equal(out.AverageDamage / 2, out.AncestralSpiritDamage)
+		local hit = out.AverageDamage
+		build.skillsTab.socketGroupList[1].gemList[2].enabled = false
+		build.buildFlag = true
+		runCallback("OnFrame")
+		-- Skill damage rolls are rounded before averaging.
+		assert.near(build.calcsTab.mainOutput.AverageDamage / 2, hit, 0.25)
+		assert.is_nil(build.calcsTab.mainOutput.AncestralSpiritCount)
+	end)
+
+	it("Armour mitigates each Ancestor's smaller hit separately", function()
+		local out = boostedStrike("Fanatic Greathammer", "Boneshatter", "Ahuana's Aid")
+		assert.are.equal(100, out.AncestralCallUptimeRatio)
+		assert.are.equal(2, out.AvgAncestralCallDamageEffect)
+		build.configTab.input.enemyArmour = 100
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		out = build.calcsTab.mainOutput
+		local hand = out.MainHand
+		local hit, crit = hand.PhysicalStoredHitAvg / 2, hand.PhysicalStoredCritAvg / 2
+		local critChance = hand.CritChance / 100
+		local normalDamage = hit * (1 - build.calcsTab.calcs.armourReductionF(100, hit) / 100)
+		local critDamage = crit * (1 - build.calcsTab.calcs.armourReductionF(100, crit) / 100)
+		assert.near((normalDamage * (1 - critChance) + critDamage * critChance) * hand.HitChance / 100, out.AncestralSpiritDamage, 0.0001)
+	end)
+
+	it("Ancestral Call copies a channelled release and includes it in combined average damage", function()
+		local out = boostedStrike("Fanatic Greathammer", "Perfect Strike", "Ancestral Call I")
+		local channelTime = out.ChannelTime or out.Time
+		local uptime = channelTime / 5 -- Ancestral Call I boosts once every 5 seconds.
+		assert.True(uptime > 0 and uptime < 1)
+		assert.near(channelTime, out.AncestralSpiritChannelTime, 0.0001)
+		assert.near(100 * uptime, out.AncestralCallUptimeRatio, 0.0001)
+		assert.near(out.AverageDamage * (1 + uptime) + out.IgniteDamage, out.CombinedAvg, 0.0001)
+
+		-- The average roll can round to zero even though the fully boosted roll still deals damage.
+		newBuild()
+		build.configTab.input.customMods = "100% reduced Damage\nAncestrally Boosted Attacks deal 3% increased Damage"
+		out = boostedStrike("Wooden Club", "Perfect Strike", "Ancestral Call I")
+		assert.are.equal(0, out.AverageDamage)
+		assert.True(out.AncestralSpiritDamage > 0)
+		assert.near(2 * out.AncestralSpiritDamage * out.AncestralCallUptimeRatio / 100, out.CombinedAvg, 0.0001)
+		assert.near(out.CombinedAvg * (out.HitSpeed or out.Speed), out.TotalDPS, 0.0001)
+	end)
+
+	it("Ancestral Call repeats during Cyclone and Arctic Cyclone with one sustain interval per spirit", function()
+		for _, case in ipairs({
+			{ skill = "Cyclone", support = "Ancestral Call II", cooldown = 3 },
+			{ skill = "skillId:ArcticCyclonePlayer Arctic Cyclone", support = "Ancestral Call I", cooldown = 5 },
+		}) do
+			newBuild()
+			local out = boostedStrike("Greatsword", case.skill, case.support)
+			assert.is_true(build.configTab.varControls.multiplierChannelling:IsShown())
+			local sustain = 6 / out.Speed
+			assert.near(sustain, out.AncestralSpiritChannelTime, 0.0001)
+			local gem = build.skillsTab.socketGroupList[1].gemList[1]
+			for part = 1, 3 do
+				gem.statSet = { [gem.skillId] = part }
+				build.configTab.input.warcryMode = "AVERAGE"
+				for _, duration in ipairs({ 1, case.cooldown, case.cooldown + 1, 10 }) do
+					build.configTab.input.multiplierChannelling = duration
+					build.configTab:BuildModList()
+					build.buildFlag = true
+					runCallback("OnFrame")
+					out = build.calcsTab.mainOutput
+					assert.near(math.min(sustain, duration), out.AncestralSpiritChannelTime, 0.0001)
+					local avgEffect = 1 + math.min(sustain, duration) / case.cooldown
+					assert.near(avgEffect, out.AvgAncestralCallDamageEffect, 0.0001)
+					assert.near(avgEffect * out.AverageDamage * (out.HitSpeed or out.Speed), out.TotalDPS, 0.0001)
+					assert.near(2, out.MaxAncestralCallDamageEffect, 0.0001)
+				end
+				-- Max Hit counts both Ancestors even when they only copy part of the channel.
+				build.configTab.input.warcryMode = "MAX"
+				build.configTab:BuildModList()
+				build.buildFlag = true
+				runCallback("OnFrame")
+				out = build.calcsTab.mainOutput
+				assert.near(2 * out.AverageDamage * (out.HitSpeed or out.Speed), out.TotalDPS, 0.0001)
+			end
+			-- Blood waves still use their own interval for hit damage.
+			assert.near(0.62, out.Time, 0.0001)
+		end
+	end)
+
+	it("Ancestral Call cannot copy skills with usage conditions", function()
+		boostedStrike("Greatsword", "Sandblast", "Ancestral Call II")
+		-- Only the Sand Disk deals damage.
+		build.skillsTab.socketGroupList[1].gemList[1].statSet = { SandblastPlayer = 2 }
+		recalculate()
+		local out = build.calcsTab.mainOutput
+		assert.True(out.TotalDPS > 0)
+		assert.are.equal(1, out.StrikeTargets)
+		assert.is_nil(out.AncestralCallUptimeRatio)
+		assert.is_nil(out.AncestralSpiritCount)
+
+		-- Unlike Glory-gated Strikes, Tempest Bell can still receive the boost.
+		newBuild()
+		out = boostedStrike("Wrapped Quarterstaff", "Tempest Bell", "Ancestral Call II")
+		assert.near(100 / (out.Speed * 3), out.BoostedAttackUptimeRatio, 0.0001)
+		assert.is_nil(out.AncestralSpiritCount)
+	end)
+
+	it("Ancestral Crescendo only copies the final Strike", function()
+		local out = boostedStrike("Wrapped Quarterstaff", "Ice Strike", "Ancestral Crescendo")
+		assert.is_nil(out.AncestralSpiritCount)
+		build.skillsTab.socketGroupList[1].gemList[1].statSet = { IceStrikePlayer = 2 }
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.are.equal(2, build.calcsTab.mainOutput.AvgAncestralCallDamageEffect)
+
+		-- Crescendo still grants its boost, but Combo Finisher prevents the Ancestors using the skill.
+		build.skillsTab:PasteSocketGroup("Ice Strike 20/0  1\nAncestral Crescendo 1/0  1\nCombo Finisher I 1/0  1")
+		local comboGroupIndex = #build.skillsTab.socketGroupList
+		build.skillsTab.socketGroupList[comboGroupIndex].gemList[1].statSet = { IceStrikePlayer = 2 }
+		build.mainSocketGroup = comboGroupIndex
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.are.equal(100, build.calcsTab.mainOutput.BoostedAttackUptimeRatio)
+		assert.is_nil(build.calcsTab.mainOutput.AncestralSpiritCount)
 	end)
 
 	it("Test chance to empower additional attacks contributes to average count", function()

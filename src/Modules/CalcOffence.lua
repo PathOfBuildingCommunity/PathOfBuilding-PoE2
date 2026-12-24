@@ -679,6 +679,108 @@ local function calcPooledDualWieldLeech(mhOutput, ohOutput, res, mhInstances, oh
 	return pooledAmount
 end
 
+local function averageHitRoll(min, max, luckyChance)
+	local normal = min / 2 + max / 2
+	local lucky = min / 3 + 2 * max / 3
+	return normal * (1 - luckyChance) + lucky * luckyChance
+end
+
+local function physicalHitReduction(armour, hit, armourEffect, baseReduction, ignoreReduction)
+	local reduction = baseReduction + calcs.armourReductionF(armour, hit) * armourEffect
+	reduction = m_min(m_max(-data.misc.NegArmourDmgBonusCap, reduction), data.misc.EnemyPhysicalDamageReductionCap)
+	return reduction > 0 and reduction * (1 - ignoreReduction) or reduction
+end
+
+-- Ancestors add separate hits without changing the player's hit or ailment magnitude.
+local function calcAncestorStrikes(activeSkill, output, breakdown, strikesPerUse)
+	local types = activeSkill.skillTypes
+	if not (types[SkillType.Strike] or types[SkillType.SpecialAncestralBoost])
+		or types[SkillType.CannotSpiritStrike] or types[SkillType.UsedByProxy] or types[SkillType.Triggered] then
+		return
+	end
+	if types[SkillType.Strike] and types[SkillType.HasUsageCondition] then
+		return
+	end
+	-- Stormhunt's missed-release cooldown currently masks its channel time.
+	if activeSkill.activeEffect.grantedEffect.id == "StormhuntPlayer" then
+		return
+	end
+	local mods, cfg = activeSkill.skillModList, activeSkill.skillCfg
+	local cooldown = mods:Sum("BASE", cfg, "AncestralCallCooldown")
+	local guaranteed = mods:Flag(cfg, "MaxBoostedUptimeRatio")
+	if output.Speed <= 0 or (not guaranteed and cooldown == 0) then
+		return
+	end
+
+	output.AncestralCallCooldown = cooldown
+	output.CreateWarcryOffensiveCalcSection = true
+	local useTime = strikesPerUse / output.Speed
+	local repeatInterval, channelTime
+	local coverage = 1
+	if types[SkillType.Channel] then
+		useTime = output.ChannelTime or useTime
+		if types[SkillType.Sustained] and activeSkill.skillData.sustainTimeMultiplier then
+			local sustainTime = activeSkill.skillData.sustainTimeMultiplier * (output.ChannelAttackTime or 1 / output.Speed)
+			channelTime = mods:Sum("BASE", cfg, "Multiplier:ChannellingTime")
+			useTime = channelTime > 0 and channelTime or sustainTime
+			output.AncestralSpiritChannelTime = m_min(useTime, sustainTime)
+			-- Ancestral Call can summon another pair during the same channel. Average one pair per cooldown.
+			if not guaranteed and useTime > cooldown then
+				repeatInterval = cooldown
+			end
+			coverage = m_min(output.AncestralSpiritChannelTime / (repeatInterval or useTime), 1)
+		else
+			output.AncestralSpiritChannelTime = useTime
+		end
+	end
+	local uptime = guaranteed and 1 or m_min(useTime / cooldown, 1)
+	output.AncestralCallUptimeRatio = uptime * 100
+	-- Tempest Bell can receive the player's boost without being copied.
+	if not types[SkillType.Strike] then
+		return
+	end
+	output.AncestralSpiritCount = 2
+	output.AncestralSpiritHits = output.AncestralSpiritCount * coverage
+	if breakdown then
+		local lines = { }
+		breakdown.AncestralCallUptimeRatio = lines
+		if guaranteed then
+			t_insert(lines, "100% ^8(every use is boosted)")
+		else
+			if channelTime and channelTime <= 0 then
+				local attackRate = output.ChannelAttackTime and 1 / output.ChannelAttackTime or output.Speed
+				t_insert(lines, s_format("%g ^8(attack time multiplier)", activeSkill.skillData.sustainTimeMultiplier))
+				t_insert(lines, s_format("/ %.3f ^8(attacks per second)", attackRate))
+				t_insert(lines, s_format("= %.2fs ^8(Ancestor channel limit, used by default)", useTime))
+			elseif types[SkillType.Channel] then
+				t_insert(lines, s_format("%.2fs ^8(channel duration)", useTime))
+			elseif strikesPerUse > 1 then
+				t_insert(lines, s_format("%g ^8(strikes per skill use)", strikesPerUse))
+				t_insert(lines, s_format("/ %.3f ^8(strikes per second)", output.Speed))
+				t_insert(lines, s_format("= %.2fs ^8(time per skill use)", useTime))
+			else
+				t_insert(lines, "1 ^8(attack)")
+				t_insert(lines, s_format("/ %.2f ^8(attacks per second)", output.Speed))
+				t_insert(lines, s_format("= %.2fs ^8(time per attack)", useTime))
+			end
+			t_insert(lines, s_format("/ %.2fs ^8(Ancestral Call cooldown)", cooldown))
+			t_insert(lines, s_format("= %.2f%% ^8(%s)", output.AncestralCallUptimeRatio, uptime == 1 and "boost uptime, capped at 100%" or "boost uptime"))
+			if repeatInterval then
+				t_insert(lines, "Assumes Ancestral Call repeats on cooldown while channelling.")
+			end
+		end
+		local damage = { }
+		breakdown.AvgAncestralCallDamage = damage
+		if coverage < 1 then
+			t_insert(damage, "Channel duration copied:")
+			t_insert(damage, s_format("%.2fs ^8(Ancestor channel duration)", output.AncestralSpiritChannelTime))
+			t_insert(damage, s_format("/ %.2fs ^8(%s)", repeatInterval or useTime, repeatInterval and "time between summons" or "your channel duration"))
+			t_insert(damage, s_format("= %.2f%% ^8(fraction copied)", coverage * 100))
+			t_insert(damage, "")
+		end
+	end
+end
+
 -- Performs all offensive calculations
 ---@param env Env
 ---@param actor Actor
@@ -1697,9 +1799,6 @@ function calcs.offence(env, actor, activeSkill)
 					radius = output.WeaponRange
 				}
 			end
-
-			local baseStrikeCount = 1
-			output.StrikeTargets = baseStrikeCount + skillModList:Sum("BASE", skillCfg, "AdditionalStrikeTarget")
 		end
 	end
 	if skillFlags.area or skillData.radius or (skillFlags.mine and activeSkill.skillTypes[SkillType.Aura]) then
@@ -2916,12 +3015,6 @@ function calcs.offence(env, actor, activeSkill)
 		local cfg = pass.cfg
 		local breakdown = pass.breakdown
 
-		if skillData.averageBurstHits then
-			output.AverageBurstHits = skillData.averageBurstHits
-		elseif output.Repeats and output.Repeats > 1 then
-			output.AverageBurstHits = output.Repeats
-		end
-
 		-- Calculate hit chance
 		local base = skillModList:Sum("BASE", cfg, "Accuracy")
 		local baseVsEnemy = skillModList:Sum("BASE", cfg, "Accuracy", "AccuracyVsEnemy")
@@ -3088,22 +3181,26 @@ function calcs.offence(env, actor, activeSkill)
 			output.Speed = skillData.triggerRate
 			skillData.showAverage = false
 		else
-			local baseTime
+			local baseTime, channelBaseTime
 			if isAttack then
 				-- The game feeds the gem's attack speed multiplier into active_skill_attack_speed_+%_final, so the two add
 				local attackSpeedMultiplier = (skillData.attackSpeedMultiplier or 0) + (skillData.attackSpeedFinal or 0)
 				if attackSpeedMultiplier ~= 0 and source.AttackRate then
 					source.AttackRate = source.AttackRate * (1 + attackSpeedMultiplier / 100)
 				end
-				-- Some skills add a flat amount to the weapon's base attack time; the skill's attack speed multiplier applies to the total
-				local additionalAttackTime = (skillData.additionalAttackTime or 0) / (1 + attackSpeedMultiplier / 100)
+				if not skillData.castTimeOverridesAttackTime or skillData.sustainTimeMultiplier then
+					-- The skill's attack speed multiplier also applies to flat additional attack time.
+					local additionalAttackTime = (skillData.additionalAttackTime or 0) / (1 + attackSpeedMultiplier / 100)
+					baseTime = 1 / (source.AttackRate or 1) + additionalAttackTime + skillModList:Sum("BASE", cfg, "Speed")
+					local attackTimeMod = calcLib.mod(skillModList, skillCfg, "SkillAttackTime")
+					if attackTimeMod > 0 then
+						baseTime = baseTime * attackTimeMod
+					end
+				end
 				if skillData.castTimeOverridesAttackTime then
-					-- Skill is overriding weapon attack speed
+					-- Cyclone's blood waves override hit timing, but the channel still sustains on weapon attacks.
+					channelBaseTime = baseTime
 					baseTime = skillData.castTimeOverride or activeSkill.activeEffect.grantedEffect.castTime / (1 + (source.AttackSpeedInc or 0) / 100)
-				elseif calcLib.mod(skillModList, skillCfg, "SkillAttackTime") > 0 then
-					baseTime = (1 / ( source.AttackRate or 1 ) + additionalAttackTime + skillModList:Sum("BASE", cfg, "Speed")) * calcLib.mod(skillModList, skillCfg, "SkillAttackTime")
-				else
-					baseTime = 1 / ( source.AttackRate or 1 ) + additionalAttackTime + skillModList:Sum("BASE", cfg, "Speed")
 				end
 			else
 				baseTime = (skillData.castTimeOverride or activeSkill.activeEffect.grantedEffect.castTime or 1) + skillModList:Sum("BASE", cfg, "Speed")
@@ -3200,8 +3297,13 @@ function calcs.offence(env, actor, activeSkill)
 			if skillFlags.warcry then
 				output.Speed = 1 / output.WarcryCastTime
 			else
-				output.Speed = 1 / (baseTime / round((1 + inc/100) * more, 2) + skillModList:Sum("BASE", cfg, "TotalAttackTime") + skillModList:Sum("BASE", cfg, "TotalCastTime"))
-
+				local speedMod = round((1 + inc/100) * more, 2)
+				local attackTime = skillModList:Sum("BASE", cfg, "TotalAttackTime")
+				local castTime = skillModList:Sum("BASE", cfg, "TotalCastTime")
+				output.Speed = 1 / (baseTime / speedMod + attackTime + castTime)
+				if channelBaseTime then
+					output.ChannelAttackTime = (channelBaseTime / speedMod + attackTime + castTime) / (skillFlags.selfCast and globalOutput.ActionSpeedMod or 1)
+				end
 			end
 			output.CastRate = output.Speed
 			if skillFlags.selfCast then
@@ -3418,6 +3520,9 @@ function calcs.offence(env, actor, activeSkill)
 		combineStat("HitChance", "AVERAGE")
 		combineStat("AccuracyHitChanceUncapped", "AVERAGE")
 		combineStat("Speed", "HARMONICMEAN")
+		if skillData.sustainTimeMultiplier and skillData.castTimeOverridesAttackTime then
+			combineStat("ChannelAttackTime", "AVERAGE")
+		end
 		combineStat("HitSpeed", "OR")
 		combineStat("HitTime", "OR")
 		combineStat("TriggerTime", "OR")
@@ -3590,6 +3695,23 @@ function calcs.offence(env, actor, activeSkill)
 		end
 	end
 
+	-- Sequential strikes share one use. Hits on a separate timer do not extend the attack.
+	local strikesPerUse = not output.HitSpeed and not activeSkill.skillTypes[SkillType.Channel] and skillData.averageBurstHits or 1
+	if env.mode_combat and actor == env.player then
+		calcAncestorStrikes(activeSkill, output, breakdown, strikesPerUse)
+	end
+	if skillFlags.melee and activeSkill.skillTypes[SkillType.Strike] then
+		local targets = 1 + skillModList:Sum("BASE", skillCfg, "AdditionalStrikeTarget")
+		output.StrikeTargets = targets + (output.AncestralSpiritCount or 0)
+		if breakdown and output.AncestralSpiritCount then
+			breakdown.StrikeTargets = {
+				s_format("%d ^8(player targets)", targets),
+				s_format("+ %d ^8(Ancestors, which may hit the same target)", output.AncestralSpiritCount),
+				s_format("= %d ^8(maximum distinct targets on a boosted Strike)", output.StrikeTargets),
+			}
+		end
+	end
+
 	-- dynamic way of calculating the Ancestral Boost from a single source without duplicating the code
 	-- uptimeOverride: Ancestral Empowerment
 	-- combinedCalcs: ignore INC AoE as we will run that in calcCombinedAncestralBoost
@@ -3677,6 +3799,11 @@ function calcs.offence(env, actor, activeSkill)
 		return not skillModList:Flag(cfg, "Ignore"..damageType.."Resistance", isElemental[damageType] and "IgnoreElementalResistances" or nil) and not enemyDB:Flag(nil, "SelfIgnore"..damageType.."Resistance")
 	end
 	--Calculate damage (exerts, crits, ruthless, DPS, etc)
+	local ancestorInc = 0
+	local ancestorHitsPerStrike = output.AncestralSpiritCount
+	if ancestorHitsPerStrike and not skillModList:Flag(nil, "Condition:WarcryMaxHit") then
+		ancestorHitsPerStrike = output.AncestralSpiritHits * output.AncestralCallUptimeRatio / 100
+	end
 	for _, pass in ipairs(passList) do
 		globalOutput, globalBreakdown = output, breakdown
 		local source = pass.source
@@ -3912,7 +4039,6 @@ function calcs.offence(env, actor, activeSkill)
 		end
 
 		output.FistOfWarDamageEffect = 1
-		output.AncestralCallDamageEffect = 1
 		output.AncestralEmpowermentDamageEffect = 1
 		output.AncestralEmpowermentCombinedDamageEffect = 1
 		if env.mode_combat then
@@ -3955,14 +4081,6 @@ function calcs.offence(env, actor, activeSkill)
 			else
 				output.FistOfWarDamageEffect = 1
 			end
-
-			globalOutput.AncestralCallCooldown = skillModList:Sum("BASE", cfg, "AncestralCallCooldown") or 0
-			-- If Ancestral Call & Active Skill is NOT a Vaal Skill & NOT used by mirage or other & NOT a Channel Skill
-			if globalOutput.AncestralCallCooldown ~= 0 and not activeSkill.skillTypes[SkillType.Vaal] and not activeSkill.skillTypes[SkillType.OtherThingUsesSkill] and not activeSkill.skillTypes[SkillType.Channel] then
-				calcAncestralBoost("Ancestral Call", ancestrallyBoostedMoreDamageMulti)
-			else
-				output.AncestralCallDamageEffect = 1
-			end
 		end
 
 		-- Calculate Empowered Attack Uptime
@@ -3997,7 +4115,11 @@ function calcs.offence(env, actor, activeSkill)
 			if activeSkill.skillModList:Flag(nil, "Condition:WarcryMaxHit") then
 				skillModList:NewMod("Damage", "INC", incExertedAttacks, "Empowered Attacks", ModFlag.Attack)
 			else
-				skillModList:NewMod("Damage", "INC", incExertedAttacks * globalOutput.ExertedAttackUptimeRatio / 100, "Uptime Scaled Empowered Attacks", ModFlag.Attack)
+				local avgInc = incExertedAttacks * globalOutput.ExertedAttackUptimeRatio / 100
+				skillModList:NewMod("Damage", "INC", avgInc, "Uptime Scaled Empowered Attacks", ModFlag.Attack)
+				if globalOutput.AncestralSpiritHits then
+					ancestorInc = incExertedAttacks - avgInc
+				end
 			end
 			globalOutput.ExertedAttackAvgDmg = calcLib.mod(skillModList, skillCfg, "EmpoweredIncrease")
 			globalOutput.ExertedAttackHitEffect = globalOutput.ExertedAttackAvgDmg * globalOutput.ExertedAttackUptimeRatio / 100
@@ -4034,7 +4156,15 @@ function calcs.offence(env, actor, activeSkill)
 				skillModList:NewMod("Damage", "INC", incBoostedAttacks, "Ancestrally Boosted Attacks", ModFlag.Attack)
 				skillModList:NewMod("AreaOfEffect", "INC", incAoEBoostedAttacks, "Ancestrally Boosted Attacks")
 			else
-				skillModList:NewMod("Damage", "INC", incBoostedAttacks * globalOutput.BoostedAttackUptimeRatio / 100, "Uptime Scaled Ancestrally Boosted Attacks", ModFlag.Attack)
+				local avgInc = incBoostedAttacks * globalOutput.BoostedAttackUptimeRatio / 100
+				skillModList:NewMod("Damage", "INC", avgInc, "Uptime Scaled Ancestrally Boosted Attacks", ModFlag.Attack)
+				-- Ancestors only copy boosted uses. Restore both increases averaged out of the player's hit.
+				if globalOutput.AncestralSpiritHits then
+					ancestorInc = ancestorInc + (incBoostedAttacks - avgInc)
+					if ancestorInc ~= 0 then
+						skillModList:NewMod("Damage", "INC", ancestorInc, "Boosted Strike", ModFlag.Attack, 0, { type = "Condition", var = "BoostedStrike" })
+					end
+				end
 				skillModList:NewMod("AreaOfEffect", "INC", incAoEBoostedAttacks * globalOutput.BoostedAttackUptimeRatio / 100, "Uptime Scaled Ancestrally Boosted AoE")
 			end
 			calcAreaOfEffect(skillModList, skillCfg, skillData, skillFlags, globalOutput, globalBreakdown)
@@ -4470,13 +4600,14 @@ function calcs.offence(env, actor, activeSkill)
 		-- Calculate hit damage for each damage type
 		local totalHitMin, totalHitMax, totalHitAvg = 0, 0, 0
 		local totalCritMin, totalCritMax, totalCritAvg = 0, 0, 0
+		local ancestorDamage, boostedDamage = 0, 0
 
 		for pass = 1, 2 do
 			-- Pass 1 is critical strike damage, pass 2 is non-critical strike
 			cfg.skillCond["CriticalStrike"] = (pass == 1)
 
 			for _, damageType in ipairs(dmgTypeList) do
-				local damageTypeHitMin, damageTypeHitMax, damageTypeHitAvg, damageTypeLuckyChance, damageTypeHitAvgLucky, damageTypeHitAvgNotLucky = 0, 0, 0, 0, 0
+				local damageTypeHitMin, damageTypeHitMax, damageTypeHitAvg = 0, 0, 0
 				if skillFlags.hit and canDeal[damageType] then
 					damageTypeHitMin, damageTypeHitMax = calcDamage(activeSkill, output, cfg, pass == 2 and breakdown and breakdown[damageType], damageType, 0)
 					if pass == 2 and breakdown and skillData.unscalableDamage then
@@ -4496,9 +4627,6 @@ function calcs.offence(env, actor, activeSkill)
 						if output.FistOfWarDamageEffect ~= 1 then
 							t_insert(breakdown[damageType], s_format("x %.2f ^8(fist of war effect modifier)", output.FistOfWarDamageEffect))
 						end
-						if output.AncestralCallDamageEffect ~= 1 then
-							t_insert(breakdown[damageType], s_format("x %.2f ^8(ancestral call effect modifier)", output.AncestralCallDamageEffect))
-						end
 						if output.AncestralEmpowermentDamageEffect ~= 1 then
 							t_insert(breakdown[damageType], s_format("x %.2f ^8(ancestral empowerment effect modifier)", output.AncestralEmpowermentDamageEffect))
 						end
@@ -4513,9 +4641,9 @@ function calcs.offence(env, actor, activeSkill)
 						end
 					end
 					if activeSkill.skillModList:Flag(nil, "Condition:WarcryMaxHit") then
-						output.allMult = output.ScaledDamageEffect * output.FistOfWarDamageEffect * output.AncestralCallDamageEffect * output.AncestralEmpowermentDamageEffect * output.AncestralEmpowermentCombinedDamageEffect * globalOutput.MaxOffensiveWarcryEffect
+						output.allMult = output.ScaledDamageEffect * output.FistOfWarDamageEffect * output.AncestralEmpowermentDamageEffect * output.AncestralEmpowermentCombinedDamageEffect * globalOutput.MaxOffensiveWarcryEffect
 					else
-						output.allMult = output.ScaledDamageEffect * output.FistOfWarDamageEffect * output.AncestralCallDamageEffect * output.AncestralEmpowermentDamageEffect * output.AncestralEmpowermentCombinedDamageEffect * globalOutput.OffensiveWarcryEffect
+						output.allMult = output.ScaledDamageEffect * output.FistOfWarDamageEffect * output.AncestralEmpowermentDamageEffect * output.AncestralEmpowermentCombinedDamageEffect * globalOutput.OffensiveWarcryEffect
 					end
 					local allMult = output.allMult
 					if pass == 1 then
@@ -4526,6 +4654,7 @@ function calcs.offence(env, actor, activeSkill)
 						damageTypeHitMin = damageTypeHitMin * allMult
 						damageTypeHitMax = damageTypeHitMax * allMult
 					end
+					local damageTypeLuckyChance
 					if skillModList:Flag(skillCfg, "LuckyHits")
 					or (pass == 2 and damageType == "Lightning" and skillModList:Flag(skillCfg, "LightningNoCritLucky"))
 					or (pass == 1 and skillModList:Flag(skillCfg, "CritLucky"))
@@ -4534,9 +4663,18 @@ function calcs.offence(env, actor, activeSkill)
 					else
 						damageTypeLuckyChance = m_min(skillModList:Sum("BASE", skillCfg, damageType.."LuckyHitsChance", "LuckyHitsChance"), 100) / 100
 					end
-					damageTypeHitAvgNotLucky = (damageTypeHitMin / 2 + damageTypeHitMax / 2)
-					damageTypeHitAvgLucky = (damageTypeHitMin / 3 + 2 * damageTypeHitMax / 3)
-					damageTypeHitAvg = damageTypeHitAvgNotLucky * (1 - damageTypeLuckyChance) + damageTypeHitAvgLucky * damageTypeLuckyChance
+					damageTypeHitAvg = averageHitRoll(damageTypeHitMin, damageTypeHitMax, damageTypeLuckyChance)
+
+					local ancestorHit, boostedHit
+					if globalOutput.AncestralSpiritHits then
+						if ancestorInc ~= 0 then
+							cfg.skillCond["BoostedStrike"] = true
+							local min, max = calcDamage(activeSkill, output, cfg, nil, damageType, 0)
+							cfg.skillCond["BoostedStrike"] = nil
+							boostedHit = averageHitRoll(min * allMult, max * allMult, damageTypeLuckyChance)
+						end
+						ancestorHit = (boostedHit or damageTypeHitAvg) * 0.5
+					end
 
 					-- Store pre-resist/armour/penetration hit damage for ailment calculations
 					if pass == 1 then
@@ -4551,9 +4689,10 @@ function calcs.offence(env, actor, activeSkill)
 						output[damageType.."StoredHitMax"] = damageTypeHitMax
 					end
 
-					if (damageTypeHitMin ~= 0 or damageTypeHitMax ~= 0) and env.mode_effective then
+					if (damageTypeHitMin ~= 0 or damageTypeHitMax ~= 0 or (ancestorHit or 0) ~= 0) and env.mode_effective then
 						-- Apply enemy resistances and damage taken modifiers
 						local resist = 0
+						local ancestorResist, boostedResist
 						local pen = 0
 						local minPen = 0
 						local sourceRes = damageType
@@ -4573,7 +4712,6 @@ function calcs.offence(env, actor, activeSkill)
 							local chanceIgnoreEnemyArmour = m_min(skillModList:Sum("BASE", cfg, "ChanceToIgnoreEnemyArmour") / 100, 1)
 							local ignoreEnemyArmour = skillModList:Flag(cfg, "IgnoreEnemyArmour") and enemyArmour or calcLib.val(enemyDB, "IgnoreArmour") -- check for mods that ignore Armour
 							if ignoreEnemyArmour and (enemyArmour > 0) then enemyArmour = m_max(enemyArmour - ignoreEnemyArmour, 0) end -- subtract ignored value up to zero, if Armour is still positive (to allow future support of negative Armour)
-							local armourReduction = calcs.armourReductionF(enemyArmour, damageTypeHitAvg * skillModList:More(cfg, "CalcArmourAsThoughDealing"))
 							local ChanceToIgnoreEnemyPhysicalDamageReduction = m_min(skillModList:Sum("BASE", cfg, "ChanceToIgnoreEnemyPhysicalDamageReduction"), 100)
 							if ChanceToIgnoreEnemyPhysicalDamageReduction > 0 and ChanceToIgnoreEnemyPhysicalDamageReduction < 100 then
 								if env.configInput.ChanceToIgnoreEnemyPhysicalDamageReductionMode == "MAX" then
@@ -4585,8 +4723,16 @@ function calcs.offence(env, actor, activeSkill)
 							if skillModList:Flag(cfg, "IgnoreEnemyPhysicalDamageReduction") or ChanceToIgnoreEnemyPhysicalDamageReduction >= 100 then
 								resist = 0
 							else
-								resist = m_min(m_max(-data.misc.NegArmourDmgBonusCap, enemyDB:Sum("BASE", nil, "PhysicalDamageReduction") + skillModList:Sum("BASE", cfg, "EnemyPhysicalDamageReduction") + armourReduction * (1 - chanceIgnoreEnemyArmour)), data.misc.EnemyPhysicalDamageReductionCap)
-								resist = resist > 0 and resist * (1 - (skillModList:Sum("BASE", nil, "PartialIgnoreEnemyPhysicalDamageReduction") / 100 + ChanceToIgnoreEnemyPhysicalDamageReduction / 100)) or resist
+								local armourHitMod = skillModList:More(cfg, "CalcArmourAsThoughDealing")
+								local baseReduction = enemyDB:Sum("BASE", nil, "PhysicalDamageReduction") + skillModList:Sum("BASE", cfg, "EnemyPhysicalDamageReduction")
+								local ignoreReduction = (skillModList:Sum("BASE", nil, "PartialIgnoreEnemyPhysicalDamageReduction") + ChanceToIgnoreEnemyPhysicalDamageReduction) / 100
+								resist = physicalHitReduction(enemyArmour, damageTypeHitAvg * armourHitMod, 1 - chanceIgnoreEnemyArmour, baseReduction, ignoreReduction)
+								if ancestorHit and enemyArmour ~= 0 then
+									ancestorResist = physicalHitReduction(enemyArmour, ancestorHit * armourHitMod, 1 - chanceIgnoreEnemyArmour, baseReduction, ignoreReduction)
+									if boostedHit then
+										boostedResist = physicalHitReduction(enemyArmour, boostedHit * armourHitMod, 1 - chanceIgnoreEnemyArmour, baseReduction, ignoreReduction)
+									end
+								end
 							end
 						else
 							resist = calcResistForType(damageType, cfg)
@@ -4643,7 +4789,8 @@ function calcs.offence(env, actor, activeSkill)
 						if skillFlags.trap or skillFlags.mine then
 							takenInc = takenInc + enemyDB:Sum("INC", nil, "TrapMineDamageTaken")
 						end
-						local effMult = (1 + takenInc / 100) * takenMore
+						local takenMult = (1 + takenInc / 100) * takenMore
+						local effMult = takenMult
 						local useRes = useThisResist(cfg,damageType)
 						local effectiveResist = resist
 						local cannotElePenIgnore = isElemental[damageType] and skillModList:Flag(cfg, "CannotElePenIgnore")
@@ -4657,7 +4804,21 @@ function calcs.offence(env, actor, activeSkill)
 							else
 								effectiveResist = normalHitResist
 							end
-							effMult = effMult * (1 - effectiveResist / 100)
+							effMult = takenMult * (1 - effectiveResist / 100)
+						end
+						if ancestorHit then
+							-- Only physical armour depends on the size of the individual hit.
+							if usesResistance and ancestorResist then
+								ancestorHit = ancestorHit * takenMult * (1 - ancestorResist / 100)
+								if boostedHit then
+									boostedHit = boostedHit * takenMult * (1 - boostedResist / 100)
+								end
+							else
+								ancestorHit = ancestorHit * effMult
+								if boostedHit then
+									boostedHit = boostedHit * effMult
+								end
+							end
 						end
 						damageTypeHitMin = damageTypeHitMin * effMult
 						damageTypeHitMax = damageTypeHitMax * effMult
@@ -4670,6 +4831,13 @@ function calcs.offence(env, actor, activeSkill)
 						elseif pass == 2 and breakdown and (effMult ~= 1 or (resist - pen) < minPen or sourceRes ~= damageType or invertChance > 0) then
 							t_insert(breakdown[damageType], s_format("x %.3f ^8(effective DPS modifier)", effMult))
 							breakdown[damageType.."EffMult"] = breakdown.effMult(damageType, breakdownResist, pen, takenInc, effMult, takenMore, sourceRes, usesResistance, invertChance, minPen, effectiveResist, normalHitResist, invertedHitResist)
+						end
+					end
+					if ancestorHit then
+						local weight = pass == 1 and output.CritChance / 100 or 1 - output.CritChance / 100
+						ancestorDamage = ancestorDamage + weight * ancestorHit
+						if boostedHit then
+							boostedDamage = boostedDamage + weight * boostedHit
 						end
 					end
 					if pass == 2 and breakdown then
@@ -4923,11 +5091,14 @@ function calcs.offence(env, actor, activeSkill)
 			end
 		end
 		output.AverageDamage = output.AverageHit * output.HitChance / 100
-		globalOutput.AverageBurstHits = output.AverageBurstHits or 1
-		local repeatPenalty = skillModList:Flag(nil, "HasSeals") and skillModList:Flag(nil, "DamageSeal") and not skillModList:Flag(nil, "NoRepeatBonuses") and calcLib.mod(skillModList, skillCfg, "SealRepeatPenalty") or 1
-		globalOutput.AverageBurstDamage = output.AverageDamage + output.AverageDamage * (globalOutput.AverageBurstHits - 1) * repeatPenalty or 0
-		globalOutput.ShowBurst = globalOutput.AverageBurstHits > 1
-		output.TotalDPS = output.AverageDamage * (globalOutput.HitSpeed or globalOutput.Speed) * output.DpsMultiplier * quantityMultiplier
+		local damagePerStrike = output.AverageDamage
+		if ancestorHitsPerStrike then
+			output.AncestralSpiritDamage = ancestorDamage * output.HitChance / 100
+			output.BoostedStrikeDamage = ancestorInc ~= 0 and boostedDamage * output.HitChance / 100 or output.AverageDamage
+			-- A boosted hit can still deal damage when the player's averaged roll rounds to zero.
+			damagePerStrike = damagePerStrike + output.AncestralSpiritDamage * ancestorHitsPerStrike
+		end
+		output.TotalDPS = damagePerStrike * (globalOutput.HitSpeed or globalOutput.Speed) * output.DpsMultiplier * quantityMultiplier
 		if breakdown then
 			if output.CritEffect ~= 1 and not skillFlags.fakeHit then
 				breakdown.AverageHit = { }
@@ -4950,27 +5121,6 @@ function calcs.offence(env, actor, activeSkill)
 				t_insert(breakdown.AverageDamage, s_format("= %.1f", output.AverageDamage))
 			end
 		end
-		if globalBreakdown and globalOutput.AverageBurstDamage > 0 then
-			globalBreakdown.AverageBurstDamage = { }
-			t_insert(globalBreakdown.AverageBurstDamage, s_format("%.1f ^8(average hit)", output.AverageHit))
-			if output.HitChance < 100 then
-				t_insert(globalBreakdown.AverageBurstDamage, s_format("x %.2f ^8(chance to hit)", output.HitChance / 100))
-			end
-			if repeatPenalty < 1 then
-				t_insert(globalBreakdown.AverageBurstDamage, s_format("x %.2f ^8(number of repeats)", globalOutput.AverageBurstHits - 1))
-				t_insert(globalBreakdown.AverageBurstDamage, s_format("x %.2f ^8(repeat penalty)", repeatPenalty))
-				t_insert(globalBreakdown.AverageBurstDamage, s_format("= %.1f ^8(repeat damage total)", globalOutput.AverageBurstDamage - output.AverageDamage))
-				t_insert(globalBreakdown.AverageBurstDamage, "")
-				t_insert(globalBreakdown.AverageBurstDamage, s_format("+ %.1f ^8(first hit)", output.AverageHit))
-				if output.HitChance < 100 then
-					t_insert(globalBreakdown.AverageBurstDamage, s_format("x %.2f ^8(chance to hit)", output.HitChance / 100))
-				end
-			else
-				t_insert(globalBreakdown.AverageBurstDamage, s_format("x %.2f ^8(number of hits)", globalOutput.AverageBurstHits))
-			end
-			t_insert(globalBreakdown.AverageBurstDamage, s_format("= %.1f ^8(total burst damage)", globalOutput.AverageBurstDamage))
-		end
-
 
 		-- Calculate PvP values
 
@@ -5085,6 +5235,58 @@ function calcs.offence(env, actor, activeSkill)
 		combineStat("AftershockChance", "AVERAGE")
 		combineStat("AftershockEffect", "AVERAGE")
 		combineStat("TotalDPS", "DPS")
+		if output.AncestralSpiritHits then
+			combineStat("AncestralSpiritDamage", "DPS")
+			combineStat("BoostedStrikeDamage", "DPS")
+			local totalAncestorDamage = output.AncestralSpiritDamage * output.AncestralSpiritHits
+			local extraDamage = output.AverageDamage > 0 and totalAncestorDamage / output.AverageDamage or 0
+			-- Max impact counts both Ancestors on a boosted hit, regardless of channel coverage.
+			local maxAncestorDamage = output.AncestralSpiritDamage * output.AncestralSpiritCount
+			local maxExtraDamage = output.BoostedStrikeDamage > 0 and maxAncestorDamage / output.BoostedStrikeDamage or 0
+			local uptime = output.AncestralCallUptimeRatio / 100
+			output.AvgAncestralCallDamage = extraDamage
+			output.AvgAncestralCallDamageEffect = 1 + extraDamage * uptime
+			output.MaxAncestralCallDamageEffect = 1 + maxExtraDamage
+			output.TheoreticalOffensiveWarcryEffect = output.TheoreticalOffensiveWarcryEffect * output.AvgAncestralCallDamageEffect
+			output.TheoreticalMaxOffensiveWarcryEffect = output.TheoreticalMaxOffensiveWarcryEffect * output.MaxAncestralCallDamageEffect
+			if breakdown then
+				local damageBreakdown = breakdown.AvgAncestralCallDamage
+				t_insert(damageBreakdown, "Average Ancestor damage:")
+				t_insert(damageBreakdown, s_format("%.2f ^8(per Ancestor after mitigation and hit chance)", output.AncestralSpiritDamage))
+				t_insert(damageBreakdown, s_format("x %d ^8(Ancestors hitting the target)", output.AncestralSpiritCount))
+				if output.AncestralSpiritHits < output.AncestralSpiritCount then
+					t_insert(damageBreakdown, s_format("x %.2f%% ^8(fraction of the channel copied)", 100 * output.AncestralSpiritHits / output.AncestralSpiritCount))
+				end
+				t_insert(damageBreakdown, s_format("= %.2f ^8(Ancestor damage per player hit)", totalAncestorDamage))
+				if output.AverageDamage > 0 then
+					t_insert(damageBreakdown, s_format("/ %.2f ^8(your average damage)", output.AverageDamage))
+					t_insert(damageBreakdown, s_format("= %.2f ^8(average damage effect)", extraDamage))
+				end
+				t_insert(damageBreakdown, "")
+				t_insert(damageBreakdown, "Assumes both Ancestors hit this target for 50% damage each.")
+				t_insert(damageBreakdown, "Ailments and other on-hit effects only use your hits.")
+				if output.AverageDamage > 0 then
+					breakdown.AvgAncestralCallDamageEffect = {
+						s_format("%.2f ^8(Ancestor damage relative to your average damage)", extraDamage),
+						s_format("x %.2f%% ^8(boost uptime)", output.AncestralCallUptimeRatio),
+						"+ 1 ^8(your hit)",
+						s_format("= %.2f ^8(effective impact)", output.AvgAncestralCallDamageEffect),
+					}
+				end
+				local maxImpact = { }
+				breakdown.MaxAncestralCallDamageEffect = maxImpact
+				if output.BoostedStrikeDamage > 0 then
+					t_insert(maxImpact, s_format("%.2f ^8(damage per Ancestor)", output.AncestralSpiritDamage))
+					t_insert(maxImpact, s_format("x %d ^8(Ancestors)", output.AncestralSpiritCount))
+					t_insert(maxImpact, s_format("= %.2f ^8(total Ancestor damage)", maxAncestorDamage))
+					t_insert(maxImpact, s_format("/ %.2f ^8(your boosted hit)", output.BoostedStrikeDamage))
+				else
+					t_insert(maxImpact, "0 ^8(no damage from your hit)")
+				end
+				t_insert(maxImpact, "+ 1 ^8(your hit)")
+				t_insert(maxImpact, s_format("= %.2f ^8(maximum impact)", output.MaxAncestralCallDamageEffect))
+			end
+		end
 		combineStat("PvpTotalDPS", "DPS")
 		combineStat("LifeOnHit", "DPS")
 		combineStat("LifeOnHitRate", "DPS")
@@ -5189,9 +5391,43 @@ function calcs.offence(env, actor, activeSkill)
 			end
 		end
 	end
+
+	output.AverageBurstHits = skillData.averageBurstHits or (output.Repeats > 1 and output.Repeats) or output.AverageBurstHits or 1
+	output.ShowBurst = output.AverageBurstHits > 1
+	local repeatPenalty = skillModList:Flag(nil, "HasSeals") and skillModList:Flag(nil, "DamageSeal") and not skillModList:Flag(nil, "NoRepeatBonuses") and calcLib.mod(skillModList, skillCfg, "SealRepeatPenalty") or 1
+	-- The strike rate already counts the sequence for DPS. Include the Ancestors in each burst hit after combining hands.
+	local ancestorDamagePerStrike = ancestorHitsPerStrike and output.AncestralSpiritDamage * ancestorHitsPerStrike
+	local boostedBurst = ancestorHitsPerStrike and strikesPerUse > 1
+	local burstHitDamage = output.AverageDamage + (boostedBurst and ancestorDamagePerStrike or 0)
+	local repeatDamage = burstHitDamage * (output.AverageBurstHits - 1) * repeatPenalty
+	output.AverageBurstDamage = burstHitDamage + repeatDamage
+	if breakdown and output.ShowBurst then
+		local burst = { }
+		if boostedBurst then
+			t_insert(burst, s_format("%.2f ^8(player damage per strike)", output.AverageDamage))
+			t_insert(burst, s_format("+ %.2f ^8(%.2f per Ancestor x %.2f Ancestor hits per strike)", ancestorDamagePerStrike, output.AncestralSpiritDamage, ancestorHitsPerStrike))
+			t_insert(burst, s_format("= %.2f ^8(combined damage per strike)", burstHitDamage))
+		else
+			t_insert(burst, s_format("%.1f ^8(average damage)", output.AverageDamage))
+		end
+		if repeatPenalty ~= 1 then
+			t_insert(burst, s_format("x %.2f ^8(number of repeats)", output.AverageBurstHits - 1))
+			t_insert(burst, s_format("x %.2f ^8(repeat penalty)", repeatPenalty))
+			t_insert(burst, s_format("= %.1f ^8(repeat damage total)", repeatDamage))
+			t_insert(burst, "")
+			t_insert(burst, s_format("+ %.1f ^8(first hit)", burstHitDamage))
+		elseif boostedBurst then
+			t_insert(burst, s_format("x %g ^8(strikes per skill use)", strikesPerUse))
+		else
+			t_insert(burst, s_format("x %.2f ^8(number of hits)", output.AverageBurstHits))
+		end
+		t_insert(burst, s_format("= %.1f ^8(total burst damage)", output.AverageBurstDamage))
+		breakdown.AverageBurstDamage = burst
+	end
+
 	if env.mode == "CALCS" then
 		if skillData.showAverage then
-			output.DisplayDamage = formatNumSep(s_format("%.1f", output.AverageDamage)) .. " average damage"
+			output.DisplayDamage = formatNumSep(s_format("%.1f", output.AverageDamage)) .. (output.AncestralSpiritHits and " player average damage" or " average damage")
 		else
 			output.DisplayDamage = formatNumSep(s_format("%.1f", output.TotalDPS)) .. " DPS"
 		end
@@ -5223,6 +5459,10 @@ function calcs.offence(env, actor, activeSkill)
 		end
 		if quantityMultiplier > 1 then
 			t_insert(breakdown.TotalDPS, s_format("x %g ^8(quantity multiplier for this skill)", quantityMultiplier))
+		end
+		if ancestorDamagePerStrike then
+			t_insert(breakdown.TotalDPS, 2, s_format("+ %.2f ^8(Ancestor damage per strike)", ancestorDamagePerStrike))
+			t_insert(breakdown.TotalDPS, 3, s_format("= %.2f ^8(combined damage per strike)", output.AverageDamage + ancestorDamagePerStrike))
 		end
 		t_insert(breakdown.TotalDPS, s_format("= %.1f", output.TotalDPS))
 		if skillFlags.isPvP then
@@ -6795,7 +7035,11 @@ function calcs.offence(env, actor, activeSkill)
 	-- Calculate combined DPS estimate, including DoTs
 	local baseDPS = output[(skillData.showAverage and "AverageDamage") or "TotalDPS"]
 	output.CombinedDPS = baseDPS
-	output.CombinedAvg = baseDPS
+	-- Keep the individual ailment totals based on the player's hit. TotalDPS already includes Ancestors.
+	if skillData.showAverage and ancestorDamagePerStrike then
+		output.CombinedDPS = baseDPS + ancestorDamagePerStrike
+	end
+	output.CombinedAvg = output.CombinedDPS
 	if skillFlags.dot then
 		output.WithDotDPS = baseDPS + (output.TotalDot or 0)
 	end

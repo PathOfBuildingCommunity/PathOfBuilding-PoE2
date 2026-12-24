@@ -692,6 +692,10 @@ function calcs.buildOutput(build, mode)
 			end
 		end
 		for _, activeSkill in pairs(env.player.activeSkillList) do
+			-- Sustained Ancestor strikes read channel time directly, without a Multiplier tag.
+			if activeSkill.skillData.sustainTimeMultiplier and not env.multipliersUsed.ChannellingTime then
+				env.multipliersUsed.ChannellingTime = { }
+			end
 			for _, mod in ipairs(activeSkill.baseSkillModList) do
 				addModTags(env.player, mod)
 			end
