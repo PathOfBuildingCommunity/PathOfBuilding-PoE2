@@ -73,6 +73,7 @@ return function(mod, flag)
 #emit
 
 #monster Metadata/Monsters/Companions/SquirePlayerSummoned Squire
+#mod mod("LifeRegenPercent", "BASE", 20)
 #emit
 
 #monster Metadata/Monsters/SummonedChayulaClone ChayulaClone

@@ -788,8 +788,6 @@ minions["Squire"] = {
 		-- max_talisman_degen_stacks [max_talisman_degen_stacks = 20]
 		-- max_frost_nova_stacks [max_frost_nova_stacks = 20]
 		-- max_rampage_stacks [max_rampage_stacks = 1000]
-		-- damage_+%_per_10_rampage_stacks [damage_+%_per_10_rampage_stacks = 2]
-		-- movement_velocity_+%_per_10_rampage_stacks [movement_velocity_+%_per_10_rampage_stacks = 1]
 		-- pvp_shield_damage_+%_final [pvp_shield_damage_+%_final = -15]
 		-- melee_variation [melee_variation = 1]
 		-- base_total_number_of_sigils_allowed [base_total_number_of_sigils_allowed = 3]
@@ -835,6 +833,7 @@ minions["Squire"] = {
 		-- unarmed_off_hand_weapon_type [unarmed_off_hand_weapon_type = 31]
 		-- base_mana_does_not_exist [base_mana_does_not_exist = 1]
 		mod("Cost", "MORE", -100, 0, 0), -- no_cost [no_cost = 1]
+		mod("LifeRegenPercent", "BASE", 20),
 	},
 }
 
@@ -881,8 +880,6 @@ minions["ChayulaClone"] = {
 		-- max_talisman_degen_stacks [max_talisman_degen_stacks = 20]
 		-- max_frost_nova_stacks [max_frost_nova_stacks = 20]
 		-- max_rampage_stacks [max_rampage_stacks = 1000]
-		-- damage_+%_per_10_rampage_stacks [damage_+%_per_10_rampage_stacks = 2]
-		-- movement_velocity_+%_per_10_rampage_stacks [movement_velocity_+%_per_10_rampage_stacks = 1]
 		-- pvp_shield_damage_+%_final [pvp_shield_damage_+%_final = -15]
 		-- melee_variation [melee_variation = 1]
 		-- base_total_number_of_sigils_allowed [base_total_number_of_sigils_allowed = 3]
@@ -959,7 +956,6 @@ minions["DemonMagus"] = {
 	skillList = {
 	},
 	modList = {
-		-- DemonMagusActionDistance [spell_maximum_action_distance_+% = -50]
 		-- set_item_drop_slots [set_item_drop_slots = 0]
 		-- set_action_attack_or_cast_time_uses_animation_length [set_action_attack_or_cast_time_uses_animation_length = 0]
 		-- mana_regeneration_rate_per_minute_% [mana_regeneration_rate_per_minute_% = 120]
@@ -974,8 +970,6 @@ minions["DemonMagus"] = {
 		-- max_talisman_degen_stacks [max_talisman_degen_stacks = 20]
 		-- max_frost_nova_stacks [max_frost_nova_stacks = 20]
 		-- max_rampage_stacks [max_rampage_stacks = 1000]
-		-- damage_+%_per_10_rampage_stacks [damage_+%_per_10_rampage_stacks = 2]
-		-- movement_velocity_+%_per_10_rampage_stacks [movement_velocity_+%_per_10_rampage_stacks = 1]
 		-- pvp_shield_damage_+%_final [pvp_shield_damage_+%_final = -15]
 		-- melee_variation [melee_variation = 1]
 		-- base_total_number_of_sigils_allowed [base_total_number_of_sigils_allowed = 3]
@@ -1013,6 +1007,8 @@ minions["DemonMagus"] = {
 		-- global_item_attribute_requirements_+% [global_item_attribute_requirements_+% = -100]
 		-- uses_owners_skill_gems [uses_owners_skill_gems = 1]
 		-- base_is_floating [base_is_floating = 1]
+		-- set_cannot_perform_skills_while_moving [set_cannot_perform_skills_while_moving = 0]
+		mod("MovementSpeedPenalty", "INC", -20, 0, 0), -- movement_speed_penalty_+%_while_performing_action [movement_speed_penalty_+%_while_performing_action = -20]
 	},
 }
 
