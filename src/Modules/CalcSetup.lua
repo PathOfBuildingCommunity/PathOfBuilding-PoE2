@@ -1069,11 +1069,13 @@ function calcs.initEnv(build, mode, override, specEnv)
 		end
 	end
 
-	local allocatedNotableCount = env.spec.allocatedNotableCount
-	local allocatedSmithBodyArmourNodeCount = env.spec.allocatedSmithBodyArmourNodeCount
-	local allocatedMasteryCount = env.spec.allocatedMasteryCount
-	local allocatedMasteryTypeCount = env.spec.allocatedMasteryTypeCount
-	local allocatedMasteryTypes = copyTable(env.spec.allocatedMasteryTypes)
+	-- Accelerated Full DPS passes keep env.allocNodes and must use the same adjusted counts.
+	local counts = accelerate.nodeAlloc and env.nodeCounts or env.spec
+	local allocatedNotableCount = counts.allocatedNotableCount
+	local allocatedSmithBodyArmourNodeCount = counts.allocatedSmithBodyArmourNodeCount
+	local allocatedMasteryCount = counts.allocatedMasteryCount
+	local allocatedMasteryTypeCount = counts.allocatedMasteryTypeCount
+	local allocatedMasteryTypes = counts.allocatedMasteryTypes
 
 	-- Resolve the weapon set from the selected skill. Groups assigned to both sets
 	-- intentionally follow the set currently selected on the Items tab.
@@ -1101,6 +1103,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 		-- Build list of passive nodes
 		local nodes
 		if override.addNodes or override.removeNodes then
+			allocatedMasteryTypes = copyTable(allocatedMasteryTypes)
 			nodes = { }
 			if override.addNodes then
 				for node in pairs(override.addNodes) do
@@ -1148,7 +1151,15 @@ function calcs.initEnv(build, mode, override, specEnv)
 					end
 				end
 			end
+			env.nodeCounts = {
+				allocatedNotableCount = allocatedNotableCount,
+				allocatedSmithBodyArmourNodeCount = allocatedSmithBodyArmourNodeCount,
+				allocatedMasteryCount = allocatedMasteryCount,
+				allocatedMasteryTypeCount = allocatedMasteryTypeCount,
+				allocatedMasteryTypes = allocatedMasteryTypes,
+			}
 		else
+			env.nodeCounts = nil
 			nodes = copyTable(env.spec.allocNodes, true)
 		end
 		env.allocNodes = nodes
