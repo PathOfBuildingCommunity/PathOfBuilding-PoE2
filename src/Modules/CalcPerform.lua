@@ -590,6 +590,9 @@ local function doActorAttribsConditions(env, actor)
 			if actor.mainSkill.skillTypes[SkillType.Vaal] then
 				condList["UsedVaalSkillRecently"] = true
 			end
+			if actor.mainSkill.skillTypes[SkillType.CanGainGlory] then
+				condList["UsedGlorySkillInPast20Sec"] = true
+			end
 			if actor.mainSkill.skillTypes[SkillType.Channel] then
 				condList["Channelling"] = true
 			end
@@ -869,6 +872,12 @@ local function doActorMisc(env, actor)
 		if modDB:Flag(nil, "ChaoticMight") then
 			local effect = m_floor(30 * (1 + modDB:Sum("INC", nil, "BuffEffectOnSelf") / 100))
 			modDB:NewMod("PhysicalDamageGainAsChaos", "BASE", effect, "Chaotic Might")
+		end
+		if modDB:Flag(nil, "Bloodwell") then
+			local maxCharges = env.itemModDB.multipliers["ManaFlask2MaxCharges"] or 0
+			local charges = m_min(env.modDB:Override(nil, "BloodwellChargesConsumed") or maxCharges, maxCharges)
+			local effectMod = 1 + modDB:Sum("INC", nil, "BuffEffectOnSelf") / 100
+			modDB:NewMod("DamageGainAsPhysical", "BASE", m_floor(charges * data.gameConstants["BloodwellMagnitudePerChargesMultiplier"] * effectMod), "Bloodwell")
 		end
 		if modDB:Flag(nil, "Adrenaline") then
 			local effectMod = 1 + modDB:Sum("INC", nil, "BuffEffectOnSelf") / 100
@@ -1481,11 +1490,11 @@ function calcs.perform(env, skipEHP)
 		for _, v in ipairs(conditions) do
 			local conditionName = string.format("Condition:%s", v.condition)
 			if v.applyToEnemy then
-				enemyDB:NewMod(v.condition, "FLAG", true)
-				enemyDB:NewMod(conditionName, "FLAG", true)
+				enemyDB:NewMod(v.condition, "FLAG", true, "Abyssal Wasting")
+				enemyDB:NewMod(conditionName, "FLAG", true, "Abyssal Wasting")
 			else
-				modDB:NewMod(v.condition, "FLAG", true)
-				modDB:NewMod(conditionName, "FLAG", true)
+				modDB:NewMod(v.condition, "FLAG", true, "Abyssal Wasting")
+				modDB:NewMod(conditionName, "FLAG", true, "Abyssal Wasting")
 			end
 		end
 	end
@@ -1937,13 +1946,17 @@ function calcs.perform(env, skipEHP)
 		for _, item in ipairs(orderedFlasks) do
 			flaskBuffsPerBase[item.baseName] = flaskBuffsPerBase[item.baseName] or {}
 			flaskBuffsPerBaseNonPlayer[item.baseName] = flaskBuffsPerBaseNonPlayer[item.baseName] or {}
-			flaskConditions["UsingFlask"] = true
-			flaskConditions["Using"..item.baseName:gsub("%s+", "")] = true
+			-- Mana flasks without recovery can be used, but never have an active flask effect
+			local hasFlaskEffect = item.flaskData.manaTotal ~= 0
+			if hasFlaskEffect then
+				flaskConditions["UsingFlask"] = true
+				flaskConditions["Using"..item.baseName:gsub("%s+", "")] = true
+			end
 			if item.base.flask.life and not modDB:Flag(nil, "CannotRecoverLifeOutsideLeech") then
 				flaskConditions["UsingLifeFlask"] = true
 			end
 			if item.base.flask.mana then
-				flaskConditions["UsingManaFlask"] = true
+				flaskConditions[hasFlaskEffect and "UsingManaFlask" or "UsedManaFlaskInPast8Sec"] = true
 			end
 			if not onlyRecovery and not modDB:Flag(nil, "FlasksDoNotApplyToPlayer") then
 				if item.base.flask.life and not modDB:Flag(nil, "CannotRecoverLifeOutsideLeech") then

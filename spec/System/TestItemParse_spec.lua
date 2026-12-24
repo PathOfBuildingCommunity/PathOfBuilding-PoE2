@@ -73,6 +73,20 @@ describe("TestItemParse", function()
 		assertThornsPercentOfLife("Gain Physical Thorns damage equal to 10% of maximum Life", 10, 10)
 	end)
 
+	it("resolves item-granted skills that share a name with a support gem", function()
+		local function assertGrant(name, id)
+			local item = new("Item"):Item(raw("Grants Skill: Level 18 " .. name))
+			assert.are.equal(1, #item.grantedSkills, name)
+			assert.are.equal(id, item.grantedSkills[1].skillId, name)
+		end
+		for id, effect in pairs(data.skills) do
+			if effect.fromItem and not effect.support and data.gemForBaseName[effect.name:lower() .. " support"] then
+				assertGrant(effect.name, id)
+			end
+		end
+		assertGrant("Bone Shrapnel", "TriggeredBoneShrapnelOnPinPlayer")
+	end)
+
 	it("grants the skill gem over supports and unique triggered skills of the same name", function()
 		local function grantedSkillIds(item)
 			local ids = { }

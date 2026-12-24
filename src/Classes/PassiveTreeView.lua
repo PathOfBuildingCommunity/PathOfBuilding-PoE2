@@ -922,7 +922,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 		for _, connection in ipairs(hoverNode.connections) do
 			-- draw connections by hand
 			local node2 = spec.nodes[connection.id]
-			if connection.orbit ~= 0 and tree.orbitRadii[math.abs(connection.orbit) + 1] then
+			if node2 ~= nil and connection.orbit ~= 0 and tree.orbitRadii[math.abs(connection.orbit) + 1] then
 				local r =  tree.orbitRadii[math.abs(connection.orbit) + 1] * tree.scaleImage
 
 				local dx, dy = node2.x - node1.x, node2.y - node1.y
@@ -2100,6 +2100,12 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 	if node.isOnlyWeaponSet and build.spec.allocMode == 0 then
 		tooltip:AddSeparator(14)
 		tooltip:AddLine(14, "^1This node can only be allocated to a weapon set, but you are not in weapon set allocation mode.")
+	end
+
+	-- add isQuestFlagNode warning message
+	if node.isQuestFlagNode then
+		tooltip:AddSeparator(14)
+		tooltip:AddLine(14, "^1This node is a quest flag node and may have special allocation requirements in game.")
 	end
 
 	-- Pathing distance

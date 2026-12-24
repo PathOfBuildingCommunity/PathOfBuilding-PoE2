@@ -2834,9 +2834,9 @@ function ItemsTabClass:IsItemValidForSlot(item, slotName, itemSet, flagState)
 		end
 	elseif item.type == "Flask" and slotType == "Flask" then
 		local flaskType = item.base.subType
-		if (flaskType == "Life" and slotId == "1") or (flaskType == "Mana" and slotId == "2") then
+		if (flaskType == "Life" and slotName:match("Flask 1")) or (flaskType == "Mana" and slotName:match("Flask 2")) then
 			return true
-		elseif (flaskType == "Life" and slotId == "2") or (flaskType == "Mana" and slotId == "1") then
+		elseif (flaskType == "Life" and slotName:match("Flask 2")) or (flaskType == "Mana" and slotName:match("Flask 1")) then
 			local belt = self.items[itemSet.Belt.selItemId]
 			return belt and belt.baseModList:Flag(nil, "LifeManaFlaskAnySlot")
 		end
@@ -2974,6 +2974,9 @@ function ItemsTabClass:CraftItem()
 				end
 				item.itemSocketCount = #item.sockets
 			end
+		end
+		if base.base.jewelSocketLimit then
+			item.jewelSocketCount = base.base.jewelSocketLimit
 		end
 		local raritySel = controls.rarity.selIndex
 		if base.base.flask

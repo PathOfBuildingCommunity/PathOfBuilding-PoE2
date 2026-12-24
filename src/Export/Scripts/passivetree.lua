@@ -479,7 +479,7 @@ local tree = {
 		["skillsPerOrbit"]= {},
 		["orbitAnglesByOrbit"] = {},
 		["orbitRadii"]= {
-			0, 82, 162, 335, 493, 662, 846, 251, 1080, 1322
+			0, 82, 164, 334, 488, 657, 839, 250, 1076, 1320
 		},
 	},
 	["nodeOverlay"] = {
@@ -792,6 +792,8 @@ for i, group in ipairs(psg.groups) do
 			if dat("passiveskillqueststaticrewards"):GetRow("PassiveSkill", passiveRow) then
 				node["isQuestReward"] = true
 				frameArt = dat("passiveskilltreenodeframeart"):GetRow("Id", passiveRow.VariantType and "BonusMultiChoice" or "Bonus")
+			elseif passiveRow.QuestFlag ~= nil then
+				node["isQuestFlagNode"] = true
 			end
 
 			-- enable custom frameArt by node

@@ -142,6 +142,57 @@ describe("ImportTab", function()
 		assert.True(importedSpec.nodes[templarStartPassive.id].connectedToStart)
 	end)
 
+	it("skips jewels in sockets missing from the passive tree", function()
+		local spec = build.spec
+		local socketNodeId = spec.tree.jewelSlots[1]
+		assert.is_not_nil(socketNodeId)
+
+		build.importTab:ImportPassiveTreeAndJewels({
+			name = "Unknown Jewel Socket Import Test",
+			class = "Witch2",
+			league = "Test",
+			level = 90,
+			jewels = {
+				{
+					id = "unknown-jewel-socket-test",
+					frameType = 1,
+					name = "",
+					typeLine = "Ruby",
+					inventoryId = "PassiveJewels",
+					x = #spec.tree.jewelSlots,
+					ilvl = 84,
+					properties = { },
+					explicitMods = { "+10% to Fire Resistance" },
+				},
+				{
+					id = "known-jewel-socket-test",
+					frameType = 1,
+					name = "",
+					typeLine = "Ruby",
+					inventoryId = "PassiveJewels",
+					x = 0,
+					ilvl = 84,
+					properties = { },
+					explicitMods = { "+10% to Fire Resistance" },
+				},
+			},
+			passives = {
+				hashes = { },
+				specialisations = { },
+				skill_overrides = { },
+				jewel_data = { },
+				quest_stats = { },
+			},
+		})
+
+		local importedJewel = build.itemsTab.items[spec.jewels[socketNodeId]]
+		assert.is_not_nil(importedJewel)
+		assert.are.equals("known-jewel-socket-test", importedJewel.uniqueID)
+		for _, item in pairs(build.itemsTab.items) do
+			assert.are_not.equals("unknown-jewel-socket-test", item.uniqueID)
+		end
+	end)
+
 	it("imports multiple-choice variants and preserves them across save and reimport", function()
 		local spec = build.spec
 		local ascendancy = spec.tree.internalAscendNameMap.Monk3

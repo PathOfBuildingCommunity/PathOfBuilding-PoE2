@@ -803,6 +803,9 @@ function calcs.buildOutput(build, mode)
 		if env.modDB:Flag(nil, "ChaoticMight") then
 			t_insert(combatList, "Chaotic Might")
 		end
+		if env.modDB:Flag(nil, "Bloodwell") then
+			t_insert(combatList, "Bloodwell")
+		end
 		if env.modDB:Flag(nil, "Tailwind") then
 			t_insert(combatList, "Tailwind")
 		end
