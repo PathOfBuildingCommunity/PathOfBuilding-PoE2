@@ -6310,17 +6310,14 @@ skills["SupportRefractionPlayer"] = {
 			label = "Refraction I",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
-			baseMods = {
-				flag("Condition:RefractivePlatingActive", { type = "Condition", var = "BannerPlanted" }, { type = "Condition", var = "EnduringLegacy", neg = true }),
-			},
 			statMap = {
 				["support_tempered_valour_%_armour_to_apply_to_elemental_damage"] = {
-					mod("ArmourAppliesToFireDamageTaken", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Refractive Plating", effectCond = "RefractivePlatingActive", applyAllies = true }),
-					mod("ArmourAppliesToColdDamageTaken", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Refractive Plating", effectCond = "RefractivePlatingActive", applyAllies = true }),
-					mod("ArmourAppliesToLightningDamageTaken", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Refractive Plating", effectCond = "RefractivePlatingActive", applyAllies = true }),
+					mod("ArmourAppliesToFireDamageTaken", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Refractive Plating", effectCond = "BannerPlanted", applyAllies = true }),
+					mod("ArmourAppliesToColdDamageTaken", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Refractive Plating", effectCond = "BannerPlanted", applyAllies = true }),
+					mod("ArmourAppliesToLightningDamageTaken", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Refractive Plating", effectCond = "BannerPlanted", applyAllies = true }),
 				},
 				["support_tempered_valour_deflection_rating_%_of_evasion_rating"] = {
-					mod("EvasionGainAsDeflection", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Refractive Plating", effectCond = "RefractivePlatingActive", applyAllies = true }),
+					mod("EvasionGainAsDeflection", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Refractive Plating", effectCond = "BannerPlanted", applyAllies = true }),
 				},
 			},
 			baseFlags = {
@@ -6354,17 +6351,14 @@ skills["SupportRefractionPlayerTwo"] = {
 			label = "Refraction II",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
-			baseMods = {
-				flag("Condition:RefractivePlatingActive", { type = "Condition", var = "BannerPlanted" }, { type = "Condition", var = "EnduringLegacy", neg = true }),
-			},
 			statMap = {
 				["support_tempered_valour_%_armour_to_apply_to_elemental_damage"] = {
-					mod("ArmourAppliesToFireDamageTaken", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Refractive Plating", effectCond = "RefractivePlatingActive", applyAllies = true }),
-					mod("ArmourAppliesToColdDamageTaken", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Refractive Plating", effectCond = "RefractivePlatingActive", applyAllies = true }),
-					mod("ArmourAppliesToLightningDamageTaken", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Refractive Plating", effectCond = "RefractivePlatingActive", applyAllies = true }),
+					mod("ArmourAppliesToFireDamageTaken", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Refractive Plating", effectCond = "BannerPlanted", applyAllies = true }),
+					mod("ArmourAppliesToColdDamageTaken", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Refractive Plating", effectCond = "BannerPlanted", applyAllies = true }),
+					mod("ArmourAppliesToLightningDamageTaken", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Refractive Plating", effectCond = "BannerPlanted", applyAllies = true }),
 				},
 				["support_tempered_valour_deflection_rating_%_of_evasion_rating"] = {
-					mod("EvasionGainAsDeflection", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Refractive Plating", effectCond = "RefractivePlatingActive", applyAllies = true }),
+					mod("EvasionGainAsDeflection", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Refractive Plating", effectCond = "BannerPlanted", applyAllies = true }),
 				},
 			},
 			baseFlags = {
@@ -6400,9 +6394,9 @@ skills["SupportRefractionPlayerThree"] = {
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
 				["support_tempered_valour_banner_applies_%_elemental_exposure_per_1000_armour"] = {
-					mod("FireExposure", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "player", var = "BannerPlanted" }, { type = "GlobalEffect", effectType = "AuraDebuff" }, { type = "PerStat", actor = "player", stat = "Armour", div = 1000, limit = 80, limitTotal = true }),
-					mod("ColdExposure", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "player", var = "BannerPlanted" }, { type = "GlobalEffect", effectType = "AuraDebuff" }, { type = "PerStat", actor = "player", stat = "Armour", div = 1000, limit = 80, limitTotal = true }),
-					mod("LightningExposure", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "player", var = "BannerPlanted" }, { type = "GlobalEffect", effectType = "AuraDebuff" }, { type = "PerStat", actor = "player", stat = "Armour", div = 1000, limit = 80, limitTotal = true }),
+					mod("FireExposure", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "AuraDebuff", effectCond = "BannerPlanted" }, { type = "PerStat", actor = "player", stat = "Armour", div = 1000, limit = 80, limitTotal = true }),
+					mod("ColdExposure", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "AuraDebuff", effectCond = "BannerPlanted" }, { type = "PerStat", actor = "player", stat = "Armour", div = 1000, limit = 80, limitTotal = true }),
+					mod("LightningExposure", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "AuraDebuff", effectCond = "BannerPlanted" }, { type = "PerStat", actor = "player", stat = "Armour", div = 1000, limit = 80, limitTotal = true }),
 				},
 			},
 			baseFlags = {
@@ -7109,6 +7103,9 @@ skills["TriggeredSkitteringStonePlayer"] = {
 	name = "Skittering Stone",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/SkitteringStoneSkillIcon.dds",
+	minionList = {
+		"SkitteringStone",
+	},
 	description = "Creates Skittering Stone Minions from shattered objects created by Supported Skill.",
 	skillTypes = { [SkillType.SkillGrantedBySupport] = true, [SkillType.CreatesMinion] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Duration] = true, [SkillType.AttackInPlace] = true, },
 	minionSkillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Physical] = true, [SkillType.Strike] = true, },
@@ -7170,7 +7167,8 @@ skills["TriggeredSkitteringStonePlayer"] = {
 				},
 			},
 			baseFlags = {
-				duration = true, -- duration stat with Duration type
+				duration = true, -- duration stat on a minion summon, duration stat with Duration type
+				minion = true, -- has a #minionList
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 20000 },
@@ -7259,6 +7257,9 @@ skills["TriggeredSkitteringStonePlayerTwo"] = {
 	name = "Skittering Stone",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/SkitteringStoneSkillIcon.dds",
+	minionList = {
+		"SkitteringStone",
+	},
 	description = "Creates Skittering Stone Minions from shattered objects created by Supported Skill.",
 	skillTypes = { [SkillType.SkillGrantedBySupport] = true, [SkillType.CreatesMinion] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Duration] = true, [SkillType.AttackInPlace] = true, },
 	minionSkillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Physical] = true, [SkillType.Strike] = true, },
@@ -7320,7 +7321,8 @@ skills["TriggeredSkitteringStonePlayerTwo"] = {
 				},
 			},
 			baseFlags = {
-				duration = true, -- duration stat with Duration type
+				duration = true, -- duration stat on a minion summon, duration stat with Duration type
+				minion = true, -- has a #minionList
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 20000 },

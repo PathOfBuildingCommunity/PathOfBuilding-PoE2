@@ -2,6 +2,22 @@ describe("MiscCalculator", function()
 	before_each(function()
 		newBuild()
 	end)
+
+	it("keeps charm slots and Spirit from equipment across accelerated calculations", function()
+		build.itemsTab:AddItem(new("Item"):Item("Rarity: Normal\nRawhide Belt\nImplicits: 1\nHas 2 Charm Slots"))
+		build.itemsTab:AddItem(new("Item"):Item("Rarity: Normal\nClasped Sceptre\nSpirit: 100"))
+		build.buildFlag = true
+		runCallback("OnFrame")
+
+		local calcFunc = build.calcsTab:GetMiscCalculator()
+		local fastOpts = { nodeAlloc = true, requirementsItems = true, requirementsGems = true }
+		for _ = 1, 2 do
+			local output = calcFunc(nil, false, fastOpts)
+			assert.are.equal(2, output.CharmLimit)
+			assert.are.equal(100, output.Spirit)
+		end
+	end)
+
 	describe("repItem behaviour", function()
 		local calcFunc
 		before_each(function ()

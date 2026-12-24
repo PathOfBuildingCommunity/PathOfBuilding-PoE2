@@ -22150,6 +22150,7 @@ skills["BatwingBrumePlayer"] = {
 			label = "Batwing Brume",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "batwing_brume",
+			infoMessage = "DPS of one active storm",
 			baseFlags = {
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				duration = true, -- duration stat with Duration type
@@ -26377,6 +26378,11 @@ skills["EnduringLegacyReservationPlayer"] = {
 			label = "Buff",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
+			statMap = {
+				["enduring_legacy_base_spirit_reservation_per_socketed_banner"] = {
+					mod("SkillData", "LIST", { key = "enduringLegacyReservationFlatSpirit", value = nil })
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -26490,7 +26496,19 @@ skills["SupportEnduringLegacyReservationPlayer"] = {
 			label = "Banners",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "meta_gem_stat_descriptions",
+			statMap =  {
+				["enduring_legacy_banner_area_of_effect_+%_final"] = {
+					mod("AreaOfEffect", "MORE", nil),
+				},
+				["enduring_legacy_aura_effect_+%_final"] = {
+					mod("AuraEffect", "MORE", nil),
+				},
+			},
 			baseFlags = {
+			},
+			baseMods = {
+				flag("Condition:EnduringLegacy"),
+				flag("Condition:BannerAuraActive"),
 			},
 			stats = {
 				"enduring_legacy_banner_area_of_effect_+%_final",
@@ -28700,6 +28718,9 @@ skills["InfernalStepPlayer"] = {
 				},
 				["passions_rebuke_base_flicker_count"] = {
 					skill("baseFlickers", nil)
+				},
+				["base_skill_show_average_damage_instead_of_dps"] = {
+					-- Override
 				},
 			},
 			baseFlags = {
@@ -32633,6 +32654,7 @@ skills["PerfectSquallPlayer"] = {
 			label = "Large Squall",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "perfect_squall_statset_1",
+			infoMessage = "DPS while the squall stays on target",
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
@@ -32720,6 +32742,7 @@ skills["PerfectSquallPlayer"] = {
 			label = "Small Squall",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "perfect_squall_statset_2",
+			infoMessage = "DPS while squalls from one burst stay on target",
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
@@ -33247,8 +33270,17 @@ skills["RadiancePlayer"] = {
 			incrementalEffectiveness = 0.17000000178814,
 			damageIncrementalEffectiveness = 0.010599999688566,
 			statDescriptionScope = "radiance",
+			statMap = {
+				["base_skill_show_average_damage_instead_of_dps"] = {
+				},
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
+				fakeHit = true,
+			},
+			baseMods = {
+				mod("EnemyIgniteChance", "BASE", 100),
+				flag("NeverCrit"),
 			},
 			constantStats = {
 				{ "skill_desired_amount_override", 1 },
@@ -36802,6 +36834,7 @@ skills["StormshroudPlayer"] = {
 			label = "Stormshroud",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "stormshroud",
+			infoMessage = "Maximum DPS against one enemy in the storm",
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack

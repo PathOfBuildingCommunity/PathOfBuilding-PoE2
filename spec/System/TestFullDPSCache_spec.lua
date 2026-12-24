@@ -78,6 +78,27 @@ describe("TestFullDPSCache", function()
 		assert.is_true(diff <= scale * 1e-9, (label or "value") .. ": expected " .. tostring(expected) .. ", got " .. tostring(actual))
 	end
 
+	it("uses the previewed notable count for every skill in Full DPS", function()
+		buildTwoGroups()
+		build.configTab.input.customMods = "100% increased Spell Damage per Allocated Notable Passive Skill"
+		build.configTab:BuildModList()
+		local node = build.spec.nodes[16820] -- Heart of the Brave
+		build.spec:AllocNode(node)
+		build.buildFlag = true
+		runCallback("OnFrame")
+
+		local calcFunc, allocated = build.calcsTab:GetMiscCalculator()
+		local removed = calcFunc({ removeNodes = { [node] = true } }, true, { fullDPSOnly = true })
+		build.spec:DeallocNode(node)
+		build.buildFlag = true
+		runCallback("OnFrame")
+
+		local preview, unallocated = build.calcsTab:GetMiscCalculator()
+		assert.is_true(allocated.FullDPS > unallocated.FullDPS)
+		assertClose(unallocated.FullDPS, removed.FullDPS, "remove notable")
+		assertClose(allocated.FullDPS, preview({ addNodes = { [node] = true } }).FullDPS, "add notable")
+	end)
+
 	it("returns identical results from the cached path and a fresh calculation", function()
 		local sparkGroup = buildTwoGroups()
 		for _, gemName in ipairs({ "Controlled Destruction", "Fire Exposure", "Purity of Fire", "Bleed II" }) do
@@ -152,6 +173,22 @@ describe("TestFullDPSCache", function()
 			assertClose(slowFullDPS, fast.FullDPS, gemName .. " FullDPS")
 			assertClose(slowDot, fast.FullDotDPS, gemName .. " FullDotDPS")
 		end
+	end)
+
+	it("keeps Hollow Palm Technique active for later attacks in Full DPS", function()
+		build.spec:AllocNode(build.spec.nodes[64601]) -- Hollow Palm Technique
+		build.itemsTab:AddItem(new("Item"):Item("Rarity: Normal\nWayfarer Jacket"))
+		build.skillsTab:PasteSocketGroup("skillId:MeleeQuarterstaffPlayer Quarterstaff Strike 20/0  1")
+		build.skillsTab:PasteSocketGroup("Ice Strike 20/0  1")
+		build.skillsTab.socketGroupList[1].includeInFullDPS = true
+		build.skillsTab.socketGroupList[2].includeInFullDPS = true
+		build.mainSocketGroup = 2
+		build.buildFlag = true
+		runCallback("OnFrame")
+
+		local output = build.calcsTab.mainOutput
+		assert.are.equal("Ice Strike", output.SkillDPS[2].name)
+		assertClose(output.TotalDPS, output.SkillDPS[2].dps, "Ice Strike DPS")
 	end)
 
 	it("recalculates skills triggered by other skills", function()

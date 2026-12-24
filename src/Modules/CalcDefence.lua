@@ -237,6 +237,23 @@ function calcs.doActorLifeManaSpiritReservation(actor)
 					values.baseFlat = values.baseFlat + (activeSkill.skillData["blasphemyReservationFlat" .. name] or 0) * instances
 				end
 			end
+			-- No way to match through skill types as they are all generic.
+			if activeSkill.activeEffect.srcInstance.nameSpec == "Enduring Legacy" and activeSkill.activeEffect.srcInstance.supportEffect and activeSkill.activeEffect.srcInstance.supportEffect.isSupporting then
+				local instances = 0
+				for _ in pairs(activeSkill.activeEffect.srcInstance.supportEffect.isSupporting) do
+					instances = instances + 1
+				end
+				for name, values in pairs(pool) do
+					values.baseFlat = values.baseFlat + (activeSkill.skillData["enduringLegacyReservationFlat" .. name] or 0) * instances
+				end
+				-- Supported Banners reserve no Spirit of their own. They follow Enduring Legacy in activeSkillList
+				for _, supportedSkill in ipairs(actor.activeSkillList) do
+					if activeSkill.activeEffect.srcInstance.supportEffect.isSupporting[supportedSkill.activeEffect.srcInstance] then
+						supportedSkill.skillData.spiritReservationFlat = 0
+						supportedSkill.skillData.spiritReservationPercent = 0
+					end
+				end
+			end
 			if skillModList:Flag(skillCfg, "BloodMagicReserved") then
 				pool.Life.baseFlat = pool.Life.baseFlat + pool.Mana.baseFlat
 				pool.Mana.baseFlat = 0
@@ -267,6 +284,8 @@ function calcs.doActorLifeManaSpiritReservation(actor)
 					local baseFlatVal = values.baseFlat * mult
 					values.reservedFlat = 0
 					if values.more > 0 and values.inc > -100 and baseFlatVal ~= 0 then
+						-- Minion Spirit reservations round to the nearest integer. A player reported 50 / 1.12 as 45 and 50 / 1.37 as 36.
+						-- https://www.pathofexile.com/forum/view-thread/3843484
 						values.reservedFlat = m_max(round(baseFlatVal * (100 + values.inc) / 100 * values.more / (1 + values.efficiency / 100) / values.efficiencyMore, 0), 0)
 					end
 				end

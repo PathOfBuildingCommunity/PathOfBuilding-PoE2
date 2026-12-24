@@ -1605,7 +1605,7 @@ describe("TestSkills", function()
 		build.configTab:BuildModList()
 		runCallback("OnFrame")
 
-		assert.are.equals(20, build.calcsTab.mainEnv.enemyDB:Sum("BASE", nil, "LightningExposure"))
+		assert.are.equals(30, build.calcsTab.mainEnv.enemyDB:Sum("BASE", nil, "LightningExposure"))
 	end)
 
 	it("Test Potent Exposure only scales exposure from supported skills", function()
@@ -1628,7 +1628,7 @@ describe("TestSkills", function()
 		build.configTab.input.conditionEnemyFireExposure = true
 		build.configTab:BuildModList()
 		runCallback("OnFrame")
-		assert.are.equals(20, build.calcsTab.mainEnv.enemyDB:Sum("BASE", nil, "FireExposure"))
+		assert.are.equals(30, build.calcsTab.mainEnv.enemyDB:Sum("BASE", nil, "FireExposure"))
 		assert.True(build.calcsTab.mainEnv.enemyDB:Sum("BASE", nil, "FireResist") < fireResistWithoutPotentExposure)
 	end)
 
@@ -2529,6 +2529,21 @@ describe("TestSkills", function()
 		})
 	end)
 
+	it("applies skill level modifiers matching its skill types to an item-granted skill without a gem", function()
+		local item = new("Item"):Item("New Item\nRazor Quarterstaff\nGrants Skill: Level 19 Elemental Discharge\n+3 to Level of all Spell Skills\n+1 to Level of all Cold Skills")
+		build.itemsTab:AddItem(item, true)
+		build.itemsTab.slots["Weapon 1"]:SetSelItemId(item.id)
+		recalculate()
+
+		local grantedGroup = findGrantedGroup("sourceItem", item)
+		assert.is_not_nil(grantedGroup)
+		local activeEffect = grantedGroup.displaySkillList[1].activeEffect
+		assert.are.equals("TriggeredElementalDischargeOnConsumeIgnitePlayer", activeEffect.grantedEffect.id)
+		assert.is_nil(activeEffect.gemData)
+		-- Elemental Discharge is a Fire Spell, so only the Spell levels apply
+		assert.are.equals(22, activeEffect.level)
+	end)
+
 	it("does not cache untouched generated skill groups", function()
 		local item = new("Item"):Item("New Item\nRazor Quarterstaff\nGrants Skill: Level 1 Fireball")
 		build.itemsTab:AddItem(item, true)
@@ -2671,6 +2686,38 @@ describe("TestSkills", function()
 			end
 			return total
 		end
+
+		it("keeps Enduring Legacy auras active while only the placed banner grants its support effects", function()
+			build.characterLevel = 90
+			build.characterLevelAutoMode = false
+			build.configTab.input.customMods = "+10000 to Armour"
+			build.skillsTab:PasteSocketGroup("Skeletal Reaver 20/0  1")
+			build.skillsTab:PasteSocketGroup("War Banner 20/0  1\nRefraction I 1/0  1")
+			local item = new("Item"):Item("Rarity: Unique\nThe Fallen Formation\nLamellar Mail\nImplicits: 1\nGrants Skill: Level 20 Enduring Legacy")
+			build.itemsTab:AddItem(item, true)
+			build.itemsTab.slots["Body Armour"]:SetSelItemId(item.id)
+			recalculate()
+			local group = findGrantedGroup("sourceItem", item)
+			group.gemList[2] = { nameSpec = "Defiance Banner", level = 20, quality = 0, enabled = true, count = 1, enableGlobal1 = true, enableGlobal2 = true }
+			group.gemList[3] = { nameSpec = "Refraction II", level = 1, quality = 0, enabled = true, count = 1 }
+			build.skillsTab:ProcessSocketGroup(group)
+
+			for _, planted in ipairs({ false, true, false }) do
+				setBannerPlanted(planted)
+				local env = build.calcsTab.mainEnv
+				for _, db in ipairs({ env.player.modDB, env.minion.modDB }) do
+					assert.are.equals(15, sumFromSkill(db, "MORE", nil, "Armour", "DefianceBannerPlayer"))
+					assert.are.equals(planted and 25 or 0, sumFromSkill(db, "MORE", attackCfg, "Damage", "WarBannerPlayer"))
+					assert.are.equals(planted and 20 or 0, db:Sum("BASE", nil, "ArmourAppliesToFireDamageTaken"))
+					assert.are.equals(planted and 15 or 0, db:Sum("BASE", nil, "EvasionGainAsDeflection"))
+				end
+			end
+
+			group.gemList[3] = { nameSpec = "Subjugation", level = 1, quality = 0, enabled = true, count = 1 }
+			build.skillsTab:ProcessSocketGroup(group)
+			setBannerPlanted(true)
+			assert.are.equals(0, build.calcsTab.mainEnv.enemyDB:Sum("BASE", nil, "FireExposure"))
+		end)
 
 		it("War Banner grants attack damage, accuracy and attack speed only while planted", function()
 			build.skillsTab:PasteSocketGroup("War Banner 20/0  1")
@@ -3016,13 +3063,22 @@ describe("TestSkills", function()
 		build.calcsTab:BuildOutput()
 		runCallback("OnFrame")
 
-		-- Test general debuff
+		-- Compare damage at full accuracy, then give the enemy enough evasion to avoid attacks.
+		build.configTab.input.enemyEvasion = 0
+		build.configTab:BuildModList()
+		build.calcsTab:BuildOutput()
+		assert.equals(100, build.calcsTab.mainOutput.HitChance)
 		local preParryDmg = build.calcsTab.mainOutput.AverageDamage
 		assert.is_true(preParryDmg > 0)
+		build.configTab.input.enemyEvasion = 1000
+		build.configTab:BuildModList()
+		build.calcsTab:BuildOutput()
+		assert.is_true(build.calcsTab.mainOutput.HitChance < 100)
 		build.configTab.configSets[1].input.parryActive = true
 		build.configTab:BuildModList()
 		build.calcsTab:BuildOutput()
 		runCallback("OnFrame")
+		assert.equals(100, build.calcsTab.mainOutput.HitChance)
 		local postParryDmg = build.calcsTab.mainOutput.AverageDamage
 		assert.are.near(preParryDmg * 1.5, postParryDmg, 1e-5)
 		

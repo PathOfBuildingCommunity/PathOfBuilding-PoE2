@@ -1719,6 +1719,7 @@ skills["ThornsPlayer"] = {
 #skill BatwingBrumePlayer
 #set BatwingBrumePlayer
 #flags auto
+infoMessage = "DPS of one active storm",
 #mods
 #skillEnd
 
@@ -1941,11 +1942,26 @@ statMap = {
 #skill EnduringLegacyReservationPlayer
 #set EnduringLegacyReservationPlayer
 #flags auto
+statMap = {
+	["enduring_legacy_base_spirit_reservation_per_socketed_banner"] = {
+		mod("SkillData", "LIST", { key = "enduringLegacyReservationFlatSpirit", value = nil })
+	},
+},
 #mods
 #skillEnd
 
 #skill SupportEnduringLegacyReservationPlayer
 #set SupportEnduringLegacyReservationPlayer
+#baseMod flag("Condition:EnduringLegacy")
+#baseMod flag("Condition:BannerAuraActive")
+statMap =  {
+	["enduring_legacy_banner_area_of_effect_+%_final"] = {
+		mod("AreaOfEffect", "MORE", nil),
+	},
+	["enduring_legacy_aura_effect_+%_final"] = {
+		mod("AuraEffect", "MORE", nil),
+	},
+},
 #mods
 #skillEnd
 
@@ -2077,6 +2093,9 @@ statMap = {
 	},
 	["passions_rebuke_base_flicker_count"] = {
 		skill("baseFlickers", nil)
+	},
+	["base_skill_show_average_damage_instead_of_dps"] = {
+		-- Override
 	},
 },
 #mods
@@ -2262,9 +2281,11 @@ statMap = {
 #mods
 #set PerfectSquallLargePlayer
 #flags auto
+infoMessage = "DPS while the squall stays on target",
 #mods
 #set PerfectSquallSmallPlayer
 #flags auto
+infoMessage = "DPS while squalls from one burst stay on target",
 #mods
 #skillEnd
 
@@ -2299,7 +2320,13 @@ statMap = {
 
 #skill RadiancePlayer
 #set RadiancePlayer
-#flags auto
+#flags auto fakeHit
+statMap = {
+	["base_skill_show_average_damage_instead_of_dps"] = {
+	},
+},
+#baseMod mod("EnemyIgniteChance", "BASE", 100)
+#baseMod flag("NeverCrit")
 #mods
 #skillEnd
 
@@ -2478,6 +2505,7 @@ statMap = {
 #skill StormshroudPlayer
 #set StormshroudPlayer
 #flags auto
+infoMessage = "Maximum DPS against one enemy in the storm",
 #mods
 #skillEnd
 

@@ -250,11 +250,11 @@ statMap = {
 #flags auto
 statMap = {
 	["base_skill_buff_armour_evasion_+%_final_to_apply"] = {
-		mod("Armour", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura", effectCond = "BannerPlanted" }),
-		mod("Evasion", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura", effectCond = "BannerPlanted" }),
+		mod("Armour", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura", effectCond = "BannerAuraActive" }),
+		mod("Evasion", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura", effectCond = "BannerAuraActive" }),
 	},
 	["base_skill_buff_movement_speed_+%_to_apply"] = {
-		mod("MovementSpeed", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura", effectCond = "BannerPlanted" }),
+		mod("MovementSpeed", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura", effectCond = "BannerAuraActive" }),
 	},
 },
 #mods
@@ -277,14 +277,14 @@ statMap = {
 #flags auto
 statMap = {
 	["base_skill_buff_flask_charge_per_min_to_apply"] = {
-		mod("FlaskChargesGenerated", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura", effectCond = "BannerPlanted" }),
+		mod("FlaskChargesGenerated", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura", effectCond = "BannerAuraActive" }),
 		div = 60,
 	},
 	["base_skill_buff_ailment_threshold_+%_final_to_apply"] = {
-		mod("AilmentThreshold", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura", effectCond = "BannerPlanted" }),
+		mod("AilmentThreshold", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura", effectCond = "BannerAuraActive" }),
 	},
 	["base_skill_buff_additional_maximum_all_elemental_resistances_%_to_apply"] = {
-		mod("ElementalResistMax", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura", effectCond = "BannerPlanted" }),
+		mod("ElementalResistMax", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura", effectCond = "BannerAuraActive" }),
 	},
 },
 #mods
@@ -1182,14 +1182,6 @@ statMap = {
 #set ThunderstormPlayer
 #flags auto
 statMap = {
-	["lightning_storm_hit_frequency_ms"] = {
-		skill("hitTimeOverride", nil),
-		div = 1000,
-	},
-	["lightning_storm_hit_prevention_duration_ms"] = {
-		skill("maxHitRatePerEnemy", nil),
-		div = 1000,
-	},
 	["thunderstorm_wet_debuff_shock_chance_on_+%_final"] = {
 		mod("EnemyShockChance", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Thunderstorm"}),
 	},
@@ -1280,13 +1272,13 @@ statMap = {
 #flags auto
 statMap = {
 	["base_skill_buff_attack_damage_+%_final_to_apply"] = {
-		mod("Damage", "MORE", nil,  ModFlag.Attack, 0, { type = "GlobalEffect", effectType = "Aura", effectCond = "BannerPlanted" }),
+		mod("Damage", "MORE", nil,  ModFlag.Attack, 0, { type = "GlobalEffect", effectType = "Aura", effectCond = "BannerAuraActive" }),
 	},
 	["base_skill_buff_banner_accuracy_+%_to_apply"] = {
-		mod("Accuracy", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura", effectCond = "BannerPlanted" }),
+		mod("Accuracy", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Aura", effectCond = "BannerAuraActive" }),
 	},
 	["base_skill_buff_banner_attack_speed_+%_to_apply"] = {
-		mod("Speed", "INC", nil, ModFlag.Attack, 0, { type = "GlobalEffect", effectType = "Aura", effectCond = "BannerPlanted" }),
+		mod("Speed", "INC", nil, ModFlag.Attack, 0, { type = "GlobalEffect", effectType = "Aura", effectCond = "BannerAuraActive" }),
 	},
 },
 #mods
@@ -1765,6 +1757,7 @@ statMap = {
 #mods
 #set WorldcutterSandPlayer
 #flags auto -channelRelease
+infoMessage = "DPS while the sandstorm hits the enemy",
 statMap = {
 	["world_cutter_damage_+%_final_per_additional_stage"] = {
 		mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "WorldcutterStageAfterFirst" }),
