@@ -246,7 +246,7 @@ function calcs.doActorLifeManaSpiritReservation(actor)
 				end
 			end
 			-- No way to match through skill types as they are all generic.
-			if activeSkill.activeEffect.srcInstance.nameSpec == "Enduring Legacy" and activeSkill.activeEffect.srcInstance.supportEffect and activeSkill.activeEffect.srcInstance.supportEffect.isSupporting then
+			if activeSkill.activeEffect.srcInstance?.nameSpec == "Enduring Legacy" and activeSkill.activeEffect.srcInstance.supportEffect and activeSkill.activeEffect.srcInstance.supportEffect.isSupporting then
 				local instances = 0
 				for _ in pairs(activeSkill.activeEffect.srcInstance.supportEffect.isSupporting) do
 					instances = instances + 1
