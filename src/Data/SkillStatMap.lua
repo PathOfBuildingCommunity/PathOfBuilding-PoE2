@@ -39,6 +39,7 @@ return function(mod, flag, skill)
 ["batwing_brume_batstorm_hit_interval_ms"] = hitTimeOverride,
 ["lightning_storm_hit_prevention_duration_ms"] = {
 	skill("maxHitRatePerEnemy", nil),
+	div = 1000,
 },
 ["sand_disk_hit_frequency_ms"] = hitTimeOverride,
 ["spell_minimum_base_physical_damage"] = {
@@ -772,6 +773,9 @@ return function(mod, flag, skill)
 ["base_cooldown_modifiable_repeat_interval_ms"] = {
 	mod("CooldownRecovery", "BASE", nil),
 	div = 1000,
+},
+["cooldown_recovery_modifiers_also_apply_to_repeat_interval"] = {
+	-- The repeat interval above already scales with cooldown recovery
 },
 ["base_cooldown_speed_+%_final"] = {
 	mod("CooldownRecovery", "MORE", nil),

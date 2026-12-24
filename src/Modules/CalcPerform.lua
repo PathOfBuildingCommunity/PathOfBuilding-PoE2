@@ -596,6 +596,9 @@ local function doActorAttribsConditions(env, actor)
 			if actor.mainSkill.skillTypes[SkillType.Channel] then
 				condList["Channelling"] = true
 			end
+			if actor.mainSkill.skillData.requiresSprinting then
+				condList["Sprinting"] = true
+			end
 		end
 
 		if actor.mainSkill.skillTypes[SkillType.Bear] then

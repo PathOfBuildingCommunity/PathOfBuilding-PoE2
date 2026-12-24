@@ -1023,6 +1023,34 @@ statMap = {
 #mods
 #skillEnd
 
+#skill QueensProcessionReservationPlayer
+preDamageFunc = function(activeSkill, output)
+	-- Hits on a repeat interval affected by cooldown recovery
+	activeSkill.skillData.hitTimeOverride = output.Cooldown
+end,
+#set QueensProcessionReservationPlayer
+#flags auto area
+#baseMod skill("requiresSprinting", true)
+statMap = {
+	["active_skill_minimum_physical_self_damage_to_take"] = {
+		skill("swarmSelfDamageMin", nil),
+	},
+	["active_skill_maximum_physical_self_damage_to_take"] = {
+		skill("swarmSelfDamageMax", nil),
+	},
+	["locust_dash_damage_+%_final_per_stack"] = {
+		mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "SwarmsAdvance", limitVar = "SwarmsAdvanceLimit" }),
+	},
+	["maximum_locust_stacks"] = {
+		mod("Multiplier:SwarmsAdvanceLimit", "BASE", nil),
+	},
+	["base_skill_show_average_damage_instead_of_dps"] = {
+		-- Override
+	},
+},
+#mods
+#skillEnd
+
 #skill SupportRuneforgedBladesPlayer
 #set SupportRuneforgedBladesPlayer
 #mods
