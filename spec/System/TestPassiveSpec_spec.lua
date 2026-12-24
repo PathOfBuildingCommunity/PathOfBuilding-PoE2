@@ -243,6 +243,38 @@ Item Level: 80
 		assert.are.equals(2, build.calcsTab.mainEnv.weaponSetEnvs[2].weaponSet)
 	end)
 
+	it("sums increased and reduced small passive skill effects from radius jewels", function()
+		local socketId, socketNode, smallNode
+		for _, socket in ipairs(normalJewelSockets(build.spec)) do
+			for _, node in pairs(socket.node.nodesInRadius[3]) do
+				if node.type == "Normal" and not node.isAttribute and not node.ascendancyName then
+					socketId, socketNode, smallNode = socket.nodeId, socket.node, node
+					break
+				end
+			end
+			if smallNode then break end
+		end
+		build.spec:AllocNode(socketNode)
+		build.spec:AllocNode(build.spec.nodes[smallNode.id])
+
+		local function damageWithEffects(effects)
+			local lines = { "Rarity: RARE", "Test Mind", "Time-Lost Sapphire", "Radius: Large", "Implicits: 0" }
+			for _, effect in ipairs(effects) do
+				table.insert(lines, effect .. " Effect of Small Passive Skills in Radius")
+			end
+			socketJewel(socketId, table.concat(lines, "\n"))
+			local node = build.spec.allocNodes[smallNode.id]
+			node.modList = new("ModList"):ModList()
+			node.modList:NewMod("Damage", "INC", 100, "Test")
+			build.buildFlag = true
+			runCallback("OnFrame")
+			return build.calcsTab.mainEnv.allocNodes[smallNode.id].finalModList:Sum("INC", nil, "Damage")
+		end
+
+		assert.are.equals(140, damageWithEffects({ "50% increased", "20% reduced", "10% increased" }))
+		assert.are.equals(80, damageWithEffects({ "10% increased", "30% reduced" }))
+	end)
+
 	it("does not apply jewel socket passive skill effect to jewels in item-granted Zarokh's Gift", function()
 		local normalNodeId, normalNode = firstNormalJewelSocket(build.spec)
 		build.spec:AllocNode(normalNode)
@@ -782,6 +814,36 @@ Item Level: 80
 		assert.are.equals("Lucid Dreaming", older.nodes[nodeId].dn)
 		spec:DeallocNode(spec.nodes[nodeId])
 		assert.is_nil(spec.hashOverrides[nodeId])
+	end)
+
+	it("loads a Path Seeker choice stored as a parent override without replacing an explicit choice", function()
+		local spec = build.spec
+		spec:SelectClass(spec.tree.classNameMap.Ranger)
+		spec:SelectAscendClass(spec.tree.ascendNameMap.Pathfinder.ascendClassId)
+		local seekerId, seeker = findNodeByName(spec, "Path Seeker")
+		local warriorId = findNodeByName(spec, "Path of the Warrior")
+		local sorceressId, sorceress = findNodeByName(spec, "Path of the Sorceress")
+		spec:AllocNode(seeker)
+
+		local function reload()
+			local xml = { }
+			spec:Save(xml)
+			for _, child in ipairs(xml) do
+				if child.elem == "Overrides" then
+					table.insert(child, { elem = "VariantOverride", attrib = { nodeId = tostring(seekerId), effectId = tostring(warriorId) } })
+				end
+			end
+			local restored = new("PassiveSpec"):PassiveSpec(build, latestTreeVersion)
+			restored:Load(xml, "path-seeker-legacy.xml")
+			return restored
+		end
+
+		local restored = reload()
+		assert.is_true(restored.nodes[warriorId].alloc)
+		spec:AllocNode(sorceress)
+		restored = reload()
+		assert.is_true(restored.nodes[sorceressId].alloc)
+		assert.is_not_true(restored.nodes[warriorId].alloc)
 	end)
 
 	it("restores Path Seeker choices and removes passives that lose their starting point", function()

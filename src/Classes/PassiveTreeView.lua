@@ -922,7 +922,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 		for _, connection in ipairs(hoverNode.connections) do
 			-- draw connections by hand
 			local node2 = spec.nodes[connection.id]
-			if connection.orbit ~= 0 and tree.orbitRadii[math.abs(connection.orbit) + 1] then
+			if node2 ~= nil and connection.orbit ~= 0 and tree.orbitRadii[math.abs(connection.orbit) + 1] then
 				local r =  tree.orbitRadii[math.abs(connection.orbit) + 1] * tree.scaleImage
 
 				local dx, dy = node2.x - node1.x, node2.y - node1.y
@@ -1838,7 +1838,7 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 			end
 
 			-- Apply Inc Node scaling from Hulking Form + Radius Jewels only visually
-			if (((incSmallPassiveSkillEffect + localIncEffect) > 0 and node.type == "Normal") or (localIncEffect > 0 and node.type == "Notable")) and not node.isQuestReward and not node.isAttribute and not node.ascendancyName and node.mods[i].list then
+			if (((incSmallPassiveSkillEffect + localIncEffect) ~= 0 and node.type == "Normal") or (localIncEffect > 0 and node.type == "Notable")) and not node.isQuestReward and not node.isAttribute and not node.ascendancyName and node.mods[i].list then
 				local base = (localIncEffect or 0)
 				local scale = 1 + ((node.type == "Normal" and ((incSmallPassiveSkillEffect or 0) + base) or base) / 100)
 
@@ -1916,9 +1916,9 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 				if modCriteria.type == "Condition" and modCriteria.var and modCriteria.var:match("^WeaponSet") then
 					if tonumber(modCriteria.var:match("(%d)")) == weaponSet then
 						if mod.name == "JewelSmallPassiveSkillEffect" then
-							localIncEffect = mod.value
+							localIncEffect = localIncEffect + mod.value
 						elseif mod.name == "JewelNotablePassiveSkillEffect" then
-							localIncEffect = mod.value
+							localIncEffect = localIncEffect + mod.value
 						elseif mod.parsedLine then
 							mergeStats(newSd, mod.parsedLine, build.spec)
 						end
@@ -1928,9 +1928,9 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 			end
 			if not hasWSCondition then
 				if mod.name == "JewelSmallPassiveSkillEffect" then
-					localIncEffect = mod.value
+					localIncEffect = localIncEffect + mod.value
 				elseif mod.name == "JewelNotablePassiveSkillEffect" then
-						localIncEffect = mod.value
+						localIncEffect = localIncEffect + mod.value
 				elseif mod.parsedLine then
 					mergeStats(newSd, mod.parsedLine, build.spec)
 				end
@@ -2100,6 +2100,12 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 	if node.isOnlyWeaponSet and build.spec.allocMode == 0 then
 		tooltip:AddSeparator(14)
 		tooltip:AddLine(14, "^1This node can only be allocated to a weapon set, but you are not in weapon set allocation mode.")
+	end
+
+	-- add isQuestFlagNode warning message
+	if node.isQuestFlagNode then
+		tooltip:AddSeparator(14)
+		tooltip:AddLine(14, "^1This node is a quest flag node and may have special allocation requirements in game.")
 	end
 
 	-- Pathing distance

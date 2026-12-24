@@ -527,6 +527,8 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 		activeSkill.disableReason = "This skill requires a Shield"
 	end
 
+	local skillStats = calcLib.buildSkillInstanceStats(activeEffect, activeGrantedEffect, activeStatSet, env.useAltGemQualityStats)
+
 	-- initialize weapon flags
 	activeSkill.weapon1Flags = 0
 	activeSkill.weapon2Flags = 0
@@ -560,8 +562,14 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 		local missingMartialWeapon = useMainHandMartialWeapon and not (mainHand and mainHand.base.weapon)
 		if weapon1Flags and not missingMartialWeapon then
 			if skillFlags.attack or skillFlags.dotFromAttack then
-				-- Concoction skills ignore weapon flags
-				activeSkill.weapon1Flags = (skillFlags.unarmed and ModFlag.Unarmed) or weapon1Flags
+				-- Concoctions require an empty main hand but supply their own damage and attack time.
+				local baseAttackTime = skillStats.main_hand_base_weapon_attack_duration_ms
+				if weapon1Flags == ModFlag.Unarmed and skillStats.replace_main_hand_unarmed_attack_stats_with_nothing_type == 1 and (baseAttackTime or 0) > 0 then
+					skillFlags.replaceUnarmed = true
+					activeSkill.skillData.attackTime = baseAttackTime
+				else
+					activeSkill.weapon1Flags = (skillFlags.unarmed and ModFlag.Unarmed) or weapon1Flags
+				end
 				skillFlags.weapon1Attack = true
 				if weapon1Info.melee and skillFlags.melee then
 					skillFlags.projectile = nil
@@ -581,7 +589,7 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 					-- Skill requires a different compatible off hand weapon to main hand weapon
 					skillFlags.disable = true
 					activeSkill.disableReason = activeSkill.disableReason or "Weapon Types Need to be Different"
-				elseif skillFlags.attack or skillFlags.dotFromAttack then
+				elseif not skillFlags.replaceUnarmed and (skillFlags.attack or skillFlags.dotFromAttack) then
 					activeSkill.weapon2Flags = (skillFlags.unarmed and ModFlag.Unarmed) or weapon2Flags
 					skillFlags.weapon2Attack = true
 				end
@@ -600,7 +608,7 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 	end
 
 	-- Apply skill flags from the selected stat set.
-	for stat, statValue in pairs(calcLib.buildSkillInstanceStats(activeEffect, activeGrantedEffect, activeStatSet, env.useAltGemQualityStats)) do
+	for stat, statValue in pairs(skillStats) do
 		local map = activeGrantedEffect.statMap[stat]
 		if statValue ~= 0 and map then
 			if map.skillFlag then
