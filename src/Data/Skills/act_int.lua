@@ -3261,7 +3261,7 @@ skills["ChargedStaffPlayer"] = {
 	description = "Consume all Power Charges to charge your Quarterstaff with electricity, adding Lightning damage and a Lightning shockwave to your Quarterstaff Attacks. Reusing this skill while the Buff is active adds to the Buff's duration and damage.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.Duration] = true, [SkillType.Buff] = true, [SkillType.ConsumesCharges] = true, [SkillType.SkillConsumesPowerChargesOnUse] = true, [SkillType.HasUsageCondition] = true, [SkillType.RequiresCharges] = true, [SkillType.Lightning] = true, [SkillType.DoesNotBreakStealth] = true, },
 	weaponTypes = {
-		["Staff"] = true,
+		["Quarterstaff"] = true,
 	},
 	castTime = 0.75,
 	qualityStats = {
@@ -3393,7 +3393,7 @@ skills["ChargedStaffShockwavePlayer"] = {
 	icon = "Art/2DArt/SkillIcons/MonkChargedStaff.dds",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, [SkillType.Lightning] = true, },
 	weaponTypes = {
-		["Staff"] = true,
+		["Quarterstaff"] = true,
 	},
 	castTime = 0.75,
 	qualityStats = {
@@ -7616,7 +7616,7 @@ skills["FallingThunderPlayer"] = {
 	description = "Suffuse your Quarterstaff with electrical energy, then Slam the ground to deal damage in a large cone in front of you. Consumes your Power Charges to fire Lightning Projectiles forwards from the impact.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Melee] = true, [SkillType.Area] = true, [SkillType.Slam] = true, [SkillType.Projectile] = true, [SkillType.RangedAttack] = true, [SkillType.ProjectilesNotFromUser] = true, [SkillType.Lightning] = true, [SkillType.ConsumesCharges] = true, [SkillType.SkillConsumesPowerChargesOnUse] = true, [SkillType.AttackInPlace] = true, },
 	weaponTypes = {
-		["Staff"] = true,
+		["Quarterstaff"] = true,
 	},
 	castTime = 1,
 	qualityStats = {
@@ -9158,7 +9158,7 @@ skills["FlickerStrikePlayer"] = {
 	description = "Teleport to an enemy and Strike them. Consumes Power Charges to perform additional teleporting Strikes on nearby enemies.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Melee] = true, [SkillType.Strike] = true, [SkillType.Area] = true, [SkillType.ConsumesCharges] = true, [SkillType.SkillConsumesPowerChargesOnUse] = true, },
 	weaponTypes = {
-		["Staff"] = true,
+		["Quarterstaff"] = true,
 	},
 	castTime = 1,
 	qualityStats = {
@@ -10452,7 +10452,7 @@ skills["FrozenLocusPlayer"] = {
 	description = "Leap backward and crack the ground with your staff to call forth an Ice Crystal which can be damaged by you and enemies. If the Crystal is destroyed it causes an icy explosion. This skill can be used while using other skills.",
 	skillTypes = { [SkillType.Melee] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Duration] = true, [SkillType.Cold] = true, [SkillType.CreatesGroundEffect] = true, [SkillType.IceCrystal] = true, [SkillType.CanCancelActions] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, [SkillType.ToggleSpawnedObjectTargetable_DefaultOn] = true, [SkillType.Limit] = true, },
 	weaponTypes = {
-		["Staff"] = true,
+		["Quarterstaff"] = true,
 	},
 	castTime = 1,
 	qualityStats = {
@@ -10988,7 +10988,7 @@ skills["GatheringStormPlayer"] = {
 	description = "Flip backward and Channel to charge your Quarterstaff with Lightning. Releasing causes you to dash towards the target location, damaging enemies along the way. Releasing with Perfect Timing performs a Lightning-assisted dash that releases shockwaves from enemies you dash through. Perfectly Timed dash also explodes Tempest Bells on hit creating a shockwave that deals more damage and has a larger area, leaving Shocked Ground in its wake. This skill cannot be Ancestrally Boosted.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Channel] = true, [SkillType.Travel] = true, [SkillType.PerfectTiming] = true, [SkillType.Lightning] = true, [SkillType.Area] = true, [SkillType.Melee] = true, [SkillType.CreatesGroundEffect] = true, [SkillType.Duration] = true, [SkillType.CannotSpiritStrike] = true, },
 	weaponTypes = {
-		["Staff"] = true,
+		["Quarterstaff"] = true,
 	},
 	castTime = 1,
 	qualityStats = {
@@ -11473,7 +11473,7 @@ skills["GlacialCascadePlayer"] = {
 	description = "Sweep your Quarterstaff upwards, releasing an icy fissure which deals damage in a series of bursts culminating in a large spike. Frozen enemies hit by the final spike are dealt heavy damage but the Freeze is Consumed. Ice Crystals hit by the final spike explode.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Melee] = true, [SkillType.Area] = true, [SkillType.Cold] = true, [SkillType.Area] = true, [SkillType.UsableWhileMoving] = true, [SkillType.SkillConsumesFreeze] = true, [SkillType.CreatesFissure] = true, },
 	weaponTypes = {
-		["Staff"] = true,
+		["Quarterstaff"] = true,
 	},
 	castTime = 1,
 	qualityStats = {
@@ -11921,7 +11921,7 @@ skills["HandOfChayulaPlayer"] = {
 	description = "Dash to an enemy and Strike them, triggering socketed Marks with increased effect and applying socketed Curses with increased duration.",
 	skillTypes = { [SkillType.Meta] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Melee] = true, [SkillType.Area] = true, [SkillType.Chaos] = true, [SkillType.Strike] = true, [SkillType.Palm] = true, },
 	weaponTypes = {
-		["Staff"] = true,
+		["Quarterstaff"] = true,
 	},
 	castTime = 1,
 	qualityStats = {
@@ -12292,8 +12292,8 @@ skills["HeraldOfIcePlayer"] = {
 		["One Hand Axe"] = true,
 		["One Hand Mace"] = true,
 		["One Hand Sword"] = true,
+		["Quarterstaff"] = true,
 		["Spear"] = true,
-		["Staff"] = true,
 		["Talisman"] = true,
 		["Two Hand Axe"] = true,
 		["Two Hand Mace"] = true,
@@ -13581,7 +13581,7 @@ skills["IceStrikePlayer"] = {
 	description = "Perform a fast icy Strike. Using this Attack three times in quick succession causes a final strike that is slower and more powerful.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Melee] = true, [SkillType.Strike] = true, [SkillType.Area] = true, [SkillType.Cold] = true, [SkillType.PerformsFinalStrike] = true, [SkillType.AttackInPlace] = true, },
 	weaponTypes = {
-		["Staff"] = true,
+		["Quarterstaff"] = true,
 	},
 	castTime = 1,
 	qualityStats = {
@@ -14381,7 +14381,7 @@ skills["KillingPalmPlayer"] = {
 	description = "Dash to an enemy and Strike them, Culling enemies if their life is low enough and performing additional dashing Strikes to other Cullable targets in range if your target was Culled. Each enemy killed by this strike grants a Power Charge, with higher Rarity monsters granting additional Charges. Enemies around you that can be Culled will be highlighted.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Melee] = true, [SkillType.Area] = true, [SkillType.Physical] = true, [SkillType.Strike] = true, [SkillType.GeneratesCharges] = true, [SkillType.Palm] = true, },
 	weaponTypes = {
-		["Staff"] = true,
+		["Quarterstaff"] = true,
 	},
 	castTime = 1,
 	qualityStats = {
@@ -15897,7 +15897,7 @@ skills["MantraOfDestructionPlayer"] = {
 	description = "Build Combo by successfully Striking Enemies with other skills. After reaching maximum Combo, use this skill to Empower your next Quarterstaff Attack, causing it to deal additional Chaos damage. Each kill with the Empowered Attack grants Purple Flames of Chayula for a duration.",
 	skillTypes = { [SkillType.Spell] = true, [SkillType.ComboStacking] = true, [SkillType.Buff] = true, [SkillType.UsableWhileMoving] = true, [SkillType.EmpowersOtherSkill] = true, [SkillType.Chaos] = true, [SkillType.HasUsageCondition] = true, },
 	weaponTypes = {
-		["Staff"] = true,
+		["Quarterstaff"] = true,
 	},
 	castTime = 0.6,
 	qualityStats = {
@@ -17912,7 +17912,7 @@ skills["ShatteringPalmPlayer"] = {
 	description = "Dash to an enemy and Strike them with an Attack that manifests a wave of cold, coating nearby enemies in shards of ice. Dealing enough damage to these enemies will shatter the shards, causing an icy explosion that deals Attack damage.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Melee] = true, [SkillType.Area] = true, [SkillType.Cold] = true, [SkillType.Strike] = true, },
 	weaponTypes = {
-		["Staff"] = true,
+		["Quarterstaff"] = true,
 	},
 	castTime = 1,
 	qualityStats = {
@@ -18037,7 +18037,7 @@ skills["ShatteringPalmExplosionPlayer"] = {
 	icon = "Art/2DArt/SkillIcons/MonkFreezingWord.dds",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Triggerable] = true, [SkillType.Cold] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.AttackInPlace] = true, },
 	weaponTypes = {
-		["Staff"] = true,
+		["Quarterstaff"] = true,
 	},
 	castTime = 1,
 	qualityStats = {
@@ -18419,7 +18419,7 @@ skills["SiphoningStrikePlayer"] = {
 	description = "Dash to a target and Strike them with your Quarterstaff. If the target is Shocked, Consume their Shock to release a Lightning shockwave around the target and grant you a Power Charge. This skill cannot be Ancestrally Boosted.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Melee] = true, [SkillType.Area] = true, [SkillType.Lightning] = true, [SkillType.Strike] = true, [SkillType.SkillConsumesShock] = true, [SkillType.GeneratesCharges] = true, [SkillType.CannotSpiritStrike] = true, },
 	weaponTypes = {
-		["Staff"] = true,
+		["Quarterstaff"] = true,
 	},
 	castTime = 1,
 	qualityStats = {
@@ -21495,7 +21495,7 @@ skills["StaggeringPalmPlayer"] = {
 	description = "Dash to an enemy and Strike them, instantly Heavily Stunning enemies which are Primed for Stun and performing additional dashing Strikes to other Primed targets in range if your first target was Stunned. Heavy Stunning an enemy with this Skill grants you a Buff that causes your Quarterstaff Attacks to also fire Projectiles for a short duration. Heavy Stunning additional enemies adds to the Buff's duration.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Physical] = true, [SkillType.Strike] = true, [SkillType.Duration] = true, [SkillType.Palm] = true, [SkillType.Buff] = true, [SkillType.Melee] = true, [SkillType.Wind] = true, },
 	weaponTypes = {
-		["Staff"] = true,
+		["Quarterstaff"] = true,
 	},
 	castTime = 1,
 	qualityStats = {
@@ -21621,7 +21621,7 @@ skills["StaggeringPalmProjectilePlayer"] = {
 	icon = "Art/2DArt/SkillIcons/MonkWindPalm.dds",
 	skillTypes = { [SkillType.RangedAttack] = true, [SkillType.Hit] = true, [SkillType.Physical] = true, [SkillType.Attack] = true, [SkillType.Triggerable] = true, [SkillType.Projectile] = true, [SkillType.AttackInPlace] = true, [SkillType.Wind] = true, },
 	weaponTypes = {
-		["Staff"] = true,
+		["Quarterstaff"] = true,
 	},
 	castTime = 1,
 	qualityStats = {
@@ -21745,7 +21745,7 @@ skills["StormWavePlayer"] = {
 	description = "Sweep your Quarterstaff, projecting a bolt of Lightning through the ground in a long fissure ahead of you.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Melee] = true, [SkillType.Area] = true, [SkillType.Lightning] = true, [SkillType.UsableWhileMoving] = true, [SkillType.CreatesFissure] = true, },
 	weaponTypes = {
-		["Staff"] = true,
+		["Quarterstaff"] = true,
 	},
 	castTime = 1,
 	qualityStats = {
@@ -21874,7 +21874,7 @@ skills["TempestBellPlayer"] = {
 	description = "Build Combo by successfully Striking Enemies with other skills. After reaching maximum Combo, use this skill to cause the Bell on your staff to grow to massive size as you drop it on the ground. The Bell damages enemies on impact and can be Hit by your skills, creating a damaging shockwave. Elemental Ailments applied to the Bell cause its shockwaves to deal extra damage of the corresponding type, and Hits which would have caused Knockback increase the area of effect of the shockwaves.",
 	skillTypes = { [SkillType.ComboStacking] = true, [SkillType.Melee] = true, [SkillType.RangedAttack] = true, [SkillType.Hit] = true, [SkillType.Attack] = true, [SkillType.Area] = true, [SkillType.Cooldown] = true, [SkillType.Duration] = true, [SkillType.Limit] = true, [SkillType.Sustained] = true, [SkillType.HasUsageCondition] = true, [SkillType.ToggleSpawnedObjectTargetable_DefaultOn] = true, [SkillType.ObjectDurability] = true, [SkillType.AttackInPlace] = true, [SkillType.SpecialAncestralBoost] = true, [SkillType.IsTempestBell] = true, },
 	weaponTypes = {
-		["Staff"] = true,
+		["Quarterstaff"] = true,
 	},
 	castTime = 1,
 	qualityStats = {
@@ -22152,7 +22152,7 @@ skills["TempestFlurryPlayer"] = {
 	description = "Perform a series of aggressive Strikes. When used in quick succession, the third use Strikes three times, and the fourth use performs a Final Strike that calls down a powerful Shocking bolt.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Strike] = true, [SkillType.Melee] = true, [SkillType.Lightning] = true, [SkillType.Area] = true, [SkillType.PerformsFinalStrike] = true, },
 	weaponTypes = {
-		["Staff"] = true,
+		["Quarterstaff"] = true,
 	},
 	castTime = 1,
 	qualityStats = {
@@ -22955,7 +22955,7 @@ skills["VaultingImpactPlayer"] = {
 	description = "Leap forward and Slam the ground, sending out a shockwave. The shockwave applies Broken Stance to Dazed enemies, causing any Hits against those enemies to deal extra damage.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Melee] = true, [SkillType.Slam] = true, [SkillType.Area] = true, [SkillType.Jumping] = true, [SkillType.Travel] = true, [SkillType.Physical] = true, [SkillType.Duration] = true, },
 	weaponTypes = {
-		["Staff"] = true,
+		["Quarterstaff"] = true,
 	},
 	castTime = 1,
 	qualityStats = {
@@ -23513,7 +23513,7 @@ skills["WaveOfFrostPlayer"] = {
 	description = "Flip backwards and send forth a Freezing wave in front of you, immediately Freezing enemies which are Primed for Freeze.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Melee] = true, [SkillType.Area] = true, [SkillType.Cold] = true, [SkillType.AttackInPlaceIsDefault] = true, [SkillType.Movement] = true, [SkillType.Jumping] = true, [SkillType.CanCancelActions] = true, },
 	weaponTypes = {
-		["Staff"] = true,
+		["Quarterstaff"] = true,
 	},
 	castTime = 1,
 	qualityStats = {
@@ -23644,7 +23644,7 @@ skills["WhirlingAssaultPlayer"] = {
 	description = "Advance while hitting enemies around you with a series of spinning Strikes.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Strike] = true, [SkillType.Melee] = true, [SkillType.Area] = true, },
 	weaponTypes = {
-		["Staff"] = true,
+		["Quarterstaff"] = true,
 	},
 	castTime = 1,
 	qualityStats = {
@@ -23775,7 +23775,7 @@ skills["GaleStrikePlayer"] = {
 	description = "Batter enemies at range by generating a gust of wind as you swing. Enemies will be Dazed and Knocked Back based on how close they are to you.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Melee] = true, [SkillType.Area] = true, [SkillType.Wind] = true, },
 	weaponTypes = {
-		["Staff"] = true,
+		["Quarterstaff"] = true,
 	},
 	castTime = 1,
 	qualityStats = {
@@ -24948,8 +24948,8 @@ skills["EngulfedInDarknessPlayer"] = {
 		["One Hand Axe"] = true,
 		["One Hand Mace"] = true,
 		["One Hand Sword"] = true,
+		["Quarterstaff"] = true,
 		["Spear"] = true,
-		["Staff"] = true,
 		["Talisman"] = true,
 		["Two Hand Axe"] = true,
 		["Two Hand Mace"] = true,
@@ -26932,7 +26932,9 @@ skills["DuplicityPlayer"] = {
 	description = "Prepare yourself to bait an attack and take advantage. The next time a nearby enemy would Hit you, Engulf them and all nearby enemies in Darkness, and teleport behind them in Stealth, leaving a Shade in your position to take the Hit instead and retaliate. Avoiding damage in this way causes you to accumulate Heavy Stun buildup, and none of this Skill's other effects will occur if the Hit Heavy Stuns you.",
 	skillTypes = { [SkillType.UsableWhileMoving] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Melee] = true, [SkillType.Channel] = true, [SkillType.CanCancelActions] = true, [SkillType.Area] = true, [SkillType.CreatesShades] = true, [SkillType.GrantsStealth] = true, [SkillType.RequiresBothHands] = true, [SkillType.Limit] = true, [SkillType.Duration] = true, },
 	weaponTypes = {
+		["Buckler"] = true,
 		["Dagger"] = true,
+		["Targe"] = true,
 	},
 	castTime = 1,
 	qualityStats = {
@@ -27077,8 +27079,8 @@ skills["EclipsePlayer"] = {
 		["One Hand Axe"] = true,
 		["One Hand Mace"] = true,
 		["One Hand Sword"] = true,
+		["Quarterstaff"] = true,
 		["Spear"] = true,
-		["Staff"] = true,
 		["Talisman"] = true,
 		["Two Hand Axe"] = true,
 		["Two Hand Mace"] = true,
@@ -28782,8 +28784,8 @@ skills["JaggedEdgePlayer"] = {
 		["One Hand Axe"] = true,
 		["One Hand Mace"] = true,
 		["One Hand Sword"] = true,
+		["Quarterstaff"] = true,
 		["Spear"] = true,
-		["Staff"] = true,
 		["Talisman"] = true,
 		["Two Hand Axe"] = true,
 		["Two Hand Mace"] = true,
@@ -31255,6 +31257,9 @@ skills["SoulCrystalPlayer"] = {
 	description = "Summon a Reviving Undead Companion to aid you in combat.",
 	skillTypes = { [SkillType.Minion] = true, [SkillType.MinionsCanExplode] = true, [SkillType.Totemable] = true, [SkillType.Multicastable] = true, [SkillType.Triggerable] = true, [SkillType.CreatesMinion] = true, [SkillType.HasReservation] = true, [SkillType.Persistent] = true, [SkillType.Companion] = true, [SkillType.CreatesCompanion] = true, [SkillType.AttackInPlace] = true, [SkillType.CreatesUndeadMinion] = true, },
 	minionSkillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Melee] = true, [SkillType.Strike] = true, [SkillType.Spell] = true, [SkillType.Area] = true, [SkillType.Projectile] = true, [SkillType.Chains] = true, [SkillType.Duration] = true, [SkillType.SummonsTotem] = true, [SkillType.DamageOverTime] = true, [SkillType.Channel] = true, [SkillType.RangedAttack] = true, [SkillType.ProjectilesFromUser] = true, [SkillType.Cooldown] = true, [SkillType.Barrageable] = true, [SkillType.Cascadable] = true, },
+	weaponTypes = {
+		["Staff"] = true,
+	},
 	castTime = 1,
 	qualityStats = {
 		{ "active_skill_minion_life_+%_final", 1, {  } },

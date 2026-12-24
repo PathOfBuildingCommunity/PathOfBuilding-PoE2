@@ -388,6 +388,7 @@ minions["RaisedSkeletonWarriors"] = {
 	accuracy = 1,
 	critChance = 5,
 	weaponType1 = "One Hand Sword",
+	weaponType2 = "Tower Shield",
 	limit = "ActiveSkeletonLimit",
 	baseMovementSpeed = 42,
 	spectreReservation = 50,

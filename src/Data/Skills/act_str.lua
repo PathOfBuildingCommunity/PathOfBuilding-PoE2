@@ -21,8 +21,8 @@ skills["AncestralCryPlayer"] = {
 		["One Hand Axe"] = true,
 		["One Hand Mace"] = true,
 		["One Hand Sword"] = true,
+		["Quarterstaff"] = true,
 		["Spear"] = true,
-		["Staff"] = true,
 		["Talisman"] = true,
 		["Two Hand Axe"] = true,
 		["Two Hand Mace"] = true,
@@ -6090,6 +6090,9 @@ skills["FortifyingCryPlayer"] = {
 	color = 1,
 	description = "Perform a Warcry that grants Guard and Triggers Shield Wave when subsequent Shield Attacks deal damage. This Skill's cooldown can be bypassed by expending an Endurance Charge.",
 	skillTypes = { [SkillType.Warcry] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.Hit] = true, [SkillType.ConsumesCharges] = true, [SkillType.Cooldown] = true, [SkillType.Physical] = true, [SkillType.ShieldSkill] = true, [SkillType.EmpowersOtherSkill] = true, [SkillType.UsableWhileMoving] = true, [SkillType.SkillConsumesEnduranceChargesOnUse] = true, [SkillType.Nova] = true, },
+	weaponTypes = {
+		["Targe"] = true,
+	},
 	castTime = 0.8,
 	qualityStats = {
 		{ "dummy_stat_display_nothing", 0.001, {  } },
@@ -6219,6 +6222,9 @@ skills["FortifyingCryShockwavePlayer"] = {
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/WarriorShieldingCry.dds",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Melee] = true, [SkillType.Area] = true, [SkillType.Physical] = true, [SkillType.Triggered] = true, [SkillType.Triggerable] = true, [SkillType.InbuiltTrigger] = true, [SkillType.ShieldSkill] = true, [SkillType.NonWeaponAttack] = true, [SkillType.NoAttackOrCastTime] = true, [SkillType.AttackInPlace] = true, },
+	weaponTypes = {
+		["Targe"] = true,
+	},
 	castTime = 0,
 	qualityStats = {
 		{ "active_skill_base_area_of_effect_radius", 0.2, {  } },
@@ -7324,8 +7330,8 @@ skills["HeraldOfAshPlayer"] = {
 		["One Hand Axe"] = true,
 		["One Hand Mace"] = true,
 		["One Hand Sword"] = true,
+		["Quarterstaff"] = true,
 		["Spear"] = true,
-		["Staff"] = true,
 		["Talisman"] = true,
 		["Two Hand Axe"] = true,
 		["Two Hand Mace"] = true,
@@ -7521,8 +7527,8 @@ skills["HeraldOfBloodPlayer"] = {
 		["One Hand Axe"] = true,
 		["One Hand Mace"] = true,
 		["One Hand Sword"] = true,
+		["Quarterstaff"] = true,
 		["Spear"] = true,
-		["Staff"] = true,
 		["Talisman"] = true,
 		["Two Hand Axe"] = true,
 		["Two Hand Mace"] = true,
@@ -13540,6 +13546,10 @@ skills["MagmaBarrierPlayer"] = {
 	color = 1,
 	description = "While active, increases your Block Chance passively and imbues your Shield with lava over time. When fully imbued, your next Block with your Shield raised will expend the lava to Trigger the Magma Spray skill and grant you an Endurance Charge.",
 	skillTypes = { [SkillType.Buff] = true, [SkillType.OngoingSkill] = true, [SkillType.HasReservation] = true, [SkillType.Fire] = true, [SkillType.Persistent] = true, [SkillType.ShieldSkill] = true, [SkillType.GeneratesCharges] = true, [SkillType.AffectedByCooldownRate] = true, },
+	weaponTypes = {
+		["Buckler"] = true,
+		["Targe"] = true,
+	},
 	castTime = 0,
 	qualityStats = {
 		{ "skill_igneous_shield_grants_block_chance_+%", 0.25, {  } },
@@ -13663,6 +13673,10 @@ skills["MagmaSprayPlayer"] = {
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/BruteMagmaBarrier.dds",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Melee] = true, [SkillType.Area] = true, [SkillType.Fire] = true, [SkillType.ShieldSkill] = true, [SkillType.Triggered] = true, [SkillType.Triggerable] = true, [SkillType.InbuiltTrigger] = true, [SkillType.NonWeaponAttack] = true, [SkillType.NoAttackOrCastTime] = true, },
+	weaponTypes = {
+		["Buckler"] = true,
+		["Targe"] = true,
+	},
 	castTime = 1,
 	qualityStats = {
 	},
@@ -15938,6 +15952,9 @@ skills["ResonatingShieldPlayer"] = {
 	color = 1,
 	description = "Repeatedly hammer your Shield with your weapon causing damaging shockwaves in an area around you. Enemies hit by the shockwave lose Armour for a duration. While Channelling Resonating Shield, your Shield is raised and you will Block all incoming Blockable hits.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Melee] = true, [SkillType.Physical] = true, [SkillType.Channel] = true, [SkillType.ShieldSkill] = true, [SkillType.UsableWhileMoving] = true, [SkillType.Area] = true, [SkillType.Sustained] = true, [SkillType.NonWeaponAttack] = true, [SkillType.ActiveBlock] = true, },
+	weaponTypes = {
+		["Targe"] = true,
+	},
 	castTime = 1,
 	qualityStats = {
 		{ "armour_break_amount_+%", 1, {  } },
@@ -17121,6 +17138,9 @@ skills["ShieldChargePlayer"] = {
 	color = 1,
 	description = "Channel to charge in the target direction. You will crash into enemies on your path, stopping your charge and dealing damage to enemies in an area, and extra damage to the enemies you collided with. While charging, your Shield is raised and you will Block all incoming Blockable hits.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.ShieldSkill] = true, [SkillType.Melee] = true, [SkillType.Area] = true, [SkillType.Physical] = true, [SkillType.Channel] = true, [SkillType.Travel] = true, [SkillType.NonWeaponAttack] = true, [SkillType.ActiveBlock] = true, },
+	weaponTypes = {
+		["Targe"] = true,
+	},
 	castTime = 1,
 	qualityStats = {
 		{ "base_additional_damage_from_distance_+%_final", 2, {  } },
@@ -17372,6 +17392,9 @@ skills["ShieldWallPlayer"] = {
 	color = 1,
 	description = "Ram your Shield into the ground, throwing up an Earthen wall. Enemies can attack your wall segments, and your Slams, Warcries, and Shield Charge will instantly shatter them all. The segments explode when shattered, damaging enemies in front of and around them.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Wall] = true, [SkillType.Duration] = true, [SkillType.ShieldSkill] = true, [SkillType.Physical] = true, [SkillType.Area] = true, [SkillType.NonWeaponAttack] = true, [SkillType.Melee] = true, [SkillType.CanCreateStoneElementals] = true, [SkillType.Limit] = true, },
+	weaponTypes = {
+		["Targe"] = true,
+	},
 	castTime = 1,
 	qualityStats = {
 		{ "shield_wall_damage_+%_final_when_slammed", 2, {  } },
@@ -17521,8 +17544,8 @@ skills["ShockwaveTotemPlayer"] = {
 		["One Hand Axe"] = true,
 		["One Hand Mace"] = true,
 		["One Hand Sword"] = true,
+		["Quarterstaff"] = true,
 		["Spear"] = true,
-		["Staff"] = true,
 		["Talisman"] = true,
 		["Two Hand Axe"] = true,
 		["Two Hand Mace"] = true,
@@ -17664,8 +17687,8 @@ skills["ShockwaveTotemQuakePlayer"] = {
 		["One Hand Axe"] = true,
 		["One Hand Mace"] = true,
 		["One Hand Sword"] = true,
+		["Quarterstaff"] = true,
 		["Spear"] = true,
-		["Staff"] = true,
 		["Talisman"] = true,
 		["Two Hand Axe"] = true,
 		["Two Hand Mace"] = true,
@@ -25363,8 +25386,8 @@ skills["GuillotineDropPlayer"] = {
 		["One Hand Axe"] = true,
 		["One Hand Mace"] = true,
 		["One Hand Sword"] = true,
+		["Quarterstaff"] = true,
 		["Spear"] = true,
-		["Staff"] = true,
 		["Talisman"] = true,
 		["Two Hand Axe"] = true,
 		["Two Hand Mace"] = true,
@@ -27826,6 +27849,10 @@ skills["ShieldThrowPlayer"] = {
 	color = 1,
 	description = "Throw your Shield to Chain to nearby enemies and Daze them before returning to you. Using this Skill while Channelling Raise Shield or Parry instead causes you to dash to the target, dealing damage and applying Parried to enemies Hit if your target is Dazed. This Skill remains out for a set amount of time before Returning.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Projectile] = true, [SkillType.AttackInPlace] = true, [SkillType.RangedAttack] = true, [SkillType.ProjectilesFromUser] = true, [SkillType.SingleMainProjectile] = true, [SkillType.ShieldSkill] = true, },
+	weaponTypes = {
+		["Buckler"] = true,
+		["Targe"] = true,
+	},
 	castTime = 1,
 	qualityStats = {
 		{ "base_projectile_speed_+%", 1.5, {  } },
