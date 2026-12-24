@@ -1476,6 +1476,9 @@ return function(mod, flag, skill)
 ["base_chance_to_inflict_bleeding_%"] = {
 	mod("BleedChance", "BASE", nil),
 },
+["base_aggravate_bleeding_on_attack_hit_chance_%"] = {
+	skill("aggravateBleedingOnHitChance", nil),
+},
 ["global_bleed_on_hit"] = {
 	mod("BleedChance", "BASE", nil),
 	value = 100,

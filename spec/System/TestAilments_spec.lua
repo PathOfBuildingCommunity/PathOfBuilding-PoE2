@@ -29,6 +29,43 @@ describe("TestAilments", function()
 		assert.are.equals(1.1, build.calcsTab.mainOutput.PoisonEffMult)
 	end)
 
+	it("aggravates Bleeding Concoction's own bleed without aggravating other attacks", function()
+		build.skillsTab:PasteSocketGroup("skillId:BleedingConcoctionPlayer Bleeding Concoction 20/0  1")
+		build.skillsTab:PasteSocketGroup("skillId:AcidicConcoctionPlayer Acidic Concoction 20/0  1")
+		build.mainSocketGroup = 1
+		runCallback("OnFrame")
+		local output = build.calcsTab.mainOutput
+		assert.are.equals(100, output.BleedChance)
+		assert.are.equals(2, output.BleedMagnitudeEffect)
+
+		build.configTab.input.conditionBleedAggravated = true
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		assert.are.equals(output.BleedDPS, build.calcsTab.mainOutput.BleedDPS)
+
+		build.mainSocketGroup = 2
+		build.configTab.input.conditionBleedAggravated = false
+		build.configTab.input.customMods = "100% chance to Bleed on Hit"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		assert.are.equals(1, build.calcsTab.mainOutput.BleedMagnitudeEffect)
+	end)
+
+	it("applies Fulminating Concoction's Shock chance and scales Shock magnitude with quality", function()
+		build.skillsTab:PasteSocketGroup("skillId:FulminatingConcoctionPlayer Fulminating Concoction 20/0  1")
+		build.configTab.input.conditionEnemyShocked = true
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		local output = build.calcsTab.mainOutput
+		local baseChance = output.MainHand.LightningHitAverage / output.EnemyAilmentThreshold * data.gameConstants.ShockChanceMultiplier
+		assert.are.near(3 * baseChance, output.MainHand.ShockChanceOnHit, 1e-9)
+		assert.are.equals(30, output.CurrentShock)
+
+		build.skillsTab.socketGroupList[1].gemList[1].quality = 20
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.are.equals(36, build.calcsTab.mainOutput.CurrentShock)
+  end)
 	it("separates Swift Affliction skill and ailment duration penalties", function()
 		build.itemsTab:CreateDisplayItemFromRaw("New Item\nWarmonger Bow")
 		build.itemsTab:AddDisplayItem()
