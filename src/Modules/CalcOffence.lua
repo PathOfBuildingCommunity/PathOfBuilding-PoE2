@@ -4341,7 +4341,7 @@ function calcs.offence(env, actor, activeSkill)
 		output.AftershockEffect = 1
 		if activeSkill.skillTypes[SkillType.Slam] and not skillData.cannotCauseAftershock then
 			output.AftershockChance = skillModList:Sum("BASE", cfg, "AftershockChance")
-			output.AftershockEffect = 1 + output.AftershockChance / 100
+			output.AftershockEffect = 1 + output.AftershockChance / 100 * skillModList:More(cfg, "AftershockDamage")
 		end
 
 		output.DpsMultiplier = ( skillData.dpsMultiplier or 1 ) * calcLib.mod(skillModList, skillCfg, "DPS") * output.AftershockEffect
