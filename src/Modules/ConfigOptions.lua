@@ -449,8 +449,8 @@ local configSettings = {
 		modList:NewMod("Multiplier:StoicismCap", "BASE", 20, "Config")
 	end },
 	{ label = "Parry:", ifFlag = "CanParry" },
-	{ var = "parryActive", type = "check", label = "Enemy has Parry Debuff", ifFlag = "CanParry", tooltip = "The Parry debuff grants:\n\tEnemies take 50% more Attack Damage", apply = function(val, modList, enemyModList)
-		modList:NewMod("Condition:ParryActive", "FLAG", true, "Config")
+	{ var = "parryActive", type = "check", label = "Enemy has Parry Debuff", ifFlag = "CanParry", tooltip = "Parried enemies cannot Evade Attacks and take 50% more Attack Damage.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:ParryActive", "FLAG", true, "Config", { type = "Condition", var = "CannotParry", neg = true })
 	end },
 	{ label = "Perforate:", ifSkill = "Perforate", includeTransfigured = true },
 	{ var = "perforateSpikeOverlap", type = "count", label = "# of Overlapping Spikes:", tooltip = "Affects the DPS of Perforate in Blood Stance.\nMaximum is limited by the number of Spikes of Perforate.", ifSkill = "Perforate", includeTransfigured = true, apply = function(val, modList, enemyModList)
@@ -1770,7 +1770,7 @@ Huge sets the radius to 11.
 	{ var = "overrideBuffBlinded", type = "count", label = "Effect of Blind (if not maximum):", ifOption = "conditionEnemyBlinded", tooltip = "If you have a guaranteed source of Blind, the strongest one will apply.", apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("BlindEffect", "OVERRIDE", val, "Config", {type = "GlobalEffect", effectType = "Buff" })
 	end },
-	{ var = "conditionEnemyPinned", type = "check", label = "Is the enemy Pinned?", tooltip ="Pinned enemies cannot move and cannot evade 4 seconds.\n They are also Light Stunned when they become pinned.", apply = function(val, modList, enemyModList)
+	{ var = "conditionEnemyPinned", type = "check", label = "Is the enemy Pinned?", tooltip = s_format("Pinned enemies cannot move, be moved or Evade. They are Light Stunned when they become Pinned.\nPin lasts %g seconds on enemies by default.", data.gameConstants.PinDuration), apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("Condition:Pinned", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
 		enemyModList:NewMod("Condition:Immobilised", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
 		enemyModList:NewMod("CannotEvade", "FLAG", true, "Config", { type = "Condition", var = "Effective" })

@@ -3139,25 +3139,30 @@ return function(mod, flag, skill)
 		value = 50,
 	},
 	{
+		flag("CannotEvade", { type = "GlobalEffect", effectType = "Debuff", effectName = "Parry Debuff", effectCond = "ParryActive" }, { type = "Condition", var = "Effective" }),
+		value = true,
+	},
+	{
 		skill("parryDebuffBaseMagnitude", 50),
 		value = 50,
 	},
 	{
-		flag("CanParry"),
+		flag("CanParry", { type = "Condition", var = "CannotParry", neg = true }),
 		value = true,
 	},
 },
 ["base_parry_buff_damage_taken_+%_final_to_apply"] = {
 	mod("DamageTaken", "MORE", nil, ModFlag.Attack, 0, { type = "GlobalEffect", effectType = "Debuff", effectName = "Parry Debuff", effectCond = "ParryActive" }, { type = "Condition", var = "Effective" }),
+	flag("CannotEvade", { type = "GlobalEffect", effectType = "Debuff", effectName = "Parry Debuff", effectCond = "ParryActive" }, { type = "Condition", var = "Effective" }),
 	skill("parryDebuffBaseMagnitude", nil),
-	flag("CanParry"),
+	flag("CanParry", { type = "Condition", var = "CannotParry", neg = true }),
 },
 ["base_parry_duration_ms"] = {
 	skill("parryDebuffDuration", nil),
 	div = 1000,
 	},
 ["base_cannot_apply_parried"] = {
-	flag("CannotParry"),
+	flag("Condition:CannotParry"),
 },
 ["base_maximum_active_block_distance_for_non_projectiles"] = {
 	skill("parryRangeNonProj", nil),
