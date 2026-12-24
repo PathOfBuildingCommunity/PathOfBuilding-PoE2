@@ -1181,6 +1181,9 @@ function calcs.initEnv(build, mode, override, specEnv)
 		lordOfTheWilds = nodesModsList:Flag(nil, "LordOfTheWilds") or modDB:Flag(nil, "LordOfTheWilds") or false,
 		arcaneArchery = nodesModsList:Flag(nil, "ArcaneArchery") or modDB:Flag(nil, "ArcaneArchery") or false,
 	}
+	-- Include weapon-rule flags and granted Keystones from equipped non-weapon items (e.g. Treefingers -> Giant's Blood)
+	-- BEFORE ValidateWeaponSlots / lastWeaponFlagState so item-granted rules keep off-hands equipped.
+	build.itemsTab:CollectItemWeaponFlags(weaponFlagState, nil, override)
 	-- Only mutate equipped items in the real build pass; calculator overrides (e.g. node power) are transient.
 	if mode == "MAIN" then
 		local cache = build.itemsTab.lastWeaponFlagState
@@ -1247,6 +1250,12 @@ function calcs.initEnv(build, mode, override, specEnv)
 				item = build.itemsTab.items[env.spec.jewels[slot.nodeId]]
 			else
 				item = build.itemsTab.items[slot.selItemId]
+			end
+			-- A comparison can remove the item granting permission to use this off hand.
+			if item and slotName:match("^Weapon 2") and override.repSlotName and not override.repSlotName:match("^Weapon ") then
+				if not build.itemsTab:IsItemValidForSlot(item, slotName, nil, weaponFlagState) then
+					goto continue
+				end
 			end
 			-- Ignore a bow's incompatible wand in transient calculations and stale saved sets.
 			if item and item.type == "Wand" and slotName:match("^Weapon 2") and not weaponFlagState.arcaneArchery then
