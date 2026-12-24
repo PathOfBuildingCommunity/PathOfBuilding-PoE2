@@ -745,6 +745,9 @@ statMap = {
 	["support_medveds_felling_attack_speed_+%_per_5_rage"] = {
 		mod("Speed", "INC", nil, ModFlag.Attack, 0, { type = "PerStat", stat = "Rage", div = 5 }),
 	},
+	["support_medveds_felling_lose_x%_of_life_per_5_rage_on_skill_use"] = {
+		mod("LifePercentCost", "BASE", nil, 0, 0, { type = "PerStat", stat = "Rage", div = 5 }),
+	},
 },
 #mods
 #skillEnd
