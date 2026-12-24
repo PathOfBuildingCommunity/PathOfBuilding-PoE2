@@ -1736,6 +1736,30 @@ describe("TestSkills", function()
 		assert.are.equals(2, build.calcsTab.mainEnv.weaponSetEnvs[2].weaponSet)
 	end)
 
+	it("uses an auxiliary exposure skill's assigned weapon-set passives for a different-set main skill", function()
+		build.skillsTab:PasteSocketGroup("Spark 20/0  1")
+		build.skillsTab:PasteSocketGroup("Frost Bomb 20/0  1")
+		local sparkGroup = build.skillsTab.socketGroupList[1]
+		local exposureGroup = build.skillsTab.socketGroupList[2]
+		assignWeaponSet(sparkGroup, 1)
+		assignWeaponSet(exposureGroup, 2)
+		build.mainSocketGroup = 1
+		runCallback("OnFrame")
+		assert.True(build.calcsTab.mainEnv.enemyDB:Flag(nil, "Condition:HasLightningExposure"))
+		local baseDamage = build.calcsTab.mainOutput.AverageDamage
+
+		local exposureEffectNode = build.spec.nodes[6950]
+		assert.are.equals("Exposure Effect", exposureEffectNode.dn)
+		exposureEffectNode.alloc = true
+		exposureEffectNode.allocMode = 2
+		build.spec.allocNodes[exposureEffectNode.id] = exposureEffectNode
+		recalculate()
+
+		assert.True(build.calcsTab.mainOutput.AverageDamage > baseDamage)
+		assert.are.equals(1, build.calcsTab.mainEnv.weaponSet)
+		assert.are.equals(2, build.calcsTab.mainEnv.weaponSetEnvs[2].weaponSet)
+	end)
+
 	it("uses the Items-tab context for a Both auxiliary skill", function()
 		build.skillsTab:PasteSocketGroup("Spark 20/0  1")
 		build.skillsTab:PasteSocketGroup("Elemental Weakness 20/0  1")
