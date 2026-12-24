@@ -5,8 +5,4 @@ return function(itemBases)
 #socketLimit 4
 #baseMatch BaseType Metadata/Items/Staves/AbstractStaff
 
-#type Staff
-#subType Warstaff
-#socketLimit 4
-#baseMatch BaseType Metadata/Items/Weapons/TwoHandWeapons/Staves/AbstractWarstaff
 end

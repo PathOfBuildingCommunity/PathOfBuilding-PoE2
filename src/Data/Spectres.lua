@@ -4,9 +4,9 @@
 -- Spectre Data
 -- Monster data (c) Grinding Gear Games
 --
-			return function(mod, flag)
-				---@class SpectreData
-				local minions = {}
+return function(mod, flag)
+	---@class SpectreData
+	local minions = {}
 -- Abyssal
 minions["Metadata/Monsters/LeagueAbyss/Lightless/Cocoon3Spectre"] = {
 	name = "Lightless Abomination",
@@ -2528,7 +2528,7 @@ minions["Metadata/Monsters/Mutewind/MutewindGirl"] = {
 	attackRange = 9,
 	accuracy = 1,
 	critChance = 5,
-	weaponType1 = "Warstaff",
+	weaponType1 = "Quarterstaff",
 	baseMovementSpeed = 42,
 	spectreReservation = 42,
 	companionReservation = 26.7,
@@ -2685,6 +2685,7 @@ minions["Metadata/Monsters/Mutewind/MutewindManSpearShield_"] = {
 	accuracy = 1,
 	critChance = 5,
 	weaponType1 = "Spear",
+	weaponType2 = "Tower Shield",
 	baseMovementSpeed = 41,
 	spectreReservation = 57,
 	companionReservation = 32.7,
@@ -3005,6 +3006,7 @@ minions["Metadata/Monsters/Mutewind/MutewindWomanSpearShield"] = {
 	accuracy = 1,
 	critChance = 5,
 	weaponType1 = "Spear",
+	weaponType2 = "Tower Shield",
 	baseMovementSpeed = 37,
 	spectreReservation = 53,
 	companionReservation = 31.2,
@@ -3752,6 +3754,7 @@ minions["Metadata/Monsters/BoneCultists/BoneCultists_Shield/BoneCultistShield"] 
 	attackRange = 17,
 	accuracy = 1,
 	critChance = 5,
+	weaponType2 = "Tower Shield",
 	baseMovementSpeed = 18,
 	spectreReservation = 77,
 	companionReservation = 40.2,
@@ -4006,6 +4009,7 @@ minions["Metadata/Monsters/LeagueExpeditionNew/Skeletons/ExpeditionSkeletonSword
 	accuracy = 1,
 	critChance = 5,
 	weaponType1 = "One Hand Sword",
+	weaponType2 = "Tower Shield",
 	baseMovementSpeed = 11,
 	spectreReservation = 50,
 	companionReservation = 30,
@@ -4208,6 +4212,7 @@ minions["Metadata/Monsters/Skeletons/BoneRabble/BoneRabbleSquire"] = {
 	accuracy = 1,
 	critChance = 5,
 	weaponType1 = "One Hand Axe",
+	weaponType2 = "Tower Shield",
 	baseMovementSpeed = 11,
 	spectreReservation = 50,
 	companionReservation = 30,
@@ -4371,6 +4376,7 @@ minions["Metadata/Monsters/Skeletons/Rusted/RustedSkeletonOneHandSwordShield"] =
 	accuracy = 1,
 	critChance = 5,
 	weaponType1 = "One Hand Sword",
+	weaponType2 = "Tower Shield",
 	baseMovementSpeed = 11,
 	spectreReservation = 50,
 	companionReservation = 30,
@@ -4620,7 +4626,6 @@ minions["Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderSoldier"] = {
 	companionReservation = 31.2,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
-		"Academy (Map)",
 		"Arastas (Act 4)",
 		"Cliffside (Map)",
 		"Enslavement Quarry (Act 5)",
@@ -4671,7 +4676,6 @@ minions["Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderOfficer_"] = {
 	companionReservation = 37.8,
 	monsterCategory = "Humanoid",
 	spawnLocation = {
-		"Academy (Map)",
 		"Arastas (Act 4)",
 		"Cliffside (Map)",
 		"Enslavement Quarry (Act 5)",
@@ -5070,7 +5074,7 @@ minions["Metadata/Monsters/Wolves/Wolf1"] = {
 		"MeleeAtAnimationSpeed",
 	},
 	modList = {
-		mod("Speed", "MORE", -10, 1, 0), -- MonsterAttackSpeedPenalties10 [active_skill_attack_speed_+%_final = -10]
+		mod("SkillData", "LIST", { key = "attackSpeedFinal" }, 0, 0), -- MonsterAttackSpeedPenalties10 [active_skill_attack_speed_+%_final = -10]
 		mod("StunDuration", "OVERRIDE", 2, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 2000]
 	},
 }
@@ -5662,7 +5666,7 @@ minions["Metadata/Monsters/Urchins/SlingUrchin1"] = {
 	modList = {
 		-- MonsterNecromancerRaisable [undead_description = 1]
 		-- MonsterSpellActionDistanceVariation20 [spell_maximum_action_distance_+% = -20]
-		mod("Speed", "MORE", -10, 1, 0), -- MonsterAttackSpeedPenalties10 [active_skill_attack_speed_+%_final = -10]
+		mod("SkillData", "LIST", { key = "attackSpeedFinal" }, 0, 0), -- MonsterAttackSpeedPenalties10 [active_skill_attack_speed_+%_final = -10]
 		mod("StunDuration", "OVERRIDE", 2.333, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 2333]
 	},
 }
@@ -6104,6 +6108,7 @@ minions["Metadata/Monsters/Gargoyle/GargoyleGolemRed"] = {
 	accuracy = 1,
 	critChance = 5,
 	weaponType1 = "One Hand Sword",
+	weaponType2 = "Tower Shield",
 	baseMovementSpeed = 23,
 	spectreReservation = 84,
 	companionReservation = 42.3,
@@ -6632,7 +6637,7 @@ minions["Metadata/Monsters/Wolves/RottenWolf1_"] = {
 		"TauntWolfRespond",
 	},
 	modList = {
-		mod("Speed", "MORE", -10, 1, 0), -- MonsterAttackSpeedPenalties10 [active_skill_attack_speed_+%_final = -10]
+		mod("SkillData", "LIST", { key = "attackSpeedFinal" }, 0, 0), -- MonsterAttackSpeedPenalties10 [active_skill_attack_speed_+%_final = -10]
 		mod("StunDuration", "OVERRIDE", 2, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 2000]
 	},
 }
@@ -6923,6 +6928,7 @@ minions["Metadata/Monsters/Skeletons/Basic/GraveSkeletonOneHandSwordShield"] = {
 	accuracy = 1,
 	critChance = 5,
 	weaponType1 = "One Hand Sword",
+	weaponType2 = "Tower Shield",
 	baseMovementSpeed = 11,
 	spectreReservation = 50,
 	companionReservation = 30,
@@ -6971,6 +6977,7 @@ minions["Metadata/Monsters/Skeletons/Basic/GraveSkeletonOneHandSwordShieldHusban
 	accuracy = 1,
 	critChance = 5,
 	weaponType1 = "One Hand Sword",
+	weaponType2 = "Tower Shield",
 	baseMovementSpeed = 11,
 	spectreReservation = 50,
 	companionReservation = 30,
@@ -7635,6 +7642,7 @@ minions["Metadata/Monsters/LeagueExpeditionNew/MercurialArmour/MercurialArmourAx
 	accuracy = 1,
 	critChance = 5,
 	weaponType1 = "One Hand Axe",
+	weaponType2 = "Tower Shield",
 	baseMovementSpeed = 37,
 	spectreReservation = 60,
 	companionReservation = 34.2,
@@ -9929,7 +9937,7 @@ minions["Metadata/Monsters/TwigMonsters/DredgeFiend"] = {
 	attackRange = 8,
 	accuracy = 1,
 	critChance = 5,
-	weaponType1 = "Warstaff",
+	weaponType1 = "Quarterstaff",
 	baseMovementSpeed = 11,
 	spectreReservation = 91,
 	companionReservation = 45,
@@ -10095,7 +10103,7 @@ minions["Metadata/Monsters/VaalSavage/CannibalTribeShaman"] = {
 	attackRange = 10,
 	accuracy = 1,
 	critChance = 5,
-	weaponType1 = "Warstaff",
+	weaponType1 = "Quarterstaff",
 	baseMovementSpeed = 9,
 	spectreReservation = 84,
 	companionReservation = 42.3,
@@ -10362,7 +10370,7 @@ minions["Metadata/Monsters/VaalSavage/VaalSavageShaman"] = {
 	attackRange = 9,
 	accuracy = 1,
 	critChance = 5,
-	weaponType1 = "Warstaff",
+	weaponType1 = "Quarterstaff",
 	baseMovementSpeed = 46,
 	spectreReservation = 84,
 	companionReservation = 42.3,
@@ -11888,7 +11896,7 @@ minions["Metadata/Monsters/Cenobite/CenobiteHighborn/CenobiteHighborn"] = {
 	attackRange = 9,
 	accuracy = 1,
 	critChance = 5,
-	weaponType1 = "Warstaff",
+	weaponType1 = "Quarterstaff",
 	baseMovementSpeed = 11,
 	spectreReservation = 67,
 	companionReservation = 36.6,
@@ -12805,6 +12813,7 @@ minions["Metadata/Monsters/Procession/ProcessionAxeShield"] = {
 	accuracy = 1,
 	critChance = 5,
 	weaponType1 = "One Hand Axe",
+	weaponType2 = "Tower Shield",
 	baseMovementSpeed = 35,
 	spectreReservation = 53,
 	companionReservation = 31.2,
@@ -12842,7 +12851,7 @@ minions["Metadata/Monsters/Procession/ProcessionSpear_"] = {
 	attackRange = 23,
 	accuracy = 1,
 	critChance = 5,
-	weaponType1 = "Warstaff",
+	weaponType1 = "Quarterstaff",
 	baseMovementSpeed = 41,
 	spectreReservation = 53,
 	companionReservation = 31.2,
@@ -13568,6 +13577,7 @@ minions["Metadata/Monsters/VaalHumanoids/VaalHumanoidSwordShield/VaalHumanoidSwo
 	accuracy = 1,
 	critChance = 5,
 	weaponType1 = "One Hand Sword",
+	weaponType2 = "Tower Shield",
 	baseMovementSpeed = 32,
 	spectreReservation = 62,
 	companionReservation = 34.8,
@@ -13897,7 +13907,7 @@ minions["Metadata/Monsters/FallenGods/FallenGodsStalkerFoundry_"] = {
 	companionReservation = 31.2,
 	monsterCategory = "Demon",
 	spawnLocation = {
-		"Divine Heights (Map)",
+		"Cloister (Map)",
 		"Eternal Pantheon (Act 5)",
 		"Mawdun Mine (Act 2)",
 		"Found in Maps",
@@ -13978,7 +13988,6 @@ minions["Metadata/Monsters/FallenGods/FallenHooksFoundry"] = {
 	companionReservation = 32.1,
 	monsterCategory = "Demon",
 	spawnLocation = {
-		"Divine Heights (Map)",
 		"Eternal Pantheon (Act 5)",
 		"Mawdun Mine (Act 2)",
 		"Found in Maps",
@@ -14294,6 +14303,7 @@ minions["Metadata/Monsters/SkeletalKnight/SkeletalKnight"] = {
 	attackRange = 15,
 	accuracy = 1,
 	critChance = 5,
+	weaponType2 = "Tower Shield",
 	baseMovementSpeed = 16,
 	spectreReservation = 91,
 	companionReservation = 45,
@@ -16253,7 +16263,6 @@ minions["Metadata/Monsters/DrownedCrew/DrownedCrewSword_"] = {
 		"Flotsam (Map)",
 		"Journey's End (Act 4)",
 		"Kedge Bay (Act 4)",
-		"Marooned (Map)",
 		"Port (Map)",
 		"The Drowned City (Act 3)",
 		"Found in Maps",
@@ -16502,7 +16511,6 @@ minions["Metadata/Monsters/Pirates/PirateBarrel"] = {
 		"Castaway (Map)",
 		"Flotsam (Map)",
 		"Journey's End (Act 4)",
-		"Marooned (Map)",
 		"Oriath Harbour (Act 5)",
 		"Found in Maps",
 	},
@@ -17653,6 +17661,7 @@ minions["Metadata/Monsters/Goblins/GoblinStiltsFighter/GoblinStiltsFighter"] = {
 	accuracy = 1,
 	critChance = 6,
 	weaponType1 = "Spear",
+	weaponType2 = "Tower Shield",
 	baseMovementSpeed = 32,
 	spectreReservation = 46,
 	companionReservation = 28.2,
@@ -18325,7 +18334,6 @@ minions["Metadata/Monsters/KaruiSoulCaster/KaruiSoulCaster_"] = {
 		"Morukoa Castle",
 		"Sinkhole (Map)",
 		"Found in Maps",
-		"Trail (Map)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -18372,7 +18380,6 @@ minions["Metadata/Monsters/FallenKarui/FallenKaruiArcher_______"] = {
 		"Sinkhole (Map)",
 		"Tavakai's Dream (Act 6)",
 		"Found in Maps",
-		"Trail (Map)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -18407,6 +18414,7 @@ minions["Metadata/Monsters/FallenKarui/FallenKaruiShieldAxe"] = {
 	accuracy = 1,
 	critChance = 5,
 	weaponType1 = "One Hand Axe",
+	weaponType2 = "Tower Shield",
 	baseMovementSpeed = 41,
 	spectreReservation = 67,
 	companionReservation = 36.6,
@@ -18417,7 +18425,6 @@ minions["Metadata/Monsters/FallenKarui/FallenKaruiShieldAxe"] = {
 		"Morukoa Castle",
 		"Sinkhole (Map)",
 		"Found in Maps",
-		"Trail (Map)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -18460,7 +18467,6 @@ minions["Metadata/Monsters/FallenKarui/FallenKaruiTwoHandAxe"] = {
 		"Morukoa Castle",
 		"Sinkhole (Map)",
 		"Found in Maps",
-		"Trail (Map)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -18502,7 +18508,6 @@ minions["Metadata/Monsters/FallenKarui/FallenKaruiOneHandMace"] = {
 		"Morukoa Castle",
 		"Sinkhole (Map)",
 		"Found in Maps",
-		"Trail (Map)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -19529,7 +19534,6 @@ minions["Metadata/Monsters/KaruiWarriorHorn/KaruiWarriorHorn_"] = {
 		"Morukoa Castle",
 		"Sinkhole (Map)",
 		"Found in Maps",
-		"Trail (Map)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -19662,6 +19666,7 @@ minions["Metadata/Monsters/TwilightOrderStigmata/TwilightOrderStigmataMace_"] = 
 		"Arastas (Act 4)",
 		"Cliffside (Map)",
 		"Cradle of the Nine (Act 5)",
+		"Mezzanine (Map)",
 		"Noble Terraces (Act 5)",
 		"Square of the Saviour (Act 5)",
 		"The Excavation (Act 4)",
@@ -19747,7 +19752,7 @@ minions["Metadata/Monsters/TwilightOrderSorceror/TwilightOrderSorcerer"] = {
 	attackRange = 14,
 	accuracy = 1,
 	critChance = 5,
-	weaponType1 = "Warstaff",
+	weaponType1 = "Quarterstaff",
 	baseMovementSpeed = 13,
 	spectreReservation = 57,
 	companionReservation = 32.7,
@@ -19759,7 +19764,6 @@ minions["Metadata/Monsters/TwilightOrderSorceror/TwilightOrderSorcerer"] = {
 		"Square of the Saviour (Act 5)",
 		"The Excavation (Act 4)",
 		"Found in Maps",
-		"Urban Park (Map)",
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
@@ -19940,6 +19944,7 @@ minions["Metadata/Monsters/LeagueIncursionNew/Smithy/ProcessionSwordShieldIncurs
 	accuracy = 1,
 	critChance = 5,
 	weaponType1 = "One Hand Sword",
+	weaponType2 = "Tower Shield",
 	baseMovementSpeed = 32,
 	spectreReservation = 53,
 	companionReservation = 31.2,
@@ -21364,7 +21369,7 @@ minions["Metadata/Monsters/BloodClan/BloodClanBirdFisherman"] = {
 	attackRange = 12,
 	accuracy = 1,
 	critChance = 5,
-	weaponType1 = "Warstaff",
+	weaponType1 = "Quarterstaff",
 	baseMovementSpeed = 31,
 	spectreReservation = 53,
 	companionReservation = 31.2,
@@ -22333,7 +22338,7 @@ minions["Metadata/Monsters/LeagueIncursionNew/CommanderNew/VaalGuardSpearIncursi
 	attackRange = 20,
 	accuracy = 1,
 	critChance = 5,
-	weaponType1 = "Warstaff",
+	weaponType1 = "Quarterstaff",
 	baseMovementSpeed = 11,
 	spectreReservation = 53,
 	companionReservation = 31.2,
@@ -22417,6 +22422,7 @@ minions["Metadata/Monsters/LeagueIncursionNew/Garrison/VaalOverseerLivingIncursi
 	accuracy = 1,
 	critChance = 5,
 	weaponType1 = "One Hand Sword",
+	weaponType2 = "Tower Shield",
 	baseMovementSpeed = 46,
 	spectreReservation = 77,
 	companionReservation = 40.2,
@@ -22662,7 +22668,7 @@ minions["Metadata/Monsters/LeagueIncursionNew/Thaumaturge/VaalThaumaturgeSpear"]
 	attackRange = 20,
 	accuracy = 1,
 	critChance = 5,
-	weaponType1 = "Warstaff",
+	weaponType1 = "Quarterstaff",
 	baseMovementSpeed = 11,
 	spectreReservation = 62,
 	companionReservation = 34.8,
@@ -25536,5 +25542,5 @@ minions["Metadata/Monsters/MudBurrower/DevourerDuo/DevourerBossDuoHeadMinion"] =
 		-- set_use_boss_incremental_stats [set_use_boss_incremental_stats = 1]
 	},
 }
-			    return minions
-			end
+    return minions
+end

@@ -7,6 +7,138 @@ describe("TestAilments", function()
 		-- newBuild() takes care of resetting everything in setup()
 	end)
 
+	it("scales only Acidic Concoction's Gas Cloud with the number of Poisons converted", function()
+		build.skillsTab:PasteSocketGroup("skillId:AcidicConcoctionPlayer Acidic Concoction 20/20  1")
+		local gem = build.skillsTab.socketGroupList[1].gemList[1]
+		build.configTab.input.multiplierPoisonOnEnemy = 5
+		local function calculate(part, converted)
+			gem.statSet = { AcidicConcoctionPlayer = part }
+			build.configTab.input.multiplierPoisonsConverted = converted
+			build.configTab:BuildModList()
+			build.buildFlag = true
+			runCallback("OnFrame")
+			return build.calcsTab.mainOutput
+		end
+
+		local cloud = calculate(2, 0)
+		assert.are.equal(0, cloud.TotalDPS)
+		assert.is_true(cloud.PoisonDPS > 0)
+		assert.are.equal(15, cloud.AreaOfEffectRadius)
+		local boosted = calculate(2, 2)
+		-- Poison damage uses rounded hit values.
+		assert.are.near(1.6 * cloud.PoisonDPS, boosted.PoisonDPS, 0.2)
+		assert.are.equal(1.6, boosted.AreaOfEffectMod)
+		assert.are.equal(18, boosted.AreaOfEffectRadius)
+
+		local flask = calculate(1, 0)
+		assert.are.equal(22, flask.AreaOfEffectRadius)
+		assert.is_true(flask.TotalDPS > 0)
+		local boostedFlask = calculate(1, 2)
+		assert.are.equal(flask.TotalDPS, boostedFlask.TotalDPS)
+		assert.are.equal(flask.AreaOfEffectRadius, boostedFlask.AreaOfEffectRadius)
+		local explosion = calculate(3, 0)
+		assert.is_true(explosion.TotalDPS > 0)
+		assert.are.equal(explosion.TotalDPS, calculate(3, 2).TotalDPS)
+	end)
+
+	it("scales Shattering Concoction's Exposure on another skill with quality", function()
+		build.skillsTab:PasteSocketGroup("Fireball 20/0  1")
+		build.skillsTab:PasteSocketGroup("skillId:ShatteringConcoctionPlayer Shattering Concoction 20/0  1")
+		build.mainSocketGroup = 1
+		build.configTab.input.enemyIsBoss = "None"
+		build.configTab.input.conditionEnemyFireExposure = true
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		assert.are.equal(-30, build.calcsTab.mainEnv.enemyDB:Sum("BASE", nil, "FireResist"))
+
+		build.skillsTab.socketGroupList[2].gemList[1].quality = 20
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.are.equal(-39, build.calcsTab.mainEnv.enemyDB:Sum("BASE", nil, "FireResist"))
+	end)
+
+	it("counts only the strongest gas cloud alongside regular poison", function()
+		build.itemsTab:CreateDisplayItemFromRaw("New Item\nWarmonger Bow")
+		build.itemsTab:AddDisplayItem()
+		build.configTab.input.customMods = [[
+			Targets can be affected by +3 of your Poisons at the same time
+			Adds 100 to 200 Fire Damage to Attacks
+			100% chance to Bleed on Hit
+			100% chance to Poison on Hit
+		]]
+		build.configTab:BuildModList()
+		local function addCloud(name, id)
+			build.skillsTab:PasteSocketGroup(name .. " 20/0  1")
+			build.mainSocketGroup = #build.skillsTab.socketGroupList
+			local group = build.skillsTab.socketGroupList[build.mainSocketGroup]
+			group.gemList[1].statSet = { [id] = 2 }
+			group.includeInFullDPS = true
+			runCallback("OnFrame")
+			return build.calcsTab.mainOutput
+		end
+		local gas = addCloud("Gas Arrow", "GasArrowPlayer")
+		assert.are.equal(1, gas.PoisonStacksMax)
+		assert.is_true(gas.PoisonDPS > 0)
+		assert.are.equal(0, gas.IgniteDPS or 0)
+		assert.are.equal(0, gas.BleedDPS or 0)
+		local gasDPS, speed = gas.PoisonDPS, gas.Speed
+		build.configTab.input.customMods = build.configTab.input.customMods .. "\n100% increased Attack Speed"
+		build.configTab:BuildModList()
+		local faster = addCloud("Gas Arrow", "GasArrowPlayer")
+		assert.is_true(faster.Speed > speed)
+		assert.are.near(gasDPS, faster.PoisonDPS, 0.001)
+		local regular = addCloud("Poisonburst Arrow", "PoisonBurstArrowPlayer")
+		assert.are.equal(4, regular.PoisonStacksMax)
+		assert.are.near(gasDPS + regular.PoisonDPS, regular.FullDPS, 0.001)
+
+		build.mainSocketGroup = 1
+		build.skillsTab.socketGroupList[1].gemList[1].statSet.GasArrowPlayer = 1
+		build.buildFlag = true
+		runCallback("OnFrame")
+		local hit = build.calcsTab.mainOutput
+		assert.is_true(hit.IgniteDPS > 0 and hit.BleedDPS > 0 and hit.PoisonDPS > 0)
+	end)
+
+	it("only ignites with Explosive Spear's frenzy-charged fake hit", function()
+		build.itemsTab:CreateDisplayItemFromRaw("New Item\nHardwood Spear")
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Explosive Spear 20/0  1")
+		build.skillsTab.socketGroupList[1].gemList[1].statSet = { ExplosiveSpearPlayer = 3 }
+		build.configTab.input.customMods = "Adds 100 to 200 Chaos Damage to Attacks\n100% chance to Poison on Hit"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		local output = build.calcsTab.mainOutput
+		assert.is_true(output.IgniteDPS > 0)
+		assert.are.equal(0, output.TotalDPS)
+		assert.are.equal(0, output.PoisonDPS or 0)
+	end)
+
+	it("Viper Strike gains an extra poison stack only while dual wielding", function()
+		build.skillsTab:PasteSocketGroup("Viper Strike 20/0  1")
+		for hand = 1, 2 do
+			local dagger = new("Item"):Item("New Item\nSimple Dagger")
+			build.itemsTab:AddItem(dagger)
+			build.itemsTab.slots["Weapon "..hand].selItemId = dagger.id
+			build.buildFlag = true
+			runCallback("OnFrame")
+			assert.are.equal(hand, build.calcsTab.mainOutput.PoisonStacksMax)
+		end
+	end)
+
+	it("adds uncapped Necrotic Poison from each skill instance", function()
+		build.skillsTab:PasteSocketGroup("skillId:AcidicConcoctionPlayer Acidic Concoction 20/0  1")
+		local group = build.skillsTab.socketGroupList[1]
+		group.includeInFullDPS = true
+		group.gemList[1].count = 2
+		build.configTab.input.customMods = "100% chance to Poison on Hit"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		local output = build.calcsTab.mainOutput
+		assert.are.equal(math.huge, output.PoisonStacksMax)
+		assert.is_true(output.PoisonDPS > 0)
+		assert.are.near(2 * (output.TotalDPS + output.PoisonDPS), output.FullDPS, 0.001)
+	end)
+
 	it("applies Chill to the enemy once, and Slowing Potency reduces the slow", function()
 		local function enemyActionSpeed()
 			return build.calcsTab.calcs.actionSpeedMod(build.calcsTab.mainEnv.player.enemy)
@@ -99,10 +231,11 @@ describe("TestAilments", function()
 		assert.True(temporalChainsSlowedDmg > nonSlowedDmg, "damage should be higher with Temporal Chains curse")
 	end)
 
-	it("increases damage over time against Withered enemies without scaling hits", function()
+	it("scales damage over time with Withered and adds fire hits with Blackflame", function()
 		build.skillsTab:PasteSocketGroup("Flame Wall 15/0  1")
 		build.skillsTab:PasteSocketGroup("Essence Drain 15/0  1")
 		build.skillsTab:PasteSocketGroup("Withering Presence 15/0  1")
+		build.skillsTab:PasteSocketGroup("Fireball 15/0  1")
 
 		local function outputAtStacks(group, stacks)
 			build.mainSocketGroup = group
@@ -120,6 +253,28 @@ describe("TestAilments", function()
 		assert.near(baseFireDot * 1.5, outputAtStacks(1, 15).TotalDot, 0.0001)
 		assert.are.equal(10, build.calcsTab.mainEnv.enemy.modDB:GetMultiplier("WitheredStack"))
 		assert.are.equal(baseChaosHit, outputAtStacks(2, 10).AverageHit)
+		assert.are.equal(outputAtStacks(4, 0).AverageHit, outputAtStacks(4, 10).AverageHit)
+
+		local ring = new("Item"):Item([[
+			Rarity: UNIQUE
+			Blackflame
+			Amethyst Ring
+			Implicits: 0
+			Ignite you inflict deals Chaos Damage instead of Fire Damage
+			Withered you inflict also increases Fire Hit Damage Taken
+		]])
+		build.itemsTab:AddItem(ring)
+		build.itemsTab:EquipItemInSet(ring, build.itemsTab.activeItemSetId)
+		build.configTab.input.enemyChaosResist = 25
+		build.configTab.input.customMods = "20% increased Withered Magnitude"
+		local base = outputAtStacks(4, 0)
+		local withered = outputAtStacks(4, 10)
+		assert.is_true(base.AverageHit > 0 and base.IgniteDPS > 0)
+		assert.is_true(build.calcsTab.mainEnv.player.mainSkill.skillData.IgniteToChaos)
+		assert.near(0.75, base.IgniteEffMult, 0.0001)
+		assert.near(base.AverageHit * 1.6, withered.AverageHit, 0.0001)
+		assert.near(base.IgniteDPS * 1.6, withered.IgniteDPS, 0.0001)
+		assert.are.equal(outputAtStacks(2, 0).AverageHit, outputAtStacks(2, 10).AverageHit)
 	end)
 
 	it("adds chaos hit damage taken to the player's Withered with Withering Disintegration", function()

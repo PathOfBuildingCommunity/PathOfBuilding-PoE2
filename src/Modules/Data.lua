@@ -32,27 +32,31 @@ local itemTypes = {
 	"dagger",
 	"fishing",
 	"flail",
-	"focus",
 	"mace",
+	"sceptre",
 	"spear",
 	"staff",
-	"sceptre",
+	"quarterstaff",
 	"sword",
-	"talisman",
 	"wand",
-	"body",
-	"gloves",
 	"helmet",
+	"body",
+	"focus",
+	"gloves",
 	"boots",
-	"shield",
+	"buckler",
+	"targe",
+	"crestshield",
+	"towershield",
 	"quiver",
+	"traptool",
 	"amulet",
 	"ring",
 	"belt",
 	"jewel",
 	"flask",
+	"talisman",
 	"incursionlimb",
-	"traptool",
 }
 
 local function makeSkillMod(modName, modType, modVal, flags, keywordFlags, ...)
@@ -291,7 +295,7 @@ data.misc = { -- magic numbers
 	CompanionRevivalTimeBase = data.characterConstants["global_companion_resummon_time_ms"] / 1000,
 	BrandAttachmentRangeBase = 30,
 	ProjectileDistanceCap = 150,
-	MinStunChanceNeeded = 20,
+	MinStunChanceNeeded = data.gameConstants["LightStunMinimumChancePlayer"],
 	StunBaseMult = 200,
 	StunBaseDuration = data.characterConstants["stun_base_duration_override_ms"] / 1000,
 	MinionBaseStunDuration = (data.monsterConstants["stun_base_duration_override_ms"] + data.playerMinionIntrinsicStats["stun_base_duration_override_ms"]) / 1000,
@@ -381,6 +385,7 @@ data.cursePriority = {
 data.keystones = {
 	"Acrobatics",
 	"Ancestral Bond",
+	"Arcane Archery",
 	"Avatar of Fire",
 	"Blackflame Covenant",
 	"Blood Magic",
@@ -391,11 +396,14 @@ data.keystones = {
 	"Dance with Death",
 	"Eldritch Battery",
 	"Elemental Equilibrium",
+	"Embrace the Night",
+	"Emergency Aid",
 	"Eternal Youth",
 	"Giant's Blood",
 	"Glancing Blows",
 	"Heartstopper",
 	"Hollow Palm Technique",
+	"Indomitable Will",
 	"Iron Reflexes",
 	"Lord of the Wilds",
 	"Mind Over Matter",
@@ -414,6 +422,7 @@ data.keystones = {
 	"Walker of the Wilds",
 	"Whispers of Doom",
 	"Wildsurge Incantation",
+	"Withering Disintegration",
 	"Zealot's Oath",
 }
 
@@ -490,6 +499,7 @@ data.defaultAilmentDamageTypes = {
 -- Used in ModStoreClass:ScaleAddMod(...) to identify high precision modifiers
 data.defaultHighPrecision = 1
 data.modScalability = LoadModule("Data/ModScalability")
+data.keywordPopups = LoadModule("Data/KeywordPopups")
 data.highPrecisionMods = {
 	["CritChance"] = {
 		["BASE"] = 2,
@@ -622,8 +632,8 @@ data.weaponTypeInfo = {
 	["Spear"] = { oneHand = true, melee = true, flag = "Spear" },
 	["Flail"] = { oneHand = true, melee = true, flag = "Flail" },
 	["Trap"] = { oneHand = false, melee = false, flag = "Trap" },
-	["Staff"] = { oneHand = false, melee = true, flag = "Staff", label = "Quarterstaff" },
-	["Warstaff"] = { oneHand = false, melee = true, flag = "Warstaff" },
+	["Staff"] = { oneHand = false, melee = false, flag = "Staff" },
+	["Quarterstaff"] = { oneHand = false, melee = true, flag = "Quarterstaff" },
 	["Wand"] = { oneHand = true, melee = false, flag = "Wand" },
 	["One Hand Axe"] = { oneHand = true, melee = true, flag = "Axe" },
 	["One Hand Mace"] = { oneHand = true, melee = true, flag = "Mace" },
@@ -734,7 +744,10 @@ end
 data.jewelRadius = data.setJewelRadiiGlobally(latestTreeVersion)
 
 -- Stat descriptions
+data.statLookups = LoadModule("Data/StatLookups")
 data.describeStats = LoadModule("Modules/StatDescriber")
+
+data.charmEmpowerments = LoadModule("Data/CharmEmpowerments")
 
 -- Load item modifiers
 data.itemMods = {
@@ -747,25 +760,29 @@ data.itemMods = {
 	Corruption = LoadModule("Data/ModCorrupted"),
 	Runes = LoadModule("Data/ModRunes"),
 	Exclusive = LoadModule("Data/ModItemExclusive"),
-	Desecrated = LoadModule("Data/ModVeiled")
+	Desecrated = LoadModule("Data/ModVeiled"),
+	Bloodmarked = LoadModule("Data/ModBloodmarked"),
 }
 
+-- Time-lost jewel mod prefixes keyed by node type. These are not a part of the stat descriptor and
+-- need to be added manually
+data.jewelRadiusNodeTypePrefixes = {
+	[1] = "Small Passive Skills in Radius also grant ",
+	[2] = "Notable Passive Skills in Radius also grant ",
+}
 -- update JewelRadius affixes for Time-Lost jewels
 do
 	for _, key in ipairs({ "Jewel", "Desecrated" }) do
 		for index, value in pairs(data.itemMods[key]) do
 			if (index:find("JewelRadius") or index:find("AbyssModRadiusJewel")) and value.nodeType and value[1] then
-				if value.nodeType == 1 then
-					value[1] = "Small Passive Skills in Radius also grant " .. value[1]
-				elseif value.nodeType == 2 then
-					value[1] = "Notable Passive Skills in Radius also grant " .. value[1]
-				end
+				value[1] = (data.jewelRadiusNodeTypePrefixes[value.nodeType] or "") .. value[1]
 			end
 		end
 	end
 end
 
 data.essences = LoadModule("Data/Essence")
+data.affinities = LoadModule("Data/Affinities")
 data.emotions = LoadModule("Data/LiquidEmotions")
 data.costs = LoadModule("Data/Costs")
 data.buildFileInventorySlotMap = LoadModule("Data/InventorySlots")
@@ -1264,14 +1281,25 @@ for name, list in pairs(data.itemBasesByName) do
 			type = type .. ": " .. base.subType
 		end
 		local label = #visible > 1 and name .. " (" .. data.getItemBaseDistinction(base, visible) .. ")" or name
+		local searchFilter = label
+		if base.implicit then
+			searchFilter = searchFilter .. " " .. base.implicit
+		end
+		local flaskOrCharm = base.flask or base.charm
+		if flaskOrCharm and flaskOrCharm.buff then
+			searchFilter = searchFilter .. " " .. t_concat(flaskOrCharm.buff, " ")
+		end
 		data.itemBaseLists[type] = data.itemBaseLists[type] or { }
-		table.insert(data.itemBaseLists[type], { label = label, name = name, id = base.id, base = base })
+		table.insert(data.itemBaseLists[type], { label = label, name = name, id = base.id, base = base, searchFilter = searchFilter })
 	end
 end
 data.itemBaseTypeList = { }
 for type, list in pairs(data.itemBaseLists) do
 	table.insert(data.itemBaseTypeList, type)
 	table.sort(list, function(a, b)
+		if a.name ~= b.name then
+			return a.name < b.name
+		end
 		if a.base.req and b.base.req then
 			if a.base.req.level == b.base.req.level then
 				return a.label < b.label
@@ -1293,10 +1321,20 @@ for oldName, newName in pairs(data.renamedBases) do
 	data.itemBasesByName[oldName] = data.itemBasesByName[newName]
 end
 
+-- Accept the previous base name in saved builds and pasted items.
+data.itemBasesByName["Blessed Claymore"] = data.itemBasesByName["Vampiric Longsword"]
+
 -- Rare templates
 data.rares = LoadModule("Data/Rares")
 
 -- Uniques (loaded after version-specific data because reasons)
+data.renamedUniques = {
+	["Aerisvane's Wings"] = "Pledge of Absolution",
+	["Horns of Bynden"] = "Horns of Brynden",
+	["Infernoclasp"] = "Molten Tenet",
+	["Kingsguard"] = "The Biting Gale",
+	["The Dancing Mirage"] = "Vow of Naoma",
+}
 data.uniques = { }
 for _, type in pairs(itemTypes) do
 	data.uniques[type] = LoadModule("Data/Uniques/"..type)
@@ -1304,8 +1342,6 @@ end
 data.uniques['race'] = LoadModule("Data/Uniques/Special/race")
 LoadModule("Data/Uniques/Special/Generated")
 LoadModule("Data/Uniques/Special/New")
-
-data.questRewards = LoadModule("Data/QuestRewards")
 
 data.flavourText = LoadModule("Data/FlavourText")
 data.worldAreas = {}

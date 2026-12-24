@@ -81,7 +81,12 @@ return function(mod, flag)
 #skill LivingLightningZapSpell
 #emit
 
+#monster Metadata/Monsters/Bugbot/BugbotRockyNoEmergePlayerSummoned SkitteringStone
+#limit ActiveSkitteringStoneLimit
+#emit
+
 #monster Metadata/Monsters/Daemon/ArtilleryPlayer/SummonArtilleryDaemon TacticianMinion
+#mod flag("HiddenMonster")
 #emit
 
 #monster Metadata/Monsters/HyenaMonster/HyenaCompanionPlayerSummoned HyenaMinion

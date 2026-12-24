@@ -3,6 +3,71 @@
 return {
 -- Amulet
 [[
+Bonemeld
+Gold Amulet
+League: Conquerors of Wraeclast
+UniqueAllAttributes21
+UniqueArmourPerUndeadMinion1
+UniqueBlockPerUndeadMinion1
+UniqueGlobalMinionSpellSkillGemLevel4
+UniqueMinionReviveSpeed5
+]],[[
+Dreadroar
+Bloodstone Amulet
+League: Conquerors of Wraeclast
+UniqueAddedPhysicalDamage13
+UniqueBearMaul1
+UniqueFeral1
+UniqueIncreasedLife67
+UniqueIncreasedPhysicalDamageReductionRatingPercent4
+UniqueLoseAllRageToEmpowerAdditionalAttacksPerXRageLost1
+UniqueRecoverXPercentMaxLifePerRageWarcryMaxRage1
+UniqueStunDamageIncrease5
+]],[[
+Fellflight
+Stellar Amulet
+League: Conquerors of Wraeclast
+UniqueAddedFireDamage2
+UniqueAddedLightningDamage4
+UniqueFeral1
+UniqueGainAPowerChargeEveryXSecondsWhileSprinting1
+UniqueGainXRagePerSecondWhileSprinting1
+UniqueIgniteChanceIncrease5
+UniqueShockChanceIncrease3
+UniqueWyvernRend1
+]],[[
+Hinekora's Will
+Stellar Amulet
+League: Conquerors of Wraeclast
+ForesightUnique__1
+UniqueChanceToAvoidCooldown1
+UniqueDamageTakenGainedAsLife3
+UniqueDamageTakenGoesToMana3
+UniqueGlobalSpellGemsLevel3
+UniqueLifeManaRecoupSpeedChance1
+]],[[
+Nighthowl
+Lunar Amulet
+League: Conquerors of Wraeclast
+UniqueAddedColdDamage4
+UniqueColdResist38
+UniqueFeral1
+UniqueHitsThatFreezeAlwaysBleed1
+UniqueIncreasedLife66
+UniqueRageAlsoGrantsFreezeBuildup1
+UniqueSprintSpeed2
+UniqueWerewolfShred1
+]],[[
+Reins of the Lord
+Scarlet Pendant
+League: Conquerors of Wraeclast
+UniqueBleedEffect2
+UniqueGainCorruptedBloodEqualToLifeLost1
+UniqueGainPetrifiedBloodOnMaxCorruptedBlood1
+UniqueIncreasedLife68
+UniqueIncreasedPhysicalDamageReductionRatingPercent5
+UniquePreventPercentAdditionalLifeLostFromCorruptedBlood1
+]],[[
 The Anvil
 Bloodstone Amulet
 Variant: Pre 0.2.0
@@ -33,15 +98,18 @@ UniqueCriticalStrikesIgnoreResistances1
 ]],[[
 Carnage Heart
 Amber Amulet
-Variant: Pre 0.4.0
-Variant: Pre 0.5.0
-Variant: Current
+Version: Pre 0.4.0
+Version: Pre 0.5.0
+Version: Pre 1.0.0
+Version: Current
 UniqueMaximumLifeIncrease3
 UniqueAllAttributes4
 UniqueAllResistances6
-{variant:1}UniqueLifeLeechAmount1[100,100]
-{variant:2,3}UniqueLifeLeechAmount1
-{variant:3}IncreasedDamageWhileLeechingUnique__3
+{version:1}UniqueLifeLeechAmount1[100,100]
+{version:2,3}UniqueLifeLeechAmount1
+{version:3}IncreasedDamageWhileLeechingUnique__3[25,50]
+{version:4}IncreasedDamageWhileLeechingUnique__3
+{version:4}UniqueLifeLeech3
 ]],[[
 Choir of the Storm
 Jade Amulet
@@ -69,13 +137,18 @@ UniqueManaRegeneration13
 ]],[[
 The Everlasting Gaze
 Azure Amulet
-Variant: Pre 0.2.0
-Variant: Current
-{variant:1}UniqueIncreasedMana32[50,50]
-{variant:2}UniqueIncreasedMana32
-UniqueManaRegeneration22
-{variant:1}UniqueGainManaAsExtraEnergyShield1[20,30]
-{variant:2}UniqueGainManaAsExtraEnergyShield1
+Version: Pre 0.2.0
+Version: Pre 1.0.0
+Version: Current
+{version:3}UniqueGrantsBlessingOfLunaris1
+{version:1}UniqueIncreasedMana32[50,50]
+{version:2,3}UniqueIncreasedMana32
+{version:1}UniqueManaRegeneration22[50,50]
+{version:2,3}UniqueManaRegeneration22
+{version:1}UniqueGainManaAsExtraEnergyShield1[20,30]
+{version:2,3}UniqueGainManaAsExtraEnergyShield1
+{version:3}UniqueLifeRegeneration25
+{version:3}UniqueZealotsOath2
 ]],[[
 Eventide Petals
 Veridical Chain
@@ -116,11 +189,17 @@ UniquePresenceRadius1
 ]],[[
 Hinekora's Sight
 Stellar Amulet
+LevelReq: 44
+Version: Pre 1.0.0
+Version: Current
 League: Rise of the Abyssal
-ForesightUnique__1
-UniqueIncreasedAccuracy13
-UniqueIncreasedEvasionRating5
+{version:1}ForesightUnique__1
+{version:1}UniqueIncreasedAccuracy13[300,600]
+{version:1}UniqueIncreasedEvasionRating5[300,600]
 BlindImmunityUnique__1
+{version:2}UniqueIncreasedAccuracy13
+{version:2}UniqueIncreasedEvasionRating5
+{version:2}InevitableAttackCriticalHitsUnique__1
 ]],[[
 Idol of Uldurn
 Crimson Amulet
@@ -134,6 +213,9 @@ UniqueBaseLimit1
 ]],[[
 Igniferis
 Crimson Amulet
+Version: Pre 1.0.0
+Version: Current
+{version:2}UniqueGrantsWarmthSkill1
 UniqueFireResist23
 UniqueManaRegeneration24
 UniqueLightRadius14
@@ -142,64 +224,111 @@ UniqueRecoverLifeBasedOnRegen1
 ]],[[
 Immaculate Adherence
 Solar Amulet
+Version: Pre 1.0.0
+Version: Current
 League: Runes of Aldur
 UniqueDamageRemovedFromManaBeforeLife3
 UniqueCannotHaveEnergyShield1
 UniqueEnergyShieldConvertedToDivinity1
 UniqueIncreasedMaximumDivinity1
-UniqueReducedMaximumDivinityPerCorruptedItem1
+{version:1}UniqueReducedMaximumDivinityPerCorruptedItem1[-20,-20]
+{version:2}UniqueReducedMaximumDivinityPerCorruptedItem1
 UniqueSkillAndLifeCostsConvertedToDivinity1
 ]],[[
 Ligurium Talisman
 Lapis Amulet
+Version: Pre 1.0.0
+Version: Current
+{version:2}UniqueGrantsSkillLiguriumSelfSacrifice1
 UniqueIncreasedEnergyShield3
-UniqueIncreasedSpirit6
+{version:1}UniqueIncreasedSpirit6[25,35]
+{version:2}UniqueIncreasedSpirit6
 UniqueIntelligence30
 UniqueEnergyShieldRegenerationFromLife1
 ]],[[
 The Pandemonius
 Lapis Amulet
 Source: Drops from unique{Xesht, We That Are One} in normal{Twisted Domain}
-Variant: Pre 0.4.0
-Variant: Current
-{variant:1}UniqueColdResist21[20,30]
-{variant:2}UniqueColdResist21
-UniqueColdResistancePenetration1
+Version: Pre 0.4.0
+Version: Pre 1.0.0
+Version: Current
+{version:3}UniqueGrantsHeartOfIce1
+{version:1}UniqueColdResist21[20,30]
+{version:2,3}UniqueColdResist21
+{version:1,2}UniqueColdResistancePenetration1
 UniqueOnHitBlindChilledEnemies1
+{version:3}UniqueFrozenInvertRes1
 ]],[[
 Revered Resin
 Amber Amulet
+Version: Pre 1.0.0
+Version: Current
 UniqueIncreasedLife41
 UniqueFlaskLifeRecoveryRate5
-UniqueLifeFlaskChargeGeneration2
+{version:1}UniqueLifeFlaskChargeGeneration2[10,15]
+{version:2}UniqueLifeFlaskChargeGeneration2
 ]],[[
 Rondel of Fragility
 Lunar Amulet
-UniqueIncreasedSkillSpeed4
-UniqueCriticalStrikeChance10
-UniqueAllResistances11
-UniqueAllDamage2
+Version: Pre 1.0.0
+Version: Current
+{version:2}UniqueGrantsEmpoweredMedallion1
+{version:1}{tags:speed}(15-30)% increased Skill Speed
+{version:1}(20-30)% increased Critical Hit Chance
+{version:1}{tags:fire,cold,lightning}-30% to all Elemental Resistances
+{version:1}(30-50)% increased Damage
+{version:2}UniqueIncreasedSkillSpeed4
+{version:2}UniqueCriticalStrikeChance10
+{version:2}UniqueAllResistances11
+{version:2}UniqueAllDamage2
 ]],[[
 Serpent's Egg
 Gold Amulet
+Version: Pre 1.0.0
+Version: Current
+Selected Variant Group: 1=1
+Variant: Incubating
+Variant: Hatched (Physical)
+Variant: Hatched (Fire)
+Variant: Hatched (Cold)
+Variant: Hatched (Lightning)
+Variant: Hatched (Chaos)
 UniqueAllAttributes10
 UniqueChaosResist17
 UniqueManaRegeneration23
 UniqueAdditionalChargeGeneration1
+{version:2}{variant:1}{group:1}Incubating a new Modifier on drop
+{version:2}{variant:2}{group:1}UniqueHatchedSerpentsEggGlobalPhysicalGemLevel1
+{version:2}{variant:3}{group:1}UniqueHatchedSerpentsEggGlobalFireGemLevel1
+{version:2}{variant:4}{group:1}UniqueHatchedSerpentsEggGlobalColdGemLevel1
+{version:2}{variant:5}{group:1}UniqueHatchedSerpentsEggGlobalLightningGemLevel1
+{version:2}{variant:6}{group:1}UniqueHatchedSerpentsEggGlobalChaosGemLevel1
 ]],[[
 Stone of Lazhwar
 Lapis Amulet
+Version: Pre 1.0.0
+Version: Current
 League: Dawn of the Hunt
 UniqueIncreasedMana3
 UniqueIncreasedCastSpeed3
-UniqueBlockPercentWithFocus1
+{version:1}UniqueBlockPercentWithFocus1
+{version:2}UniqueManaCostEfficiency2
+{version:2}UniqueBlockPerMaximumMana1
+{version:2}UniqueManaPercentOnBlock1
 ]],[[
 Surefooted Sigil
 Jade Amulet
+Version: Pre 1.0.0
+Version: Current
+Base Implicits: false
+Implicits: 1
+AmuletImplicitDexterity1
 UniqueIncreasedLife36
-UniqueDexterity28
+{version:1}UniqueDexterity28[5,15]
 UniqueDodgeRollDistance1
 UniqueEvasionRatingDodgeRoll1
+{version:2}UniqueDexterity28
+{version:2}UniqueGainAgilityOnLanding1
 ]],[[
 Strugglescream
 Stellar Amulet
@@ -219,18 +348,29 @@ UniqueIncreasedMana27
 UniqueStunThreshold14
 UniqueNoCriticalStrikeMultiplier1
 ]],[[
+Vile Communion
+Lapis Amulet
+League: Conquerors of Wraeclast
+UniqueConsumeManaFlaskChargesForChaosDamageOverTimeFinalOnSpellCast1
+UniqueGlobalChaosSpellGemsLevel1
+UniqueManaFlaskChargeGainFromPowerCharges1
+UniqueManaFlaskChargeGeneration4
+]],[[
 Xoph's Blood
 Amber Amulet
-Variant: Pre 0.3.0
-Variant: Pre 0.4.0
-Variant: Current
+Version: Pre 0.3.0
+Version: Pre 0.4.0
+Version: Pre 1.0.0
+Version: Current
 Source: Drops from unique{Xesht, We That Are One} in normal{Twisted Domain}
 UniqueMaximumLifeIncrease7
-{variant:1,2}UniqueFireResist25[30,40]
-{variant:3}UniqueFireResist25
-{variant:1}UniqueEnemiesInPresenceFireExposure1[1,1]
-{variant:2}UniqueEnemiesInPresenceFireExposure1[-10,-10]
-{variant:3}UniqueEnemiesInPresenceFireExposure1
+{version:1,2}UniqueFireResist25[30,40]
+{version:3,4}UniqueFireResist25
+{version:1}UniqueEnemiesInPresenceFireExposure1[1,1]
+{version:2}UniqueEnemiesInPresenceFireExposure1[-10,-10]
+{version:3,4}UniqueEnemiesInPresenceFireExposure1
+{version:4}UniqueAvatarOfFire2
+{version:4}UniqueAllDamageTakenAsFire1
 ]],[[
 Yoke of Suffering
 Bloodstone Amulet
