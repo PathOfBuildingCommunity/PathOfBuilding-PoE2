@@ -1,5 +1,18 @@
 # Changelog
 
+## [v0.28.1](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/tree/v0.28.1) (2026/12/24)
+
+[Full Changelog](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/compare/v0.28.0...v0.28.1)
+
+
+## What's Changed
+### Fixed Bugs
+- Fix various 0.28.0 issues [\#3074](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/3074) ([vaisest](https://github.com/vaisest))
+### Other changes
+- Reduce peak RAM usage when calculating path power [\#3071](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/3071) ([vaisest](https://github.com/vaisest))
+
+
+
 ## [v0.28.0](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/tree/v0.28.0) (2026/12/24)
 
 [Full Changelog](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/compare/v0.27.0...v0.28.0)
