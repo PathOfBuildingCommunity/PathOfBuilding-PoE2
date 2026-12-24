@@ -1212,7 +1212,12 @@ function ImportTabClass:ImportItemsAndSkills(charData)
 			local gem = gemId and self.build.data.gems[gemId]
 			if effect and effect.fromItem and (not gem or gem.uniqueTriggered) then
 				local name = (gem or effect).name:lower()
-				itemTriggeredSkills[name] = itemTriggeredSkills[name] == nil and grant or false
+				local existing = itemTriggeredSkills[name]
+				if existing == nil then
+					itemTriggeredSkills[name] = grant
+				elseif existing and existing.skillId ~= grant.skillId then
+					itemTriggeredSkills[name] = false
+				end
 			end
 		end
 	end
