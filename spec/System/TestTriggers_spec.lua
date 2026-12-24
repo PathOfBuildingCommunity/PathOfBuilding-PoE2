@@ -672,6 +672,31 @@ describe("TestTriggers", function()
 		end)
 	end)
 
+	it("Spellslinger ignores passive and triggered spells and respects fixed cast times and cooldowns", function()
+		build.skillsTab:PasteSocketGroup("skillId:MetaSpellslingerPlayer Spellslinger 1/0  1\nComet 20/0  1")
+		build.skillsTab:PasteSocketGroup("Spirits of Solerai 1/0  1")
+		selectSkill(1, 2)
+		assert.are.equals("No Spellslinger Triggering Skill Found", build.calcsTab.mainEnv.player.mainSkill.infoMessage)
+
+		build.skillsTab:PasteSocketGroup("skillId:TemporalRiftPlayer Temporal Rift 1/0  1")
+		selectSkill(1, 2)
+		local env = build.calcsTab.mainEnv
+		assert.are.equals("Spellslinger's Trigger: Temporal Rift", env.player.mainSkill.infoMessage)
+		local source = GlobalCache.cachedData[env.mode][env.player.mainSkill.skillData.triggerSourceUUID]
+		assertNear(20 * data.skills.TemporalRiftPlayer.castTime / source.Env.player.output.Cooldown, env.player.output.EnergyPerSecond)
+	end)
+
+	it("Spellslinger uses the self-cast generating the most Energy per second", function()
+		build.skillsTab:PasteSocketGroup("skillId:MetaSpellslingerPlayer Spellslinger 20/0  1\nComet 20/0  1")
+		build.skillsTab:PasteSocketGroup("Spark 20/0  1\nRapid Casting I 1/0  1")
+		build.skillsTab:PasteSocketGroup("Frostbolt 20/0  1")
+		selectSkill(1, 2)
+		assert.are.equals("Spellslinger's Trigger: Spark", build.calcsTab.mainEnv.player.mainSkill.infoMessage)
+		local output = build.calcsTab.mainOutput
+		assertNear(20 * 1.57 * 1.15, output.EnergyPerSecond)
+		assertNear(output.EnergyPerSecond / output.MaxEnergy, output.SkillTriggerRate)
+	end)
+
 	describe("Elemental Invocation", function()
 		local function setupElementalInvocation(socketed)
 			build.skillsTab:PasteSocketGroup("Spark 20/0  1")
