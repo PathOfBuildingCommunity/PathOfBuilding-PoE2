@@ -713,7 +713,7 @@ function calcs.offence(env, actor, activeSkill)
 	end
 
 	-- Calculate armour break
-	output.ArmourBreakPerHit = calcLib.val(skillModList, "ArmourBreakPerHit", skillCfg)
+	output.ArmourBreakPerHit = skillModList:Flag(skillCfg, "CannotArmourBreak") and 0 or calcLib.val(skillModList, "ArmourBreakPerHit", skillCfg)
 
 	local function getSkillNameFromFlag(skillModList, flag)
 		local sourceMod = skillModList:Tabulate("FLAG", nil, flag)
