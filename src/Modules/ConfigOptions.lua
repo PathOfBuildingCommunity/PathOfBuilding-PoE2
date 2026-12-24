@@ -386,6 +386,13 @@ local configSettings = {
 	{ var = "iceNovaCastOnFrostbolt", type = "check", label = "Cast on Frostbolt?", ifSkill = "Ice Nova of Frostbolts", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:CastOnFrostbolt", "FLAG", true, "Config", { type = "SkillName", skillName = "Ice Nova of Frostbolts" })
 	end },
+	{ label = "Incendiary Shot:", ifSkill = "Incendiary Shot" },
+	{ var = "incendiaryShotConsumedHeat", type = "check", label = "Consumed Heat?", ifSkill = "Incendiary Shot", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:ConsumedHeat", "FLAG", true, "Config")
+	end },
+	{ var = "incendiaryShotFragmentsHit", type = "count", label = "# of Fragments hitting enemy:", ifSkill = "Incendiary Shot", tooltip = "Number of Incendiary Shot Fragments hitting the target in a single hit, scaling Ignite Duration.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:IncendiaryShotFragmentsHit", "BASE", val, "Config")
+	end },
 	{ label = "Incision Support:", ifSkill = "Incision" },
 	{ var = "incisionConsumedRecently", type = "count", label = "# of Incisions consumed recently:", ifSkill = "Incision", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:IncisionConsumedRecently", "BASE", val, "Config")

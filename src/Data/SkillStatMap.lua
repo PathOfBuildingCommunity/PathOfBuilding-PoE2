@@ -1736,6 +1736,18 @@ return function(mod, flag, skill)
 ["active_skill_ignite_effect_+%_final"] = {
 	mod("AilmentMagnitude", "MORE", nil, 0, KeywordFlag.Ignite),
 },
+["ignite_effect_+%_final_if_heat_is_consumed"] = {
+	mod("AilmentMagnitude", "MORE", nil, 0, KeywordFlag.Ignite, { type = "Condition", var = "ConsumedHeat" }),
+},
+["active_skill_faster_burn_%_final"] = {
+	mod("IgniteFaster", "MORE", nil),
+},
+["incendiary_shot_ignite_duration_+%_final_per_shotgun_pellet_hit"] = {
+	mod("EnemyIgniteDuration", "MORE", nil, 0, 0, { type = "Multiplier", var = "IncendiaryShotFragmentsHit" }),
+},
+["ignite_duration_+%_per_shotgun_pellet_hit"] = {
+	mod("EnemyIgniteDuration", "INC", nil, 0, 0, { type = "Multiplier", var = "IncendiaryShotFragmentsHit" }),
+},
 ["support_stronger_ignites_hit_damage_+%_final"] = {
 	mod("Damage", "MORE", nil, ModFlag.Hit),
 },
