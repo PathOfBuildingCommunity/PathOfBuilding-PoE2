@@ -71,6 +71,7 @@ function SkillsTabClass:SkillsTab(build)
 	self.build = build
 
 	self.socketGroupList = { }
+	self.lastSocketGroupId = 0
 
 	self.sortGemsByDPS = true
 	self.sortGemsByDPSField = "CombinedDPS"
@@ -298,12 +299,26 @@ function SkillsTabClass:GetCorruptIndex(gemInstance)
 	end
 end
 
-function SkillsTabClass:LoadSkill(node, skillSetId)
+-- IDs are unique across a build's skill sets. Deleting a group or undoing its
+-- creation must not let a later group inherit an existing reference.
+function SkillsTabClass:NewSocketGroupId()
+	self.lastSocketGroupId = self.lastSocketGroupId + 1
+	return self.lastSocketGroupId
+end
+
+local function readSocketGroupId(value)
+	local id = tonumber(value)
+	if id and id > 0 and id <= 0x7FFFFFFF and id % 1 == 0 then
+		return id
+	end
+end
+
+function SkillsTabClass:LoadSkill(node, skillSetId, groupId)
 	if node.elem ~= "Skill" then
 		return
 	end
 
-	local socketGroup = { }
+	local socketGroup = { id = groupId }
 	socketGroup.enabled = node.attrib.active == "true" or node.attrib.enabled == "true"
 	socketGroup.includeInFullDPS = node.attrib.includeInFullDPS and node.attrib.includeInFullDPS == "true"
 	socketGroup.groupCount = tonumber(node.attrib.groupCount)
@@ -418,6 +433,19 @@ function SkillsTabClass:LoadSkill(node, skillSetId)
 end
 
 function SkillsTabClass:Load(xml, fileName)
+	-- Reserve saved IDs before allocating replacements for missing or duplicate IDs.
+	local groupIds, usedIds = { }, { }
+	self.lastSocketGroupId = readSocketGroupId(xml.attrib.lastSocketGroupId) or 0
+	for _, node in ipairs(xml) do
+		for _, skill in ipairs(node.elem == "SkillSet" and node or { node }) do
+			local id = skill.elem == "Skill" and readSocketGroupId(skill.attrib.id)
+			if id and not usedIds[id] then
+				groupIds[skill] = id
+				usedIds[id] = true
+				self.lastSocketGroupId = m_max(self.lastSocketGroupId, id)
+			end
+		end
+	end
 	self.activeSkillSetId = 0
 	self.skillSets = { }
 	self.skillSetOrderList = { }
@@ -451,7 +479,7 @@ function SkillsTabClass:Load(xml, fileName)
 				self.skillSetOrderList[1] = 1
 				self:CreateSkillSet(1)
 			end
-			self:LoadSkill(node, 1)
+			self:LoadSkill(node, 1, groupIds[node])
 		end
 
 		if node.elem == "SkillSet" then
@@ -459,7 +487,7 @@ function SkillsTabClass:Load(xml, fileName)
 			skillSet.title = node.attrib.title
 			t_insert(self.skillSetOrderList, skillSet.id)
 			for _, subNode in ipairs(node) do
-				self:LoadSkill(subNode, skillSet.id)
+				self:LoadSkill(subNode, skillSet.id, groupIds[subNode])
 			end
 		end
 	end
@@ -470,6 +498,7 @@ end
 function SkillsTabClass:Save(xml)
 	xml.attrib = {
 		activeSkillSet = tostring(self.activeSkillSetId),
+		lastSocketGroupId = tostring(self.lastSocketGroupId),
 		defaultGemLevel = self.defaultGemLevel,
 		defaultGemQuality = tostring(self.defaultGemQuality),
 		sortGemsByDPS = tostring(self.sortGemsByDPS),
@@ -498,6 +527,7 @@ function SkillsTabClass:Save(xml)
 		for _, entry in ipairs(socketGroups) do
 			local socketGroup = entry.group
 			local node = { elem = "Skill", attrib = {
+				id = socketGroup.id and tostring(socketGroup.id),
 				enabled = tostring(socketGroup.enabled),
 				includeInFullDPS = tostring(socketGroup.includeInFullDPS),
 				groupCount = socketGroup.groupCount ~= nil and tostring(socketGroup.groupCount),
@@ -1331,6 +1361,7 @@ end
 
 -- Processes the given socket group, filling in information that will be used for display or calculations
 function SkillsTabClass:ProcessSocketGroup(socketGroup)
+	socketGroup.id = socketGroup.id or self:NewSocketGroupId()
 	-- Loop through the skill gem list
 	local data = self.build.data
 	for _, gemInstance in ipairs(socketGroup.gemList) do
@@ -1760,10 +1791,16 @@ local function cloneSocketGroup(socketGroup)
 	return clone
 end
 
-local function cloneSocketGroupList(socketGroupList)
+local function cloneSocketGroupList(socketGroupList, skillsTab, groupIds)
 	local clone = { }
 	for key, socketGroup in pairs(socketGroupList or { }) do
 		clone[key] = cloneSocketGroup(socketGroup)
+		if groupIds then
+			clone[key].id = skillsTab:NewSocketGroupId()
+			if socketGroup.id then
+				groupIds[socketGroup.id] = clone[key].id
+			end
+		end
 	end
 	return clone
 end
@@ -1837,13 +1874,14 @@ function SkillsTabClass:CopySkillSet(sourceSkillSetId, newSkillSetName)
 	local skillSet = self.skillSets[sourceSkillSetId]
 	local newSkillSet = copyTable(skillSet, true)
 	newSkillSet.title = newSkillSetName or skillSet.title .. " (Copy)"
-	newSkillSet.socketGroupList = cloneSocketGroupList(skillSet.socketGroupList)
-	newSkillSet.removedSocketGroupList = cloneSocketGroupList(skillSet.removedSocketGroupList)
+	local groupIds = { }
+	newSkillSet.socketGroupList = cloneSocketGroupList(skillSet.socketGroupList, self, groupIds)
+	newSkillSet.removedSocketGroupList = cloneSocketGroupList(skillSet.removedSocketGroupList, self, groupIds)
 	newSkillSet.id = #self.skillSets + 1
 	self.skillSets[newSkillSet.id] = newSkillSet
 	t_insert(self.skillSetOrderList, newSkillSet.id)
 	self.modFlag = true
-	return newSkillSet
+	return newSkillSet, groupIds
 end
 
 function SkillsTabClass:RenameSkillSet(skillSetId, newTitle)
