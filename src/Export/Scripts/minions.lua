@@ -291,7 +291,9 @@ directiveTable.emit = function(state, args, out)
 	out:write('\tcompanionChaosResist = ', monsterVariety.Type.Resistances[1].RareChaos[1], ',\n')
 	out:write('\tdamage = ', (monsterVariety.DamageMultiplier/100), ',\n')
 	out:write('\tdamageSpread = ', (monsterVariety.Type.DamageSpread / 100), ',\n')
-	out:write('\tattackTime = ', (monsterVariety.AttackDuration/1000), ',\n')
+	-- Some monsters attack at their animation speed and have no AttackDuration; use the common 1.5s
+	local attackDuration = monsterVariety.AttackDuration > 0 and monsterVariety.AttackDuration or 1500
+	out:write('\tattackTime = ', (attackDuration/1000), ',\n')
 	out:write('\tattackRange = ', monsterVariety.MaximumAttackRange, ',\n')
 	out:write('\taccuracy = 1,\n') -- minions don't need accuracy as of 0.3. Printing 1 just so nothing breaks.
 	out:write('\tcritChance = ', round(monsterVariety.AttackCrit * 100, 2), ',\n')
