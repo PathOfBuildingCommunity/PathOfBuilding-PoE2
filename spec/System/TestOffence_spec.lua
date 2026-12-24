@@ -42,6 +42,37 @@ describe("TestOffence", function()
 		assert.are.equals(0.5, build.calcsTab.mainOutput.ColdSummedMinBase)
 	end)
 
+	it("applies Sundered Armour only to subsequent hits against Fully Broken Armour", function()
+		build.itemsTab:CreateDisplayItemFromRaw("New Item\nWooden Club")
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Armour Breaker 20/0  1")
+		build.skillsTab:PasteSocketGroup("Sunder 20/20  1")
+		local sunder = build.skillsTab.socketGroupList[#build.skillsTab.socketGroupList]
+		local function damageTaken()
+			build.configTab:BuildModList()
+			build.buildFlag = true
+			runCallback("OnFrame")
+			return build.calcsTab.mainEnv.enemyDB:Sum("INC", { flags = ModFlag.Hit }, "PhysicalDamageTaken")
+		end
+
+		build.configTab.input.conditionEnemyArmourBroken = true
+		assert.equals(25, damageTaken())
+		build.configTab.input.conditionEnemySunderedArmour = true
+		assert.equals(50, damageTaken())
+		assert.equals(0, build.calcsTab.mainEnv.enemyDB:Sum("INC", nil, "PhysicalDamageTaken"))
+		build.spec.allocNodes[14429] = build.spec.nodes[14429] -- Advanced Thaumaturgy
+		assert.equals(60, damageTaken())
+		build.skillsTab:PasteSocketGroup("Skeletal Reaver 20/0  1")
+		build.mainSocketGroup = #build.skillsTab.socketGroupList
+		assert.equals(60, damageTaken())
+		assert.is_not_nil(build.calcsTab.mainEnv.minion)
+		build.configTab.input.multiplierArmourBreak = 10
+		assert.equals(0, damageTaken())
+		build.configTab.input.multiplierArmourBreak = nil
+		sunder.enabled = false
+		assert.equals(25, damageTaken())
+	end)
+
 	it("keeps below-zero armour break within its hypothetical Full DPS calculation", function()
 		build.skillsTab:PasteSocketGroup("Bonestorm 20/0  1")
 		build.skillsTab.socketGroupList[1].includeInFullDPS = true

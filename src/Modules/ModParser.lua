@@ -5853,6 +5853,8 @@ local specialModList = {
 	} end,
 	["all mage's legacies have (%d+)%% increased effect per duplicate mage's legacy you have"] = function(num) return { mod("MagesLegacyEffect", "INC", num) } end,
 	-- Misc
+	["inflict sundered armour on knocking back enemies with fully broken armour"] = { flag("Condition:CanSunderArmour") },
+	["(%d+)%% chance to sunder fully broken armour on hit"] = { flag("Condition:CanSunderArmour") },
 	["fully broken armour effects also apply to fire damage taken from hits"] = { flag("ArmourBreakFireDamageTaken"), },
 	["fully broken armour you inflict also increases fire damage taken from hits"] = { flag("ArmourBreakFireDamageTaken"), },
 	["fully broken armour you inflict also increases cold and lightning damage taken from hits"] = {
