@@ -198,6 +198,8 @@ Effective DPS: Curses and enemy properties (such as resistances and status condi
 	self.controls.scrollBar = new("ScrollBarControl"):ScrollBarControl({ "TOPRIGHT", self, "TOPRIGHT" }, { 0, 0, 18, 0 }, 50, "VERTICAL", true)
 	self.powerBuilderInitialized = nil
 	self.nodePowerMaxDepth = 5
+	self.powerWeaponSet = nil
+	self.powerBranchWeaponSet = nil
 	return self
 end
 
@@ -557,6 +559,11 @@ end
 
 -- Nodes with the same modKey can still calculate differently: radius jewels only apply to the nodes
 -- in their radius, small, notable and ascendancy passives are scaled separately, and weapon set nodes add a condition
+local function isNodeAllocatedInWeaponSet(node, weaponSet)
+	local nodeMode = node.allocMode or 0
+	return node.alloc and (nodeMode == 0 or nodeMode == weaponSet)
+end
+
 local function powerCacheKey(env, node)
 	local key = node.modKey .. "|" .. node.type .. (node.isAttribute and "|attribute" or "") .. (node.ascendancyName and "|" .. node.ascendancyName or "") .. "|" .. (node.allocMode or 0)
 	for index, rad in ipairs(env.radiusJewelList) do
@@ -571,6 +578,7 @@ end
 function CalcsTabClass:PowerBuilder()
 	-- local timer_start = GetTime()
 	local useFullDPS = self.powerStat and self.powerStat.stat == "FullDPS"
+	local selectedWeaponSet = self:GetPowerWeaponSet()
 	local calcFunc, calcBase = self:GetMiscCalculator()
 	if useFullDPS and calcBase.FullDPS then
 		-- Only the Full DPS roll-up is read, so the main skill pass can be skipped
@@ -583,6 +591,27 @@ function CalcsTabClass:PowerBuilder()
 		local skipEHP = not (self.powerStat and self.powerStat.requiresEHP)
 		calcFunc = function(override) return miscCalcFunc(override, useFullDPS, nil, skipEHP) end
 	end
+	-- Recalculate the baseline for the selected weapon set when it differs from the main output.
+	local weaponSetOverride = self.mainEnv and self.mainEnv.weaponSet and self.mainEnv.weaponSet ~= selectedWeaponSet and selectedWeaponSet or nil
+	local powerEnv = self.mainEnv
+	if weaponSetOverride then
+		local setCalcFunc = calcFunc
+		calcFunc = function(override)
+			override = override or {}
+			override.weaponSet = weaponSetOverride
+			return setCalcFunc(override)
+		end
+		calcBase = setCalcFunc({ weaponSet = weaponSetOverride })
+		-- Granted passives and radius jewels come from the active weapon set's items and mods.
+		-- We only need those tables, so skip the extra weapon-set skill contexts built at the end of initEnv.
+		powerEnv = self.calcs.initEnv(self.build, "CALCULATOR", { weaponSet = weaponSetOverride, skipWeaponSetContexts = true })
+	end
+	self.powerGrantedPassives = powerEnv.grantedPassives
+	local branchWeaponSet = self.powerBranchWeaponSet or false
+	local powerPaths = self.build.spec.BuildPowerPaths and self.build.spec:BuildPowerPaths(selectedWeaponSet, branchWeaponSet)
+	self.powerPaths = powerPaths
+	self.powerPathsWeaponSet = selectedWeaponSet
+	self.powerPathsBranchWeaponSet = branchWeaponSet
 	local cache = { }
 	-- Whole path calculations are only shown in the power report list, so they are deferred to PathPowerBuilder
 	local pathQueue = { }
@@ -608,7 +637,7 @@ function CalcsTabClass:PowerBuilder()
 
 	for nodeId, node in pairs(self.build.spec.nodes) do
 		wipeTable(node.power)
-		if node.modKey ~= "" and not self.mainEnv.grantedPassives[nodeId] then
+		if (not node.alloc or isNodeAllocatedInWeaponSet(node, selectedWeaponSet)) and node.modKey ~= "" and not powerEnv.grantedPassives[nodeId] then
 			local hiddenByLockedAscendancyNode = false
 			if node.unlockConstraint then
 				for _, unlockNodeId in ipairs(node.unlockConstraint.nodes) do
@@ -620,10 +649,16 @@ function CalcsTabClass:PowerBuilder()
 				end
 			end
 			if not hiddenByLockedAscendancyNode then
-				local dist = node.pathDist or 1000
+				local dist
+				if powerPaths then
+					dist = powerPaths.pathDist[node] or 1000
+				else
+					dist = node.pathDist or 1000
+				end
 				for _, leap in ipairs(node.intuitiveLeapLikesAffecting or {}) do
-					if leap.alloc then
-						dist = math.max(math.min(leap.pathDist or 1000, dist), 1)
+					if isNodeAllocatedInWeaponSet(leap, selectedWeaponSet) then
+						local leapDist = powerPaths and powerPaths.pathDist[leap] or leap.pathDist or 1000
+						dist = math.max(math.min(leapDist, dist), 1)
 					end
 				end
 				distanceMap[dist] = distanceMap[dist] or {}
@@ -642,7 +677,7 @@ function CalcsTabClass:PowerBuilder()
 	table.sort(distanceList, function(a, b) return a[1] < b[1] end)
 	-- Count eligible cluster nodes
 	for _, node in pairs(self.build.spec.tree.clusterNodeMap) do
-		if not node.alloc and node.modKey ~= "" and not self.mainEnv.grantedPassives[node.id] then
+		if not node.alloc and node.modKey ~= "" and not powerEnv.grantedPassives[node.id] then
 			total = total + 1
 		end
 	end
@@ -653,22 +688,28 @@ function CalcsTabClass:PowerBuilder()
 			break
 		end
 		for nodeId, node in pairs(nodes) do
-			if not node.alloc and node.modKey ~= "" and not self.mainEnv.grantedPassives[nodeId] and not (distance == 1000 and node.ascendancyName) then
-				local key = powerCacheKey(self.mainEnv, node)
+			if not node.alloc and node.modKey ~= "" and not powerEnv.grantedPassives[nodeId] and not (distance == 1000 and node.ascendancyName) then
+				local path
+				if powerPaths then
+					path = powerPaths.path[node]
+				else
+					path = node.path
+				end
+				local key = powerCacheKey(powerEnv, node)
 				if not cache[key] then
 					cache[key] = calcFunc({ addNodes = { [node] = true } }, useFullDPS)
 				end
 				local output = cache[key]
 				if self.powerStat and self.powerStat.stat and not self.powerStat.ignoreForNodes then
 					node.power.singleStat = self:CalculatePowerStat(self.powerStat, output, calcBase)
-					if node.path and not node.ascendancyName then
+					if path and not node.ascendancyName then
 						newPowerMax.singleStat = m_max(newPowerMax.singleStat, node.power.singleStat)
 						if distance <= 1 then
 							node.power.pathPower = node.power.singleStat
 						elseif node.power.singleStat > 0 and self.build.treeTab:IsPowerReportNode(node) then
 							-- The unallocated report only includes nodes with a positive standalone score.
 							local pathNodes = { }
-							for _, pathNode in pairs(node.path) do
+							for _, pathNode in pairs(path) do
 								pathNodes[pathNode] = true
 							end
 							node.power.pathPowerPending = true
@@ -678,15 +719,15 @@ function CalcsTabClass:PowerBuilder()
 				elseif not self.powerStat or not self.powerStat.ignoreForNodes then
 					node.power.offence, node.power.defence = self:CalculateCombinedOffDefStat(output, calcBase)
 					node.power.singleStat = node.power.offence
-					if node.path and not node.ascendancyName then
+					if path and not node.ascendancyName then
 						newPowerMax.offence = m_max(newPowerMax.offence, node.power.offence)
 						newPowerMax.defence = m_max(newPowerMax.defence, node.power.defence)
 						newPowerMax.offencePerPoint = m_max(newPowerMax.offencePerPoint, node.power.offence / distance)
 						newPowerMax.defencePerPoint = m_max(newPowerMax.defencePerPoint, node.power.defence / distance)
 					end
 				end
-			elseif node.alloc and node.modKey ~= "" and not self.mainEnv.grantedPassives[nodeId] then
-				local key = powerCacheKey(self.mainEnv, node).."_remove"
+			elseif isNodeAllocatedInWeaponSet(node, selectedWeaponSet) and node.modKey ~= "" and not powerEnv.grantedPassives[nodeId] then
+				local key = powerCacheKey(powerEnv, node).."_remove"
 				if not cache[key] then
 					cache[key] = calcFunc({ removeNodes = { [node] = true } }, useFullDPS)
 				end
@@ -724,7 +765,8 @@ function CalcsTabClass:PowerBuilder()
 			node.power = {}
 		end
 		wipeTable(node.power)
-		if not node.alloc and node.modKey ~= "" and not self.mainEnv.grantedPassives[nodeId] then
+		-- clusterNodeMap is keyed by name, and grantedPassives by node.id.
+		if not node.alloc and node.modKey ~= "" and not powerEnv.grantedPassives[node.id] then
 			if not cache[node.modKey] then
 				cache[node.modKey] = calcFunc({ addNodes = { [node] = true } }, useFullDPS)
 			end
@@ -789,6 +831,22 @@ end
 
 function CalcsTabClass:GetMiscCalculator()
 	return self.miscCalculator[1], self.miscCalculator[2]
+end
+
+function CalcsTabClass:GetPowerWeaponSet()
+	local weaponSet = self.powerWeaponSet
+	if not weaponSet then
+		weaponSet = self.mainEnv and self.mainEnv.weaponSet
+	end
+	if not weaponSet and self.build.itemsTab and self.build.itemsTab.activeItemSet then
+		weaponSet = self.build.itemsTab.activeItemSet.weaponSet
+	end
+	weaponSet = weaponSet or 1
+	local maxWeaponSet = 3
+	if self.build.itemsTab and self.build.itemsTab.GetWeaponSetCount then
+		maxWeaponSet = self.build.itemsTab:GetWeaponSetCount(self.mainEnv and self.mainEnv.modDB)
+	end
+	return math.max(1, math.min(weaponSet, maxWeaponSet))
 end
 
 function CalcsTabClass:CreateUndoState()

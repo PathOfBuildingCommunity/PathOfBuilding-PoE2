@@ -198,6 +198,8 @@ function TreeTabClass:TreeTab(build)
 	self.controls.treeHeatMap = new("CheckBoxControl"):CheckBoxControl({ "LEFT", self.controls.treeSearch, "RIGHT" }, { 130, 0, 20 }, "Show Node Power:", function(state)
 		self.viewer.showHeatMap = state
 		self.controls.treeHeatMapStatSelect.shown = state
+		self.controls.powerWeaponSetSelect.shown = state
+		self.controls.powerBranchWeaponSetCheck.shown = state
 
 		if state == false then
 			self.controls.powerReportList.shown = false 
@@ -253,6 +255,20 @@ function TreeTabClass:TreeTab(build)
 	self.controls.treeHeatMapStatSelect = new("DropDownControl"):DropDownControl({ "LEFT", self.controls.nodePowerMaxDepthSelect, "RIGHT" }, { 8, 0, 150, 20 }, nil, function(index, value)
 		self:SetPowerCalc(value)
 	end)
+	-- Control for selecting which weapon set's passives and stats are relevant to the power search
+	self.controls.powerWeaponSetSelect = new("DropDownControl"):DropDownControl({ "LEFT", self.controls.treeHeatMapStatSelect, "RIGHT" }, { 8, 0, 120, 20 }, nil, function(index, value)
+		self.build.calcsTab.powerWeaponSet = value and value.value or index
+		self:SetPowerCalc(self.build.calcsTab.powerStat)
+	end)
+	self.controls.powerWeaponSetSelect.tooltipText = "Weapon set used when calculating node power and the power report.\nOnly passives allocated in this weapon set (and globally allocated passives) are treated as allocated."
+	-- Checkbox toggle for branching from weapon set points vs main skill points only
+	self.controls.powerBranchWeaponSetCheck = new("CheckBoxControl"):CheckBoxControl({ "LEFT", self.controls.powerWeaponSetSelect, "RIGHT" }, { 8, 0, 20 }, "Branching from Weapon Set Points:", function(state)
+		self.build.calcsTab.powerBranchWeaponSet = state
+		self:SetPowerCalc(self.build.calcsTab.powerStat)
+	end)
+	self.controls.powerBranchWeaponSetCheck.labelRight = true
+	self.controls.powerBranchWeaponSetCheck.tooltipText = "When enabled, node power distance can start and branch from nodes allocated in the selected weapon set.\nWhen disabled, it only counts from main (globally allocated) skill points."
+	self.controls.powerBranchWeaponSetCheck.state = false
 	self.controls.treeHeatMap.tooltipText = function()
 		local offCol, defCol = main.nodePowerTheme:match("(%a+)/(%a+)")
 		return "When enabled, an estimate of the offensive and defensive strength of\neach unallocated passive is calculated and displayed visually.\nOffensive power shows as "..offCol:lower()..", defensive power as "..defCol:lower().."."
@@ -266,7 +282,7 @@ function TreeTabClass:TreeTab(build)
 	end
 
 	-- Show/Hide Power Report Button
-	self.controls.powerReport = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.treeHeatMapStatSelect, "RIGHT" }, { 8, 0, 150, 20 },
+	self.controls.powerReport = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.powerBranchWeaponSetCheck, "RIGHT" }, { function() return self.controls.powerBranchWeaponSetCheck.labelWidth + 8 end, 0, 150, 20 },
 		function() return self.controls.powerReportList.shown and "Hide Power Report" or "Show Power Report" end, function()
 		self.controls.powerReportList.shown = not self.controls.powerReportList.shown
 	end)
@@ -395,8 +411,10 @@ function TreeTabClass:Draw(viewPort, inputEvents)
 									+ self.controls.treeHeatMap.width + 130
 									+ self.controls.nodePowerMaxDepthSelect.width + self.controls.nodePowerMaxDepthSelect.x
 									+ (self.isCustomMaxDepth and (self.controls.nodePowerMaxDepthCustom.width + self.controls.nodePowerMaxDepthCustom.x) or 0)
-									+ (self.viewer.showHeatMap and (self.controls.treeHeatMapStatSelect.width + self.controls.treeHeatMapStatSelect.x 
-																	+ self.controls.powerReport.width + self.controls.powerReport.x) or 0)
+									+ (self.viewer.showHeatMap and (self.controls.treeHeatMapStatSelect.width + self.controls.treeHeatMapStatSelect.x
+																	+ self.controls.powerWeaponSetSelect.width + self.controls.powerWeaponSetSelect.x
+																	+ self.controls.powerBranchWeaponSetCheck.width + self.controls.powerBranchWeaponSetCheck.x
+																	+ self.controls.powerReport.width + self.controls.powerReport:GetProperty("x")) or 0)
 	
 	-- Check first line
 	if viewPort.width >= widthFirstLineControls + widthSecondLineControls + rightMargin then
@@ -455,12 +473,25 @@ function TreeTabClass:Draw(viewPort, inputEvents)
 
 	self.controls.treeHeatMap.state = self.viewer.showHeatMap
 	self.controls.treeHeatMapStatSelect.shown = self.viewer.showHeatMap
+	self.controls.powerWeaponSetSelect.shown = self.viewer.showHeatMap
+	self.controls.powerBranchWeaponSetCheck.shown = self.viewer.showHeatMap
 	self.controls.treeHeatMapStatSelect.list = self.powerStatList
 	self.controls.treeHeatMapStatSelect.selIndex = 1
 	self.controls.treeHeatMapStatSelect:CheckDroppedWidth(true)
 	if self.build.calcsTab.powerStat then
 		self.controls.treeHeatMapStatSelect:SelByValue(self.build.calcsTab.powerStat.stat, "stat")
 	end
+	self.controls.powerBranchWeaponSetCheck.state = self.build.calcsTab.powerBranchWeaponSet or false
+	local weaponSetCount = self.build.itemsTab:GetWeaponSetCount(self.build.calcsTab.mainEnv and self.build.calcsTab.mainEnv.modDB)
+	if self.powerWeaponSetCount ~= weaponSetCount then
+		self.powerWeaponSetCount = weaponSetCount
+		local weaponSetList = { }
+		for set = 1, weaponSetCount do
+			t_insert(weaponSetList, { label = "Weapon Set " .. set, value = set })
+		end
+		self.controls.powerWeaponSetSelect:SetList(weaponSetList)
+	end
+	self.controls.powerWeaponSetSelect:SelByValue(self.build.calcsTab:GetPowerWeaponSet(), "value")
 
 	SetDrawLayer(1)
 
@@ -1018,14 +1049,31 @@ function TreeTabClass:BuildPowerReportList(currentStat)
 	end
 
 	-- search all nodes, ignoring ascendancies, sockets, etc.
+	local calcsTab = self.build.calcsTab
+	local selectedWeaponSet = calcsTab:GetPowerWeaponSet()
+	local branchWeaponSet = calcsTab.powerBranchWeaponSet or false
+	local powerPaths = calcsTab.powerPaths and calcsTab.powerPathsWeaponSet == selectedWeaponSet and calcsTab.powerPathsBranchWeaponSet == branchWeaponSet
+		and calcsTab.powerPaths
+		or (self.build.spec.BuildPowerPaths and self.build.spec:BuildPowerPaths(selectedWeaponSet, branchWeaponSet))
+	local grantedPassives = calcsTab.powerGrantedPassives or (calcsTab.mainEnv and calcsTab.mainEnv.grantedPassives)
 	for nodeId, node in pairs(self.build.spec.nodes) do
-		local isAlloc = node.alloc or self.build.calcsTab.mainEnv.grantedPassives[nodeId]
-		if self:IsPowerReportNode(node) then
+		local nodeMode = node.allocMode or 0
+		local activeInWeaponSet = not node.alloc or nodeMode == 0 or nodeMode == selectedWeaponSet
+		local isGranted = grantedPassives and grantedPassives[nodeId]
+		local isAlloc = (node.alloc and activeInWeaponSet) or isGranted
+		-- Nodes allocated only in another weapon set are neither allocated nor candidates in this set.
+		if (not node.alloc or activeInWeaponSet) and self:IsPowerReportNode(node) then
 			local pathDist
 			if isAlloc then
 				pathDist = #(node.depends or { }) == 0 and 1 or #node.depends
 			else
-				pathDist = node.power.distance or #(node.path or {}) == 0 and 1 or #node.path
+				pathDist = node.power.distance
+				if not pathDist and powerPaths then
+					pathDist = powerPaths.pathDist[node]
+				end
+				if not pathDist then
+					pathDist = #(node.path or {}) == 0 and 1 or #node.path
+				end
 			end
 			local nodePower = (node.power.singleStat or 0) * ((displayStat.pc or displayStat.mod) and 100 or 1)
 			local pathPower = not node.power.pathPowerPending and (node.power.pathPower or 0) / pathDist * ((displayStat.pc or displayStat.mod) and 100 or 1) or 0

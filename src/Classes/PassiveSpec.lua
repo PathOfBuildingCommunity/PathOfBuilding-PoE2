@@ -1564,14 +1564,54 @@ end
 
 -- Multi-source 0-1 BFS to find what other root (i.e., allocated) nodes each node is closest to
 ---@param roots Node[] A list of currently allocated, and other nodes which should be considered as the sources of distances.
-function PassiveSpecClass:BuildNodePathsToRootNodes(roots)
+---@param store? table Optional result tables keyed by node; when set, node fields are left unchanged.
+---@param allocMode? integer Optional weapon set allocation mode; when set, overrides each root's own mode so paths only traverse one weapon set's allocated nodes.
+function PassiveSpecClass:BuildNodePathsToRootNodes(roots, store, allocMode)
 	-- A dequeue. We will keep a pointer to the start and end of this to keep
 	-- track of its length
 	local q = {}
+	local getPathDist, getPath, getPathRoot, setPath
+	if store then
+		getPathDist = function(node)
+			return store.pathDist[node]
+		end
+		getPath = function(node)
+			return store.path[node]
+		end
+		getPathRoot = function(node)
+			return store.pathRoot[node]
+		end
+		setPath = function(node, path, dist, root)
+			store.path[node] = path
+			store.pathDist[node] = dist
+			store.pathRoot[node] = root
+		end
+	else
+		getPathDist = function(node)
+			return node.pathDist
+		end
+		getPath = function(node)
+			return node.path
+		end
+		getPathRoot = function(node)
+			return node.pathRoot
+		end
+		setPath = function(node, path, dist, root)
+			node.path = path
+			node.pathDist = dist
+			node.pathRoot = root
+		end
+	end
 	for _, node in ipairs(roots) do
-		node.pathDist = 0
-		node.path = wipeTable(node.path)
-		node.pathRoot = node
+		if store then
+			store.pathDist[node] = 0
+			store.path[node] = {}
+			store.pathRoot[node] = node
+		else
+			node.pathDist = 0
+			node.path = wipeTable(node.path)
+			node.pathRoot = node
+		end
 		t_insert(q, node)
 	end
 	local qStart = 1
@@ -1588,14 +1628,17 @@ function PassiveSpecClass:BuildNodePathsToRootNodes(roots)
 			end
 		end
 		local linked = node.linked
-		local nodeDist = node.pathDist
-		local nodePath = node.path
+		local nodeDist = getPathDist(node)
+		local nodePath = getPath(node)
+		local nodeRoot = getPathRoot(node)
+		local traversalMode = allocMode ~= nil and allocMode or node.allocMode or 0
 		for i = 1, #linked do
 			local other = linked[i]
 			local weight = other.alloc and 0 or 1
 			local distViaNode = nodeDist + weight
-			local otherDist = other.pathDist or math.huge
-			local preferNormalRoot = distViaNode == otherDist and (node.pathRoot.allocMode or 0) == 0 and other.pathRoot and (other.pathRoot.allocMode or 0) ~= 0
+			local otherDist = getPathDist(other) or math.huge
+			local otherRoot = getPathRoot(other)
+			local preferNormalRoot = distViaNode == otherDist and (nodeRoot.allocMode or 0) == 0 and otherRoot and (otherRoot.allocMode or 0) ~= 0
 
 			-- validate if the other node have unlockConstraints met
 			local canPath = true
@@ -1609,7 +1652,7 @@ function PassiveSpecClass:BuildNodePathsToRootNodes(roots)
 			end
 
 			if (distViaNode < otherDist or preferNormalRoot)
-				and node.type ~= "Mastery" and other.type ~= "ClassStart" and other.type ~= "AscendClassStart" and (not other.alloc or self:CanPathThroughAllocMode(node.allocMode or 0, other)) and (node.ascendancyName == other.ascendancyName or (nodeDist == 0 and not other.ascendancyName)) and canPath
+				and node.type ~= "Mastery" and other.type ~= "ClassStart" and other.type ~= "AscendClassStart" and (not other.alloc or self:CanPathThroughAllocMode(traversalMode, other)) and (node.ascendancyName == other.ascendancyName or (nodeDist == 0 and not other.ascendancyName)) and canPath
 				and (not other.variantRequirement or other.variantRequirement.effectId and self:IsNodeVariantVisible(other)) then
 				-- if this node is free, push it to the front so that it can shorten paths
 				if weight == 0 then
@@ -1622,18 +1665,58 @@ function PassiveSpecClass:BuildNodePathsToRootNodes(roots)
 				end
 
 				-- save path and distance for the node
-				other.pathDist = distViaNode
-				local path = wipeTable(other.path)
+				local path
+				if store then
+					path = {}
+				else
+					path = wipeTable(other.path)
+				end
 				path[1] = other
 				for i = 1, #nodePath do
 					path[i + 1] = nodePath[i]
 				end
-				other.path = path
-				other.pathRoot = node.pathRoot
+				setPath(other, path, distViaNode, nodeRoot)
 			end
 		end
 		::continueBuildPath::
 	end
+end
+
+-- Build paths and distances to allocated roots compatible with the selected weapon set.
+-- This does not mutate the node path fields used by tree allocation and tooltips.
+function PassiveSpecClass:BuildPowerPaths(allocMode, branchWeaponSet)
+	local store = {
+		path = {},
+		pathDist = {},
+		pathRoot = {},
+	}
+	for _, node in pairs(self.nodes) do
+		if node.isFreeAllocate and #node.linked == 0 and not node.alloc then
+			store.path[node] = { node }
+			store.pathRoot[node] = node
+			store.pathDist[node] = 1
+		end
+	end
+	local roots = {}
+	for _, node in pairs(self.allocNodes) do
+		local nodeMode = node.allocMode or 0
+		if (nodeMode == 0 or (branchWeaponSet and allocMode and allocMode > 0 and nodeMode == allocMode))
+			and (#node.intuitiveLeapLikesAffecting == 0 or node.connectedToStart) then
+			t_insert(roots, node)
+		end
+	end
+	-- Without weapon set branching, only normal (main tree) allocated nodes may be rooted or pathed through.
+	local traversalMode = branchWeaponSet and allocMode or 0
+	self:BuildNodePathsToRootNodes(roots, store, traversalMode)
+	local alternateClassStartNodes = self.alternateClassStartNodes
+	if alternateClassStartNodes and next(alternateClassStartNodes) then
+		local alternateRoots = {}
+		for _, node in pairs(alternateClassStartNodes) do
+			t_insert(alternateRoots, node)
+		end
+		self:BuildNodePathsToRootNodes(alternateRoots, store, traversalMode)
+	end
+	return store
 end
 
 -- Returns the radius index a jewel uses in this spec, accounting for Time-Lost
@@ -1682,6 +1765,7 @@ function PassiveSpecClass:BuildAllDependsAndPaths()
 			end
 		end
 	end
+	self.alternateClassStartNodes = alternateClassStartNodes
 	wipeTable(intuitiveLeapLikeNodes)
 	self.timeLostJewelRadiusIncrease = 0
 	for id, node in pairs(self.allocNodes) do
