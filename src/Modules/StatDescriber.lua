@@ -252,7 +252,16 @@ local function applySpecial(val, spec)
 	end
 end
 
-return function(stats, scopeName, quality)
+-- These combined descriptions have no standalone quality variant. Only the
+-- bonus is present in a quality preview, not the skill's interval or limit.
+local qualityDescriptions = {
+	["maximum_number_of_arctic_armour_stationary_stacks"] = "+{1} to maximum Stages",
+	["plague_bearer_gains_%_of_damage_from_inflicted_poisons"] = "Stores an additional {0}% of damage per second of Poisons",
+	["stone_ward_gains_%_of_mitigated_physical_damage_as_guard"] = "Stores an additional {0}% of mitigated Physical damage",
+	["self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield"] = "Recovers an additional {0}% of sacrificed Life as Energy Shield",
+}
+
+return function(stats, scopeName, quality, qualityRange)
 	local rootScope = getScope(scopeName)
 
 	-- Figure out which descriptions we need, and identify them by the first stat that they describe
@@ -302,7 +311,17 @@ return function(stats, scopeName, quality)
 			for _, spec in ipairs(desc) do
 				applySpecial(val, spec)
 			end
-			local statDesc = desc.text:gsub("{(%d)}", function(n) 
+			local text = quality and qualityDescriptions[stat] or desc.text
+			if qualityRange then
+				-- Match and scale the 20-quality value first. Range only its placeholders,
+				-- leaving literal numbers in the description alone.
+				text = text:gsub("{(%d?):?([%+%-]?)d?}", function(n, sign)
+					local v = val[(tonumber(n) or 0) + 1]
+					local value = v.min
+					return (value < 0 and "-" or sign) .. s_format("(0-%"..v.fmt..")", math.abs(value))
+				end)
+			end
+			local statDesc = text:gsub("{(%d)}", function(n)
 				local v = val[tonumber(n)+1]
 				if v.min == v.max then
 					return s_format("%"..v.fmt, v.min)
