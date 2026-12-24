@@ -4,6 +4,10 @@
 -- Stat data (c) Grinding Gear Games
 --
 return function(mod, flag, skill)
+	local hitTimeOverride = {
+		skill("hitTimeOverride", nil),
+		div = 1000,
+	}
 	return {
 --
 -- Skill data modifiers
@@ -20,6 +24,19 @@ return function(mod, flag, skill)
 	skill("durationTertiary", nil),
 	div = 1000,
 },
+["twister_hit_interval_ms"] = hitTimeOverride,
+["solar_orb_base_pulse_frequency_ms"] = hitTimeOverride,
+["lightning_storm_hit_frequency_ms"] = hitTimeOverride,
+["blade_pillar_beam_frequency_ms"] = hitTimeOverride,
+["archon_of_chayula_tornado_attack_interval_ms"] = hitTimeOverride,
+["active_skill_damage_tick_interval_ms"] = hitTimeOverride,
+["world_cutter_sand_hit_frequency_ms"] = hitTimeOverride,
+["voltaic_barrier_damage_interval_ms"] = hitTimeOverride,
+["batwing_brume_batstorm_hit_interval_ms"] = hitTimeOverride,
+["lightning_storm_hit_prevention_duration_ms"] = {
+	skill("maxHitRatePerEnemy", nil),
+},
+["sand_disk_hit_frequency_ms"] = hitTimeOverride,
 ["spell_minimum_base_physical_damage"] = {
 	skill("PhysicalMin", nil),
 },
@@ -184,6 +201,10 @@ return function(mod, flag, skill)
 },
 ["additive_arrow_speed_modifiers_apply_to_area_of_effect"] = {
 	skill("arrowSpeedAppliesToAreaOfEffect", true),
+},
+["additive_modifiers_to_light_radius_also_apply_to_area_of_effect"] = {
+	mod("LightRadiusAppliesToAreaOfEffect", "BASE", nil),
+	value = 100,
 },
 ["modifiers_to_warcry_damage_also_apply_to_this"] = {
 	flag("WarcryDamageAppliesToSkill"),
@@ -3021,6 +3042,9 @@ return function(mod, flag, skill)
 ["base_curse_delay_+%"] = {
 	mod("CurseDelay", "INC", nil),
 },
+["support_blasphemy_curse_effect_+%_final"] = {
+	mod("CurseEffect", "MORE", nil),
+},
 -- Hex
 ["curse_maximum_doom"] = {
 	mod("MaxDoom", "BASE", nil),
@@ -3135,25 +3159,30 @@ return function(mod, flag, skill)
 		value = 50,
 	},
 	{
+		flag("CannotEvade", { type = "GlobalEffect", effectType = "Debuff", effectName = "Parry Debuff", effectCond = "ParryActive" }, { type = "Condition", var = "Effective" }),
+		value = true,
+	},
+	{
 		skill("parryDebuffBaseMagnitude", 50),
 		value = 50,
 	},
 	{
-		flag("CanParry"),
+		flag("CanParry", { type = "Condition", var = "CannotParry", neg = true }),
 		value = true,
 	},
 },
 ["base_parry_buff_damage_taken_+%_final_to_apply"] = {
 	mod("DamageTaken", "MORE", nil, ModFlag.Attack, 0, { type = "GlobalEffect", effectType = "Debuff", effectName = "Parry Debuff", effectCond = "ParryActive" }, { type = "Condition", var = "Effective" }),
+	flag("CannotEvade", { type = "GlobalEffect", effectType = "Debuff", effectName = "Parry Debuff", effectCond = "ParryActive" }, { type = "Condition", var = "Effective" }),
 	skill("parryDebuffBaseMagnitude", nil),
-	flag("CanParry"),
+	flag("CanParry", { type = "Condition", var = "CannotParry", neg = true }),
 },
 ["base_parry_duration_ms"] = {
 	skill("parryDebuffDuration", nil),
 	div = 1000,
 	},
 ["base_cannot_apply_parried"] = {
-	flag("CannotParry"),
+	flag("Condition:CannotParry"),
 },
 ["base_maximum_active_block_distance_for_non_projectiles"] = {
 	skill("parryRangeNonProj", nil),
@@ -3480,9 +3509,6 @@ return function(mod, flag, skill)
 ["quality_display_lightning_arrow_is_gem"] = {
 	-- Display Only
 },
-["quality_display_active_skill_base_area_of_effect_radius_is_gem"] = {
-	-- Display Only
-},
 ["quality_display_base_skill_effect_duration_is_gem"] = {
 	-- Display Only
 },
@@ -3493,9 +3519,6 @@ return function(mod, flag, skill)
 	-- Display Only
 },
 ["quality_display_active_skill_damage_+%_final_vs_immobilised_enemies_is_gem"] = {
-	-- Display Only
-},
-["quality_display_base_number_of_projectiles_is_gem"] = {
 	-- Display Only
 },
 ["quality_display_sandstorm_swipe_is_gem"] = {

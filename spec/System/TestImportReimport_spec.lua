@@ -621,6 +621,23 @@ Fireball 20/0  1
 		assert.is_falsy(spark.gemList[1].fromItem)
 	end)
 
+	it("keeps supports on an item-granted Crater separate from Crater support", function()
+		local hammer = makeImportItem("Fortified Hammer", "Weapon2")
+		hammer.grantedSkills = { { name = "Grants Skill", values = { { "Level 18 Crater", 25 } } } }
+		build.importTab:ImportItemsAndSkills(buildImportPayload({ hammer }, {
+			makeGemEntry(false, "Crater", 18, { makeGemEntry(true, "Execute III", 1), makeGemEntry(true, "Cooldown Recovery II", 1) }),
+			makeGemEntry(false, "Leap Slam", 12, { makeGemEntry(true, "Crater", 1) }),
+		}))
+		runCallback("OnFrame")
+
+		local crater, slam = unpack(build.skillsTab.socketGroupList)
+		assert.are.equal("Weapon 1 Swap", crater.slot)
+		assert.are.equal("TriggeredCraterFromEnduranceChargePlayer", crater.gemList[1].skillId)
+		assert.are.equal("Execute III", crater.gemList[2].nameSpec)
+		assert.are.equal("Cooldown Recovery II", crater.gemList[3].nameSpec)
+		assert.are.equal("SupportCraterPlayer", slam.gemList[2].skillId)
+	end)
+
 	it("does not import an item-triggered skill without its source item", function()
 		build.importTab.controls.charImportItemsClearItems.state = true
 		build.importTab.controls.charImportItemsClearSkills.state = true

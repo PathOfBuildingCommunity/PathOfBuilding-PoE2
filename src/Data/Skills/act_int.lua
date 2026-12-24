@@ -1129,14 +1129,6 @@ skills["SupportBlasphemyPlayer"] = {
 			label = "Curses",
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "meta_gem_stat_descriptions",
-			statMap = {
-				["support_blasphemy_curse_effect_+%_final"] = {
-					mod("CurseEffect", "MORE", nil),
-				},
-				["active_skill_base_area_of_effect_radius"] = {
-					skill("radiusExtra", nil),
-				},
-			},
 			baseFlags = {
 			},
 			stats = {
@@ -19958,12 +19950,6 @@ skills["SolarOrbPlayer"] = {
 			incrementalEffectiveness = 0.12999999523163,
 			damageIncrementalEffectiveness = 0.0096000004559755,
 			statDescriptionScope = "solar_orb_statset_0",
-			statMap = {
-				["solar_orb_base_pulse_frequency_ms"] = {
-					skill("hitTimeOverride", nil),
-					div = 1000,
-				},
-			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				duration = true, -- duration stat with Duration type
@@ -28595,6 +28581,7 @@ skills["GeyserPlayer"] = {
 			incrementalEffectiveness = 0.12999999523163,
 			damageIncrementalEffectiveness = 0.008899999782443,
 			statDescriptionScope = "geyser",
+			infoMessage = "DPS of one active geyser",
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				duration = true, -- duration stat with Duration type

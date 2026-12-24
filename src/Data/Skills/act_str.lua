@@ -19612,14 +19612,6 @@ skills["ThunderstormPlayer"] = {
 			damageIncrementalEffectiveness = 0.0096000004559755,
 			statDescriptionScope = "thunderstorm",
 			statMap = {
-				["lightning_storm_hit_frequency_ms"] = {
-					skill("hitTimeOverride", nil),
-					div = 1000,
-				},
-				["lightning_storm_hit_prevention_duration_ms"] = {
-					skill("maxHitRatePerEnemy", nil),
-					div = 1000,
-				},
 				["thunderstorm_wet_debuff_shock_chance_on_+%_final"] = {
 					mod("EnemyShockChance", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Thunderstorm"}),
 				},
@@ -22630,6 +22622,7 @@ skills["BladePlungePlayer"] = {
 			label = "Sand Disks",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "blade_plunge_statset_4",
+			infoMessage = "DPS of a single disk",
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
@@ -25290,6 +25283,7 @@ skills["GladiatorsProwessPlayer"] = {
 			label = "Sand Disks",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gladiators_prowess_statset_2",
+			infoMessage = "DPS of a single disk",
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
@@ -26636,12 +26630,6 @@ skills["PerforatePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "perforate_statset_5",
 			infoMessage = "DPS of a single disk",
-			statMap = {
-				["sand_disk_hit_frequency_ms"] = {
-					skill("hitTimeOverride", nil),
-					div = 1000,
-				},
-			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
@@ -27314,6 +27302,7 @@ skills["ChannelledSandScourPlayer"] = {
 			label = "Sand Disks",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "channelled_sand_scour_statset_1",
+			infoMessage = "DPS of a single disk",
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
@@ -27510,6 +27499,7 @@ skills["SandblastPlayer"] = {
 			label = "Sand Disk",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "sandblast_statset_1",
+			infoMessage = "DPS of a single disk",
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
@@ -28827,6 +28817,7 @@ skills["WorldcutterPlayer"] = {
 			label = "Sand-Enhanced",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "worldcutter_statset_2",
+			infoMessage = "DPS while the sandstorm hits the enemy",
 			statMap = {
 				["world_cutter_damage_+%_final_per_additional_stage"] = {
 					mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "WorldcutterStageAfterFirst" }),

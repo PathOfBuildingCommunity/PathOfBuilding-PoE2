@@ -327,6 +327,11 @@ statMap = {
 
 #skill SupportBrutalityPlayerThree
 #set SupportBrutalityPlayerThree
+statMap = {
+	["support_brutality_physical_damage_+%_final"] = {
+		mod("PhysicalDamage", "MORE", nil),
+	},
+},
 #mods
 #skillEnd
 
@@ -1537,6 +1542,7 @@ statMap = {
 #mods
 #skillEnd
 
+#minionList SkitteringStone
 #skill TriggeredSkitteringStonePlayer
 #set TriggeredSkitteringStonePlayer
 #flags auto
@@ -1553,6 +1559,7 @@ statMap = {
 #mods
 #skillEnd
 
+#minionList SkitteringStone
 #skill TriggeredSkitteringStonePlayerTwo
 #set TriggeredSkitteringStonePlayerTwo
 #flags auto
