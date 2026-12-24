@@ -1091,7 +1091,7 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 				if modLine.enchant then
 					modLine.implicit = true
 				end
-				if lineIsBaseImplicit then
+				if lineIsBaseImplicit or inGrantedSkillSection then
 					modLine.implicit = true
 				end
 				if modLine.desecrated then
