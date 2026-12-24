@@ -3139,6 +3139,7 @@ describe("TestSkills", function()
 			New Item
 			Wrapped Quarterstaff
 			Quality: 0
+			Warcries have a minimum of 20 Power
 		]])
 		build.itemsTab:AddDisplayItem()
 		runCallback("OnFrame")
@@ -3151,6 +3152,15 @@ describe("TestSkills", function()
 		runCallback("OnFrame")
 
 		assert.are.equals(2.45, round(build.calcsTab.calcsOutput.InfernalEmpoweredCount, 2))
+
+		-- A Squire's Warcry Empowers its own attacks, without the player's Warcry modifiers
+		build.skillsTab:PasteSocketGroup("skillId:SquireCompanionPlayer Summon Squire 19/0  1\nIce Strike 12/0  1\nInfernal Cry 12/0  1")
+		build.mainSocketGroup = 3
+		build.buildFlag = true
+		runCallback("OnFrame")
+		local squire = build.calcsTab.mainEnv.minion
+		assert.are.equals(2, squire.output.InfernalEmpoweredCount)
+		assert.is_true(squire.mainSkill.skillModList:Sum("BASE", squire.mainSkill.skillCfg, "DamageGainAsFire") > 0)
 	end)
 
 	it("Test Combined Ancestral Boosts - Ancestral Empowerment and Fist of War", function()

@@ -1387,6 +1387,56 @@ local function addMinionModifiers(modList, skillCfg, minion)
 	end
 end
 
+---@param actor Actor
+local function initWarcryPower(actor)
+	local modDB, output = actor.modDB, actor.output
+	if modDB:Flag(nil, "CryWolfMinimumPower") and modDB:Sum("BASE", nil, "WarcryPower") < 10 then
+		modDB:NewMod("WarcryPower", "OVERRIDE", 10, "Minimum Warcry Power from CryWolf")
+	end
+	if modDB:Flag(nil, "WarcryInfinitePower") then
+		modDB:NewMod("WarcryPower", "OVERRIDE", 999999, "Warcries have infinite power")
+	end
+	output.WarcryPower = modDB:Override(nil, "WarcryPower") or modDB:Sum("BASE", nil, "WarcryPower") or 0
+	modDB.multipliers["WarcryPower"] = output.WarcryPower
+end
+
+---@param modDB ModDB
+local function getWarcryPower(modDB)
+	return modDB:Override(nil, "WarcryPower") or m_max((modDB:Sum("BASE", nil, "WarcryPower") or 0) * (1 + (modDB:Sum("INC", nil, "WarcryPower") or 0)/100), (modDB:Sum("BASE", nil, "MinimumWarcryPower") or 0))
+end
+
+-- Warcries only Empower the attacks of the actor using them, so the results are stored on that actor
+---@param actor Actor
+---@param activeSkill ActiveSkill
+---@param warcryName string
+---@return boolean empowersAttacks
+local function applyWarcryEmpowers(actor, activeSkill, warcryName)
+	local modDB, skillModList, mainSkillCfg = actor.modDB, activeSkill.skillModList, actor.mainSkill.skillCfg
+	if activeSkill.activeEffect.grantedEffect.name == "Infernal Cry" and not modDB:Flag(nil, "InfernalActive") then
+		modDB:NewMod("InfernalExtraFireDamage", "BASE", skillModList:Sum("BASE", mainSkillCfg, "InfernalExtraFireDamageMultiplier"))
+		modDB:NewMod("InfernalActive", "FLAG", true) -- Prevents effect from applying multiple times
+	end
+	local power = m_min(getWarcryPower(modDB), skillModList:Sum("BASE", nil, "WarcryPowerCap"))
+	local powerPer = skillModList:Sum("BASE", nil, "WarcryPowerPer")
+	local baseEmpowers = skillModList:Sum("BASE", mainSkillCfg, warcryName.."EmpoweredAttacks") + m_floor(power / powerPer)
+	-- NaN for Warcries that don't Empower per Power, which also has to be rejected here
+	if not (baseEmpowers > 0) then
+		return false
+	end
+	local extraEmpowers = skillModList:Sum("BASE", nil, "ExtraEmpoweredAttacks") or 0
+	local empowerMultiplier = skillModList:More(nil, "ExtraEmpoweredAttacks")
+	local totalEmpowers = (baseEmpowers + extraEmpowers) * empowerMultiplier
+	modDB:NewMod("Num"..warcryName.."Empowers", "BASE", totalEmpowers)
+	if actor.breakdown then
+		actor.breakdown[warcryName.."EmpoweringWarcryCount"] = {
+			s_format("(%d / %d) ^8(Power / per = base)", power, powerPer),
+			s_format("= ((%.2f + %.2f) x %.2f) ^8((base + extra) x more)", baseEmpowers, extraEmpowers, empowerMultiplier),
+			s_format("= %.2f", totalEmpowers),
+		}
+	end
+	return true
+end
+
 local function setSpectreSource(modList, sourceSkill, skillFlags, castingMinion)
 	if skillFlags.spectre then
 		local source = "Spectre:"
@@ -1467,14 +1517,7 @@ function calcs.perform(env, skipEHP)
 		modDB:NewMod("Multiplier:BannerValour", "BASE", m_min(stacks, max), "Base")
 	end
 
-	if modDB:Flag(nil, "CryWolfMinimumPower") and modDB:Sum("BASE", nil, "WarcryPower") < 10 then
-		modDB:NewMod("WarcryPower", "OVERRIDE", 10, "Minimum Warcry Power from CryWolf")
-	end
-	if modDB:Flag(nil, "WarcryInfinitePower") then
-		modDB:NewMod("WarcryPower", "OVERRIDE", 999999, "Warcries have infinite power")
-	end
-	output.WarcryPower = modDB:Override(nil, "WarcryPower") or modDB:Sum("BASE", nil, "WarcryPower") or 0
-	modDB.multipliers["WarcryPower"] = output.WarcryPower
+	initWarcryPower(env.player)
 
 	applyEnemyModifiers(env.player, true)
 	if env.minion then
@@ -1640,12 +1683,6 @@ function calcs.perform(env, skipEHP)
 		env.modDB.multipliers["GrenadeTypes"] = grenadeTypeCount
 		if activeSkill.activeEffect.grantedEffect and activeSkill.skillTypes[SkillType.CreatesCompanion] then
 			modDB:NewMod("Condition:HaveCompanion", "FLAG", true, activeSkill.activeEffect.grantedEffect.name)
-		end
-		if env.mode_buffs and skillFlags.warcry then
-			if activeSkill.activeEffect.grantedEffect.name == "Infernal Cry" and not modDB:Flag(nil, "InfernalActive") then
-				env.player.modDB:NewMod("InfernalExtraFireDamage", "BASE", activeSkill.skillModList:Sum("BASE", env.player.mainSkill.skillCfg, "InfernalExtraFireDamageMultiplier"))
-				modDB:NewMod("InfernalActive", "FLAG", true) -- Prevents effect from applying multiple times
-			end
 		end
 		if activeSkill.skillData.triggeredOnDeath and not skillFlags.minion then
 			activeSkill.skillData.triggered = true
@@ -2124,6 +2161,7 @@ function calcs.perform(env, skipEHP)
 				end
 			end
 		end
+		initWarcryPower(env.minion)
 		doActorAttribsConditions(env, env.minion)
 	end
 
@@ -2457,28 +2495,11 @@ function calcs.perform(env, skipEHP)
 				if env.mode_buffs then
 					local skillCfg = skillCfg
 					local modStore = skillModList or modDB
-					local warcryPower = modDB:Override(nil, "WarcryPower") or m_max((modDB:Sum("BASE", nil, "WarcryPower") or 0) * (1 + (modDB:Sum("INC", nil, "WarcryPower") or 0)/100), (modDB:Sum("BASE", nil, "MinimumWarcryPower") or 0))
-					local powerCap = skillModList:Sum("BASE", nil, "WarcryPowerCap")
-					local powerPer = skillModList:Sum("BASE", nil, "WarcryPowerPer")
-					local baseEmpowers = m_floor(m_min(warcryPower, powerCap) / powerPer)
+					local warcryPower = getWarcryPower(modDB)
 					local warcryName = buff.name:gsub(" Cry", ""):gsub("'s",""):gsub(" ","")
-					local baseEmpowers = modStore:Sum("BASE", env.player.mainSkill.skillCfg, warcryName.."EmpoweredAttacks") + baseEmpowers
-					if baseEmpowers > 0 then
-						local extraEmpowers = modStore:Sum("BASE", nil, "ExtraEmpoweredAttacks") or 0
-						local EmpowerMultiplier = modStore:More(nil, "ExtraEmpoweredAttacks")
-						local totalEmpowers = (baseEmpowers + extraEmpowers) * EmpowerMultiplier
-						env.player.modDB:NewMod("Num"..warcryName.."Empowers", "BASE", totalEmpowers)
-						if not warcryList[buff.name] then
-							env.player.modDB:NewMod("Multiplier:EmpoweringWarcryCount", "BASE", 1, buff.name)
-							warcryList[buff.name] = true
-						end
-						if breakdown then
-							breakdown[warcryName.."EmpoweringWarcryCount"] = {
-								s_format("(%d / %d) ^8(Power / per = base)", m_min(warcryPower, powerCap), powerPer),
-								s_format("= ((%.2f + %.2f) x %.2f) ^8((base + extra) x more)", baseEmpowers, extraEmpowers, EmpowerMultiplier),
-								s_format("= %.2f", totalEmpowers),
-							}
-						end
+					if applyWarcryEmpowers(env.player, activeSkill, warcryName) and not warcryList[buff.name] then
+						env.player.modDB:NewMod("Multiplier:EmpoweringWarcryCount", "BASE", 1, buff.name)
+						warcryList[buff.name] = true
 					end
 					if not activeSkill.skillModList:Flag(nil, "CannotShareWarcryBuffs") then
 						for _, warcryBuff in ipairs(buff.modList) do
@@ -3019,6 +3040,15 @@ function calcs.perform(env, skipEHP)
 									mergeBuff(srcList, buffs, "Totem "..buff.name)
 								end
 							end
+						end
+					elseif buff.type == "Warcry" then
+						-- Warcries socketed into a meta minion like the Squire
+						if env.mode_buffs and activeMinionSkill.skillData.enable and castingMinion == env.minion then
+							local warcryName = buff.name:gsub(" Cry", ""):gsub("'s",""):gsub(" ","")
+							activeMinionSkill.minionBuffSkill = true
+							castingMinion.modDB.conditions["AffectedBy"..warcryName] = true
+							applyWarcryEmpowers(castingMinion, activeMinionSkill, warcryName)
+							mergeBuff(buff.modList, minionBuffs, buff.name)
 						end
 					elseif buff.type == "Curse" then
 						if env.mode_effective and activeMinionSkill.skillData.enable and (not enemyDB:Flag(nil, "Hexproof") or activeMinionSkill.skillTypes[SkillType.Mark]) then
