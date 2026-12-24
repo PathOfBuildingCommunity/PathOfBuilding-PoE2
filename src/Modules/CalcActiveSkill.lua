@@ -458,6 +458,63 @@ local function getMinionItemSetItem(env, itemSet, slotName)
 	return slot and env.build.itemsTab.items[slot.selItemId]
 end
 
+-- Get the item set chosen for a minion with its own equipment, resetting the choice if that set no longer exists
+---@param env Env
+---@param srcInstance table
+---@param isMainSkill boolean
+---@return table
+function calcs.getMinionItemSet(env, srcInstance, isMainSkill)
+	local itemsTab = env.build.itemsTab
+	local key = env.mode == "CALCS" and isMainSkill and "skillMinionItemSetCalcs" or "skillMinionItemSet"
+	if not itemsTab.itemSets[srcInstance[key]] then
+		srcInstance[key] = itemsTab.itemSetOrderList[1]
+	end
+	return itemsTab.itemSets[srcInstance[key]]
+end
+
+-- Get the items used by a minion, from its own item set or shared with the player
+---@param env Env
+---@param uses table<string, boolean>
+---@param minionType string
+---@param itemSet? table
+---@return table<string, Item>
+function calcs.getMinionItemList(env, uses, minionType, itemSet)
+	local itemList = { }
+	for slotName in pairs(uses) do
+		local item
+		if itemSet then
+			item = getMinionItemSetItem(env, itemSet, slotName)
+		else
+			item = env.player.itemList[slotName]
+		end
+		if item and env.build.itemsTab.slots[slotName].weaponSet and not itemLib.canEquipMinionWeapon(minionType, item) then
+			item = nil
+		end
+		itemList[slotName] = item
+		for i = 1, item and itemSet and item.jewelSocketCount or 0 do
+			local jewelSlotName = slotName .. " Jewel Socket " .. i
+			itemList[jewelSlotName] = getMinionItemSetItem(env, itemSet, jewelSlotName)
+		end
+	end
+	return itemList
+end
+
+-- Add the modifiers of a minion's items to the given mod store
+---@param env Env
+---@param modStore ModStore
+---@param itemList table<string, Item>
+---@param itemSet? table
+function calcs.addMinionItemMods(env, modStore, itemList, itemSet)
+	for slotName, item in pairs(itemList) do
+		local slot = env.build.itemsTab.slots[slotName]
+		-- Jewels are scaled by the item they are socketed in
+		local scale = slot.parentSlot and itemList[slot.parentSlot.slotName].socketedJewelEffectModifier or 1
+		-- Items shared with the player keep the modifiers chosen for the player
+		local modList = itemSet and item:GetActiveModListForSlotNum(slot.slotNum) or item.modList or item.slotModList[slot.slotNum]
+		modStore:ScaleAddList(modList, scale)
+	end
+end
+
 -- Build list of modifiers for given active skill
 function calcs.buildActiveSkillModList(env, activeSkill)
 	local skillTypes = activeSkill.skillTypes
@@ -1069,17 +1126,7 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 				 damage = damage * attackTime
 			end
 			if activeGrantedEffect.minionHasItemSet then
-				if env.mode == "CALCS" and activeSkill == env.player.mainSkill then
-					if not env.build.itemsTab.itemSets[activeEffect.srcInstance.skillMinionItemSetCalcs] then
-						activeEffect.srcInstance.skillMinionItemSetCalcs = env.build.itemsTab.itemSetOrderList[1]
-					end
-					minion.itemSet = env.build.itemsTab.itemSets[activeEffect.srcInstance.skillMinionItemSetCalcs]
-				else
-					if not env.build.itemsTab.itemSets[activeEffect.srcInstance.skillMinionItemSet] then
-						activeEffect.srcInstance.skillMinionItemSet = env.build.itemsTab.itemSetOrderList[1]
-					end
-					minion.itemSet = env.build.itemsTab.itemSets[activeEffect.srcInstance.skillMinionItemSet]
-				end
+				minion.itemSet = calcs.getMinionItemSet(env, activeEffect.srcInstance, activeSkill == env.player.mainSkill)
 			elseif activeEffect.srcInstance and not (activeEffect.gemData and #activeEffect.gemData.additionalGrantedEffects >= 1) then
 				activeEffect.srcInstance.skillMinionItemSetCalcs = nil
 				activeEffect.srcInstance.skillMinionItemSet = nil
@@ -1102,21 +1149,9 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 			end
 			minion.weaponData2 = { }
 			if minion.uses then
+				minion.itemList = calcs.getMinionItemList(env, minion.uses, minionType, minion.itemSet)
 				for slotName in pairs(minion.uses) do
-					local item
-					if minion.itemSet then
-						item = getMinionItemSetItem(env, minion.itemSet, slotName)
-					else
-						item = env.player.itemList[slotName]
-					end
-					if item and env.build.itemsTab.slots[slotName].weaponSet and not itemLib.canEquipMinionWeapon(minionType, item) then
-						item = nil
-					end
-					minion.itemList[slotName] = item
-					for i = 1, item and minion.itemSet and item.jewelSocketCount or 0 do
-						local jewelSlotName = slotName .. " Jewel Socket " .. i
-						minion.itemList[jewelSlotName] = getMinionItemSetItem(env, minion.itemSet, jewelSlotName)
-					end
+					local item = minion.itemList[slotName]
 					if item and item.weaponData then
 						local hand = env.build.itemsTab.slots[slotName].slotNum
 						minion["weaponData"..hand] = item.weaponData[hand]

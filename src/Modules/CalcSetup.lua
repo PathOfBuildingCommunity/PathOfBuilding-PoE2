@@ -568,6 +568,33 @@ local function getGemModList(env, groupCfg, socketColor, socketNum)
 	return env.modDB:Tabulate("LIST", gemCfg, "GemProperty")
 end
 
+-- Gems socketed in a meta minion (e.g. the Squire) are used by the minion, so their levels and quality come from its own items.
+-- The player's modifiers only apply to the gem that summons it.
+local function getMinionGemModList(env, group)
+	local sourceGem = group.gemList[1]
+	local source = sourceGem and (sourceGem.gemData and sourceGem.gemData.grantedEffect or sourceGem.grantedEffect)
+	if not source or not source.minionSkillSupport then
+		return
+	end
+	local modList = new("ModList"):ModList()
+	if source.minionHasItemSet then
+		local itemSet = calcs.getMinionItemSet(env, sourceGem, group == env.build.skillsTab.socketGroupList[env.mainSocketGroup])
+		local itemList = calcs.getMinionItemList(env, source.minionUses, source.minionList[1], itemSet)
+		calcs.addMinionItemMods(env, modList, itemList, itemSet)
+	end
+	return modList:Tabulate("LIST", nil, "GemProperty")
+end
+
+-- Get the modifiers to the level and quality of a gem in the given group
+local function getGemPropertyModList(env, groupCfg, gemIndex)
+	if groupCfg.minionPropertyModList and gemIndex > 1 then
+		return groupCfg.minionPropertyModList
+	end
+	local item = env.player.itemList[groupCfg.slotName]
+	local socketedIn = item and item.sockets and item.sockets[gemIndex]
+	return socketedIn and getGemModList(env, groupCfg, socketedIn.color, gemIndex) or groupCfg.propertyModList
+end
+
 -- Single-attribute gems count twice for Virtuous Mote and Summon Squire.
 local function countGemAttributes(counts, gem)
 	local str, dex, int = gem.reqStr > 0, gem.reqDex > 0, gem.reqInt > 0
@@ -701,7 +728,7 @@ local function addBestSupport(supportEffect, appliedSupportList, mode)
 	end
 end
 
-local function processGrantedEffect(grantedEffect, gemInstance, env, groupCfg, gemIndex, propertyModList, processedSockets, targetListList)
+local function processGrantedEffect(grantedEffect, gemInstance, env, groupCfg, gemIndex, processedSockets, targetListList)
 	if not grantedEffect or not grantedEffect.support then
 		return
 	end
@@ -720,8 +747,7 @@ local function processGrantedEffect(grantedEffect, gemInstance, env, groupCfg, g
 	end
 	if gemInstance.gemData then
 		local playerItems = env.player.itemList
-		local socketedIn = playerItems[groupCfg.slotName] and playerItems[groupCfg.slotName].sockets and playerItems[groupCfg.slotName].sockets[gemIndex]
-		applyGemMods(supportEffect, socketedIn and getGemModList(env, groupCfg, socketedIn.color, gemIndex) or propertyModList)
+		applyGemMods(supportEffect, getGemPropertyModList(env, groupCfg, gemIndex))
 		if not processedSockets[gemInstance] then
 			processedSockets[gemInstance] = true
 			applySocketMods(env, gemInstance.gemData, groupCfg, gemIndex, playerItems[groupCfg.slotName] and playerItems[groupCfg.slotName].name)
@@ -2414,7 +2440,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 					propertyModList = env.modDB:Tabulate("LIST", {slotName = slotName}, "GemProperty")
 				}
 				local groupCfg = groupCfgList[slotName or "noSlot"][group]
-				local propertyModList = groupCfg.propertyModList
+				groupCfg.minionPropertyModList = getMinionGemModList(env, group)
 				local targetListList = {}
 				if groupCfg.slotName then
 					supportLists[groupCfg.slotName] = supportLists[groupCfg.slotName] or {}
@@ -2465,12 +2491,12 @@ function calcs.initEnv(build, mode, override, specEnv)
 					end
 					if gemInstance.enabled then
 						if gemInstance.gemData then
-							processGrantedEffect(gemInstance.gemData.grantedEffect, gemInstance, env, groupCfg, gemIndex, propertyModList, processedSockets, targetListList)
+							processGrantedEffect(gemInstance.gemData.grantedEffect, gemInstance, env, groupCfg, gemIndex, processedSockets, targetListList)
 							for _, additional in ipairs(gemInstance.gemData.additionalGrantedEffects) do
-								processGrantedEffect(additional, gemInstance, env, groupCfg, gemIndex, propertyModList, processedSockets, targetListList)
+								processGrantedEffect(additional, gemInstance, env, groupCfg, gemIndex, processedSockets, targetListList)
 							end
 						else
-							processGrantedEffect(gemInstance.grantedEffect, gemInstance, env, groupCfg, gemIndex, propertyModList, processedSockets, targetListList)
+							processGrantedEffect(gemInstance.grantedEffect, gemInstance, env, groupCfg, gemIndex, processedSockets, targetListList)
 						end
 					end
 				end
@@ -2552,8 +2578,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 								end
 								if gemInstance.gemData then
 									local playerItems = env.player.itemList
-									local socketedIn = playerItems[groupCfg.slotName] and playerItems[groupCfg.slotName].sockets and playerItems[groupCfg.slotName].sockets[gemIndex]
-									applyGemMods(activeEffect, socketedIn and getGemModList(env, groupCfg, socketedIn.color, gemIndex) or propertyModList)
+									applyGemMods(activeEffect, getGemPropertyModList(env, groupCfg, gemIndex))
 									if not processedSockets[gemInstance] then
 										processedSockets[gemInstance] = true
 										applySocketMods(env, gemInstance.gemData, groupCfg, gemIndex, playerItems[groupCfg.slotName] and playerItems[groupCfg.slotName].name)

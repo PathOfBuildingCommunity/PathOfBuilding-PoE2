@@ -340,6 +340,26 @@ describe("TestSkills", function()
 		assert.equals(10, squire.mainSkill.activeEffect.quality)
 		assert.is_true(group.gemList[5].supportEffect.isSupporting[group.gemList[2]])
 		assert.is_true(group.gemList[7].supportEffect.isSupporting[group.gemList[2]])
+
+		-- Socketed skills gain levels from the Squire's items, and the player's modifiers only affect the Summon Squire gem
+		build.configTab.input.customMods = "+2 to Level of all Attack Skills\n+1 to Level of all Minion Skills"
+		build.configTab:BuildModList()
+		local levelMace = new("Item"):Item("Rarity: RARE\nTest\nWooden Club\nAdds 20 to 30 Physical Damage\n+3 to Level of all Melee Skills")
+		build.itemsTab:AddItem(levelMace, true)
+		gear["Weapon 1 Swap"].selItemId = levelMace.id
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.equals(15, build.calcsTab.mainEnv.minion.mainSkill.activeEffect.level)
+		assert.equals(15, group.gemList[2].displayEffect.level)
+		assert.equals(20, build.calcsTab.mainEnv.player.mainSkill.activeEffect.level)
+		build.configTab.input.customMods = nil
+		build.configTab:BuildModList()
+		gear["Weapon 1 Swap"].selItemId = mace.id
+		build.buildFlag = true
+		runCallback("OnFrame")
+		env = build.calcsTab.mainEnv
+		squire = env.minion
+		assert.equals(12, squire.mainSkill.activeEffect.level)
 		local selector = build.skillsTab.gemSlots[5].nameSpec
 		selector:UpdateSortCache()
 		assert.is_true(selector.sortCache.canSupport["Default:" .. group.gemList[5].gemId])
