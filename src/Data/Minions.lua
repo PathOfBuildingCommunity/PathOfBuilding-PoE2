@@ -4,9 +4,9 @@
 -- Minion Data
 -- Monster data (c) Grinding Gear Games
 --
-			return function(mod, flag)
-				---@class MinionData
-				local minions = {}
+return function(mod, flag)
+	---@class MinionData
+	local minions = {}
 minions["RaisedZombie"] = {
 	name = "Raised Zombie",
 	monsterTags = { "animal_claw_weapon", "flesh_armour", "is_unarmed", "medium_height", "melee", "physical_affinity", "Unarmed_onhit_audio", "undead", "very_slow_movement", "zombie", },
@@ -74,7 +74,7 @@ minions["SummonedRagingSpirit"] = {
 		"MinionMeleeStep",
 	},
 	modList = {
-		mod("Speed", "MORE", 40, 1, 0), -- MonsterSummonedSkullFastAttack1 [active_skill_attack_speed_+%_final = 40]
+		mod("SkillData", "LIST", { key = "attackSpeedFinal" }, 0, 0), -- MonsterSummonedSkullFastAttack1 [active_skill_attack_speed_+%_final = 40]
 		-- set_item_drop_slots [set_item_drop_slots = 0]
 		-- set_action_attack_or_cast_time_uses_animation_length [set_action_attack_or_cast_time_uses_animation_length = 0]
 	},
@@ -1421,5 +1421,5 @@ minions["Wardbound"] = {
 		-- set_minion_cannot_be_directed [set_minion_cannot_be_directed = 1]
 	},
 }
-				return minions
-			end
+	return minions
+end

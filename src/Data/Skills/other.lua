@@ -34210,7 +34210,7 @@ skills["ShadowIllusionPlayer"] = {
 	icon = "Art/2DArt/SkillIcons/GloomForm.dds",
 	fromItem = true, -- granted by UniqueGrantsShadowIllusion1
 	color = 4,
-	description = "While active, creates a short-lived Shade whenever you dodge roll. Shades created this way have 1 Life, and Trigger an explosion if destroyed by an enemy Hit. The similar explosion is also Triggered if you are Hit while Sprinting.",
+	description = "While active, creates a short-lived Shade whenever you dodge roll. Shades created this way have 1 Life, and Trigger an explosion if destroyed by an enemy Hit. The same explosion is also Triggered if you are Hit while Sprinting.",
 	skillTypes = { [SkillType.HasReservation] = true, [SkillType.OngoingSkill] = true, [SkillType.Persistent] = true, [SkillType.Buff] = true, [SkillType.Duration] = true, },
 	weaponTypes = {
 		["Bow"] = true,
@@ -34335,7 +34335,7 @@ skills["ShadowIllusionPlayer"] = {
 	}
 }
 skills["ShadowIllusionSpawnPlayer"] = {
-	name = "Create Shade",
+	name = "",
 	hidden = true,
 	icon = "",
 	fromItem = true, -- granted by UniqueGrantsShadowIllusion1
@@ -34389,7 +34389,7 @@ skills["ShadowIllusionSpawnPlayer"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Create Shade",
+			label = "",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "create_shadow_illusion",
 			baseFlags = {
@@ -34450,7 +34450,7 @@ skills["ShadowIllusionSpawnPlayer"] = {
 	}
 }
 skills["ExplodeShadowIllusionPlayer"] = {
-	name = "Shade Explosion",
+	name = "",
 	hidden = true,
 	icon = "",
 	fromItem = true, -- granted by UniqueGrantsShadowIllusion1
@@ -34505,7 +34505,7 @@ skills["ExplodeShadowIllusionPlayer"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Shade Explosion",
+			label = "",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "create_shadow_illusion",
 			baseFlags = {
@@ -43020,7 +43020,7 @@ skills["MutewindTempestPlayer"] = {
 	icon = "Art/2DArt/SkillIcons/TempestoftheMutewind.dds",
 	fromTree = true, -- granted by AscendancyDuelist1StyleSelection2Choice2
 	color = 4,
-	description = "Coat your weapon in frost and hurl it at the target location, enveloping it in an icy Tempest. Arrows, thrown Spears, and Crossbow bolts that touch the Tempest are copied and Trigger a burst of ice at the end of their flight. Slamming the Tempest Triggers bursts of ice under nearby enemies. Reusing this Skill recalls your weapon. Returning or Chaining Projectiles cannot be copied.",
+	description = "Coat your weapon in frost and hurl it at the target location, enveloping it in an icy Tempest. Arrows, thrown Spears, and Crossbow bolts that touch the Tempest are copied and Trigger a burst of ice at the end of their flight. Slamming the Tempest Triggers bursts of ice under nearby enemies. Reusing this Skill recalls your weapon. Returning Projectiles cannot be copied.",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Area] = true, [SkillType.Duration] = true, [SkillType.ToggleSpawnedObjectTargetable_DefaultOn] = true, [SkillType.Cooldown] = true, [SkillType.TriggersOtherSkill] = true, [SkillType.Cold] = true, [SkillType.ObjectDurability] = true, [SkillType.Melee] = true, [SkillType.Hit] = true, },
 	weaponTypes = {
 		["Claw"] = true,

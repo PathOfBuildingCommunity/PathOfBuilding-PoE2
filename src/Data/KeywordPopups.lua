@@ -784,7 +784,7 @@ Take 30% less [Hit|Damage from Hits] while Dodge Rolling",
 		["name"] = "Bulwark",
 	},
 	["BuriedBlade"] = {
-		["description"] = "Buried Blade is a [Trigger|Triggered] skill which is [Trigger|Triggered] certain skills and effects, such as Earthrend.\13\
+		["description"] = "Buried Blade is a [Trigger|Triggered] skill which is [Trigger|Triggered] by certain skills and effects, such as Earthrend.\13\
 \13\
 It makes a blade emerge from the ground, damaging nearby enemies and persisting for a duration. These Blades can be charged by [Chain|Chaining] [Lightning] beams, causing them to fire their own [Chain] [Lightning] at nearby targets.",
 		["name"] = "Buried Blade",
@@ -1015,6 +1015,10 @@ A [SupportGem|Support Gem] socketed in a [Meta|Meta] Skill is still Connected to
 		["description"] = "A Beast takes 100% more Lightning Damage.",
 		["name"] = "Beast",
 	},
+	["ConquerorsBloodboundEssence"] = {
+		["description"] = "",
+		["name"] = "",
+	},
 	["ConquerorsDamageCold"] = {
 		["description"] = "Deals 100% more Damage to Troops Vulnerable to Cold.\
 Deals 50% less Damage to Troops Resistant to Cold",
@@ -1051,6 +1055,10 @@ Deals 50% less Damage to Troops Resistant to Lightning",
 \13\
 The difficulty of the connected Map when completed determines the number of Troops made available.",
 		["name"] = "Recruitment Outpost",
+	},
+	["ConquerorsSanguarEssence"] = {
+		["description"] = "",
+		["name"] = "",
 	},
 	["ConquerorsSiphoned"] = {
 		["description"] = "50% less Life",
@@ -1659,7 +1667,7 @@ Doubles Mana Costs",
 		["name"] = "Eldritch Battery",
 	},
 	["ElectrifiedImpale"] = {
-		["description"] = "Electrified Impales behave identically to [Impale], except that when Extracted they add unscalable [Lightning] damage instead of [Physical] damage, and cause an explosion that deals unscalable [Lightning] damage equal to 40% of the stored damage to the target and all other targets within 1.5 metres. This explosion can [Electrocute].",
+		["description"] = "Electrified Impales behave identically to [Impale], except that when Extracted they add unscalable [Lightning] damage instead of [Physical] damage, cause an explosion that deals unscalable [Lightning] damage equal to 40% of the stored damage to the target and all other targets within 1.5 metres, and fire a [Lightning] beam at an enemy within 8 metres dealing the same damage. The damage of the explosion and beam can [Electrocute].",
 		["name"] = "Electrified Impale",
 	},
 	["Electrocute"] = {
@@ -1816,6 +1824,14 @@ By default, Engulfed in Darkness can be [Consume|Consumed] 1 additional time fro
 	["Enraged"] = {
 		["description"] = "Enraged is a [Buff] that grants 25% [Toughness] and 25% increased damage.",
 		["name"] = "Enraged",
+	},
+	["EnrichedBloodstoneAmulet"] = {
+		["description"] = "",
+		["name"] = "",
+	},
+	["EnrichedCrimsonAmulet"] = {
+		["description"] = "",
+		["name"] = "",
 	},
 	["EquipArmour"] = {
 		["description"] = "Equippable Armours are pieces of equipment that you can wear to provide various defences. Equippable Armours include Helmets, Body Armours, Gloves, Boots, [Shield|Shields] and [Focus|Foci].",
@@ -2734,6 +2750,15 @@ You take 35% less Honour damage from enemies within 2 metres of you, scaling to 
 Maximum Honour Resistance is capped at 75% by default and cannot be higher than 90%.",
 		["name"] = "Honour Resistance",
 	},
+	["HulkingForm"] = {
+		["description"] = "Hulking Form Grants:\13\
+• 7% increased Maximum Life\13\
+• [Gain] 10% of Damage as Extra [Physical] Damage\13\
+• 10% increased Area of Effect for [Attack|Attacks]\13\
+\13\
+Maximum 1 Hulking Form",
+		["name"] = "Hulking Form",
+	},
 	["IceArchon"] = {
 		["description"] = "Ice Archon is a type of [Archon] [Buff]. It grants:\13\
 • 25% more [Cold] Damage with [Spell|Spells]\13\
@@ -3156,9 +3181,12 @@ Milestones:\13\
 • 25: 15% More [Evasion] and [EnergyShield|Energy Shield]\13\
 • 60: Gain 20 [ReapersTouch|Reapers Touch] (once per area)\13\
 • 100: Gain 5 life on [OpeningBlow|Opening Blow]\13\
-• 150: Enemies in your [Presence] are [Haunted]\13\
+• 150: 30% increased Damage\13\
+• 200: Enemies in your [Presence] are\13\
+[Haunted] for 4 seconds\13\
 • 250: 8% increased [SkillSpeed|Skill Speed]\13\
-• 400: [Intimidate] enemies in your [Presence] on kill\13\
+• 350: [Intimidate] enemies in your [Presence] on kill\13\
+• 450: 10% increased Movement Speed\13\
 • 600: Gain 5% increased [Critical|Critical Hit] chance per second up to 40%, resetting when you [Critical|Critically Hit]\13\
 • 800: 50% increased [OpeningBlow|Opening Blow] Threshold\13\
 • 1000: [CullingStrike|Culling Strike] against [Rarity|Unique] Enemies, with 100% increased [CullingStrike|Culling Strike] Threshold",
@@ -4705,7 +4733,7 @@ Ready Stance can be [Channelling|Channelled] indefinitely, but you move more slo
 \13\
 You lose 1 Reaper's Touch if able when [Hit|Hitting] a [MonsterRarity|Normal] or [MonsterRarity|Magic] target to give that [Hit] [CullingStrike|Culling Strike] and infinite [CullingStrike|Culling Strike] threshold.\13\
 \13\
-All Reaper's Touch is lost if you go 10 seconds without gaining any.",
+All Reaper's Touch is lost if you go 15 seconds without gaining any.",
 		["name"] = "Reaper's Touch",
 	},
 	["Rearm"] = {
@@ -5643,7 +5671,7 @@ Traps cannot be used to [Attack] directly. Instead, they can be thrown to a targ
 By default:\13\
 • Traps arm 0.4 seconds after landing, affected by modifiers to [DetonationTime|Detonation Time]\13\
 • Armed Traps [Trigger] if there is an enemy within 1.6 metres of them\13\
-• Your Trap [Limit] is 5\13\
+• Your Trap [Limit] is 7\13\
 \13\
 Traps will not [Trigger] while you are in [Stealth], but throwing a Trap does not break [Stealth]. Entering [Stealth] causes Traps to regain a cooldown use.\13\
 \13\

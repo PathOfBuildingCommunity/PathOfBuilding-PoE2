@@ -10908,8 +10908,6 @@ return {
 		grantedEffectId = "ShadowIllusionPlayer",
 		additionalGrantedEffectId1 = "ShadowIllusionSpawnPlayer",
 		additionalGrantedEffectId2 = "ExplodeShadowIllusionPlayer",
-		additionalGrantedEffectId3 = "ExplodeShadowIllusionSprintingPlayer",
-		grantedEffectDisplayOrder = { 2, 3 },
 		tags = {
 			grants_active_skill = true,
 			attack = true,
