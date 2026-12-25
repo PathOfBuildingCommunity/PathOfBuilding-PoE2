@@ -1361,6 +1361,8 @@ local function initMinionModDB(env, activeSkill)
 		minion.modDB.multipliers.SocketedMinionSkills = group.distinctCount
 	end
 	if group and activeSkill.skillData.squireAttributesPerGem then
+		-- Assume every socketed skill is being used, unless overridden in the config
+		modDB.multipliers.SquireSkillsUsed = group.distinctCount
 		for attr, count in pairs(group.gemCounts) do
 			minion.modDB:NewMod(attr, "BASE", activeSkill.skillData.squireAttributes, "Summon Squire")
 			minion.modDB:NewMod(attr, "BASE", count * activeSkill.skillData.squireAttributesPerGem, "Summon Squire Gem Attributes")

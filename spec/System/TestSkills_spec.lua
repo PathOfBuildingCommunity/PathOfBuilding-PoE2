@@ -336,6 +336,7 @@ describe("TestSkills", function()
 		assert.equals(1, #env.player.activeSkillList)
 		assert.equals(3, #squire.activeSkillList)
 		assert.equals(build.characterLevel - 1, squire.level)
+		assert.equals(3, env.player.modDB:GetMultiplier("SquireSkillsUsed"))
 		assert.equals(12, squire.mainSkill.activeEffect.level)
 		assert.equals(10, squire.mainSkill.activeEffect.quality)
 		assert.is_true(group.gemList[5].supportEffect.isSupporting[group.gemList[2]])
@@ -389,12 +390,12 @@ describe("TestSkills", function()
 		assert.equals(mace.id, gear["Weapon 1 Swap"].selItemId)
 
 		gear["Weapon 2 Swap"].selItemId = 0
-		build.configTab.input.squireSkillsUsed = 2
+		build.configTab.input.squireSkillsUsed = 1
 		build.configTab:BuildModList()
 		build.buildFlag = true
 		runCallback("OnFrame")
 		assert.is_truthy(build.calcsTab.mainEnv.minion.activeSkillList[2].disableReason)
-		assert.is_true(build.calcsTab.mainOutput.FullDPS > dps)
+		assert.is_true(build.calcsTab.mainEnv.minion.output.AverageDamage < squire.output.AverageDamage)
 
 		build.skillsTab:PasteSocketGroup("Spark 10/0  1")
 		build.mainSocketGroup = 2
