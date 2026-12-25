@@ -9076,6 +9076,10 @@ return {
 				["max"] = 15.5,
 				["min"] = 10.5,
 			},
+			["Quarterstaff"] = {
+				["max"] = 21.5,
+				["min"] = 14.5,
+			},
 			["Spear"] = {
 				["max"] = 15.5,
 				["min"] = 10.5,
@@ -9139,6 +9143,14 @@ return {
 				["max"] = 25,
 				["min"] = 15,
 			},
+			["Shield"] = {
+				["max"] = 25,
+				["min"] = 15,
+			},
+			["TowerShield"] = {
+				["max"] = 25,
+				["min"] = 15,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -9165,6 +9177,10 @@ return {
 				["max"] = 25,
 				["min"] = 15,
 			},
+			["Buckler"] = {
+				["max"] = 25,
+				["min"] = 15,
+			},
 			["Chest"] = {
 				["max"] = 25,
 				["min"] = 15,
@@ -9177,6 +9193,10 @@ return {
 				["max"] = 25,
 				["min"] = 15,
 			},
+			["Shield"] = {
+				["max"] = 25,
+				["min"] = 15,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -9186,7 +9206,27 @@ return {
 			},
 		},
 		["1315743832"] = {
+			["Buckler"] = {
+				["max"] = 50,
+				["min"] = 40,
+			},
 			["Chest"] = {
+				["max"] = 50,
+				["min"] = 40,
+			},
+			["CrestShield"] = {
+				["max"] = 50,
+				["min"] = 40,
+			},
+			["Shield"] = {
+				["max"] = 50,
+				["min"] = 40,
+			},
+			["Targe"] = {
+				["max"] = 50,
+				["min"] = 40,
+			},
+			["TowerShield"] = {
 				["max"] = 50,
 				["min"] = 40,
 			},
@@ -9320,6 +9360,10 @@ return {
 				["min"] = 15,
 			},
 			["Flail"] = {
+				["max"] = 25,
+				["min"] = 15,
+			},
+			["Quarterstaff"] = {
 				["max"] = 25,
 				["min"] = 15,
 			},
@@ -9507,6 +9551,10 @@ return {
 				["min"] = 1,
 			},
 			["Flail"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Quarterstaff"] = {
 				["max"] = 1,
 				["min"] = 1,
 			},
@@ -9704,6 +9752,10 @@ return {
 				["max"] = 8,
 				["min"] = 6,
 			},
+			["Quarterstaff"] = {
+				["max"] = 8,
+				["min"] = 6,
+			},
 			["Spear"] = {
 				["max"] = 8,
 				["min"] = 6,
@@ -9738,6 +9790,26 @@ return {
 			},
 		},
 		["2122183138"] = {
+			["Buckler"] = {
+				["max"] = 15,
+				["min"] = 10,
+			},
+			["CrestShield"] = {
+				["max"] = 15,
+				["min"] = 10,
+			},
+			["Shield"] = {
+				["max"] = 15,
+				["min"] = 10,
+			},
+			["Targe"] = {
+				["max"] = 15,
+				["min"] = 10,
+			},
+			["TowerShield"] = {
+				["max"] = 15,
+				["min"] = 10,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -9846,6 +9918,10 @@ return {
 			["Flail"] = {
 				["max"] = 14.5,
 				["min"] = 9.5,
+			},
+			["Quarterstaff"] = {
+				["max"] = 20.5,
+				["min"] = 13.5,
 			},
 			["Spear"] = {
 				["max"] = 14.5,
@@ -9969,6 +10045,14 @@ return {
 				["max"] = 25,
 				["min"] = 15,
 			},
+			["Shield"] = {
+				["max"] = 25,
+				["min"] = 15,
+			},
+			["Targe"] = {
+				["max"] = 25,
+				["min"] = 15,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -9978,6 +10062,26 @@ return {
 			},
 		},
 		["2481353198"] = {
+			["Buckler"] = {
+				["max"] = 15,
+				["min"] = 10,
+			},
+			["CrestShield"] = {
+				["max"] = 15,
+				["min"] = 10,
+			},
+			["Shield"] = {
+				["max"] = 15,
+				["min"] = 10,
+			},
+			["Targe"] = {
+				["max"] = 15,
+				["min"] = 10,
+			},
+			["TowerShield"] = {
+				["max"] = 15,
+				["min"] = 10,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -10075,6 +10179,10 @@ return {
 				["min"] = 5,
 			},
 			["Flail"] = {
+				["max"] = 10,
+				["min"] = 5,
+			},
+			["Quarterstaff"] = {
 				["max"] = 10,
 				["min"] = 5,
 			},
@@ -10457,11 +10565,19 @@ return {
 				["max"] = 25,
 				["min"] = 15,
 			},
+			["CrestShield"] = {
+				["max"] = 25,
+				["min"] = 15,
+			},
 			["Gloves"] = {
 				["max"] = 25,
 				["min"] = 15,
 			},
 			["Helmet"] = {
+				["max"] = 25,
+				["min"] = 15,
+			},
+			["Shield"] = {
 				["max"] = 25,
 				["min"] = 15,
 			},
@@ -10525,6 +10641,10 @@ return {
 			["Flail"] = {
 				["max"] = 22.5,
 				["min"] = 15,
+			},
+			["Quarterstaff"] = {
+				["max"] = 32,
+				["min"] = 21,
 			},
 			["Spear"] = {
 				["max"] = 22.5,
@@ -10690,11 +10810,19 @@ return {
 				["max"] = -10,
 				["min"] = -20,
 			},
+			["Buckler"] = {
+				["max"] = -10,
+				["min"] = -20,
+			},
 			["Chest"] = {
 				["max"] = -10,
 				["min"] = -20,
 			},
 			["Claw"] = {
+				["max"] = -10,
+				["min"] = -20,
+			},
+			["CrestShield"] = {
 				["max"] = -10,
 				["min"] = -20,
 			},
@@ -10722,7 +10850,15 @@ return {
 				["max"] = -10,
 				["min"] = -20,
 			},
+			["Quarterstaff"] = {
+				["max"] = -10,
+				["min"] = -20,
+			},
 			["Sceptre"] = {
+				["max"] = -10,
+				["min"] = -20,
+			},
+			["Shield"] = {
 				["max"] = -10,
 				["min"] = -20,
 			},
@@ -10735,6 +10871,14 @@ return {
 				["min"] = -20,
 			},
 			["Talisman"] = {
+				["max"] = -10,
+				["min"] = -20,
+			},
+			["Targe"] = {
+				["max"] = -10,
+				["min"] = -20,
+			},
+			["TowerShield"] = {
 				["max"] = -10,
 				["min"] = -20,
 			},
@@ -10885,6 +11029,10 @@ return {
 			["Flail"] = {
 				["max"] = 30,
 				["min"] = 20,
+			},
+			["Quarterstaff"] = {
+				["max"] = 50,
+				["min"] = 40,
 			},
 			["Spear"] = {
 				["max"] = 30,
@@ -11232,6 +11380,26 @@ return {
 			},
 		},
 		["480796730"] = {
+			["Buckler"] = {
+				["max"] = 3,
+				["min"] = 3,
+			},
+			["CrestShield"] = {
+				["max"] = 3,
+				["min"] = 3,
+			},
+			["Shield"] = {
+				["max"] = 3,
+				["min"] = 3,
+			},
+			["Targe"] = {
+				["max"] = 3,
+				["min"] = 3,
+			},
+			["TowerShield"] = {
+				["max"] = 3,
+				["min"] = 3,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -11279,6 +11447,10 @@ return {
 				["min"] = 10,
 			},
 			["Flail"] = {
+				["max"] = 20,
+				["min"] = 10,
+			},
+			["Quarterstaff"] = {
 				["max"] = 20,
 				["min"] = 10,
 			},
@@ -11399,6 +11571,10 @@ return {
 				["max"] = 18,
 				["min"] = 12,
 			},
+			["Quarterstaff"] = {
+				["max"] = 25.5,
+				["min"] = 17,
+			},
 			["Spear"] = {
 				["max"] = 18,
 				["min"] = 12,
@@ -11466,6 +11642,26 @@ return {
 			},
 		},
 		["762600725"] = {
+			["Buckler"] = {
+				["max"] = 25,
+				["min"] = 20,
+			},
+			["CrestShield"] = {
+				["max"] = 25,
+				["min"] = 20,
+			},
+			["Shield"] = {
+				["max"] = 25,
+				["min"] = 20,
+			},
+			["Targe"] = {
+				["max"] = 25,
+				["min"] = 20,
+			},
+			["TowerShield"] = {
+				["max"] = 25,
+				["min"] = 20,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -11533,6 +11729,10 @@ return {
 				["min"] = 20,
 			},
 			["Flail"] = {
+				["max"] = 30,
+				["min"] = 20,
+			},
+			["Quarterstaff"] = {
 				["max"] = 30,
 				["min"] = 20,
 			},
@@ -11688,9 +11888,17 @@ return {
 				["max"] = 30,
 				["min"] = 12,
 			},
+			["Buckler"] = {
+				["max"] = 30,
+				["min"] = 20,
+			},
 			["Chest"] = {
 				["max"] = 12,
 				["min"] = 8,
+			},
+			["CrestShield"] = {
+				["max"] = 30,
+				["min"] = 20,
 			},
 			["Focus"] = {
 				["max"] = 30,
@@ -11699,6 +11907,18 @@ return {
 			["Ring"] = {
 				["max"] = 12,
 				["min"] = 8,
+			},
+			["Shield"] = {
+				["max"] = 30,
+				["min"] = 20,
+			},
+			["Targe"] = {
+				["max"] = 30,
+				["min"] = 20,
+			},
+			["TowerShield"] = {
+				["max"] = 30,
+				["min"] = 20,
 			},
 			["specialCaseData"] = {
 			},
@@ -11750,6 +11970,26 @@ return {
 			},
 			["BaseJewel"] = {
 				["max"] = 1,
+				["min"] = 1,
+			},
+			["Buckler"] = {
+				["max"] = 3,
+				["min"] = 1,
+			},
+			["CrestShield"] = {
+				["max"] = 3,
+				["min"] = 1,
+			},
+			["Shield"] = {
+				["max"] = 3,
+				["min"] = 1,
+			},
+			["Targe"] = {
+				["max"] = 3,
+				["min"] = 1,
+			},
+			["TowerShield"] = {
+				["max"] = 3,
 				["min"] = 1,
 			},
 			["specialCaseData"] = {
@@ -11985,6 +12225,10 @@ return {
 				["max"] = 102,
 				["min"] = 2,
 			},
+			["Quarterstaff"] = {
+				["max"] = 143.5,
+				["min"] = 3,
+			},
 			["Spear"] = {
 				["max"] = 102,
 				["min"] = 2,
@@ -12172,6 +12416,14 @@ return {
 				["max"] = 100,
 				["min"] = 6,
 			},
+			["Shield"] = {
+				["max"] = 110,
+				["min"] = 6,
+			},
+			["TowerShield"] = {
+				["max"] = 110,
+				["min"] = 6,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -12198,6 +12450,14 @@ return {
 			},
 		},
 		["1079292660"] = {
+			["CrestShield"] = {
+				["max"] = 50,
+				["min"] = 40,
+			},
+			["Shield"] = {
+				["max"] = 50,
+				["min"] = 40,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -12806,6 +13066,10 @@ return {
 				["max"] = 100,
 				["min"] = 6,
 			},
+			["Buckler"] = {
+				["max"] = 110,
+				["min"] = 6,
+			},
 			["Chest"] = {
 				["max"] = 110,
 				["min"] = 6,
@@ -12816,6 +13080,10 @@ return {
 			},
 			["Helmet"] = {
 				["max"] = 100,
+				["min"] = 6,
+			},
+			["Shield"] = {
+				["max"] = 110,
 				["min"] = 6,
 			},
 			["specialCaseData"] = {
@@ -12930,6 +13198,10 @@ return {
 				["max"] = 15,
 				["min"] = 5,
 			},
+			["Quarterstaff"] = {
+				["max"] = 15,
+				["min"] = 5,
+			},
 			["Ring"] = {
 				["max"] = 15,
 				["min"] = 5,
@@ -13040,6 +13312,26 @@ return {
 			},
 		},
 		["1301765461"] = {
+			["Buckler"] = {
+				["max"] = 3,
+				["min"] = 1,
+			},
+			["CrestShield"] = {
+				["max"] = 3,
+				["min"] = 1,
+			},
+			["Shield"] = {
+				["max"] = 3,
+				["min"] = 1,
+			},
+			["Targe"] = {
+				["max"] = 3,
+				["min"] = 1,
+			},
+			["TowerShield"] = {
+				["max"] = 3,
+				["min"] = 1,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -13424,6 +13716,10 @@ return {
 				["min"] = 2,
 			},
 			["Gloves"] = {
+				["max"] = 45,
+				["min"] = 2,
+			},
+			["Quarterstaff"] = {
 				["max"] = 45,
 				["min"] = 2,
 			},
@@ -13882,7 +14178,23 @@ return {
 				["max"] = 3,
 				["min"] = 2,
 			},
+			["CrestShield"] = {
+				["max"] = 20,
+				["min"] = 10,
+			},
 			["Helmet"] = {
+				["max"] = 20,
+				["min"] = 10,
+			},
+			["Shield"] = {
+				["max"] = 20,
+				["min"] = 10,
+			},
+			["Targe"] = {
+				["max"] = 20,
+				["min"] = 10,
+			},
+			["TowerShield"] = {
 				["max"] = 20,
 				["min"] = 10,
 			},
@@ -14121,6 +14433,10 @@ return {
 				["max"] = 179,
 				["min"] = 15,
 			},
+			["Quarterstaff"] = {
+				["max"] = 179,
+				["min"] = 15,
+			},
 			["Spear"] = {
 				["max"] = 179,
 				["min"] = 15,
@@ -14244,7 +14560,15 @@ return {
 				["max"] = 15,
 				["min"] = 9,
 			},
+			["Buckler"] = {
+				["max"] = 15,
+				["min"] = 9,
+			},
 			["Chest"] = {
+				["max"] = 15,
+				["min"] = 9,
+			},
+			["CrestShield"] = {
 				["max"] = 15,
 				["min"] = 9,
 			},
@@ -14261,6 +14585,18 @@ return {
 				["min"] = 9,
 			},
 			["Ring"] = {
+				["max"] = 15,
+				["min"] = 9,
+			},
+			["Shield"] = {
+				["max"] = 15,
+				["min"] = 9,
+			},
+			["Targe"] = {
+				["max"] = 15,
+				["min"] = 9,
+			},
+			["TowerShield"] = {
 				["max"] = 15,
 				["min"] = 9,
 			},
@@ -14794,7 +15130,15 @@ return {
 				["max"] = 45,
 				["min"] = 6,
 			},
+			["Buckler"] = {
+				["max"] = 45,
+				["min"] = 6,
+			},
 			["Chest"] = {
+				["max"] = 45,
+				["min"] = 6,
+			},
+			["CrestShield"] = {
 				["max"] = 45,
 				["min"] = 6,
 			},
@@ -14811,6 +15155,18 @@ return {
 				["min"] = 6,
 			},
 			["Ring"] = {
+				["max"] = 45,
+				["min"] = 6,
+			},
+			["Shield"] = {
+				["max"] = 45,
+				["min"] = 6,
+			},
+			["Targe"] = {
+				["max"] = 45,
+				["min"] = 6,
+			},
+			["TowerShield"] = {
 				["max"] = 45,
 				["min"] = 6,
 			},
@@ -14834,6 +15190,22 @@ return {
 			["usePositiveSign"] = true,
 		},
 		["1689748350"] = {
+			["CrestShield"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Shield"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Targe"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["TowerShield"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -15107,6 +15479,10 @@ return {
 				["min"] = 15,
 			},
 			["Flail"] = {
+				["max"] = 25,
+				["min"] = 15,
+			},
+			["Quarterstaff"] = {
 				["max"] = 25,
 				["min"] = 15,
 			},
@@ -15439,6 +15815,10 @@ return {
 		},
 		["1799735797"] = {
 			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Quarterstaff"] = {
 				["max"] = 1,
 				["min"] = 1,
 			},
@@ -16052,6 +16432,10 @@ return {
 				["max"] = 52.5,
 				["min"] = 2.5,
 			},
+			["Quarterstaff"] = {
+				["max"] = 68.5,
+				["min"] = 3.5,
+			},
 			["Spear"] = {
 				["max"] = 52.5,
 				["min"] = 2.5,
@@ -16176,6 +16560,26 @@ return {
 			},
 		},
 		["1978899297"] = {
+			["Buckler"] = {
+				["max"] = 2,
+				["min"] = 1,
+			},
+			["CrestShield"] = {
+				["max"] = 2,
+				["min"] = 1,
+			},
+			["Shield"] = {
+				["max"] = 2,
+				["min"] = 1,
+			},
+			["Targe"] = {
+				["max"] = 2,
+				["min"] = 1,
+			},
+			["TowerShield"] = {
+				["max"] = 2,
+				["min"] = 1,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -16654,6 +17058,10 @@ return {
 				["max"] = 28,
 				["min"] = 5,
 			},
+			["Quarterstaff"] = {
+				["max"] = 28,
+				["min"] = 5,
+			},
 			["Spear"] = {
 				["max"] = 28,
 				["min"] = 5,
@@ -16836,6 +17244,26 @@ return {
 			},
 		},
 		["2122183138"] = {
+			["Buckler"] = {
+				["max"] = 12,
+				["min"] = 6,
+			},
+			["CrestShield"] = {
+				["max"] = 12,
+				["min"] = 6,
+			},
+			["Shield"] = {
+				["max"] = 12,
+				["min"] = 6,
+			},
+			["Targe"] = {
+				["max"] = 12,
+				["min"] = 6,
+			},
+			["TowerShield"] = {
+				["max"] = 12,
+				["min"] = 6,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -17169,6 +17597,10 @@ return {
 			},
 		},
 		["2231156303"] = {
+			["2HWeapon"] = {
+				["max"] = 99,
+				["min"] = 86,
+			},
 			["AnyJewel"] = {
 				["max"] = 12,
 				["min"] = 4,
@@ -17180,6 +17612,10 @@ return {
 			["Chest"] = {
 				["max"] = 40,
 				["min"] = 12,
+			},
+			["Quarterstaff"] = {
+				["max"] = 99,
+				["min"] = 86,
 			},
 			["Ring"] = {
 				["max"] = 40,
@@ -17357,7 +17793,15 @@ return {
 				["max"] = 15,
 				["min"] = 9,
 			},
+			["Buckler"] = {
+				["max"] = 15,
+				["min"] = 9,
+			},
 			["Chest"] = {
+				["max"] = 15,
+				["min"] = 9,
+			},
+			["CrestShield"] = {
 				["max"] = 15,
 				["min"] = 9,
 			},
@@ -17374,6 +17818,18 @@ return {
 				["min"] = 9,
 			},
 			["Ring"] = {
+				["max"] = 15,
+				["min"] = 9,
+			},
+			["Shield"] = {
+				["max"] = 15,
+				["min"] = 9,
+			},
+			["Targe"] = {
+				["max"] = 15,
+				["min"] = 9,
+			},
+			["TowerShield"] = {
 				["max"] = 15,
 				["min"] = 9,
 			},
@@ -17653,6 +18109,10 @@ return {
 				["max"] = 27,
 				["min"] = 16,
 			},
+			["CrestShield"] = {
+				["max"] = 27,
+				["min"] = 16,
+			},
 			["Focus"] = {
 				["max"] = 27,
 				["min"] = 16,
@@ -17663,6 +18123,10 @@ return {
 			},
 			["Helmet"] = {
 				["max"] = 19,
+				["min"] = 16,
+			},
+			["Shield"] = {
+				["max"] = 27,
 				["min"] = 16,
 			},
 			["specialCaseData"] = {
@@ -17907,6 +18371,10 @@ return {
 				["max"] = 66,
 				["min"] = 10,
 			},
+			["Quarterstaff"] = {
+				["max"] = 66,
+				["min"] = 10,
+			},
 			["Spear"] = {
 				["max"] = 66,
 				["min"] = 10,
@@ -17977,6 +18445,10 @@ return {
 				["min"] = 15,
 			},
 			["Flail"] = {
+				["max"] = 25,
+				["min"] = 15,
+			},
+			["Quarterstaff"] = {
 				["max"] = 25,
 				["min"] = 15,
 			},
@@ -18202,6 +18674,14 @@ return {
 				["max"] = 100,
 				["min"] = 6,
 			},
+			["Shield"] = {
+				["max"] = 110,
+				["min"] = 6,
+			},
+			["Targe"] = {
+				["max"] = 110,
+				["min"] = 6,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -18375,6 +18855,10 @@ return {
 				["max"] = 20,
 				["min"] = 15,
 			},
+			["Quarterstaff"] = {
+				["max"] = 20,
+				["min"] = 15,
+			},
 			["Quiver"] = {
 				["max"] = 14,
 				["min"] = 10,
@@ -18400,6 +18884,26 @@ return {
 			},
 		},
 		["2481353198"] = {
+			["Buckler"] = {
+				["max"] = 30,
+				["min"] = 15,
+			},
+			["CrestShield"] = {
+				["max"] = 30,
+				["min"] = 15,
+			},
+			["Shield"] = {
+				["max"] = 30,
+				["min"] = 15,
+			},
+			["Targe"] = {
+				["max"] = 30,
+				["min"] = 15,
+			},
+			["TowerShield"] = {
+				["max"] = 30,
+				["min"] = 15,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -18635,6 +19139,10 @@ return {
 			},
 		},
 		["2527686725"] = {
+			["2HWeapon"] = {
+				["max"] = 23,
+				["min"] = 14,
+			},
 			["AnyJewel"] = {
 				["max"] = 15,
 				["min"] = 10,
@@ -18642,6 +19150,10 @@ return {
 			["BaseJewel"] = {
 				["max"] = 15,
 				["min"] = 10,
+			},
+			["Quarterstaff"] = {
+				["max"] = 23,
+				["min"] = 14,
 			},
 			["specialCaseData"] = {
 			},
@@ -19473,6 +19985,10 @@ return {
 				["max"] = 25,
 				["min"] = 10,
 			},
+			["Quarterstaff"] = {
+				["max"] = 25,
+				["min"] = 10,
+			},
 			["Spear"] = {
 				["max"] = 25,
 				["min"] = 10,
@@ -20215,7 +20731,27 @@ return {
 				["max"] = 185.5,
 				["min"] = 2,
 			},
+			["Buckler"] = {
+				["max"] = 185.5,
+				["min"] = 2,
+			},
 			["Chest"] = {
+				["max"] = 185.5,
+				["min"] = 2,
+			},
+			["CrestShield"] = {
+				["max"] = 185.5,
+				["min"] = 2,
+			},
+			["Shield"] = {
+				["max"] = 185.5,
+				["min"] = 2,
+			},
+			["Targe"] = {
+				["max"] = 185.5,
+				["min"] = 2,
+			},
+			["TowerShield"] = {
 				["max"] = 185.5,
 				["min"] = 2,
 			},
@@ -20337,7 +20873,15 @@ return {
 			},
 		},
 		["2896115339"] = {
+			["CrestShield"] = {
+				["max"] = 20,
+				["min"] = 10,
+			},
 			["Helmet"] = {
+				["max"] = 20,
+				["min"] = 10,
+			},
+			["Shield"] = {
 				["max"] = 20,
 				["min"] = 10,
 			},
@@ -20368,8 +20912,16 @@ return {
 				["max"] = 16,
 				["min"] = 3,
 			},
+			["CrestShield"] = {
+				["max"] = 18,
+				["min"] = 3,
+			},
 			["Ring"] = {
 				["max"] = 16,
+				["min"] = 3,
+			},
+			["Shield"] = {
+				["max"] = 18,
 				["min"] = 3,
 			},
 			["specialCaseData"] = {
@@ -20490,7 +21042,15 @@ return {
 				["max"] = 27,
 				["min"] = 4,
 			},
+			["Buckler"] = {
+				["max"] = 27,
+				["min"] = 4,
+			},
 			["Chest"] = {
+				["max"] = 27,
+				["min"] = 4,
+			},
+			["CrestShield"] = {
 				["max"] = 27,
 				["min"] = 4,
 			},
@@ -20507,6 +21067,18 @@ return {
 				["min"] = 4,
 			},
 			["Ring"] = {
+				["max"] = 27,
+				["min"] = 4,
+			},
+			["Shield"] = {
+				["max"] = 27,
+				["min"] = 4,
+			},
+			["Targe"] = {
+				["max"] = 27,
+				["min"] = 4,
+			},
+			["TowerShield"] = {
 				["max"] = 27,
 				["min"] = 4,
 			},
@@ -20782,6 +21354,14 @@ return {
 			},
 		},
 		["2991045011"] = {
+			["2HWeapon"] = {
+				["max"] = 6,
+				["min"] = 4,
+			},
+			["Quarterstaff"] = {
+				["max"] = 6,
+				["min"] = 4,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -21003,6 +21583,10 @@ return {
 				["max"] = 23,
 				["min"] = 8,
 			},
+			["Buckler"] = {
+				["max"] = 26,
+				["min"] = 8,
+			},
 			["Chest"] = {
 				["max"] = 26,
 				["min"] = 8,
@@ -21013,6 +21597,14 @@ return {
 			},
 			["Helmet"] = {
 				["max"] = 23,
+				["min"] = 8,
+			},
+			["Shield"] = {
+				["max"] = 26,
+				["min"] = 8,
+			},
+			["Targe"] = {
+				["max"] = 26,
 				["min"] = 8,
 			},
 			["specialCaseData"] = {
@@ -21514,6 +22106,14 @@ return {
 			},
 		},
 		["3146310524"] = {
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Quarterstaff"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -21962,6 +22562,22 @@ return {
 			},
 		},
 		["321970274"] = {
+			["CrestShield"] = {
+				["max"] = 40,
+				["min"] = 30,
+			},
+			["Shield"] = {
+				["max"] = 40,
+				["min"] = 30,
+			},
+			["Targe"] = {
+				["max"] = 40,
+				["min"] = 30,
+			},
+			["TowerShield"] = {
+				["max"] = 40,
+				["min"] = 30,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -22155,6 +22771,10 @@ return {
 				["max"] = 33,
 				["min"] = 5,
 			},
+			["Buckler"] = {
+				["max"] = 33,
+				["min"] = 5,
+			},
 			["Chest"] = {
 				["max"] = 33,
 				["min"] = 5,
@@ -22179,6 +22799,10 @@ return {
 				["max"] = 33,
 				["min"] = 5,
 			},
+			["Quarterstaff"] = {
+				["max"] = 33,
+				["min"] = 5,
+			},
 			["Quiver"] = {
 				["max"] = 33,
 				["min"] = 5,
@@ -22187,7 +22811,15 @@ return {
 				["max"] = 33,
 				["min"] = 5,
 			},
+			["Shield"] = {
+				["max"] = 33,
+				["min"] = 5,
+			},
 			["Spear"] = {
+				["max"] = 33,
+				["min"] = 5,
+			},
+			["Targe"] = {
 				["max"] = 33,
 				["min"] = 5,
 			},
@@ -22328,6 +22960,10 @@ return {
 				["max"] = 33,
 				["min"] = 5,
 			},
+			["CrestShield"] = {
+				["max"] = 33,
+				["min"] = 5,
+			},
 			["Dagger"] = {
 				["max"] = 33,
 				["min"] = 5,
@@ -22348,11 +22984,19 @@ return {
 				["max"] = 36,
 				["min"] = 5,
 			},
+			["Quarterstaff"] = {
+				["max"] = 33,
+				["min"] = 5,
+			},
 			["Ring"] = {
 				["max"] = 33,
 				["min"] = 5,
 			},
 			["Sceptre"] = {
+				["max"] = 33,
+				["min"] = 5,
+			},
+			["Shield"] = {
 				["max"] = 33,
 				["min"] = 5,
 			},
@@ -22382,6 +23026,10 @@ return {
 			["usePositiveSign"] = true,
 		},
 		["3291658075"] = {
+			["2HWeapon"] = {
+				["max"] = 99,
+				["min"] = 86,
+			},
 			["AnyJewel"] = {
 				["max"] = 12,
 				["min"] = 4,
@@ -22393,6 +23041,10 @@ return {
 			["Chest"] = {
 				["max"] = 40,
 				["min"] = 12,
+			},
+			["Quarterstaff"] = {
+				["max"] = 99,
+				["min"] = 86,
 			},
 			["Ring"] = {
 				["max"] = 40,
@@ -22440,9 +23092,17 @@ return {
 				["max"] = 159,
 				["min"] = 10,
 			},
+			["Buckler"] = {
+				["max"] = 199,
+				["min"] = 10,
+			},
 			["Chest"] = {
 				["max"] = 250,
 				["min"] = 7,
+			},
+			["CrestShield"] = {
+				["max"] = 199,
+				["min"] = 10,
 			},
 			["Gloves"] = {
 				["max"] = 159,
@@ -22454,6 +23114,18 @@ return {
 			},
 			["Ring"] = {
 				["max"] = 139,
+				["min"] = 10,
+			},
+			["Shield"] = {
+				["max"] = 199,
+				["min"] = 10,
+			},
+			["Targe"] = {
+				["max"] = 199,
+				["min"] = 10,
+			},
+			["TowerShield"] = {
+				["max"] = 199,
 				["min"] = 10,
 			},
 			["specialCaseData"] = {
@@ -22551,12 +23223,20 @@ return {
 				["max"] = 110,
 				["min"] = 6,
 			},
+			["CrestShield"] = {
+				["max"] = 110,
+				["min"] = 6,
+			},
 			["Gloves"] = {
 				["max"] = 100,
 				["min"] = 6,
 			},
 			["Helmet"] = {
 				["max"] = 100,
+				["min"] = 6,
+			},
+			["Shield"] = {
+				["max"] = 110,
 				["min"] = 6,
 			},
 			["specialCaseData"] = {
@@ -22680,6 +23360,10 @@ return {
 				["max"] = 123,
 				["min"] = 2.5,
 			},
+			["Quarterstaff"] = {
+				["max"] = 173,
+				["min"] = 3.5,
+			},
 			["Spear"] = {
 				["max"] = 123,
 				["min"] = 2.5,
@@ -22775,6 +23459,10 @@ return {
 				["max"] = 15,
 				["min"] = 8,
 			},
+			["Quarterstaff"] = {
+				["max"] = 15,
+				["min"] = 8,
+			},
 			["Spear"] = {
 				["max"] = 15,
 				["min"] = 8,
@@ -22813,12 +23501,28 @@ return {
 				["max"] = 50,
 				["min"] = 14,
 			},
+			["CrestShield"] = {
+				["max"] = 50,
+				["min"] = 14,
+			},
 			["Gloves"] = {
 				["max"] = 43,
 				["min"] = 14,
 			},
 			["Helmet"] = {
 				["max"] = 43,
+				["min"] = 14,
+			},
+			["Shield"] = {
+				["max"] = 50,
+				["min"] = 14,
+			},
+			["Targe"] = {
+				["max"] = 50,
+				["min"] = 14,
+			},
+			["TowerShield"] = {
+				["max"] = 50,
 				["min"] = 14,
 			},
 			["specialCaseData"] = {
@@ -22865,7 +23569,15 @@ return {
 				["max"] = 45,
 				["min"] = 6,
 			},
+			["Buckler"] = {
+				["max"] = 45,
+				["min"] = 6,
+			},
 			["Chest"] = {
+				["max"] = 45,
+				["min"] = 6,
+			},
+			["CrestShield"] = {
 				["max"] = 45,
 				["min"] = 6,
 			},
@@ -22882,6 +23594,18 @@ return {
 				["min"] = 6,
 			},
 			["Ring"] = {
+				["max"] = 45,
+				["min"] = 6,
+			},
+			["Shield"] = {
+				["max"] = 45,
+				["min"] = 6,
+			},
+			["Targe"] = {
+				["max"] = 45,
+				["min"] = 6,
+			},
+			["TowerShield"] = {
 				["max"] = 45,
 				["min"] = 6,
 			},
@@ -23058,9 +23782,17 @@ return {
 				["max"] = 17,
 				["min"] = 13,
 			},
+			["Buckler"] = {
+				["max"] = 17,
+				["min"] = 13,
+			},
 			["Chest"] = {
 				["max"] = 31,
 				["min"] = 3,
+			},
+			["CrestShield"] = {
+				["max"] = 17,
+				["min"] = 13,
 			},
 			["Focus"] = {
 				["max"] = 17,
@@ -23075,6 +23807,18 @@ return {
 				["min"] = 13,
 			},
 			["Ring"] = {
+				["max"] = 17,
+				["min"] = 13,
+			},
+			["Shield"] = {
+				["max"] = 17,
+				["min"] = 13,
+			},
+			["Targe"] = {
+				["max"] = 17,
+				["min"] = 13,
+			},
+			["TowerShield"] = {
 				["max"] = 17,
 				["min"] = 13,
 			},
@@ -23187,6 +23931,10 @@ return {
 				["max"] = 25,
 				["min"] = 15,
 			},
+			["Quarterstaff"] = {
+				["max"] = 25,
+				["min"] = 15,
+			},
 			["Spear"] = {
 				["max"] = 25,
 				["min"] = 15,
@@ -23243,6 +23991,18 @@ return {
 				["max"] = 15,
 				["min"] = 10,
 			},
+			["Buckler"] = {
+				["max"] = 35,
+				["min"] = 25,
+			},
+			["Shield"] = {
+				["max"] = 35,
+				["min"] = 25,
+			},
+			["Targe"] = {
+				["max"] = 35,
+				["min"] = 25,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -23252,7 +24012,27 @@ return {
 			},
 		},
 		["3407849389"] = {
+			["Buckler"] = {
+				["max"] = 35,
+				["min"] = 25,
+			},
 			["Chest"] = {
+				["max"] = 35,
+				["min"] = 25,
+			},
+			["CrestShield"] = {
+				["max"] = 35,
+				["min"] = 25,
+			},
+			["Shield"] = {
+				["max"] = 35,
+				["min"] = 25,
+			},
+			["Targe"] = {
+				["max"] = 35,
+				["min"] = 25,
+			},
+			["TowerShield"] = {
 				["max"] = 35,
 				["min"] = 25,
 			},
@@ -23430,9 +24210,17 @@ return {
 				["max"] = 17,
 				["min"] = 13,
 			},
+			["Buckler"] = {
+				["max"] = 17,
+				["min"] = 13,
+			},
 			["Chest"] = {
 				["max"] = 31,
 				["min"] = 3,
+			},
+			["CrestShield"] = {
+				["max"] = 17,
+				["min"] = 13,
 			},
 			["Focus"] = {
 				["max"] = 17,
@@ -23447,6 +24235,18 @@ return {
 				["min"] = 13,
 			},
 			["Ring"] = {
+				["max"] = 17,
+				["min"] = 13,
+			},
+			["Shield"] = {
+				["max"] = 17,
+				["min"] = 13,
+			},
+			["Targe"] = {
+				["max"] = 17,
+				["min"] = 13,
+			},
+			["TowerShield"] = {
 				["max"] = 17,
 				["min"] = 13,
 			},
@@ -23541,6 +24341,10 @@ return {
 				["max"] = 310,
 				["min"] = 3,
 			},
+			["CrestShield"] = {
+				["max"] = 149,
+				["min"] = 9,
+			},
 			["Gloves"] = {
 				["max"] = 190,
 				["min"] = 9,
@@ -23548,6 +24352,18 @@ return {
 			["Helmet"] = {
 				["max"] = 221,
 				["min"] = 9,
+			},
+			["Shield"] = {
+				["max"] = 277,
+				["min"] = 9,
+			},
+			["Targe"] = {
+				["max"] = 149,
+				["min"] = 9,
+			},
+			["TowerShield"] = {
+				["max"] = 277,
+				["min"] = 16,
 			},
 			["specialCaseData"] = {
 			},
@@ -23826,6 +24642,10 @@ return {
 				["min"] = 30,
 			},
 			["2HWeapon"] = {
+				["max"] = 50,
+				["min"] = 30,
+			},
+			["Quarterstaff"] = {
 				["max"] = 50,
 				["min"] = 30,
 			},
@@ -24347,11 +25167,19 @@ return {
 				["max"] = -15,
 				["min"] = -35,
 			},
+			["Buckler"] = {
+				["max"] = -15,
+				["min"] = -35,
+			},
 			["Chest"] = {
 				["max"] = -15,
 				["min"] = -35,
 			},
 			["Claw"] = {
+				["max"] = -15,
+				["min"] = -35,
+			},
+			["CrestShield"] = {
 				["max"] = -15,
 				["min"] = -35,
 			},
@@ -24379,7 +25207,15 @@ return {
 				["max"] = -15,
 				["min"] = -35,
 			},
+			["Quarterstaff"] = {
+				["max"] = -15,
+				["min"] = -35,
+			},
 			["Sceptre"] = {
+				["max"] = -15,
+				["min"] = -35,
+			},
+			["Shield"] = {
 				["max"] = -15,
 				["min"] = -35,
 			},
@@ -24392,6 +25228,14 @@ return {
 				["min"] = -35,
 			},
 			["Talisman"] = {
+				["max"] = -15,
+				["min"] = -35,
+			},
+			["Targe"] = {
+				["max"] = -15,
+				["min"] = -35,
+			},
+			["TowerShield"] = {
 				["max"] = -15,
 				["min"] = -35,
 			},
@@ -24553,6 +25397,10 @@ return {
 				["max"] = 1,
 				["min"] = 1,
 			},
+			["Quarterstaff"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
 			["Spear"] = {
 				["max"] = 1,
 				["min"] = 1,
@@ -24578,6 +25426,26 @@ return {
 				["max"] = 1,
 				["min"] = 1,
 			},
+			["Buckler"] = {
+				["max"] = 3,
+				["min"] = 1,
+			},
+			["CrestShield"] = {
+				["max"] = 3,
+				["min"] = 1,
+			},
+			["Shield"] = {
+				["max"] = 3,
+				["min"] = 1,
+			},
+			["Targe"] = {
+				["max"] = 3,
+				["min"] = 1,
+			},
+			["TowerShield"] = {
+				["max"] = 3,
+				["min"] = 1,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -24601,6 +25469,22 @@ return {
 			},
 		},
 		["3694078435"] = {
+			["CrestShield"] = {
+				["max"] = 0,
+				["min"] = 0,
+			},
+			["Shield"] = {
+				["max"] = 0,
+				["min"] = 0,
+			},
+			["Targe"] = {
+				["max"] = 0,
+				["min"] = 0,
+			},
+			["TowerShield"] = {
+				["max"] = 0,
+				["min"] = 0,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -24667,6 +25551,10 @@ return {
 				["min"] = 4,
 			},
 			["Gloves"] = {
+				["max"] = 84,
+				["min"] = 4,
+			},
+			["Quarterstaff"] = {
 				["max"] = 84,
 				["min"] = 4,
 			},
@@ -24904,6 +25792,14 @@ return {
 			},
 		},
 		["3771516363"] = {
+			["Shield"] = {
+				["max"] = 8,
+				["min"] = 4,
+			},
+			["TowerShield"] = {
+				["max"] = 8,
+				["min"] = 4,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -24993,9 +25889,17 @@ return {
 				["max"] = 17,
 				["min"] = 13,
 			},
+			["Buckler"] = {
+				["max"] = 17,
+				["min"] = 13,
+			},
 			["Chest"] = {
 				["max"] = 31,
 				["min"] = 3,
+			},
+			["CrestShield"] = {
+				["max"] = 17,
+				["min"] = 13,
 			},
 			["Focus"] = {
 				["max"] = 17,
@@ -25013,6 +25917,18 @@ return {
 				["max"] = 17,
 				["min"] = 13,
 			},
+			["Shield"] = {
+				["max"] = 17,
+				["min"] = 13,
+			},
+			["Targe"] = {
+				["max"] = 17,
+				["min"] = 13,
+			},
+			["TowerShield"] = {
+				["max"] = 17,
+				["min"] = 13,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -25023,6 +25939,10 @@ return {
 			["usePositiveSign"] = true,
 		},
 		["3791899485"] = {
+			["2HWeapon"] = {
+				["max"] = 23,
+				["min"] = 14,
+			},
 			["AnyJewel"] = {
 				["max"] = 12,
 				["min"] = 8,
@@ -25034,6 +25954,10 @@ return {
 			["Gloves"] = {
 				["max"] = 50,
 				["min"] = 20,
+			},
+			["Quarterstaff"] = {
+				["max"] = 23,
+				["min"] = 14,
 			},
 			["specialCaseData"] = {
 			},
@@ -25214,11 +26138,31 @@ return {
 			},
 		},
 		["3855016469"] = {
+			["Buckler"] = {
+				["max"] = 100,
+				["min"] = 75,
+			},
 			["Chest"] = {
 				["max"] = 99,
 				["min"] = 10,
 			},
+			["CrestShield"] = {
+				["max"] = 100,
+				["min"] = 75,
+			},
 			["Focus"] = {
+				["max"] = 100,
+				["min"] = 75,
+			},
+			["Shield"] = {
+				["max"] = 100,
+				["min"] = 21,
+			},
+			["Targe"] = {
+				["max"] = 100,
+				["min"] = 21,
+			},
+			["TowerShield"] = {
 				["max"] = 100,
 				["min"] = 75,
 			},
@@ -25372,6 +26316,10 @@ return {
 			["Flail"] = {
 				["max"] = 100,
 				["min"] = 19,
+			},
+			["Quarterstaff"] = {
+				["max"] = 139,
+				["min"] = 34,
 			},
 			["Spear"] = {
 				["max"] = 100,
@@ -25653,6 +26601,10 @@ return {
 			},
 		},
 		["3962278098"] = {
+			["2HWeapon"] = {
+				["max"] = 99,
+				["min"] = 86,
+			},
 			["AnyJewel"] = {
 				["max"] = 12,
 				["min"] = 4,
@@ -25664,6 +26616,10 @@ return {
 			["Chest"] = {
 				["max"] = 40,
 				["min"] = 12,
+			},
+			["Quarterstaff"] = {
+				["max"] = 99,
+				["min"] = 86,
 			},
 			["Ring"] = {
 				["max"] = 40,
@@ -25678,7 +26634,23 @@ return {
 			},
 		},
 		["3972229254"] = {
+			["CrestShield"] = {
+				["max"] = 31,
+				["min"] = 23,
+			},
 			["Helmet"] = {
+				["max"] = 31,
+				["min"] = 23,
+			},
+			["Shield"] = {
+				["max"] = 31,
+				["min"] = 23,
+			},
+			["Targe"] = {
+				["max"] = 31,
+				["min"] = 23,
+			},
+			["TowerShield"] = {
 				["max"] = 31,
 				["min"] = 23,
 			},
@@ -25974,6 +26946,14 @@ return {
 			},
 		},
 		["4033618138"] = {
+			["2HWeapon"] = {
+				["max"] = 12,
+				["min"] = 6,
+			},
+			["Quarterstaff"] = {
+				["max"] = 12,
+				["min"] = 6,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -26042,6 +27022,10 @@ return {
 				["max"] = 96,
 				["min"] = 2,
 			},
+			["CrestShield"] = {
+				["max"] = 42,
+				["min"] = 5,
+			},
 			["Focus"] = {
 				["max"] = 90,
 				["min"] = 10,
@@ -26052,6 +27036,10 @@ return {
 			},
 			["Helmet"] = {
 				["max"] = 73,
+				["min"] = 5,
+			},
+			["Shield"] = {
+				["max"] = 42,
 				["min"] = 5,
 			},
 			["specialCaseData"] = {
@@ -26137,6 +27125,10 @@ return {
 				["max"] = 33,
 				["min"] = 5,
 			},
+			["CrestShield"] = {
+				["max"] = 33,
+				["min"] = 5,
+			},
 			["Crossbow"] = {
 				["max"] = 33,
 				["min"] = 5,
@@ -26161,11 +27153,23 @@ return {
 				["max"] = 33,
 				["min"] = 5,
 			},
+			["Shield"] = {
+				["max"] = 33,
+				["min"] = 5,
+			},
 			["Spear"] = {
 				["max"] = 33,
 				["min"] = 5,
 			},
 			["Talisman"] = {
+				["max"] = 33,
+				["min"] = 5,
+			},
+			["Targe"] = {
+				["max"] = 33,
+				["min"] = 5,
+			},
+			["TowerShield"] = {
 				["max"] = 33,
 				["min"] = 5,
 			},
@@ -26293,6 +27297,26 @@ return {
 				["max"] = 1,
 				["min"] = 1,
 			},
+			["Buckler"] = {
+				["max"] = 3,
+				["min"] = 1,
+			},
+			["CrestShield"] = {
+				["max"] = 3,
+				["min"] = 1,
+			},
+			["Shield"] = {
+				["max"] = 3,
+				["min"] = 1,
+			},
+			["Targe"] = {
+				["max"] = 3,
+				["min"] = 1,
+			},
+			["TowerShield"] = {
+				["max"] = 3,
+				["min"] = 1,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -26363,6 +27387,10 @@ return {
 				["min"] = 1,
 			},
 			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Quarterstaff"] = {
 				["max"] = 1,
 				["min"] = 1,
 			},
@@ -26663,6 +27691,10 @@ return {
 				["max"] = 1,
 				["min"] = 1,
 			},
+			["Quarterstaff"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
 			["Spear"] = {
 				["max"] = 1,
 				["min"] = 1,
@@ -26748,7 +27780,15 @@ return {
 				["max"] = 45,
 				["min"] = 6,
 			},
+			["Buckler"] = {
+				["max"] = 45,
+				["min"] = 6,
+			},
 			["Chest"] = {
+				["max"] = 45,
+				["min"] = 6,
+			},
+			["CrestShield"] = {
 				["max"] = 45,
 				["min"] = 6,
 			},
@@ -26765,6 +27805,18 @@ return {
 				["min"] = 6,
 			},
 			["Ring"] = {
+				["max"] = 45,
+				["min"] = 6,
+			},
+			["Shield"] = {
+				["max"] = 45,
+				["min"] = 6,
+			},
+			["Targe"] = {
+				["max"] = 45,
+				["min"] = 6,
+			},
+			["TowerShield"] = {
 				["max"] = 45,
 				["min"] = 6,
 			},
@@ -26928,9 +27980,17 @@ return {
 			},
 		},
 		["4258524206"] = {
+			["2HWeapon"] = {
+				["max"] = 40,
+				["min"] = 25,
+			},
 			["Helmet"] = {
 				["max"] = 60,
 				["min"] = 20,
+			},
+			["Quarterstaff"] = {
+				["max"] = 40,
+				["min"] = 25,
 			},
 			["specialCaseData"] = {
 			},
@@ -27001,7 +28061,27 @@ return {
 			},
 		},
 		["4270096386"] = {
+			["Buckler"] = {
+				["max"] = -17,
+				["min"] = -25,
+			},
 			["Chest"] = {
+				["max"] = -17,
+				["min"] = -25,
+			},
+			["CrestShield"] = {
+				["max"] = -17,
+				["min"] = -25,
+			},
+			["Shield"] = {
+				["max"] = -17,
+				["min"] = -25,
+			},
+			["Targe"] = {
+				["max"] = -17,
+				["min"] = -25,
+			},
+			["TowerShield"] = {
 				["max"] = -17,
 				["min"] = -25,
 			},
@@ -27089,7 +28169,27 @@ return {
 			},
 		},
 		["429867172"] = {
+			["Buckler"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["CrestShield"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
 			["Focus"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Shield"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Targe"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["TowerShield"] = {
 				["max"] = 1,
 				["min"] = 1,
 			},
@@ -27256,7 +28356,27 @@ return {
 				["max"] = 24,
 				["min"] = 10,
 			},
+			["Buckler"] = {
+				["max"] = 20,
+				["min"] = 10,
+			},
 			["Chest"] = {
+				["max"] = 20,
+				["min"] = 10,
+			},
+			["CrestShield"] = {
+				["max"] = 20,
+				["min"] = 10,
+			},
+			["Shield"] = {
+				["max"] = 20,
+				["min"] = 10,
+			},
+			["Targe"] = {
+				["max"] = 20,
+				["min"] = 10,
+			},
+			["TowerShield"] = {
 				["max"] = 20,
 				["min"] = 10,
 			},
@@ -27275,7 +28395,7 @@ return {
 			},
 			["2HWeapon"] = {
 				["max"] = 80,
-				["min"] = 31,
+				["min"] = 14,
 			},
 			["AnyJewel"] = {
 				["max"] = 18,
@@ -27284,6 +28404,10 @@ return {
 			["BaseJewel"] = {
 				["max"] = 18,
 				["min"] = 12,
+			},
+			["Quarterstaff"] = {
+				["max"] = 23,
+				["min"] = 14,
 			},
 			["Staff"] = {
 				["max"] = 80,
@@ -27319,6 +28443,26 @@ return {
 			},
 		},
 		["480796730"] = {
+			["Buckler"] = {
+				["max"] = 4,
+				["min"] = 1,
+			},
+			["CrestShield"] = {
+				["max"] = 4,
+				["min"] = 1,
+			},
+			["Shield"] = {
+				["max"] = 4,
+				["min"] = 1,
+			},
+			["Targe"] = {
+				["max"] = 4,
+				["min"] = 1,
+			},
+			["TowerShield"] = {
+				["max"] = 4,
+				["min"] = 1,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -27505,6 +28649,10 @@ return {
 				["max"] = 176,
 				["min"] = 6,
 			},
+			["Buckler"] = {
+				["max"] = 261,
+				["min"] = 11,
+			},
 			["Chest"] = {
 				["max"] = 300,
 				["min"] = 2,
@@ -27515,6 +28663,14 @@ return {
 			},
 			["Helmet"] = {
 				["max"] = 207,
+				["min"] = 6,
+			},
+			["Shield"] = {
+				["max"] = 261,
+				["min"] = 6,
+			},
+			["Targe"] = {
+				["max"] = 141,
 				["min"] = 6,
 			},
 			["specialCaseData"] = {
@@ -27587,6 +28743,10 @@ return {
 				["max"] = 8,
 				["min"] = 4,
 			},
+			["Quarterstaff"] = {
+				["max"] = 10,
+				["min"] = 5,
+			},
 			["Spear"] = {
 				["max"] = 10,
 				["min"] = 5,
@@ -27658,7 +28818,15 @@ return {
 				["max"] = 15,
 				["min"] = 9,
 			},
+			["Buckler"] = {
+				["max"] = 15,
+				["min"] = 9,
+			},
 			["Chest"] = {
+				["max"] = 15,
+				["min"] = 9,
+			},
+			["CrestShield"] = {
 				["max"] = 15,
 				["min"] = 9,
 			},
@@ -27675,6 +28843,18 @@ return {
 				["min"] = 9,
 			},
 			["Ring"] = {
+				["max"] = 15,
+				["min"] = 9,
+			},
+			["Shield"] = {
+				["max"] = 15,
+				["min"] = 9,
+			},
+			["Targe"] = {
+				["max"] = 15,
+				["min"] = 9,
+			},
+			["TowerShield"] = {
 				["max"] = 15,
 				["min"] = 9,
 			},
@@ -27829,6 +29009,10 @@ return {
 				["max"] = 9.9,
 				["min"] = 6,
 			},
+			["Quarterstaff"] = {
+				["max"] = 9.9,
+				["min"] = 6,
+			},
 			["Spear"] = {
 				["max"] = 9.9,
 				["min"] = 6,
@@ -27867,6 +29051,26 @@ return {
 			},
 		},
 		["569299859"] = {
+			["Buckler"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["CrestShield"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Shield"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Targe"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["TowerShield"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -27972,6 +29176,10 @@ return {
 				["min"] = 1,
 			},
 			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Quarterstaff"] = {
 				["max"] = 1,
 				["min"] = 1,
 			},
@@ -28228,6 +29436,10 @@ return {
 				["max"] = 8.9,
 				["min"] = 5,
 			},
+			["Quarterstaff"] = {
+				["max"] = 8.9,
+				["min"] = 5,
+			},
 			["Spear"] = {
 				["max"] = 8.9,
 				["min"] = 5,
@@ -28386,6 +29598,10 @@ return {
 				["max"] = 550,
 				["min"] = 10,
 			},
+			["Quarterstaff"] = {
+				["max"] = 550,
+				["min"] = 10,
+			},
 			["Spear"] = {
 				["max"] = 550,
 				["min"] = 10,
@@ -28527,6 +29743,10 @@ return {
 			["Flail"] = {
 				["max"] = 127.5,
 				["min"] = 2,
+			},
+			["Quarterstaff"] = {
+				["max"] = 179.5,
+				["min"] = 3.5,
 			},
 			["Spear"] = {
 				["max"] = 127.5,
@@ -28927,6 +30147,10 @@ return {
 				["max"] = 80,
 				["min"] = 21,
 			},
+			["Quarterstaff"] = {
+				["max"] = 80,
+				["min"] = 21,
+			},
 			["Spear"] = {
 				["max"] = 80,
 				["min"] = 21,
@@ -29040,6 +30264,18 @@ return {
 			},
 		},
 		["818877178"] = {
+			["Buckler"] = {
+				["max"] = 30,
+				["min"] = 20,
+			},
+			["Shield"] = {
+				["max"] = 30,
+				["min"] = 20,
+			},
+			["Targe"] = {
+				["max"] = 30,
+				["min"] = 20,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -29098,6 +30334,10 @@ return {
 				["min"] = 2,
 			},
 			["Flail"] = {
+				["max"] = 5,
+				["min"] = 2,
+			},
+			["Quarterstaff"] = {
 				["max"] = 5,
 				["min"] = 2,
 			},
@@ -29394,6 +30634,22 @@ return {
 			},
 		},
 		["886088880"] = {
+			["CrestShield"] = {
+				["max"] = 40,
+				["min"] = 30,
+			},
+			["Shield"] = {
+				["max"] = 40,
+				["min"] = 30,
+			},
+			["Targe"] = {
+				["max"] = 40,
+				["min"] = 30,
+			},
+			["TowerShield"] = {
+				["max"] = 40,
+				["min"] = 30,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -29458,7 +30714,27 @@ return {
 				["max"] = 352,
 				["min"] = 6,
 			},
+			["Buckler"] = {
+				["max"] = 304,
+				["min"] = 6,
+			},
 			["Chest"] = {
+				["max"] = 304,
+				["min"] = 6,
+			},
+			["CrestShield"] = {
+				["max"] = 304,
+				["min"] = 6,
+			},
+			["Shield"] = {
+				["max"] = 304,
+				["min"] = 6,
+			},
+			["Targe"] = {
+				["max"] = 304,
+				["min"] = 6,
+			},
+			["TowerShield"] = {
 				["max"] = 304,
 				["min"] = 6,
 			},
@@ -29549,6 +30825,10 @@ return {
 			["Gloves"] = {
 				["max"] = 2,
 				["min"] = 1,
+			},
+			["Quarterstaff"] = {
+				["max"] = 5,
+				["min"] = 2,
 			},
 			["Spear"] = {
 				["max"] = 4,
@@ -31081,6 +32361,23 @@ return {
 				["type"] = "implicit",
 			},
 		},
+		["1416406066"] = {
+			["2HWeapon"] = {
+				["max"] = 12,
+				["min"] = 10,
+			},
+			["Quarterstaff"] = {
+				["max"] = 12,
+				["min"] = 10,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "implicit.stat_1416406066",
+				["text"] = "#% increased Spirit",
+				["type"] = "implicit",
+			},
+		},
 		["1434716233"] = {
 			["2HMace"] = {
 				["max"] = 1,
@@ -31381,7 +32678,11 @@ return {
 		["1702195217"] = {
 			["2HWeapon"] = {
 				["max"] = 18,
-				["min"] = 14,
+				["min"] = 12,
+			},
+			["Quarterstaff"] = {
+				["max"] = 18,
+				["min"] = 12,
 			},
 			["Talisman"] = {
 				["max"] = 18,
@@ -31457,6 +32758,24 @@ return {
 			["tradeMod"] = {
 				["id"] = "implicit.stat_1755296234",
 				["text"] = "Targets can be affected by # of your Poisons at the same time",
+				["type"] = "implicit",
+			},
+			["usePositiveSign"] = true,
+		},
+		["1799735797"] = {
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Quarterstaff"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "implicit.stat_1799735797",
+				["text"] = "Freeze you inflict can be Consumed # times before being removed",
 				["type"] = "implicit",
 			},
 			["usePositiveSign"] = true,
@@ -31786,6 +33105,23 @@ return {
 				["type"] = "implicit",
 			},
 		},
+		["2115536152"] = {
+			["2HWeapon"] = {
+				["max"] = 50,
+				["min"] = 50,
+			},
+			["Quarterstaff"] = {
+				["max"] = 50,
+				["min"] = 50,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "implicit.stat_2115536152",
+				["text"] = "#% increased Broken Stance Magnitude",
+				["type"] = "implicit",
+			},
+		},
 		["2163604775"] = {
 			["Chest"] = {
 				["max"] = 1,
@@ -31983,6 +33319,40 @@ return {
 			["tradeMod"] = {
 				["id"] = "implicit.stat_2415342869",
 				["text"] = "Your Strikes are Holyflame Boosted once every # seconds",
+				["type"] = "implicit",
+			},
+		},
+		["2439995214"] = {
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Quarterstaff"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "implicit.stat_2439995214",
+				["text"] = "Fissures Branch an additional time",
+				["type"] = "implicit",
+			},
+		},
+		["2443492284"] = {
+			["2HWeapon"] = {
+				["max"] = 40,
+				["min"] = 30,
+			},
+			["Quarterstaff"] = {
+				["max"] = 40,
+				["min"] = 30,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "implicit.stat_2443492284",
+				["text"] = "Ignites you inflict deal Damage #% faster",
 				["type"] = "implicit",
 			},
 		},
@@ -32415,6 +33785,14 @@ return {
 				["max"] = 1,
 				["min"] = 1,
 			},
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Quarterstaff"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -32517,6 +33895,24 @@ return {
 				["type"] = "implicit",
 			},
 		},
+		["30642521"] = {
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Quarterstaff"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+				["overrideModLineSingular"] = "You can apply an additional Curse",
+			},
+			["tradeMod"] = {
+				["id"] = "implicit.stat_30642521",
+				["text"] = "You can apply # additional Curses",
+				["type"] = "implicit",
+			},
+		},
 		["3100523498"] = {
 			["Chest"] = {
 				["max"] = 1,
@@ -32545,6 +33941,23 @@ return {
 			["tradeMod"] = {
 				["id"] = "implicit.stat_3112931530",
 				["text"] = "#% chance for Lightning Skills to Chain an additional time",
+				["type"] = "implicit",
+			},
+		},
+		["3166958180"] = {
+			["2HWeapon"] = {
+				["max"] = 50,
+				["min"] = 50,
+			},
+			["Quarterstaff"] = {
+				["max"] = 50,
+				["min"] = 50,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "implicit.stat_3166958180",
+				["text"] = "#% increased Magnitude of Bleeding you inflict",
 				["type"] = "implicit",
 			},
 		},
@@ -32707,8 +34120,16 @@ return {
 				["max"] = 300,
 				["min"] = 100,
 			},
+			["2HWeapon"] = {
+				["max"] = 50,
+				["min"] = 30,
+			},
 			["Amulet"] = {
 				["max"] = 40,
+				["min"] = 30,
+			},
+			["Quarterstaff"] = {
+				["max"] = 50,
 				["min"] = 30,
 			},
 			["Wand"] = {
@@ -33361,6 +34782,23 @@ return {
 				["type"] = "implicit",
 			},
 		},
+		["518587835"] = {
+			["2HWeapon"] = {
+				["max"] = 10,
+				["min"] = 10,
+			},
+			["Quarterstaff"] = {
+				["max"] = 10,
+				["min"] = 10,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "implicit.stat_518587835",
+				["text"] = "Gain 1 Tailwind after expending a total of # Combo",
+				["type"] = "implicit",
+			},
+		},
 		["530097047"] = {
 			["2HSword"] = {
 				["max"] = 25,
@@ -33393,7 +34831,11 @@ return {
 			},
 			["2HWeapon"] = {
 				["max"] = 25,
-				["min"] = 25,
+				["min"] = 16,
+			},
+			["Quarterstaff"] = {
+				["max"] = 16,
+				["min"] = 16,
 			},
 			["specialCaseData"] = {
 			},
@@ -35327,7 +36769,15 @@ return {
 				["max"] = 50,
 				["min"] = 20,
 			},
+			["Buckler"] = {
+				["max"] = 50,
+				["min"] = 20,
+			},
 			["Chest"] = {
+				["max"] = 50,
+				["min"] = 20,
+			},
+			["CrestShield"] = {
 				["max"] = 50,
 				["min"] = 20,
 			},
@@ -35350,6 +36800,14 @@ return {
 			["Staff"] = {
 				["max"] = 90,
 				["min"] = 45,
+			},
+			["Targe"] = {
+				["max"] = 50,
+				["min"] = 20,
+			},
+			["TowerShield"] = {
+				["max"] = 50,
+				["min"] = 20,
 			},
 			["Wand"] = {
 				["max"] = 90,
@@ -35789,7 +37247,15 @@ return {
 				["max"] = 8,
 				["min"] = 8,
 			},
+			["Buckler"] = {
+				["max"] = 8,
+				["min"] = 8,
+			},
 			["Chest"] = {
+				["max"] = 8,
+				["min"] = 8,
+			},
+			["CrestShield"] = {
 				["max"] = 8,
 				["min"] = 8,
 			},
@@ -35806,6 +37272,14 @@ return {
 				["min"] = 8,
 			},
 			["Shield"] = {
+				["max"] = 8,
+				["min"] = 8,
+			},
+			["Targe"] = {
+				["max"] = 8,
+				["min"] = 8,
+			},
+			["TowerShield"] = {
 				["max"] = 8,
 				["min"] = 8,
 			},
@@ -36370,11 +37844,19 @@ return {
 				["max"] = 40,
 				["min"] = 40,
 			},
+			["Buckler"] = {
+				["max"] = 40,
+				["min"] = 40,
+			},
 			["Chest"] = {
 				["max"] = 40,
 				["min"] = 40,
 			},
 			["Claw"] = {
+				["max"] = 40,
+				["min"] = 40,
+			},
+			["CrestShield"] = {
 				["max"] = 40,
 				["min"] = 40,
 			},
@@ -36415,6 +37897,14 @@ return {
 				["min"] = 40,
 			},
 			["Talisman"] = {
+				["max"] = 40,
+				["min"] = 40,
+			},
+			["Targe"] = {
+				["max"] = 40,
+				["min"] = 40,
+			},
+			["TowerShield"] = {
 				["max"] = 40,
 				["min"] = 40,
 			},
@@ -36562,11 +38052,19 @@ return {
 				["max"] = 40,
 				["min"] = 40,
 			},
+			["Buckler"] = {
+				["max"] = 40,
+				["min"] = 40,
+			},
 			["Chest"] = {
 				["max"] = 40,
 				["min"] = 40,
 			},
 			["Claw"] = {
+				["max"] = 40,
+				["min"] = 40,
+			},
+			["CrestShield"] = {
 				["max"] = 40,
 				["min"] = 40,
 			},
@@ -36607,6 +38105,14 @@ return {
 				["min"] = 40,
 			},
 			["Talisman"] = {
+				["max"] = 40,
+				["min"] = 40,
+			},
+			["Targe"] = {
+				["max"] = 40,
+				["min"] = 40,
+			},
+			["TowerShield"] = {
 				["max"] = 40,
 				["min"] = 40,
 			},
@@ -36772,7 +38278,15 @@ return {
 				["max"] = 22,
 				["min"] = 10,
 			},
+			["Buckler"] = {
+				["max"] = 22,
+				["min"] = 10,
+			},
 			["Chest"] = {
+				["max"] = 22,
+				["min"] = 10,
+			},
+			["CrestShield"] = {
 				["max"] = 22,
 				["min"] = 10,
 			},
@@ -36789,6 +38303,14 @@ return {
 				["min"] = 10,
 			},
 			["Shield"] = {
+				["max"] = 22,
+				["min"] = 10,
+			},
+			["Targe"] = {
+				["max"] = 22,
+				["min"] = 10,
+			},
+			["TowerShield"] = {
 				["max"] = 22,
 				["min"] = 10,
 			},
@@ -37226,7 +38748,15 @@ return {
 				["max"] = 140,
 				["min"] = 50,
 			},
+			["Buckler"] = {
+				["max"] = 140,
+				["min"] = 50,
+			},
 			["Chest"] = {
+				["max"] = 140,
+				["min"] = 50,
+			},
+			["CrestShield"] = {
 				["max"] = 140,
 				["min"] = 50,
 			},
@@ -37243,6 +38773,14 @@ return {
 				["min"] = 50,
 			},
 			["Shield"] = {
+				["max"] = 140,
+				["min"] = 50,
+			},
+			["Targe"] = {
+				["max"] = 140,
+				["min"] = 50,
+			},
+			["TowerShield"] = {
 				["max"] = 140,
 				["min"] = 50,
 			},
@@ -37627,11 +39165,19 @@ return {
 				["max"] = 1,
 				["min"] = 1,
 			},
+			["Buckler"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
 			["Chest"] = {
 				["max"] = 1,
 				["min"] = 1,
 			},
 			["Claw"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["CrestShield"] = {
 				["max"] = 1,
 				["min"] = 1,
 			},
@@ -37679,6 +39225,14 @@ return {
 				["max"] = 1,
 				["min"] = 1,
 			},
+			["Targe"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["TowerShield"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
 			["Trap"] = {
 				["max"] = 1,
 				["min"] = 1,
@@ -37700,7 +39254,15 @@ return {
 				["max"] = 20,
 				["min"] = 20,
 			},
+			["Buckler"] = {
+				["max"] = 20,
+				["min"] = 20,
+			},
 			["Chest"] = {
+				["max"] = 20,
+				["min"] = 20,
+			},
+			["CrestShield"] = {
 				["max"] = 20,
 				["min"] = 20,
 			},
@@ -37717,6 +39279,14 @@ return {
 				["min"] = 20,
 			},
 			["Shield"] = {
+				["max"] = 20,
+				["min"] = 20,
+			},
+			["Targe"] = {
+				["max"] = 20,
+				["min"] = 20,
+			},
+			["TowerShield"] = {
 				["max"] = 20,
 				["min"] = 20,
 			},
@@ -38839,7 +40409,15 @@ return {
 				["max"] = 20,
 				["min"] = 8,
 			},
+			["Buckler"] = {
+				["max"] = 20,
+				["min"] = 8,
+			},
 			["Chest"] = {
+				["max"] = 20,
+				["min"] = 8,
+			},
+			["CrestShield"] = {
 				["max"] = 20,
 				["min"] = 8,
 			},
@@ -38856,6 +40434,14 @@ return {
 				["min"] = 8,
 			},
 			["Shield"] = {
+				["max"] = 20,
+				["min"] = 8,
+			},
+			["Targe"] = {
+				["max"] = 20,
+				["min"] = 8,
+			},
+			["TowerShield"] = {
 				["max"] = 20,
 				["min"] = 8,
 			},
@@ -39119,7 +40705,15 @@ return {
 				["max"] = 20,
 				["min"] = 8,
 			},
+			["Buckler"] = {
+				["max"] = 20,
+				["min"] = 8,
+			},
 			["Chest"] = {
+				["max"] = 20,
+				["min"] = 8,
+			},
+			["CrestShield"] = {
 				["max"] = 20,
 				["min"] = 8,
 			},
@@ -39136,6 +40730,14 @@ return {
 				["min"] = 8,
 			},
 			["Shield"] = {
+				["max"] = 20,
+				["min"] = 8,
+			},
+			["Targe"] = {
+				["max"] = 20,
+				["min"] = 8,
+			},
+			["TowerShield"] = {
 				["max"] = 20,
 				["min"] = 8,
 			},
@@ -39715,7 +41317,15 @@ return {
 				["max"] = 15,
 				["min"] = 15,
 			},
+			["Buckler"] = {
+				["max"] = 15,
+				["min"] = 15,
+			},
 			["Chest"] = {
+				["max"] = 15,
+				["min"] = 15,
+			},
+			["CrestShield"] = {
 				["max"] = 15,
 				["min"] = 15,
 			},
@@ -39732,6 +41342,14 @@ return {
 				["min"] = 15,
 			},
 			["Shield"] = {
+				["max"] = 15,
+				["min"] = 15,
+			},
+			["Targe"] = {
+				["max"] = 15,
+				["min"] = 15,
+			},
+			["TowerShield"] = {
 				["max"] = 15,
 				["min"] = 15,
 			},
@@ -40235,8 +41853,16 @@ return {
 				["max"] = 41.5,
 				["min"] = 7.5,
 			},
+			["Buckler"] = {
+				["max"] = 41.5,
+				["min"] = 7.5,
+			},
 			["Chest"] = {
 				["max"] = 140,
+				["min"] = 7.5,
+			},
+			["CrestShield"] = {
+				["max"] = 41.5,
 				["min"] = 7.5,
 			},
 			["Focus"] = {
@@ -40252,6 +41878,14 @@ return {
 				["min"] = 7.5,
 			},
 			["Shield"] = {
+				["max"] = 41.5,
+				["min"] = 7.5,
+			},
+			["Targe"] = {
+				["max"] = 41.5,
+				["min"] = 7.5,
+			},
+			["TowerShield"] = {
 				["max"] = 41.5,
 				["min"] = 7.5,
 			},
@@ -40382,6 +42016,10 @@ return {
 				["max"] = -20,
 				["min"] = -20,
 			},
+			["Buckler"] = {
+				["max"] = 6,
+				["min"] = 6,
+			},
 			["Chest"] = {
 				["max"] = 20,
 				["min"] = 6,
@@ -40389,6 +42027,10 @@ return {
 			["Claw"] = {
 				["max"] = -20,
 				["min"] = -20,
+			},
+			["CrestShield"] = {
+				["max"] = 6,
+				["min"] = 6,
 			},
 			["Crossbow"] = {
 				["max"] = -20,
@@ -40433,6 +42075,14 @@ return {
 			["Talisman"] = {
 				["max"] = -20,
 				["min"] = -20,
+			},
+			["Targe"] = {
+				["max"] = 6,
+				["min"] = 6,
+			},
+			["TowerShield"] = {
+				["max"] = 6,
+				["min"] = 6,
 			},
 			["Trap"] = {
 				["max"] = -20,
@@ -40623,11 +42273,19 @@ return {
 				["max"] = 40,
 				["min"] = 40,
 			},
+			["Buckler"] = {
+				["max"] = 40,
+				["min"] = 40,
+			},
 			["Chest"] = {
 				["max"] = 40,
 				["min"] = 40,
 			},
 			["Claw"] = {
+				["max"] = 40,
+				["min"] = 40,
+			},
+			["CrestShield"] = {
 				["max"] = 40,
 				["min"] = 40,
 			},
@@ -40668,6 +42326,14 @@ return {
 				["min"] = 40,
 			},
 			["Talisman"] = {
+				["max"] = 40,
+				["min"] = 40,
+			},
+			["Targe"] = {
+				["max"] = 40,
+				["min"] = 40,
+			},
+			["TowerShield"] = {
 				["max"] = 40,
 				["min"] = 40,
 			},
@@ -40773,7 +42439,15 @@ return {
 				["max"] = 13,
 				["min"] = 13,
 			},
+			["Buckler"] = {
+				["max"] = 13,
+				["min"] = 13,
+			},
 			["Chest"] = {
+				["max"] = 13,
+				["min"] = 13,
+			},
+			["CrestShield"] = {
 				["max"] = 13,
 				["min"] = 13,
 			},
@@ -40790,6 +42464,14 @@ return {
 				["min"] = 13,
 			},
 			["Shield"] = {
+				["max"] = 13,
+				["min"] = 13,
+			},
+			["Targe"] = {
+				["max"] = 13,
+				["min"] = 13,
+			},
+			["TowerShield"] = {
 				["max"] = 13,
 				["min"] = 13,
 			},
@@ -41502,11 +43184,19 @@ return {
 				["max"] = 15,
 				["min"] = 6,
 			},
+			["Buckler"] = {
+				["max"] = 15,
+				["min"] = 6,
+			},
 			["Chest"] = {
 				["max"] = 15,
 				["min"] = 6,
 			},
 			["Claw"] = {
+				["max"] = 15,
+				["min"] = 6,
+			},
+			["CrestShield"] = {
 				["max"] = 15,
 				["min"] = 6,
 			},
@@ -41551,6 +43241,14 @@ return {
 				["min"] = 6,
 			},
 			["Talisman"] = {
+				["max"] = 15,
+				["min"] = 6,
+			},
+			["Targe"] = {
+				["max"] = 15,
+				["min"] = 6,
+			},
+			["TowerShield"] = {
 				["max"] = 15,
 				["min"] = 6,
 			},
@@ -41736,11 +43434,19 @@ return {
 				["max"] = 15,
 				["min"] = 6,
 			},
+			["Buckler"] = {
+				["max"] = 15,
+				["min"] = 6,
+			},
 			["Chest"] = {
 				["max"] = 15,
 				["min"] = 6,
 			},
 			["Claw"] = {
+				["max"] = 15,
+				["min"] = 6,
+			},
+			["CrestShield"] = {
 				["max"] = 15,
 				["min"] = 6,
 			},
@@ -41785,6 +43491,14 @@ return {
 				["min"] = 6,
 			},
 			["Talisman"] = {
+				["max"] = 15,
+				["min"] = 6,
+			},
+			["Targe"] = {
+				["max"] = 15,
+				["min"] = 6,
+			},
+			["TowerShield"] = {
 				["max"] = 15,
 				["min"] = 6,
 			},
@@ -41859,6 +43573,10 @@ return {
 				["max"] = 80,
 				["min"] = 80,
 			},
+			["Buckler"] = {
+				["max"] = 90,
+				["min"] = 30,
+			},
 			["Chest"] = {
 				["max"] = 90,
 				["min"] = 30,
@@ -41866,6 +43584,10 @@ return {
 			["Claw"] = {
 				["max"] = 80,
 				["min"] = 80,
+			},
+			["CrestShield"] = {
+				["max"] = 90,
+				["min"] = 30,
 			},
 			["Crossbow"] = {
 				["max"] = 80,
@@ -41910,6 +43632,14 @@ return {
 			["Talisman"] = {
 				["max"] = 80,
 				["min"] = 80,
+			},
+			["Targe"] = {
+				["max"] = 90,
+				["min"] = 30,
+			},
+			["TowerShield"] = {
+				["max"] = 90,
+				["min"] = 30,
 			},
 			["Trap"] = {
 				["max"] = 80,
@@ -42096,7 +43826,15 @@ return {
 				["max"] = 22,
 				["min"] = 10,
 			},
+			["Buckler"] = {
+				["max"] = 22,
+				["min"] = 10,
+			},
 			["Chest"] = {
+				["max"] = 22,
+				["min"] = 10,
+			},
+			["CrestShield"] = {
 				["max"] = 22,
 				["min"] = 10,
 			},
@@ -42113,6 +43851,14 @@ return {
 				["min"] = 10,
 			},
 			["Shield"] = {
+				["max"] = 22,
+				["min"] = 10,
+			},
+			["Targe"] = {
+				["max"] = 22,
+				["min"] = 10,
+			},
+			["TowerShield"] = {
 				["max"] = 22,
 				["min"] = 10,
 			},
@@ -42421,7 +44167,15 @@ return {
 				["max"] = 20,
 				["min"] = 14,
 			},
+			["Buckler"] = {
+				["max"] = 20,
+				["min"] = 14,
+			},
 			["Chest"] = {
+				["max"] = 20,
+				["min"] = 14,
+			},
+			["CrestShield"] = {
 				["max"] = 20,
 				["min"] = 14,
 			},
@@ -42438,6 +44192,14 @@ return {
 				["min"] = 14,
 			},
 			["Shield"] = {
+				["max"] = 20,
+				["min"] = 14,
+			},
+			["Targe"] = {
+				["max"] = 20,
+				["min"] = 14,
+			},
+			["TowerShield"] = {
 				["max"] = 20,
 				["min"] = 14,
 			},
@@ -43124,7 +44886,15 @@ return {
 				["max"] = 10,
 				["min"] = 10,
 			},
+			["Buckler"] = {
+				["max"] = 10,
+				["min"] = 10,
+			},
 			["Chest"] = {
+				["max"] = 10,
+				["min"] = 10,
+			},
+			["CrestShield"] = {
 				["max"] = 10,
 				["min"] = 10,
 			},
@@ -43141,6 +44911,14 @@ return {
 				["min"] = 10,
 			},
 			["Shield"] = {
+				["max"] = 10,
+				["min"] = 10,
+			},
+			["Targe"] = {
+				["max"] = 10,
+				["min"] = 10,
+			},
+			["TowerShield"] = {
 				["max"] = 10,
 				["min"] = 10,
 			},
@@ -43749,11 +45527,19 @@ return {
 				["max"] = 15,
 				["min"] = 6,
 			},
+			["Buckler"] = {
+				["max"] = 15,
+				["min"] = 6,
+			},
 			["Chest"] = {
 				["max"] = 15,
 				["min"] = 6,
 			},
 			["Claw"] = {
+				["max"] = 15,
+				["min"] = 6,
+			},
+			["CrestShield"] = {
 				["max"] = 15,
 				["min"] = 6,
 			},
@@ -43798,6 +45584,14 @@ return {
 				["min"] = 6,
 			},
 			["Talisman"] = {
+				["max"] = 15,
+				["min"] = 6,
+			},
+			["Targe"] = {
+				["max"] = 15,
+				["min"] = 6,
+			},
+			["TowerShield"] = {
 				["max"] = 15,
 				["min"] = 6,
 			},
@@ -43944,7 +45738,15 @@ return {
 				["max"] = 22,
 				["min"] = 10,
 			},
+			["Buckler"] = {
+				["max"] = 22,
+				["min"] = 10,
+			},
 			["Chest"] = {
+				["max"] = 22,
+				["min"] = 10,
+			},
+			["CrestShield"] = {
 				["max"] = 22,
 				["min"] = 10,
 			},
@@ -43961,6 +45763,14 @@ return {
 				["min"] = 10,
 			},
 			["Shield"] = {
+				["max"] = 22,
+				["min"] = 10,
+			},
+			["Targe"] = {
+				["max"] = 22,
+				["min"] = 10,
+			},
+			["TowerShield"] = {
 				["max"] = 22,
 				["min"] = 10,
 			},
@@ -45139,11 +46949,19 @@ return {
 				["max"] = 1,
 				["min"] = 1,
 			},
+			["Buckler"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
 			["Chest"] = {
 				["max"] = 1,
 				["min"] = 1,
 			},
 			["Claw"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["CrestShield"] = {
 				["max"] = 1,
 				["min"] = 1,
 			},
@@ -45188,6 +47006,14 @@ return {
 				["min"] = 1,
 			},
 			["Talisman"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Targe"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["TowerShield"] = {
 				["max"] = 1,
 				["min"] = 1,
 			},
@@ -45353,7 +47179,15 @@ return {
 				["max"] = 50.5,
 				["min"] = 50.5,
 			},
+			["Buckler"] = {
+				["max"] = 50.5,
+				["min"] = 50.5,
+			},
 			["Chest"] = {
+				["max"] = 50.5,
+				["min"] = 50.5,
+			},
+			["CrestShield"] = {
 				["max"] = 50.5,
 				["min"] = 50.5,
 			},
@@ -45370,6 +47204,14 @@ return {
 				["min"] = 50.5,
 			},
 			["Shield"] = {
+				["max"] = 50.5,
+				["min"] = 50.5,
+			},
+			["Targe"] = {
+				["max"] = 50.5,
+				["min"] = 50.5,
+			},
+			["TowerShield"] = {
 				["max"] = 50.5,
 				["min"] = 50.5,
 			},
@@ -45433,7 +47275,15 @@ return {
 				["max"] = 30,
 				["min"] = 15,
 			},
+			["Buckler"] = {
+				["max"] = 30,
+				["min"] = 15,
+			},
 			["Chest"] = {
+				["max"] = 30,
+				["min"] = 15,
+			},
+			["CrestShield"] = {
 				["max"] = 30,
 				["min"] = 15,
 			},
@@ -45450,6 +47300,14 @@ return {
 				["min"] = 15,
 			},
 			["Shield"] = {
+				["max"] = 30,
+				["min"] = 15,
+			},
+			["Targe"] = {
+				["max"] = 30,
+				["min"] = 15,
+			},
+			["TowerShield"] = {
 				["max"] = 30,
 				["min"] = 15,
 			},
@@ -45561,7 +47419,15 @@ return {
 				["max"] = 21,
 				["min"] = 12,
 			},
+			["Buckler"] = {
+				["max"] = 21,
+				["min"] = 12,
+			},
 			["Chest"] = {
+				["max"] = 21,
+				["min"] = 12,
+			},
+			["CrestShield"] = {
 				["max"] = 21,
 				["min"] = 12,
 			},
@@ -45584,6 +47450,14 @@ return {
 			["Staff"] = {
 				["max"] = 35,
 				["min"] = 20,
+			},
+			["Targe"] = {
+				["max"] = 21,
+				["min"] = 12,
+			},
+			["TowerShield"] = {
+				["max"] = 21,
+				["min"] = 12,
 			},
 			["Wand"] = {
 				["max"] = 35,
@@ -45800,7 +47674,15 @@ return {
 				["max"] = 20,
 				["min"] = 20,
 			},
+			["Buckler"] = {
+				["max"] = 20,
+				["min"] = 20,
+			},
 			["Chest"] = {
+				["max"] = 20,
+				["min"] = 20,
+			},
+			["CrestShield"] = {
 				["max"] = 20,
 				["min"] = 20,
 			},
@@ -45817,6 +47699,14 @@ return {
 				["min"] = 20,
 			},
 			["Shield"] = {
+				["max"] = 20,
+				["min"] = 20,
+			},
+			["Targe"] = {
+				["max"] = 20,
+				["min"] = 20,
+			},
+			["TowerShield"] = {
 				["max"] = 20,
 				["min"] = 20,
 			},
@@ -45833,8 +47723,16 @@ return {
 				["max"] = 0.5,
 				["min"] = 0.35,
 			},
+			["Buckler"] = {
+				["max"] = 0.5,
+				["min"] = 0.35,
+			},
 			["Chest"] = {
 				["max"] = 1.5,
+				["min"] = 0.35,
+			},
+			["CrestShield"] = {
+				["max"] = 0.5,
 				["min"] = 0.35,
 			},
 			["Focus"] = {
@@ -45850,6 +47748,14 @@ return {
 				["min"] = 0.35,
 			},
 			["Shield"] = {
+				["max"] = 0.5,
+				["min"] = 0.35,
+			},
+			["Targe"] = {
+				["max"] = 0.5,
+				["min"] = 0.35,
+			},
+			["TowerShield"] = {
 				["max"] = 0.5,
 				["min"] = 0.35,
 			},
@@ -45909,7 +47815,15 @@ return {
 				["max"] = 10,
 				["min"] = 10,
 			},
+			["Buckler"] = {
+				["max"] = 10,
+				["min"] = 10,
+			},
 			["Chest"] = {
+				["max"] = 10,
+				["min"] = 10,
+			},
+			["CrestShield"] = {
 				["max"] = 10,
 				["min"] = 10,
 			},
@@ -45926,6 +47840,14 @@ return {
 				["min"] = 10,
 			},
 			["Shield"] = {
+				["max"] = 10,
+				["min"] = 10,
+			},
+			["Targe"] = {
+				["max"] = 10,
+				["min"] = 10,
+			},
+			["TowerShield"] = {
 				["max"] = 10,
 				["min"] = 10,
 			},
