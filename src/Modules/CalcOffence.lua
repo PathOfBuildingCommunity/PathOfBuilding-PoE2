@@ -4941,6 +4941,17 @@ function calcs.offence(env, actor, activeSkill)
 		end
 		output.AverageDamage = output.AverageHit * output.HitChance / 100
 		output.TotalDPS = output.AverageDamage * (globalOutput.HitSpeed or globalOutput.Speed) * output.DpsMultiplier * quantityMultiplier
+		local corruptedBloodPercentOfHitDamage = skillModList:Sum("BASE", cfg, "CorruptedBloodPercentOfHitDamage")
+		if corruptedBloodPercentOfHitDamage > 0 then
+			output.CorruptedBlood = (output.AverageHit or 0) * corruptedBloodPercentOfHitDamage / 100
+			if breakdown then
+				breakdown.CorruptedBlood = {
+					s_format("%.1f ^8(average hit)", output.AverageHit or 0),
+					s_format("x %.2f ^8(percent of damage dealt)", corruptedBloodPercentOfHitDamage / 100),
+					s_format("= %.2f", output.CorruptedBlood),
+				}
+			end
+		end
 		if breakdown then
 			if output.CritEffect ~= 1 and not skillFlags.fakeHit then
 				breakdown.AverageHit = { }
@@ -5072,6 +5083,22 @@ function calcs.offence(env, actor, activeSkill)
 		combineStat("CritMultiplier", "AVERAGE")
 		combineStat("CritBifurcates", "AVERAGE")
 		combineStat("AverageDamage", "DPS")
+		if (output.MainHand and output.MainHand.CorruptedBlood) or (output.OffHand and output.OffHand.CorruptedBlood) then
+			if skillFlags.bothWeaponAttack and skillData.combinesHitsWhenDualWielding then
+				combineStat("CorruptedBlood", "ADD")
+			else
+				combineStat("CorruptedBlood", "AVERAGE")
+			end
+			if breakdown then
+				if skillFlags.bothWeaponAttack then
+					breakdown.CorruptedBlood = {
+						s_format("%.2f ^8(combined from weapon hits)", output.CorruptedBlood),
+					}
+				else
+					breakdown.CorruptedBlood = (breakdown.MainHand and breakdown.MainHand.CorruptedBlood) or (breakdown.OffHand and breakdown.OffHand.CorruptedBlood)
+				end
+			end
+		end
 		combineStat("PvpAverageDamage", "DPS")
 		combineStat("DpsMultiplier", "DPS")
 		combineStat("AftershockChance", "AVERAGE")
