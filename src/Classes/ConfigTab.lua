@@ -254,15 +254,15 @@ function ConfigTabClass:ConfigTab(build)
 	end)
 
 	-- Actor selector
-	self.controls.actorSelect = new("DropDownControl"):DropDownControl({ "LEFT", self.controls.setManage, "RIGHT" }, { 96, 0, 130, 20 }, { { label = "Player and enemy", actor = "PLAYER" } }, function(index, value)
+	self.controls.actorSelect = new("DropDownControl"):DropDownControl({ "LEFT", self.controls.setManage, "RIGHT" }, { 48, 0, 150, 20 }, { { label = "Player and enemy", actor = "PLAYER" } }, function(index, value)
 		self:SetConfigActor(value.actor)
 	end)
 	self.controls.actorSelect.enableDroppedWidth = true
-	self.controls.actorSelect.tooltipText = "Minions have their own values for options that describe them or their skills, such as whether they have Onslaught.\nMinions that use socketed Skill Gems are configured separately from your other minions.\nAll other options are shared and can be changed under Player and enemy."
+	self.controls.actorSelect.tooltipText = "Minions have their own values for options that describe them or their skills.\nMinions that use socketed Skill Gems are configured separately from your other minions.\nAll other options are shared and can be changed under Player and enemy."
 	self.controls.actorSelect.shown = function()
 		return #self.controls.actorSelect.list > 1
 	end
-	self.controls.actorLabel = new("LabelControl"):LabelControl({ "RIGHT", self.controls.actorSelect, "LEFT" }, { -2, 0, 0, 16 }, "^7Configure for:")
+	self.controls.actorLabel = new("LabelControl"):LabelControl({ "RIGHT", self.controls.actorSelect, "LEFT" }, { -2, 0, 0, 16 }, "^7Actor:")
 	self.controls.actorLabel.shown = self.controls.actorSelect.shown
 	self.controls.search = new("EditControl"):EditControl({ "TOPLEFT", self.controls.sectionAnchor, "TOPLEFT" }, { 8, 15, 360, 20 }, "", "Search", "%c", 100, function()
 		self:UpdateControls()
