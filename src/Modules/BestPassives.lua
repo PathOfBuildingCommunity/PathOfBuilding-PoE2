@@ -242,9 +242,20 @@ end
 
 -- Compare all accessible additions against the original score, even when
 -- trying to replace a node. A swap must improve the whole allocation.
-local function addBest(best, eligible, roots, removed, evaluate, checkpoint, from, to)
+local function addBest(best, eligible, roots, removed, evaluate, checkpoint, from, to, prefetch)
 	local nodes, replacement = best.nodes
 	local list = adjacent(nodes, eligible, roots)
+	if prefetch and #list >= 32 then
+		local trials = { }
+		for _, node in ipairs(list) do
+			if node ~= removed then
+				local trial = copyTable(nodes, true)
+				trial[node] = true
+				trials[#trials + 1] = trial
+			end
+		end
+		prefetch(trials)
+	end
 	for i, node in ipairs(list) do
 		if node ~= removed then
 			nodes[node] = true
@@ -263,7 +274,7 @@ local function addBest(best, eligible, roots, removed, evaluate, checkpoint, fro
 	end
 end
 
-local function refine(best, budget, eligible, roots, evaluate, checkpoint, from, to)
+local function refine(best, budget, eligible, roots, evaluate, checkpoint, from, to, prefetch)
 	local nodes = best.nodes
 	-- Each successful swap requires another scan of the removable nodes.
 	-- Bound that work per call. Larger branch exchanges have their own pass.
@@ -278,7 +289,7 @@ local function refine(best, budget, eligible, roots, evaluate, checkpoint, from,
 	while true do
 		while best.count < budget do
 			local finish = nextRound()
-			local added = addBest(best, eligible, roots, nil, evaluate, checkpoint, progress, finish)
+			local added = addBest(best, eligible, roots, nil, evaluate, checkpoint, progress, finish, prefetch)
 			progress = finish
 			if not added then
 				break
@@ -310,7 +321,7 @@ local function refine(best, budget, eligible, roots, evaluate, checkpoint, from,
 			best.count = best.count - 1
 			best.score, best.defence = remove.score, remove.defence
 			progress = split
-		elseif swaps < swapLimit and addBest(best, eligible, roots, remove.node, evaluate, checkpoint, split, finish) then
+		elseif swaps < swapLimit and addBest(best, eligible, roots, remove.node, evaluate, checkpoint, split, finish, prefetch) then
 			swaps = swaps + 1
 			progress = finish
 		else
@@ -386,9 +397,9 @@ local function makePlans(spec, children, budget, checkpoint, powers, width)
 	return solve(spec, budget)
 end
 
--- A worker runs only the pure branch planner. The calculator, build, and
--- selection of the winning plan all stay on the original thread. Number
--- the nodes in breadth-first order to preserve each parent's child order.
+-- These short-lived workers run the recursive branch planner independently
+-- of the calculator pool. Number the nodes in breadth-first order to preserve
+-- each parent's child order.
 local function workerPlans(points, width, input)
 	local children, powers = { }, { [0] = { } }
 	local index = 0
@@ -472,8 +483,9 @@ local function planBatch(spec, powers, report)
 		or not launch.RegisterSubScript or not GetScriptPath or GetScriptPath() == "" then
 		return
 	end
-	-- One job runs locally, leaving at most three temporary Lua states per batch.
-	local size, pending = math.min(4, threads), { }
+	-- One job runs locally. Reuse the hardware budget while calculators
+	-- are idle, keeping the original limit on hosts without a pool.
+	local size, pending = math.min(main and main.powerReportPool and main.activePowerReportWorkers or 4, threads), { }
 	return function(job)
 		if job then
 			pending[#pending + 1] = job
@@ -560,10 +572,23 @@ local function refund(best, points, roots, evaluate, report)
 	return kept[points]
 end
 
+local function prefetchPlans(plans, limit, prefetch, report)
+	if not prefetch then return end
+	local trials = { }
+	for cost = 1, limit do
+		for _, plan in ipairs(plans[cost] or { }) do
+			local nodes = { }
+			collect(plan, nodes)
+			trials[#trials + 1] = nodes
+		end
+	end
+	prefetch(trials, report)
+end
+
 -- Estimate how much each selected branch contributes to the finished tree.
 -- Cutting a subtree leaves a connected proposal. Subtract the children's
 -- contributions so the planner doesn't count them twice.
-local function retainedPlans(best, spec, roots, evaluate, report)
+local function retainedPlans(best, spec, roots, evaluate, report, prefetch)
 	if best.count == 0 then
 		return { [0] = best }
 	end
@@ -582,10 +607,15 @@ local function retainedPlans(best, spec, roots, evaluate, report)
 			cut(nodes, child)
 		end
 	end
+	local trials = { }
 	for i, node in ipairs(ordered) do
 		local nodes = copyTable(best.nodes, true)
 		cut(nodes, node)
-		local score, defence = evaluate(nodes)
+		trials[i] = nodes
+	end
+	if prefetch then prefetch(trials, function(p) report(0.25 * p) end) end
+	for i, node in ipairs(ordered) do
+		local score, defence = evaluate(trials[i])
 		local loss, lostDefence = best.score - score, best.defence - defence
 		local power, parent = powers[node], powers[parents[node]]
 		power.singleStat = power.singleStat + loss
@@ -597,6 +627,7 @@ local function retainedPlans(best, spec, roots, evaluate, report)
 		report(0.25 * i / best.count)
 	end
 	local plans = makePlans(spec, children, best.count, function() report(0.25) end, powers)
+	prefetchPlans(plans, best.count - 1, prefetch, function(p) report(0.25 + 0.75 * p) end)
 	local retained = { [0] = { nodes = { }, score = 0, defence = 0 }, [best.count] = best }
 	for count = 1, best.count - 1 do
 		for i, plan in ipairs(plans[count]) do
@@ -643,12 +674,28 @@ local function alternatives(spec, base, original, eligible, roots, points, check
 	return queue, parents, children
 end
 
+-- The first route reaching a node supplies its estimate for every larger
+-- exchange. Group several sizes so even sparse frontiers can keep workers busy.
+local function queuePaths(spec, base, tree, powers, seen, trials)
+	local queue, parents = tree[1], tree[2]
+	for _, node in ipairs(queue) do
+		if not powers[node] and not seen[node] then
+			seen[node] = true
+			local nodes, step = copyTable(base.nodes, true), node
+			while step ~= spec do
+				nodes[step] = true
+				step = parents[step]
+			end
+			trials[#trials + 1] = nodes
+		end
+	end
+end
+
 -- The initial local search can take back some of its refunded passives.
 -- The wider search excludes the entire original proposal from additions so
 -- repurchasing it cannot crowd out a genuinely different branch.
-local function tryBranches(spec, base, original, eligible, roots, points, powers, consider, report, batch)
-	local queue, parents, children = alternatives(spec, base.nodes, original, eligible, roots, points, function() report(0) end)
-	local localSearch = original == base.nodes
+local function tryBranches(spec, base, localSearch, tree, points, powers, consider, report, batch)
+	local queue, parents, children = tree[1], tree[2], tree[3]
 	local flushed = false
 	for i, node in ipairs(queue) do
 		if not powers[node] then
@@ -707,7 +754,7 @@ end
 
 -- Keep the previous short-range result as a starting candidate. The cost
 -- of this first pass has no bearing on the range of subsequent exchanges.
-local function refill(best, spec, eligible, roots, points, evaluate, report)
+local function refill(best, spec, eligible, roots, points, evaluate, report, prefetch)
 	local base = refund(best, points, roots, evaluate, function(p) report(0.15 * p) end)
 	if not base then
 		return
@@ -722,18 +769,25 @@ local function refill(best, spec, eligible, roots, points, evaluate, report)
 		end
 		return score, defence
 	end
-	tryBranches(spec, base, base.nodes, eligible, roots, points, { }, consider, function(p) report(0.15 + 0.85 * p) end)
+	local tree = { alternatives(spec, base.nodes, base.nodes, eligible, roots, points, function() report(0.15) end) }
+	if prefetch then
+		local trials = { }
+		queuePaths(spec, base, tree, { }, { }, trials)
+		prefetch(trials, function(p) report(0.15 + 0.6 * p) end)
+	end
+	tryBranches(spec, base, true, tree, points, { }, consider, function(p) report(0.15 + 0.85 * p) end)
 	return changed
 end
 
 -- Compare exchanges of every size against the same starting proposal. Use
 -- a path's first accessible build to estimate its value, then always score
 -- the actual combination before accepting a change.
-local function exchange(best, spec, budget, eligible, roots, evaluate, report)
-	local retained = retainedPlans(best, spec, roots, evaluate, function(p) report(0.15 * p) end)
+local function exchange(best, spec, budget, eligible, roots, evaluate, report, prefetch)
+	local retained = retainedPlans(best, spec, roots, evaluate, function(p) report(0.15 * p) end, prefetch)
 	local powers, winner = { }, best
 	local progress = 0.15
 	local batch = planBatch(spec, powers, function() report(progress) end)
+	local trees = { }
 	for points = 1, budget do
 		local count = math.min(best.count, budget - points)
 		local function consider(nodes, cost)
@@ -747,7 +801,19 @@ local function exchange(best, spec, budget, eligible, roots, evaluate, report)
 			progress = math.max(progress, 0.15 + 0.85 * math.sqrt((points - 1 + fraction) / budget))
 			report(progress)
 		end
-		tryBranches(spec, retained[count], best.nodes, eligible, roots, points, powers, consider, step, batch)
+		if not trees[points] then
+			local trials, seen = { }, { }
+			local limit = prefetch and math.min(points + 11, budget) or points
+			for size = points, limit do
+				local base = retained[math.min(best.count, budget - size)]
+				local tree = { alternatives(spec, base.nodes, best.nodes, eligible, roots, size, function() step(0) end) }
+				trees[size] = tree
+				if prefetch then queuePaths(spec, base, tree, powers, seen, trials) end
+			end
+			if prefetch then prefetch(trials, function(p) step(p * 0.7) end) end
+		end
+		tryBranches(spec, retained[count], false, trees[points], points, powers, consider, step, batch)
+		trees[points] = nil
 		step(1)
 	end
 	if batch then
@@ -758,32 +824,55 @@ end
 
 -- A score is valid only for this build, stat and invocation. Include the
 -- exact node IDs: identical modifiers can behave differently near jewels.
-local function cachedEvaluator(evaluate)
-	local cache = { }
-	return function(nodes)
+local function cachedEvaluator(evaluate, parallel)
+	local cache, ready = { }, { }
+	local function keyOf(nodes)
 		local ids = { }
 		for node in pairs(nodes) do
 			ids[#ids + 1] = node.id
 		end
 		table.sort(ids)
-		local key = table.concat(ids, ",")
+		return table.concat(ids, ",")
+	end
+	-- Prefetch only the calculator output. Visiting plans in the original
+	-- order preserves side effects, ties and the order of subsequent searches.
+	local function prefetch(trials, report)
+		if #trials < 32 then return end
+		local jobs, keys, seen = { }, { }, { }
+		for _, nodes in ipairs(trials) do
+			local key = keyOf(nodes)
+			if not cache[key] and not ready[key] and not seen[key] then
+				jobs[#jobs + 1] = nodes
+				keys[#jobs], seen[key] = key, true
+			end
+		end
+		if #jobs >= 32 then
+			local scores = parallel(jobs, report)
+			for index, key in ipairs(keys) do ready[key] = scores[index] end
+		end
+	end
+	local function get(nodes)
+		local key = keyOf(nodes)
 		local entry = cache[key]
 		if not entry then
-			local score, defence = evaluate(nodes)
+			local score, defence = evaluate(nodes, ready[key])
 			entry = { score, defence }
 			cache[key] = entry
+			ready[key] = nil
 		end
 		return entry[1], entry[2]
 	end
+	return get, parallel and prefetch
 end
 
-local function search(spec, children, parents, total, budget, evaluate, checkpoint, previous, reference)
+local function search(spec, children, parents, total, budget, evaluate, checkpoint, previous, reference, parallel)
 	-- A custom range can exceed the number of reachable passives.
 	budget = math.min(budget, total)
 	if budget <= 0 then
 		return { }, 0
 	end
-	evaluate = cachedEvaluator(evaluate)
+	local prefetch
+	evaluate, prefetch = cachedEvaluator(evaluate, parallel)
 	-- Track a second starting plan using only the top 12 or 4 estimates per
 	-- cost. Refining a different starting point can lead to a better result.
 	local shortlist = budget <= 15 and 12 or 4
@@ -802,6 +891,7 @@ local function search(spec, children, parents, total, budget, evaluate, checkpoi
 	local plans = makePlans(spec, children, budget, function(processed)
 		checkpoint(planEnd * processed / total)
 	end)
+	prefetchPlans(plans, budget, prefetch, function(p) checkpoint(planEnd + (scoreEnd - planEnd) * p) end)
 	local best = { score = 0, defence = 0, nodes = { }, count = 0 }
 	local narrow = best
 	local function wins(candidate, other)
@@ -840,13 +930,13 @@ local function search(spec, children, parents, total, budget, evaluate, checkpoi
 			return changed
 		end
 		tryRoutes(0)
-		refine(plan, budget, links, roots, evaluate, report, 0.02, 0.97)
+		refine(plan, budget, links, roots, evaluate, report, 0.02, 0.97, prefetch)
 		local changed = prior and reconsider(plan, prior, budget, links, roots, evaluate)
 		-- Swaps can open a better route between two branches. Rebuild the
 		-- parent links from the selected nodes before trying whole paths again.
 		connected(plan.nodes, plan.count, roots, links)
 		if tryRoutes(0.97) or changed then
-			refine(plan, budget, links, roots, evaluate, report, 0.99, 1)
+			refine(plan, budget, links, roots, evaluate, report, 0.99, 1, prefetch)
 		end
 	end
 	-- A wider shortlist can have a better initial winner but a worse local
@@ -863,8 +953,8 @@ local function search(spec, children, parents, total, budget, evaluate, checkpoi
 	end
 	if best.count > localPoints and refill(best, spec, parents, roots, localPoints, evaluate, function(progress)
 		checkpoint(refineEnd + (0.96 * searchEnd - refineEnd) * progress)
-	end) then
-		refine(best, budget, parents, roots, evaluate, checkpoint, 0.96 * searchEnd, searchEnd)
+	end, prefetch) then
+		refine(best, budget, parents, roots, evaluate, checkpoint, 0.96 * searchEnd, searchEnd, prefetch)
 	end
 	-- In All mode, CalcsTab can supply a full search from the class start.
 	-- Reuse it if the remaining nodes score higher on the current build, or
@@ -880,11 +970,11 @@ local function search(spec, children, parents, total, budget, evaluate, checkpoi
 		local split = progress + 0.90 * (finish - progress)
 		local winner = exchange(best, spec, budget, parents, roots, evaluate, function(p)
 			checkpoint(progress + (split - progress) * p)
-		end)
+		end, prefetch)
 		if winner == best then
 			break
 		end
-		refine(winner, budget, parents, roots, evaluate, checkpoint, split, finish)
+		refine(winner, budget, parents, roots, evaluate, checkpoint, split, finish, prefetch)
 		best = winner
 		progress = finish
 	end
@@ -952,7 +1042,7 @@ local function swapConnector(plan, seed, required, parents, roots, evaluate, rep
 	end
 end
 
-return function(spec, granted, budget, evaluate, checkpoint, previous, reference, excluded, required)
+return function(spec, granted, budget, evaluate, checkpoint, previous, reference, excluded, required, parallel)
 	local children, parents, total, needsDetour = getBranches(spec, granted, budget, excluded)
 	if needsDetour then
 		-- An excluded parent breaks PoB's default path. Reuse the exchange
@@ -962,7 +1052,7 @@ return function(spec, granted, budget, evaluate, checkpoint, previous, reference
 		total = #reachable
 	end
 	if not required or budget <= 0 then
-		return search(spec, children, parents, total, budget, evaluate, checkpoint, previous, reference)
+		return search(spec, children, parents, total, budget, evaluate, checkpoint, previous, reference, parallel)
 	end
 
 	-- Reserve the cheapest connection before shortlisting stat gains. Even a
@@ -975,14 +1065,19 @@ return function(spec, granted, budget, evaluate, checkpoint, previous, reference
 			for node in pairs(extra) do nodes[node] = true end
 			return nodes
 		end
-		local function gain(extra)
-			local primary, defence = evaluate(combine(extra))
+		local function gain(extra, raw)
+			local primary, defence = evaluate(combine(extra), raw)
 			return primary - base, defence - tie
+		end
+		local function batch(trials, progress)
+			local combined = { }
+			for i, trial in ipairs(trials) do combined[i] = combine(trial) end
+			return parallel(combined, progress)
 		end
 		local nodes, count = copyTable(seed, true), cost
 		if cost < budget then
 			local queue, links, branches = alternatives(spec, seed, seed, parents, roots, budget - cost, function() report(0) end)
-			local extra, used = search(spec, branches, links, #queue, budget - cost, gain, function(p) report(0.9 * p) end)
+			local extra, used = search(spec, branches, links, #queue, budget - cost, gain, function(p) report(0.9 * p) end, nil, nil, parallel and batch)
 			nodes, count = combine(extra), cost + used
 		end
 		local score, defence = evaluate(nodes)
@@ -1010,5 +1105,5 @@ return function(spec, granted, budget, evaluate, checkpoint, previous, reference
 		connectRequired(spec, parents, roots, budget, required, checkpoint, complete)
 	end
 	if winner then return winner.nodes, winner.count end
-	return search(spec, children, parents, total, budget, evaluate, checkpoint, previous, reference)
+	return search(spec, children, parents, total, budget, evaluate, checkpoint, previous, reference, parallel)
 end

@@ -433,6 +433,25 @@ describe("Power Report workers", function()
 		assert.are.equal(#jobs, progress())
 	end)
 
+	it("rescores an optimizer batch locally if the first passive disagrees despite a matching baseline", function()
+		pool.Warm(1)
+		warm()
+		local report = pool.Start(1, "<build/>", "FullDPS", 100, { stat = "FullDPS" })
+		local _, ready = receive(ids[1])
+		ready(100)
+		local jobs = { job(1), job(2), job(3), job(4) }
+		local evaluate = report:Evaluator(jobs, function(override)
+			return { FullDPS = 100 + next(override.addNodes).id }
+		end)
+		assert.are.equal(101, evaluate(jobs[1].override).FullDPS)
+		local request, reply = receive(ids[1])
+		assert.are.equal(2, #request.jobs)
+		reply({ 999, 1000 })
+		for i = 2, #jobs do
+			assert.are.equal(100 + i, evaluate(jobs[i].override).FullDPS)
+		end
+	end)
+
 	it("stops instead of scoring on the UI when all baselines disagree", function()
 		pool.Warm(3)
 		warm()

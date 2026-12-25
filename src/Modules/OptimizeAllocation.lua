@@ -125,7 +125,7 @@ local function wins(candidate, tie, best, bestTie)
 			(tie > bestTie or tie == bestTie and candidate.count < best.count))
 end
 
-local function search(graph, fixed, mode, calculate, checkpoint)
+local function search(graph, fixed, mode, calculate, checkpoint, run)
 	local movable, budget = { }, 0
 	for node in pairs(graph.original) do
 		if not fixed[node] then
@@ -140,14 +140,19 @@ local function search(graph, fixed, mode, calculate, checkpoint)
 
 	-- Always compare to the original build, even after refunding the entire
 	-- budget. Shift the search scores so that its empty plan has value zero.
-	local function score(remove, add)
-		local offence, defence, reinforcement = calculate(remove, add)
+	local function score(remove, add, raw)
+		local offence, defence, reinforcement
+		if raw then
+			offence, defence, reinforcement = raw[1], raw[2], raw[3]
+		else
+			offence, defence, reinforcement = calculate(remove, add)
+		end
 		if mode == "Offense" then return offence, 0 end
 		return defence, reinforcement
 	end
 	local empty, emptyTie = score(movable)
 	local best, bestTie
-	local function evaluate(nodes)
+	local function override(nodes)
 		local add, remove, count, swaps, included = { }, { }, 0, 0, 0
 		for proxy in pairs(nodes) do
 			count = count + 1
@@ -160,8 +165,26 @@ local function search(graph, fixed, mode, calculate, checkpoint)
 		for node in pairs(movable) do
 			if not nodes[copies[node]] then remove[node] = true end
 		end
-		if count == budget and not connected(graph, remove, add) then return -1e20, 0 end
-		local gain, tie = score(remove, add)
+		if count == budget and not connected(graph, remove, add) then return end
+		return add, remove, count, swaps, included
+	end
+	local function batch(trials, report)
+		local jobs, indices, values = { }, { }, { }
+		for i, nodes in ipairs(trials) do
+			local add, remove = override(nodes)
+			if add then
+				jobs[#jobs + 1] = { override = { addNodes = add, removeNodes = remove } }
+				indices[#jobs] = i
+			end
+		end
+		local results = run(jobs, report)
+		for i, index in ipairs(indices) do values[index] = results[i] end
+		return values
+	end
+	local function evaluate(nodes, raw)
+		local add, remove, count, swaps, included = override(nodes)
+		if not add then return -1e20, 0 end
+		local gain, tie = score(remove, add, raw)
 		-- Show Best can prefer leaving points unspent. Retain the best legal
 		-- equal-cost swap encountered during any stage of its search.
 		if count == budget and swaps > 0 and (included > 0 or gain > epsilon) then
@@ -174,11 +197,17 @@ local function search(graph, fixed, mode, calculate, checkpoint)
 
 	-- Score each reachable path as a whole. Its marginal gain seeds the
 	-- shortlist even when the first few passives do little individually.
+	local paths = { }
 	for i = fixedCount + 1, #queue do
 		local proxy = copies[queue[i]]
 		local path = { }
 		for _, step in ipairs(proxy.path) do path[step] = true end
-		local value, tie = evaluate(path)
+		paths[i - fixedCount] = path
+	end
+	local scores = run and batch(paths, function(p) checkpoint(0.10 * p) end)
+	for i = fixedCount + 1, #queue do
+		local proxy = copies[queue[i]]
+		local value, tie = evaluate(paths[i - fixedCount], scores and scores[i - fixedCount])
 		local parent = proxy.path[2]
 		proxy.value, proxy.tie = value, tie
 		proxy.power = {
@@ -199,7 +228,7 @@ local function search(graph, fixed, mode, calculate, checkpoint)
 			return connectRequired(graph, fixed, copies, budget, report, complete, evaluate)
 		end
 	end
-	findBestPassives(spec, { }, budget, evaluate, report, previous, nil, nil, graph.required)
+	findBestPassives(spec, { }, budget, evaluate, report, previous, nil, nil, graph.required, run and batch)
 	return best, bestTie
 end
 
@@ -261,9 +290,10 @@ return function(calcs, mode, checkpoint, graph)
 	end
 	if first == 0 then return end
 	local split = 0.03 + 0.97 * first / (first + second)
-	local best, tie = search(graph, fixed, mode, calculate, phase(0.03, split - 0.03))
+	local run = calcs.PassiveBatch and calcs:PassiveBatch(data.powerStatList[1])
+	local best, tie = search(graph, fixed, mode, calculate, phase(0.03, split - 0.03), run)
 	if second > 0 then
-		local other, otherTie = search(graph, anchored, mode, calculate, phase(split, 1 - split))
+		local other, otherTie = search(graph, anchored, mode, calculate, phase(split, 1 - split), run)
 		if other and wins(other, otherTie, best, tie) then return other end
 	end
 	return best

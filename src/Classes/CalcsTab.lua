@@ -530,6 +530,7 @@ function CalcsTabClass:BuildOutput(validateWeaponSets)
 	
 	-- Retrieve calculator functions
 	local miscCalcFunc, miscCalcBase = self.calcs.getMiscCalculator(self.build)
+	self.optimizerWorker = nil
 	self.miscCalculator = { miscCalcFunc, miscCalcBase }
 end
 
@@ -559,6 +560,23 @@ local function samplePowerJobs(jobs, calculate)
 	return #jobs, 0
 end
 
+local function startPowerWorker(self, metric, helpers, optimizer)
+	local start = GetTime()
+	local snapshot = self.build:SaveDB("power report", function()
+		if GetTime() - start >= 4 then
+			coroutine.yield()
+			start = GetTime()
+		end
+	end)
+	-- Saving may have yielded while a report took over the helpers.
+	if optimizer and (self.powerReportWorker or self.preparingPowerReport) then return end
+	if snapshot then
+		local _, base = self:GetMiscCalculator()
+		local baseline = reportStats.encode(base, metric)
+		return main.powerReportPool.Start(helpers, snapshot, metric.stat or "OffenceDefence", baseline, optimizer and metric)
+	end
+end
+
 local function createPowerBuilder(self, builder)
 	local metric = self.powerStat or data.powerStatList[1]
 	if self.powerReportWorker or not self:CanUsePowerReportWorkers(metric) or coroutine.running() then
@@ -578,18 +596,8 @@ local function createPowerBuilder(self, builder)
 		if ready < helpers then
 			coroutine.yield("warm")
 		end
-		local start = GetTime()
-		local snapshot = self.build:SaveDB("power report", function()
-			if GetTime() - start >= 4 then
-				coroutine.yield()
-				start = GetTime()
-			end
-		end)
-		if snapshot then
-			local _, base = self:GetMiscCalculator()
-			local baseline = reportStats.encode(base, metric)
-			self.powerReportWorker = pool.Start(helpers, snapshot, metric.stat or "OffenceDefence", baseline)
-		end
+		self.optimizerWorker = nil
+		self.powerReportWorker = startPowerWorker(self, metric, helpers)
 		self.preparingPowerReport = nil
 		if helpers >= 3 and not self.powerReportWorker then
 			error("Could not start Power Report workers.", 0)
@@ -832,6 +840,61 @@ function CalcsTabClass:GetBestPointBudget()
 	return self.nodePowerMaxDepth or self.build.remainingPassivePoints or 0
 end
 
+-- Use one calculator snapshot for successive optimizer batches on the same
+-- build. A Power Report has priority if the heat map starts while we search.
+function CalcsTabClass:PassiveBatch(metric)
+	metric = metric or self.powerStat or data.powerStatList[1]
+	if not coroutine.running() or not self:CanUsePowerReportWorkers(metric)
+		or self.powerReportWorker or self.preparingPowerReport then return end
+	local worker = self.optimizerWorker
+	local stat = metric.stat or "OffenceDefence"
+	if not worker or not worker:IsCurrent() or worker.stat ~= stat then
+		local pool, helpers = main.powerReportPool, main.activePowerReportWorkers - 1
+		if pool.Ready() < helpers then
+			coroutine.yield(function() pool.Warm(helpers) end)
+		end
+		worker = startPowerWorker(self, metric, helpers, true)
+		self.optimizerWorker = worker
+		if not worker then return end
+	end
+	local calculate, original = self:GetPowerCalculator(metric)
+	return function(jobs, progress, base)
+		local results, start = { }, GetTime()
+		local evaluate = worker:Evaluator(jobs, calculate)
+		for i, job in ipairs(jobs) do
+			local output = evaluate(job.override)
+			if metric.stat then
+				results[i] = { self:CalculatePowerStat(metric, output, base or original), 0 }
+			else
+				results[i] = { self:CalculateCombinedOffDefStat(output, base or original) }
+			end
+			if GetTime() - start >= 8 then
+				if progress then progress(i / #jobs) else coroutine.yield() end
+				start = GetTime()
+			end
+		end
+		return results
+	end
+end
+
+local function batchAdditions(run, remove, base, spec)
+	if not run then return end
+	return function(trials, report)
+		local jobs = { }
+		for i, nodes in ipairs(trials) do
+			if spec then
+				-- The class-start search uses a temporary spec. Local fallback
+				-- calculations need the original nodes, just like serial scoring.
+				local add = { }
+				for node in pairs(nodes) do add[spec.nodes[node.id]] = true end
+				nodes = add
+			end
+			jobs[i] = { override = { addNodes = nodes, removeNodes = remove } }
+		end
+		return run(jobs, report, base)
+	end
+end
+
 -- With All, allocating part of the winning tree shouldn't change which plans
 -- reach the shortlist. Reproduce the class-start search on a separate spec.
 -- Never change the live tree, even while the coroutine is suspended.
@@ -861,7 +924,8 @@ function CalcsTabClass:BestFromClassStart(budget, calcFunc, score, checkpoint, e
 	checkpoint(0)
 	fresh:SelectClass(spec.curClassId)
 	local base = calcFunc({ removeNodes = remove })
-	local function evaluate(nodes)
+	local function evaluate(nodes, raw)
+		if raw then return raw[1], raw[2] end
 		local add = { }
 		for node in pairs(nodes) do
 			add[spec.nodes[node.id]] = true
@@ -876,6 +940,19 @@ function CalcsTabClass:BestFromClassStart(budget, calcFunc, score, checkpoint, e
 			t_insert(candidates, node)
 		end
 	end
+	local batch = batchAdditions(self:PassiveBatch(), remove, base, spec)
+	if batch then
+		local keys, trials, seen = { }, { }, { }
+		for _, node in ipairs(candidates) do
+			local key = powerCacheKey(self.mainEnv, node)
+			if not seen[key] then
+				keys[#keys + 1], seen[key] = key, true
+				trials[#trials + 1] = { [spec.nodes[node.id]] = true }
+			end
+		end
+		local scores = batch(trials, function(p) checkpoint(share * 0.20 * p) end)
+		for i, key in ipairs(keys) do cache[key] = { singleStat = scores[i][1], defence = scores[i][2] } end
+	end
 	for i, node in ipairs(candidates) do
 		local key = powerCacheKey(self.mainEnv, node)
 		if not cache[key] then
@@ -887,7 +964,7 @@ function CalcsTabClass:BestFromClassStart(budget, calcFunc, score, checkpoint, e
 	end
 	local plan = findBestPassives(fresh, granted, budget + spent, evaluate, function(progress)
 		checkpoint(share * (0.20 + 0.80 * progress))
-	end, nil, nil, excluded)
+	end, nil, nil, excluded, nil, batch)
 	-- A different branch is already committed. Let the normal search respect it.
 	for node in pairs(remove) do
 		if not plan[fresh.nodes[node.id]] then
@@ -923,8 +1000,13 @@ function CalcsTabClass:BuildBestPassives(best)
 		end
 		return count
 	end
-	local function evaluate(nodes)
-		local primary, defence, reinforcement = score(calcFunc({ addNodes = nodes }), calcBase)
+	local function evaluate(nodes, raw)
+		local primary, defence, reinforcement
+		if raw then
+			primary, defence, reinforcement = raw[1], raw[2], raw[3]
+		else
+			primary, defence, reinforcement = score(calcFunc({ addNodes = nodes }), calcBase)
+		end
 		if reinforcement then
 			local included = best.required and coverage(nodes) or 0
 			if not tied or included > tied.included or included == tied.included and (primary > tied.primary or primary == tied.primary and
@@ -963,7 +1045,8 @@ function CalcsTabClass:BuildBestPassives(best)
 	local function report(progress)
 		checkpoint(share and share + (1 - share) * progress or progress)
 	end
-	best.nodes, best.count = findBestPassives(self.build.spec, self.mainEnv.grantedPassives, budget, evaluate, report, best.previous, reference, best.excluded, required)
+	local batch = budget >= 8 and batchAdditions(self:PassiveBatch())
+	best.nodes, best.count = findBestPassives(self.build.spec, self.mainEnv.grantedPassives, budget, evaluate, report, best.previous, reference, best.excluded, required, batch)
 	if tied and best.count == budget and (not best.required or tied.included == coverage(best.nodes)) then
 		local primary, defence, reinforcement = score(calcFunc({ addNodes = best.nodes }), calcBase)
 		if primary == tied.primary and defence == tied.defence and reinforcement < tied.reinforcement then

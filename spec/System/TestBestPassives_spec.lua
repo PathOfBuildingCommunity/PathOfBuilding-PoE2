@@ -185,6 +185,39 @@ describe("Show Best", function()
 		assert.are.equal(key(expected), key(tab.best.nodes))
 	end)
 
+	it("visits prefetched candidates in serial order even when scores arrive backwards", function()
+		for i = 1, 80 do add(root, i % 4, i % 2) end
+		local function key(nodes)
+			local ids = { }
+			for node in pairs(nodes) do table.insert(ids, node.id) end
+			table.sort(ids)
+			return table.concat(ids, ",")
+		end
+		local visits, nextVisit, hits = { }, 1, 0
+		local expected = solve(4, function(nodes)
+			visits[#visits + 1] = key(nodes)
+			return sum(nodes)
+		end)
+		local function batch(trials)
+			local results = { }
+			for i = #trials, 1, -1 do results[i] = { sum(trials[i]) } end
+			return results
+		end
+		local actual = findBestPassives(spec, { }, 4, function(nodes, raw)
+			assert.are.equal(visits[nextVisit], key(nodes))
+			nextVisit = nextVisit + 1
+			if raw then
+				hits = hits + 1
+				assert.same({ sum(nodes) }, raw)
+				return unpack(raw)
+			end
+			return sum(nodes)
+		end, function() end, nil, nil, nil, nil, batch)
+		assert.is_true(hits > 0)
+		assert.are.equal(#visits + 1, nextVisit)
+		assert.are.equal(key(expected), key(actual))
+	end)
+
 	it("pays for three shared travel nodes once and takes both notables", function()
 		local tempting = add(add(root), 14)
 		local first = add(root)

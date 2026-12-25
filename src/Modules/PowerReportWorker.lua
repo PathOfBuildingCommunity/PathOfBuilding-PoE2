@@ -6,6 +6,11 @@ local Report = { }
 Report.__index = Report
 local live = { }
 local nextId, generation = 0, 0
+local lastOptimizerUse
+
+function Report:IsCurrent()
+	return not self.stopped and self.generation == generation
+end
 
 local function stop(worker, message)
 	worker.stopped = true
@@ -17,6 +22,11 @@ end
 -- A synchronous host call copies a string into the helper's private Lua state.
 -- An empty inbox differs from a retired worker, which must leave its loop.
 function PowerReportWorkerRequest(id)
+	-- An optimizer can leave a private build on every core. Keep the pool
+	-- warm for edits to a preview, then release it after a minute of inactivity.
+	if lastOptimizerUse and GetTime() - lastOptimizerUse > 60000 then
+		Pool.Shutdown()
+	end
 	local worker = live[id]
 	if not worker or worker.stopped then
 		return "stop"
@@ -80,7 +90,7 @@ function PowerReportWorkerMessage(id, reportId, seq, payload)
 	end
 	worker.pending = nil
 	local state = pending.state
-	if state.report.stopped then
+	if not state.report:IsCurrent() then
 		return
 	end
 	if payload == "failed" then
@@ -135,8 +145,7 @@ end
 function Pool.Warm(count)
 	local slots = count
 	for _, worker in pairs(live) do
-		running(worker)
-		if live[worker.id] then
+		if running(worker) then
 			slots = slots - 1
 		end
 	end
@@ -180,6 +189,8 @@ function Pool.Ready()
 end
 
 function Pool.Shutdown()
+	lastOptimizerUse = nil
+	generation = generation + 1
 	for _, worker in pairs(live) do
 		stop(worker)
 		running(worker)
@@ -189,7 +200,7 @@ end
 
 local function available(state)
 	local worker = state.worker
-	if state.failed or state.report.stopped or not running(worker) then
+	if state.failed or not state.report:IsCurrent() or not running(worker) then
 		state.failed = true
 		return false
 	end
@@ -209,11 +220,12 @@ local function available(state)
 	return state.ready and not worker.pending
 end
 
-function Pool.Start(count, snapshot, stat, baseline)
+function Pool.Start(count, snapshot, stat, baseline, optimizerMetric)
 	generation = generation + 1
+	lastOptimizerUse = optimizerMetric and GetTime()
 	local report = setmetatable({
 		workers = { }, generation = generation, snapshot = snapshot, stat = stat, baseline = tostring(baseline),
-		started = GetTime(), backgroundOnly = count >= 3,
+		started = GetTime(), backgroundOnly = count >= 3 and not optimizerMetric, optimizerMetric = optimizerMetric,
 	}, Report)
 	for _, worker in pairs(live) do
 		if #report.workers < count and running(worker) then
@@ -264,10 +276,15 @@ end
 function Report:Evaluator(jobs, calculate, completed)
 	local phase = { scores = { }, completed = 0 }
 	local owners = { }
+	-- The optimizer submits many short batches. Keep working from the front
+	-- while helpers start up or load a new build, and retry rejected jobs locally.
+	local optimizerMetric = self.optimizerMetric
 	local localCount = completed or 0
 	local ordinal, first, last = localCount, localCount + 1, #jobs
 	local function dispatch()
 		local liveHelpers = false
+		if optimizerMetric and self:IsCurrent() then lastOptimizerUse = GetTime() end
+		local chunk = optimizerMetric and math.min(48, math.ceil((last - ordinal) / (#self.workers + 1)))
 		for _, state in ipairs(self.workers) do
 			local ready = available(state)
 			local hover = self.hover
@@ -293,8 +310,9 @@ function Report:Evaluator(jobs, calculate, completed)
 					start = first
 					first = first + size
 				elseif not self.backgroundOnly and last > ordinal then
-					-- With fewer workers the foreground still scores from the head.
-					size = math.min(limit, math.ceil((last - ordinal) / 4))
+					-- Divide short optimizer batches evenly among available cores.
+					-- The desktop takes jobs from the head while helpers take the tail.
+					size = chunk and math.min(chunk, last - ordinal) or math.min(limit, math.ceil((last - ordinal) / 4))
 					start = last - size + 1
 					last = start - 1
 				end
@@ -322,8 +340,18 @@ function Report:Evaluator(jobs, calculate, completed)
 			end
 			coroutine.yield()
 		end
-		if phase.scores[ordinal] then
+		if phase.scores[ordinal] and not (optimizerMetric and owners[ordinal].failed) then
 			local state = owners[ordinal]
+			-- A matching baseline alone doesn't prove the restored build reacts
+			-- to passive changes the same way. Check each helper's first result.
+			if optimizerMetric and state.used == 0 then
+				local sample = calculate(override)
+				if stats.encode(sample, optimizerMetric) ~= stats.encode(phase.scores[ordinal], optimizerMetric) then
+					state.failed = true
+					ConPrintf("Optimizer worker %d returned a mismatched score, using local calculations", state.worker.id)
+					return sample
+				end
+			end
 			state.used = state.used + 1
 			return phase.scores[ordinal]
 		end
