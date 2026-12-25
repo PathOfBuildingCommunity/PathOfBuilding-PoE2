@@ -1289,6 +1289,50 @@ describe("TestItemParse", function()
 		assert.are.equals(1, build.calcsTab.mainEnv.modDB:GetMultiplier("AffinityItemspeed"))
 	end)
 
+	it("counts Kalandra's Touch as the ring it reflects", function()
+		local speedRing = "Rarity: Rare\nName\nIron Ring\n{tags:speed}10% increased Cast Speed\n{tags:cold}+20% to Cold Resistance\nCorrupted"
+		local touch = "Rarity: Unique\nKalandra's Touch\nRing\nReflects opposite Ring\nMirrored"
+		local function equipRings(ring1, ring2)
+			newBuild()
+			for slotName, raw in pairs({ ["Ring 1"] = ring1, ["Ring 2"] = ring2 }) do
+				local item = new("Item"):Item(raw)
+				build.itemsTab:AddItem(item)
+				build.itemsTab.slots[slotName]:SetSelItemId(item.id)
+			end
+			build.buildFlag = true
+			runCallback("OnFrame")
+			return build.calcsTab.mainEnv.modDB
+		end
+
+		for _, rings in ipairs({ { speedRing, touch }, { touch, speedRing } }) do
+			local modDB = equipRings(rings[1], rings[2])
+			assert.are.equals(2, modDB:GetMultiplier("AffinityItemspeed"))
+			assert.are.equals(2, modDB:GetMultiplier("ColdResistModItem"))
+			assert.are.equals(2, modDB:GetMultiplier("CorruptedItem"))
+			assert.are.equals(0, modDB:GetMultiplier("NonCorruptedItem"))
+			-- Its rarity and mod source remain its own
+			assert.are.equals(1, modDB:GetMultiplier("UniqueItem"))
+			assert.are.equals(1, modDB:GetMultiplier("RareItem"))
+			local sources = { }
+			for _, row in ipairs(modDB:Tabulate("INC", { flags = ModFlag.Cast }, "Speed")) do
+				sources[row.mod.source] = row.value
+			end
+			local count = 0
+			for _, value in pairs(sources) do
+				assert.are.equals(10, value)
+				count = count + 1
+			end
+			assert.are.equals(2, count)
+		end
+
+		-- With nothing to reflect, it is just one uncorrupted item
+		local modDB = equipRings(touch, nil)
+		assert.are.equals(0, modDB:GetMultiplier("AffinityItemspeed"))
+		assert.are.equals(1, modDB:GetMultiplier("NonCorruptedItem"))
+		modDB = equipRings(touch, touch)
+		assert.are.equals(2, modDB:GetMultiplier("NonCorruptedItem"))
+	end)
+
 	it("multi-line rune mod", function()
 		-- Thruldana is Bow-only as well
 		local item = new("Item"):Item([[
