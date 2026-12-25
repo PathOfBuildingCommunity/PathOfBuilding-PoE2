@@ -932,6 +932,9 @@ Huge sets the radius to 11.
 	{ var = "buffDivinity", type = "check", label = "Do you have Divinity?", ifCond = "Divinity", tooltip = "This will enable the Divinity buff, which grants:\n\t50% more Elemental Damage\n\t20% less Elemental Damage taken", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:Divinity", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
+	{ var = "buffRedbladeFerocity", type = "check", label = "Do you have Redblade Ferocity?", ifCond = "RedbladeFerocity", tooltip = "This will enable the Redblade Ferocity buff, which causes your Shield Skills to always Critically Hit.", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:RedbladeFerocity", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
+	end },
 	{ var = "multiplierDefiance", type = "count", label = "Defiance:", ifMult = "Defiance", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:Defiance", "BASE", m_min(val, 10), "Config", { type = "Condition", var = "Combat" })
 	end },
