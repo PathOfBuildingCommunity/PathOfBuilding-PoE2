@@ -573,11 +573,17 @@ local function createPowerBuilder(self, builder)
 		if remaining < (ready == 0 and 5000 or 2500) then
 			return completed
 		end
+		local start = GetTime()
+		while pool.IsStopping() do
+			-- Keep the local calculator if a helper fails to exit.
+			if GetTime() - start > 15000 then return completed end
+			coroutine.yield()
+		end
 		self.preparingPowerReport = true
 		if ready < helpers then
 			coroutine.yield("warm")
 		end
-		local start = GetTime()
+		start = GetTime()
 		local snapshot = self.build:SaveDB("power report", function()
 			if GetTime() - start >= 4 then
 				coroutine.yield()
@@ -661,6 +667,10 @@ function CalcsTabClass:CancelPowerReportWorker()
 		self.powerReportWorker:Stop()
 		self.powerReportWorker = nil
 	end
+	-- Compare entries have their own CalcsTab and must not stop the live report.
+	if main.useLessRAM and main.powerReportPool and self == main.modes.BUILD.calcsTab then
+		main.powerReportPool.Shutdown()
+	end
 	if self.powerBuilder then
 		self.powerBuilder = nil
 		self.powerBuilderProgress = nil
@@ -711,9 +721,8 @@ function CalcsTabClass:BuildPower()
 			self.powerBuilder = nil
 			self.powerBuilderProgress = nil
 			local pathsPending = self.pathPowerQueue ~= nil and self.pathPowerWanted == true
-			if self.powerReportWorker and not pathsPending then
-				self.powerReportWorker:Stop()
-				self.powerReportWorker = nil
+			if not pathsPending then
+				self:CancelPowerReportWorker()
 			end
 			if self.build.powerBuilderCallback then
 				self.build.powerBuilderCallback(pathsPending)

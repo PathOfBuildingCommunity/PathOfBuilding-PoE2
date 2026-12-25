@@ -132,6 +132,17 @@ function PowerReportWorkerMessage(id, reportId, seq, payload)
 	phase.completed = phase.completed + pending.count
 end
 
+-- Shutdown is asynchronous. Let the old Lua states exit before allocating
+-- another pool, even when a cancelled report is restarted immediately.
+function Pool.IsStopping()
+	for _, worker in pairs(live) do
+		if worker.stopped and launch.subScripts[worker.subscript] then
+			return true
+		end
+	end
+	return false
+end
+
 function Pool.Warm(count)
 	local slots = count
 	for _, worker in pairs(live) do

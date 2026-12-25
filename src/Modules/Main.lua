@@ -95,6 +95,7 @@ function main:Init()
 	self.buildSortMode = "NAME"
 	self.connectionProtocol = 0
 	self.nodePowerTheme = "RED/BLUE"
+	self.useLessRAM = false
 	self.colorPositive = defaultColorCodes.POSITIVE
 	self.colorNegative = defaultColorCodes.NEGATIVE
 	self.colorHighlight = defaultColorCodes.HIGHLIGHT
@@ -147,10 +148,13 @@ function main:Init()
 		self:ChangeUserPath(self.userPath, ignoreBuild)
 	end
 	-- Only the desktop can launch helpers and deliver their results.
-	self.activePowerReportWorkers = (launch.headless or POB_POWER_REPORT_CALCULATOR) and 1
-		or LoadModule("Modules/PowerReportWorkerCount")
+	self.activePowerReportWorkers = 1
+	if not launch.headless and not POB_POWER_REPORT_CALCULATOR then
+		self.activePowerReportWorkers, self.preloadPowerReportWorkers = LoadModule("Modules/PowerReportWorkerCount")
+	end
 	if self.activePowerReportWorkers > 1 then
 		self.powerReportPool = LoadModule("Modules/PowerReportWorker")
+		self:UpdatePowerReportWorkers()
 	end
 
 	---@type ItemDBData
@@ -373,6 +377,25 @@ function main:CanExit()
 	end
 end
 
+function main:UpdatePowerReportWorkers()
+	if not self.powerReportPool then return end
+	self.pendingWorkerPreload = nil
+	if self.useLessRAM then
+		-- An active report will release the pool on completion or cancellation.
+		local tab = self.modes.BUILD.calcsTab
+		if not tab or not (tab.preparingPowerReport or tab.powerReportWorker) then
+			self.powerReportPool.Shutdown()
+		end
+	elseif self.preloadPowerReportWorkers then
+		-- A user can turn preloading back on before shutdown has finished.
+		if self.powerReportPool.IsStopping() then
+			self.pendingWorkerPreload = true
+		else
+			self.powerReportPool.Warm(self.activePowerReportWorkers - 1)
+		end
+	end
+end
+
 function main:Shutdown()
 	if self.powerReportPool then
 		self.powerReportPool.Shutdown()
@@ -382,6 +405,9 @@ function main:Shutdown()
 end
 
 function main:OnFrame()
+	if self.pendingWorkerPreload then
+		self:UpdatePowerReportWorkers()
+	end
 	self.screenW, self.screenH = GetVirtualScreenSize()
 
 	if self.screenH > self.screenW then
@@ -621,6 +647,7 @@ function main:LoadSettings(ignoreBuild)
 				if node.attrib.nodePowerTheme then
 					self.nodePowerTheme = node.attrib.nodePowerTheme
 				end
+				self.useLessRAM = node.attrib.useLessRAM == "true"
 				if node.attrib.colorPositive then
 					updateColorCode("POSITIVE", node.attrib.colorPositive)
 					self.colorPositive = node.attrib.colorPositive
@@ -818,6 +845,7 @@ function main:SaveSettings()
 		proxyURL = launch.proxyURL,
 		buildPath = (self.buildPath ~= self.defaultBuildPath and self.buildPath or nil),
 		nodePowerTheme = self.nodePowerTheme,
+		useLessRAM = tostring(self.useLessRAM),
 		colorPositive = self.colorPositive,
 		colorNegative = self.colorNegative,
 		colorHighlight = self.colorHighlight,
@@ -905,6 +933,7 @@ function main:OpenOptionsPopup(savedState)
 	-- NOTE: update both this and the `controls.cancel` section below, when adding new options
 	savedState = savedState or {
 		nodePowerTheme = self.nodePowerTheme,
+		pendingUseLessRAM = self.useLessRAM,
 		colorPositive = self.colorPositive,
 		colorNegative = self.colorNegative,
 		colorHighlight = self.colorHighlight,
@@ -932,7 +961,7 @@ function main:OpenOptionsPopup(savedState)
 	}
 
 	-- NOTE: Height needs to be adjusted if more menu options are added
-	local oneColumnHeightReq = 850 -- Min height required to not split menu into two columns
+	local oneColumnHeightReq = 880 + (launch.devMode and 26 or 0) -- One extra row for Dev AutoSave
 	local columnWidth = 600
 
 	local startingY = 20
@@ -1036,6 +1065,14 @@ function main:OpenOptionsPopup(savedState)
 	controls.nodePowerThemeLabel = new("LabelControl"):LabelControl({ "RIGHT", controls.nodePowerTheme, "LEFT" }, { defaultLabelSpacingPx, 0, 0, 16 }, "^7Node Power colours:")
 	controls.nodePowerTheme.tooltipText = "Changes the colour scheme used for the node power display on the passive tree."
 	controls.nodePowerTheme:SelByValue(self.nodePowerTheme, "theme")
+
+	nextRow()
+	controls.useLessRAM = new("CheckBoxControl"):CheckBoxControl({ "TOPLEFT", controls.sectionAnchor, "TOPLEFT" }, { currentX + defaultLabelPlacementX, currentY, 20 }, "^7Use less RAM:", function(state)
+		-- Keep the choice through UI scaling changes, but only apply it on Save.
+		savedState.pendingUseLessRAM = state
+	end)
+	controls.useLessRAM.state = savedState.pendingUseLessRAM
+	controls.useLessRAM.tooltipText = "Start workers only when needed for Show Node Power or Power Report.\nRelease them after each calculation. Large reports may take longer to start."
 
 	nextRow()
 	controls.colorPositive = new("EditControl"):EditControl({ "TOPLEFT", controls.sectionAnchor, "TOPLEFT" }, { currentX + defaultLabelPlacementX, currentY, 100, 18 }, tostring(self.colorPositive:gsub('^(^)', '0')), nil, nil, 8, function(buf)
@@ -1253,6 +1290,10 @@ function main:OpenOptionsPopup(savedState)
 			main:SetManifestBranch(self.betaTest and "beta" or "master")
 		end
 		SetDPIScaleOverridePercent(self.dpiScaleOverridePercent)
+		if self.useLessRAM ~= savedState.pendingUseLessRAM then
+			self.useLessRAM = savedState.pendingUseLessRAM
+			self:UpdatePowerReportWorkers()
+		end
 		main:ClosePopup()
 		main:SaveSettings()
 	end)
