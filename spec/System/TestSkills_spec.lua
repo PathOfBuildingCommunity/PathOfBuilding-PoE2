@@ -314,6 +314,183 @@ describe("TestSkills", function()
 	end)
 
 
+	it("uses the Squire's equipment and socketed skills independently of the player's", function()
+		build.characterLevelAutoMode = false
+		build.characterLevel = 85
+		local gear = build.itemsTab:NewItemSet(2, "Squire")
+		gear.weaponSet = 2
+		local mace = new("Item"):Item("Rarity: RARE\nTest\nWooden Club\nAdds 20 to 30 Physical Damage")
+		local shield = new("Item"):Item("Rarity: RARE\nTest\nSplintered Tower Shield")
+		build.itemsTab:AddItem(mace, true)
+		build.itemsTab:AddItem(shield, true)
+		gear["Weapon 1 Swap"].selItemId = mace.id
+		gear["Weapon 2 Swap"].selItemId = shield.id
+		build.skillsTab:PasteSocketGroup("skillId:SquireCompanionPlayer Summon Squire 19/0  1\nEarthquake 12/10  1\nShield Wall 9/0  1\nSniper's Mark 8/0  1\nHeavy Swing 1/0  1\nFireball 10/0  1\nMedved's Felling 1/0  1")
+		local group = build.skillsTab.socketGroupList[1]
+		group.gemList[1].skillMinionItemSet = gear.id
+		group.includeInFullDPS = true
+		runCallback("OnFrame")
+
+		local env = build.calcsTab.mainEnv
+		local squire = env.minion
+		assert.equals(1, #env.player.activeSkillList)
+		assert.equals(3, #squire.activeSkillList)
+		assert.equals(build.characterLevel - 1, squire.level)
+		assert.equals(3, env.player.modDB:GetMultiplier("SquireSkillsUsed"))
+		assert.equals(12, squire.mainSkill.activeEffect.level)
+		assert.equals(10, squire.mainSkill.activeEffect.quality)
+		assert.is_true(group.gemList[5].supportEffect.isSupporting[group.gemList[2]])
+		assert.is_true(group.gemList[7].supportEffect.isSupporting[group.gemList[2]])
+
+		-- Socketed skills gain levels from the Squire's items, and the player's modifiers only affect the Summon Squire gem
+		build.configTab.input.customMods = "+2 to Level of all Attack Skills\n+1 to Level of all Minion Skills"
+		build.configTab:BuildModList()
+		local levelMace = new("Item"):Item("Rarity: RARE\nTest\nWooden Club\nAdds 20 to 30 Physical Damage\n+3 to Level of all Melee Skills")
+		build.itemsTab:AddItem(levelMace, true)
+		gear["Weapon 1 Swap"].selItemId = levelMace.id
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.equals(15, build.calcsTab.mainEnv.minion.mainSkill.activeEffect.level)
+		assert.equals(15, group.gemList[2].displayEffect.level)
+		assert.equals(20, build.calcsTab.mainEnv.player.mainSkill.activeEffect.level)
+		build.configTab.input.customMods = nil
+		build.configTab:BuildModList()
+		gear["Weapon 1 Swap"].selItemId = mace.id
+		build.buildFlag = true
+		runCallback("OnFrame")
+		env = build.calcsTab.mainEnv
+		squire = env.minion
+		assert.equals(12, squire.mainSkill.activeEffect.level)
+		local selector = build.skillsTab.gemSlots[5].nameSpec
+		selector:UpdateSortCache()
+		assert.is_true(selector.sortCache.canSupport["Default:" .. group.gemList[5].gemId])
+		assert.is_true(squire.output.BlockChance > 0)
+		assert.is_nil(squire.activeSkillList[2].disableReason)
+		assert.is_true(squire.output.Dex > squire.output.Int)
+		local dps = env.player.output.FullDPS
+		assert.is_true(dps > 0)
+
+		-- Sorting reuses one environment, which also has to work for minions with their own items
+		selector:BuildList("")
+		selector:DPSBuilder()
+		assert.is_truthy(next(selector.sortCache.dps))
+
+		-- Item tooltips preview the Squire's item set without equipping anything
+		local tooltip = new("Tooltip"):Tooltip()
+		local better = new("Item"):Item("Rarity: RARE\nBetter\nWooden Club\nAdds 200 to 300 Physical Damage")
+		build.itemsTab:AddItemTooltip(tooltip, better)
+		local text = { }
+		for _, line in ipairs(tooltip.lines) do
+			table.insert(text, line.text or "")
+		end
+		text = StripEscapes(table.concat(text, "\n"))
+		local _, minionStats = text:find("Equipping this item in Squire's Weapon 1 will give you:.-Minion:\n")
+		assert.is_truthy(minionStats)
+		assert.is_truthy(text:find("^%+", minionStats + 1))
+		assert.equals(mace.id, gear["Weapon 1 Swap"].selItemId)
+
+		gear["Weapon 2 Swap"].selItemId = 0
+		build.configTab.input.squireSkillsUsed = 1
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.is_truthy(build.calcsTab.mainEnv.minion.activeSkillList[2].disableReason)
+		assert.is_true(build.calcsTab.mainEnv.minion.output.AverageDamage < squire.output.AverageDamage)
+
+		build.skillsTab:PasteSocketGroup("Spark 10/0  1")
+		build.mainSocketGroup = 2
+		runCallback("OnFrame")
+		assert.is_nil(build.calcsTab.mainEnv.minion)
+		assert.is_true(build.calcsTab.mainEnv.enemy.modDB.conditions.Marked)
+		local mark = build.calcsTab.mainEnv.enemyDB:Sum("BASE", nil, "SelfCritMultiplier")
+		assert.is_true(mark > 0)
+		build.configTab.input.enemyIsBoss = "None"
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.equals(mark, build.calcsTab.mainEnv.enemyDB:Sum("BASE", nil, "SelfCritMultiplier"))
+		group.gemList[1].enabled = false
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.equals(1, #build.calcsTab.mainEnv.player.activeSkillList)
+		assert.is_falsy(build.calcsTab.mainEnv.enemy.modDB.conditions.Marked)
+	end)
+
+	it("only gives Squire secondary skills from eligible active gems", function()
+		build.skillsTab:PasteSocketGroup("skillId:SquireCompanionPlayer Summon Squire 19/0  1\nShockwave Totem 12/0  1\nLiving Lightning I 1/0  1\nShadow Assault 12/0  1")
+		local group = build.skillsTab.socketGroupList[1]
+		group.includeInFullDPS = true
+		build.calcsTab:BuildOutput()
+		local skills = build.calcsTab.mainEnv.minion.activeSkillList
+		assert.equals(2, #skills)
+		assert.equals("Shadow Assault", skills[1].activeEffect.grantedEffect.name)
+		assert.equals("Shade Dash", skills[2].activeEffect.grantedEffect.name)
+
+		group.gemList[4].enabled = false
+		build.calcsTab:BuildOutput()
+		assert.equals(0, build.calcsTab.mainOutput.FullDPS)
+	end)
+
+	it("uses Hollow Palm for the Keeper's quarterstaff skills and scales damage per distinct skill", function()
+		build.skillsTab:PasteSocketGroup("skillId:ChayulaClonePlayer Keeper of the Flame 19/0  1\nIce Strike 12/0  1\nFalling Thunder 12/0  1\nEarthquake 12/0  1\nHeavy Swing 1/0  1\nIce Strike 10/0  1")
+		local group = build.skillsTab.socketGroupList[1]
+		group.includeInFullDPS = true
+		runCallback("OnFrame")
+		local env = build.calcsTab.mainEnv
+		local keeper = env.minion
+		assert.equals(1, #env.player.activeSkillList)
+		assert.equals(3, #keeper.activeSkillList)
+		assert.is_falsy(env.player.modDB.conditions.HollowPalm)
+		assert.is_true(keeper.modDB.conditions.HollowPalm)
+		assert.is_true(keeper.mainSkill.skillModList:Sum("BASE", { flags = ModFlag.Attack }, "PhysicalMin") > 0)
+		assert.equals(0, keeper.output.ManaCost)
+		local dps = env.player.output.FullDPS
+		assert.is_true(dps > 0)
+
+		group.gemList[6].enabled = false
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.equals(dps, build.calcsTab.mainOutput.FullDPS)
+		group.gemList[3].enabled = false
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.is_true(build.calcsTab.mainOutput.FullDPS < dps)
+	end)
+
+	it("routes spells to Demon Magus and shapeshift skills to Spirit Vessel", function()
+		for _, summon in ipairs({
+			{ skill = "DemonMagusPlayer Summon Demon Magus", expected = "Spark" },
+			{ skill = "SpiritVesselPlayer Spirit Vessel", expected = "Furious Slam" },
+		}) do
+			newBuild()
+			build.skillsTab:PasteSocketGroup("skillId:" .. summon.skill .. " 19/0  1\nSpark 12/0  1\nFurious Slam 12/0  1\nZenith II 1/0  1")
+			runCallback("OnFrame")
+			local env = build.calcsTab.mainEnv
+			assert.equals(1, #env.player.activeSkillList)
+			assert.equals(1, #env.minion.activeSkillList)
+			assert.equals(summon.expected, env.minion.mainSkill.activeEffect.grantedEffect.name)
+			assert.is_true(env.minion.output.TotalDPS > 0)
+			if summon.expected == "Spark" then
+				local manaCost = env.player.output.ManaCost
+				assert.is_true(manaCost > 0)
+				assert.equals(env.minion.output.ManaPerSecondCost, env.player.output.ManaPerSecondCost)
+				assert.is_true(env.minion.mainSkill.skillTypes[SkillType.SupportedByDemonMagus])
+
+				local gems = build.skillsTab.socketGroupList[1].gemList
+				assert.is_falsy(gems[4].supportEffect.isSupporting[gems[2]])
+				gems[4].enabled = false
+				build.buildFlag = true
+				runCallback("OnFrame")
+				env = build.calcsTab.mainEnv
+				assert.equals(manaCost, env.player.output.ManaCost)
+			end
+			env.minion.mainSkill.activeEffect.srcInstance.enabled = false
+			build.buildFlag = true
+			runCallback("OnFrame")
+			assert.equals(0, build.calcsTab.mainEnv.minion.output.TotalDPS or 0)
+		end
+	end)
+
 	it("uses granted effect minion list when active skill minion list is missing", function()
 		local srcInstance = { statSet = { }, skillPart = { }, nameSpec = "Spectre: Test" }
 		local minionId = "RaisedSkeletonSniper"
@@ -2667,6 +2844,49 @@ describe("TestSkills", function()
 		assert.True(build.calcsTab.mainEnv.enemyDB:Flag(nil, "Condition:HasExposure"))
 	end)
 
+	it("Holyflame Link scales attack damage with the caster's Life and only protects linked minions", function()
+		build.skillsTab:PasteSocketGroup("Skeletal Sniper 15/0  1")
+		local helm = new("Item"):Item("Rarity: UNIQUE\nThe Hallowed Monarch\nLavish Crown\nGrants Skill: Level 20 Holyflame Link")
+		build.itemsTab:AddItem(helm)
+		build.itemsTab:EquipItemInSet(helm, build.itemsTab.activeItemSetId)
+		build.partyTab.enableExportBuffs = true
+		runCallback("OnFrame")
+
+		local attack = { flags = ModFlag.Attack }
+		local unlinked = build.calcsTab.mainEnv.minion.modDB
+		local baseFire = unlinked:Sum("BASE", attack, "FireMin")
+		local baseTaken = unlinked:More(nil, "DamageTaken")
+		build.configTab.input.linkedToMinion = true
+		build.configTab.input.customMods = "+1000 to maximum Life"
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+
+		local linked = build.calcsTab.mainEnv.minion.modDB
+		local addedFire = linked:Sum("BASE", attack, "FireMin") - baseFire
+		assert.is_true(addedFire > 0)
+		assert.are.equals(0, linked:Sum("BASE", { flags = ModFlag.Spell }, "FireMin"))
+		assert.is_true(linked:More(nil, "DamageTaken") < baseTaken)
+
+		local link = build.partyTab:exportBuffs("Link")
+		local stats = build.partyTab:exportBuffs("PlayerMods")
+		build.configTab.input.customMods = nil
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.is_true(build.calcsTab.mainEnv.minion.modDB:Sum("BASE", attack, "FireMin") < baseFire + addedFire)
+
+		newBuild()
+		local party = build.partyTab
+		party:ParseBuffs(party.actor.modDB, stats, "PartyMemberStats", party.actor.output)
+		party:ParseBuffs(party.actor.Link, link, "Link", party.controls.simpleLinks)
+		build.buildFlag = true
+		runCallback("OnFrame")
+		local player = build.calcsTab.mainEnv.player.modDB
+		assert.are.equals(addedFire, player:Sum("BASE", attack, "FireMin"))
+		assert.are.equals(1, player:More(nil, "DamageTaken"))
+	end)
+
 	describe("Banner auras", function()
 		local attackCfg = { flags = ModFlag.Attack }
 
@@ -2955,6 +3175,7 @@ describe("TestSkills", function()
 			New Item
 			Wrapped Quarterstaff
 			Quality: 0
+			Warcries have a minimum of 20 Power
 		]])
 		build.itemsTab:AddDisplayItem()
 		runCallback("OnFrame")
@@ -2967,6 +3188,15 @@ describe("TestSkills", function()
 		runCallback("OnFrame")
 
 		assert.are.equals(2.45, round(build.calcsTab.calcsOutput.InfernalEmpoweredCount, 2))
+
+		-- A Squire's Warcry Empowers its own attacks, without the player's Warcry modifiers
+		build.skillsTab:PasteSocketGroup("skillId:SquireCompanionPlayer Summon Squire 19/0  1\nIce Strike 12/0  1\nInfernal Cry 12/0  1")
+		build.mainSocketGroup = 3
+		build.buildFlag = true
+		runCallback("OnFrame")
+		local squire = build.calcsTab.mainEnv.minion
+		assert.are.equals(2, squire.output.InfernalEmpoweredCount)
+		assert.is_true(squire.mainSkill.skillModList:Sum("BASE", squire.mainSkill.skillCfg, "DamageGainAsFire") > 0)
 	end)
 
 	it("Test Combined Ancestral Boosts - Ancestral Empowerment and Fist of War", function()

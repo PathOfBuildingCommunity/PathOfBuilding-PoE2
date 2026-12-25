@@ -23700,7 +23700,13 @@ skills["WhirlingAssaultPlayer"] = {
 			label = "Whirling Assault",
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "skill_stat_descriptions",
+
+			-- This is sort of an approximation. This skill would probably need some sort of complex animation
+			-- simulation or something to calculate properly, but on average this seems to be how many times each
+			-- attack hits in-game
 			statMap = {
+				["base_skill_show_average_damage_instead_of_dps"] = {
+				},
 				["area_of_effect_+%_final_from_whirling_assault_level"] = {
 					mod("AreaOfEffect", "MORE", nil),
 				},
@@ -23709,6 +23715,9 @@ skills["WhirlingAssaultPlayer"] = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				melee = true, -- melee attack type or stat, and not a projectile
+			},
+			baseMods = {
+				skill("hitTimeMultiplier", 1 / 7),
 			},
 			constantStats = {
 				{ "attack_maximum_action_distance_+", 42 },
