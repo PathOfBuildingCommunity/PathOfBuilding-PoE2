@@ -56,7 +56,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Plant Limit@{0}"
+				text="Plant [Limit]@{0}"
 			}
 		},
 		stats={

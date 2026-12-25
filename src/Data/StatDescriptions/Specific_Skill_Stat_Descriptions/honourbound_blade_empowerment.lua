@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Become Honourbound on reaching maximum Valour"
+				text="Become Honourbound on reaching maximum [Valour]"
 			}
 		},
 		stats={
@@ -27,7 +27,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="While Honourbound, Strikes Consume {0} Valour to Trigger Waves of Justice"
+				text="While Honourbound, [Strike|Strikes] Consume {0} [Valour] to [Trigger] Waves of Justice"
 			}
 		},
 		stats={
@@ -43,7 +43,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Cannot gain Valour while Honourbound"
+				text="Cannot gain [Valour] while Honourbound"
 			}
 		},
 		stats={
@@ -59,7 +59,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Count as having maximum Valour while Honourbound"
+				text="Count as having maximum [Valour] while Honourbound"
 			}
 		},
 		stats={

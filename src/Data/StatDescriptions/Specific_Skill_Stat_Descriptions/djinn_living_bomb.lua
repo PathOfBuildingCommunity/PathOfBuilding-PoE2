@@ -51,7 +51,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} active Brands"
+				text="[Limit] {0} active Brands"
 			},
 			[2]={
 				limit={
@@ -60,7 +60,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} active Brands"
+				text="[Limit] {0} active Brands"
 			}
 		},
 		stats={

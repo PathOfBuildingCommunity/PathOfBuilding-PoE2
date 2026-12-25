@@ -55,7 +55,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d}% more Armour per stage"
+				text="{0:+d}% more [Armour|Armour] per stage"
 			},
 			[2]={
 				limit={
@@ -64,7 +64,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Armour per stage\nLose all stages when Hit by an Enemy to Trigger Arctic Force"
+				text="{0}% more [Armour|Armour] per stage\nLose all stages when [Hit] by an Enemy to [Trigger] Arctic Force"
 			},
 			[3]={
 				[1]={
@@ -77,7 +77,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Armour per stage\nLose all stages when Hit by an Enemy to Trigger Arctic Force"
+				text="{0}% less [Armour|Armour] per stage\nLose all stages when [Hit] by an Enemy to [Trigger] Arctic Force"
 			}
 		},
 		stats={

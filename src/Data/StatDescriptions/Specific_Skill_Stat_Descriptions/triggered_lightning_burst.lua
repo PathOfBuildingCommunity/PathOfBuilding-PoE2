@@ -44,7 +44,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Converts {0}% of Physical damage to Lightning damage"
+				text="[Conversion|Converts] {0}% of [Physical] damage to [Lightning] damage"
 			}
 		},
 		stats={

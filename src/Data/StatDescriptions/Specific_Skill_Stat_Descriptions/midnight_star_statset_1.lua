@@ -60,7 +60,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Ice Crystal duration is {0} second"
+				text="[IceCrystals|Ice Crystal] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -73,7 +73,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ice Crystal duration is {0} seconds"
+				text="[IceCrystals|Ice Crystal] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -93,7 +93,7 @@ return {
 						[2]=0
 					}
 				},
-				text="Ice Crystals have {0} maximum Life"
+				text="[IceCrystals|Ice Crystals] have {0} maximum Life"
 			},
 			[2]={
 				limit={
@@ -106,7 +106,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ice Crystal has {0} maximum Life"
+				text="[IceCrystals|Ice Crystal] has {0} maximum Life"
 			}
 		},
 		stats={
@@ -123,7 +123,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Ice Crystal"
+				text="[Limit] {0} [IceCrystals|Ice Crystal]"
 			},
 			[2]={
 				limit={
@@ -132,7 +132,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Ice Crystals"
+				text="[Limit] {0} [IceCrystals|Ice Crystals]"
 			}
 		},
 		stats={

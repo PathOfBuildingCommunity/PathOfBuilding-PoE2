@@ -117,7 +117,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Cannot Poison"
+				text="Cannot [Poison]"
 			}
 		},
 		stats={
@@ -133,7 +133,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Area of Effect per Poison consumed affecting the Enemy"
+				text="{0}% more Area of Effect per [Poison] consumed affecting the Enemy"
 			},
 			[2]={
 				[1]={
@@ -146,7 +146,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Area of Effect per Poison consumed affecting the Enemy"
+				text="{0}% less Area of Effect per [Poison] consumed affecting the Enemy"
 			}
 		},
 		stats={

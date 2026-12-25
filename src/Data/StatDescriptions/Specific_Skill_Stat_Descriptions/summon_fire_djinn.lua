@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ruzhan deals {0}% more damage for each damaging Skill you've used Recently"
+				text="Ruzhan deals {0}% more damage for each damaging Skill you've used [Recently]"
 			}
 		},
 		stats={
@@ -27,7 +27,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Attacks with Ruzhan's Zealotry when you use a\ndamaging Skill with a 4 second cooldown, inflicting\nenemies Struck with Exposure"
+				text="[Attack|Attacks] with Ruzhan's Zealotry when you use a\ndamaging Skill with a 4 second cooldown, inflicting\nenemies [Strike|Struck] with [Exposure]"
 			}
 		},
 		stats={

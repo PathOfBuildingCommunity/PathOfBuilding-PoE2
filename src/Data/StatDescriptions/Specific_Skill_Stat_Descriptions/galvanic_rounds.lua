@@ -47,7 +47,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Beam Chains to {0} enemy"
+				text="Beam [Chain|Chains] to {0} enemy"
 			},
 			[2]={
 				limit={
@@ -56,7 +56,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Beam Chains to {0} enemies"
+				text="Beam [Chain|Chains] to {0} enemies"
 			}
 		},
 		stats={

@@ -16,7 +16,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Causes Herald of Chayula to Explode on Decayed target"
+				text="Causes Herald of Chayula to Explode on [Decay|Decayed] target"
 			}
 		},
 		stats={
@@ -32,7 +32,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Explosions cause further explosions when Hitting Decayed targets, up to {0} times"
+				text="Explosions cause further explosions when [Hit|Hitting] [Decay|Decayed] targets, up to {0} times"
 			}
 		},
 		stats={

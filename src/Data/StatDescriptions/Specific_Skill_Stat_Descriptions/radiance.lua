@@ -15,7 +15,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ignites as though dealing {0} to {1} Fire damage"
+				text="[Ignite|Ignites] as though dealing {0} to {1} [Fire] damage"
 			}
 		},
 		stats={
@@ -72,7 +72,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Increases and Reductions to Light Radius also apply to Radiance Area of Effect"
+				text="Increases and Reductions to [LightRadius|Light Radius] also apply to Radiance Area of Effect"
 			}
 		},
 		stats={

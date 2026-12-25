@@ -20,7 +20,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Empower duration is {0} second"
+				text="[Empowered|Empower] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -33,7 +33,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Empower duration is {0} seconds"
+				text="[Empowered|Empower] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -95,7 +95,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Creates {1} afterimage, plus {0} additional afterimage per Frenzy Charge Consumed"
+				text="Creates {1} afterimage, plus {0} additional afterimage per [Charges|Frenzy Charge] Consumed"
 			},
 			[3]={
 				limit={
@@ -108,7 +108,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Creates {1} afterimage, plus {0} additional afterimages per Frenzy Charge Consumed"
+				text="Creates {1} afterimage, plus {0} additional afterimages per [Charges|Frenzy Charge] Consumed"
 			},
 			[4]={
 				limit={
@@ -134,7 +134,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Creates {1} afterimages, plus {0} additional afterimage per Frenzy Charge Consumed"
+				text="Creates {1} afterimages, plus {0} additional afterimage per [Charges|Frenzy Charge] Consumed"
 			},
 			[6]={
 				limit={
@@ -147,7 +147,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Creates {1} afterimages, plus {0} additional afterimages per Frenzy Charge Consumed"
+				text="Creates {1} afterimages, plus {0} additional afterimages per [Charges|Frenzy Charge] Consumed"
 			}
 		},
 		stats={

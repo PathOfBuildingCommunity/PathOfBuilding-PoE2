@@ -22,7 +22,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Ignite radius is {0} metre"
+				text="[Ignite] radius is {0} metre"
 			},
 			[2]={
 				[1]={
@@ -35,7 +35,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ignite radius is {0} metres"
+				text="[Ignite] radius is {0} metres"
 			}
 		},
 		stats={
@@ -55,7 +55,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ignites as though dealing {0} to {1} Fire damage"
+				text="[Ignite|Ignites] as though dealing {0} to {1} [Fire] damage"
 			}
 		},
 		stats={

@@ -27,7 +27,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Knocks back enemies in a {0} metre radius"
+				text="[Knockback|Knocks back] enemies in a {0} metre radius"
 			}
 		},
 		stats={
@@ -59,7 +59,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff duration is {0} second, plus {2} seconds per Rage spent"
+				text="[Buff] duration is {0} second, plus {2} seconds per [Rage] spent"
 			},
 			[2]={
 				[1]={
@@ -84,7 +84,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff duration is {0} seconds, plus {2} seconds per Rage spent"
+				text="[Buff] duration is {0} seconds, plus {2} seconds per [Rage] spent"
 			}
 		},
 		stats={
@@ -110,7 +110,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff grants {0:+d}% of damage Gained as Cold damage"
+				text="[Buff] grants {0:+d}% of damage [Gain|Gained] as [Cold] damage"
 			},
 			[2]={
 				limit={
@@ -119,7 +119,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff grants {0}% of damage Gained as Cold damage"
+				text="[Buff] grants {0}% of damage [Gain|Gained] as [Cold] damage"
 			}
 		},
 		stats={
@@ -135,7 +135,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff grants {0}% increased Attack speed"
+				text="[Buff] grants {0}% increased [Attack] speed"
 			}
 		},
 		stats={
@@ -151,7 +151,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff grants {0}% increased movement speed"
+				text="[Buff] grants {0}% increased movement speed"
 			}
 		},
 		stats={

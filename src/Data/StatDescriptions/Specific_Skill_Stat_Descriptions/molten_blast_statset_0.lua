@@ -43,7 +43,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="While Dual Wielding, fires twice as many Projectiles distributed between your weapons, with {0}% more attack speed"
+				text="While [DualWield|Dual Wielding], fires twice as many [Projectile|Projectiles] distributed between your weapons, with {0}% more attack speed"
 			},
 			[2]={
 				[1]={
@@ -56,7 +56,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="While Dual Wielding, fires twice as many Projectiles distributed between your weapons, with {0}% less attack speed"
+				text="While [DualWield|Dual Wielding], fires twice as many [Projectile|Projectiles] distributed between your weapons, with {0}% less attack speed"
 			}
 		},
 		stats={

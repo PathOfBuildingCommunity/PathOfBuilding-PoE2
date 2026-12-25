@@ -79,7 +79,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Inflicts Sundered Armour on hitting\nFully Armour Broken targets, causing {0}% additional\nincreased Physical damage taken"
+				text="Inflicts [SunderedArmour|Sundered Armour] on hitting\n[ArmourBreak|Fully Armour Broken] targets, causing {0}% additional\nincreased [Physical] damage taken"
 			}
 		},
 		stats={
@@ -99,7 +99,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Sundered Armour lasts until Fully Broken Armour is removed"
+				text="[SunderedArmour|Sundered Armour] lasts until [ArmourBreak|Fully Broken Armour] is removed"
 			}
 		},
 		stats={

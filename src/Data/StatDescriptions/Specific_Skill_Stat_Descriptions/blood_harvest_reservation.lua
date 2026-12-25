@@ -18,7 +18,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain Blood Tithe instead of recovering life from Leech"
+				text="Gain Blood Tithe instead of recovering life from [LifeLeech|Leech]"
 			}
 		},
 		stats={
@@ -34,7 +34,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Lose {0} Blood Tithe when able to gain Blood Harvest"
+				text="Lose {0} Blood Tithe when able to gain [BloodHarvest|Blood Harvest]"
 			}
 		},
 		stats={
@@ -54,7 +54,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Blood Harvest duration is {0} second"
+				text="[BloodHarvest|Blood Harvest] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -67,7 +67,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Blood Harvest duration is {0} seconds"
+				text="[BloodHarvest|Blood Harvest] duration is {0} seconds"
 			}
 		},
 		stats={

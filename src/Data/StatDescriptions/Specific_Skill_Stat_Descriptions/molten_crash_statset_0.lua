@@ -70,7 +70,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Consumes {1} Rage on Landing to create {0} additional Fissure"
+				text="[Consume|Consumes] {1} [Rage] on Landing to create {0} additional Fissure"
 			},
 			[2]={
 				limit={
@@ -83,7 +83,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Consumes {1} Rage on Landing to create {0} additional Fissure"
+				text="[Consume|Consumes] {1} [Rage] on Landing to create {0} additional Fissure"
 			}
 		},
 		stats={

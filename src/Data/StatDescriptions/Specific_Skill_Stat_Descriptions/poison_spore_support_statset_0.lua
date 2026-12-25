@@ -36,7 +36,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Stored Poison grants up to {1}% more explosion Damage"
+				text="Stored [Poison|Poison] grants up to {1}% more explosion Damage"
 			}
 		},
 		stats={

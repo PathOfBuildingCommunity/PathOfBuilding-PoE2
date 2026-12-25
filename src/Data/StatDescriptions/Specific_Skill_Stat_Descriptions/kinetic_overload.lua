@@ -51,7 +51,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hits inflict Light Stun"
+				text="[Hit|Hits] inflict [LightStun|Light Stun]"
 			}
 		},
 		stats={
@@ -67,7 +67,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Deals {0}% more Damage per 5% Heavy Stun buildup on you"
+				text="Deals {0}% more Damage per 5% [HeavyStunPlayer|Heavy Stun] buildup on you"
 			}
 		},
 		stats={

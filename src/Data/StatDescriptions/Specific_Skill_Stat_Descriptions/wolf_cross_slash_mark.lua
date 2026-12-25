@@ -20,7 +20,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Mark duration is {0} second"
+				text="[Mark] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -33,7 +33,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Mark duration is {0} seconds"
+				text="[Mark] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -60,7 +60,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Marked target takes {0}% increased damage for each of its enemies within 6 metres of it, up to {1}%"
+				text="[Mark|Marked] target takes {0}% increased damage for each of its enemies within 6 metres of it, up to {1}%"
 			}
 		},
 		stats={

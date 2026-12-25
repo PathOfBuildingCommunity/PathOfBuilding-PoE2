@@ -27,7 +27,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Squire has {0} to all Attributes"
+				text="Squire has {0} to all [Attributes|Attributes]"
 			}
 		},
 		stats={
@@ -43,7 +43,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Squire has {0:+d} to each Attribute per Socketed Gem which requires that Attribute, doubled for Single-Attribute Gems"
+				text="Squire has {0:+d} to each [Attributes|Attribute] per Socketed Gem which requires that [Attributes|Attribute], doubled for Single-[Attributes|Attribute] Gems"
 			}
 		},
 		stats={
@@ -59,7 +59,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Can only use Non-Talisman Melee Martial Weapons\nCan only use Melee Attacks, Warcries and Marks\nCannot use Skills granted by Equipment"
+				text="Can only use Non-Talisman [Melee] [MartialWeapon|Martial Weapons]\nCan only use [Melee] [Attack|Attacks], [Warcry|Warcries] and [Mark|Marks]\nCannot use Skills granted by [Equipment]"
 			}
 		},
 		stats={
@@ -136,7 +136,7 @@ return {
 						[2]=100
 					}
 				},
-				text="Increases and Reductions to Squire's maximum Life instead apply to Toughness"
+				text="Increases and Reductions to Squire's maximum Life instead apply to [Toughness]"
 			},
 			[2]={
 				limit={
@@ -145,7 +145,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Increases and Reductions to Squire's maximum Life instead apply to Toughness at {0}% of their value"
+				text="Increases and Reductions to Squire's maximum Life instead apply to [Toughness] at {0}% of their value"
 			}
 		},
 		stats={
@@ -161,7 +161,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Squire has +30% to all Elemental Resistances"
+				text="Squire has +30% to all Elemental [Resistances]"
 			}
 		},
 		stats={

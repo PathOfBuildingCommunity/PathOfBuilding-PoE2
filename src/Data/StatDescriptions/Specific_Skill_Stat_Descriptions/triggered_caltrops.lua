@@ -55,7 +55,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Caltrops land within a {0} metre radius of Projectile impact"
+				text="Caltrops land within a {0} metre radius of [Projectile] impact"
 			}
 		},
 		stats={
@@ -154,7 +154,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Deals {0}% of your Dexterity as Physical Damage on Hit"
+				text="Deals {0}% of your [Dexterity] as [Physical] Damage on [Hit]"
 			}
 		},
 		stats={

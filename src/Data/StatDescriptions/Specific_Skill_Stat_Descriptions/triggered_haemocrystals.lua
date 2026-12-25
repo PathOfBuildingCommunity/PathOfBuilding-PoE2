@@ -88,7 +88,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Haemocrystals are randomly created within {0} metre of the Consumed Bleeding"
+				text="Haemocrystals are randomly created within {0} metre of the [Consume|Consumed] [Bleeding]"
 			},
 			[2]={
 				[1]={
@@ -101,7 +101,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Haemocrystals are randomly created within {0} metres of the Consumed Bleeding"
+				text="Haemocrystals are randomly created within {0} metres of the [Consume|Consumed] [Bleeding]"
 			}
 		},
 		stats={
@@ -117,7 +117,7 @@ return {
 						[2]=100
 					}
 				},
-				text="Deals unscalable Physical Damage equal to the highest expected remaining Damage of Bleeding on target"
+				text="Deals unscalable [Physical] Damage equal to the highest expected remaining Damage of [Bleeding] on target"
 			},
 			[2]={
 				limit={
@@ -126,7 +126,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Deals unscalable Physical Damage equal to {0}% of the highest expected remaining Damage of Bleeding on target"
+				text="Deals unscalable [Physical] Damage equal to {0}% of the highest expected remaining Damage of [Bleeding] on target"
 			}
 		},
 		stats={

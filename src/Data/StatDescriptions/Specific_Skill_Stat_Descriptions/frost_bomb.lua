@@ -20,7 +20,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{2:+d}% maximum Elemental Exposure applied"
+				text="{2:+d}% maximum [ElementalDamage|Elemental] [Exposure] applied"
 			},
 			[2]={
 				limit={
@@ -37,7 +37,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Initially applies {0}% Elemental Exposure and {1}% Exposure per pulse, up to a maximum of {2}%"
+				text="Initially applies {0}% [ElementalDamage|Elemental] [Exposure] and {1}% [Exposure] per pulse, up to a maximum of {2}%"
 			}
 		},
 		stats={
@@ -95,7 +95,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Frost Bomb"
+				text="[Limit] {0} Frost Bomb"
 			}
 		},
 		stats={
@@ -115,7 +115,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Exposure duration is {0} second"
+				text="[Exposure] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -128,7 +128,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Exposure duration is {0} seconds"
+				text="[Exposure] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -177,7 +177,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Cannot apply Exposure to enemies of level higher than {0}"
+				text="Cannot apply [Exposure] to enemies of level higher than {0}"
 			}
 		},
 		stats={

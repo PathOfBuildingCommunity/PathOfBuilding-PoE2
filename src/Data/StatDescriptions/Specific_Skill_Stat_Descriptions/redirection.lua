@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Stun Threshold for Heavy Stuns while Channelling"
+				text="{0}% more [StunThreshold|Stun Threshold] for [HeavyStunPlayer|Heavy Stuns] while [Channelling]"
 			},
 			[2]={
 				[1]={
@@ -24,7 +24,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Stun Threshold for Heavy Stuns while Channelling"
+				text="{0}% less [StunThreshold|Stun Threshold] for [HeavyStunPlayer|Heavy Stuns] while [Channelling]"
 			}
 		},
 		stats={

@@ -11,7 +11,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Create a Runemark when you place a Banner"
+				text="Create a Runemark when you place a [Banner]"
 			},
 			[2]={
 				limit={
@@ -20,7 +20,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Create {0} Runemarks when you place a Banner"
+				text="Create {0} Runemarks when you place a [Banner]"
 			}
 		},
 		stats={
@@ -40,7 +40,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Placed Banners creates a Runemark every {0} seconds"
+				text="Placed [Banner|Banners] creates a Runemark every {0} seconds"
 			}
 		},
 		stats={

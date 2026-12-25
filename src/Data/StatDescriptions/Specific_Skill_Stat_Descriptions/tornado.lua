@@ -55,7 +55,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Deals {0} damage per second of each absorbed\nElemental Damage type"
+				text="Deals {0} damage per second of each absorbed\n[ElementalDamage|Elemental Damage] type"
 			}
 		},
 		stats={
@@ -136,7 +136,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Cold damage per second if Chilled Ground absorbed@{0}"
+				text="[Cold] damage per second if [ChilledGround|Chilled Ground] absorbed@{0}"
 			}
 		},
 		stats={
@@ -156,7 +156,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Fire damage per second if Ignited Ground absorbed@{0}"
+				text="[Fire] damage per second if [IgnitedGround|Ignited Ground] absorbed@{0}"
 			}
 		},
 		stats={
@@ -176,7 +176,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Lightning damage per second if Shocked Ground absorbed@{0}"
+				text="[Lightning] damage per second if [ShockedGround|Shocked Ground] absorbed@{0}"
 			}
 		},
 		stats={
@@ -193,7 +193,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="+{0} to Limit of Tornadoes"
+				text="+{0} to [Limit] of Tornadoes"
 			},
 			[2]={
 				limit={
@@ -202,7 +202,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Tornado"
+				text="[Limit] {0} Tornado"
 			},
 			[3]={
 				limit={
@@ -211,7 +211,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Tornadoes"
+				text="[Limit] {0} Tornadoes"
 			}
 		},
 		stats={
@@ -234,7 +234,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Tornado Limit@{0}"
+				text="Tornado [Limit]@{0}"
 			}
 		},
 		stats={

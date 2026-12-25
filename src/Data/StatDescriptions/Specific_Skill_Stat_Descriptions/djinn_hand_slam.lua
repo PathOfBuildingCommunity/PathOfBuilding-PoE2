@@ -64,7 +64,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Inflicts {0} additional Critical Weakness on Hit"
+				text="Inflicts {0} additional [CriticalWeakness|Critical Weakness] on [Hit]"
 			}
 		},
 		stats={
@@ -109,7 +109,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Damage with Hits for each stage"
+				text="{0}% more Damage with [Hit|Hits] for each stage"
 			},
 			[2]={
 				[1]={
@@ -122,7 +122,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Damage with Hits for each stage"
+				text="{0}% less Damage with [Hit|Hits] for each stage"
 			}
 		},
 		stats={

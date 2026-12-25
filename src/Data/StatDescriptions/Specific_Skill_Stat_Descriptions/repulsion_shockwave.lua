@@ -56,7 +56,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Stun buildup on Hit\nper Fragility on the target"
+				text="{0}% more [Stun] buildup on [Hit]\nper Fragility on the target"
 			},
 			[2]={
 				limit={
@@ -65,7 +65,7 @@ return {
 						[2]=1
 					}
 				},
-				text="{0}% less Stun buildup on Hit\nper Fragility on the target"
+				text="{0}% less [Stun] buildup on [Hit]\nper Fragility on the target"
 			}
 		},
 		stats={

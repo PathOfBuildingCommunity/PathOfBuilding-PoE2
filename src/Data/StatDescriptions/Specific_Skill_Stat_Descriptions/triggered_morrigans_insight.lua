@@ -15,7 +15,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Buff duration is {0} second"
+				text="[Buff] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -28,7 +28,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff duration is {0} seconds"
+				text="[Buff] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -44,7 +44,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Grants {0} Guard"
+				text="Grants {0} [Guard]"
 			}
 		},
 		stats={
@@ -64,7 +64,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Grants {0} to {1} Cold Thorns damage"
+				text="Grants {0} to {1} [Cold|Cold] [Thorns|Thorns] damage"
 			}
 		},
 		stats={

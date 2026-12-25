@@ -11,7 +11,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Chains {0} time"
+				text="[Chain|Chains] {0} time"
 			},
 			[2]={
 				limit={
@@ -20,7 +20,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Chains {0} times"
+				text="[Chain|Chains] {0} times"
 			}
 		},
 		stats={

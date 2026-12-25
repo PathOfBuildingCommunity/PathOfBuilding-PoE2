@@ -130,7 +130,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff grants {0}% more Spell damage per Stage"
+				text="[Buff] grants {0}% more [Spell] damage per Stage"
 			},
 			[2]={
 				[1]={
@@ -143,7 +143,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Buff grants {0}% less Spell damage per Stage"
+				text="[Buff] grants {0}% less [Spell] damage per Stage"
 			}
 		},
 		stats={
@@ -173,7 +173,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Sigil of Power"
+				text="[Limit] {0} Sigil of Power"
 			},
 			[2]={
 				limit={
@@ -182,7 +182,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Sigils of Power"
+				text="[Limit] {0} Sigils of Power"
 			}
 		},
 		stats={

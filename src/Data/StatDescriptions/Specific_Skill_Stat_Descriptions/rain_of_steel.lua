@@ -21,7 +21,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Fires {0} Projectiles which Trigger Buried Blade on impact"
+				text="Fires {0} [Projectile|Projectiles] which [Trigger] Buried Blade on impact"
 			},
 			[2]={
 				limit={
@@ -30,7 +30,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Fires {0} Projectiles which Trigger Buried Blade on impact"
+				text="Fires {0} [Projectile|Projectiles] which [Trigger] Buried Blade on impact"
 			}
 		},
 		stats={
@@ -46,7 +46,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} to Limit for Buried Blade Triggered this way"
+				text="{0:+d} to [Limit] for Buried Blade [Trigger|Triggered] this way"
 			}
 		},
 		stats={

@@ -70,7 +70,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Area of Effect per Merged fragment that generated the pulse"
+				text="{0}% less Area of Effect per [Merging|Merged] fragment that generated the pulse"
 			},
 			[2]={
 				limit={
@@ -79,7 +79,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Area of Effect per Merged fragment that generated the pulse"
+				text="{0}% more Area of Effect per [Merging|Merged] fragment that generated the pulse"
 			}
 		},
 		stats={

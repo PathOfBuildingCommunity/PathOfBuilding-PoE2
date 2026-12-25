@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Enemies in your Presence have {0}% more\nElemental Ailment Threshold"
+				text="Enemies in your [Presence] have {0}% more\n[AilmentThreshold|Elemental Ailment Threshold]"
 			},
 			[2]={
 				[1]={
@@ -24,7 +24,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Enemies in your Presence have {0}% less\nElemental Ailment Threshold"
+				text="Enemies in your [Presence] have {0}% less\n[AilmentThreshold|Elemental Ailment Threshold]"
 			}
 		},
 		stats={
@@ -47,7 +47,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Enemies in your Presence have {0}% more Stun Threshold"
+				text="Enemies in your [Presence] have {0}% more [StunThreshold|Stun Threshold]"
 			},
 			[2]={
 				[1]={
@@ -60,7 +60,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Enemies in your Presence have {0}% less Stun Threshold"
+				text="Enemies in your [Presence] have {0}% less [StunThreshold|Stun Threshold]"
 			}
 		},
 		stats={

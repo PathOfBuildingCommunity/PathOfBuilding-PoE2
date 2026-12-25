@@ -15,7 +15,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Aura grants {0} Life Regeneration per second"
+				text="[Aura] grants {0} Life Regeneration per second"
 			}
 		},
 		stats={
@@ -31,7 +31,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Aura grants {0}% of Damage taken Recouped as Life"
+				text="[Aura] grants {0}% of Damage taken [Recoup|Recouped] as Life"
 			}
 		},
 		stats={
@@ -47,7 +47,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Aura grants {0}% of Damage taken Recouped as Mana"
+				text="[Aura] grants {0}% of Damage taken [Recoup|Recouped] as Mana"
 			}
 		},
 		stats={
@@ -63,7 +63,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Aura grants {0}% increased speed of Recoup Effects"
+				text="[Aura] grants {0}% increased speed of [Recoup] Effects"
 			}
 		},
 		stats={

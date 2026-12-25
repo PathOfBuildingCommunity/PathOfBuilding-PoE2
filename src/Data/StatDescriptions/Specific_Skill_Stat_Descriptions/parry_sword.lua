@@ -15,7 +15,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Can Block Damage from enemies within {0} metre"
+				text="Can [Block] [Hit|Damage] from enemies within {0} metre"
 			},
 			[2]={
 				[1]={
@@ -28,7 +28,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Can Block Damage from enemies within {0} metres"
+				text="Can [Block] [Hit|Damage] from enemies within {0} metres"
 			}
 		},
 		stats={
@@ -48,7 +48,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Can Block Projectile Damage from enemies within {0} metre"
+				text="Can [Block] [Projectile] [Hit|Damage] from enemies within {0} metre"
 			},
 			[2]={
 				[1]={
@@ -61,7 +61,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Can Block Projectile Damage from enemies within {0} metres"
+				text="Can [Block] [Projectile] [Hit|Damage] from enemies within {0} metres"
 			}
 		},
 		stats={
@@ -95,7 +95,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0} to {1} Added Physical Damage per 5 Evasion Rating on Shield"
+				text="{0} to {1} Added [Physical] Damage per 5 [Evasion|Evasion Rating] on [Shield]"
 			}
 		},
 		stats={

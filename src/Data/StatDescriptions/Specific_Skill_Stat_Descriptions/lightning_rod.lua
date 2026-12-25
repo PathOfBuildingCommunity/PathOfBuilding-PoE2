@@ -132,7 +132,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Arrow disappears after being Chained to once"
+				text="Arrow disappears after being [Chain|Chained] to once"
 			},
 			[2]={
 				limit={
@@ -141,7 +141,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Arrow disappears after being Chained to {0} times"
+				text="Arrow disappears after being [Chain|Chained] to {0} times"
 			}
 		},
 		stats={

@@ -37,7 +37,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Slam radius is {0} metre"
+				text="[Slam] radius is {0} metre"
 			},
 			[2]={
 				[1]={
@@ -50,7 +50,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Slam radius is {0} metres"
+				text="[Slam] radius is {0} metres"
 			}
 		},
 		stats={
@@ -66,7 +66,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Converts {0}% of Physical damage to Fire damage"
+				text="[Conversion|Converts] {0}% of [Physical] damage to [Fire] damage"
 			}
 		},
 		stats={

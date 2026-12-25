@@ -48,7 +48,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Each attached Viper Slows enemy by {0}%"
+				text="Each attached Viper [Slow|Slows] enemy by {0}%"
 			}
 		},
 		stats={

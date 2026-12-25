@@ -60,7 +60,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain {0} Rage per enemy Power in range"
+				text="Gain {0} [Rage] per enemy [Power] in range"
 			}
 		},
 		stats={
@@ -76,7 +76,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Empowered Attacks Break {0} Armour on Hit"
+				text="[Empowered] [Attack|Attacks] [ArmourBreak|Break] {0} [Armour] on [Hit]"
 			}
 		},
 		stats={
@@ -92,7 +92,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Empowered Attacks Break {0} Armour on Hit"
+				text="[Empowered] [Attack|Attacks] [ArmourBreak|Break] {0} [Armour] on [Hit]"
 			}
 		},
 		stats={

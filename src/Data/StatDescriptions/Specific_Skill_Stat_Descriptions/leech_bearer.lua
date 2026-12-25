@@ -37,7 +37,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Stores {0}% of Life recovered from Leech as blood"
+				text="Stores {0}% of Life recovered from [LifeLeech|Leech] as blood"
 			}
 		},
 		stats={
@@ -53,7 +53,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Maximum {0} blood stored\nBlood Expulsion deals unscalable Physical damage per second equal to the stored blood"
+				text="Maximum {0} blood stored\nBlood Expulsion deals unscalable [Physical] damage per second equal to the stored blood"
 			}
 		},
 		stats={

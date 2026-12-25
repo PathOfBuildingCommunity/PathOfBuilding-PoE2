@@ -42,7 +42,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Creates a bolt of lightning when you Hit with Unarmed Melee damage, no more than {0} time every {1} seconds"
+				text="Creates a bolt of lightning when you [Hit] with [UnarmedDamage|Unarmed] [Melee] damage, no more than {0} time every {1} seconds"
 			},
 			[3]={
 				[1]={
@@ -59,7 +59,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Creates a bolt of lightning when you Hit with Unarmed Melee damage, no more than {0} times every {1} seconds"
+				text="Creates a bolt of lightning when you [Hit] with [UnarmedDamage|Unarmed] [Melee] damage, no more than {0} times every {1} seconds"
 			}
 		},
 		stats={
@@ -116,7 +116,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% of Bolt Physical Damage\nConverted to Lightning Damage"
+				text="{0}% of Bolt [Physical] Damage\n[Conversion|Converted] to [Lightning] Damage"
 			}
 		},
 		stats={

@@ -15,7 +15,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Deals Fire Damage equal to {0}% of the Minion maximum Life"
+				text="Deals [Fire|Fire] Damage equal to {0}% of the [Minion|Minion] maximum Life"
 			}
 		},
 		stats={
@@ -75,7 +75,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Explodes after {0} second or when Chosen Minion reaches the target"
+				text="Explodes after {0} second or when Chosen [Minion|Minion] reaches the target"
 			},
 			[2]={
 				[1]={
@@ -88,7 +88,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Explodes after {0} seconds or when Chosen Minion reaches the target"
+				text="Explodes after {0} seconds or when Chosen [Minion|Minion] reaches the target"
 			}
 		},
 		stats={
@@ -108,7 +108,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Chosen Minion takes {0}% less Damage"
+				text="Chosen [Minion|Minion] takes {0}% less Damage"
 			}
 		},
 		stats={
@@ -124,7 +124,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Chosen Minion has {0}% increased Movement Speed"
+				text="Chosen [Minion|Minion] has {0}% increased Movement Speed"
 			}
 		},
 		stats={

@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Triggers Socketed Warcry instead of Ferocious Roar's effects"
+				text="[Trigger|Triggers] Socketed [Warcry] instead of Ferocious Roar's effects"
 			}
 		},
 		stats={
@@ -85,7 +85,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Banner Auras also apply socketed Curse Skills to enemies"
+				text="[Banner] [Aura|Auras] also apply socketed [Curse] Skills to enemies"
 			}
 		},
 		stats={
@@ -101,7 +101,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Curses have {0}% more Magnitudes"
+				text="Supported [Curse|Curses] have {0}% more [BuffMagnitude|Magnitudes]"
 			},
 			[2]={
 				[1]={
@@ -114,7 +114,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Curses have {0}% less Magnitudes"
+				text="Supported [Curse|Curses] have {0}% less [BuffMagnitude|Magnitudes]"
 			}
 		},
 		stats={
@@ -159,7 +159,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Socketed Attack Skills have {0}% more Attack Speed"
+				text="Socketed [Attack] Skills have {0}% more [Attack] Speed"
 			},
 			[2]={
 				[1]={
@@ -172,7 +172,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Socketed Attack Skills have {0}% less Attack Speed"
+				text="Socketed [Attack] Skills have {0}% less [Attack] Speed"
 			}
 		},
 		stats={
@@ -188,7 +188,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Socketed Attack Skills cannot be used with Melee Weapons"
+				text="Socketed [Attack] Skills cannot be used with [Melee] Weapons"
 			}
 		},
 		stats={
@@ -204,7 +204,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Socketed Skills have {0}% increased Cast Speed per Summoned Totem"
+				text="Socketed Skills have {0}% increased Cast Speed per Summoned [Totem|Totem]"
 			},
 			[2]={
 				[1]={
@@ -217,7 +217,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Socketed Skills have {0}% reduced Cast Speed per Summoned Totem"
+				text="Socketed Skills have {0}% reduced Cast Speed per Summoned [Totem|Totem]"
 			}
 		},
 		stats={
@@ -275,7 +275,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Socketed Skills have {0}% increased Cooldown Recovery Rate"
+				text="Socketed Skills have {0}% increased [CooldownRecovery|Cooldown Recovery Rate]"
 			},
 			[2]={
 				[1]={
@@ -288,7 +288,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Socketed Skills have {0}% reduced Cooldown Recovery Rate"
+				text="Socketed Skills have {0}% reduced [CooldownRecovery|Cooldown Recovery Rate]"
 			}
 		},
 		stats={
@@ -305,7 +305,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d}% increased duration of socketed Curses"
+				text="{0:+d}% increased duration of socketed [Curse|Curses]"
 			},
 			[2]={
 				limit={
@@ -314,7 +314,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased duration of socketed Curses"
+				text="{0}% increased duration of socketed [Curse|Curses]"
 			},
 			[3]={
 				[1]={
@@ -327,7 +327,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced duration of socketed Curses"
+				text="{0}% reduced duration of socketed [Curse|Curses]"
 			}
 		},
 		stats={
@@ -372,7 +372,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Socketed Skills have {0}% increased Cost Efficiency"
+				text="Socketed Skills have {0}% increased Cost [Efficiency]"
 			},
 			[2]={
 				[1]={
@@ -385,7 +385,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Socketed Skills have {0}% reduced Cost Efficiency"
+				text="Socketed Skills have {0}% reduced Cost [Efficiency]"
 			}
 		},
 		stats={
@@ -401,7 +401,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Socketed Skills Gain {0}% of Life and Mana Cost as Extra Runic Ward Cost"
+				text="Socketed Skills [StatGain|Gain] {0}% of Life and Mana Cost as [StatGain|Extra] [Ward|Runic Ward] Cost"
 			}
 		},
 		stats={
@@ -417,7 +417,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Socketed Skills cannot consume Charges"
+				text="Socketed Skills cannot consume [Charges]"
 			}
 		},
 		stats={
@@ -434,7 +434,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Curses have {0}% increased Magnitudes"
+				text="Supported [Curse|Curses] have {0}% increased [BuffMagnitude|Magnitudes]"
 			},
 			[2]={
 				limit={
@@ -443,7 +443,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Curses have {0}% increased Magnitudes"
+				text="Supported [Curse|Curses] have {0}% increased [BuffMagnitude|Magnitudes]"
 			},
 			[3]={
 				[1]={
@@ -456,7 +456,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Curses have {0}% reduced Magnitudes"
+				text="Supported [Curse|Curses] have {0}% reduced [BuffMagnitude|Magnitudes]"
 			}
 		},
 		stats={
@@ -501,7 +501,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Socketed Banner Skills have {0}% more Aura Magnitudes"
+				text="Socketed [Banner] Skills have {0}% more Aura [BuffMagnitude|Magnitudes]"
 			},
 			[2]={
 				[1]={
@@ -514,7 +514,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Socketed Banner Skills have {0}% less Aura Magnitudes"
+				text="Socketed [Banner] Skills have {0}% less Aura [BuffMagnitude|Magnitudes]"
 			}
 		},
 		stats={
@@ -530,7 +530,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Socketed Banner Skills have {0}% more Area of Effect"
+				text="Socketed [Banner] Skills have {0}% more Area of Effect"
 			},
 			[2]={
 				[1]={
@@ -543,7 +543,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Socketed Banner Skills have {0}% less Area of Effect"
+				text="Socketed [Banner] Skills have {0}% less Area of Effect"
 			}
 		},
 		stats={
@@ -567,7 +567,7 @@ return {
 						[2]=0
 					}
 				},
-				text="Has 10 maximum Energy per {0} seconds of base cast time of Socketed Spells"
+				text="Has 10 maximum Energy per {0} seconds of base cast time of Socketed [Spell|Spells]"
 			},
 			[2]={
 				[1]={
@@ -584,7 +584,7 @@ return {
 						[2]=0
 					}
 				},
-				text="Socketed Spells consume 10 Energy per {0} seconds of base cast time when Triggered"
+				text="Socketed [Spell|Spells] consume 10 Energy per {0} seconds of base cast time when Triggered"
 			}
 		},
 		stats={
@@ -601,7 +601,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Socketed Skills have {0}% more Attack speed"
+				text="Socketed Skills have {0}% more [Attack] speed"
 			},
 			[2]={
 				[1]={
@@ -614,7 +614,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Socketed Skills have {0}% less Attack speed"
+				text="Socketed Skills have {0}% less [Attack] speed"
 			}
 		},
 		stats={
@@ -660,7 +660,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d}% increased Effect of Socketed Marks"
+				text="{0:+d}% increased Effect of Socketed [Mark|Marks]"
 			},
 			[2]={
 				limit={
@@ -669,7 +669,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Effect of Socketed Marks"
+				text="{0}% increased Effect of Socketed [Mark|Marks]"
 			},
 			[3]={
 				[1]={
@@ -682,7 +682,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Effect of Socketed Marks"
+				text="{0}% reduced Effect of Socketed [Mark|Marks]"
 			}
 		},
 		stats={
@@ -780,7 +780,7 @@ return {
 						[2]=0
 					}
 				},
-				text="Consumes 10 Energy per {0} seconds of Base Skill Attack Time of Socketed Attacks to create a visage which uses that Attack"
+				text="Consumes 10 Energy per {0} seconds of [BaseSkillAttackTime|Base Skill Attack Time] of Socketed [Attack|Attacks] to create a visage which uses that [Attack]"
 			},
 			[2]={
 				[1]={
@@ -797,7 +797,7 @@ return {
 						[2]=0
 					}
 				},
-				text="DNT-UNUSED Consumes 10 Energy per {0} seconds of Base Skill Attack Time of Socketed Attacks to create a Shade which performs that Attack"
+				text="[DNT-UNUSED] Consumes 10 Energy per {0} seconds of [BaseSkillAttackTime|Base Skill Attack Time] of Socketed [Attack|Attacks] to create a [Shade] which performs that [Attack]"
 			}
 		},
 		stats={
@@ -814,7 +814,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Socketed Curses have {0}% increased Magnitudes"
+				text="Socketed [Curse|Curses] have {0}% increased [BuffMagnitude|Magnitudes]"
 			},
 			[2]={
 				[1]={
@@ -827,7 +827,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Socketed Curses have {0}% reduced Magnitudes"
+				text="Socketed [Curse|Curses] have {0}% reduced [BuffMagnitude|Magnitudes]"
 			}
 		},
 		stats={
@@ -843,7 +843,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Socketed Skills have {0}% more Attack speed"
+				text="Socketed Skills have {0}% more [Attack] speed"
 			},
 			[2]={
 				[1]={
@@ -856,7 +856,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Socketed Skills have {0}% less Attack speed"
+				text="Socketed Skills have {0}% less [Attack] speed"
 			}
 		},
 		stats={
@@ -901,7 +901,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Socketed Traps have {0}% Surpassing Chance to Rearm"
+				text="Socketed [Trap|Traps] have {0}% [Surpassing|Surpassing Chance] to [Rearm]"
 			}
 		},
 		stats={
@@ -947,7 +947,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Socketed Spells deal {0}% increased Damage when triggered"
+				text="Socketed Spells deal {0}% increased Damage when [Trigger|triggered]"
 			},
 			[2]={
 				limit={
@@ -985,7 +985,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Socketed Skills have {0}% increased Warcry Buff Effect"
+				text="Socketed Skills have {0}% increased [Warcry|Warcry] Buff Effect"
 			},
 			[2]={
 				[1]={
@@ -998,7 +998,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Socketed Skills have {0}% reduced Warcry Buff Effect"
+				text="Socketed Skills have {0}% reduced [Warcry|Warcry] Buff Effect"
 			}
 		},
 		stats={
@@ -1018,7 +1018,7 @@ return {
 						[2]=0
 					}
 				},
-				text="Socketed Warcries Exert {0} additional Attack"
+				text="Socketed Warcries Exert {0} additional [Attack]"
 			},
 			[2]={
 				limit={
@@ -1031,7 +1031,7 @@ return {
 						[2]=0
 					}
 				},
-				text="Socketed Warcries Exert {0} additional Attacks"
+				text="Socketed Warcries Exert {0} additional [Attack|Attacks]"
 			}
 		},
 		stats={
@@ -1048,7 +1048,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Attacks Empowered by Socketed\nSkills deal {0}% increased damage"
+				text="[Attack|Attacks] [Empowered] by Socketed\nSkills deal {0}% increased damage"
 			}
 		},
 		stats={

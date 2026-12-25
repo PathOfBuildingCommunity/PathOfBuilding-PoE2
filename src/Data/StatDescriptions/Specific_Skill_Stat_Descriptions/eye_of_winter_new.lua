@@ -16,7 +16,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Fires {0} Shard Projectile per second"
+				text="Fires {0} Shard [Projectile|Projectile] per second"
 			},
 			[2]={
 				limit={
@@ -25,7 +25,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Fires {0} Shard Projectiles per second"
+				text="Fires {0} Shard [Projectile|Projectiles] per second"
 			}
 		},
 		stats={
@@ -48,7 +48,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gains {0}% of damage as damage of the corresponding\nType when passing over an Elemental Ground Effect or Orb"
+				text="[Gain|Gains] {0}% of [Hit|damage] as damage of the corresponding\n[ElementalDamage|Type] when passing over an [ElementalGround|Elemental Ground Effect] or [Orb]"
 			}
 		},
 		stats={
@@ -68,7 +68,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Each use of this Skill deals {0}% less damage with its\nfirst Hit against each enemy"
+				text="Each use of this Skill deals {0}% less damage with its\nfirst [Hit] against each enemy"
 			},
 			[2]={
 				limit={
@@ -77,7 +77,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Each use of this Skill deals {0}% more damage with its\nfirst Hit against each enemy"
+				text="Each use of this Skill deals {0}% more damage with its\nfirst [Hit] against each enemy"
 			}
 		},
 		stats={

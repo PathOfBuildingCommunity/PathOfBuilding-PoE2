@@ -51,7 +51,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hits destroy Ice Crystals"
+				text="[Hit|Hits] destroy [IceCrystals|Ice Crystals]"
 			}
 		},
 		stats={

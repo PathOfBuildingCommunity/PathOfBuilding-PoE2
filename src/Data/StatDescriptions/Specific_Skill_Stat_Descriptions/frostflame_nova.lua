@@ -83,7 +83,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Freeze Buildup for each 1% of enemy's Ailment Threshold dealt by the affected Ignite per second"
+				text="{0}% more [Freeze|Freeze] Buildup for each 1% of enemy's [AilmentThreshold|Ailment Threshold] dealt by the affected [Ignite] per second"
 			}
 		},
 		stats={
@@ -99,7 +99,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hits enemies every 0.5 seconds until affected Ignite expires"
+				text="[Hit|Hits] enemies every 0.5 seconds until affected [Ignite] expires"
 			}
 		},
 		stats={

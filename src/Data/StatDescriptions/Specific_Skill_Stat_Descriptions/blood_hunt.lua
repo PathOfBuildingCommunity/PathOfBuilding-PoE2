@@ -100,7 +100,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Enemies lose Life equal to +{0}% of Consumed Blood Loss"
+				text="Enemies lose Life equal to +{0}% of [Consume|Consumed] [BloodLoss|Blood Loss]"
 			},
 			[2]={
 				limit={
@@ -109,7 +109,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Enemies lose Life equal to {0}% of Consumed Blood Loss"
+				text="Enemies lose Life equal to {0}% of [Consume|Consumed] [BloodLoss|Blood Loss]"
 			}
 		},
 		stats={
@@ -129,7 +129,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more area of effect per {1} Blood Loss Consumed, up to 500%"
+				text="{0}% more area of effect per {1} [BloodLoss|Blood Loss] [Consume|Consumed], up to 500%"
 			}
 		},
 		stats={

@@ -51,7 +51,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Empowered Zombies take {0}% less damage"
+				text="[Empowered|Empowered] Zombies take {0}% less damage"
 			},
 			[2]={
 				[1]={
@@ -64,7 +64,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Empowered Zombies take {0}% more damage"
+				text="[Empowered|Empowered] Zombies take {0}% more damage"
 			}
 		},
 		stats={
@@ -80,7 +80,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Empowered Zombies deal {0}% more damage with Hits"
+				text="[Empowered] Zombies deal {0}% more damage with [Hit|Hits]"
 			},
 			[2]={
 				[1]={
@@ -93,7 +93,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Empowered Zombies deal {0}% less damage with Hits"
+				text="[Empowered] Zombies deal {0}% less damage with [Hit|Hits]"
 			}
 		},
 		stats={
@@ -109,7 +109,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Empowered Zombies have {0}% more movement speed"
+				text="[Empowered] Zombies have {0}% more movement speed"
 			},
 			[2]={
 				[1]={
@@ -122,7 +122,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Empowered Zombies have {0}% less movement speed"
+				text="[Empowered] Zombies have {0}% less movement speed"
 			}
 		},
 		stats={
@@ -138,7 +138,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased effect of Empowerment on Raised Zombies"
+				text="{0}% increased effect of [Empowered|Empowerment] on Raised Zombies"
 			},
 			[2]={
 				[1]={
@@ -151,7 +151,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced effect of Empowerment on Raised Zombies"
+				text="{0}% reduced effect of [Empowered|Empowerment] on Raised Zombies"
 			}
 		},
 		stats={

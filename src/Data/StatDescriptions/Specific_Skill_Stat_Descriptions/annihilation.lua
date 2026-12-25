@@ -64,7 +64,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hits a total of {0} times over {1} seconds"
+				text="[Hit|Hits] a total of {0} times over {1} seconds"
 			}
 		},
 		stats={
@@ -85,7 +85,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="100% of Physical Damage Converted to other Damage Types matching the Supported Curse Gem's Tags"
+				text="100% of Physical Damage Converted to other Damage Types matching the Supported [Curse] Gem's Tags"
 			}
 		},
 		stats={

@@ -11,7 +11,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Create a Whirlwind when you place a Banner"
+				text="Create a [Whirlwind] when you place a [Banner]"
 			},
 			[2]={
 				limit={
@@ -20,7 +20,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Create {0} Whirlwinds when you place a Banner"
+				text="Create {0} [Whirlwind|Whirlwinds] when you place a [Banner]"
 			}
 		},
 		stats={
@@ -40,7 +40,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Placed Banners create a Whirlwind every {0} seconds"
+				text="Placed [Banner|Banners] create a [Whirlwind] every {0} seconds"
 			}
 		},
 		stats={
@@ -56,7 +56,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Placed Banners add a stage to a Whirlwind in their area every second"
+				text="Placed [Banner|Banners] add a stage to a [Whirlwind] in their area every second"
 			},
 			[2]={
 				[1]={
@@ -69,7 +69,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Placed Banners add a stage to a Whirlwind in their area every {0} seconds"
+				text="Placed [Banner|Banners] add a stage to a [Whirlwind] in their area every {0} seconds"
 			}
 		},
 		stats={
@@ -85,7 +85,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Modifiers to Cooldown Recovery Rate also apply to\nWhirlwind creation and stage gain frequency"
+				text="Modifiers to Cooldown Recovery Rate also apply to\n[Whirlwind] creation and stage gain frequency"
 			}
 		},
 		stats={
@@ -113,7 +113,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Collapse Buffs Allies within {0} metre for {1} seconds"
+				text="Collapse [Buff|Buffs] [Allies] within {0} metre for {1} seconds"
 			},
 			[2]={
 				[1]={
@@ -134,7 +134,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Collapse Buffs Allies within {0} metres for {1} seconds"
+				text="Collapse [Buff|Buffs] [Allies] within {0} metres for {1} seconds"
 			}
 		},
 		stats={
@@ -151,7 +151,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff grants {0:+d} to Total Evasion per 10 Item Evasion on your Equipped Armour Items"
+				text="Buff grants {0:+d} to [TotalPlus|Total] [Evasion] per 10 [ItemEvasion|Item Evasion] on your [EquipArmour|Equipped Armour Items]"
 			}
 		},
 		stats={
@@ -167,7 +167,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff grants {0}% of Damage Gained as Extra Cold Damage"
+				text="Buff grants {0}% of Damage [Gain|Gained] as [Gain|Extra] [Cold] Damage"
 			}
 		},
 		stats={
@@ -183,7 +183,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Whirlwinds"
+				text="[Limit] {0} [Whirlwind|Whirlwinds]"
 			}
 		},
 		stats={
@@ -210,7 +210,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Whirlwind radius is {0} metre"
+				text="[Whirlwind] radius is {0} metre"
 			},
 			[2]={
 				[1]={
@@ -223,7 +223,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Whirlwind radius is {0} metres"
+				text="[Whirlwind] radius is {0} metres"
 			}
 		},
 		stats={
@@ -259,7 +259,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Elemental Whirlwinds Gain {0}% of damage as damage of the corresponding Type"
+				text="Elemental [Whirlwind|Whirlwinds] [Gain] {0}% of damage as damage of the corresponding [ElementalDamage|Type]"
 			}
 		},
 		stats={

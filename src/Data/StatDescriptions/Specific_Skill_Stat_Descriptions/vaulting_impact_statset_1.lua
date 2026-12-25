@@ -31,7 +31,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Applies Broken Stance on Hit against Dazed enemies"
+				text="Applies [BrokenStance|Broken Stance] on [Hit] against [Daze|Dazed] enemies"
 			}
 		},
 		stats={
@@ -51,7 +51,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Broken Stance has {0} second duration, or until Daze is removed"
+				text="[BrokenStance|Broken Stance] has {0} second duration, or until [Daze] is removed"
 			}
 		},
 		stats={
@@ -68,7 +68,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Broken Stance is removed after the affected enemy takes {0:+d} Hits"
+				text="[BrokenStance|Broken Stance] is removed after the affected enemy takes {0:+d} [Hit|Hits]"
 			},
 			[2]={
 				limit={
@@ -77,7 +77,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Broken Stance is removed after the affected enemy takes {0} Hits"
+				text="[BrokenStance|Broken Stance] is removed after the affected enemy takes {0} [Hit|Hits]"
 			}
 		},
 		stats={

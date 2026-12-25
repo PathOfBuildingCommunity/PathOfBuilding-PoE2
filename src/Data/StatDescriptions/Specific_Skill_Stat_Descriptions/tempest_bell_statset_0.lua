@@ -50,7 +50,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Bell is destroyed after {0:+d} Hits"
+				text="Bell is destroyed after {0:+d} [Hit|Hits]"
 			},
 			[2]={
 				limit={
@@ -59,7 +59,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Bell is destroyed after {0} Hits"
+				text="Bell is destroyed after {0} [Hit|Hits]"
 			}
 		},
 		stats={
@@ -82,7 +82,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Can be Ancestrally Boosted as though a Strike"
+				text="Can be [AncestralBoost|Ancestrally Boosted] as though a [Strike]"
 			}
 		},
 		stats={

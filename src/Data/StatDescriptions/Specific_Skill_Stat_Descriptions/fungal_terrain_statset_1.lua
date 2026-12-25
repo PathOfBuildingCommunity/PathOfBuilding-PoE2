@@ -124,7 +124,7 @@ return {
 						[2]=99
 					}
 				},
-				text="{0}% chance to Hinder Enemies on Hit"
+				text="{0}% chance to [Hinder] Enemies on [Hit]"
 			},
 			[2]={
 				limit={
@@ -133,7 +133,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hinder Enemies on Hit"
+				text="[Hinder] Enemies on [Hit]"
 			}
 		},
 		stats={
@@ -153,7 +153,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Spore Cloud deals {0} Physical damage per second"
+				text="Spore Cloud deals {0} [Physical] damage per second"
 			}
 		},
 		stats={

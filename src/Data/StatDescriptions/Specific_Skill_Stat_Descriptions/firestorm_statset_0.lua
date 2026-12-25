@@ -205,7 +205,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Fire Infusion grants {0}% increased bolt frequency"
+				text="[ElementalInfusion|Fire Infusion] grants {0}% increased bolt frequency"
 			},
 			[2]={
 				[1]={
@@ -218,7 +218,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Fire Infusion grants {0}% reduced bolt frequency"
+				text="[ElementalInfusion|Fire Infusion] grants {0}% reduced bolt frequency"
 			}
 		},
 		stats={
@@ -234,7 +234,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Fire Infusion grants {0}% more Damage"
+				text="[ElementalInfusion|Fire Infusion] grants {0}% more Damage"
 			},
 			[2]={
 				[1]={
@@ -247,7 +247,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Fire Infusion grants {0}% less Damage"
+				text="[ElementalInfusion|Fire Infusion] grants {0}% less Damage"
 			}
 		},
 		stats={
@@ -267,7 +267,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Fire Infusion grants {0:+d} metre to storm radius"
+				text="[ElementalInfusion|Fire Infusion] grants {0:+d} metre to storm radius"
 			},
 			[2]={
 				[1]={
@@ -280,7 +280,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Fire Infusion grants {0:+d} metres to storm radius"
+				text="[ElementalInfusion|Fire Infusion] grants {0:+d} metres to storm radius"
 			}
 		},
 		stats={
@@ -319,7 +319,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Firestorm"
+				text="[Limit] {0} Firestorm"
 			},
 			[2]={
 				limit={
@@ -328,7 +328,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Firestorms"
+				text="[Limit] {0} Firestorms"
 			}
 		},
 		stats={

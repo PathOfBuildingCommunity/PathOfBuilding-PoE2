@@ -55,7 +55,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Deals {0} Chaos damage per second"
+				text="Deals {0} [Chaos|Chaos] damage per second"
 			}
 		},
 		stats={
@@ -75,7 +75,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Deals {0:+} Chaos damage per second if target has Decay"
+				text="Deals {0:+} [Chaos|Chaos] damage per second if target has Decay"
 			}
 		},
 		stats={
@@ -95,7 +95,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Removes {0} Decay from targets per second"
+				text="Removes {0} [Decay] from targets per second"
 			}
 		},
 		stats={

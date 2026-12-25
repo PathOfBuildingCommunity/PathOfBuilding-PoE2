@@ -80,7 +80,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0} second duration between Corpse consumptions"
+				text="{0} second duration between [Corpse] consumptions"
 			}
 		},
 		stats={
@@ -96,7 +96,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Summons {0} Beetle per Corpse consumed"
+				text="Summons {0} Beetle per [Corpse] consumed"
 			},
 			[2]={
 				limit={
@@ -105,7 +105,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Summons {0} Beetles per Corpse consumed"
+				text="Summons {0} Beetles per [Corpse] consumed"
 			}
 		},
 		stats={
@@ -135,7 +135,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Modifiers to Cooldown Recovery Rate also apply to\nBeetle summoning and Corpse Consumption frequency"
+				text="Modifiers to Cooldown Recovery Rate also apply to\nBeetle summoning and [Corpse] Consumption frequency"
 			}
 		},
 		stats={

@@ -22,7 +22,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Oil Ground radius is {0} metre"
+				text="[OilGround|Oil Ground] radius is {0} metre"
 			},
 			[2]={
 				[1]={
@@ -35,7 +35,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Oil Ground radius is {0} metres"
+				text="[OilGround|Oil Ground] radius is {0} metres"
 			}
 		},
 		stats={
@@ -55,7 +55,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Oil Ground Duration is {0} second"
+				text="[OilGround|Oil Ground] Duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -68,7 +68,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Oil Ground Duration is {0} seconds"
+				text="[OilGround|Oil Ground] Duration is {0} seconds"
 			}
 		},
 		stats={

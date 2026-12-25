@@ -55,7 +55,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Ignited Ground duration is {0} second"
+				text="[IgnitedGround|Ignited Ground] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -68,7 +68,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ignited Ground duration is {0} seconds"
+				text="[IgnitedGround|Ignited Ground] duration is {0} seconds"
 			}
 		},
 		stats={

@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Socketed Skills deal {0}% more\ndamage per Power Charge Consumed"
+				text="Socketed Skills deal {0}% more\ndamage per [Charges|Power Charge] Consumed"
 			}
 		},
 		stats={
@@ -27,7 +27,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Totem life per Endurance Charge Consumed"
+				text="{0}% more [Totem] life per [Charges|Endurance Charge] Consumed"
 			}
 		},
 		stats={
@@ -43,7 +43,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Totem duration per Endurance Charge Consumed"
+				text="{0}% more [Totem] duration per [Charges|Endurance Charge] Consumed"
 			}
 		},
 		stats={

@@ -15,7 +15,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Drops Ignited Ground while moving, which lasts 6 seconds and Ignites as though dealing {0} to {1} Fire Damage"
+				text="Drops [IgnitedGround|Ignited Ground] while moving, which lasts 6 seconds and [Ignite|Ignites] as though dealing {0} to {1} [Fire] Damage"
 			}
 		},
 		stats={
@@ -51,7 +51,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Ignites inflicted by this Skill Spread to other enemies that stay within {0} metre for {1} second"
+				text="[Ignite|Ignites] inflicted by this Skill [AilmentSpread|Spread] to other enemies that stay within {0} metre for {1} second"
 			},
 			[2]={
 				[1]={
@@ -72,7 +72,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ignites inflicted by this Skill Spread to other enemies that stay within {0} metre for {1} seconds"
+				text="[Ignite|Ignites] inflicted by this Skill [AilmentSpread|Spread] to other enemies that stay within {0} metre for {1} seconds"
 			},
 			[3]={
 				[1]={
@@ -93,7 +93,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Ignites inflicted by this Skill Spread to other enemies that stay within {0} metres for {1} second"
+				text="[Ignite|Ignites] inflicted by this Skill [AilmentSpread|Spread] to other enemies that stay within {0} metres for {1} second"
 			},
 			[4]={
 				[1]={
@@ -114,7 +114,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ignites inflicted by this Skill Spread to other enemies that stay within {0} metres for {1} seconds"
+				text="[Ignite|Ignites] inflicted by this Skill [AilmentSpread|Spread] to other enemies that stay within {0} metres for {1} seconds"
 			}
 		},
 		stats={

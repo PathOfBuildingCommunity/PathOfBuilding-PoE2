@@ -51,7 +51,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Cannot Ignite"
+				text="Cannot [Ignite]"
 			}
 		},
 		stats={

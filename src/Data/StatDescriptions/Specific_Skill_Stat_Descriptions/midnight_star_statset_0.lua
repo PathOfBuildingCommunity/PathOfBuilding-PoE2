@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="You cannot gain Arctic Petals from this Skill's Critical Hits"
+				text="You cannot gain Arctic Petals from this Skill's [Critical|Critical] [Hit|Hits]"
 			}
 		},
 		stats={
@@ -27,7 +27,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="+1 Arctic Petal per Power of targets Killed with Critical Hits"
+				text="+1 Arctic Petal per [Power] of targets Killed with [Critical|Critical] [Hit|Hits]"
 			}
 		},
 		stats={
@@ -43,7 +43,7 @@ return {
 						[2]=1
 					}
 				},
-				text="{0:+d} Arctic Petal on Critically Hitting Rare or Unique targets"
+				text="{0:+d} Arctic Petal on [Critical|Critically] [Hit|Hitting] Rare or Unique targets"
 			},
 			[2]={
 				limit={
@@ -52,7 +52,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} Arctic Petals on Critically Hitting Rare or Unique targets"
+				text="{0:+d} Arctic Petals on [Critical|Critically] [Hit|Hitting] Rare or Unique targets"
 			}
 		},
 		stats={
@@ -72,7 +72,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Consumes {0} Arctic Petals to create {1} Ice Crystals when able"
+				text="[Consume|Consumes] {0} Arctic Petals to create {1} [IceCrystals|Ice Crystals] when able"
 			}
 		},
 		stats={

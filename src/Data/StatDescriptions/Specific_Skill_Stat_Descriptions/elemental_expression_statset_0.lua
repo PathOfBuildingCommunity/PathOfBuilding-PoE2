@@ -54,7 +54,7 @@ return {
 						[2]=99
 					}
 				},
-				text="{0}% chance to Trigger Fiery Explosion, Arcing Bolt, or Icy Wave on Melee Critical Hit"
+				text="{0}% chance to [Trigger] Fiery Explosion, Arcing Bolt, or Icy Wave on [Melee] [Critical|Critical Hit]"
 			},
 			[2]={
 				limit={
@@ -63,7 +63,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Triggers Fiery Explosion, Arcing Bolt, or Icy Wave on Melee Critical Hit"
+				text="[Trigger|Triggers] Fiery Explosion, Arcing Bolt, or Icy Wave on [Melee] [Critical|Critical Hit]"
 			}
 		},
 		stats={

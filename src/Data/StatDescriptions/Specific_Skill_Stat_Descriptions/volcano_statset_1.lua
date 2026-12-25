@@ -83,7 +83,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Fires Projectiles every second, or when Slammed"
+				text="Fires [Projectile|Projectiles] every second, or when [Slam|Slammed]"
 			},
 			[2]={
 				[1]={
@@ -96,7 +96,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Fires Projectiles every {0} seconds, or when Slammed"
+				text="Fires [Projectile|Projectiles] every {0} seconds, or when [Slam|Slammed]"
 			}
 		},
 		stats={
@@ -112,7 +112,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Initial eruption fires {0} additional\nProjectiles per additional Stage"
+				text="Initial eruption fires {0} additional\n[Projectile|Projectiles] per additional Stage"
 			}
 		},
 		stats={
@@ -128,7 +128,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Volcano is destroyed after {0} Slam"
+				text="Volcano is destroyed after {0} [Slam]"
 			},
 			[2]={
 				limit={
@@ -137,7 +137,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Volcano is destroyed after {0} Slams"
+				text="Volcano is destroyed after {0} [Slam|Slams]"
 			}
 		},
 		stats={

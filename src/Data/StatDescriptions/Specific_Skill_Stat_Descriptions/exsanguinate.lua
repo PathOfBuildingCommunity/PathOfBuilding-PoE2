@@ -15,7 +15,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Debuff duration is {0} second"
+				text="[Debuff] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -28,7 +28,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Debuff duration is {0} seconds"
+				text="[Debuff] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -144,7 +144,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Chains {0} time"
+				text="[Chain|Chains] {0} time"
 			},
 			[4]={
 				limit={
@@ -153,7 +153,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Chains {0} times"
+				text="[Chain|Chains] {0} times"
 			}
 		},
 		stats={

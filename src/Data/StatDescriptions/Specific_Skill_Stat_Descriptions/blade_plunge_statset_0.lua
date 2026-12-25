@@ -100,7 +100,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Triggers Buried Blade at fissure end location"
+				text="[Trigger|Triggers] Buried Blade at fissure end location"
 			}
 		},
 		stats={

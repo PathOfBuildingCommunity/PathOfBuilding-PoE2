@@ -27,7 +27,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Knocks back enemies in a {0} metre radius"
+				text="[Knockback|Knocks back] enemies in a {0} metre radius"
 			}
 		},
 		stats={
@@ -44,7 +44,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff grants {0:+d}% of Spell damage Gained as extra Cold damage"
+				text="[Buff] grants {0:+d}% of [Spell] damage [Gain|Gained] as extra [Cold] damage"
 			},
 			[2]={
 				limit={
@@ -53,7 +53,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff grants {0}% of Spell damage Gained as extra Cold damage"
+				text="[Buff] grants {0}% of [Spell] damage [Gain|Gained] as extra [Cold] damage"
 			}
 		},
 		stats={
@@ -77,7 +77,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff duration is {0} second"
+				text="[Buff] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -94,7 +94,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff duration is {0} seconds"
+				text="[Buff] duration is {0} seconds"
 			}
 		},
 		stats={

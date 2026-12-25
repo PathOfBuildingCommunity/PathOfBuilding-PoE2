@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Lightning Bolts strike the targets of your next {0} Attack Hits\nafter killing a Shocked enemy with Attack damage"
+				text="Lightning Bolts strike the targets of your next {0} [Attack|Attack] [Hit|Hits]\nafter killing a [Shock|Shocked] enemy with [Attack|Attack] damage"
 			}
 		},
 		stats={

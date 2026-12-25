@@ -19,7 +19,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Minions Ignite Enemies within a radius of {1} metre as though dealt Base Fire Damage equal to {0}% of Minion's Maximum Life"
+				text="Minions [Ignite|Ignite] Enemies within a radius of {1} metre as though dealt Base [Fire] Damage equal to {0}% of Minion's Maximum Life"
 			},
 			[2]={
 				[1]={
@@ -36,7 +36,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minions Ignite Enemies within a radius of {1} metres as though dealt Base Fire Damage equal to {0}% of Minion's Maximum Life"
+				text="Minions [Ignite|Ignite] Enemies within a radius of {1} metres as though dealt Base [Fire] Damage equal to {0}% of Minion's Maximum Life"
 			}
 		},
 		stats={

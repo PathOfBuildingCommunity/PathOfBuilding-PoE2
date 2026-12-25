@@ -51,7 +51,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Maximum {0} Bloodmoon Crystal Fragment"
+				text="Maximum {0} Bloodmoon Crystal [Fragment|Fragment]"
 			},
 			[2]={
 				limit={
@@ -60,7 +60,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Maximum {0} Bloodmoon Crystal Fragments"
+				text="Maximum {0} Bloodmoon Crystal [Fragment|Fragments]"
 			}
 		},
 		stats={
@@ -80,7 +80,7 @@ return {
 						[2]=100
 					}
 				},
-				text="Deals unscalable Physical Damage equal to the highest expected remaining Damage of Bleeding on target"
+				text="Deals unscalable [Physical] Damage equal to the highest expected remaining Damage of [Bleeding] on target"
 			},
 			[2]={
 				[1]={
@@ -93,7 +93,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Deals unscalable Physical Damage equal to {0}% of the highest expected remaining Damage of Bleeding on target"
+				text="Deals unscalable [Physical] Damage equal to {0}% of the highest expected remaining Damage of [Bleeding] on target"
 			}
 		},
 		stats={

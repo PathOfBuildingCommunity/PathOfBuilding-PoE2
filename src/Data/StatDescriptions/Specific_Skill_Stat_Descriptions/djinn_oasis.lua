@@ -22,7 +22,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Converts Chilled Ground within {0} metre"
+				text="Converts [ChilledGround|Chilled Ground] within {0} metre"
 			},
 			[2]={
 				[1]={
@@ -35,7 +35,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Converts Chilled Ground within {0} metres"
+				text="Converts [ChilledGround|Chilled Ground] within {0} metres"
 			}
 		},
 		stats={
@@ -84,7 +84,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Oasis grants {0}% of damage taken Recouped as Life"
+				text="Oasis grants {0}% of damage taken [Recoup|Recouped] as Life"
 			}
 		},
 		stats={
@@ -100,7 +100,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Oasis grants {0}% of damage taken Recouped as Mana"
+				text="Oasis grants {0}% of damage taken [Recoup|Recouped] as Mana"
 			}
 		},
 		stats={
@@ -120,7 +120,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Oasis grants {0} Flask charges per second"
+				text="Oasis grants {0} [Flask] charges per second"
 			}
 		},
 		stats={

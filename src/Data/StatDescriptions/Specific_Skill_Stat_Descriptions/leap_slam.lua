@@ -56,7 +56,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Consumes Fully Broken Armour on enemies to cause {0}% more Stun buildup"
+				text="Consumes [ArmourBreak|Fully Broken Armour] on enemies to cause {0}% more [Stun] buildup"
 			},
 			[2]={
 				[1]={
@@ -69,7 +69,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Consumes Fully Broken Armour on enemies to cause {0}% less Stun buildup"
+				text="Consumes [ArmourBreak|Fully Broken Armour] on enemies to cause {0}% less [Stun] buildup"
 			}
 		},
 		stats={

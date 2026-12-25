@@ -15,7 +15,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Stake Detonates after {0} second"
+				text="Stake [DetonationTime|Detonates] after {0} second"
 			},
 			[2]={
 				[1]={
@@ -28,7 +28,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Stake Detonates after {0} seconds"
+				text="Stake [DetonationTime|Detonates] after {0} seconds"
 			}
 		},
 		stats={
@@ -44,7 +44,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Explosion deals {0}% more damage per Impale on the target the stake is embedded in"
+				text="Explosion deals {0}% more damage per [Impale] on the target the stake is embedded in"
 			},
 			[2]={
 				[1]={
@@ -57,7 +57,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Explosion deals {0}% less damage per Impale on the target the stake is embedded in"
+				text="Explosion deals {0}% less damage per [Impale] on the target the stake is embedded in"
 			}
 		},
 		stats={
@@ -73,7 +73,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Inflicts 1 Impale on Hit per Power of target"
+				text="Inflicts 1 [Impale] on [Hit] per Power of target"
 			},
 			[2]={
 				limit={
@@ -82,7 +82,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Inflicts {0} Impales on Hit per Power of target"
+				text="Inflicts {0} [Impale|Impales] on [Hit] per Power of target"
 			}
 		},
 		stats={
@@ -98,7 +98,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Modifiers to number of Projectiles instead apply to the number of Impales inflicted"
+				text="Modifiers to number of [Projectile|Projectiles] instead apply to the number of [Impale|Impales] inflicted"
 			}
 		},
 		stats={
@@ -114,7 +114,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Pierces all Normal and Magic enemies"
+				text="[Pierce|Pierces] all Normal and Magic enemies"
 			}
 		},
 		stats={

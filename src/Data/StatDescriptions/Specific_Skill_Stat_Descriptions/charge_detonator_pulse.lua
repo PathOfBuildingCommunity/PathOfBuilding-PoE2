@@ -105,7 +105,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Detonated Hazards deal {0}% more Damage"
+				text="Detonated [Hazard|Hazards] deal {0}% more Damage"
 			},
 			[2]={
 				[1]={
@@ -118,7 +118,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Detonated Hazards deal {0}% less Damage"
+				text="Detonated [Hazard|Hazards] deal {0}% less Damage"
 			}
 		},
 		stats={

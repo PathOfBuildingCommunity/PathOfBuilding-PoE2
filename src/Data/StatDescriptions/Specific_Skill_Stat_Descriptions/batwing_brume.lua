@@ -15,7 +15,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Storm Hits enemies every {0} second"
+				text="[Storm] [Hit|Hits] enemies every {0} second"
 			},
 			[2]={
 				[1]={
@@ -28,7 +28,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Storm Hits enemies every {0} seconds"
+				text="[Storm] [Hit|Hits] enemies every {0} seconds"
 			}
 		},
 		stats={
@@ -44,7 +44,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="You and Allies get {0}% more Evasion Rating while in Storm"
+				text="You and Allies get {0}% more [Evasion|Evasion Rating] while in [Storm]"
 			},
 			[2]={
 				[1]={
@@ -57,7 +57,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="You and Allies get {0}% less Evasion Rating while in Storm"
+				text="You and Allies get {0}% less [Evasion|Evasion Rating] while in [Storm]"
 			}
 		},
 		stats={
@@ -139,7 +139,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Duration if used from Stealth"
+				text="{0}% more Duration if used from [Stealth]"
 			},
 			[2]={
 				[1]={
@@ -152,7 +152,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Duration if used from Stealth"
+				text="{0}% less Duration if used from [Stealth]"
 			}
 		},
 		stats={
@@ -168,7 +168,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Storm"
+				text="[Limit] {0} [Storm]"
 			},
 			[2]={
 				limit={
@@ -177,7 +177,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Storms"
+				text="[Limit] {0} [Storm|Storms]"
 			}
 		},
 		stats={

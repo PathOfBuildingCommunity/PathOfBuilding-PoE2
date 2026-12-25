@@ -56,7 +56,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Pustules store expected damage of Poisons inflicted on them"
+				text="Pustules store expected damage of [Poison|Poisons] inflicted on them"
 			}
 		},
 		stats={
@@ -80,7 +80,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Stored Poison adds up to {1} metre to base explosion radius"
+				text="Stored [Poison|Poison] adds up to {1} metre to base explosion radius"
 			},
 			[2]={
 				[1]={
@@ -97,7 +97,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Stored Poison adds up to {1} metres to base explosion radius"
+				text="Stored [Poison|Poison] adds up to {1} metres to base explosion radius"
 			}
 		},
 		stats={

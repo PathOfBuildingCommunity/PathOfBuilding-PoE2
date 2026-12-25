@@ -91,7 +91,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Wall Hits enemies every second"
+				text="Wall [Hit|Hits] enemies every second"
 			},
 			[2]={
 				[1]={
@@ -104,7 +104,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Wall Hits enemies every {0} seconds"
+				text="Wall [Hit|Hits] enemies every {0} seconds"
 			}
 		},
 		stats={

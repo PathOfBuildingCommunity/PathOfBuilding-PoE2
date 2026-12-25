@@ -16,7 +16,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Fires {0} Projectile"
+				text="Fires {0} [Projectile]"
 			},
 			[2]={
 				limit={
@@ -25,7 +25,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Fires {0} Projectiles"
+				text="Fires {0} [Projectile|Projectiles]"
 			}
 		},
 		stats={

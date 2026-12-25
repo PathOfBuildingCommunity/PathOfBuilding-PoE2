@@ -15,7 +15,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Deals {0} Chaos damage per second"
+				text="Deals {0} [Chaos|Chaos] damage per second"
 			}
 		},
 		stats={

@@ -141,7 +141,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Disks Hit once per second"
+				text="Disks [Hit] once per second"
 			},
 			[2]={
 				[1]={
@@ -154,7 +154,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Disks Hit every {0} seconds"
+				text="Disks [Hit] every {0} seconds"
 			}
 		},
 		stats={

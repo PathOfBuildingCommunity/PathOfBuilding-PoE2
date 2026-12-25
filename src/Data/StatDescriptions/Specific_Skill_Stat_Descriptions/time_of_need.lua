@@ -47,7 +47,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Blessing recovers {0} Life and removes Curses and Elemental Ailments"
+				text="Blessing recovers {0} Life and removes [Curse|Curses] and [ElementalAilments|Elemental Ailments]"
 			}
 		},
 		stats={

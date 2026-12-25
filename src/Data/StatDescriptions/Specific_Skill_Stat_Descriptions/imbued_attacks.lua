@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="DNT-UNUSED Empowered attacks have {0}% increased effect of Imbuement"
+				text="[DNT-UNUSED] Empowered attacks have {0}% increased effect of Imbuement"
 			}
 		},
 		stats={
@@ -27,7 +27,7 @@ return {
 						[2]=1
 					}
 				},
-				text="DNT-UNUSED Empowers {0} Attack"
+				text="[DNT-UNUSED] Empowers {0} Attack"
 			},
 			[2]={
 				limit={
@@ -36,7 +36,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="DNT-UNUSED Empowers {0} Attacks"
+				text="[DNT-UNUSED] Empowers {0} Attacks"
 			}
 		},
 		stats={
@@ -52,7 +52,7 @@ return {
 						[2]=1
 					}
 				},
-				text="DNT-UNUSED Empowers 1 additional Attack per Infusion consumed"
+				text="[DNT-UNUSED] Empowers 1 additional Attack per Infusion consumed"
 			},
 			[2]={
 				limit={
@@ -61,7 +61,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="DNT-UNUSED Empowers 1 additional Attack per {0} Infusions consumed"
+				text="[DNT-UNUSED] Empowers 1 additional Attack per {0} Infusions consumed"
 			}
 		},
 		stats={
@@ -81,7 +81,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="DNT-UNUSED {0:+d} seconds to cooldown per Infusion consumed"
+				text="[DNT-UNUSED] {0:+d} seconds to cooldown per Infusion consumed"
 			}
 		},
 		stats={

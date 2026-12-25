@@ -22,7 +22,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} to Spirit Limit"
+				text="{0:+d} to Spirit [Limit]"
 			},
 			[2]={
 				limit={
@@ -31,7 +31,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Spirit"
+				text="[Limit] {0} Spirit"
 			},
 			[3]={
 				limit={
@@ -40,7 +40,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Spirits"
+				text="[Limit] {0} Spirits"
 			}
 		},
 		stats={
@@ -103,7 +103,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Fire Area Spells summon a Spirit on use\nFire Projectile Spells summon a Spirit on first target Hit"
+				text="[Fire] Area [Spell|Spells] summon a Spirit on use\n[Fire] [Projectile] [Spell|Spells] summon a Spirit on first target [Hit]"
 			}
 		},
 		stats={

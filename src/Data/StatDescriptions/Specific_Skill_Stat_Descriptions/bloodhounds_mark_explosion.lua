@@ -60,7 +60,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gains up to {0}% more damage and {1}% more area of\neffect based on the percentage of target's\nHeavy Stun buildup caused by Blood Loss"
+				text="Gains up to {0}% more damage and {1}% more area of\neffect based on the percentage of target's\n[HeavyStun|Heavy Stun] buildup caused by [BloodLoss|Blood Loss]"
 			}
 		},
 		stats={

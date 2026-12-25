@@ -165,7 +165,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minions have {0}% increased Movement Speed"
+				text="[Minion|Minions] have {0}% increased Movement Speed"
 			},
 			[2]={
 				limit={
@@ -174,7 +174,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minions have {0}% increased Movement Speed"
+				text="[Minion|Minions] have {0}% increased Movement Speed"
 			},
 			[3]={
 				[1]={
@@ -187,7 +187,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Minions have {0}% reduced Movement Speed"
+				text="[Minion|Minions] have {0}% reduced Movement Speed"
 			}
 		},
 		stats={
@@ -203,7 +203,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Reviving Minions can only create\n one Bone Construct per death"
+				text="[Reviving] [Minion|Minions] can only create\n one Bone Construct per death"
 			}
 		},
 		stats={

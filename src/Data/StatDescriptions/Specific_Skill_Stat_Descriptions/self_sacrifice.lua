@@ -35,7 +35,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Recovers {0}% of sacrificed Life as Energy Shield over {1} seconds"
+				text="Recovers {0}% of sacrificed Life as [EnergyShield|Energy Shield] over {1} seconds"
 			}
 		},
 		stats={

@@ -11,7 +11,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Create a Blood Field when you place a Banner"
+				text="Create a [BloodGround|Blood Field] when you place a [Banner]"
 			},
 			[2]={
 				limit={
@@ -20,7 +20,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Create {0} Blood Fields when you place a Banner"
+				text="Create {0} [BloodGround|Blood Fields] when you place a [Banner]"
 			}
 		},
 		stats={
@@ -40,7 +40,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Placed Banners create a Blood Field every {0} seconds"
+				text="Placed [Banner|Banners] create a [BloodGround|Blood Field] every {0} seconds"
 			}
 		},
 		stats={
@@ -56,7 +56,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Modifiers to Cooldown Recovery Rate also apply to\nBlood Field frequency"
+				text="Modifiers to Cooldown Recovery Rate also apply to\n[BloodGround|Blood Field] frequency"
 			}
 		},
 		stats={
@@ -76,7 +76,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Blood Field deals {0} Physical damage per second"
+				text="[BloodGround|Blood Field] deals {0} [Physical] damage per second"
 			}
 		},
 		stats={
@@ -96,7 +96,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Blood Field radius is {0} metre"
+				text="[BloodGround|Blood Field] radius is {0} metre"
 			},
 			[2]={
 				[1]={
@@ -109,7 +109,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Blood Field radius is {0} metres"
+				text="[BloodGround|Blood Field] radius is {0} metres"
 			}
 		},
 		stats={
@@ -125,7 +125,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Blood Fields Buff Allies and lingers for 1 second after they leave the area"
+				text="[BloodGround|Blood Fields] [Buff] [Allies] and lingers for 1 second after they leave the area"
 			},
 			[2]={
 				[1]={
@@ -138,7 +138,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Blood Fields Buff Allies and lingers for {0} seconds after they leave the area"
+				text="[BloodGround|Blood Fields] [Buff] [Allies] and lingers for {0} seconds after they leave the area"
 			}
 		},
 		stats={
@@ -154,7 +154,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff grants {0}% of damage taken Recouped as Life"
+				text="Buff grants {0}% of damage taken [Recoup|Recouped] as Life"
 			}
 		},
 		stats={
@@ -170,7 +170,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff grants {0}% of Damage Gained as Extra Physical Damage"
+				text="Buff grants {0}% of Damage [Gain|Gained] as [Gain|Extra] [Physical] Damage"
 			}
 		},
 		stats={
@@ -186,7 +186,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Blood Fields"
+				text="[Limit] {0} [BloodGround|Blood Fields]"
 			}
 		},
 		stats={

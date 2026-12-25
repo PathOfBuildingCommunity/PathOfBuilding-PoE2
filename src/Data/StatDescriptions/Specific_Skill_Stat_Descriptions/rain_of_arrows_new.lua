@@ -172,7 +172,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Fires {0}% more Arrows if a Frenzy Charge was consumed"
+				text="Fires {0}% more Arrows if a [Charges|Frenzy Charge] was consumed"
 			}
 		},
 		stats={
@@ -188,7 +188,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Fires {0}% more Arrows if a Frenzy Charge was consumed"
+				text="Fires {0}% more Arrows if a [Charges|Frenzy Charge] was consumed"
 			}
 		},
 		stats={
@@ -204,7 +204,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Modifiers to Projectile speed apply to arrow landing frequency"
+				text="Modifiers to [Projectile] speed apply to arrow landing frequency"
 			}
 		},
 		stats={

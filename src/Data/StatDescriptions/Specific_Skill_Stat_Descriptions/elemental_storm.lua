@@ -91,7 +91,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Enemies inside the storm are Hindered"
+				text="Enemies inside the storm are [Hinder|Hindered]"
 			}
 		},
 		stats={

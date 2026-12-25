@@ -65,7 +65,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Debuff duration is {0} second"
+				text="[Debuff] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -78,7 +78,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Debuff duration is {0} seconds"
+				text="[Debuff] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -105,7 +105,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Drenches targets for {0} seconds on Hit"
+				text="[Drenched|Drenches] targets for {0} seconds on [Hit]"
 			}
 		},
 		stats={
@@ -128,7 +128,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Explosion deals {0}% more Damage per Power of target"
+				text="Explosion deals {0}% more Damage per [Power] of target"
 			}
 		},
 		stats={

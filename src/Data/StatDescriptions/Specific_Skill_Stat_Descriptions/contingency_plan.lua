@@ -15,7 +15,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Buff duration is {0} second"
+				text="[Buff] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -28,7 +28,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff duration is {0} seconds"
+				text="[Buff] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -44,7 +44,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Trap Skills throw an additional Trap during Buff effect"
+				text="[Trap] Skills throw an additional [Trap] during [Buff] effect"
 			},
 			[2]={
 				limit={
@@ -53,7 +53,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Trap Skills throw {0} additional Traps during Buff effect"
+				text="[Trap] Skills throw {0} additional [Trap|Traps] during [Buff] effect"
 			}
 		},
 		stats={
@@ -69,7 +69,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} to Trap Limit during Buff effect"
+				text="{0:+d} to [Trap] [Limit] during [Buff] effect"
 			}
 		},
 		stats={
@@ -85,7 +85,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Trap Cooldown Recovery Rate during\nBuff effect"
+				text="{0}% increased [Trap] [CooldownRecovery|Cooldown Recovery Rate] during\n[Buff] effect"
 			},
 			[2]={
 				[1]={
@@ -98,7 +98,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Trap Cooldown Recovery Rate during\nBuff effect"
+				text="{0}% reduced [Trap] [CooldownRecovery|Cooldown Recovery Rate] during\n[Buff] effect"
 			}
 		},
 		stats={

@@ -15,7 +15,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Grants {0} to {1} added Physical Damage with\nMelee Attacks per Shard"
+				text="Grants {0} to {1} added [Physical] Damage with\n[Melee] [Attack|Attacks] per Shard"
 			}
 		},
 		stats={

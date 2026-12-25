@@ -51,7 +51,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Clone explosions inflict {0} additional Critical Weakness on Hit"
+				text="Clone explosions inflict {0} additional [CriticalWeakness|Critical Weakness] on [Hit]"
 			}
 		},
 		stats={

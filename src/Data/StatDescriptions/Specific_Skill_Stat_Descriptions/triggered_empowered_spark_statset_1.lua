@@ -24,7 +24,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Fires {0} Projectiles in a circle"
+				text="Fires {0} [Projectile|Projectiles] in a circle"
 			}
 		},
 		stats={
@@ -46,7 +46,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Projectile duration is {0} second"
+				text="[Projectile] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -59,7 +59,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Projectile duration is {0} seconds"
+				text="[Projectile] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -106,7 +106,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Projectiles fired at the same time can Hit the same\ntarget no more than once per second"
+				text="Projectiles fired at the same time can [Hit] the same\ntarget no more than once per second"
 			},
 			[2]={
 				[1]={
@@ -119,7 +119,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Projectiles fired at the same time can Hit the same\ntarget no more than once every {0} seconds"
+				text="Projectiles fired at the same time can [Hit] the same\ntarget no more than once every {0} seconds"
 			}
 		},
 		stats={

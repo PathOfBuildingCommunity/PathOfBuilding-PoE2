@@ -137,7 +137,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Inflicts Bleeding on Hit if used from Blood Stance"
+				text="Inflicts [Bleeding] on [Hit] if used from [ReadyStance|Blood Stance]"
 			}
 		},
 		stats={
@@ -153,7 +153,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Charged Blade explosions Convert {0}% of Physical damage to Lightning damage and fire lightning bolts at nearby enemies"
+				text="Charged Blade explosions [Conversion|Convert] {0}% of [Physical] damage to [Lightning] damage and fire lightning bolts at nearby enemies"
 			}
 		},
 		stats={
@@ -181,7 +181,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Modifiers to Attack speed also affect this Skill's cost"
+				text="Modifiers to [Attack] speed also affect this Skill's cost"
 			},
 			[2]={
 				limit={
@@ -202,7 +202,7 @@ return {
 						[2]=0
 					}
 				},
-				text="Both weapons Hit separately while Dual Wielding"
+				text="Both weapons [Hit] separately while [DualWield|Dual Wielding]"
 			},
 			[3]={
 				limit={
@@ -223,7 +223,7 @@ return {
 						[2]=0
 					}
 				},
-				text="{1}% more damage while Dual Wielding"
+				text="{1}% more damage while [DualWield|Dual Wielding]"
 			},
 			[4]={
 				[1]={
@@ -248,7 +248,7 @@ return {
 						[2]=0
 					}
 				},
-				text="{1}% less damage while Dual Wielding"
+				text="{1}% less damage while [DualWield|Dual Wielding]"
 			},
 			[5]={
 				limit={
@@ -269,7 +269,7 @@ return {
 						[2]=0
 					}
 				},
-				text="While Dual Wielding, both weapons Hit separately with {1}%\nmore damage"
+				text="While [DualWield|Dual Wielding], both weapons [Hit] separately with {1}%\nmore damage"
 			},
 			[6]={
 				[1]={
@@ -294,7 +294,7 @@ return {
 						[2]=0
 					}
 				},
-				text="While Dual Wielding, both weapons Hit separately with {1}%\nless damage"
+				text="While [DualWield|Dual Wielding], both weapons [Hit] separately with {1}%\nless damage"
 			},
 			[7]={
 				limit={
@@ -315,7 +315,7 @@ return {
 						[2]=0
 					}
 				},
-				text="{2}% more attack speed while Dual Wielding"
+				text="{2}% more attack speed while [DualWield|Dual Wielding]"
 			},
 			[8]={
 				[1]={
@@ -340,7 +340,7 @@ return {
 						[2]=0
 					}
 				},
-				text="{2}% less attack speed while Dual Wielding"
+				text="{2}% less attack speed while [DualWield|Dual Wielding]"
 			},
 			[9]={
 				limit={
@@ -361,7 +361,7 @@ return {
 						[2]=0
 					}
 				},
-				text="While Dual Wielding, {2}% more attack speed and both weapons Hit separately"
+				text="While [DualWield|Dual Wielding], {2}% more attack speed and both weapons [Hit] separately"
 			},
 			[10]={
 				[1]={
@@ -386,7 +386,7 @@ return {
 						[2]=0
 					}
 				},
-				text="While Dual Wielding, {2}% less attack speed and both weapons Hit separately"
+				text="While [DualWield|Dual Wielding], {2}% less attack speed and both weapons [Hit] separately"
 			},
 			[11]={
 				limit={
@@ -407,7 +407,7 @@ return {
 						[2]=0
 					}
 				},
-				text="{1}% more damage and {2}% more\nattack speed while Dual Wielding"
+				text="{1}% more damage and {2}% more\nattack speed while [DualWield|Dual Wielding]"
 			},
 			[12]={
 				[1]={
@@ -432,7 +432,7 @@ return {
 						[2]=0
 					}
 				},
-				text="{1}% more damage and {2}% less\nattack speed while Dual Wielding"
+				text="{1}% more damage and {2}% less\nattack speed while [DualWield|Dual Wielding]"
 			},
 			[13]={
 				[1]={
@@ -457,7 +457,7 @@ return {
 						[2]=0
 					}
 				},
-				text="{1}% less damage and {2}% more\nattack speed while Dual Wielding"
+				text="{1}% less damage and {2}% more\nattack speed while [DualWield|Dual Wielding]"
 			},
 			[14]={
 				[1]={
@@ -486,7 +486,7 @@ return {
 						[2]=0
 					}
 				},
-				text="{1}% less damage and {2}% less\nattack speed while Dual Wielding"
+				text="{1}% less damage and {2}% less\nattack speed while [DualWield|Dual Wielding]"
 			},
 			[15]={
 				limit={
@@ -507,7 +507,7 @@ return {
 						[2]=0
 					}
 				},
-				text="While Dual Wielding, {2}% more attack speed and both weapons Hit separately with {1}% more damage"
+				text="While [DualWield|Dual Wielding], {2}% more attack speed and both weapons [Hit] separately with {1}% more damage"
 			},
 			[16]={
 				[1]={
@@ -532,7 +532,7 @@ return {
 						[2]=0
 					}
 				},
-				text="While Dual Wielding, {2}% less attack speed and both weapons Hit separately with {1}% more damage"
+				text="While [DualWield|Dual Wielding], {2}% less attack speed and both weapons [Hit] separately with {1}% more damage"
 			},
 			[17]={
 				[1]={
@@ -557,7 +557,7 @@ return {
 						[2]=0
 					}
 				},
-				text="While Dual Wielding, {2}% more attack speed and both weapons Hit separately with {1}% less damage"
+				text="While [DualWield|Dual Wielding], {2}% more attack speed and both weapons [Hit] separately with {1}% less damage"
 			},
 			[18]={
 				[1]={
@@ -586,7 +586,7 @@ return {
 						[2]=0
 					}
 				},
-				text="While Dual Wielding, {2}% less attack speed and both weapons Hit separately with {1}% less damage"
+				text="While [DualWield|Dual Wielding], {2}% less attack speed and both weapons [Hit] separately with {1}% less damage"
 			},
 			[19]={
 				limit={
@@ -607,7 +607,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Both weapons Hit separately while Dual Wielding\nModifiers to Attack speed also affect this Skill's cost"
+				text="Both weapons [Hit] separately while [DualWield|Dual Wielding]\nModifiers to [Attack] speed also affect this Skill's cost"
 			},
 			[20]={
 				limit={
@@ -628,7 +628,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{1}% more damage while Dual Wielding\nModifiers to Attack speed also affect this Skill's cost"
+				text="{1}% more damage while [DualWield|Dual Wielding]\nModifiers to [Attack] speed also affect this Skill's cost"
 			},
 			[21]={
 				[1]={
@@ -653,7 +653,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{1}% less damage while Dual Wielding\nModifiers to Attack speed also affect this Skill's cost"
+				text="{1}% less damage while [DualWield|Dual Wielding]\nModifiers to [Attack] speed also affect this Skill's cost"
 			},
 			[22]={
 				limit={
@@ -674,7 +674,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="While Dual Wielding, both weapons Hit separately with {1}% more damage\nModifiers to Attack speed also affect this Skill's cost"
+				text="While [DualWield|Dual Wielding], both weapons [Hit] separately with {1}% more damage\nModifiers to [Attack] speed also affect this Skill's cost"
 			},
 			[23]={
 				[1]={
@@ -699,7 +699,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="While Dual Wielding, both weapons Hit separately with {1}% less damage\nModifiers to Attack speed also affect this Skill's cost"
+				text="While [DualWield|Dual Wielding], both weapons [Hit] separately with {1}% less damage\nModifiers to [Attack] speed also affect this Skill's cost"
 			},
 			[24]={
 				limit={
@@ -720,7 +720,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{2}% more attack speed while Dual Wielding\nOther modifiers to Attack speed also affect this Skill's cost"
+				text="{2}% more attack speed while [DualWield|Dual Wielding]\nOther modifiers to [Attack] speed also affect this Skill's cost"
 			},
 			[25]={
 				[1]={
@@ -745,7 +745,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{2}% less attack speed while Dual Wielding\nOther modifiers to Attack speed also affect this Skill's cost"
+				text="{2}% less attack speed while [DualWield|Dual Wielding]\nOther modifiers to [Attack] speed also affect this Skill's cost"
 			},
 			[26]={
 				limit={
@@ -766,7 +766,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="While Dual Wielding, {2}% more attack speed and both weapons Hit separately\nOther modifiers to Attack speed also affect this Skill's cost"
+				text="While [DualWield|Dual Wielding], {2}% more attack speed and both weapons [Hit] separately\nOther modifiers to [Attack] speed also affect this Skill's cost"
 			},
 			[27]={
 				[1]={
@@ -791,7 +791,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="While Dual Wielding, {2}% less attack speed and both weapons Hit separately\nOther modifiers to Attack speed also affect this Skill's cost"
+				text="While [DualWield|Dual Wielding], {2}% less attack speed and both weapons [Hit] separately\nOther modifiers to [Attack] speed also affect this Skill's cost"
 			},
 			[28]={
 				limit={
@@ -812,7 +812,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{1}% more damage and {2}% more\nattack speed while Dual Wielding\nOther modifiers to Attack speed also affect this Skill's cost"
+				text="{1}% more damage and {2}% more\nattack speed while [DualWield|Dual Wielding]\nOther modifiers to [Attack] speed also affect this Skill's cost"
 			},
 			[29]={
 				[1]={
@@ -837,7 +837,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{1}% more damage and {2}% less\nattack speed while Dual Wielding\nOther modifiers to Attack speed also affect this Skill's cost"
+				text="{1}% more damage and {2}% less\nattack speed while [DualWield|Dual Wielding]\nOther modifiers to [Attack] speed also affect this Skill's cost"
 			},
 			[30]={
 				[1]={
@@ -862,7 +862,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{1}% less damage and {2}% more\nattack speed while Dual Wielding\nOther modifiers to Attack speed also affect this Skill's cost"
+				text="{1}% less damage and {2}% more\nattack speed while [DualWield|Dual Wielding]\nOther modifiers to [Attack] speed also affect this Skill's cost"
 			},
 			[31]={
 				[1]={
@@ -891,7 +891,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{1}% less damage and {2}% less\nattack speed while Dual Wielding\nOther modifiers to Attack speed also affect this Skill's cost"
+				text="{1}% less damage and {2}% less\nattack speed while [DualWield|Dual Wielding]\nOther modifiers to [Attack] speed also affect this Skill's cost"
 			},
 			[32]={
 				limit={
@@ -912,7 +912,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="While Dual Wielding, {2}% more attack speed and both weapons Hit separately with {1}% more damage\nOther modifiers to Attack speed also affect this Skill's cost"
+				text="While [DualWield|Dual Wielding], {2}% more attack speed and both weapons [Hit] separately with {1}% more damage\nOther modifiers to [Attack] speed also affect this Skill's cost"
 			},
 			[33]={
 				[1]={
@@ -937,7 +937,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="While Dual Wielding, {2}% less attack speed and both weapons Hit separately with {1}% more damage\nOther modifiers to Attack speed also affect this Skill's cost"
+				text="While [DualWield|Dual Wielding], {2}% less attack speed and both weapons [Hit] separately with {1}% more damage\nOther modifiers to [Attack] speed also affect this Skill's cost"
 			},
 			[34]={
 				[1]={
@@ -962,7 +962,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="While Dual Wielding, {2}% more attack speed and both weapons Hit separately with {1}% less damage\nOther modifiers to Attack speed also affect this Skill's cost"
+				text="While [DualWield|Dual Wielding], {2}% more attack speed and both weapons [Hit] separately with {1}% less damage\nOther modifiers to [Attack] speed also affect this Skill's cost"
 			},
 			[35]={
 				[1]={
@@ -991,7 +991,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="While Dual Wielding, {2}% less attack speed and both weapons Hit separately with {1}% less damage\nOther modifiers to Attack speed also affect this Skill's cost"
+				text="While [DualWield|Dual Wielding], {2}% less attack speed and both weapons [Hit] separately with {1}% less damage\nOther modifiers to [Attack] speed also affect this Skill's cost"
 			}
 		},
 		stats={

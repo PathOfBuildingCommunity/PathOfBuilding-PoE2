@@ -51,7 +51,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Exposure Effect"
+				text="{0}% increased [Exposure] Effect"
 			},
 			[2]={
 				[1]={
@@ -64,7 +64,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Exposure Effect"
+				text="{0}% reduced [Exposure] Effect"
 			}
 		},
 		stats={

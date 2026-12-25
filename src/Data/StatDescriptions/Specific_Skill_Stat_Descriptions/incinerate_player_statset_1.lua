@@ -15,7 +15,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Ignited Ground duration is {0} second"
+				text="[IgnitedGround|Ignited Ground] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -28,7 +28,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ignited Ground duration is {0} seconds"
+				text="[IgnitedGround|Ignited Ground] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -55,7 +55,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ignites as though dealing {0} to {1} Fire damage"
+				text="[Ignite|Ignites] as though dealing {0} to {1} [Fire] damage"
 			}
 		},
 		stats={

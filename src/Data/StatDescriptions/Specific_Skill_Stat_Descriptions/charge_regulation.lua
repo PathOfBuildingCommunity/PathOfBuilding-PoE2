@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Critical Hit Chance while\nyou have a Power Charge"
+				text="{0}% more [Critical|Critical Hit] Chance while\nyou have a [Charges|Power Charge]"
 			},
 			[2]={
 				[1]={
@@ -24,7 +24,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Critical Hit Chance while\nyou have a Power Charge"
+				text="{0}% less [Critical|Critical Hit] Chance while\nyou have a [Charges|Power Charge]"
 			}
 		},
 		stats={
@@ -40,7 +40,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Critical Hit Chance while\nyou have a Power Charge"
+				text="{0}% increased [Critical|Critical Hit] Chance while\nyou have a [Charges|Power Charge]"
 			},
 			[2]={
 				[1]={
@@ -53,7 +53,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Critical Hit Chance while\nyou have a Power Charge"
+				text="{0}% reduced [Critical|Critical Hit] Chance while\nyou have a [Charges|Power Charge]"
 			}
 		},
 		stats={
@@ -69,7 +69,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Armour, Evasion and Energy Shield while you have an Endurance Charge"
+				text="{0}% more [Armour], [Evasion] and [EnergyShield|Energy Shield] while you have an [Charges|Endurance Charge]"
 			},
 			[2]={
 				[1]={
@@ -82,7 +82,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Armour, Evasion and Energy Shield while you have an Endurance Charge"
+				text="{0}% less [Armour], [Evasion] and [EnergyShield|Energy Shield] while you have an [Charges|Endurance Charge]"
 			}
 		},
 		stats={
@@ -98,7 +98,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Skill Speed while you have a Frenzy Charge"
+				text="{0}% more [SkillSpeed|Skill Speed] while you have a [Charges|Frenzy Charge]"
 			},
 			[2]={
 				[1]={
@@ -111,7 +111,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Skill Speed while you have a Frenzy Charge"
+				text="{0}% less [SkillSpeed|Skill Speed] while you have a [Charges|Frenzy Charge]"
 			}
 		},
 		stats={
@@ -127,7 +127,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Skill Speed while you have a Frenzy Charge"
+				text="{0}% increased [SkillSpeed|Skill Speed] while you have a [Charges|Frenzy Charge]"
 			},
 			[2]={
 				[1]={
@@ -140,7 +140,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Skill Speed while you have a Frenzy Charge"
+				text="{0}% reduced [SkillSpeed|Skill Speed] while you have a [Charges|Frenzy Charge]"
 			}
 		},
 		stats={
@@ -156,7 +156,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Consumes one of each Charge every second"
+				text="Consumes one of each [Charges|Charge] every second"
 			},
 			[2]={
 				[1]={
@@ -169,7 +169,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Consumes one of each Charge every {0} seconds"
+				text="Consumes one of each [Charges|Charge] every {0} seconds"
 			}
 		},
 		stats={

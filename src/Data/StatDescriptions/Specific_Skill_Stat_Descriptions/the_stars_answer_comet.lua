@@ -55,7 +55,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Chilled Ground duration is {0} second"
+				text="[ChilledGround|Chilled Ground] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -68,7 +68,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Chilled Ground duration is {0} seconds"
+				text="[ChilledGround|Chilled Ground] duration is {0} seconds"
 			}
 		},
 		stats={

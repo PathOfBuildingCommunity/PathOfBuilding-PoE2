@@ -20,7 +20,7 @@ return {
 						[2]=0
 					}
 				},
-				text="When you use this Skill, gain 1 Sacrificial Flame then take {1} Fire Damage per Sacrificial Flame"
+				text="When you use this Skill, gain 1 [SacrificialFlame|Sacrificial Flame] then take {1} [Fire] Damage per [SacrificialFlame|Sacrificial Flame]"
 			}
 		},
 		stats={
@@ -37,7 +37,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Attack speed per Sacrificial Flame"
+				text="{0}% more [Attack] speed per [SacrificialFlame|Sacrificial Flame]"
 			}
 		},
 		stats={
@@ -53,7 +53,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Damage per Sacrificial Flame"
+				text="{0}% more Damage per [SacrificialFlame|Sacrificial Flame]"
 			}
 		},
 		stats={
@@ -73,7 +73,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Teleports and Strikes {0} time, plus an additional\ntime per Sacrificial Flame"
+				text="Teleports and [Strike|Strikes] {0} time, plus an additional\ntime per [SacrificialFlame|Sacrificial Flame]"
 			},
 			[2]={
 				limit={
@@ -86,7 +86,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Teleports and Strikes {0} times, plus an additional\ntime per Sacrificial Flame"
+				text="Teleports and [Strike|Strikes] {0} times, plus an additional\ntime per [SacrificialFlame|Sacrificial Flame]"
 			},
 			[3]={
 				limit={
@@ -99,7 +99,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Teleports and Strikes {0} time, plus {1} additional\ntimes per Sacrificial Flame"
+				text="Teleports and [Strike|Strikes] {0} time, plus {1} additional\ntimes per [SacrificialFlame|Sacrificial Flame]"
 			},
 			[4]={
 				limit={
@@ -112,7 +112,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Teleports and Strikes {0} times, plus {1} additional\ntimes per Sacrificial Flame"
+				text="Teleports and [Strike|Strikes] {0} times, plus {1} additional\ntimes per [SacrificialFlame|Sacrificial Flame]"
 			}
 		},
 		stats={
@@ -129,7 +129,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Additional Strikes have {0}% more Attack speed"
+				text="Additional [Strike|Strikes] have {0}% more [Attack] speed"
 			},
 			[2]={
 				[1]={
@@ -142,7 +142,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Additional Strikes have {0}% less Attack speed"
+				text="Additional [Strike|Strikes] have {0}% less [Attack] speed"
 			}
 		},
 		stats={

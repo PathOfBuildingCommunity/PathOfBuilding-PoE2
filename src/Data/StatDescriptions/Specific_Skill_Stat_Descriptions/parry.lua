@@ -15,7 +15,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0} to {1} Added Physical Damage per 5 Evasion Rating on Shield"
+				text="{0} to {1} Added [Physical] Damage per 5 [Evasion|Evasion Rating] on [Shield]"
 			}
 		},
 		stats={

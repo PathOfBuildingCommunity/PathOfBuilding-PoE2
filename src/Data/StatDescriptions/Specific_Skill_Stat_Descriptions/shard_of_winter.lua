@@ -104,7 +104,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ice Shard can accumulate up to {0} Stage\nModifiers to number of Projectiles instead\napply to number of Stage accumulated"
+				text="Ice Shard can accumulate up to {0} [GainsStages|Stage]\nModifiers to number of [Projectile|Projectiles] instead\napply to number of [GainsStages|Stage] accumulated"
 			}
 		},
 		stats={
@@ -124,7 +124,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} to Explosion radius per Stage"
+				text="{0:+d} to Explosion radius per [GainsStages|Stage]"
 			}
 		},
 		stats={

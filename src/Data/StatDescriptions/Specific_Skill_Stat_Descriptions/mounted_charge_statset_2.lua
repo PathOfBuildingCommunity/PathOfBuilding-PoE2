@@ -75,7 +75,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Banner Aura radius is {0} metre"
+				text="Banner [Aura] radius is {0} metre"
 			},
 			[2]={
 				[1]={
@@ -88,7 +88,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Banner Aura radius is {0} metres"
+				text="Banner [Aura] radius is {0} metres"
 			}
 		},
 		stats={
@@ -133,7 +133,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Aura grants {0}% increased Stun Threshold"
+				text="Aura grants {0}% increased [StunThreshold|Stun Threshold]"
 			},
 			[2]={
 				[1]={
@@ -146,7 +146,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Aura grants {0}% reduced Stun Threshold"
+				text="Aura grants {0}% reduced [StunThreshold|Stun Threshold]"
 			}
 		},
 		stats={
@@ -162,7 +162,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Aura grants {0}% increased Stun Buildup"
+				text="Aura grants {0}% increased [Stun] Buildup"
 			},
 			[2]={
 				[1]={
@@ -175,7 +175,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Aura grants {0}% reduced Stun Buildup"
+				text="Aura grants {0}% reduced [Stun] Buildup"
 			}
 		},
 		stats={

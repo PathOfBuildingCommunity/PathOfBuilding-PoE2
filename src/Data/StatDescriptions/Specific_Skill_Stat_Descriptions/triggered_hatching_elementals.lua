@@ -40,7 +40,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Minion duration is {0} second"
+				text="[Minion] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -53,7 +53,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minion duration is {0} seconds"
+				text="[Minion] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -69,7 +69,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Skittering Stone"
+				text="[Limit] {0} Skittering Stone"
 			},
 			[2]={
 				limit={
@@ -78,7 +78,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Skittering Stones"
+				text="[Limit] {0} Skittering Stones"
 			}
 		},
 		stats={

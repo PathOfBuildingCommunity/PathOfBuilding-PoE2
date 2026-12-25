@@ -109,7 +109,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Bramble"
+				text="[Limit] {0} Bramble"
 			},
 			[2]={
 				limit={
@@ -118,7 +118,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Brambles"
+				text="[Limit] {0} Brambles"
 			}
 		},
 		stats={

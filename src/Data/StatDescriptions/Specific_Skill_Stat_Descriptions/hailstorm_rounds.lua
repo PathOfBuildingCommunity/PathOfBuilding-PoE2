@@ -84,7 +84,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Freeze Duration on Enemies"
+				text="{0}% more [Freeze] Duration on Enemies"
 			},
 			[2]={
 				[1]={
@@ -97,7 +97,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Freeze Duration on Enemies"
+				text="{0}% less [Freeze] Duration on Enemies"
 			}
 		},
 		stats={

@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Curse Immune"
+				text="[Curse] Immune"
 			}
 		},
 		stats={
@@ -27,7 +27,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hexproof"
+				text="[Hexproof]"
 			}
 		},
 		stats={
@@ -141,7 +141,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Avoids Frozen"
+				text="Avoids [Freeze|Frozen]"
 			},
 			[2]={
 				limit={
@@ -150,7 +150,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Cannot be Frozen"
+				text="Cannot be [Freeze|Frozen]"
 			}
 		},
 		stats={
@@ -166,7 +166,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Avoids Chilled"
+				text="Avoids [Chill|Chilled]"
 			},
 			[2]={
 				limit={
@@ -175,7 +175,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Cannot be Chilled"
+				text="Cannot be [Chill|Chilled]"
 			}
 		},
 		stats={
@@ -191,7 +191,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Avoids Ignited"
+				text="Avoids [Ignite|Ignited]"
 			},
 			[2]={
 				limit={
@@ -200,7 +200,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Cannot be Ignited"
+				text="Cannot be [Ignite|Ignited]"
 			}
 		},
 		stats={
@@ -216,7 +216,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Avoids Shocked"
+				text="Avoids [Shock|Shocked]"
 			},
 			[2]={
 				limit={
@@ -225,7 +225,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Cannot be Shocked"
+				text="Cannot be [Shock|Shocked]"
 			}
 		},
 		stats={
@@ -305,7 +305,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Removes Flask Charges"
+				text="Removes [Flask] Charges"
 			}
 		},
 		stats={
@@ -321,7 +321,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Inflicts Bleeding"
+				text="Inflicts [Bleeding|Bleeding]"
 			}
 		},
 		stats={
@@ -385,7 +385,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Enrages on Low Life"
+				text="Enrages on [LowLife|Low Life]"
 			}
 		},
 		stats={
@@ -417,7 +417,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Cannot be Life-Leeched"
+				text="Cannot be Life-[LifeLeech|Leeched]"
 			}
 		},
 		stats={
@@ -545,7 +545,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Slowing Potency of Debuffs on me"
+				text="{0}% more [Slow|Slowing] Potency of [Debuff|Debuffs] on me"
 			},
 			[2]={
 				[1]={
@@ -558,7 +558,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Slowing Potency of Debuffs on me"
+				text="{0}% less [Slow|Slowing] Potency of [Debuff|Debuffs] on me"
 			}
 		},
 		stats={

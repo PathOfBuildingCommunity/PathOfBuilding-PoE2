@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Culling Strike"
+				text="[CullingStrike|Culling Strike]"
 			}
 		},
 		stats={

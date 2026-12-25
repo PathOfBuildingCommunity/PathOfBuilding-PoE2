@@ -76,7 +76,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Inflicting Necrotic Poison with total predicted damage of at least {0}% of target's Ailment Threshold lures a serpent"
+				text="Inflicting [NecroticPoison|Necrotic Poison] with total predicted damage of at least {0}% of target's [AilmentThreshold|Ailment Threshold] lures a serpent"
 			}
 		},
 		stats={
