@@ -3240,6 +3240,9 @@ return function(mod, flag, skill)
 ["wither_on_hit_chance_rollovercapped"] = {
 	flag("Condition:CanWither"),
 },
+["skill_withering_presence_frequency_ms"] = {
+	flag("Condition:CanWither"),
+},
 ["discharge_damage_+%_if_3_charge_types_removed"] = {
 	mod("Damage", "INC", nil, 0, 0, { type = "Multiplier", var = "RemovableEnduranceCharge", limit = 1 }, { type = "Multiplier", var = "RemovableFrenzyCharge", limit = 1 }, { type = "Multiplier", var = "RemovablePowerCharge", limit = 1 }),
 },

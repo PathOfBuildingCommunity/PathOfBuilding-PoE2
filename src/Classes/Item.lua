@@ -3120,6 +3120,10 @@ function ItemClass:BuildModList()
 			skillVariants.ByrnabasTornadoColdPlayer = "ByrnabasTornadoLightningPlayer"
 		end
 	end
+	-- Cospri's Will grants its own version of the skill, without the gem's Spirit cost or Intelligence requirement.
+	if self.title == "Cospri's Will" then
+		skillVariants.WitheringPresencePlayer = "UniqueWitheringPresencePlayer"
+	end
 	for _, skill in ipairs(baseList:List(nil, "ExtraSkill")) do
 		if skill.name ~= "Unknown" then
 			-- Preserve explicit levels while resolving ambiguous names such as Parry by item type.
@@ -3128,7 +3132,7 @@ function ItemClass:BuildModList()
 			local skillId = skillVariants[skill.skillId] or display and display.gem and display.gem.grantedEffectId or skill.skillId
 			t_insert(self.grantedSkills, {
 				skillId = skillId,
-				legacySkillId = display and skillId ~= skill.skillId and skill.skillId or nil,
+				legacySkillId = skillId ~= skill.skillId and skill.skillId or nil,
 				level = skill.level,
 				noSupports = skill.noSupports,
 				noReservation = self.base and self.base.grantedSkillsHaveNoReservation or nil,
