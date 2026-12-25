@@ -252,6 +252,8 @@ local function applySpecial(val, spec)
 	end
 end
 
+-- Returns the described lines, and two maps keyed by line: the stat that it describes, and its keywords.
+-- Keywords map the displayed text to its KeywordPopups id, and are nil for lines without any
 return function(stats, scopeName, quality)
 	local rootScope = getScope(scopeName)
 
@@ -281,6 +283,7 @@ return function(stats, scopeName, quality)
 	-- Describe the stats
 	local out = { }
 	local lineMap = { }
+	local lineKeywords = { }
 	for _, descriptor in ipairs(descOrdered) do
 		local val = { }
 		local stat
@@ -338,10 +341,18 @@ return function(stats, scopeName, quality)
 				end
 			end):gsub("%%%%","%%")
 			for line in (statDesc.."\\n"):gmatch("([^\\]+)\\n") do
+				local keywords
+				-- GGG tags keywords as [id] or [id|displayed text]
+				for id, display in line:gmatch("%[([^|%]]+)|?([^%]]*)%]") do
+					keywords = keywords or { }
+					keywords[display ~= "" and display or id] = id
+				end
+				line = escapeGGGString(line)
 				t_insert(out, line)
 				lineMap[line] = stat
+				lineKeywords[line] = keywords
 			end
 		end
 	end
-	return out, lineMap
+	return out, lineMap, lineKeywords
 end

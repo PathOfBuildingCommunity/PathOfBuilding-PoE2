@@ -68,6 +68,7 @@ function SkillsTabClass:SkillsTab(build)
 	self:ControlHost()
 	self:Control()
 
+	---@type Build
 	self.build = build
 
 	self.socketGroupList = { }
@@ -963,6 +964,7 @@ function SkillsTabClass:CreateGemSlot(index)
 		self:AddUndoState()
 		self.build.buildFlag = true
 	end)
+	---@type fun(tooltip: Tooltip)
 	slot.quality.tooltipFunc = function(tooltip)
 		-- Reset the tooltip
 		tooltip:Clear()
@@ -1010,18 +1012,19 @@ function SkillsTabClass:CreateGemSlot(index)
 					local stats = { }
 					stats[qual.stat] = qual.value * 20
 					local statSet = grantedEffect.statSets[(qual.statSetIndexes[1] or 0) + 1] or grantedEffect.statSets[1]
-					local descriptions, lineMap = self.build.data.describeStats(stats, statSet.statDescriptionScope, true)
+					local descriptions, lineMap, keywordsByLine = self.build.data.describeStats(stats, statSet.statDescriptionScope, true)
 					-- line may be nil if the value results in no line due to not being enough quality
 					for _, line in ipairs(descriptions) do
 						if line then
 							local statName = lineMap[line] or qual.stat
+							local keywords = keywordsByLine[line]
 							-- Check if we have a handler for the mod in the gem's statMap or in the shared stat map for skills
 							if statSet.statMap[statName] or self.build.data.skillStatMap[statName] then
-								tooltip:AddLine(16, qual.color..line)
+								tooltip:AddLine(16, qual.color .. line, nil, nil, nil, keywords)
 							else
 								local line = colorCodes.UNSUPPORTED..line
 								line = main.notSupportedModTooltips and (line .. main.notSupportedTooltipText) or line
-								tooltip:AddLine(16, line)
+								tooltip:AddLine(16, line, nil, nil, nil, keywords)
 							end
 						end
 					end
@@ -1044,7 +1047,7 @@ function SkillsTabClass:CreateGemSlot(index)
 		end
 		-- Add stat comparisons for hovered quality (based on set quality)
 		if qualityStatsShown and self.displayGroup.gemList[index] then
-			local calcFunc, calcBase = self.build.calcsTab:GetMiscCalculator(self.build)
+			local calcFunc, calcBase = self.build.calcsTab:GetMiscCalculator()
 			if calcFunc then
 				local storedQuality = self.displayGroup.gemList[index].quality
 				self.displayGroup.gemList[index].quality = 20

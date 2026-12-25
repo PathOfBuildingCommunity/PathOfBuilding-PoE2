@@ -121,6 +121,7 @@ local TooltipClass = newClass("Tooltip")
 function TooltipClass:Tooltip()
 	self.lines = { }
 	self.blocks = { }
+	self.keywordTooltips = {}
 	self:Clear()
 	return self
 end
@@ -168,15 +169,16 @@ end
 -- Finds which keywords from self.keywords (displayed word -> keyword id) appear in a line.
 -- For one row of a wrapped line, pass the whole line and which part of it the row covers,
 -- so a keyword split over two rows is found on both
-function TooltipClass:FindKeywords(text, rowStart, rowLength)
-	if not self.keywords then
+-- Alternatively, the keywords applicable to a line can be provided as an argument
+function TooltipClass:FindKeywords(text, rowStart, rowLength, keywords)
+	if not (self.keywords or keywords) then
 		return
 	end
 	local plain = StripEscapes(text)
 	rowStart = rowStart or 1
 	local rowEnd = rowStart + (rowLength or #plain) - 1
 	local spans = { }
-	for word, id in pairs(self.keywords) do
+	for word, id in pairs(self.keywords or keywords) do
 		local popup = data.keywordPopups[id]
 		if popup and popup.description ~= "" then
 			local s, e = plain:find(word, 1, true)
@@ -195,7 +197,7 @@ function TooltipClass:FindKeywords(text, rowStart, rowLength)
 	return spans
 end
 
-function TooltipClass:AddLine(size, text, font, background, modLine)
+function TooltipClass:AddLine(size, text, font, background, modLine, keywords)
 	if text then
 		local fontToUse
 		if main.showFlavourText then
@@ -223,11 +225,11 @@ function TooltipClass:AddLine(size, text, font, background, modLine)
 						end
 					end
 					if activeColour then wrappedLine = wrappedLine .. "^7" end
-					t_insert(self.lines, { size = size, text = wrappedLine, block = #self.blocks, font = fontToUse, center = self.center, background = background, modLine = modLine, keywords = self:FindKeywords(line, rowStart, rowLength) })
+					t_insert(self.lines, { size = size, text = wrappedLine, block = #self.blocks, font = fontToUse, center = self.center, background = background, modLine = modLine, keywords = self:FindKeywords(line, rowStart, rowLength, keywords) })
 					rowStart = rowStart + rowLength + 1
 				end
 			else
-				t_insert(self.lines, { size = size, text = line, block = #self.blocks, font = fontToUse, center = self.center, background = background, modLine = modLine, keywords = self:FindKeywords(line) })
+				t_insert(self.lines, { size = size, text = line, block = #self.blocks, font = fontToUse, center = self.center, background = background, modLine = modLine, keywords = self:FindKeywords(line, nil, nil, keywords) })
 			end
 		end
 	end
@@ -566,6 +568,80 @@ function TooltipClass:CalculateColumns(ttY, ttX, ttH, ttW, viewPort)
 	end
 
 	return columns, maxColumnHeight, drawStack, extraColumnWidth
+end
+-- Hold Alt to keep the tooltip open, so the cursor can move into it.
+-- Hovering another node outside the tooltip switches to that node instead
+---@return boolean holdTooltip
+function TooltipClass:UpdatePin(hover, other)
+	local alt = IsKeyDown("ALT")
+	local holdTooltip = false
+	if alt and self.pinned then
+		local tooltip, depth = self:GetTooltipUnderCursor()
+		-- The node's own tooltip can overlap the node, which should stay clickable
+		local inTooltip = tooltip and (depth > 0 or hover ~= self.pinned)
+		holdTooltip = inTooltip or not (hover or other)
+	end
+	local pinned = alt and (holdTooltip and self.pinned or hover) or nil
+	if pinned ~= self.pinned then
+		self.keywordTooltips = {}
+	end
+	self.pinned = pinned
+	self.drawnBounds = nil
+	return holdTooltip
+end
+
+-- Returns the topmost open tooltip under the cursor, and its depth: 0 is the node's tooltip, 1 and up are keywords
+function TooltipClass:GetTooltipUnderCursor()
+	for depth = #self.keywordTooltips, 0, -1 do
+		local tooltip = self.keywordTooltips[depth] or self
+		if tooltip.drawnBounds and isMouseInRegion(tooltip.drawnBounds) then
+			return tooltip, depth
+		end
+	end
+end
+
+local function newKeywordTooltip(anchorKeywordRect)
+	local popup = data.keywordPopups[anchorKeywordRect.id]
+	local tooltip = new("Tooltip"):Tooltip()
+	tooltip.keywordId = anchorKeywordRect.id
+	tooltip.anchor = anchorKeywordRect
+	tooltip.maxWidth = 500
+	tooltip:AddLine(16, colorCodes.MAGIC .. popup.name)
+	tooltip:AddSeparator(10)
+	tooltip.keywords = {}
+	for id, display in popup.description:gmatch("%[([^|%]]+)|?([^%]]*)%]") do
+		if id ~= anchorKeywordRect.id then
+			tooltip.keywords[display ~= "" and display or id] = id
+		end
+	end
+	tooltip:AddLine(14, "^xA0A080" .. escapeGGGString(popup.description):gsub("\r", ""))
+	return tooltip
+end
+
+-- Opens the tooltip of the keyword under the cursor, replacing any opened from the same tooltip, and draws all open ones
+function TooltipClass:DrawKeywordTooltips(viewPort)
+	local tooltip, depth = self:GetTooltipUnderCursor()
+	if tooltip then
+		local hovered
+		for _, rect in ipairs(tooltip.keywordRects) do
+			-- Keywords can overlap, like "Energy Shield" and "Energy Shield Recharge", so use the longest
+			if isMouseInRegion(rect) and (not hovered or rect.width > hovered.width) then
+				hovered = rect
+			end
+		end
+		local open = self.keywordTooltips[depth + 1]
+		if hovered and not (open and open.keywordId == hovered.id) then
+			for i = #self.keywordTooltips, depth + 1, -1 do
+				self.keywordTooltips[i] = nil
+			end
+			t_insert(self.keywordTooltips, newKeywordTooltip(hovered))
+		end
+	end
+	for i, keywordTooltip in ipairs(self.keywordTooltips) do
+		local anchor = keywordTooltip.anchor
+		SetDrawLayer(nil, 100 + i)
+		keywordTooltip:Draw(anchor.x, anchor.y, anchor.width, anchor.height, viewPort)
+	end
 end
 --- Draws tooltip to screen
 ---@param x number x-coordinate to draw the tooltip at

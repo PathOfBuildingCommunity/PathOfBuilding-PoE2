@@ -629,8 +629,9 @@ function GemSelectClass:Draw(viewPort, noTooltip)
 			   DrawImage(nil, x, y, width, height)
 			end
 		end
-		if mOver and (not self.skillsTab.selControl or self.skillsTab.selControl._className ~= "GemSelectControl" or not self.skillsTab.selControl.dropped) and (not noTooltip or self.forceTooltip) then
-			local gemInstance = self.skillsTab.displayGroup.gemList[self.index]
+		local gemInstance = self.skillsTab.displayGroup.gemList[self.index]
+		local pin = self.tooltip:UpdatePin(mOver and gemInstance or nil)
+		if (mOver or pin) and (not self.skillsTab.selControl or self.skillsTab.selControl._className ~= "GemSelectControl" or not self.skillsTab.selControl.dropped) and (not noTooltip or self.forceTooltip) then
 			local cursorX, cursorY = GetCursorPos()
 			-- Clear the update params too, so the dropdown hover tooltip above knows to rebuild
 			self.tooltip:Clear(true)
@@ -643,11 +644,11 @@ function GemSelectClass:Draw(viewPort, noTooltip)
 
 			colorS = 0.5
 			colorA = 0.5
-			if cursorX > (x + width - 18) then
+			if not pin and (cursorX > (x + width - 18)) then
 				colorS = 1
 				self.tooltip:Clear()
 				self.tooltip:AddLine(16, "Only show Support gems")
-			elseif (cursorX > (x + width - 40) and cursorX < (cursorX + width - 20)) then
+			elseif not pin and (cursorX > (x + width - 40) and cursorX < (cursorX + width - 20)) then
 				colorA = 1
 				self.tooltip:Clear()
 				self.tooltip:AddLine(16, "Only show Active gems")
@@ -673,6 +674,9 @@ function GemSelectClass:Draw(viewPort, noTooltip)
 
 			SetDrawLayer(nil, 10)
 			self.tooltip:Draw(x, y, width, height, viewPort)
+			if self.tooltip.pinned then
+				self.tooltip:DrawKeywordTooltips(viewPort)
+			end
 			SetDrawLayer(nil, 0)
 		end
 	end

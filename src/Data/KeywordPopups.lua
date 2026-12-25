@@ -3606,7 +3606,7 @@ You cannot gain [SandGladiator|Champion of Sarn] or [BloodGladiator|Champion of 
 		["name"] = "Master of the Arena",
 	},
 	["Matching"] = {
-		["description"] = "Some support gems that provide a [Trigger|Triggered] skill for the supported skill to [Trigger] provide two versions of that skill, one which is an [Attack], marked with (<<support_context_attack>>), and one which is a [Spell], marked with <<support_context_spell>>).\13\
+		["description"] = "Some support gems that provide a [Trigger|Triggered] skill for the supported skill to [Trigger] provide two versions of that skill, one which is an [Attack], marked with (A), and one which is a [Spell], marked with S).\13\
 \13\
 Triggering the Matching version of that skill means that if the supported skill causing it to [Trigger] is an [Attack], it will [Trigger] the [Attack] version of the triggered skill, and if it is a [Spell], it will [Trigger] the [Spell] version.\13\
 If the supported skill is neither an [Attack] nor a [Spell], then it will [Trigger] the [Attack] version of the [Trigger|Triggered] skill if you have a [MartialWeapon|Martial Weapon] equipped, or the [Spell] version if you do not.",
