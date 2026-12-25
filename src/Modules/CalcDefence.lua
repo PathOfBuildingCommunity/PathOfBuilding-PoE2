@@ -1511,11 +1511,11 @@ function calcs.defence(env, actor)
 		output["Gear:EnergyShield"] = gearEnergyShield
 		output["Gear:Armour"] = gearArmour
 		output["Gear:Evasion"] = gearEvasion
-		output.CappingES = modDB:Flag(nil, "ArmourESRecoveryCap") and output.Armour < output.EnergyShield or modDB:Flag(nil, "EvasionESRecoveryCap") and output.Evasion < output.EnergyShield or env.configInput["conditionLowEnergyShield"]
+		output.CappingES = modDB:Flag(nil, "ArmourESRecoveryCap") and output.Armour < output.EnergyShield or modDB:Flag(nil, "EvasionESRecoveryCap") and output.Evasion < output.EnergyShield or calcs.getConfigInput(env, actor, "conditionLowEnergyShield")
 
 		if output.CappingES then
 			output.EnergyShieldRecoveryCap = modDB:Flag(nil, "ArmourESRecoveryCap") and modDB:Flag(nil, "EvasionESRecoveryCap") and m_min(output.Armour, output.Evasion) or modDB:Flag(nil, "ArmourESRecoveryCap") and output.Armour or modDB:Flag(nil, "EvasionESRecoveryCap") and output.Evasion or output.EnergyShield or 0
-			output.EnergyShieldRecoveryCap = env.configInput["conditionLowEnergyShield"] and m_min(output.EnergyShield * data.misc.LowPoolThreshold, output.EnergyShieldRecoveryCap) or output.EnergyShieldRecoveryCap
+			output.EnergyShieldRecoveryCap = calcs.getConfigInput(env, actor, "conditionLowEnergyShield") and m_min(output.EnergyShield * data.misc.LowPoolThreshold, output.EnergyShieldRecoveryCap) or output.EnergyShieldRecoveryCap
 		else
 			output.EnergyShieldRecoveryCap = output.EnergyShield or 0
 		end
@@ -2938,7 +2938,7 @@ function calcs.buildDefenceEstimations(env, actor)
 
 	-- Life Recoverable
 	output.LifeRecoverable = output.LifeUnreserved
-	if env.configInput["conditionLowLife"] then
+	if calcs.getConfigInput(env, actor, "conditionLowLife") then
 		output.LifeRecoverable = m_min(output.Life * (output.LowLifePercentage or data.misc.LowPoolThreshold) / 100, output.LifeUnreserved)
 		if output.LifeRecoverable < output.LifeUnreserved then
 			output.CappingLife = true
@@ -2960,7 +2960,7 @@ function calcs.buildDefenceEstimations(env, actor)
 		local initialLifeLossBelowHalfPrevented = modDB:Sum("BASE", nil, "LifeLossBelowHalfPrevented")
 		output["preventedLifeLossBelowHalf"] = (1 - output["preventedLifeLoss"] / 100) * initialLifeLossBelowHalfPrevented
 		local portionLife = 1
-		if not env.configInput["conditionLowLife"] then
+		if not calcs.getConfigInput(env, actor, "conditionLowLife") then
 			--portion of life that is lowlife
 			portionLife = m_min(output.Life * 0.5 / recoverable, 1)
 			output["preventedLifeLossTotal"] = output["preventedLifeLoss"] + output["preventedLifeLossBelowHalf"] * portionLife

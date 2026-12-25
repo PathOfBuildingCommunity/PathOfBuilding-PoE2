@@ -348,6 +348,7 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 	self.controls.modeParty.locked = function() return self.viewMode == "PARTY" end
 	self.controls.modeCompare = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.modeParty, "RIGHT" }, { 4, 0, 72, 20 }, "Compare", function()
 		self.viewMode = "COMPARE"
+		self.compareTab.configNeedsRebuild = true -- Minions may have new options
 	end)
 	self.controls.modeCompare.locked = function() return self.viewMode == "COMPARE" end
 	-- Skills

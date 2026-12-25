@@ -1800,15 +1800,15 @@ function calcs.offence(env, actor, activeSkill)
 	if activeSkill.skillTypes[SkillType.Warcry] then
 		local full_duration = calcSkillDuration(skillModList, skillCfg, activeSkill.skillData, env, enemyDB)
 		local actual_cooldown = calcSkillCooldown(skillModList, skillCfg, activeSkill.skillData)
-		local uptime = env.modDB:Flag(nil, "Condition:WarcryMaxHit") and 1 or m_min(full_duration / actual_cooldown, 1)
+		local uptime = modDB:Flag(nil, "Condition:WarcryMaxHit") and 1 or m_min(full_duration / actual_cooldown, 1)
 		local unscaledEffect = calcLib.mod(skillModList, skillCfg, "WarcryEffect", "BuffEffect")
 		output.WarcryEffectMod = unscaledEffect * uptime
 		if breakdown then
 			breakdown.WarcryEffectMod = {
 					s_format("%.2f ^8(effect modifiers)", unscaledEffect)
 			}
-			if env.modDB:Flag(nil, "Condition:WarcryMaxHit") or uptime ~= 1 then
-				if env.modDB:Flag(nil, "Condition:WarcryMaxHit") then
+			if modDB:Flag(nil, "Condition:WarcryMaxHit") or uptime ~= 1 then
+				if modDB:Flag(nil, "Condition:WarcryMaxHit") then
 					t_insert(breakdown.WarcryEffectMod, "* 100% uptime (WarcryMaxHit Override)")
 				elseif uptime ~= 1 then
 					t_insert(breakdown.WarcryEffectMod, s_format("* %.2f%% ^8(uptime)", uptime * 100))

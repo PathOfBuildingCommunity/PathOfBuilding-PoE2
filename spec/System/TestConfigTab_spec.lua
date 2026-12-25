@@ -479,4 +479,184 @@ describe("TestConfig", function()
 			end)
 		end)
 	end)
+
+	describe("minions", function()
+		local configTab
+		local function recalc()
+			configTab:BuildModList()
+			build.buildFlag = true
+			runCallback("OnFrame")
+		end
+		local function selectActor(label)
+			for index, actor in ipairs(configTab.controls.actorSelect.list) do
+				if actor.label == label then
+					configTab.controls.actorSelect:SetSel(index)
+				end
+			end
+			assert.equals(label, configTab.controls.actorSelect:GetSelValue().label)
+		end
+
+		before_each(function()
+			configTab = build.configTab
+			build.viewMode = "CONFIG"
+			local gear = build.itemsTab:NewItemSet(2, "Squire")
+			local spear = new("Item"):Item("Rarity: RARE\nTest\nHardwood Spear\nAdds 20 to 30 Physical Damage\n50% increased Damage if you've Killed Recently")
+			build.itemsTab:AddItem(spear, true)
+			gear["Weapon 1"].selItemId = spear.id
+			build.skillsTab:PasteSocketGroup("skillId:SquireCompanionPlayer Summon Squire 19/0  1\nWhirling Slash 12/0  1\nClose Combat I 1/0  1")
+			local group = build.skillsTab.socketGroupList[1]
+			group.gemList[1].skillMinionItemSet = gear.id
+			group.includeInFullDPS = true
+			build.skillsTab:PasteSocketGroup("Spark 10/0  1")
+			recalc()
+		end)
+
+		it("has separate values for options that describe the actor", function()
+			local controls = configTab.varControls
+			-- Only the Squire has the weapon and the skill that use these
+			assert.is_false(controls.conditionKilledRecently:IsShown())
+			assert.is_false(controls.whirlwindStages:IsShown())
+			selectActor("Squire")
+			assert.is_true(controls.conditionKilledRecently:IsShown())
+			assert.is_true(controls.whirlwindStages:IsShown())
+			-- These are shared between all actors
+			assert.is_false(controls.enemyIsBoss:IsShown())
+			assert.is_false(controls.enemyDistance:IsShown())
+			assert.is_false(configTab.controls.customModsAddBlock:IsShown())
+
+			local env = build.calcsTab.mainEnv
+			local dps = env.minion.output.TotalDPS
+			local tooltip = new("Tooltip"):Tooltip()
+			controls.conditionKilledRecently.tooltipFunc(tooltip)
+			local text = { }
+			for _, line in ipairs(tooltip.lines) do
+				table.insert(text, line.text or "")
+			end
+			assert.is_truthy(table.concat(text, "\n"):find("Toggling this option will give you", 1, true))
+			assert.is_nil(configTab.input["Squire:conditionKilledRecently"])
+
+			controls.conditionKilledRecently.changeFunc(true)
+			controls.whirlwindBuffLightning.changeFunc(true)
+			runCallback("OnFrame")
+			env = build.calcsTab.mainEnv
+			assert.is_true(env.minion.output.TotalDPS > dps)
+			assert.is_truthy(env.minion.modDB:Flag(nil, "Condition:KilledRecently"))
+			assert.is_falsy((env.modDB:Flag(nil, "Condition:KilledRecently")))
+			assert.is_truthy(env.enemyDB:Flag(nil, "Condition:Shocked"))
+
+			selectActor("Player and enemy")
+			runCallback("OnFrame")
+			assert.is_true(controls.enemyDistance:IsShown())
+			assert.is_nil(configTab.input.conditionKilledRecently)
+			assert.is_falsy(controls.conditionKilledRecently.state)
+
+			-- Every control can be drawn for both actors
+			for _, actor in ipairs({ "Squire", "Player and enemy" }) do
+				selectActor(actor)
+				for _, control in pairs(configTab.controls) do
+					control:IsShown()
+					control:GetProperty("label")
+					if control.borderFunc then
+						control.borderFunc()
+					end
+				end
+			end
+		end)
+
+		it("keeps the minion's values when it isn't the main skill, and saves them with the build", function()
+			local dps = build.calcsTab.mainOutput.FullDPS
+			build.mainSocketGroup = 2
+			recalc()
+			assert.is_nil(build.calcsTab.mainEnv.minion)
+			selectActor("Squire")
+			local control = configTab.varControls.conditionKilledRecently
+			assert.is_true(control:IsShown())
+			control.changeFunc(true)
+			configTab.varControls.resourceGainMode.selFunc(2, { val = "AVERAGE" })
+			runCallback("OnFrame")
+			assert.is_true(build.calcsTab.mainOutput.FullDPS > dps)
+
+			build.skillsTab.socketGroupList[1].enabled = false
+			recalc()
+			assert.equals("PLAYER", configTab.configActor)
+			assert.is_false(configTab.controls.actorSelect:IsShown())
+
+			local xml = build:SaveDB("Test")
+			assert.is_nil(xml:find("Squire:resourceGainMode", 1, true))
+			loadBuildFromXML(xml)
+			assert.is_true(build.configTab.input["Squire:conditionKilledRecently"])
+		end)
+
+		it("shares one set of values between all other minions, and migrates the former minion options to it", function()
+			build.skillsTab:PasteSocketGroup("Skeletal Reaver 15/0  1")
+			build.skillsTab:PasteSocketGroup("Skeletal Sniper 15/0  1")
+			build.skillsTab:PasteSocketGroup("Spectre: Ribrattle 15/0  1")
+			build.mainSocketGroup = 3
+			configTab.input.raiseSpectreEnableCurses = false
+			configTab.input.minionsUsePowerCharges = true
+			configTab.input.minionsOverridePowerCharges = 2
+			configTab.input.multiplierMinionRage = 20
+			configTab.input.enemyDistance = 60
+			loadBuildFromXML(build:SaveDB("Test"))
+			configTab = build.configTab
+			build.viewMode = "CONFIG"
+			recalc()
+			assert.is_nil(configTab.input.minionsUsePowerCharges)
+			local labels = { }
+			for _, actor in ipairs(configTab.controls.actorSelect.list) do
+				table.insert(labels, actor.label)
+			end
+			assert.same({ "Player and enemy", "Player minions", "Squire" }, labels)
+
+			for _, case in ipairs({ { group = 1, charges = 0 }, { group = 3, charges = 2 }, { group = 4, charges = 2 } }) do
+				build.mainSocketGroup = case.group
+				recalc()
+				local env = build.calcsTab.mainEnv
+				assert.equals(case.charges, env.minion.output.PowerCharges)
+				assert.equals(0, env.player.output.PowerCharges)
+				-- The distance to the enemy is shared
+				assert.equals(60, env.minion.mainSkill.skillCfg.skillDist)
+				assert.equals(60, env.minion.modDB:Sum("BASE", nil, "Multiplier:enemyDistance"))
+			end
+
+			-- Options of the summoning skill are on by default, which must not override the player turning them off
+			build.mainSocketGroup = 5
+			recalc()
+			for _, minionSkill in ipairs(build.calcsTab.mainEnv.minion.activeSkillList) do
+				assert.is_falsy(minionSkill.skillData.enable)
+			end
+
+			build.mainSocketGroup = 3
+			recalc()
+			assert.equals(20, build.calcsTab.mainOutput.Minion.Rage)
+			local controls = configTab.varControls
+			assert.is_false(controls.multiplierRage:IsShown())
+			selectActor("Player minions")
+			assert.is_true(controls.multiplierRage:IsShown())
+			assert.equals("20", controls.multiplierRage.buf)
+			loadBuildFromXML(build:SaveDB("Test"))
+			assert.equals(2, build.configTab.input["Minions:overridePowerCharges"])
+		end)
+
+		it("can be compared with another build", function()
+			assert.is_true(build.compareTab:ImportBuild(build:SaveDB("Test"), "Copy"))
+			local compareTab = build.compareTab
+			compareTab.compareViewMode = "CONFIG"
+			configTab.input["Squire:buffOnslaught"] = true
+			local viewPort = { x = 0, y = 0, width = 1600, height = 1000 }
+			compareTab:Draw(viewPort, { })
+			local options = compareTab.configControls["Squire:buffOnslaught"]
+			assert.is_true(options.primaryControl.state)
+			assert.is_false(options.compareControl.state)
+			options.compareControl.changeFunc(true)
+			assert.is_true(compareTab:GetActiveCompare().configTab.input["Squire:buffOnslaught"])
+
+			-- Options that were set for a minion since then are added when returning to the tab
+			assert.is_nil(compareTab.configControls["Squire:conditionKilledRecently"])
+			configTab.input["Squire:conditionKilledRecently"] = true
+			build.controls.modeCompare.onClick()
+			compareTab:Draw(viewPort, { })
+			assert.is_true(compareTab.configControls["Squire:conditionKilledRecently"].primaryControl.state)
+		end)
+	end)
 end)
