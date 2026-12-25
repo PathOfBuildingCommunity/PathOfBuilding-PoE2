@@ -408,6 +408,15 @@ function calcs.buildModListForNode(env, node, reuse, incSmallPassiveSkill, inclu
 	return modList
 end
 
+-- Use the same scaling for actual allocations and the Power Report's passive probes.
+function calcs.getSmallPassiveSkillEffect(nodeList)
+	local inc = 0
+	for _, node in pairs(nodeList) do
+		inc = inc + node.modList:Sum("INC", nil, "SmallPassiveSkillEffect")
+	end
+	return inc
+end
+
 -- Build list of modifiers from the listed tree nodes
 function calcs.buildModListForNodeList(env, nodeList, finishJewels, includeKeystoneMods)
 	-- Initialise radius jewels
@@ -416,13 +425,8 @@ function calcs.buildModListForNodeList(env, nodeList, finishJewels, includeKeyst
 		rad.data.modSource = "Tree:"..rad.nodeId
 	end
 
-	-- calculate inc from SmallPassiveSkillEffect
-	local inc = 0
-	for _, node in pairs(nodeList) do
-		inc = inc + node.modList:Sum("INC", nil ,"SmallPassiveSkillEffect")
-	end
-
 	-- Add node modifiers
+	local inc = calcs.getSmallPassiveSkillEffect(nodeList)
 	local modList = new("ModList"):ModList()
 	-- Outside MAIN mode the per-node list is merged into modList and then
 	-- dropped, so a single list can be recycled for every node instead of
@@ -768,6 +772,11 @@ local function defaultRadiusJewelFunc(node, out, data)
 			data[stat] = (data[stat] or 0) + out:Sum("BASE", nil, stat)
 		end
 	end
+end
+
+-- Whether a radius jewel's effect on a passive only depends on that passive's type
+function calcs.isSimpleRadiusJewel(rad)
+	return rad.func == defaultRadiusJewelFunc or (rad.type == "Other" and rad.item.baseName:find("Time%-Lost") ~= nil)
 end
 
 local function replaceWeaponSetActiveSkills(targetEnv, sourceEnv, sourceSet)
@@ -1182,6 +1191,9 @@ function calcs.initEnv(build, mode, override, specEnv)
 				env.allocNodes[nodeId] = nil
 			end
 		end
+		if override.onUnallocatedLookup then
+			setmetatable(env.allocNodes, { __index = override.onUnallocatedLookup })
+		end
 	end
 
 	local nodesModsList = calcs.buildModListForNodeList(env, env.allocNodes, true, true)
@@ -1388,7 +1400,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 							if func.type ~= "Self" and node.nodesInRadius then
 								-- Add nearby unallocated nodes to the extra node list
 								for nodeId, node in pairs(node.nodesInRadius[effectiveRadiusIndex]) do
-									if not env.allocNodes[nodeId] then
+									if not rawget(env.allocNodes, nodeId) then
 										env.extraRadiusNodeList[nodeId] = env.spec.nodes[nodeId]
 									end
 								end
@@ -1414,7 +1426,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 							if funcData.type ~= "Self" and node.nodesInRadius then
 								-- Add nearby unallocated nodes to the extra node list
 								for nodeId, node in pairs(node.nodesInRadius[radius]) do
-									if not env.allocNodes[nodeId] then
+									if not rawget(env.allocNodes, nodeId) then
 										env.extraRadiusNodeList[nodeId] = env.spec.nodes[nodeId]
 									end
 								end
