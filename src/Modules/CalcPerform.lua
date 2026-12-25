@@ -2107,9 +2107,23 @@ function calcs.perform(env, skipEHP)
 		end
 	end
 
+	local convertedManaRegenMods = { }
+	local function applyManaRegenToFlaskRecovery()
+		if modDB:Flag(nil, "ManaRegenAppliesToFlaskManaRecovery") then
+			for _, value in ipairs(modDB:Tabulate("INC", nil, "ManaRegen")) do
+				local mod = value.mod
+				if not convertedManaRegenMods[mod] then
+					convertedManaRegenMods[mod] = true
+					modDB:NewMod("FlaskManaRecovery", "INC", mod.value, mod.source, mod.flags, mod.keywordFlags, unpack(mod))
+				end
+			end
+		end
+	end
+
 	if env.mode_combat then
 		-- This needs to be done in 2 steps to account for effects affecting life recovery from flasks
 		-- For example Sorrow of the Divine and buffs (like flask recovery watchers eye)
+		applyManaRegenToFlaskRecovery()
 		mergeFlasks(env.flasks, false, true)
 		mergeCharms(env.charms)
 
@@ -3750,6 +3764,7 @@ function calcs.perform(env, skipEHP)
 			end
 		end
 	end
+	applyManaRegenToFlaskRecovery()	
 	-- Defence/offence calculations
 	calcs.defence(env, env.player)
 	local function getSkillExposureEffect(source, element)
