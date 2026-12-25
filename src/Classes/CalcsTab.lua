@@ -107,7 +107,7 @@ function CalcsTabClass:CalcsTab(build)
 				self:AddUndoState()
 			end, "Show stats for the minion instead of the player.")
 		}, },
-		{ label = "Minion", flag = "minion", { controlName = "mainSkillMinion",
+		{ label = "Minion Set", flag = "minion", { controlName = "mainSkillMinion",
 					control = new("DropDownControl"):DropDownControl(nil, { 0, 0, 160, 16 }, nil, function(index, value)
 				local mainSocketGroup = self.build.skillsTab.socketGroupList[self.input.skill_number]
 				local srcInstance = mainSocketGroup.displaySkillListCalcs[mainSocketGroup.mainActiveSkillCalcs].activeEffect.srcInstance

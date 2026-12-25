@@ -76,6 +76,7 @@ end
 ---@field removeNodes table<Node|number, boolean>? A set of passive nodes. Only keyed by node id for anointed nodes.
 ---@field repSlotName string? The name of the replaced item slot
 ---@field repItem Item?
+---@field minionItems table? Replaces items for minions using the item set given by id. Keyed by base slot name, with false for an empty slot
 ---@field toggleFlask Item? Item object used as a table key.
 ---@field toggleCharm Item? Item object used as a table key.
 ---@field conditions string[]?
@@ -120,7 +121,7 @@ function calcs.getMiscCalculator(build)
 			-- The first call builds the reusable environment from scratch, like calcFullDPS does.
 			local accelerate = fastEnv and fastCalcOptions or nil
 			fastEnv = calcs.initEnv(build, "CALCULATOR", override, { cachedPlayerDB = cachedPlayerDB, cachedEnemyDB = cachedEnemyDB, cachedMinionDB = cachedMinionDB, env = fastEnv, accelerate = accelerate })
-			fastEnv.override = override
+			fastEnv.override = override or { }
 			fastEnv.triggerSourceCache = {}
 			calcs.perform(fastEnv, fastCalcOptions.skipEHP)
 			if useFullDPS ~= false and usedFullDPS then
@@ -601,9 +602,45 @@ function calcs.buildOutput(build, mode)
 			end
 		end
 
+		-- Minions have their own values for some config options, so what they use is also tracked per config key.
+		-- Only the main skill's minion is fully calculated in this env, so the others are taken from the env of their skill
+		env.configMinions = { }
+		local skillMinions = { }
+		local actors = { env.player, env.minion }
+		for _, activeSkill in ipairs(env.player.activeSkillList) do
+			if activeSkill.minion and activeSkill.minion.configKey then
+				local cached = GlobalCache.cachedData[mode][cacheSkillUUID(activeSkill, env)]
+				local minion = activeSkill == env.player.mainSkill and env.minion or cached and cached.Env.minion
+				if minion then
+					skillMinions[activeSkill] = minion
+					if minion ~= env.minion then
+						t_insert(actors, minion)
+					end
+					local configMinion = env.configMinions[minion.configKey]
+					if not configMinion then
+						configMinion = {
+							activeSkillList = { },
+							configUsed = { skillsUsed = { }, conditionsUsed = { }, multipliersUsed = { }, perStatsUsed = { }, modsUsed = { } },
+						}
+						env.configMinions[minion.configKey] = configMinion
+					end
+					-- The main skill's minion represents all minions with the same key if possible
+					if minion == env.minion or not configMinion.modDB then
+						configMinion.modDB, configMinion.mainSkill = minion.modDB, minion.mainSkill
+					end
+					minion.configUsed = configMinion.configUsed
+					for _, minionSkill in ipairs(minion.activeSkillList) do
+						t_insert(configMinion.activeSkillList, minionSkill)
+						for _, skillEffect in ipairs(minionSkill.effectList) do
+							minion.configUsed.skillsUsed[skillEffect.grantedEffect.name] = true
+						end
+					end
+				end
+			end
+		end
+
 		env.conditionsUsed = { }
 		env.enemyConditionsUsed = { }
-		env.minionConditionsUsed = { }
 		env.multipliersUsed = { }
 		env.enemyMultipliersUsed = { }
 		env.perStatsUsed = { }
@@ -639,7 +676,11 @@ function calcs.buildOutput(build, mode)
 			end
 		end
 		local function addModTags(actor, mod)
+			local used = actor == env.player and env or actor and actor.configUsed
 			addTo(env.modsUsed, mod.name, mod)
+			if used and used ~= env then
+				addTo(used.modsUsed, mod.name, mod)
+			end
 
 			-- Imply enemy conditionals based on damage type
 			-- Needed to preemptively show config options for elemental ailments
@@ -656,10 +697,8 @@ function calcs.buildOutput(build, mode)
 				if tag.type == "IgnoreCond" then
 					break
 				elseif tag.type == "Condition" then
-					if actor == env.player then
-						addVarTag(env.conditionsUsed, tag, mod)
-					else
-						addVarTag(env.minionConditionsUsed, tag, mod)
+					if used then
+						addVarTag(used.conditionsUsed, tag, mod)
 					end
 				elseif tag.type == "ActorCondition" and tag.var then
 					if tag.actor == "enemy" then
@@ -669,16 +708,16 @@ function calcs.buildOutput(build, mode)
 					end
 				elseif tag.type == "Multiplier" or tag.type == "MultiplierThreshold" then
 					if not tag.actor then
-						if actor == env.player then
-							addVarTag(env.multipliersUsed, tag, mod)
+						if used then
+							addVarTag(used.multipliersUsed, tag, mod)
 						end
 					elseif tag.actor == "enemy" then
 						addVarTag(env.enemyMultipliersUsed, tag, mod)
 					end
 				elseif tag.type == "PerStat" or tag.type == "StatThreshold" then
 					if not tag.actor then
-						if actor == env.player then
-							addStatTag(env.perStatsUsed, tag, mod)
+						if used then
+							addStatTag(used.perStatsUsed, tag, mod)
 						end
 					elseif tag.actor == "enemy" then
 						addStatTag(env.enemyPerStatsUsed, tag, mod)
@@ -686,7 +725,7 @@ function calcs.buildOutput(build, mode)
 				end
 			end
 		end
-		for _, actor in ipairs({env.player, env.minion}) do
+		for _, actor in ipairs(actors) do
 			for modName, modList in pairs(actor.modDB.mods) do
 				for _, mod in ipairs(modList) do
 					addModTags(actor, mod)
@@ -703,10 +742,11 @@ function calcs.buildOutput(build, mode)
 					addTo(env.tagTypesUsed, tag.type, mod)
 				end
 			end
-			if activeSkill.minion and activeSkill.minion.activeSkillList then
-				for _, activeSkill in pairs(activeSkill.minion.activeSkillList) do
+			local minion = skillMinions[activeSkill] or activeSkill.minion
+			if minion and minion.activeSkillList then
+				for _, activeSkill in pairs(minion.activeSkillList) do
 					for _, mod in ipairs(activeSkill.baseSkillModList) do
-						addModTags(env.minion, mod)
+						addModTags(minion, mod)
 					end
 				end
 			end
@@ -738,8 +778,6 @@ function calcs.buildOutput(build, mode)
 --		ConPrintTable(env.conditionsUsed)
 --		ConPrintf("=== Mult ===")
 --		ConPrintTable(env.multipliersUsed)
---		ConPrintf("=== Minion Cond ===")
---		ConPrintTable(env.minionConditionsUsed)
 --		ConPrintf("=== Enemy Cond ===")
 --		ConPrintTable(env.enemyConditionsUsed)
 --		ConPrintf("=== Enemy Mult ===")

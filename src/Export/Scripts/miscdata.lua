@@ -16,23 +16,30 @@ local poiseThreshold = ""
 local leechResistance = ""
 local minionLevel = ""
 for stats in dat("DefaultMonsterStats"):Rows() do
-	evasion = evasion .. stats.Evasion .. ", "
 	accuracy = accuracy .. stats.Accuracy .. ", "
 	life = life .. stats.MonsterLife .. ", "
 	allyLife = allyLife .. stats.MinionLife .. ", "
 	damage = damage .. stats.Damage .. ", "
 	allyDamage = allyDamage .. stats.MinionDamage .. ", "
-	armour = armour .. stats.Armour .. ", "
 	ailmentThreshold = ailmentThreshold .. stats.AilmentThreshold .. ", "
 	poiseThreshold = poiseThreshold .. stats.PoiseThreshold .. ", "
 	leechResistance = leechResistance .. stats.LeechResistance .. ", "
 end
--- Table was incorrect is PoE 1 but seems to be correct for PoE 2. Keeping here just in case
---for i = 1, 100 do
-	--armour = armour .. math.floor((dat("GameConstants"):GetRow("Id", "MonsterArmourBase").Value + 2.5 * i ) * ( ( 1 + dat("GameConstants"):GetRow("Id", "MonsterArmourImprovement").Value / dat("GameConstants"):GetRow("Id", "MonsterArmourImprovement").Divisor / 100 ) ^ i)) .. ", "
---end
+local function monsterConstant(id)
+	local row = dat("GameConstants"):GetRow("Id", id)
+	return row.Value / row.Divisor
+end
+local function monsterDefence(name, level)
+	local base = math.floor(monsterConstant("Monster" .. name .. "Base") + monsterConstant("Monster" .. name .. "Incremental") * level)
+	local growthPercent = math.floor(100 * (1 + monsterConstant("Monster" .. name .. "Improvement") / 100) ^ level)
+	return math.floor(base * growthPercent / 100)
+end
+for level = 1, 100 do
+	evasion ..= monsterDefence("Evasion", level) .. ", "
+	armour ..= monsterDefence("Armour", level) .. ", "
+end
 out:write('-- From DefaultMonsterStats.dat\n')
-out:write('data.monsterEvasionTable = { '..evasion..'}\n') --This table is off by about 0.5% in some cases but is quicker than generating the value at runtime
+out:write('data.monsterEvasionTable = { '..evasion..'}\n')
 out:write('data.monsterAccuracyTable = { '..accuracy..'}\n')
 out:write('data.monsterLifeTable = { '..life..'}\n')
 out:write('data.monsterAllyLifeTable = { '..allyLife..'}\n')

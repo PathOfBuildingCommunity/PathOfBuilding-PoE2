@@ -1217,9 +1217,43 @@ local function makeConfigControl(varData, inputTable, configTab, buildObj, sourc
 		if sourceControl then
 			control.tooltipText = sourceControl.tooltipText
 			control.tooltipFunc = sourceControl.tooltipFunc
+		else
+			control.tooltipText = varData.tooltip
 		end
 	end
 	return control
+end
+
+-- All options of the player, followed by a section for each kind of minion with the options that either build has set for it
+function CompareTabClass:GetConfigOptions(pInput, cInput)
+	local minionVars, configKeys = { }, { }
+	for _, input in ipairs({ pInput, cInput }) do
+		for var in pairs(input) do
+			local configKey = var:match("^(%w+):")
+			if configKey then
+				minionVars[var] = true
+				if not isValueInArray(configKeys, configKey) then
+					t_insert(configKeys, configKey)
+				end
+			end
+		end
+	end
+	table.sort(configKeys)
+	local options = { }
+	for _, varData in ipairs(self.configOptions) do
+		t_insert(options, varData)
+	end
+	for _, configKey in ipairs(configKeys) do
+		local label = self.primaryBuild.configTab:GetMinionLabel(configKey)
+		t_insert(options, { section = label, col = 1 })
+		for _, varData in ipairs(self.configOptions) do
+			local var = varData.var and configKey .. ":" .. varData.var
+			if minionVars[var] then
+				t_insert(options, setmetatable({ var = var, minionLabel = label }, { __index = varData }))
+			end
+		end
+	end
+	return options
 end
 
 -- Rebuild interactive config controls for all config options (both primary and compare builds)
@@ -1235,9 +1269,9 @@ function CompareTabClass:RebuildConfigControls(compareEntry)
 
 	if not compareEntry then return end
 
-	local configOptions = self.configOptions
 	local pInput = self.primaryBuild.configTab.input or {}
 	local cInput = compareEntry.configTab.input or {}
+	local configOptions = self:GetConfigOptions(pInput, cInput)
 	local primaryBuild = self.primaryBuild
 
 	local currentSection = nil
@@ -1372,6 +1406,7 @@ function CompareTabClass:UpdateBuildSelector()
 	if self.activeCompareIndex > 0 and self.activeCompareIndex <= #list then
 		self.controls.compareBuildSelect.selIndex = self.activeCompareIndex
 	end
+	self.configNeedsRebuild = true
 end
 
 -- Get the active comparison entry
@@ -2118,6 +2153,9 @@ end
 function CompareTabClass:LayoutConfigView(contentVP, compareEntry)
 	if self.compareViewMode ~= "CONFIG" or not compareEntry then return end
 
+	-- The tooltips of the player's options are shared with the Config tab, where they are for the selected actor
+	self.primaryBuild.configTab:SetConfigActor("PLAYER")
+
 	-- Rebuild controls if compare entry changed or config was modified
 	if self.configCompareId ~= self.activeCompareIndex or self.configNeedsRebuild then
 		self:RebuildConfigControls(compareEntry)
@@ -2676,7 +2714,7 @@ function CompareTabClass:ComparePowerBuilder(compareEntry, powerStat, categories
 	if categories.config then
 		local pInput = self.primaryBuild.configTab.input or {}
 		local cInput = compareEntry.configTab.input or {}
-		for _, varData in ipairs(self.configOptions) do
+		for _, varData in ipairs(self:GetConfigOptions(pInput, cInput)) do
 			if varData.var and varData.apply and varData.type ~= "text" then
 				local pVal, cVal = self:NormalizeConfigVals(varData, pInput[varData.var], cInput[varData.var])
 				if pVal ~= cVal then
@@ -3074,7 +3112,7 @@ function CompareTabClass:ComparePowerBuilder(compareEntry, powerStat, categories
 			return s:gsub("%^%x", ""):gsub("%^x%x%x%x%x%x%x", "")
 		end
 
-		for _, varData in ipairs(self.configOptions) do
+		for _, varData in ipairs(self:GetConfigOptions(pInput, cInput)) do
 			if varData.var and varData.apply and varData.type ~= "text" then
 				local pVal = pInput[varData.var]
 				local cVal = cInput[varData.var]
@@ -3111,6 +3149,9 @@ function CompareTabClass:ComparePowerBuilder(compareEntry, powerStat, categories
 							-- Build display name with value change description
 							local displayName = varData.label or varData.var
 							displayName = displayName:gsub(":$", "")
+							if varData.minionLabel then
+								displayName = varData.minionLabel .. ": " .. displayName
+							end
 
 							local pDisplay = stripColors(self:FormatConfigValue(varData, pVal))
 							local cDisplay = stripColors(self:FormatConfigValue(varData, cVal))
@@ -4511,8 +4552,8 @@ function CompareTabClass:DrawCalcsSkillHeader(vp, compareEntry, headerHeight, pr
 	if drawLabel("Show Minion Stats", rightX, rightY, self.controls.cmpCalcsShowMinion) then rightY = rightY + rowH end
 
 	-- Minion
-	if drawLabel("Minion", leftX, leftY, self.controls.primCalcsMinion) then leftY = leftY + rowH end
-	if drawLabel("Minion", rightX, rightY, self.controls.cmpCalcsMinion) then rightY = rightY + rowH end
+	if drawLabel("Minion Set", leftX, leftY, self.controls.primCalcsMinion) then leftY = leftY + rowH end
+	if drawLabel("Minion Set", rightX, rightY, self.controls.cmpCalcsMinion) then rightY = rightY + rowH end
 
 	-- Minion Skill
 	if drawLabel("Minion Skill", leftX, leftY, self.controls.primCalcsMinionSkill) then leftY = leftY + rowH end

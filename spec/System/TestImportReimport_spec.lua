@@ -305,6 +305,54 @@ Fireball 20/0  1
 		assert.are.equal(0, build.itemsTab.slots["Gloves Jewel Socket 2"].selItemId)
 	end)
 
+	it("imports and refreshes the Squire's equipment separately from the player's", function()
+		local itemsTab = build.itemsTab
+		local playerSet = itemsTab.activeItemSet
+		local payload = buildImportPayload({
+			makeImportItem("Linen Wraps", "Gloves", "player-gloves"),
+		}, {
+			makeGemEntry(false, "Summon Squire", 19, { makeGemEntry(false, "Earthquake", 12) }),
+		})
+		local gloves = makeImportItem("Linen Wraps", "MercenaryCompanionGloves", "squire-gloves")
+		local jewel = makeImportItem("Ruby", "PassiveJewels", "squire-jewel")
+		jewel.baseType, jewel.socket = "Ruby", 0
+		gloves.sockets = { { type = "jewel" } }
+		gloves.socketedItems = { jewel }
+		payload.squire = {
+			makeImportItem("Wooden Club", "MercenaryCompanionWeapon", "squire-weapon"),
+			makeImportItem("Splintered Tower Shield", "MercenaryCompanionOffhand", "squire-shield"),
+			gloves,
+		}
+		build.importTab:ImportItemsAndSkills(payload)
+		runCallback("OnFrame")
+
+		local gem = build.skillsTab.socketGroupList[1].gemList[1]
+		local squire = build.calcsTab.mainEnv.minion
+		local gear = squire.itemSet
+		assert.are.equal("Squire", gear.title)
+		assert.are.equal(gear.id, gem.skillMinionItemSetCalcs)
+		assert.are.equal("squire-weapon", squire.itemList["Weapon 1"].uniqueID)
+		assert.are.equal("squire-shield", squire.itemList["Weapon 2"].uniqueID)
+		assert.are.equal("squire-gloves", squire.itemList.Gloves.uniqueID)
+		assert.are.equal("squire-jewel", itemsTab.items[gear["Gloves Jewel Socket 1"].selItemId].uniqueID)
+		assert.are.equal(playerSet, itemsTab.activeItemSet)
+		assert.are.equal("player-gloves", itemsTab.items[playerSet.Gloves.selItemId].uniqueID)
+		assert.are.equal(0, playerSet["Gloves Jewel Socket 1"].selItemId)
+
+		gem.skillMinionItemSet = playerSet.id
+		gem.skillMinionItemSetCalcs = playerSet.id
+		payload.squire = { payload.squire[1] }
+		build.importTab:ImportItemsAndSkills(payload)
+		runCallback("OnFrame")
+
+		gem = build.skillsTab.socketGroupList[1].gemList[1]
+		assert.are.equal(2, #itemsTab.itemSetOrderList)
+		assert.are.equal(gear.id, gem.skillMinionItemSet)
+		assert.are.equal(gear.id, gem.skillMinionItemSetCalcs)
+		assert.are.equal(0, gear["Weapon 2"].selItemId)
+		assert.are.equal(0, gear["Gloves Jewel Socket 1"].selItemId)
+	end)
+
 	it("resolves imported default attack variants from equipment when weapon requirements are absent", function()
 		for _, case in ipairs({
 			{ false, false, "1HMace" }, -- Unarmed Facebreaker fallback

@@ -117,6 +117,8 @@ return calcs
 ---@field minionData table?
 ---@field type string?
 ---@field hostile boolean?
+---@field configKey string? Identifies a minion's values for the per-actor config options: its type if it uses socketed player skills, otherwise "Minions"
+---@field configUsed table? The conditions, multipliers, stats, mods and skills used by the minions with this configKey
 ---@field uses table<string, boolean>?
 ---@field itemSet table?
 ---@field lifeTable number[]?
@@ -233,7 +235,7 @@ return calcs
 ---@field skillsUsed? table<string, boolean>
 ---@field conditionsUsed? table<string, Mod[]>
 ---@field enemyConditionsUsed? table<string, Mod[]>
----@field minionConditionsUsed? table<string, Mod[]>
+---@field configMinions? table<string, { activeSkillList: ActiveSkill[], configUsed: table, modDB: ModDB, mainSkill: ActiveSkill }> The minions using each configKey: the skills of all of them, and the modDB and mainSkill of one
 ---@field multipliersUsed? table<string, Mod[]>
 ---@field enemyMultipliersUsed? table<string, Mod[]>
 ---@field perStatsUsed? table<string, Mod[]>

@@ -118,8 +118,18 @@ function calcLib.canGrantedEffectSupportActiveSkill(grantedEffect, activeSkill)
 		return false
 	end
 	
-	local effectiveSkillTypes = activeSkill.summonSkill and activeSkill.summonSkill.skillTypes or activeSkill.skillTypes
-	local effectiveMinionTypes = not grantedEffect.ignoreMinionTypes and (activeSkill.summonSkill and activeSkill.summonSkill.minionSkillTypes or activeSkill.minionSkillTypes)
+	local summon = activeSkill.summonSkill
+	if summon and activeSkill.socketGroup then
+		-- Meta minions are different from regular minions, and so "Cannot Support Skills used by
+		-- Minions" supports still work. Demon Magus is different and marks its skills as
+		-- UsedByProxy
+		if grantedEffect.ignoreMinionTypes and activeSkill.skillTypes[SkillType.UsedByProxy] and grantedEffect ~= summon.minionSkillGroup.support then
+			return false
+		end
+		summon = nil
+	end
+	local effectiveSkillTypes = summon and summon.skillTypes or activeSkill.skillTypes
+	local effectiveMinionTypes = not grantedEffect.ignoreMinionTypes and (summon and summon.minionSkillTypes or activeSkill.minionSkillTypes)
 	
 	-- if the activeSkill is a Minion's skill like "Default Attack", use minion's skillTypes instead for exclusions
 	-- otherwise compare support to activeSkill directly
