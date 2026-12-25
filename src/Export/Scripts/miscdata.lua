@@ -238,4 +238,13 @@ for row in dat("CharmEmpowerments"):Rows() do
 	charmEmpowerments[item:lower()] = describeStats(stats)
 end
 utils.saveTableToFile("../Data/CharmEmpowerments.lua", charmEmpowerments, "Wildwood Empowerment bonuses granted per charm base or unique charm.")
+local spiritPossessions = {}
+for row in dat("TormentSpirits"):Rows() do
+	if row.CharmStat then
+		local lines = describeMod(row.PlayerPossessedMods[1])
+		lines.modTags = nil
+		spiritPossessions[row.CharmStat.Id:match("by_(%a+)_spirit")] = lines
+	end
+end
+utils.saveTableToFile("../Data/SpiritPossessions.lua", spiritPossessions, "Buffs granted to a player Possessed by each Azmeri Spirit.")
 print("Misc data exported.")
