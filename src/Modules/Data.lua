@@ -748,6 +748,7 @@ data.statLookups = LoadModule("Data/StatLookups")
 data.describeStats = LoadModule("Modules/StatDescriber")
 
 data.charmEmpowerments = LoadModule("Data/CharmEmpowerments")
+data.spiritPossessions = LoadModule("Data/SpiritPossessions")
 
 -- Load item modifiers
 data.itemMods = {

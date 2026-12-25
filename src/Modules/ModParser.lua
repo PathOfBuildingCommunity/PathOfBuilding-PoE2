@@ -6575,6 +6575,22 @@ local specialModList = {
 			return modList
 		end
 	end,
+	["possessed by spirit of the (%a+) for %d+ seconds on use"] = function(_, spirit)
+		local possession = data.spiritPossessions[spirit]
+		if possession then
+			local modList = { }
+			for _, possessionLine in ipairs(possession) do
+				local possessionMods, extra = modLib.parseMod(possessionLine)
+				if possessionMods and not extra then
+					for _, possessionMod in ipairs(possessionMods) do
+						t_insert(possessionMod, { type = "GlobalEffect", effectType = "Global", unscalable = true })
+						t_insert(modList, possessionMod)
+					end
+				end
+			end
+			return modList
+		end
+	end,
 	["grants wildwood empowerment bonuses based on your charms"] = {
 		flag("WildwoodEmpowermentsFromCharms")
 	},
