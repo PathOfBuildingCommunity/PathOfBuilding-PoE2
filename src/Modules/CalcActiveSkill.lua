@@ -1251,6 +1251,17 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 	end
 end
 
+-- Get the value of a per-actor config option
+---@param env Env
+---@param actor Actor
+---@param var string
+function calcs.getConfigInput(env, actor, var)
+	if actor.configKey then
+		return env.build.configTab:GetMinionInput(actor.configKey, var)
+	end
+	return env.configInput[var]
+end
+
 -- Initialise the active skill's minion skills
 function calcs.createMinionSkills(env, activeSkill)
 	local activeEffect = activeSkill.activeEffect
@@ -1261,6 +1272,8 @@ function calcs.createMinionSkills(env, activeSkill)
 		calcs.applyHollowPalm(minion)
 	end
 	minion.activeSkillList = { }
+	-- Hostile minions aren't affected by the options for the player's minions
+	minion.configKey = activeSkill.minionSkillGroup and minion.type or not minion.hostile and "Minions" or nil
 	local skillIdList = { }
 	for _, skillId in ipairs(minionData.skillList) do
 		if env.data.skills[skillId] then

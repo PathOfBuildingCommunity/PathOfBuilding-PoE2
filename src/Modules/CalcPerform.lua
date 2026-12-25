@@ -1360,6 +1360,13 @@ local function initMinionModDB(env, activeSkill)
 	if group then
 		minion.modDB.multipliers.SocketedMinionSkills = group.distinctCount
 	end
+	if minion.configKey then
+		local modList, enemyModList = env.build.configTab:GetMinionModLists(minion.configKey)
+		minion.modDB:AddList(modList)
+		if minion == env.minion then
+			env.enemyDB:AddList(enemyModList)
+		end
+	end
 	if group and activeSkill.skillData.squireAttributesPerGem then
 		-- Assume every socketed skill is being used, unless overridden in the config
 		modDB.multipliers.SquireSkillsUsed = group.distinctCount

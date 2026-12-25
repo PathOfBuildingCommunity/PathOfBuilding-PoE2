@@ -50,7 +50,7 @@ describe("Minion Rage", function()
 	end
 
 	local function setMinionRage(rage)
-		build.configTab.input.multiplierMinionRage = rage
+		build.configTab.input["Minions:multiplierRage"] = rage
 		build.configTab:BuildModList()
 
 		build.modFlag = true
@@ -65,9 +65,8 @@ describe("Minion Rage", function()
 	it("hides Minion Rage for an unsupported non-Reaver minion", function()
 		setupMinionSkill("Metadata/Items/Gems/SkillGemSkeletalBrute")
 
-		local control = build.configTab.varControls.multiplierMinionRage
-		assert.is_not_nil(control)
-		assert.is_false(control.shown())
+		build.configTab:SetConfigActor("Minions")
+		assert.is_false(build.configTab.varControls.multiplierRage.shown())
 	end)
 
 	it("shows Minion Rage for a minion supported by Rage III", function()
@@ -76,9 +75,10 @@ describe("Minion Rage", function()
 			"Metadata/Items/Gems/SkillGemRageSupportThree"
 		)
 
-		local control = build.configTab.varControls.multiplierMinionRage
+		local control = build.configTab.varControls.multiplierRage
+		assert.is_false(control.shown())
+		build.configTab:SetConfigActor("Minions")
 		assert.is_true(control.shown())
-		assert.is_false(build.configTab.varControls.multiplierRage.shown())
 	end)
 
 	it("shows player Rage for a player skill supported by Rage III", function()
@@ -88,14 +88,13 @@ describe("Minion Rage", function()
 		runCallback("OnFrame")
 
 		assert.is_true(build.configTab.varControls.multiplierRage.shown())
-		assert.is_false(build.configTab.varControls.multiplierMinionRage.shown())
 	end)
 
 	it("shows Minion Rage for Skeletal Reavers without Rage support", function()
 		setupMinionSkill("Metadata/Items/Gems/SkillGemSkeletalReaver")
 
-		local control = build.configTab.varControls.multiplierMinionRage
-		assert.is_true(control.shown())
+		build.configTab:SetConfigActor("Minions")
+		assert.is_true(build.configTab.varControls.multiplierRage.shown())
 	end)
 
 	it("clamps configured Minion Rage to Maximum Rage", function()
