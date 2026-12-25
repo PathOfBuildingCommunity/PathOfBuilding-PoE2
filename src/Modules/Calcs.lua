@@ -371,7 +371,7 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 			end
 			activeSkill = findActiveSkillInEnv(skillEnv, sourceSkill) or activeSkill
 			local livingLightning = calcs.isLivingLightningSkill(activeSkill)
-			local uuid = cacheStore and cacheSkillUUID(activeSkill, skillEnv)
+			local uuid = cacheStore and cacheSkillUUID(activeSkill, skillEnv) .. "|" .. activeSkill.activeEffect.grantedEffect.id
 			local canCacheSkill = not crossSetSkill and not livingLightning and not (activeSkill.triggeredBy or activeSkill.skillData.triggered or calcs.hasTriggerConfig(activeSkill))
 			local cachedPasses
 			if canCacheSkill and cacheStore and fullDPSCache.inertOnly then
