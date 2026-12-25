@@ -42,6 +42,7 @@ function PassiveTreeViewClass:PassiveTreeView()
 
 	self.tooltip = new("Tooltip"):Tooltip()
 	self.skillTooltip = new("Tooltip"):Tooltip()
+	self.tooltip.sideTooltip = self.skillTooltip
 
 	self.zoomLevel = 3
 	self.zoom = 1.2 ^ self.zoomLevel
@@ -1290,9 +1291,6 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			else
 				self.tooltip:Draw(m_max(ttX, viewPort.x), m_min(nodeY, viewPort.height - ttHeight + viewPort.y), nil, nil, viewPort)
 			end
-			if self.tooltip.pinned then
-				self.tooltip:DrawKeywordTooltips(viewPort)
-			end
 			SetDrawLayer(nil, 99)
 			-- draw below main tooltip
 			if fatSkill then
@@ -1302,6 +1300,9 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			else
 				self.skillTooltip:Draw(ttX + ttWidth + 5, ttY, nil, nil,
 					viewPort)
+			end
+			if self.tooltip.pinned then
+				self.tooltip:DrawKeywordTooltips(viewPort)
 			end
 		end
 		::continueNode::

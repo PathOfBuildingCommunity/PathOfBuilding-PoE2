@@ -116,6 +116,7 @@ local function getSkillAssetByName(name)
 end
 
 ---@class Tooltip
+---@field sideTooltip Tooltip?
 local TooltipClass = newClass("Tooltip")
 
 function TooltipClass:Tooltip()
@@ -587,6 +588,9 @@ function TooltipClass:UpdatePin(hover, other)
 	end
 	self.pinned = pinned
 	self.drawnBounds = nil
+	if self.sideTooltip then
+		self.sideTooltip.drawnBounds = nil
+	end
 	return holdTooltip
 end
 
@@ -597,6 +601,10 @@ function TooltipClass:GetTooltipUnderCursor()
 		if tooltip.drawnBounds and isMouseInRegion(tooltip.drawnBounds) then
 			return tooltip, depth
 		end
+	end
+	local side = self.sideTooltip
+	if side and side.drawnBounds and isMouseInRegion(side.drawnBounds) then
+		return side, 0
 	end
 end
 
