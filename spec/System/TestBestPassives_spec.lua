@@ -153,7 +153,7 @@ describe("Show Best", function()
 		local jobs, scripts = { }, { subScripts = { }, RegisterSubScript = launch.RegisterSubScript }
 		local env = setmetatable({
 			launch = scripts,
-			os = { getenv = function() return "4" end },
+			main = { activePowerReportWorkers = 4 },
 			GetScriptPath = function() return "." end,
 			LaunchSubScript = function(script, _, _, ...)
 				table.insert(jobs, assert(loadstring(script))(...))

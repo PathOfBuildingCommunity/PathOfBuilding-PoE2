@@ -1,5 +1,4 @@
--- Count the UI as one worker. Leave scheduling to the OS and avoid loading
--- more private builds than available memory allows.
+-- Return the number of workers (including the UI) and whether to preload them.
 local function windowsCount()
 	local ffi = require("ffi")
 	ffi.cdef[[
@@ -28,13 +27,19 @@ local function windowsCount()
 			cores = cores + 1
 		end
 	end
-	-- Reserve 2 GiB for foreground work and budget 2 GiB per helper at peak.
-	return math.max(1, math.min(cores, math.floor(tonumber(memory.available) / 2^31)))
+	local availableGiB = tonumber(memory.available) / 2^30
+	if availableGiB < 8 then
+		return 1
+	elseif availableGiB < 12 then
+		-- At most four helpers in addition to the UI.
+		return math.max(1, math.min(cores, 5))
+	end
+	return math.max(1, cores)
 end
 
 if jit and jit.os == "Windows" and jit.arch == "x64" then
 	local ok, count = pcall(windowsCount)
-	if ok and count then return count end
+	if ok and count then return count, count > 1 end
 end
--- Limit the pool to four workers when memory information is unavailable.
-return math.max(1, math.min(4, tonumber(os.getenv("NUMBER_OF_PROCESSORS")) or 1))
+-- Keep the smaller, on-demand pool when hardware information is unavailable.
+return math.max(1, math.min(4, tonumber(os.getenv("NUMBER_OF_PROCESSORS")) or 1)), false

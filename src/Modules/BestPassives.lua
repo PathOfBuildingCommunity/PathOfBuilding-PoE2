@@ -478,18 +478,17 @@ end
 -- plans in submission order so worker timing cannot affect how ties are resolved.
 -- Flush pending plans before the next calculator call on the main thread.
 local function planBatch(spec, powers, report)
-	local threads = tonumber(os.getenv("NUMBER_OF_PROCESSORS")) or 1
+	-- The same RAM and core limits apply to planning. One job runs locally.
+	local threads = main and main.activePowerReportWorkers or 1
 	if threads < 2 or not coroutine.running() or not LaunchSubScript or not launch or not launch.subScripts
 		or not launch.RegisterSubScript or not GetScriptPath or GetScriptPath() == "" then
 		return
 	end
-	-- One job runs locally. Reuse the hardware budget while calculators
-	-- are idle, keeping the original limit on hosts without a pool.
-	local size, pending = math.min(main and main.powerReportPool and main.activePowerReportWorkers or 4, threads), { }
+	local pending = { }
 	return function(job)
 		if job then
 			pending[#pending + 1] = job
-			if #pending < size then
+			if #pending < threads then
 				return
 			end
 		end

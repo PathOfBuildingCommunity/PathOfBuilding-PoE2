@@ -560,6 +560,17 @@ local function samplePowerJobs(jobs, calculate)
 	return #jobs, 0
 end
 
+-- A cancelled search can still be releasing its private calculators.
+-- Fall back to the local calculator if a helper fails to exit.
+local function waitForPowerWorkers(pool)
+	local start = GetTime()
+	while pool.IsStopping() do
+		if GetTime() - start > 15000 then return false end
+		coroutine.yield()
+	end
+	return true
+end
+
 local function startPowerWorker(self, metric, helpers, optimizer)
 	local start = GetTime()
 	local snapshot = self.build:SaveDB("power report", function()
@@ -592,8 +603,9 @@ local function createPowerBuilder(self, builder)
 		if remaining < (ready == 0 and 5000 or 2500) then
 			return completed
 		end
+		if not waitForPowerWorkers(pool) then return completed end
 		self.preparingPowerReport = true
-		if ready < helpers then
+		if pool.Ready() < helpers then
 			coroutine.yield("warm")
 		end
 		self.optimizerWorker = nil
@@ -670,6 +682,10 @@ function CalcsTabClass:CancelPowerReportWorker()
 		self.powerReportWorker:Stop()
 		self.powerReportWorker = nil
 	end
+	-- Compare entries have their own CalcsTab and must not stop the live report.
+	if main.useLessRAM and main.powerReportPool and self == main.modes.BUILD.calcsTab then
+		main:ReleaseIdlePowerReportWorkers()
+	end
 	if self.powerBuilder then
 		self.powerBuilder = nil
 		self.powerBuilderProgress = nil
@@ -723,9 +739,8 @@ function CalcsTabClass:BuildPower()
 			self.powerBuilder = nil
 			self.powerBuilderProgress = nil
 			local pathsPending = self.pathPowerQueue ~= nil and self.pathPowerWanted == true
-			if self.powerReportWorker and not pathsPending then
-				self.powerReportWorker:Stop()
-				self.powerReportWorker = nil
+			if not pathsPending then
+				self:CancelPowerReportWorker()
 			end
 			if self.build.powerBuilderCallback then
 				self.build.powerBuilderCallback(pathsPending)
@@ -850,6 +865,7 @@ function CalcsTabClass:PassiveBatch(metric)
 	local stat = metric.stat or "OffenceDefence"
 	if not worker or not worker:IsCurrent() or worker.stat ~= stat then
 		local pool, helpers = main.powerReportPool, main.activePowerReportWorkers - 1
+		if not waitForPowerWorkers(pool) or self.powerReportWorker or self.preparingPowerReport then return end
 		if pool.Ready() < helpers then
 			coroutine.yield(function() pool.Warm(helpers) end)
 		end

@@ -6,7 +6,6 @@ local Report = { }
 Report.__index = Report
 local live = { }
 local nextId, generation = 0, 0
-local lastOptimizerUse
 
 function Report:IsCurrent()
 	return not self.stopped and self.generation == generation
@@ -22,12 +21,12 @@ end
 -- A synchronous host call copies a string into the helper's private Lua state.
 -- An empty inbox differs from a retired worker, which must leave its loop.
 function PowerReportWorkerRequest(id)
-	-- An optimizer can leave a private build on every core. Keep the pool
-	-- warm for edits to a preview, then release it after a minute of inactivity.
-	if lastOptimizerUse and GetTime() - lastOptimizerUse > 60000 then
-		Pool.Shutdown()
-	end
 	local worker = live[id]
+	-- A preview can be cancelled by discarding its coroutine. The next
+	-- request also catches that case without a timer on preloaded workers.
+	if main.useLessRAM and worker and not worker.stopped then
+		main:ReleaseIdlePowerReportWorkers()
+	end
 	if not worker or worker.stopped then
 		return "stop"
 	end
@@ -142,6 +141,17 @@ function PowerReportWorkerMessage(id, reportId, seq, payload)
 	phase.completed = phase.completed + pending.count
 end
 
+-- Shutdown is asynchronous. Let the old Lua states exit before allocating
+-- another pool, even when a cancelled report is restarted immediately.
+function Pool.IsStopping()
+	for _, worker in pairs(live) do
+		if worker.stopped and launch.subScripts[worker.subscript] then
+			return true
+		end
+	end
+	return false
+end
+
 function Pool.Warm(count)
 	local slots = count
 	for _, worker in pairs(live) do
@@ -189,7 +199,6 @@ function Pool.Ready()
 end
 
 function Pool.Shutdown()
-	lastOptimizerUse = nil
 	generation = generation + 1
 	for _, worker in pairs(live) do
 		stop(worker)
@@ -222,7 +231,6 @@ end
 
 function Pool.Start(count, snapshot, stat, baseline, optimizerMetric)
 	generation = generation + 1
-	lastOptimizerUse = optimizerMetric and GetTime()
 	local report = setmetatable({
 		workers = { }, generation = generation, snapshot = snapshot, stat = stat, baseline = tostring(baseline),
 		started = GetTime(), backgroundOnly = count >= 3 and not optimizerMetric, optimizerMetric = optimizerMetric,
@@ -283,7 +291,6 @@ function Report:Evaluator(jobs, calculate, completed)
 	local ordinal, first, last = localCount, localCount + 1, #jobs
 	local function dispatch()
 		local liveHelpers = false
-		if optimizerMetric and self:IsCurrent() then lastOptimizerUse = GetTime() end
 		local chunk = optimizerMetric and math.min(48, math.ceil((last - ordinal) / (#self.workers + 1)))
 		for _, state in ipairs(self.workers) do
 			local ready = available(state)
