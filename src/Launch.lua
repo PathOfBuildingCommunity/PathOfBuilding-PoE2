@@ -18,24 +18,9 @@ launch = { }
 SetMainObject(launch)
 jit.opt.start('maxtrace=20000', 'maxmcode=8192')
 
--- Use less GC work on small heaps. During loading and allocation-heavy
--- calculations collect sooner, without forcing a full collection. The gap
--- between the thresholds keeps consecutive frames from toggling the policy.
-local collectingEarly
-local function setCollectionPolicy(early)
-	collectingEarly = early
-	collectgarbage("setpause", early and 150 or 160)
-	collectgarbage("setstepmul", early and 400 or 250)
-end
-setCollectionPolicy(true)
-
-function launch:UpdateGarbageCollection()
-	local heapKiB = collectgarbage("count")
-	local early = heapKiB >= 280 * 1024 or (collectingEarly and heapKiB >= 224 * 1024)
-	if early ~= collectingEarly then
-		setCollectionPolicy(early)
-	end
-end
+-- Leave room for temporary Power Report allocations between GC cycles.
+collectgarbage("setpause", 240)
+collectgarbage("setstepmul", 250)
 
 -- Returns virtual screen size
 function GetVirtualScreenSize()
@@ -144,7 +129,6 @@ function launch:TimeUntilUpdate()
 end
 
 function launch:OnFrame()
-	self:UpdateGarbageCollection()
 	if self.main then
 		if self.main.OnFrame then
 			local errMsg = PCall(self.main.OnFrame, self.main)
