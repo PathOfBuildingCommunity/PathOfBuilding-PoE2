@@ -677,7 +677,7 @@ end
 ---@param viewPort table A table `{x, y, width, height}` contains active screen boundaries
 function TooltipClass:Draw(x, y, w, h, viewPort)
 	self.keywordRects = { }
-	if #self.lines == 0 then
+	if #self.lines == 0 or main.pinnedTooltip and w and h then
 		return
 	end
 	local allLines = self.lines
@@ -958,30 +958,77 @@ function TooltipClass:Draw(x, y, w, h, viewPort)
 	DrawImage(nil, ttX, ttY, totalDrawWidth, BORDER_WIDTH) -- top
 	DrawImage(nil, ttX, ttY + maxColumnHeight - BORDER_WIDTH, totalDrawWidth, BORDER_WIDTH) -- bottom
 
-	-- draw child tooltips for item skills. these are placed directly to the right of the main
-	-- tooltip, growing downwards, unless they would go outside the viewport, in which case they
-	-- will draw over the main tooltip
-	if self.childTooltips then
-		local totalH = 0
-		-- we will move the tooltips up as a group, so get the total height
-		for _, tt in ipairs(self.childTooltips) do
+	self.lines = allLines
+	if self:ShouldDrawChildTooltips(isHoverToolTip) then
+		self:DrawChildTooltips(viewPort)
+		if IsKeyDown("ALT") and not main.pinnedTooltip then
+			main.pinnedTooltip = self:CopyForPin(viewPort)
+		end
+	end
+	return ttW, ttH
+end
+
+function TooltipClass:ShouldDrawChildTooltips(isHoverToolTip)
+	if self == main.pinnedTooltip then
+		return true
+	end
+	if main.pinnedTooltip or not (IsKeyDown("SHIFT") or IsKeyDown("ALT")) then
+		return false
+	end
+	local hasChild = false
+	for _, tt in ipairs(self.childTooltips or { }) do
+		hasChild = hasChild or tt.lines[1] ~= nil
+	end
+	return hasChild and (isHoverToolTip or not main.popups[1] and isMouseInRegion(self.drawnBounds))
+end
+
+-- draw child tooltips for item skills. these are placed directly to the right of the main
+-- tooltip, growing downwards, or to the left if they would go outside the viewport. if neither
+-- side fits, they will draw over the main tooltip
+function TooltipClass:DrawChildTooltips(viewPort)
+	local bounds = self.drawnBounds
+	local rightEdge = viewPort.x + viewPort.width
+	local totalH = 0
+	for _, tt in ipairs(self.childTooltips) do
+		if tt.lines[1] then
 			local _, childH = tt:GetDynamicSize(viewPort)
 			totalH = totalH + childH
 		end
-		-- if the whole group would go over the bottom edge, we apply a negative offset to keep them
-		-- in
-		local yOffset = math.min(0, viewPort.height - totalH - ttY)
-		-- movement to the left happens individually. i.e. the right edges are aligned
-		local yPos = math.max(ttY + yOffset, viewPort.y)
-		for _, tt in ipairs(self.childTooltips) do
-			local childW, childH = tt:GetSize(viewPort)
-			local furthestAllowedX = viewPort.width - childW / 2
-			tt:Draw(math.min(ttX + ttW, furthestAllowedX), yPos, nil, nil,
-				viewPort)
+	end
+	-- if the whole group would go over the bottom edge, we move them up to keep them in
+	local yPos = m_max(math.min(bounds.y, viewPort.y + viewPort.height - totalH), viewPort.y)
+	for _, tt in ipairs(self.childTooltips) do
+		if tt.lines[1] then
+			local childW, childH = tt:GetDynamicSize(viewPort)
+			childW = childW - H_PAD
+			local childX = bounds.x + bounds.width
+			if childX + childW > rightEdge then
+				childX = bounds.x - childW
+				if childX < viewPort.x then
+					childX = m_max(viewPort.x, rightEdge - childW)
+				end
+			end
+			tt:Draw(childX, yPos, nil, nil, viewPort)
 			-- next tooltip goes below this one
 			yPos = yPos + childH
 		end
 	end
-	self.lines = allLines
-	return ttW, ttH
+end
+
+function TooltipClass:CopyForPin(viewPort)
+	local function copyTooltip(tooltip)
+		local copy = copyTableSafe(tooltip, true, true)
+		copy.lines = copyTable(tooltip.lines, true)
+		copy.blocks = copyTable(tooltip.blocks, true)
+		return copy
+	end
+	local pinned = copyTooltip(self)
+	pinned.childTooltips = { }
+	for _, tt in ipairs(self.childTooltips) do
+		if tt.lines[1] then
+			t_insert(pinned.childTooltips, copyTooltip(tt))
+		end
+	end
+	pinned.pinViewPort = copyTable(viewPort, true)
+	return pinned
 end

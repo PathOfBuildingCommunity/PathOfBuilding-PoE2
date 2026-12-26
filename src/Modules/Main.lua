@@ -138,6 +138,7 @@ function main:Init()
 	--]]
 
 	self.inputEvents = { }
+	self.pinnedTooltipKeys = { }
 	self.tooltipLines = { }
 
 	self.tree = { }
@@ -395,6 +396,8 @@ function main:OnFrame()
 
 	self.viewPort = { x = 0, y = 0, width = self.screenW, height = self.screenH }
 
+	self:UpdatePinnedTooltip()
+
 	if self.popups[1] then
 		self.popups[1]:ProcessInput(self.inputEvents, self.viewPort)
 		wipeTable(self.inputEvents)
@@ -471,6 +474,13 @@ function main:OnFrame()
 		SetDrawLayer(0)
 	end
 
+	if self.pinnedTooltip then
+		local bounds = self.pinnedTooltip.drawnBounds
+		SetDrawLayer(15)
+		self.pinnedTooltip:Draw(bounds.x, bounds.y, nil, nil, self.pinnedTooltip.pinViewPort)
+		SetDrawLayer(0)
+	end
+
 	if self.showDragText then
 		local cursorX, cursorY = GetCursorPos()
 		local strWidth = DrawStringWidth(16, "VAR", self.showDragText)
@@ -519,6 +529,40 @@ function main:OnFrame()
 	for _, onFrameFunc in pairs(self.onFrameFuncs) do
 		onFrameFunc()
 	end
+end
+
+function main:UpdatePinnedTooltip()
+	if not IsKeyDown("ALT") then
+		self.pinnedTooltip = nil
+	end
+	local pinned = self.pinnedTooltip
+	if not pinned and not next(self.pinnedTooltipKeys) then
+		return
+	end
+	local mOver = pinned and isMouseInRegion(pinned.drawnBounds)
+	local mOverSkill
+	for _, tooltip in ipairs(pinned and pinned.childTooltips or { }) do
+		if isMouseInRegion(tooltip.drawnBounds) then
+			mOver, mOverSkill = true, tooltip
+		end
+	end
+	local keptEvents = { }
+	for _, event in ipairs(self.inputEvents) do
+		local removed = event.type == "KeyUp" and self.pinnedTooltipKeys[event.key]
+		if event.type == "KeyDown" then
+			removed = mOver and (event.key:match("BUTTON") or event.key:match("WHEEL"))
+			if removed and event.key == "LEFTBUTTON" and mOverSkill then
+				mOverSkill:ClickTab()
+			end
+		end
+		if event.type ~= "Char" then
+			self.pinnedTooltipKeys[event.key] = event.type == "KeyDown" and removed or nil
+		end
+		if not removed then
+			t_insert(keptEvents, event)
+		end
+	end
+	self.inputEvents = keptEvents
 end
 
 function main:OnKeyDown(key, doubleClick)
