@@ -16,7 +16,7 @@ return {
 						[2]=10
 					}
 				},
-				text="{0:+d} metre to Ignited Ground radius"
+				text="{0:+d} metre to [IgnitedGround|Ignited Ground] radius"
 			},
 			[2]={
 				[1]={
@@ -30,7 +30,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} metres to Ignited Ground radius"
+				text="{0:+d} metres to [IgnitedGround|Ignited Ground] radius"
 			},
 			[3]={
 				[1]={
@@ -43,7 +43,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Ignited Ground radius is {0} metre"
+				text="[IgnitedGround|Ignited Ground] radius is {0} metre"
 			},
 			[4]={
 				[1]={
@@ -56,7 +56,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ignited Ground radius is {0} metres"
+				text="[IgnitedGround|Ignited Ground] radius is {0} metres"
 			}
 		},
 		stats={
@@ -76,7 +76,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ignited Ground radius@{0}m"
+				text="[IgnitedGround|Ignited Ground] radius@{0}m"
 			}
 		},
 		stats={
@@ -96,7 +96,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Ignited Ground duration is {0} second"
+				text="[IgnitedGround|Ignited Ground] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -109,7 +109,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ignited Ground duration is {0} seconds"
+				text="[IgnitedGround|Ignited Ground] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -136,7 +136,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ignites as though dealing {0} to {1} Fire damage"
+				text="[Ignite|Ignites] as though dealing {0} to {1} [Fire] damage"
 			}
 		},
 		stats={

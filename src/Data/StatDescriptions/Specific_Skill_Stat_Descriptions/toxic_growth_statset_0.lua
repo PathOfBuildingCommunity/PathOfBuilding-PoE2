@@ -89,7 +89,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0:+d} pustule"
+				text="[Limit] {0:+d} pustule"
 			},
 			[2]={
 				["gem_quality"]=true,
@@ -99,7 +99,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0:+d} pustules"
+				text="[Limit] {0:+d} pustules"
 			},
 			[3]={
 				limit={
@@ -108,7 +108,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} pustule"
+				text="[Limit] {0} pustule"
 			},
 			[4]={
 				limit={
@@ -117,7 +117,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} pustules"
+				text="[Limit] {0} pustules"
 			}
 		},
 		stats={

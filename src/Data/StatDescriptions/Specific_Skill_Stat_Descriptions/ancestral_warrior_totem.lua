@@ -15,7 +15,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Totem uses its own Two Handed Mace, dealing\n{0} to {1} base Physical damage"
+				text="[Totem|Totem] uses its own Two Handed [Mace], dealing\n{0} to {1} base [Physical|Physical] damage"
 			}
 		},
 		stats={

@@ -27,7 +27,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Triggers Grasp of Darkness on enemies within {0} metre radius"
+				text="[Trigger|Triggers] Grasp of Darkness on enemies within {0} metre radius"
 			}
 		},
 		stats={

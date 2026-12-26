@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Blades Extracted from Poisoned targets Poison on\nHit, with {0}% more Magnitude"
+				text="Blades Extracted from [Poison|Poisoned] targets [Poison] on\n[Hit], with {0}% more [BuffMagnitude|Magnitude]"
 			},
 			[2]={
 				[1]={
@@ -24,7 +24,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Blades Extracted from Poisoned targets Poison on\nHit, with {0}% less Magnitude"
+				text="Blades Extracted from [Poison|Poisoned] targets [Poison] on\n[Hit], with {0}% less [BuffMagnitude|Magnitude]"
 			}
 		},
 		stats={
@@ -40,7 +40,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Spectral blades Gain {0}% of damage as Chaos damage"
+				text="[SpectralImpale|Spectral] blades [Gain] {0}% of damage as [Chaos] damage"
 			}
 		},
 		stats={
@@ -56,7 +56,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Electrified blades Gain {0}% of damage as\nLightning damage, and their Lightning\ndamage Contributes to Electrocution Buildup"
+				text="[ElectrifiedImpale|Electrified] blades [Gain] {0}% of damage as\n[Lightning] damage, and their [Lightning]\ndamage [Contributes] to [Electrocute|Electrocution] Buildup"
 			}
 		},
 		stats={
@@ -72,7 +72,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Blades deal {0}% more damage for each additional\nImpale Extracted to create them"
+				text="Blades deal {0}% more damage for each additional\n[Impale] Extracted to create them"
 			},
 			[2]={
 				[1]={
@@ -85,7 +85,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Blades deal {0}% less damage for each additional\nImpale Extracted to create them"
+				text="Blades deal {0}% less damage for each additional\n[Impale] Extracted to create them"
 			}
 		},
 		stats={

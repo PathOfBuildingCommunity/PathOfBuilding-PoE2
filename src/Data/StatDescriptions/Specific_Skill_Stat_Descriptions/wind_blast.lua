@@ -51,7 +51,7 @@ return {
 						[2]=100
 					}
 				},
-				text="Dazes on Hit"
+				text="[Daze|Dazes] on [Hit]"
 			},
 			[2]={
 				limit={
@@ -60,7 +60,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% chance to Daze on Hit"
+				text="{0}% chance to [Daze] on [Hit]"
 			}
 		},
 		stats={

@@ -15,7 +15,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Debuff inflicts {0} Decay per second"
+				text="Debuff inflicts {0} [Decay] per second"
 			}
 		},
 		stats={

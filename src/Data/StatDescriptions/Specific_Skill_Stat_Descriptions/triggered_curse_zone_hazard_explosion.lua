@@ -15,7 +15,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Explosion applies Supported Curse for {0} second on Hit"
+				text="Explosion applies Supported [Curse] for {0} second on [Hit]"
 			},
 			[2]={
 				[1]={
@@ -28,7 +28,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Explosion applies Supported Curse for {0} seconds on Hit"
+				text="Explosion applies Supported [Curse] for {0} seconds on [Hit]"
 			}
 		},
 		stats={
@@ -44,7 +44,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Explosion radius is equal to that of the Cursed Ground"
+				text="Explosion radius is equal to that of the [Curse|Cursed] Ground"
 			}
 		},
 		stats={
@@ -60,7 +60,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Explosion deals base Chaos Damage equal to {0}% of your Intelligence"
+				text="Explosion deals base [Chaos] Damage equal to {0}% of your [Intelligence]"
 			}
 		},
 		stats={

@@ -187,8 +187,8 @@ You do not count as your own Ally.",
 	},
 	["AllowedModCountChange"] = {
 		["description"] = "Changes to the number of Prefixes or Suffixes allowed on an item are applied to the base limit imposed by the item's [ItemRarity|Rarity]. For example:\13\
-• An item with +1 Suffix Modifier allowed can have 1 Prefix and 2 Suffixes when [ItemRarity|Magic], or 3 Prefixes and 4 Suffixes when [ItemRarity|Rare]\13\
-• An item with -1 Prefix Modifier allowed and -1 Suffix Modifier allowed can have no Prefixes or Suffixes when [ItemRarity|Magic], and 2 Prefixes and 2 Suffixes when [ItemRarity|Rare]",
+* An item with +1 Suffix Modifier allowed can have 1 Prefix and 2 Suffixes when [ItemRarity|Magic], or 3 Prefixes and 4 Suffixes when [ItemRarity|Rare]\13\
+* An item with -1 Prefix Modifier allowed and -1 Suffix Modifier allowed can have no Prefixes or Suffixes when [ItemRarity|Magic], and 2 Prefixes and 2 Suffixes when [ItemRarity|Rare]",
 		["name"] = "Changes to Allowed Modifier Count",
 	},
 	["AlteredCollarbone"] = {
@@ -230,8 +230,8 @@ No cost or [Charges|Charge] requirement for placing [Totem|Totems]\13\
 	},
 	["AncestralBoost"] = {
 		["description"] = "Ancestral Boost is a [Boosted|Boost] which can [Empowered|Empower] different skills in different ways:\13\
-• Ancestrally Boosted [Strike|Strikes] summon two ancestral spirits that [Echo] the [Strike].\13\
-• Other Ancestrally Boosted Skills have 30% more damage and 25% increased area of effect.",
+* Ancestrally Boosted [Strike|Strikes] summon two ancestral spirits that [Echo] the [Strike].\13\
+* Other Ancestrally Boosted Skills have 30% more damage and 25% increased area of effect.",
 		["name"] = "Ancestral Boost",
 	},
 	["Ancient"] = {
@@ -431,9 +431,9 @@ Normally you have a limit of a single Banner placed at one time.",
 		["description"] = "An item's Base Type refers to the specific variety of item it is, and grants it inherent properties such as damage on [MartialWeapon|Martial Weapons], defensive bonuses on Armour, or Life recovery on Life [Flask|Flasks]. It is also often responsible for the Level and/or [Attributes|Attribute] Requirements to equip an item.\13\
 \13\
 For example:\13\
-• [Quarterstaff1|Wrapped Quarterstaff] and [Quarterstaff2|Long Quarterstaff] are both [Quarterstaff] Base Types\13\
-• [GlovesStr1|Stocky Mitts] and [GlovesDexInt2|Linen Wraps] are both Gloves Base Types\13\
-• [FlaskMana1|Lesser Mana Flask] and [FlaskMana3|Greater Mana Flask] are both Mana [Flask] Base Types",
+* [Quarterstaff1|Wrapped Quarterstaff] and [Quarterstaff2|Long Quarterstaff] are both [Quarterstaff] Base Types\13\
+* [GlovesStr1|Stocky Mitts] and [GlovesDexInt2|Linen Wraps] are both Gloves Base Types\13\
+* [FlaskMana1|Lesser Mana Flask] and [FlaskMana3|Greater Mana Flask] are both Mana [Flask] Base Types",
 		["name"] = "Base Type",
 	},
 	["BasicJewel"] = {
@@ -455,9 +455,9 @@ Notably, not [ContainsUniqueMap|Unique Maps], [DeadlyMapBoss|Deadly Map Boss] Ma
 		["description"] = "[Shapeshift|Shapeshifting] into a Bear grants access to devastating [Slam|Slams] and [Fire] [Attack|Attacks] fuelled by smouldering [Rage].\13\
 \13\
 While in Bear form, you gain:\13\
-• +10 to [Armour] per level\13\
-• 30% of [Armour] also applies to [ElementalDamage|Elemental Damage]\13\
-• an [Charges|Endurance Charge] for every 15 [Rage] you spend",
+* +10 to [Armour] per level\13\
+* 30% of [Armour] also applies to [ElementalDamage|Elemental Damage]\13\
+* an [Charges|Endurance Charge] for every 15 [Rage] you spend",
 		["name"] = "Bear Form",
 	},
 	["BeidatBuff"] = {
@@ -539,11 +539,11 @@ It also prevents Damage over time from removing [CorruptedBlood|Corrupted Blood]
 		["description"] = "Skills which can be boosted by [BloodGround|Blood Ground] are granted benefits when passing over [BloodGround|Blood Ground]. \13\
 \13\
 Each skill is affected differently:\13\
-• Tornado: Deals 100% more [Physical] damage.\13\
-• Twister: [Gain|Gains] 50% of damage as extra [Physical] damage.\13\
-• Whirling Slash: [Gain|Gains] 50% of damage as extra [Physical] damage.\13\
-• Whirlwind Lance: [Gain|Gains] 50% of Damage as extra [Physical] damage.\13\
-• Cyclone: Becomes Blood-Enhanced.\13\
+* Tornado: Deals 100% more [Physical] damage.\13\
+* Twister: [Gain|Gains] 50% of damage as extra [Physical] damage.\13\
+* Whirling Slash: [Gain|Gains] 50% of damage as extra [Physical] damage.\13\
+* Whirlwind Lance: [Gain|Gains] 50% of Damage as extra [Physical] damage.\13\
+* Cyclone: Becomes Blood-Enhanced.\13\
 ",
 		["name"] = "Boosted by Blood Ground",
 	},
@@ -635,11 +635,11 @@ Boons can be either Minor or Major, providing varying benefits to your Trial.",
 	},
 	["Boosted"] = {
 		["description"] = "Boosted Skills are skills which are any of the following:\13\
-• [AncestralBoost|Ancestrally Boosted]\13\
-• [HolyflameBoost|Holyflame Boosted]\13\
-• [LunarisBoost|Lunaris Boosted]\13\
-• [VampiricBoost|Vampirically Boosted]\13\
-• Runically Boosted\13\
+* [AncestralBoost|Ancestrally Boosted]\13\
+* [HolyflameBoost|Holyflame Boosted]\13\
+* [LunarisBoost|Lunaris Boosted]\13\
+* [VampiricBoost|Vampirically Boosted]\13\
+* Runically Boosted\13\
 \13\
 Skills can have multiple different boosts at the same time.\13\
 \13\
@@ -1696,11 +1696,11 @@ By default, Electrocution can be [Consume|Consumed] 1 additional time from [Rari
 	},
 	["ElementalArchon"] = {
 		["description"] = "Elemental Archon is a type of [Archon] [Buff]. It grants:\13\
-• 25% more [ElementalDamage|Elemental Damage] with [Spell|Spells]\13\
-• Cannot deal [ElementalDamage|Non-Elemental] Damage with [Spell|Spells]\13\
-• [Hit|Hits] with [Spell|Spells] cause 100% more [Freeze] Buildup\13\
-• [Spell|Spells] have 100% more [Flammability] [BuffMagnitude|Magnitude]\13\
-• [Hit|Hits] with [Spell|Spells] have 100% more [Shock] chance\13\
+* 25% more [ElementalDamage|Elemental Damage] with [Spell|Spells]\13\
+* Cannot deal [ElementalDamage|Non-Elemental] Damage with [Spell|Spells]\13\
+* [Hit|Hits] with [Spell|Spells] cause 100% more [Freeze] Buildup\13\
+* [Spell|Spells] have 100% more [Flammability] [BuffMagnitude|Magnitude]\13\
+* [Hit|Hits] with [Spell|Spells] have 100% more [Shock] chance\13\
 \13\
 Using a non-instant [Attack] causes Elemental Archon to be removed immediately.",
 		["name"] = "Elemental Archon",
@@ -2073,10 +2073,10 @@ Flail [Attack|Attacks] tend to reward careful placement and long wind-up times w
 	},
 	["FlameArchon"] = {
 		["description"] = "Flame Archon is a type of [Archon] [Buff]. It grants:\13\
-• 25% more [Fire] Damage with [Spell|Spells]\13\
-• [StatConversion|Convert] 100% of [ElementalDamage|Elemental] Damage with [Spell|Spells] to [Fire] Damage\13\
-• Cannot deal [Fire|Non-Fire] Damage with [Spell|Spells]\13\
-• [Spell|Spells] have 100% more [Flammability] [BuffMagnitude|Magnitude]\13\
+* 25% more [Fire] Damage with [Spell|Spells]\13\
+* [StatConversion|Convert] 100% of [ElementalDamage|Elemental] Damage with [Spell|Spells] to [Fire] Damage\13\
+* Cannot deal [Fire|Non-Fire] Damage with [Spell|Spells]\13\
+* [Spell|Spells] have 100% more [Flammability] [BuffMagnitude|Magnitude]\13\
 \13\
 Using a non-instant [Attack] causes Flame Archon to be removed immediately.",
 		["name"] = "Flame Archon",
@@ -2256,14 +2256,14 @@ Some skills can interact with Fragments. Unless otherwise specified, each Fragme
 	},
 	["FragmentedMirror"] = {
 		["description"] = "Each Mirror offers a rare item of one of the following base types:\13\
-• [FourRingLake1|Dusk Ring]\13\
-• [FourRingLake2|Gloam Ring]\13\
-• [FourRingLake3|Penumbra Ring]\13\
-• [FourRingLake4|Tenebrous Ring]\13\
-• [FourAmuletLake1|Dusk Amulet]\13\
-• [FourAmuletLake2|Gloam Amulet]\13\
-• [FourAmuletLake3|Penumbra Amulet]\13\
-• [FourAmuletLake4|Tenebrous Amulet]",
+* [FourRingLake1|Dusk Ring]\13\
+* [FourRingLake2|Gloam Ring]\13\
+* [FourRingLake3|Penumbra Ring]\13\
+* [FourRingLake4|Tenebrous Ring]\13\
+* [FourAmuletLake1|Dusk Amulet]\13\
+* [FourAmuletLake2|Gloam Amulet]\13\
+* [FourAmuletLake3|Penumbra Amulet]\13\
+* [FourAmuletLake4|Tenebrous Amulet]",
 		["name"] = "Fragmented Mirror",
 	},
 	["Freeze"] = {
@@ -2722,18 +2722,18 @@ Hobble from Players lowers [Evasion] by 3 times as much against Normal Monsters 
 	["HollowPalmTechnique"] = {
 		["description"] = "Can [Attack] as though using a [Quarterstaff] while both of your hand slots are empty\13\
 [UnarmedAttack|Unarmed Attacks] that would use an [Equipped] [Quarterstaff]'s damage have:\13\
-• Base [UnarmedDamage|Unarmed] [Physical] damage replaced with damage based on their Skill Level\13\
-• 1% more [Attack] Speed per 75 [ItemEvasion|Item Evasion] on [EquipArmour|Equipped Armour Items]\13\
-• +0.1% to [Critical|Critical Hit Chance] per 10 [ItemEnergyShield|Item Energy Shield] on [EquipArmour|Equipped Armour Items]",
+* Base [UnarmedDamage|Unarmed] [Physical] damage replaced with damage based on their Skill Level\13\
+* 1% more [Attack] Speed per 75 [ItemEvasion|Item Evasion] on [EquipArmour|Equipped Armour Items]\13\
+* +0.1% to [Critical|Critical Hit Chance] per 10 [ItemEnergyShield|Item Energy Shield] on [EquipArmour|Equipped Armour Items]",
 		["name"] = "Hollow Palm Technique",
 	},
 	["HolyflameBoost"] = {
 		["description"] = "Holyflame Boost is a [Boosted|Boost] which can [Empowered|Empower] [Strike] skills.\13\
 \13\
 Holyflame Boosted [Strike|Strikes]:\13\
-• Convert 100% of their [Physical] damage to [Fire] damage.\13\
-• Create [ConsecratedGround|Consecrated Ground] in a radius of 2.5 metres around targets, lasting 4 seconds.\13\
-• Cause targets [Ignite|Ignited] by them to take 20% increased damage.\13\
+* Convert 100% of their [Physical] damage to [Fire] damage.\13\
+* Create [ConsecratedGround|Consecrated Ground] in a radius of 2.5 metres around targets, lasting 4 seconds.\13\
+* Cause targets [Ignite|Ignited] by them to take 20% increased damage.\13\
 ",
 		["name"] = "Holyflame Boosted",
 	},
@@ -2752,19 +2752,19 @@ Maximum Honour Resistance is capped at 75% by default and cannot be higher than 
 	},
 	["HulkingForm"] = {
 		["description"] = "Hulking Form Grants:\13\
-• 7% increased Maximum Life\13\
-• [Gain] 10% of Damage as Extra [Physical] Damage\13\
-• 10% increased Area of Effect for [Attack|Attacks]\13\
+* 7% increased Maximum Life\13\
+* [Gain] 10% of Damage as Extra [Physical] Damage\13\
+* 10% increased Area of Effect for [Attack|Attacks]\13\
 \13\
 Maximum 1 Hulking Form",
 		["name"] = "Hulking Form",
 	},
 	["IceArchon"] = {
 		["description"] = "Ice Archon is a type of [Archon] [Buff]. It grants:\13\
-• 25% more [Cold] Damage with [Spell|Spells]\13\
-• [StatConversion|Convert] 100% of [ElementalDamage|Elemental] Damage with [Spell|Spells] to [Cold] Damage\13\
-• Cannot deal [Cold|Non-Cold] Damage with [Spell|Spells]\13\
-• [Hit|Hits] with [Spell|Spells] cause 100% more [Freeze] Buildup\13\
+* 25% more [Cold] Damage with [Spell|Spells]\13\
+* [StatConversion|Convert] 100% of [ElementalDamage|Elemental] Damage with [Spell|Spells] to [Cold] Damage\13\
+* Cannot deal [Cold|Non-Cold] Damage with [Spell|Spells]\13\
+* [Hit|Hits] with [Spell|Spells] cause 100% more [Freeze] Buildup\13\
 \13\
 Using a non-instant [Attack] causes Ice Archon to be removed immediately.",
 		["name"] = "Ice Archon",
@@ -3178,18 +3178,18 @@ No [Rage] effect",
 Milestone rewards are permanent within each area. If you go 8 seconds without killing an enemy, your Killstreak resets to the highest milestone you've achieved.\13\
 \13\
 Milestones:\13\
-• 25: 15% More [Evasion] and [EnergyShield|Energy Shield]\13\
-• 60: Gain 20 [ReapersTouch|Reapers Touch] (once per area)\13\
-• 100: Gain 5 life on [OpeningBlow|Opening Blow]\13\
-• 150: 30% increased Damage\13\
-• 200: Enemies in your [Presence] are\13\
+* 25: 15% More [Evasion] and [EnergyShield|Energy Shield]\13\
+* 60: Gain 20 [ReapersTouch|Reapers Touch] (once per area)\13\
+* 100: Gain 5 life on [OpeningBlow|Opening Blow]\13\
+* 150: 30% increased Damage\13\
+* 200: Enemies in your [Presence] are\13\
 [Haunted] for 4 seconds\13\
-• 250: 8% increased [SkillSpeed|Skill Speed]\13\
-• 350: [Intimidate] enemies in your [Presence] on kill\13\
-• 450: 10% increased Movement Speed\13\
-• 600: Gain 5% increased [Critical|Critical Hit] chance per second up to 40%, resetting when you [Critical|Critically Hit]\13\
-• 800: 50% increased [OpeningBlow|Opening Blow] Threshold\13\
-• 1000: [CullingStrike|Culling Strike] against [Rarity|Unique] Enemies, with 100% increased [CullingStrike|Culling Strike] Threshold",
+* 250: 8% increased [SkillSpeed|Skill Speed]\13\
+* 350: [Intimidate] enemies in your [Presence] on kill\13\
+* 450: 10% increased Movement Speed\13\
+* 600: Gain 5% increased [Critical|Critical Hit] chance per second up to 40%, resetting when you [Critical|Critically Hit]\13\
+* 800: 50% increased [OpeningBlow|Opening Blow] Threshold\13\
+* 1000: [CullingStrike|Culling Strike] against [Rarity|Unique] Enemies, with 100% increased [CullingStrike|Culling Strike] Threshold",
 		["name"] = "Killstreak",
 	},
 	["KineticRing"] = {
@@ -3276,8 +3276,8 @@ Only one instance of Leech for each resource can provide recovery at a time.",
 	},
 	["LeviathanScales"] = {
 		["description"] = "Each Leviathan Scale grants:\13\
-• 4% more [Armour]\13\
-• +25% of [Armour] also applies to [Lightning] Damage.\13\
+* 4% more [Armour]\13\
+* +25% of [Armour] also applies to [Lightning] Damage.\13\
 \13\
 Leviathan Scales never expire, but one Scale is lost each time you are [Stun|Stunned]. Maximum 10 stacks.",
 		["name"] = "Leviathan Scales",
@@ -3286,14 +3286,14 @@ Leviathan Scales never expire, but one Scale is lost each time you are [Stun|Stu
 		["description"] = "Umbral Souls grant varying [Buff|Buffs] depending on the kind of Skeletal [Minion] being replaced, as follows -\13\
 \13\
 Umbral Souls from:\13\
-• Skeletal Warriors grant 10% increased [Block] chance.\13\
-• Skeletal Snipers grant +25% [Surpassing] chance to [Pierce|Pierce] a target.\13\
-• Skeletal Clerics grant 15% increased maximum Energy Shield.\13\
-• Skeletal Arsonists grant 20% increased [Ignite|Ignite] [BuffMagnitude|Magnitude].\13\
-• Skeletal Storm Mages grant 20% increased Mana Regeneration Rate.\13\
-• Skeletal Frost Mages grant 10% of Damage [Gain|Gained] as Extra [Cold] Damage.\13\
-• Skeletal Brutes grant 25% increased [Immobilised|Immobilisation] buildup.\13\
-• Skeletal Reavers grant 20% increased [Impale] [BuffMagnitude|Magnitude].",
+* Skeletal Warriors grant 10% increased [Block] chance.\13\
+* Skeletal Snipers grant +25% [Surpassing] chance to [Pierce|Pierce] a target.\13\
+* Skeletal Clerics grant 15% increased maximum Energy Shield.\13\
+* Skeletal Arsonists grant 20% increased [Ignite|Ignite] [BuffMagnitude|Magnitude].\13\
+* Skeletal Storm Mages grant 20% increased Mana Regeneration Rate.\13\
+* Skeletal Frost Mages grant 10% of Damage [Gain|Gained] as Extra [Cold] Damage.\13\
+* Skeletal Brutes grant 25% increased [Immobilised|Immobilisation] buildup.\13\
+* Skeletal Reavers grant 20% increased [Impale] [BuffMagnitude|Magnitude].",
 		["name"] = "Umbral Souls",
 	},
 	["LifeLeech"] = {
@@ -3343,10 +3343,10 @@ Modifiers to Energy Shield [ESRechargeRate|Recharge Rate] or to [FasterESRecharg
 	},
 	["LightningArchon"] = {
 		["description"] = "Lightning Archon is a type of [Archon] [Buff]. It grants:\13\
-• 25% more [Lightning] Damage with [Spell|Spells]\13\
-• [StatConversion|Convert] 100% of [ElementalDamage|Elemental] Damage with [Spell|Spells] to [Lightning] Damage\13\
-• Cannot deal [Lightning|Non-Lightning] Damage with [Spell|Spells]\13\
-• [Hit|Hits] with [Spell|Spells] have 100% more [Shock] chance\13\
+* 25% more [Lightning] Damage with [Spell|Spells]\13\
+* [StatConversion|Convert] 100% of [ElementalDamage|Elemental] Damage with [Spell|Spells] to [Lightning] Damage\13\
+* Cannot deal [Lightning|Non-Lightning] Damage with [Spell|Spells]\13\
+* [Hit|Hits] with [Spell|Spells] have 100% more [Shock] chance\13\
 \13\
 Using a non-instant [Attack] causes Lightning Archon to be removed immediately.",
 		["name"] = "Lightning Archon",
@@ -3433,9 +3433,9 @@ Non-[Minion] Skills have 50% less [Reservation] [Efficiency]",
 		["description"] = "Lunaris Boost is a [Boosted|Boost] which can [Empowered|Empower] [Strike] skills.\13\
 \13\
 Lunaris [Boosted] [Strike|Strikes]:\13\
-• Convert 100% of their [Physical] damage to [Cold] damage\13\
-• Inflict 100% increased [Freeze] buildup\13\
-• Allow [Freeze] they inflict to be [Consume|Consumed] 1 additional time before being removed.",
+* Convert 100% of their [Physical] damage to [Cold] damage\13\
+* Inflict 100% increased [Freeze] buildup\13\
+* Allow [Freeze] they inflict to be [Consume|Consumed] 1 additional time before being removed.",
 		["name"] = "Lunaris Boosted",
 	},
 	["Mace"] = {
@@ -3446,20 +3446,20 @@ Mace [Attack|Attacks] are often [Slam|Slams] or slow [Strike|Strikes] that deal 
 	},
 	["MagesLegacy"] = {
 		["description"] = "There are a number of possible Mage's Legacies, each granting a different bonus:\13\
-• [LegacyOfAmethyst|Legacy of Amethyst]\13\
-• [LegacyOfBasalt|Legacy of Basalt]\13\
-• [LegacyOfBismuth|Legacy of Bismuth]\13\
-• [LegacyOfDiamond|Legacy of Diamond]\13\
-• [LegacyOfGold|Legacy of Gold]\13\
-• [LegacyOfGranite|Legacy of Granite]\13\
-• [LegacyOfJade|Legacy of Jade]\13\
-• [LegacyOfQuicksilver|Legacy of Quicksilver]\13\
-• [LegacyOfRuby|Legacy of Ruby]\13\
-• [LegacyOfSapphire|Legacy of Sapphire]\13\
-• [LegacyOfSilver|Legacy of Silver]\13\
-• [LegacyOfStibnite|Legacy of Stibnite]\13\
-• [LegacyOfSulphur|Legacy of Sulphur]\13\
-• [LegacyOfTopaz|Legacy of Topaz]\13\
+* [LegacyOfAmethyst|Legacy of Amethyst]\13\
+* [LegacyOfBasalt|Legacy of Basalt]\13\
+* [LegacyOfBismuth|Legacy of Bismuth]\13\
+* [LegacyOfDiamond|Legacy of Diamond]\13\
+* [LegacyOfGold|Legacy of Gold]\13\
+* [LegacyOfGranite|Legacy of Granite]\13\
+* [LegacyOfJade|Legacy of Jade]\13\
+* [LegacyOfQuicksilver|Legacy of Quicksilver]\13\
+* [LegacyOfRuby|Legacy of Ruby]\13\
+* [LegacyOfSapphire|Legacy of Sapphire]\13\
+* [LegacyOfSilver|Legacy of Silver]\13\
+* [LegacyOfStibnite|Legacy of Stibnite]\13\
+* [LegacyOfSulphur|Legacy of Sulphur]\13\
+* [LegacyOfTopaz|Legacy of Topaz]\13\
 \13\
 Only one instance of each Mage's Legacy can apply its bonus to you at a time.",
 		["name"] = "Mage's Legacy",
@@ -3606,7 +3606,7 @@ You cannot gain [SandGladiator|Champion of Sarn] or [BloodGladiator|Champion of 
 		["name"] = "Master of the Arena",
 	},
 	["Matching"] = {
-		["description"] = "Some support gems that provide a [Trigger|Triggered] skill for the supported skill to [Trigger] provide two versions of that skill, one which is an [Attack], marked with (<<support_context_attack>>), and one which is a [Spell], marked with <<support_context_spell>>).\13\
+		["description"] = "Some support gems that provide a [Trigger|Triggered] skill for the supported skill to [Trigger] provide two versions of that skill, one which is an [Attack], marked with (A), and one which is a [Spell], marked with S).\13\
 \13\
 Triggering the Matching version of that skill means that if the supported skill causing it to [Trigger] is an [Attack], it will [Trigger] the [Attack] version of the triggered skill, and if it is a [Spell], it will [Trigger] the [Spell] version.\13\
 If the supported skill is neither an [Attack] nor a [Spell], then it will [Trigger] the [Attack] version of the [Trigger|Triggered] skill if you have a [MartialWeapon|Martial Weapon] equipped, or the [Spell] version if you do not.",
@@ -3696,11 +3696,11 @@ You will head to the battlefield where you must ready your troops for war.",
 	},
 	["ModerateGlacialAffinity"] = {
 		["description"] = "Moderate Glacial [AffinityModifier|Affinity] will grant the following bonuses sequentially for each Equipped Item with a [Cold] modifier:\13\
-• Affinity 1 - 1% to maximum Cold Resistance\13\
-• Affinity 1 - 33% reduced Freeze Duration on you\13\
-• Affinity 1 - 33% increased Freeze Buildup\13\
-• Affinity 1 - 33% increased Freeze Duration on Enemies\13\
-• Affinity 1 - Recover 1% of maximum Mana over 4 Seconds per Power of targets you Freeze",
+* Affinity 1 - 1% to maximum Cold Resistance\13\
+* Affinity 1 - 33% reduced Freeze Duration on you\13\
+* Affinity 1 - 33% increased Freeze Buildup\13\
+* Affinity 1 - 33% increased Freeze Duration on Enemies\13\
+* Affinity 1 - Recover 1% of maximum Mana over 4 Seconds per Power of targets you Freeze",
 		["name"] = "[DNT-UNUSED] Moderate Glacial Affinity",
 	},
 	["MoltenFissure"] = {
@@ -4004,9 +4004,9 @@ Monster Rarity also increases [MonsterModifiers|Monster Modifier] Chance for Rar
 	},
 	["MountainsTeachings"] = {
 		["description"] = "While you have any amount of Mountain's Teachings:\13\
-• [Attack|Attacks] you use yourself and [Attack|Attacks] granted by this Ascendancy Class deal 15% more damage\13\
-• Enemy [Hit|Hits] you take that would deal damage less than or equal to 30% of your maximum Life (after mitigation such as [Armour] and [Resistances], but before other modifiers to damage taken) deal 40% less damage\13\
-• You have 50% more [StunThreshold|Stun Threshold]\13\
+* [Attack|Attacks] you use yourself and [Attack|Attacks] granted by this Ascendancy Class deal 15% more damage\13\
+* Enemy [Hit|Hits] you take that would deal damage less than or equal to 30% of your maximum Life (after mitigation such as [Armour] and [Resistances], but before other modifiers to damage taken) deal 40% less damage\13\
+* You have 50% more [StunThreshold|Stun Threshold]\13\
 \13\
 All Mountain's Teachings are lost if you go 20 seconds without gaining any.",
 		["name"] = "Mountain's Teachings",
@@ -4029,10 +4029,10 @@ Higher [Rarity] monsters grant a greater amount of Rarity.",
 	},
 	["NatureArchon"] = {
 		["description"] = "Nature's Archon is a type of [Archon] [Buff]. It grants:\13\
-• 25% more Damage with [Plant] Skills\13\
-• [Plant|Plants] have a 100% chance to immediately [Plant|Overgrow]\13\
-• 200% more Skill Effect Duration of [Plant] Skills\13\
-• [Plant] Skills have +2 to [Limit]",
+* 25% more Damage with [Plant] Skills\13\
+* [Plant|Plants] have a 100% chance to immediately [Plant|Overgrow]\13\
+* 200% more Skill Effect Duration of [Plant] Skills\13\
+* [Plant] Skills have +2 to [Limit]",
 		["name"] = "Nature's Archon",
 	},
 	["NecromanticTalisman"] = {
@@ -5347,9 +5347,9 @@ Skill Cooldowns do not recover while in Stealth, though [Trap|Traps] regain one 
 	},
 	["StolenSight"] = {
 		["description"] = "Vision is a valuable tool of the master thief. The Stolen Sight [Buff] grants:\13\
-• 20% more [Accuracy|Accuracy] Rating\13\
-• 20% more [Evasion|Evasion] Rating\13\
-• 30% increased [Critical|Critical Hit] Chance\13\
+* 20% more [Accuracy|Accuracy] Rating\13\
+* 20% more [Evasion|Evasion] Rating\13\
+* 30% increased [Critical|Critical Hit] Chance\13\
 \13\
 Modifiers to [BuffMagnitude|Magnitude] of [Blind] you inflict also apply to Stolen Sight.",
 		["name"] = "Stolen Sight",
@@ -5445,9 +5445,9 @@ Monster [Physical] damage and [Melee] Damage have 100% more and 33% more [LightS
 	},
 	["SulphiteIntoxication"] = {
 		["description"] = "Sulphite Intoxication is a [Buff] which grants:\13\
-• 10% increased movement speed\13\
-• +20% to all [ElementalDamage|Elemental] [Resistances]\13\
-• [Gain] 30% of Damage as Extra [Lightning] Damage\13\
+* 10% increased movement speed\13\
+* +20% to all [ElementalDamage|Elemental] [Resistances]\13\
+* [Gain] 30% of Damage as Extra [Lightning] Damage\13\
 \13\
 By default it lasts for 6 seconds.",
 		["name"] = "Sulphite Intoxication",
@@ -5669,9 +5669,9 @@ Negative toughness instead causes the monster to take more damage. A monster wit
 Traps cannot be used to [Attack] directly. Instead, they can be thrown to a target location, where they will arm after a short delay. Once it is armed, nearby enemies will [Trigger] the Trap. Trap Skills tend to be area of effect explosions, and have cooldowns that can store multiple uses.\13\
 \13\
 By default:\13\
-• Traps arm 0.4 seconds after landing, affected by modifiers to [DetonationTime|Detonation Time]\13\
-• Armed Traps [Trigger] if there is an enemy within 1.6 metres of them\13\
-• Your Trap [Limit] is 7\13\
+* Traps arm 0.4 seconds after landing, affected by modifiers to [DetonationTime|Detonation Time]\13\
+* Armed Traps [Trigger] if there is an enemy within 1.6 metres of them\13\
+* Your Trap [Limit] is 7\13\
 \13\
 Traps will not [Trigger] while you are in [Stealth], but throwing a Trap does not break [Stealth]. Entering [Stealth] causes Traps to regain a cooldown use.\13\
 \13\
@@ -5767,9 +5767,9 @@ Undead minions are a subcategory of occult [Minion|Minions] with the undead [Mon
 	},
 	["UndeadArchon"] = {
 		["description"] = "Archon of Undeath is a type of [Archon] [Buff]. It grants:\13\
-• 25% more [Undead] [Minion] Damage\13\
-• 100% increased [CooldownRecovery|Cooldown Recovery Rate] for [Undead] [Minion] [Command] Skills\13\
-• [TemporaryMinion|Temporary Minion Skills] have 100% more [Limit] of [Minion|Minions] summoned\13\
+* 25% more [Undead] [Minion] Damage\13\
+* 100% increased [CooldownRecovery|Cooldown Recovery Rate] for [Undead] [Minion] [Command] Skills\13\
+* [TemporaryMinion|Temporary Minion Skills] have 100% more [Limit] of [Minion|Minions] summoned\13\
 \13\
 When you gain Archon of Undeath all of your Persistent [Undead] [Minion|Minions] are revived.",
 		["name"] = "Archon of Undeath",
@@ -6125,9 +6125,9 @@ You deal no Damage over Time.",
 		["description"] = "[Shapeshift] into a Wyvern to bombard your enemies with [Fire] and [Lightning], then close in for the kill.\13\
 \13\
 While in Wyvern form, you gain:\13\
-• 50% increased [StunThreshold|Stun Threshold]\13\
-• 50% increased [AilmentThreshold|Elemental Ailment Threshold]\13\
-• 50% [FasterESRechargeStart|faster start of Energy Shield Recharge]",
+* 50% increased [StunThreshold|Stun Threshold]\13\
+* 50% increased [AilmentThreshold|Elemental Ailment Threshold]\13\
+* 50% [FasterESRechargeStart|faster start of Energy Shield Recharge]",
 		["name"] = "Wyvern Form",
 	},
 	["ZealotsOath"] = {

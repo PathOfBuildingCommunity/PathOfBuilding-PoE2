@@ -22,7 +22,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Ignite radius is {0} metre"
+				text="[Ignite] radius is {0} metre"
 			},
 			[2]={
 				[1]={
@@ -35,7 +35,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ignite radius is {0} metres"
+				text="[Ignite] radius is {0} metres"
 			}
 		},
 		stats={
@@ -55,7 +55,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Orb duration is {0} second"
+				text="[Orb] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -68,7 +68,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Orb duration is {0} seconds"
+				text="[Orb] duration is {0} seconds"
 			}
 		},
 		stats={

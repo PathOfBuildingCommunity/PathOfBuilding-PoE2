@@ -15,7 +15,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Chills enemies in your Presence as though dealing {0} to {1} Cold damage"
+				text="[Chill|Chills] enemies in your [Presence] as though dealing {0} to {1} [Cold] damage"
 			}
 		},
 		stats={

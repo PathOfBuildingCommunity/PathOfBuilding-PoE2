@@ -16,7 +16,7 @@ return {
 						[2]=99
 					}
 				},
-				text="{0}% chance to grant an additional Power Charge on Cull"
+				text="{0}% chance to grant an additional [Charges|Power Charge] on [CullingStrike|Cull]"
 			},
 			[2]={
 				limit={
@@ -25,7 +25,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Grants an additional Power Charge on Cull"
+				text="Grants an additional [Charges|Power Charge] on [CullingStrike|Cull]"
 			}
 		},
 		stats={

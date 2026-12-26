@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Sacrifices {0}% of a damageable Minion's maximum life to deal that much Physical damage"
+				text="Sacrifices {0}% of a damageable [Minion|Minion's] maximum life to deal that much [Physical] damage"
 			}
 		},
 		stats={

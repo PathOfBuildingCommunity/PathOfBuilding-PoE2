@@ -35,7 +35,7 @@ return {
 						[2]=0
 					}
 				},
-				text="{0:+d} second to Buff duration"
+				text="{0:+d} second to [Buff] duration"
 			},
 			[2]={
 				[1]={
@@ -52,7 +52,7 @@ return {
 						[2]=0
 					}
 				},
-				text="{0:+d} seconds to Buff duration"
+				text="{0:+d} seconds to [Buff] duration"
 			},
 			[3]={
 				[1]={
@@ -69,7 +69,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff duration is {0} second"
+				text="[Buff] duration is {0} second"
 			},
 			[4]={
 				[1]={
@@ -86,7 +86,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff duration is {0} seconds"
+				text="[Buff] duration is {0} seconds"
 			}
 		},
 		stats={

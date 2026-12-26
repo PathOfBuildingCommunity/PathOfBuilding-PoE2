@@ -22,7 +22,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Corpse Consumption radius is {0} metre"
+				text="[Corpse] [Consume|Consumption] radius is {0} metre"
 			},
 			[2]={
 				[1]={
@@ -35,7 +35,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Corpse Consumption radius is {0} metres"
+				text="[Corpse] [Consume|Consumption] radius is {0} metres"
 			}
 		},
 		stats={
@@ -52,7 +52,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Consumes {0:+d} Corpse"
+				text="[Consume|Consumes] {0:+d} [Corpse]"
 			},
 			[2]={
 				["gem_quality"]=true,
@@ -62,7 +62,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Consumes {0:+d} Corpses"
+				text="[Consume|Consumes] {0:+d} [Corpse|Corpses]"
 			},
 			[3]={
 				limit={
@@ -71,7 +71,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Consumes up to 1 Corpse"
+				text="[Consume|Consumes] up to 1 [Corpse]"
 			},
 			[4]={
 				limit={
@@ -80,7 +80,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Consumes up to {0} Corpses"
+				text="[Consume|Consumes] up to {0} [Corpse|Corpses]"
 			}
 		},
 		stats={
@@ -108,7 +108,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Recover {0} Life and {1} Mana over {2} second per Corpse Consumed"
+				text="Recover {0} Life and {1} Mana over {2} second per [Corpse] [Consume|Consumed]"
 			},
 			[2]={
 				[1]={
@@ -129,7 +129,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Recover {0} Life and {1} Mana over {2} seconds per Corpse Consumed"
+				text="Recover {0} Life and {1} Mana over {2} seconds per [Corpse] [Consume|Consumed]"
 			}
 		},
 		stats={

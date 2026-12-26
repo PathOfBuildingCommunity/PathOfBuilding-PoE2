@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Summon an Azmerian Swarm when you kill a target affected by an Elemental Ailment"
+				text="Summon an Azmerian Swarm when you kill a target affected by an [ElementalAilments|Elemental Ailment]"
 			},
 			[2]={
 				limit={
@@ -20,7 +20,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% chance to summon an Azmerian Swarm when you kill a target affected by an Elemental Ailment"
+				text="{0}% chance to summon an Azmerian Swarm when you kill a target affected by an [ElementalAilments|Elemental Ailment]"
 			}
 		},
 		stats={
@@ -36,7 +36,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% chance to summon an Azmerian Swarm when you Hit a Rare or Unique target affected by an Elemental Ailment"
+				text="{0}% chance to summon an Azmerian Swarm when you [Hit] a Rare or Unique target affected by an [ElementalAilments|Elemental Ailment]"
 			}
 		},
 		stats={
@@ -78,7 +78,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Swarms have {0}% chance to inflict 1 Faerie Fire on Hit"
+				text="Swarms have {0}% chance to inflict 1 [FaerieFire|Faerie Fire] on [Hit]"
 			}
 		},
 		stats={
@@ -94,7 +94,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Swarms Convert {0}% of Physical Damage to a random Element"
+				text="Swarms [Conversion|Convert] {0}% of [Physical] Damage to a random [ElementalDamage|Element]"
 			}
 		},
 		stats={
@@ -150,7 +150,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Swarms have 1% increased Attack Speed\nper {0} of your Dexterity"
+				text="Swarms have 1% increased [Attack] Speed\nper {0} of your [Dexterity]"
 			}
 		},
 		stats={
@@ -166,7 +166,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Swarms deal {0}% more Damage with Hits for each type of Elemental Ailment on target"
+				text="Swarms deal {0}% more Damage with [Hit|Hits] for each type of [ElementalAilments|Elemental Ailment] on target"
 			}
 		},
 		stats={

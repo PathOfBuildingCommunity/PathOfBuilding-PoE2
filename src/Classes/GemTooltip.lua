@@ -12,7 +12,15 @@ local function getFontSizes()
 	return main.showFlavourText and 18 or 16, main.showFlavourText and 24 or 20
 end
 
-local function addDescriptionLine(tooltip, build, statSet, line, stat, index, colorCode)
+---@param tooltip Tooltip
+---@param build Build
+---@param statSet any
+---@param line any
+---@param stat any
+---@param index any
+---@param colorCode any
+---@param lineKeywords any
+local function addDescriptionLine(tooltip, build, statSet, line, stat, index, colorCode, lineKeywords)
 	local fontSizeBig = getFontSizes()
 	local source = statSet.statMap[stat] or build.data.skillStatMap[stat]
 	local bg = (index % 2 == 0) and "GemHoverModBg" or nil
@@ -26,14 +34,14 @@ local function addDescriptionLine(tooltip, build, statSet, line, stat, index, co
 			end
 			line = line .. " ^2" .. devText
 		end
-		tooltip:AddLine(fontSizeBig, (colorCode or colorCodes.MAGIC) .. line, "FONTIN SC", bg)
+		tooltip:AddLine(fontSizeBig, (colorCode or colorCodes.MAGIC) .. line, "FONTIN SC", bg, nil, lineKeywords)
 	else
 		if launch.devModeAlt then
 			line = line .. " ^1" .. stat
 		end
 		line = colorCodes.UNSUPPORTED .. line
 		line = main.notSupportedModTooltips and (line .. main.notSupportedTooltipText) or line
-		tooltip:AddLine(fontSizeBig, line, "FONTIN SC", bg)
+		tooltip:AddLine(fontSizeBig, line, "FONTIN SC", bg, nil, lineKeywords)
 	end
 end
 
@@ -41,6 +49,7 @@ local function getDisplayInstance(gemInstance)
 	return gemInstance.displayEffect or gemInstance
 end
 
+---@param tooltip Tooltip
 local function addGrantedEffectInfo(tooltip, build, gemInstance, grantedEffect, addReq, levelRange)
 	local fontSizeBig = getFontSizes()
 	local displayInstance = getDisplayInstance(gemInstance)
@@ -102,7 +111,7 @@ local function addGrantedEffectInfo(tooltip, build, gemInstance, grantedEffect, 
 		end
 	end
 	-- gem quality by type
-	local isSupport = displayInstance.gemData?.gemType == "Support"
+	local isSupport = grantedEffect.support
 	if not levelRange and addReq and displayInstance.quality > 0 and not isSupport then
 		local totalGlobalQuality = 0
 		if displayInstance.gemPropertyInfo then
@@ -209,12 +218,15 @@ local function addGrantedEffectInfo(tooltip, build, gemInstance, grantedEffect, 
 			calcLib.getGemStatRequirement(reqLevel, gemInstance.gemData.reqInt, grantedEffect.support))
 	end
 	if gemInstance.gemData.weaponRequirements and not grantedEffect.hidden then
-		tooltip:AddLine(fontSizeBig, "   ^x7F7F7FRequires: ^7" .. gemInstance.gemData.weaponRequirements, "FONTIN SC")
+		local line, keywords = keywordsOf(gemInstance.gemData.weaponRequirements)
+		tooltip:AddLine(fontSizeBig, "   ^x7F7F7FRequires: ^7" .. line, "FONTIN SC", nil, nil, keywords)
 	end
 	tooltip.center = true
-	if grantedEffect.description then
+	local description = grantedEffect.description
+	if description then
 		tooltip:AddSeparator(10)
-		tooltip:AddLine(fontSizeBig, colorCodes.GEMDESCRIPTION .. grantedEffect.description, "FONTIN ITALIC")
+		local line, keywords = keywordsOf(description)
+		tooltip:AddLine(fontSizeBig, colorCodes.GEMDESCRIPTION .. line, "FONTIN ITALIC", nil, nil, keywords)
 	end
 	if displayInstance.corrupted == true then
 		tooltip:AddSeparator(10)
@@ -229,7 +241,8 @@ local function addStatSetInfo(tooltip, build, gemInstance, grantedEffect, statSe
 	local statSetLevel = statSet.levels[levelRange and gemInstance.level or displayInstance.level] or statSet.levels[1] or { }
 	if not (index == 1 and statSet.label == grantedEffect.name) and statSet.label ~= "" and not noLabel then
 		tooltip:AddSeparator(10)
-		tooltip:AddLine(fontSizeTitle, colorCodes.GEM .. statSet.label, "FONTIN SC")
+		local line, keywords = keywordsOf(statSet.taggedLabel or statSet.label)
+		tooltip:AddLine(fontSizeTitle, colorCodes.GEM .. line, "FONTIN SC", nil, nil, keywords)
 		tooltip:AddSeparator(10)
 	end
 	if statSetLevel.critChance then
@@ -255,7 +268,7 @@ local function addStatSetInfo(tooltip, build, gemInstance, grantedEffect, statSe
 		else
 			stats = calcLib.buildSkillInstanceStats(displayInstance, grantedEffect, statSet, includeAltQualityStats)
 		end
-		local descriptions, lineMap = build.data.describeStats(stats, statSet.statDescriptionScope)
+		local descriptions, lineMap, lineKeywords = build.data.describeStats(stats, statSet.statDescriptionScope)
 		local altQualityStatColor = { }
 		if includeAltQualityStats then
 			for _, stat in ipairs(grantedEffect.altQualityStats or { }) do
@@ -264,7 +277,7 @@ local function addStatSetInfo(tooltip, build, gemInstance, grantedEffect, statSe
 		end
 		for i, line in ipairs(descriptions) do
 			local stat = lineMap[line]
-			addDescriptionLine(tooltip, build, statSet, line, stat, i, stat and altQualityStatColor[stat])
+			addDescriptionLine(tooltip, build, statSet, line, stat, i, stat and altQualityStatColor[stat], lineKeywords[line])
 		end
 	end
 end
@@ -295,13 +308,14 @@ local function addQualityRangeInfo(tooltip, build, grantedEffect, addedHeader, i
 		if stat.stat and stat.value then
 			local stats = { [stat.stat] = 20 * stat.value }
 			local statSet = grantedEffect.statSets[(stat.statSetIndexes[1] or 0) + 1] or grantedEffect.statSets[1]
-			local descriptions, lineMap = build.data.describeStats(stats, statSet.statDescriptionScope, true)
+			local descriptions, lineMap, lineKeywords = build.data.describeStats(stats, statSet.statDescriptionScope, true)
 			for _, line in ipairs(descriptions) do
 				local statName = lineMap[line] or stat.stat
 				if not addedHeader then
 					tooltip:AddLine(fontSizeBig, "\n^7Additional Effects From Quality:", "FONTIN SC")
 					addedHeader = true
 				end
+				local keywords = lineKeywords[line]
 				-- Let StatDescriber format the real 20 quality value, then turn only the displayed value into a 0-20 quality range.
 				line = line:gsub("([%+%-]?%d+%.?%d*)", function(value)
 					local sign = value:sub(1, 1)
@@ -310,7 +324,7 @@ local function addQualityRangeInfo(tooltip, build, grantedEffect, addedHeader, i
 					end
 					return "(0-" .. value .. ")"
 				end, 1)
-				addDescriptionLine(tooltip, build, statSet, line, statName, lineIndex, stat.color)
+				addDescriptionLine(tooltip, build, statSet, line, statName, lineIndex, stat.color, keywords)
 				lineIndex = lineIndex + 1
 			end
 		end
@@ -318,6 +332,7 @@ local function addQualityRangeInfo(tooltip, build, grantedEffect, addedHeader, i
 	return addedHeader
 end
 
+---@param tooltip Tooltip
 function GemTooltip.AddGemTooltip(tooltip, build, gemInstance, options)
 	options = options or { }
 	local fontSizeBig, fontSizeTitle = getFontSizes()
@@ -349,14 +364,18 @@ function GemTooltip.AddGemTooltip(tooltip, build, gemInstance, options)
 	else
 		tooltip:AddLine(fontSizeTitle, colorCodes.GEM .. iconNameIndent .. gemInstance.gemData.name, "FONTIN SC")
 	end
-	tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. iconTagIndent .. gemInstance.gemData.gemType, "FONTIN SC")
+	do
+		local line, keywords = keywordsOf(gemInstance.gemData.gemType)
+		tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. iconTagIndent .. line, "FONTIN SC", nil, nil, keywords)
+	end
 	tooltip:AddSeparator(8)
 	if grantedEffect.legacy then
 		tooltip:AddLine(fontSizeBig, colorCodes.WARNING .. "   Legacy Gem", "FONTIN SC")
 		tooltip:AddLine(fontSizeBig, colorCodes.WARNING .. "   Gem only exists in Standard League", "FONTIN SC")
 	end
 	if gemInstance.gemData.tagString ~= "" then
-		tooltip:AddLine(fontSizeBig, "   ^x7F7F7F" .. gemInstance.gemData.tagString, "FONTIN")
+		local line, keywords = keywordsOf(gemInstance.gemData.tagString)
+		tooltip:AddLine(fontSizeBig, "   ^x7F7F7F" .. line, "FONTIN", nil, nil, keywords)
 	end
 	if gemInstance.gemData.gemFamily then
 		tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. "   Category: ^7" .. gemInstance.gemData.gemFamily, "FONTIN SC")
@@ -400,6 +419,7 @@ function GemTooltip.AddGemTooltip(tooltip, build, gemInstance, options)
 		if gemInstance.note and gemInstance.note ~= "" then
 			tooltip:AddBuildPlannerNote(14, gemInstance.note, "^7Note: ")
 		end
+		tooltip:AddLine(14, colorCodes.TIP .. "Hold Alt and hover an underlined keyword to see what it means.")
 	end
 end
 

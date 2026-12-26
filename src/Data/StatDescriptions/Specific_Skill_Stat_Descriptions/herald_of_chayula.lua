@@ -16,7 +16,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Deals {0} Chaos damage per Decay Consumed"
+				text="Deals {0} [Chaos] damage per [Decay] [Consume|Consumed]"
 			}
 		},
 		stats={
@@ -32,7 +32,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Non-Herald Attack Hits inflict {0} Decay"
+				text="Non-[Herald] [Attack] [Hit|Hits] inflict {0} [Decay]"
 			}
 		},
 		stats={
@@ -48,7 +48,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Attack Killing Blows on targets with Decay cause an Explosion"
+				text="[Attack|Attack] [KillingBlow|Killing Blows] on targets with [Decay] cause an Explosion"
 			},
 			[2]={
 				limit={
@@ -127,7 +127,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more damage with Hits for explosions originating\nfrom a Unique enemy"
+				text="{0}% more damage with [Hit|Hits] for explosions originating\nfrom a [Rarity|Unique] enemy"
 			},
 			[2]={
 				[1]={
@@ -140,7 +140,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less damage with Hits for explosions originating\nfrom a Unique enemy"
+				text="{0}% less damage with [Hit|Hits] for explosions originating\nfrom a [Rarity|Unique] enemy"
 			}
 		},
 		stats={
@@ -156,7 +156,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Explodes Decay again on each Decayed target Hit, up to {0} times"
+				text="Explodes [Decay] again on each [Decay|Decayed] target [Hit], up to {0} times"
 			}
 		},
 		stats={

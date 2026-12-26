@@ -65,7 +65,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Deals {0} Fire Damage per second"
+				text="Deals {0} [Fire] Damage per second"
 			}
 		},
 		stats={
@@ -85,7 +85,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ignites as though dealing {0} to {1} Fire damage, every 0.075 seconds"
+				text="[Ignite|Ignites] as though dealing {0} to {1} [Fire] damage, every 0.075 seconds"
 			}
 		},
 		stats={
@@ -158,7 +158,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Consumes a Fire Infusion every\nsecond while Channelling to remain Infused"
+				text="Consumes a [ElementalInfusion|Fire Infusion] every\nsecond while [Channelling] to remain [ElementalInfusion|Infused]"
 			},
 			[2]={
 				[1]={
@@ -171,7 +171,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Consumes a Fire Infusion every\n{0} seconds while Channelling to remain Infused"
+				text="Consumes a [ElementalInfusion|Fire Infusion] every\n{0} seconds while [Channelling] to remain [ElementalInfusion|Infused]"
 			}
 		},
 		stats={
@@ -187,7 +187,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Fire Infusion grants {0}% more Cone Length"
+				text="[ElementalInfusion|Fire Infusion] grants {0}% more Cone Length"
 			}
 		},
 		stats={
@@ -203,7 +203,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Fire Infusion grants a Cone that applies Exposure"
+				text="[ElementalInfusion|Fire Infusion] grants a Cone that applies [Exposure]"
 			}
 		},
 		stats={

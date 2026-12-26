@@ -22,7 +22,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Banner Aura radius is {0} metre"
+				text="Banner [Aura] radius is {0} metre"
 			},
 			[2]={
 				[1]={
@@ -35,7 +35,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Banner Aura radius is {0} metres"
+				text="Banner [Aura] radius is {0} metres"
 			}
 		},
 		stats={
@@ -51,7 +51,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Aura grants {0:+d}% to all Maximum Elemental Resistances"
+				text="Aura grants {0:+d}% to all [MaximumResistances|Maximum Elemental Resistances]"
 			}
 		},
 		stats={
@@ -67,7 +67,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Aura grants {0}% more Elemental Ailment Threshold"
+				text="Aura grants {0}% more [AilmentThreshold|Elemental Ailment Threshold]"
 			},
 			[2]={
 				[1]={
@@ -80,7 +80,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Aura grants {0}% less Elemental Ailment Threshold"
+				text="Aura grants {0}% less [AilmentThreshold|Elemental Ailment Threshold]"
 			}
 		},
 		stats={
@@ -100,7 +100,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Aura grants {0} Flask charges per second"
+				text="Aura grants {0} [Flask] charges per second"
 			}
 		},
 		stats={
@@ -116,7 +116,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Aura grants {0}% more Stun Threshold and\nElemental Ailment Threshold"
+				text="Aura grants {0}% more [StunThreshold|Stun Threshold] and\n[AilmentThreshold|Elemental Ailment Threshold]"
 			},
 			[2]={
 				[1]={
@@ -129,7 +129,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Aura grants {0}% less Stun Threshold and\nElemental Ailment Threshold"
+				text="Aura grants {0}% less [StunThreshold|Stun Threshold] and\n[AilmentThreshold|Elemental Ailment Threshold]"
 			}
 		},
 		stats={

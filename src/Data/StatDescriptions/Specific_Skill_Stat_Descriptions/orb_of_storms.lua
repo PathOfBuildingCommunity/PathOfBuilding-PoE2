@@ -94,7 +94,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Orb of Storms"
+				text="[Limit] {0} Orb of Storms"
 			}
 		},
 		stats={

@@ -55,7 +55,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Explodes a Curse on enemies in a {0} metre radius"
+				text="Explodes a [Curse] on enemies in a {0} metre radius"
 			}
 		},
 		stats={
@@ -78,7 +78,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more explosion area of effect if at least 50% of\nremoved Curse duration had expired"
+				text="{0}% more explosion area of effect if at least 50% of\nremoved [Curse] duration had expired"
 			}
 		},
 		stats={
@@ -94,7 +94,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Deals {0}% more damage if at least 50% of\nremoved Curse duration had expired"
+				text="Deals {0}% more damage if at least 50% of\nremoved [Curse] duration had expired"
 			}
 		},
 		stats={

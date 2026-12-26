@@ -51,7 +51,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Explosion deals base Physical Damage equal to {0}% of Totem's maximum Life"
+				text="Explosion deals base [Physical] Damage equal to {0}% of [Totem|Totem's] maximum Life"
 			}
 		},
 		stats={

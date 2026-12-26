@@ -51,7 +51,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Deals Projectile Damage"
+				text="Deals [Projectile] Damage"
 			}
 		},
 		stats={

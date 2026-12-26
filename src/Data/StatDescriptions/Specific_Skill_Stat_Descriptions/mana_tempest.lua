@@ -16,7 +16,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Triggers a storm for 8 seconds when you use a Mana Flask\nUsing a Mana Flask while the storm is active refreshes its\nduration and grants it 10% increased Buff effect"
+				text="[Trigger|Triggers] a storm for 8 seconds when you use a Mana [Flask]\nUsing a Mana [Flask] while the storm is active refreshes its\nduration and grants it 10% increased [Buff] effect"
 			}
 		},
 		stats={
@@ -32,7 +32,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Buff causes Lightning Spells that cost Mana to Chain an additional time"
+				text="Buff causes [Lightning] [Spell|Spells] that cost Mana to [Chain] an additional time"
 			},
 			[2]={
 				limit={
@@ -41,7 +41,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff causes Lightning Spells that cost Mana to Chain {0} additional times"
+				text="Buff causes [Lightning] [Spell|Spells] that cost Mana to [Chain] {0} additional times"
 			}
 		},
 		stats={
@@ -57,7 +57,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Buff causes Lightning Spells that cost Mana to also Chain to {0:+d} target when Chaining, but not Chain further from them"
+				text="Buff causes [Lightning|Lightning] [Spell|Spells] that cost Mana to also [Chain|Chain] to {0:+d} target when [Chain|Chaining], but not [Chain|Chain] further from them"
 			},
 			[2]={
 				limit={
@@ -66,7 +66,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff causes Lightning Spells that cost Mana to also Chain to {0:+d} targets when Chaining, but not Chain further from them"
+				text="Buff causes [Lightning|Lightning] [Spell|Spells] that cost Mana to also [Chain|Chain] to {0:+d} targets when [Chain|Chaining], but not [Chain|Chain] further from them"
 			}
 		},
 		stats={
@@ -82,7 +82,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Projectiles from Empowered Lightning Spells Fork"
+				text="[Projectile|Projectiles] from [Empowered] [Lightning|Lightning] [Spell|Spells] [Fork|Fork]"
 			}
 		},
 		stats={
@@ -98,7 +98,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Empowered Spells Split to {0} additional target"
+				text="[Empowered] Spells [Split] to {0} additional target"
 			},
 			[2]={
 				limit={
@@ -107,7 +107,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Empowered Spells Split to {0} additional targets"
+				text="[Empowered] Spells [Split] to {0} additional targets"
 			}
 		},
 		stats={

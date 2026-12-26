@@ -471,6 +471,15 @@ function main:OnFrame()
 		SetDrawLayer(0)
 	end
 
+	if not IsKeyDown("ALT") then
+		self.pinnedTooltip = nil
+	elseif self.pinnedTooltip and not self.pinnedTooltipDrawn then
+		SetDrawLayer(15, 0)
+		self.pinnedTooltip:DrawPinned()
+		SetDrawLayer(0, 0)
+	end
+	self.pinnedTooltipDrawn = false
+
 	if self.showDragText then
 		local cursorX, cursorY = GetCursorPos()
 		local strWidth = DrawStringWidth(16, "VAR", self.showDragText)

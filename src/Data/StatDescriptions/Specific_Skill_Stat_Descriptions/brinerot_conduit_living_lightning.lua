@@ -11,7 +11,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Living Conduit"
+				text="[Limit] {0} Living Conduit"
 			},
 			[2]={
 				limit={
@@ -20,7 +20,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Living Conduits"
+				text="[Limit] {0} Living Conduits"
 			}
 		},
 		stats={

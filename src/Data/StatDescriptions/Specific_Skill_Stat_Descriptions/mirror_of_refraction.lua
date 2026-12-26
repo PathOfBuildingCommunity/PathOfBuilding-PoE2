@@ -25,7 +25,7 @@ return {
 						[2]=1
 					}
 				},
-				text="A Mirror appears in your Presence every second"
+				text="A Mirror appears in your [Presence] every second"
 			},
 			[2]={
 				[1]={
@@ -38,7 +38,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="A Mirror appears in your Presence every {0} seconds"
+				text="A Mirror appears in your [Presence] every {0} seconds"
 			}
 		},
 		stats={
@@ -54,7 +54,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Mirror of Refraction"
+				text="[Limit] {0} Mirror of Refraction"
 			},
 			[2]={
 				limit={
@@ -63,7 +63,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Mirrors of Refraction"
+				text="[Limit] {0} Mirrors of Refraction"
 			}
 		},
 		stats={

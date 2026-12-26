@@ -99,7 +99,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Fissure"
+				text="[Limit] {0} Fissure"
 			},
 			[2]={
 				limit={
@@ -108,7 +108,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Fissures"
+				text="[Limit] {0} Fissures"
 			}
 		},
 		stats={
@@ -124,7 +124,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Fissure Limit@{0}"
+				text="Fissure [Limit]@{0}"
 			}
 		},
 		stats={

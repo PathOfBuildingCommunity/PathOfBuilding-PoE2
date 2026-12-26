@@ -15,7 +15,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Stores {0}% of mitigated Physical damage, up to {1}\nGain Guard equal to the stored mitigated damage"
+				text="Stores {0}% of mitigated [Physical] damage, up to {1}\nGain [Guard] equal to the stored mitigated damage"
 			}
 		},
 		stats={

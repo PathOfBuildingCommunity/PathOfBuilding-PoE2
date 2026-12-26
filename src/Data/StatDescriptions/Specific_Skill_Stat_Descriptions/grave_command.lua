@@ -87,7 +87,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Bound Undead retains up to four monster modifiers when summoned"
+				text="Bound [Undead] retains up to four monster modifiers when summoned"
 			}
 		},
 		stats={

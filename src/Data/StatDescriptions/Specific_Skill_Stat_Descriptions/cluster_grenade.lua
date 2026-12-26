@@ -102,7 +102,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Detonation Time"
+				text="{0}% increased [DetonationTime|Detonation Time]"
 			},
 			[2]={
 				[1]={
@@ -116,7 +116,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Detonation Time"
+				text="{0}% reduced [DetonationTime|Detonation Time]"
 			},
 			[3]={
 				limit={
@@ -125,7 +125,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Detonation Time"
+				text="{0}% increased [DetonationTime|Detonation Time]"
 			},
 			[4]={
 				[1]={
@@ -138,7 +138,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Detonation Time"
+				text="{0}% reduced [DetonationTime|Detonation Time]"
 			}
 		},
 		stats={

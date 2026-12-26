@@ -15,7 +15,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Buff duration is {0} second or until your Empowered bolts are expended"
+				text="[Buff] duration is {0} second or until your [Empowered] bolts are expended"
 			},
 			[2]={
 				[1]={
@@ -28,7 +28,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff duration is {0} seconds or until your Empowered bolts are expended"
+				text="[Buff] duration is {0} seconds or until your [Empowered] bolts are expended"
 			}
 		},
 		stats={
@@ -44,7 +44,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff Empowers bolts with {0}% more damage"
+				text="[Buff] [Empowered|Empowers] bolts with {0}% more damage"
 			},
 			[2]={
 				[1]={
@@ -57,7 +57,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Buff Empowers bolts with {0}% less damage"
+				text="[Buff] [Empowered|Empowers] bolts with {0}% less damage"
 			}
 		},
 		stats={
@@ -80,7 +80,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Number of each clip's Empowered bolts is equal to the maximum Ammunition of the clip"
+				text="Number of each clip's [Empowered|Empowered] bolts is equal to the maximum [Ammunition] of the clip"
 			}
 		},
 		stats={

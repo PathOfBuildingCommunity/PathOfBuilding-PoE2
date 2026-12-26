@@ -59,7 +59,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Converts {0}% of Physical damage to Fire damage"
+				text="[Conversion|Converts] {0}% of [Physical] damage to [Fire] damage"
 			}
 		},
 		stats={
@@ -84,7 +84,7 @@ return {
 						[2]=0
 					}
 				},
-				text="Fires {0:+d} Molten Projectile"
+				text="Fires {0:+d} Molten [Projectile]"
 			},
 			[2]={
 				["gem_quality"]=true,
@@ -102,7 +102,7 @@ return {
 						[2]=0
 					}
 				},
-				text="Fires {0:+d} Molten Projectiles"
+				text="Fires {0:+d} Molten [Projectile|Projectiles]"
 			},
 			[3]={
 				limit={
@@ -119,7 +119,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Fires {0} Molten Projectile"
+				text="Fires {0} Molten [Projectile]"
 			},
 			[4]={
 				limit={
@@ -136,7 +136,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Fires {0} Molten Projectiles"
+				text="Fires {0} Molten [Projectile|Projectiles]"
 			}
 		},
 		stats={

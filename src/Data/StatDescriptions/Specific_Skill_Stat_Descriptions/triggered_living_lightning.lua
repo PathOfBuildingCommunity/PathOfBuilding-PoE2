@@ -44,7 +44,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Living Lightning"
+				text="[Limit] {0} Living Lightning"
 			},
 			[2]={
 				limit={
@@ -53,7 +53,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Living Lightnings"
+				text="[Limit] {0} Living Lightnings"
 			}
 		},
 		stats={
@@ -69,7 +69,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minions convert {0}% of Physical damage to Lightning damage"
+				text="[Minion|Minions] convert {0}% of [Physical] damage to [Lightning] damage"
 			}
 		},
 		stats={
@@ -89,7 +89,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Minions Attack every second"
+				text="[Minion|Minions] [Attack] every second"
 			},
 			[2]={
 				[1]={
@@ -102,7 +102,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minions Attack every {0} seconds"
+				text="[Minion|Minions] [Attack] every {0} seconds"
 			}
 		},
 		stats={

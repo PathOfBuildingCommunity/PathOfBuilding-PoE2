@@ -993,11 +993,11 @@ for _, type in pairs(skillTypes) do
 	LoadModule("Data/Skills/" .. type)(data.skills, makeSkillMod, makeFlagMod, makeSkillDataMod)
 end
 for skillId, grantedEffect in pairs(data.skills) do
-	-- Supports granting both an Attack and a Spell version of a skill, e.g. "Mana Flare (<<support_context_spell>>)"
-	local name, context = grantedEffect.name:match("^(.-)%s*%(<<support_context_(%a+)>>%)$")
+	-- Supports granting both an Attack and a Spell version of a skill, e.g. "Mana Flare (S)"
+	local name, context = grantedEffect.name:match("^(.-) %(([AS])%)$")
 	if name then
 		grantedEffect.name = name
-		grantedEffect.supportContext = context
+		grantedEffect.supportContext = context == "A" and "attack" or "spell"
 	end
 	grantedEffect.name = sanitiseText(grantedEffect.name)
 	grantedEffect.id = skillId

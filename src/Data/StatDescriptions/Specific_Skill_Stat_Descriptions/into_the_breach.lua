@@ -15,7 +15,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Flames of Chayula fade after {0} second if not picked up"
+				text="[FlamesOfChayula|Flames of Chayula] fade after {0} second if not picked up"
 			},
 			[2]={
 				[1]={
@@ -28,7 +28,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Flames of Chayula fade after {0} seconds if not picked up"
+				text="[FlamesOfChayula|Flames of Chayula] fade after {0} seconds if not picked up"
 			}
 		},
 		stats={
@@ -44,7 +44,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Flame of Chayula within 5m of you are revealed"
+				text="[FlamesOfChayula|Flame of Chayula] within 5m of you are revealed"
 			}
 		},
 		stats={
@@ -60,7 +60,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Flames of Chayula have {0}% increased effect"
+				text="[FlamesOfChayula|Flames of Chayula] have {0}% increased effect"
 			},
 			[2]={
 				[1]={
@@ -73,7 +73,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Flames of Chayula have {0}% reduced effect"
+				text="[FlamesOfChayula|Flames of Chayula] have {0}% reduced effect"
 			}
 		},
 		stats={

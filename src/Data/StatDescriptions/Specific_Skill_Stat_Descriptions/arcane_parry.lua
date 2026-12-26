@@ -15,7 +15,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Fully imbues your Parry in {0} second"
+				text="Fully imbues your [Parry] in {0} second"
 			},
 			[2]={
 				[1]={
@@ -28,7 +28,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Fully imbues your Parry in {0} seconds"
+				text="Fully imbues your [Parry] in {0} seconds"
 			}
 		},
 		stats={
@@ -64,7 +64,7 @@ return {
 						[2]=10
 					}
 				},
-				text="{0:+d} metre to Parry Range while fully Imbued"
+				text="{0:+d} metre to [Parry] Range while fully Imbued"
 			},
 			[2]={
 				[1]={
@@ -77,7 +77,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} metres to Parry Range while fully Imbued"
+				text="{0:+d} metres to [Parry] Range while fully Imbued"
 			}
 		},
 		stats={

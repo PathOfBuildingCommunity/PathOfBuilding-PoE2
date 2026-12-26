@@ -15,7 +15,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Consumes {0} Time-Infused Sand when used to Trigger Halt the Flow, if possible"
+				text="[Consume|Consumes] {0} Time-Infused Sand when used to [Trigger] Halt the Flow, if possible"
 			}
 		},
 		stats={
@@ -178,7 +178,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hits immediately activate Wind Blades on targets, as though they stored {0}% more damage"
+				text="[Hit|Hits] immediately activate [WindBlades|Wind Blades] on targets, as though they stored {0}% more damage"
 			},
 			[2]={
 				[1]={
@@ -191,7 +191,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Hits immediately activate Wind Blades on targets, as though they stored {0}% less damage"
+				text="[Hit|Hits] immediately activate [WindBlades|Wind Blades] on targets, as though they stored {0}% less damage"
 			}
 		},
 		stats={
@@ -243,7 +243,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Killing Blows Dismember targets"
+				text="[KillingBlow|Killing Blows] [Dismember|Dismember] targets"
 			}
 		},
 		stats={

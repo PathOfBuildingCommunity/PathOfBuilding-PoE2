@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Consumes all Rage on use\n{0}% Surpassing Chance to gain a Frenzy Charge per Rage Consumed"
+				text="Consumes all [Rage] on use\n{0}% [Surpassing|Surpassing Chance] to gain a [Charges|Frenzy Charge] per [Rage] Consumed"
 			}
 		},
 		stats={

@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="While the Buff is active, automatically Block from all directions and inflict Parried to Blocked enemies"
+				text="While the [Buff] is active, automatically [Block] from all directions and inflict [ParriedDebuff|Parried] to [Block|Blocked] enemies"
 			}
 		},
 		stats={
@@ -31,7 +31,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Buff duration is {0} second"
+				text="[Buff] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -44,7 +44,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff duration is {0} seconds"
+				text="[Buff] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -61,7 +61,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d}% more Stun Threshold while Buff is active"
+				text="{0:+d}% more [StunThreshold|Stun Threshold] while [Buff] is active"
 			},
 			[2]={
 				limit={
@@ -70,7 +70,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Stun Threshold while Buff is active"
+				text="{0}% more [StunThreshold|Stun Threshold] while [Buff] is active"
 			},
 			[3]={
 				[1]={
@@ -83,7 +83,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Stun Threshold while Buff is active"
+				text="{0}% less [StunThreshold|Stun Threshold] while [Buff] is active"
 			}
 		},
 		stats={
@@ -100,7 +100,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d}% more Stun Threshold while Buff is active per 10 Runic Ward spent"
+				text="{0:+d}% more [StunThreshold|Stun Threshold] while [Buff] is active per 10 [Ward|Runic Ward] spent"
 			},
 			[2]={
 				limit={
@@ -109,7 +109,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Stun Threshold while Buff is active per 10 Runic Ward spent"
+				text="{0}% more [StunThreshold|Stun Threshold] while [Buff] is active per 10 [Ward|Runic Ward] spent"
 			},
 			[3]={
 				[1]={
@@ -122,7 +122,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Stun Threshold while Buff is active per 10 Runic Ward spent"
+				text="{0}% less [StunThreshold|Stun Threshold] while [Buff] is active per 10 [Ward|Runic Ward] spent"
 			}
 		},
 		stats={

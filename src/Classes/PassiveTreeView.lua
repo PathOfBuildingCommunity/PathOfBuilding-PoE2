@@ -23,24 +23,6 @@ local JEWEL_RADIUS_TINT_NEUTRAL = { 1, 1, 1, 0.7 }
 local JEWEL_RADIUS_TINT_PRIMARY_ONLY = { 1, 0, 0, 0.7 }
 local JEWEL_RADIUS_TINT_COMPARE_ONLY = { 0, 1, 0, 0.7 }
 
-local function newKeywordTooltip(anchor)
-	local popup = data.keywordPopups[anchor.id]
-	local tooltip = new("Tooltip"):Tooltip()
-	tooltip.keywordId = anchor.id
-	tooltip.anchor = anchor
-	tooltip.maxWidth = 500
-	tooltip:AddLine(16, colorCodes.MAGIC .. popup.name)
-	tooltip:AddSeparator(10)
-	tooltip.keywords = { }
-	for id, display in popup.description:gmatch("%[([^|%]]+)|?([^%]]*)%]") do
-		if id ~= anchor.id then
-			tooltip.keywords[display ~= "" and display or id] = id
-		end
-	end
-	tooltip:AddLine(14, "^xA0A080" .. escapeGGGString(popup.description):gsub("\r", ""))
-	return tooltip
-end
-
 ---@class PassiveTreeView
 local PassiveTreeViewClass = newClass("PassiveTreeView")
 
@@ -60,7 +42,7 @@ function PassiveTreeViewClass:PassiveTreeView()
 
 	self.tooltip = new("Tooltip"):Tooltip()
 	self.skillTooltip = new("Tooltip"):Tooltip()
-	self.keywordTooltips = { }
+	self.tooltip.sideTooltip = self.skillTooltip
 
 	self.zoomLevel = 3
 	self.zoom = 1.2 ^ self.zoomLevel
@@ -156,42 +138,6 @@ local function compareJewelsEqual(a, b)
 		return a == b
 	end
 	return a:BuildRaw() == b:BuildRaw()
-end
-
--- Returns the topmost open tooltip under the cursor, and its depth: 0 is the node's tooltip, 1 and up are keywords
-function PassiveTreeViewClass:GetTooltipUnderCursor()
-	for depth = #self.keywordTooltips, 0, -1 do
-		local tooltip = self.keywordTooltips[depth] or self.tooltip
-		if tooltip.drawnBounds and isMouseInRegion(tooltip.drawnBounds) then
-			return tooltip, depth
-		end
-	end
-end
-
--- Opens the tooltip of the keyword under the cursor, replacing any opened from the same tooltip, and draws all open ones
-function PassiveTreeViewClass:DrawKeywordTooltips(viewPort)
-	local tooltip, depth = self:GetTooltipUnderCursor()
-	if tooltip then
-		local hovered
-		for _, rect in ipairs(tooltip.keywordRects) do
-			-- Keywords can overlap, like "Energy Shield" and "Energy Shield Recharge", so use the longest
-			if isMouseInRegion(rect) and (not hovered or rect.width > hovered.width) then
-				hovered = rect
-			end
-		end
-		local open = self.keywordTooltips[depth + 1]
-		if hovered and not (open and open.keywordId == hovered.id) then
-			for i = #self.keywordTooltips, depth + 1, -1 do
-				self.keywordTooltips[i] = nil
-			end
-			t_insert(self.keywordTooltips, newKeywordTooltip(hovered))
-		end
-	end
-	for i, keywordTooltip in ipairs(self.keywordTooltips) do
-		local anchor = keywordTooltip.anchor
-		SetDrawLayer(nil, 100 + i)
-		keywordTooltip:Draw(anchor.x, anchor.y, anchor.width, anchor.height, viewPort)
-	end
 end
 
 -- Returns the draw color for a node when compare overlay is active.
@@ -383,25 +329,19 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			end
 		end
 	end
-	-- Hold Alt to keep the node's tooltip open, so the cursor can move into it.
-	-- Hovering another node outside the tooltip switches to that node instead
-	if IsKeyDown("ALT") and self.pinnedNode then
-		local tooltip, depth = self:GetTooltipUnderCursor()
+	if main.pinnedTooltip == self.tooltip then
+		local tooltip, depth = self.tooltip:GetTooltipUnderCursor()
 		-- The node's own tooltip can overlap the node, which should stay clickable
-		local inTooltip = tooltip and (depth > 0 or hoverNode ~= self.pinnedNode)
+		local inTooltip = tooltip and (depth > 0 or hoverNode ~= self.hoverNode)
 		if inTooltip or not (hoverNode or hoverCompareNode) then
-			hoverNode = self.pinnedNode
+			hoverNode = self.hoverNode
 			hoverCompareNode = nil
 			treeClick = nil
 		end
+		if not hoverNode or IsKeyDown("CTRL") then
+			main.pinnedTooltip = nil
+		end
 	end
-	local pinnedNode = IsKeyDown("ALT") and hoverNode or nil
-	if pinnedNode ~= self.pinnedNode or self.dragging then
-		self.keywordTooltips = { }
-	end
-	self.pinnedNode = pinnedNode
-	-- Set again by Draw, so it never describes a tooltip that is no longer shown
-	self.tooltip.drawnBounds = nil
 	unseenPathHover = hoverNode and hoverNode.id == 5571 and not hoverNode.alloc or false
 	self.hoverNode = hoverNode
 	-- If hovering over a node, find the path to it (if unallocated) or the list of dependent nodes (if allocated)
@@ -1356,17 +1296,14 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			else
 				self.tooltip:Draw(m_max(ttX, viewPort.x), m_min(nodeY, viewPort.height - ttHeight + viewPort.y), nil, nil, viewPort)
 			end
-			if self.pinnedNode then
-				self:DrawKeywordTooltips(viewPort)
-			end
 			SetDrawLayer(nil, 99)
 			-- draw below main tooltip
 			if fatSkill then
-				self.skillTooltip:Draw(ttX, ttY + ttHeight + 5, nil, nil,
+				self.skillTooltip:DrawNow(ttX, ttY + ttHeight + 5, nil, nil,
 					viewPort)
 			-- draw to the right of main tooltip
 			else
-				self.skillTooltip:Draw(ttX + ttWidth + 5, ttY, nil, nil,
+				self.skillTooltip:DrawNow(ttX + ttWidth + 5, ttY, nil, nil,
 					viewPort)
 			end
 		end

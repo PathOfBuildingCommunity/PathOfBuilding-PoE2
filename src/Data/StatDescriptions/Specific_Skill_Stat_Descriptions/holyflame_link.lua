@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Linked targets Gain {0}% of your maximum Life as added Fire Damage to Attacks"
+				text="[Link|Linked] targets [Gain] {0}% of your maximum Life as added [Fire] Damage to [Attack|Attacks]"
 			}
 		},
 		stats={
@@ -31,7 +31,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Linked target gains {0} to {1} Added Fire Damage to Attacks"
+				text="[Link|Linked] target gains {0} to {1} Added [Fire] Damage to [Attack|Attacks]"
 			}
 		},
 		stats={
@@ -52,7 +52,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Linked Minions take {0}% less Damage"
+				text="[Link|Linked] [Minion|Minions] take {0}% less Damage"
 			}
 		},
 		stats={
@@ -68,7 +68,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Can Link to Damageable Minions"
+				text="Can [Link] to Damageable [Minion|Minions]"
 			}
 		},
 		stats={

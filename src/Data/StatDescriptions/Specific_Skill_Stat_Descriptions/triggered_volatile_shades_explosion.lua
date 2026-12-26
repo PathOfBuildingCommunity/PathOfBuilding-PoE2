@@ -51,7 +51,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Modifiers to Shade damage apply to explosion damage"
+				text="Modifiers to [Shade] damage apply to explosion damage"
 			}
 		},
 		stats={

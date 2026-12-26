@@ -15,7 +15,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Fire-Infused explosion radius is {0} metre"
+				text="[ElementalInfusion|Fire-Infused] explosion radius is {0} metre"
 			},
 			[2]={
 				[1]={
@@ -28,7 +28,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Fire-Infused explosion radius is {0} metres"
+				text="[ElementalInfusion|Fire-Infused] explosion radius is {0} metres"
 			}
 		},
 		stats={
@@ -48,7 +48,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Creates Ignited Ground every {0} second"
+				text="Creates [IgnitedGround|Ignited Ground] every {0} second"
 			},
 			[2]={
 				[1]={
@@ -61,7 +61,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Creates Ignited Ground every {0} seconds"
+				text="Creates [IgnitedGround|Ignited Ground] every {0} seconds"
 			}
 		},
 		stats={
@@ -81,7 +81,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Fire-Infused explosion deals {0} to {1} Fire damage"
+				text="[ElementalInfusion|Fire-Infused] explosion deals {0} to {1} [Fire] damage"
 			}
 		},
 		stats={

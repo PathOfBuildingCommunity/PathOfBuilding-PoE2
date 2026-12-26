@@ -12,7 +12,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Consumes {0:+d} Corpse"
+				text="Consumes {0:+d} [Corpse]"
 			},
 			[2]={
 				["gem_quality"]=true,
@@ -22,7 +22,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Consumes {0:+d} Corpses"
+				text="Consumes {0:+d} [Corpses]"
 			},
 			[3]={
 				limit={
@@ -31,7 +31,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Consumes up to {0} Corpse"
+				text="Consumes up to {0} [Corpse]"
 			},
 			[4]={
 				limit={
@@ -40,7 +40,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Consumes up to {0} Corpses"
+				text="Consumes up to {0} [Corpse|Corpses]"
 			}
 		},
 		stats={

@@ -23,7 +23,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} metres to swarm Attack radius"
+				text="{0:+d} metres to swarm [Attack] radius"
 			},
 			[2]={
 				[1]={
@@ -36,7 +36,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Swarms Attack enemies within {0} metre radius of you"
+				text="Swarms [Attack] enemies within {0} metre radius of you"
 			}
 		},
 		stats={
@@ -124,7 +124,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} active Swarm"
+				text="[Limit] {0} active Swarm"
 			},
 			[2]={
 				limit={
@@ -133,7 +133,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} active Swarms"
+				text="[Limit] {0} active Swarms"
 			}
 		},
 		stats={

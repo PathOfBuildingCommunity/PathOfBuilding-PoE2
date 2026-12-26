@@ -93,7 +93,7 @@ return {
 						[2]=0
 					}
 				},
-				text="Ice Crystals have {0} maximum Life"
+				text="[IceCrystals|Ice Crystals] have {0} maximum Life"
 			},
 			[2]={
 				limit={
@@ -106,7 +106,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ice Crystal has {0} maximum Life"
+				text="[IceCrystals|Ice Crystal] has {0} maximum Life"
 			}
 		},
 		stats={

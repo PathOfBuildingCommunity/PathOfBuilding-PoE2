@@ -55,7 +55,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Transforms {0:+d} Corpse"
+				text="Transforms {0:+d} [Corpse]"
 			},
 			[2]={
 				["gem_quality"]=true,
@@ -65,7 +65,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Transforms {0:+d} Corpses"
+				text="Transforms {0:+d} [Corpse|Corpses]"
 			},
 			[3]={
 				limit={
@@ -74,7 +74,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Transforms up to {0} Corpse"
+				text="Transforms up to {0} [Corpse]"
 			},
 			[4]={
 				limit={
@@ -83,7 +83,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Transforms up to {0} Corpses"
+				text="Transforms up to {0} [Corpse|Corpses]"
 			}
 		},
 		stats={

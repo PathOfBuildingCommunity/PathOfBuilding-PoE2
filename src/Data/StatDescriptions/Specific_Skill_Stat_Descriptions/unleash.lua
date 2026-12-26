@@ -15,7 +15,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Maximum Buff duration is {0} second"
+				text="Maximum [Buff] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -28,7 +28,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Maximum Buff duration is {0} seconds"
+				text="Maximum [Buff] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -51,7 +51,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% of Empowered Skill's cast time is added to this Skill's cooldown"
+				text="{0}% of [Empowered] Skill's cast time is added to this Skill's cooldown"
 			}
 		},
 		stats={
@@ -67,7 +67,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Empowered Spell Repeats {0} additional time"
+				text="[Empowered] [Spell] [Repeat|Repeats] {0} additional time"
 			},
 			[2]={
 				limit={
@@ -76,7 +76,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Empowered Spell Repeats {0} times"
+				text="[Empowered] [Spell] [Repeat|Repeats] {0} times"
 			}
 		},
 		stats={

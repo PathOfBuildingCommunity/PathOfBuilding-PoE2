@@ -15,7 +15,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Regenerate {0} Rage per second"
+				text="Regenerate {0} [Rage] per second"
 			}
 		},
 		stats={

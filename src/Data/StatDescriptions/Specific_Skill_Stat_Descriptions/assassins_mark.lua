@@ -22,7 +22,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hits against Marked target cause {0:+d}% increased Immobilisation buildup"
+				text="[Hit|Hits] against [Mark|Marked] target cause {0:+d}% increased [Immobilised|Immobilisation] buildup"
 			},
 			[2]={
 				limit={
@@ -31,7 +31,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hits against Marked target cause {0}% increased Immobilisation buildup"
+				text="[Hit|Hits] against [Mark|Marked] target cause {0}% increased [Immobilised|Immobilisation] buildup"
 			},
 			[3]={
 				[1]={
@@ -44,7 +44,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Hits against Marked target cause {0}% reduced Immobilisation buildup"
+				text="[Hit|Hits] against [Mark|Marked] target cause {0}% reduced [Immobilised|Immobilisation] buildup"
 			}
 		},
 		stats={
@@ -60,7 +60,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Marked target is Frozen, Electrocuted, Stunned or Pinned when Hit while Primed for the corresponding Debuff"
+				text="[Mark|Marked] target is [Frozen], [Electrocute|Electrocuted], [HeavyStun|Stunned] or [Pinned] when [Hit] while [PrimedImmobilisation|Primed] for the corresponding [Debuff]"
 			}
 		},
 		stats={
@@ -80,7 +80,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Inflict {0} Critical Weakness with {1}% increased Magnitude on the target when Activated"
+				text="Inflict {0} [CriticalWeakness|Critical Weakness] with {1}% increased [BuffMagnitude|Magnitude] on the target when [MarkActivate|Activated]"
 			},
 			[2]={
 				[1]={
@@ -97,7 +97,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Inflict {0} Critical Weakness with {1}% reduced Magnitude on the target when Activated"
+				text="Inflict {0} [CriticalWeakness|Critical Weakness] with {1}% reduced [BuffMagnitude|Magnitude] on the target when [MarkActivate|Activated]"
 			}
 		},
 		stats={
@@ -118,7 +118,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Mark duration is {0} second"
+				text="[Mark] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -131,7 +131,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Mark duration is {0} seconds"
+				text="[Mark] duration is {0} seconds"
 			}
 		},
 		stats={

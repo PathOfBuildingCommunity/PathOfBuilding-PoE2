@@ -60,7 +60,7 @@ return {
 						[2]=0
 					}
 				},
-				text="{0}% of Explosion Physical Damage\nConverted to Cold Damage"
+				text="{0}% of Explosion [Physical|Physical] Damage\n[Conversion|Converted] to [Cold|Cold] Damage"
 			}
 		},
 		stats={
@@ -77,7 +77,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Enemies you Shatter explode"
+				text="Enemies you [Shatter] explode"
 			}
 		},
 		stats={

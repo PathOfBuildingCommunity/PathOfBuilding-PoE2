@@ -44,7 +44,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Maximum of each Attribute of Mote is {0} plus the number of Skills you have which require that Attribute\nSingle-Attribute Skills grant twice as many maximum Motes"
+				text="Maximum of each [Attributes|Attribute] of Mote is {0} plus the number of Skills you have which require that [Attributes|Attribute]\nSingle-[Attributes|Attribute] Skills grant twice as many maximum Motes"
 			}
 		},
 		stats={
@@ -60,7 +60,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased maximum Life per Strength Mote"
+				text="{0}% increased maximum Life per [Strength] Mote"
 			}
 		},
 		stats={
@@ -76,7 +76,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Armour, Evasion and\nEnergy Shield per Dexterity Mote"
+				text="{0}% increased [Armour], [Evasion] and\n[EnergyShield|Energy Shield] per [Dexterity] Mote"
 			}
 		},
 		stats={
@@ -92,7 +92,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Life Regeneration rate per Intelligence Mote"
+				text="{0}% increased Life Regeneration rate per [Intelligence] Mote"
 			}
 		},
 		stats={
@@ -115,7 +115,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Mana Regeneration rate per Intelligence Mote"
+				text="{0}% increased Mana Regeneration rate per [Intelligence] Mote"
 			}
 		},
 		stats={

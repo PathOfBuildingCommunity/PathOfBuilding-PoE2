@@ -25,7 +25,7 @@ return {
 						[2]=0
 					}
 				},
-				text="Fires {0:+d} Projectile"
+				text="Fires {0:+d} [Projectile]"
 			},
 			[2]={
 				limit={
@@ -38,7 +38,7 @@ return {
 						[2]=0
 					}
 				},
-				text="Fires {0:+d} Projectiles"
+				text="Fires {0:+d} [Projectile|Projectiles]"
 			},
 			[3]={
 				limit={
@@ -51,7 +51,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Fires {0} Projectile in a circle"
+				text="Fires {0} [Projectile] in a circle"
 			},
 			[4]={
 				limit={
@@ -64,7 +64,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Fires {0} Projectiles in a circle"
+				text="Fires {0} [Projectile|Projectiles] in a circle"
 			}
 		},
 		stats={

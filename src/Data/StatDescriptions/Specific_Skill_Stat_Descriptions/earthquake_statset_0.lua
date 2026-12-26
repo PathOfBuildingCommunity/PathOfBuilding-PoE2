@@ -55,7 +55,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Jagged Ground radius is {0} metre"
+				text="[JaggedGround|Jagged Ground] radius is {0} metre"
 			},
 			[2]={
 				[1]={
@@ -68,7 +68,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Jagged Ground radius is {0} metres"
+				text="[JaggedGround|Jagged Ground] radius is {0} metres"
 			}
 		},
 		stats={
@@ -95,7 +95,7 @@ return {
 						[2]=0
 					}
 				},
-				text="{0:+d} to Jagged Ground patch Limit"
+				text="{0:+d} to [JaggedGround|Jagged Ground] patch [Limit]"
 			},
 			[2]={
 				limit={
@@ -108,7 +108,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Jagged Ground patch"
+				text="[Limit] {0} [JaggedGround|Jagged Ground] patch"
 			},
 			[3]={
 				limit={
@@ -121,7 +121,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Jagged Ground patches"
+				text="[Limit] {0} [JaggedGround|Jagged Ground] patches"
 			}
 		},
 		stats={
@@ -142,7 +142,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Creates Jagged Ground with {0} second Detonation Time"
+				text="Creates [JaggedGround|Jagged Ground] with {0} second [DetonationTime|Detonation Time]"
 			},
 			[2]={
 				[1]={
@@ -155,7 +155,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Creates Jagged Ground with {0} seconds Detonation Time"
+				text="Creates [JaggedGround|Jagged Ground] with {0} seconds [DetonationTime|Detonation Time]"
 			}
 		},
 		stats={
@@ -171,7 +171,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Jagged Ground patch Limit@{0}"
+				text="[JaggedGround|Jagged Ground] patch [Limit]@{0}"
 			}
 		},
 		stats={

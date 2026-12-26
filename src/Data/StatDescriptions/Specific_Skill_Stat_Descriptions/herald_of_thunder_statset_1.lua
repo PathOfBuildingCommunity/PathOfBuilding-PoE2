@@ -61,7 +61,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% of Bolt Physical Damage\nConverted to Lightning Damage"
+				text="{0}% of Bolt [Physical] Damage\n[Conversion|Converted] to [Lightning] Damage"
 			}
 		},
 		stats={

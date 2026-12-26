@@ -16,7 +16,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Critical Weakness duration is {0:+d} second"
+				text="[CriticalWeakness|Critical Weakness] duration is {0:+d} second"
 			},
 			[2]={
 				[1]={
@@ -30,7 +30,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Critical Weakness duration is {0:+d} seconds"
+				text="[CriticalWeakness|Critical Weakness] duration is {0:+d} seconds"
 			},
 			[3]={
 				[1]={
@@ -43,7 +43,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Critical Weakness duration is {0} second"
+				text="[CriticalWeakness|Critical Weakness] duration is {0} second"
 			},
 			[4]={
 				[1]={
@@ -56,7 +56,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Critical Weakness duration is {0} seconds"
+				text="[CriticalWeakness|Critical Weakness] duration is {0} seconds"
 			}
 		},
 		stats={

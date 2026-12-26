@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Aura grants {0}% increased Cooldown Recovery Rate"
+				text="[Aura] grants {0}% increased [CooldownRecovery|Cooldown Recovery Rate]"
 			}
 		},
 		stats={
@@ -27,7 +27,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Aura grants {0}% increased Skill Speed"
+				text="[Aura] grants {0}% increased [SkillSpeed|Skill Speed]"
 			}
 		},
 		stats={

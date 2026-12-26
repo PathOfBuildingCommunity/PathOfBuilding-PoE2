@@ -71,7 +71,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% of Physical damage Converted to the consumed Infusion's type"
+				text="{0}% of [Physical] damage [Conversion|Converted] to the consumed [Infusion]'s type"
 			}
 		},
 		stats={

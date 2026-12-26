@@ -11,7 +11,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Inflicts {0} Corrupted Blood Debuff"
+				text="Inflicts {0} [CorruptedBlood|Corrupted Blood] Debuff"
 			},
 			[2]={
 				limit={
@@ -20,7 +20,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Inflicts {0} Corrupted Blood Debuffs"
+				text="Inflicts {0} [CorruptedBlood|Corrupted Blood] Debuffs"
 			}
 		},
 		stats={
@@ -40,7 +40,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Corrupted Blood deals {0} Physical damage per second"
+				text="[CorruptedBlood|Corrupted Blood] deals {0} [Physical] damage per second"
 			}
 		},
 		stats={
@@ -64,7 +64,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Corrupted Blood duration is {0} second"
+				text="[CorruptedBlood|Corrupted Blood] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -81,7 +81,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Corrupted Blood duration is {0} seconds"
+				text="[CorruptedBlood|Corrupted Blood] duration is {0} seconds"
 			}
 		},
 		stats={

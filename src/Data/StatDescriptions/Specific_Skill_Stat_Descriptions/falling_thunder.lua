@@ -51,7 +51,7 @@ return {
 						[2]=1
 					}
 				},
-				text="DNT-UNUSED Fires {0} Projectile if a Power Charge was Consumed"
+				text="[DNT-UNUSED] Fires {0} [Projectile|Projectile] if a [Charges|Power Charge] was Consumed"
 			},
 			[2]={
 				limit={
@@ -60,7 +60,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="DNT-UNUSED Fires {0} Projectiles if a Power Charge was Consumed"
+				text="[DNT-UNUSED] Fires {0} [Projectile|Projectiles] if a [Charges|Power Charge] was Consumed"
 			}
 		},
 		stats={
@@ -76,7 +76,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Damage per Power Charge Consumed"
+				text="{0}% more Damage per [Charges|Power Charge] Consumed"
 			},
 			[2]={
 				[1]={
@@ -89,7 +89,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Damage per Power Charge Consumed"
+				text="{0}% less Damage per [Charges|Power Charge] Consumed"
 			}
 		},
 		stats={
@@ -105,7 +105,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Damage if a Power Charge was Consumed"
+				text="{0}% more Damage if a [Charges|Power Charge] was Consumed"
 			},
 			[2]={
 				[1]={
@@ -118,7 +118,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Damage if a Power Charge was Consumed"
+				text="{0}% less Damage if a [Charges|Power Charge] was Consumed"
 			}
 		},
 		stats={
@@ -134,7 +134,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Fires {0} Projectile per Power Charge Consumed"
+				text="Fires {0} [Projectile|Projectile] per [Charges|Power Charge] Consumed"
 			},
 			[2]={
 				limit={
@@ -143,7 +143,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Fires {0} Projectiles per Power Charge Consumed"
+				text="Fires {0} [Projectile|Projectiles] per [Charges|Power Charge] Consumed"
 			}
 		},
 		stats={

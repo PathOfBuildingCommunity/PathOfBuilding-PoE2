@@ -20,7 +20,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Chills enemies as though dealing {0} to {1} Cold damage"
+				text="[Chill|Chills] enemies as though dealing {0} to {1} [Cold] damage"
 			}
 		},
 		stats={
@@ -41,7 +41,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Chills enemies within {0} metre radius"
+				text="[Chill|Chills] enemies within {0} metre radius"
 			}
 		},
 		stats={

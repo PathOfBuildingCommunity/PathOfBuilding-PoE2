@@ -27,7 +27,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Impact and Jagged Ground radius are {0} metre"
+				text="Impact and [JaggedGround|Jagged Ground] radius are {0} metre"
 			},
 			[2]={
 				[1]={
@@ -40,7 +40,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Impact and Jagged Ground radius are {0} metres"
+				text="Impact and [JaggedGround|Jagged Ground] radius are {0} metres"
 			}
 		},
 		stats={

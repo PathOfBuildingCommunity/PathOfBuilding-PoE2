@@ -22,7 +22,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Oil spray radius is {0} metre"
+				text="[Oil] spray radius is {0} metre"
 			},
 			[2]={
 				[1]={
@@ -35,7 +35,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Oil spray radius is {0} metres"
+				text="[Oil] spray radius is {0} metres"
 			}
 		},
 		stats={
@@ -55,7 +55,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Oil Duration is {0} second"
+				text="[Oil] Duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -68,7 +68,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Oil Duration is {0} seconds"
+				text="[Oil] Duration is {0} seconds"
 			}
 		},
 		stats={
@@ -84,7 +84,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Channelling ends after one group of Projectiles"
+				text="[Channelling] ends after one group of [Projectile|Projectiles]"
 			}
 		},
 		stats={
@@ -100,7 +100,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Cannot Ignite"
+				text="Cannot [Ignite]"
 			}
 		},
 		stats={

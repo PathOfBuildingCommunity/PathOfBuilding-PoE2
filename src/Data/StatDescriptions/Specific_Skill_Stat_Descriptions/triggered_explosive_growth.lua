@@ -88,7 +88,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="DNT-UNUSED Explosion deals {0}% more Damage with Hits for each Poison on the Enemy, up to {1}%"
+				text="[DNT-UNUSED] Explosion deals {0}% more Damage with [Hit|Hits] for each [Poison] on the Enemy, up to {1}%"
 			},
 			[2]={
 				[1]={
@@ -105,7 +105,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="DNT-UNUSED Explosion deals {0}% less Damage with Hits for each Poison on the Enemy, up to {1}%"
+				text="[DNT-UNUSED] Explosion deals {0}% less Damage with [Hit|Hits] for each [Poison] on the Enemy, up to {1}%"
 			}
 		},
 		stats={

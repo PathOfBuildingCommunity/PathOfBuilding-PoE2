@@ -56,7 +56,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Enemies with Blood Loss you kill explode"
+				text="Enemies with [BloodLoss|Blood Loss] you kill explode"
 			}
 		},
 		stats={
@@ -76,7 +76,7 @@ return {
 						[2]=0
 					}
 				},
-				text="Deals {0:+d}% of exploded enemy's Blood Loss\nas unscalable Physical Attack Damage"
+				text="Deals {0:+d}% of exploded enemy's [BloodLoss|Blood Loss]\nas unscalable [Physical] [Attack] Damage"
 			},
 			[2]={
 				limit={
@@ -89,7 +89,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Deals {0}% of exploded enemy's Blood Loss\nas unscalable Physical Attack Damage"
+				text="Deals {0}% of exploded enemy's [BloodLoss|Blood Loss]\nas unscalable [Physical] [Attack] Damage"
 			}
 		},
 		stats={
@@ -106,7 +106,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% chance to Aggravate Bleeding on Hit"
+				text="{0}% chance to [Aggravate] [Bleeding] on [Hit]"
 			}
 		},
 		stats={

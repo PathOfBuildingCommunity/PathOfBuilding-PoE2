@@ -42,7 +42,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Vines Slow enemy movement speed by {0}%"
+				text="Vines [Slow] enemy movement speed by {0}%"
 			}
 		},
 		stats={
@@ -62,7 +62,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Vines Slow enemy movement speed by {0}%"
+				text="Vines [Slow] enemy movement speed by {0}%"
 			}
 		},
 		stats={
@@ -115,7 +115,7 @@ return {
 						[2]=0
 					}
 				},
-				text="Plant deals additional Chaos Damage per second equal to {0}% of Poison Damage per second"
+				text="Plant deals additional [Chaos] Damage per second equal to {0}% of [Poison] Damage per second"
 			},
 			[2]={
 				[1]={
@@ -132,7 +132,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Poisoning the plant causes it to deal additional Chaos Damage per second equal to {0}% of Poison Damage per second"
+				text="[Poison|Poisoning] the plant causes it to deal additional [Chaos] Damage per second equal to {0}% of [Poison] Damage per second"
 			}
 		},
 		stats={
@@ -156,7 +156,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more area of effect when Overgrown"
+				text="{0}% more area of effect when [Plant|Overgrown]"
 			}
 		},
 		stats={

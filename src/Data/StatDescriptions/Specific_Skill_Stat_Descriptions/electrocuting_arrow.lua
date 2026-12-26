@@ -16,7 +16,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Cannot Chain"
+				text="Cannot [Chain]"
 			}
 		},
 		stats={
@@ -32,7 +32,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Cannot Pierce"
+				text="Cannot [Pierce]"
 			}
 		},
 		stats={
@@ -48,7 +48,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hits against targets with attached Rods Gain {0}% of Damage as extra Lightning Damage"
+				text="[Hit|Hits] against targets with attached Rods [Gain] {0}% of Damage as extra [Lightning|Lightning] Damage"
 			}
 		},
 		stats={

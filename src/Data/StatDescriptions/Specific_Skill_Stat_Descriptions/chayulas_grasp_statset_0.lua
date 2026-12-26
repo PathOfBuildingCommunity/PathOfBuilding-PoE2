@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Maximum {0} Breach Hands \nModifiers to number of Additional Curses also apply to maximum number of Breach Hands"
+				text="Maximum {0} Breach Hands \nModifiers to number of Additional [Curse|Curses] also apply to maximum number of Breach Hands"
 			}
 		},
 		stats={

@@ -56,7 +56,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Grants you a Frenzy Charge when Culling an enemy"
+				text="Grants you a [Charges|Frenzy Charge] when [CullingStrike|Culling] an enemy"
 			}
 		},
 		stats={

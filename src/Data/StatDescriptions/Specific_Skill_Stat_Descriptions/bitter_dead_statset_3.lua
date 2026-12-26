@@ -20,7 +20,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Deals {0} Cold damage per second"
+				text="Deals {0} [Cold] damage per second"
 			}
 		},
 		stats={

@@ -44,7 +44,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Create an Earthen Protrusion when you place a Banner"
+				text="Create an [Earthen] Protrusion when you place a [Banner]"
 			},
 			[2]={
 				limit={
@@ -53,7 +53,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Create {0} Earthen Protrusions when you place a Banner"
+				text="Create {0} [Earthen] Protrusions when you place a [Banner]"
 			}
 		},
 		stats={
@@ -73,7 +73,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Placed Banners create an Earthen Protrusion every {0} seconds"
+				text="Placed [Banner|Banners] create an [Earthen] Protrusion every {0} seconds"
 			}
 		},
 		stats={
@@ -89,7 +89,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Modifiers to Cooldown Recovery Rate also apply to\nEarthen Protrusion frequency"
+				text="Modifiers to Cooldown Recovery Rate also apply to\n[Earthen] Protrusion frequency"
 			}
 		},
 		stats={
@@ -117,7 +117,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Explosion Buffs Allies within {0} metre for {1} seconds"
+				text="Explosion [Buff|Buffs] [Allies] within {0} metre for {1} seconds"
 			},
 			[2]={
 				[1]={
@@ -138,7 +138,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Explosion Buffs Allies within {0} metres for {1} seconds"
+				text="Explosion [Buff|Buffs] [Allies] within {0} metres for {1} seconds"
 			}
 		},
 		stats={
@@ -155,7 +155,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff grants {0:+d} to Total Armour per 10 Item Armour on your Equipped Armour Items"
+				text="Buff grants {0:+d} to [TotalPlus|Total] [Armour] per 10 [ItemArmour|Item Armour] on your [EquipArmour|Equipped Armour Items]"
 			}
 		},
 		stats={
@@ -171,7 +171,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff grants {0}% of Damage Gained as Extra Fire Damage"
+				text="Buff grants {0}% of Damage [Gain|Gained] as [Gain|Extra] [Fire] Damage"
 			}
 		},
 		stats={
@@ -187,7 +187,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Earthen Protrusions"
+				text="[Limit] {0} [Earthen] Protrusions"
 			}
 		},
 		stats={

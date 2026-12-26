@@ -77,7 +77,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Armour per Scavenged Plating"
+				text="{0}% more [Armour] per Scavenged Plating"
 			},
 			[2]={
 				[1]={
@@ -90,7 +90,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Armour per Scavenged Plating"
+				text="{0}% less [Armour] per Scavenged Plating"
 			}
 		},
 		stats={
@@ -126,7 +126,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0} to {1} Thorns per Scavenged Plating"
+				text="{0} to {1} [Thorns] per Scavenged Plating"
 			}
 		},
 		stats={

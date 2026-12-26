@@ -217,7 +217,7 @@ utils.saveTableToFile("../Data/VerisiumCrafts.lua", verisiumCrafts, "A list of p
 
 local keywordPopups = { }
 for row in dat("KeywordPopups"):Rows() do
-	keywordPopups[row.Id] = { name = row.Name, description = row.Description }
+	keywordPopups[row.Id] = { name = row.Name, description = row.Description:gsub("<<support_context_attack>>", "A"):gsub("<<support_context_spell>>", "S"):gsub("•", "*") }
 end
 
 -- tweak to allow multiline to maintain GGG's paragraph breaks

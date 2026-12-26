@@ -15,7 +15,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Regenerate {0} Darkness per second if you've\ndealt a Critical Hit Recently"
+				text="Regenerate {0} [Darkness] per second if you've\ndealt a [Critical|Critical Hit] [Recently]"
 			}
 		},
 		stats={
@@ -31,7 +31,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Critical Hit Chance while not at maximum Darkness"
+				text="{0}% increased [Critical|Critical Hit] Chance while not at maximum [Darkness]"
 			},
 			[2]={
 				[1]={
@@ -44,7 +44,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Critical Hit Chance while not at maximum Darkness"
+				text="{0}% reduced [Critical|Critical Hit] Chance while not at maximum [Darkness]"
 			}
 		},
 		stats={
@@ -60,7 +60,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain {0} Darkness on Critical Hit"
+				text="Gain {0} [Darkness] on [Critical|Critical Hit]"
 			}
 		},
 		stats={
@@ -76,7 +76,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Skills that consume Darkness count as consuming {0}% increased amount of Darkness"
+				text="Skills that consume [Darkness] count as consuming {0}% increased amount of [Darkness]"
 			},
 			[2]={
 				[1]={
@@ -89,7 +89,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Skills that consume Darkness count as consuming {0}% reduced amount of Darkness"
+				text="Skills that consume [Darkness] count as consuming {0}% reduced amount of [Darkness]"
 			}
 		},
 		stats={

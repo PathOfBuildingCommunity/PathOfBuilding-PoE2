@@ -31,7 +31,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Enemies in your Presence gain {0}% of your maximum Life as Corrupted Blood per second"
+				text="Enemies in your [Presence] gain {0}% of your maximum Life as [CorruptedBlood|Corrupted Blood] per second"
 			}
 		},
 		stats={

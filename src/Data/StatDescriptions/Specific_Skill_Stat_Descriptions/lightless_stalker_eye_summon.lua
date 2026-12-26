@@ -11,7 +11,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Foul Eye"
+				text="[Limit] {0} Foul Eye"
 			},
 			[2]={
 				limit={
@@ -20,7 +20,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Foul Eyes"
+				text="[Limit] {0} Foul Eyes"
 			}
 		},
 		stats={

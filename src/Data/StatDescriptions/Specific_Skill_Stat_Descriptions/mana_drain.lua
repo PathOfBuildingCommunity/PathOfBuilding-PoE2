@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Leeches {0} Mana"
+				text="[ManaLeech|Leeches] {0} Mana"
 			}
 		},
 		stats={
@@ -27,7 +27,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Mana Leeched per cast@{0}"
+				text="Mana [ManaLeech|Leeched] per cast@{0}"
 			}
 		},
 		stats={

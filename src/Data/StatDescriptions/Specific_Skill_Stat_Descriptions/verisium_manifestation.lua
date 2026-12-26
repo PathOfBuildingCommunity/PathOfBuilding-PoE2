@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Trigger Manifest Rune on Hitting with an Attack"
+				text="[Trigger] Manifest Rune on [Hit|Hitting] with an [Attack]"
 			}
 		},
 		stats={

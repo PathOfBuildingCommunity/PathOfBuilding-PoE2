@@ -38,7 +38,7 @@ local function getStatDescData()
 			end
 			desc.groupIndexes = groupIndexes
 			-- pob doesn't parse this as a part of other mods
-			desc.text = desc.text:gsub("\nPassage", "")
+			desc.text = escapeGGGString(desc.text:gsub("\nPassage", ""))
 			desc.pat = desc.text
 				-- ignore uppercase letters to help custom items match
 				:lower()

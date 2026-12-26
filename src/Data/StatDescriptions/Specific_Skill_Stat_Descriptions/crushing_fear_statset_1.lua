@@ -56,7 +56,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Area of Effect per Power of killed target"
+				text="{0}% more Area of Effect per [Power] of killed target"
 			}
 		},
 		stats={
@@ -72,7 +72,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Damage per Power of killed target"
+				text="{0}% more Damage per [Power] of killed target"
 			}
 		},
 		stats={

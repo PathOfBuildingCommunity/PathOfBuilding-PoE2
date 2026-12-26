@@ -11,7 +11,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Chains once per Frenzy Charge Consumed"
+				text="[Chain|Chains] once per [Charges|Frenzy Charge] Consumed"
 			},
 			[2]={
 				limit={
@@ -20,7 +20,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Chains {0} times per Frenzy Charge Consumed"
+				text="[Chain|Chains] {0} times per [Charges|Frenzy Charge] Consumed"
 			}
 		},
 		stats={
@@ -36,7 +36,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Damage per Frenzy Charge Consumed"
+				text="{0}% more Damage per [Charges|Frenzy Charge] Consumed"
 			},
 			[2]={
 				[1]={
@@ -49,7 +49,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Damage per Frenzy Charge Consumed"
+				text="{0}% less Damage per [Charges|Frenzy Charge] Consumed"
 			}
 		},
 		stats={
@@ -65,7 +65,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Damage if a Frenzy Charge was Consumed"
+				text="{0}% more Damage if a [Charges|Frenzy Charge] was Consumed"
 			},
 			[2]={
 				[1]={
@@ -78,7 +78,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Damage if a Frenzy Charge was Consumed"
+				text="{0}% less Damage if a [Charges|Frenzy Charge] was Consumed"
 			}
 		},
 		stats={

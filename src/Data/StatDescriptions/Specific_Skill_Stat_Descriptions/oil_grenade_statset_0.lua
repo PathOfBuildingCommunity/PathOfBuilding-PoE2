@@ -22,7 +22,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Damage and Oil spray radius is {0} metre"
+				text="[Hit|Damage] and [Oil] spray radius is {0} metre"
 			},
 			[2]={
 				[1]={
@@ -35,7 +35,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Damage and Oil spray radius is {0} metres"
+				text="[Hit|Damage] and [Oil] spray radius is {0} metres"
 			}
 		},
 		stats={
@@ -55,7 +55,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Oil Duration is {0} second"
+				text="[Oil] Duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -68,7 +68,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Oil Duration is {0} seconds"
+				text="[Oil] Duration is {0} seconds"
 			}
 		},
 		stats={

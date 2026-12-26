@@ -84,7 +84,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Requires {0} Frenzy Charge to use"
+				text="Requires {0} [Charges|Frenzy Charge] to use"
 			},
 			[2]={
 				limit={
@@ -93,7 +93,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Requires {0} Frenzy Charges to use"
+				text="Requires {0} [Charges|Frenzy Charges] to use"
 			}
 		},
 		stats={

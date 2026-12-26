@@ -121,7 +121,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Enemies Hit receive Electrocution buildup from\nLightning damage for {0} second duration"
+				text="Enemies [Hit] receive [Electrocute|Electrocution] buildup from\n[Lightning] damage for {0} second duration"
 			}
 		},
 		stats={

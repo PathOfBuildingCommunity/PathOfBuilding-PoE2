@@ -54,7 +54,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Visage frequency per Spell Visages could cast"
+				text="{0}% more Visage frequency per [Spell] Visages could cast"
 			},
 			[2]={
 				[1]={
@@ -67,7 +67,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Visage frequency per Spell Visages could cast"
+				text="{0}% less Visage frequency per [Spell] Visages could cast"
 			}
 		},
 		stats={
@@ -83,7 +83,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Casting the matching Spell before the next\nVisage appears Empowers that Spell\nEmpowered Spells deal {0}% more damage"
+				text="Casting the matching [Spell] before the next\nVisage appears [Empowered|Empowers] that [Spell]\n[Empowered] Spells deal {0}% more damage"
 			},
 			[2]={
 				[1]={
@@ -96,7 +96,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Casting the matching Spell before the next\nVisage appears Empowers that Spell\nEmpowered Spells deal {0}% less damage"
+				text="Casting the matching [Spell] before the next\nVisage appears [Empowered|Empowers] that [Spell]\n[Empowered] Spells deal {0}% less damage"
 			}
 		},
 		stats={

@@ -12,7 +12,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain {0} additional Fury on Attack Hit"
+				text="Gain {0} additional Fury on [Attack] [Hit]"
 			},
 			[2]={
 				limit={
@@ -21,7 +21,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain 1 Fury on Attack Hit, no\nmore than once per Skill use"
+				text="Gain 1 Fury on [Attack] [Hit], no\nmore than once per Skill use"
 			}
 		},
 		stats={
@@ -57,7 +57,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Buff duration is {0} second per Fury"
+				text="[Buff] duration is {0} second per Fury"
 			},
 			[2]={
 				[1]={
@@ -70,7 +70,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff duration is {0} seconds per Fury"
+				text="[Buff] duration is {0} seconds per Fury"
 			}
 		},
 		stats={
@@ -87,7 +87,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff grants {0}% more damage"
+				text="[Buff] grants {0}% more damage"
 			},
 			[2]={
 				limit={
@@ -96,7 +96,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff grants Onslaught and {0}% more damage"
+				text="[Buff] grants [Onslaught] and {0}% more damage"
 			}
 		},
 		stats={
@@ -112,7 +112,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff grants {0}% increased Attack speed"
+				text="[Buff] grants {0}% increased [Attack] speed"
 			}
 		},
 		stats={
@@ -128,7 +128,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff grants {0}% increased movement speed"
+				text="[Buff] grants {0}% increased movement speed"
 			}
 		},
 		stats={
@@ -148,7 +148,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff causes you to lose {0}% of maximum Life per second"
+				text="[Buff] causes you to lose {0}% of maximum Life per second"
 			}
 		},
 		stats={

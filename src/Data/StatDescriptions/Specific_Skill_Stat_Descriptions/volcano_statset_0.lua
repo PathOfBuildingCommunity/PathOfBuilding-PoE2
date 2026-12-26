@@ -119,7 +119,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Volcano"
+				text="[Limit] {0} Volcano"
 			},
 			[2]={
 				limit={
@@ -128,7 +128,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Volcanoes"
+				text="[Limit] {0} Volcanoes"
 			}
 		},
 		stats={

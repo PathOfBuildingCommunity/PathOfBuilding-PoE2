@@ -35,7 +35,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Swarm Hits all targets in area every {0} second"
+				text="Swarm [Hit|Hits] all targets in area every {0} second"
 			},
 			[2]={
 				[1]={
@@ -48,7 +48,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Swarm Hits all targets in area every {0} seconds"
+				text="Swarm [Hit|Hits] all targets in area every {0} seconds"
 			}
 		},
 		stats={
@@ -64,7 +64,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Modifiers to Cooldown Recovery Rate apply to Hit frequency"
+				text="Modifiers to Cooldown Recovery Rate apply to [Hit] frequency"
 			}
 		},
 		stats={
@@ -88,7 +88,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="If Swarm Hits any targets, you take {0} to {1} Physical Damage and gain 1 Swarm's Advance, to a maximum of {2}"
+				text="If Swarm [Hit|Hits] any targets, you take {0} to {1} [Physical] [Hit|Damage] and gain 1 Swarm's Advance, to a maximum of {2}"
 			}
 		},
 		stats={
@@ -106,7 +106,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Damage taken this way applies {0}% more Stun buildup to you"
+				text="Damage taken this way applies {0}% more [HeavyStunPlayer|Stun] buildup to you"
 			}
 		},
 		stats={
@@ -122,7 +122,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Swarm deals {0}% more Damage per Swarm's Advance"
+				text="Swarm deals {0}% more [Hit|Damage] per Swarm's Advance"
 			}
 		},
 		stats={
@@ -142,7 +142,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Stun Buildup cannot empty while you have Swarm's Advance\nLose all Swarm's Advance {0} seconds after you finish Sprinting"
+				text="[HeavyStunPlayer|Stun] Buildup cannot empty while you have Swarm's Advance\nLose all Swarm's Advance {0} seconds after you finish [Sprint|Sprinting]"
 			}
 		},
 		stats={

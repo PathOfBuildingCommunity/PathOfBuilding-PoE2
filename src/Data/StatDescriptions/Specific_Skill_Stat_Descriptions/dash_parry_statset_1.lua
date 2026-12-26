@@ -15,7 +15,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0} to {1} Base Off Hand Physical Damage"
+				text="{0} to {1} Base Off Hand [Physical|Physical] Damage"
 			}
 		},
 		stats={
@@ -36,7 +36,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0} to {1} Added Physical damage per 15 Armour or Evasion Rating on Shield"
+				text="{0} to {1} Added Physical damage per 15 [Armour|Armour] or [Evasion|Evasion Rating] on [Shield|Shield]"
 			}
 		},
 		stats={

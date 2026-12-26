@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% chance to Trigger this Skill on Kill"
+				text="{0}% chance to [Trigger] this Skill on Kill"
 			}
 		},
 		stats={
@@ -67,7 +67,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% chance to Poison on Hit"
+				text="{0}% chance to [Poison|Poison] on [Hit]"
 			}
 		},
 		stats={
@@ -87,7 +87,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0} to {1} Base Physical Damage"
+				text="{0} to {1} Base [Physical] Damage"
 			}
 		},
 		stats={

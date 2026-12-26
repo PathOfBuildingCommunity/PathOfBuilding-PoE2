@@ -68,7 +68,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Jagged Ground duration is {0} second"
+				text="[JaggedGround|Jagged Ground] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -81,7 +81,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Jagged Ground duration is {0} seconds"
+				text="[JaggedGround|Jagged Ground] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -97,7 +97,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Spends {0} Rage to perform enraged slam if possible"
+				text="Spends {0} [Rage] to perform enraged slam if possible"
 			}
 		},
 		stats={

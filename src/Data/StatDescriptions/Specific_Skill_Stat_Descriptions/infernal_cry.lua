@@ -16,7 +16,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Empowered Attacks Gain {0}% of damage as extra Fire damage"
+				text="[Empowered] [Attack|Attacks] [Gain] {0}% of damage as extra [Fire] damage"
 			}
 		},
 		stats={

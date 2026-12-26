@@ -12,7 +12,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="You take {0}% of damage from Blocked Hits"
+				text="You take {0}% of damage from [Block|Blocked] [Hit|Hits]"
 			},
 			[2]={
 				limit={
@@ -21,7 +21,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="You take {0}% of damage from Blocked Hits"
+				text="You take {0}% of damage from [Block|Blocked] [Hit|Hits]"
 			}
 		},
 		stats={
@@ -37,7 +37,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Lose Runic Ward on Block equal to the damage you took from that Hit"
+				text="Lose [Ward|Runic Ward] on [Block] equal to the damage you took from that [Hit]"
 			}
 		},
 		stats={
@@ -54,7 +54,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Requires {0:+d}% of maximum Runic Ward to be able to use this Skill"
+				text="Requires {0:+d}% of maximum [Ward|Runic Ward] to be able to use this Skill"
 			},
 			[2]={
 				limit={
@@ -63,7 +63,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Requires at least {0}% of maximum Runic Ward to be able to use this Skill"
+				text="Requires at least {0}% of maximum [Ward|Runic Ward] to be able to use this Skill"
 			}
 		},
 		stats={

@@ -15,7 +15,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Removes {0} Decay from targets per second"
+				text="Removes {0} [Decay] from targets per second"
 			}
 		},
 		stats={
@@ -35,7 +35,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Debuff duration is {0} second"
+				text="[Debuff] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -48,7 +48,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Debuff duration is {0} seconds"
+				text="[Debuff] duration is {0} seconds"
 			}
 		},
 		stats={

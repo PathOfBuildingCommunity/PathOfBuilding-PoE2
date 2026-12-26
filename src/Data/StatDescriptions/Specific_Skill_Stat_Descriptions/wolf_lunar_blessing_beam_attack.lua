@@ -79,7 +79,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Calls down a Moonbeam on the target Hit and up to {0} other target within {1} metre"
+				text="Calls down a Moonbeam on the target [Hit] and up to {0} other target within {1} metre"
 			},
 			[2]={
 				[1]={
@@ -96,7 +96,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Calls down a Moonbeam on the target Hit and up to {0} other target within {1} metres"
+				text="Calls down a Moonbeam on the target [Hit] and up to {0} other target within {1} metres"
 			},
 			[3]={
 				[1]={
@@ -113,7 +113,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Calls down a Moonbeam on the target Hit and up to {0} other targets within {1} metre"
+				text="Calls down a Moonbeam on the target [Hit] and up to {0} other targets within {1} metre"
 			},
 			[4]={
 				[1]={
@@ -130,7 +130,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Calls down a Moonbeam on the target Hit and up to {0} other targets within {1} metres"
+				text="Calls down a Moonbeam on the target [Hit] and up to {0} other targets within {1} metres"
 			}
 		},
 		stats={

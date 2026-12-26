@@ -94,7 +94,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% chance per enemy Power to gain Executioner for 20 seconds on Killing Blow"
+				text="{0}% chance per enemy [Power] to gain [Executioner] for 20 seconds on [KillingBlow|Killing Blow]"
 			}
 		},
 		stats={

@@ -65,7 +65,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Grants the Arcane Enhancement Buff, causing you to Leech {0}% of Physical Attack damage as Mana"
+				text="Grants the Arcane Enhancement [Buff], causing you to [ManaLeech|Leech] {0}% of [Physical] [Attack] damage as Mana"
 			}
 		},
 		stats={

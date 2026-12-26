@@ -55,7 +55,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Detonates Corpses in a radius of {0} metre"
+				text="Detonates [Corpse|Corpses] in a radius of {0} metre"
 			},
 			[2]={
 				[1]={
@@ -68,7 +68,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Detonates Corpses in a radius of {0} metres"
+				text="Detonates [Corpse|Corpses] in a radius of {0} metres"
 			}
 		},
 		stats={

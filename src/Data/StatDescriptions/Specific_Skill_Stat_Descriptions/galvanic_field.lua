@@ -129,7 +129,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Galvanic Field"
+				text="[Limit] {0} Galvanic Field"
 			},
 			[2]={
 				limit={
@@ -138,7 +138,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Galvanic Fields"
+				text="[Limit] {0} Galvanic Fields"
 			}
 		},
 		stats={
@@ -154,7 +154,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff grants {0}% more Chance to Shock"
+				text="[Buff] grants {0}% more Chance to [Shock]"
 			},
 			[2]={
 				[1]={
@@ -167,7 +167,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Buff grants {0}% less Chance to Shock"
+				text="[Buff] grants {0}% less Chance to [Shock]"
 			}
 		},
 		stats={

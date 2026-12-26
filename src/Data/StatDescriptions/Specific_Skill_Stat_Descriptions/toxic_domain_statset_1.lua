@@ -28,7 +28,7 @@ return {
 						[2]=10
 					}
 				},
-				text="{0:+d} metre to Pustule Detonation radius"
+				text="{0:+d} metre to Pustule [DetonationTime|Detonation] radius"
 			},
 			[2]={
 				[1]={
@@ -42,7 +42,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} metres to Pustule Detonation radius"
+				text="{0:+d} metres to Pustule [DetonationTime|Detonation] radius"
 			},
 			[3]={
 				[1]={
@@ -55,7 +55,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Pustule Detonation radius is {0} metre"
+				text="Pustule [DetonationTime|Detonation] radius is {0} metre"
 			},
 			[4]={
 				[1]={
@@ -68,7 +68,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Pustule Detonation radius is {0} metres"
+				text="Pustule [DetonationTime|Detonation] radius is {0} metres"
 			}
 		},
 		stats={
@@ -88,7 +88,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Pustule Detonates after {0} second"
+				text="Pustule [DetonationTime|Detonates] after {0} second"
 			},
 			[2]={
 				[1]={
@@ -101,7 +101,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Pustule Detonates after {0} seconds"
+				text="Pustule [DetonationTime|Detonates] after {0} seconds"
 			}
 		},
 		stats={
@@ -121,7 +121,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hits always Poison"
+				text="[Hit|Hits] always [Poison]"
 			}
 		},
 		stats={
@@ -137,7 +137,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Pustules store expected damage of Poisons inflicted on them"
+				text="Pustules store expected damage of [Poison|Poisons] inflicted on them"
 			}
 		},
 		stats={
@@ -157,7 +157,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Stored Poison grants up to {1}% more explosion Damage"
+				text="Stored [Poison|Poison] grants up to {1}% more explosion Damage"
 			}
 		},
 		stats={
@@ -182,7 +182,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Stored Poison adds up to {1} metre to base explosion radius"
+				text="Stored [Poison|Poison] adds up to {1} metre to base explosion radius"
 			},
 			[2]={
 				[1]={
@@ -199,7 +199,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Stored Poison adds up to {1} metres to base explosion radius"
+				text="Stored [Poison|Poison] adds up to {1} metres to base explosion radius"
 			}
 		},
 		stats={

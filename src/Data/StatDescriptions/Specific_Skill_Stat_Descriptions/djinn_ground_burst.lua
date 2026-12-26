@@ -22,7 +22,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Fractures Chilled Ground within {0} metre"
+				text="Fractures [ChilledGround|Chilled Ground] within {0} metre"
 			},
 			[2]={
 				[1]={
@@ -35,7 +35,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Fractures Chilled Ground within {0} metres"
+				text="Fractures [ChilledGround|Chilled Ground] within {0} metres"
 			}
 		},
 		stats={

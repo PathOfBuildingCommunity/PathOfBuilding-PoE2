@@ -54,7 +54,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="DNT-UNUSED {0}% more Visage frequency per Spell or Attack Visages could cast"
+				text="[DNT-UNUSED] {0}% more Visage frequency per [Spell] or [Attack] Visages could cast"
 			},
 			[2]={
 				[1]={
@@ -67,7 +67,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="DNT-UNUSED {0}% less Visage frequency per Spell or Attack Visages could cast"
+				text="[DNT-UNUSED] {0}% less Visage frequency per [Spell] or [Attack] Visages could cast"
 			}
 		},
 		stats={

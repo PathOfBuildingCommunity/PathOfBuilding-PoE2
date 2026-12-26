@@ -51,7 +51,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gains {0}% of Damage as Extra Chaos per Curse affecting targets"
+				text="[Gain|Gains] {0}% of Damage as Extra [Chaos] per [Curse] affecting targets"
 			}
 		},
 		stats={

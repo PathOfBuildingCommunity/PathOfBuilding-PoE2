@@ -32,7 +32,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Blood Ground radius is {0} metre"
+				text="[BloodGround|Blood Ground] radius is {0} metre"
 			},
 			[2]={
 				[1]={
@@ -45,7 +45,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Blood Ground radius is {0} metres"
+				text="[BloodGround|Blood Ground] radius is {0} metres"
 			}
 		},
 		stats={
@@ -65,7 +65,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Blood Ground duration after Channelling ends is {0} second"
+				text="[BloodGround|Blood Ground] duration after [Channelling] ends is {0} second"
 			},
 			[2]={
 				[1]={
@@ -78,7 +78,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Blood Ground duration after Channelling ends is {0} seconds"
+				text="[BloodGround|Blood Ground] duration after [Channelling] ends is {0} seconds"
 			}
 		},
 		stats={

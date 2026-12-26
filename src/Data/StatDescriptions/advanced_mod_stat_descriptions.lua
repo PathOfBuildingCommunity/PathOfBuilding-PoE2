@@ -522,7 +522,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Glorifying the defilement of {1} souls in tribute to Amanamu(Amanamu-Ulaman)\nPassives in radius are Conquered by the Abyssals\nDesecration makes this item unstable"
+				text="Glorifying the defilement of {1} souls in tribute to Amanamu(Amanamu-Ulaman)\nPassives in radius are Conquered by the Abyssals\n[UnstableDesecration|Desecration makes this item unstable]"
 			},
 			[25]={
 				limit={
@@ -543,7 +543,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Glorifying the defilement of {1} souls in tribute to Kulemak(Amanamu-Ulaman)\nPassives in radius are Conquered by the Abyssals\nDesecration makes this item unstable"
+				text="Glorifying the defilement of {1} souls in tribute to Kulemak(Amanamu-Ulaman)\nPassives in radius are Conquered by the Abyssals\n[UnstableDesecration|Desecration makes this item unstable]"
 			},
 			[26]={
 				limit={
@@ -564,7 +564,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Glorifying the defilement of {1} souls in tribute to Kurgal(Amanamu-Ulaman)\nPassives in radius are Conquered by the Abyssals\nDesecration makes this item unstable"
+				text="Glorifying the defilement of {1} souls in tribute to Kurgal(Amanamu-Ulaman)\nPassives in radius are Conquered by the Abyssals\n[UnstableDesecration|Desecration makes this item unstable]"
 			},
 			[27]={
 				limit={
@@ -585,7 +585,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Glorifying the defilement of {1} souls in tribute to Tecrod(Amanamu-Ulaman)\nPassives in radius are Conquered by the Abyssals\nDesecration makes this item unstable"
+				text="Glorifying the defilement of {1} souls in tribute to Tecrod(Amanamu-Ulaman)\nPassives in radius are Conquered by the Abyssals\n[UnstableDesecration|Desecration makes this item unstable]"
 			},
 			[28]={
 				limit={
@@ -606,7 +606,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Glorifying the defilement of {1} souls in tribute to Ulaman(Amanamu-Ulaman)\nPassives in radius are Conquered by the Abyssals\nDesecration makes this item unstable"
+				text="Glorifying the defilement of {1} souls in tribute to Ulaman(Amanamu-Ulaman)\nPassives in radius are Conquered by the Abyssals\n[UnstableDesecration|Desecration makes this item unstable]"
 			}
 		},
 		stats={
@@ -906,7 +906,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Minion Attack and Cast Speed per 10 Devotion"
+				text="{0}% increased Minion [Attack] and Cast Speed per 10 Devotion"
 			},
 			[2]={
 				[1]={
@@ -919,7 +919,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Minion Attack and Cast Speed per 10 Devotion"
+				text="{0}% reduced Minion [Attack] and Cast Speed per 10 Devotion"
 			}
 		},
 		stats={
@@ -964,7 +964,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Magnitude of Non-Damaging Ailments you inflict per 10 Devotion"
+				text="{0}% increased [BuffMagnitude|Magnitude] of Non-Damaging Ailments you inflict per 10 Devotion"
 			},
 			[2]={
 				[1]={
@@ -977,7 +977,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Magnitude of Non-Damaging Ailments you inflict per 10 Devotion"
+				text="{0}% reduced [BuffMagnitude|Magnitude] of Non-Damaging Ailments you inflict per 10 Devotion"
 			}
 		},
 		stats={
@@ -993,7 +993,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Duration of Curses on you per 10 Devotion"
+				text="{0}% increased Duration of [Curse|Curses] on you per 10 Devotion"
 			},
 			[2]={
 				[1]={
@@ -1006,7 +1006,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Duration of Curses on you per 10 Devotion"
+				text="{0}% reduced Duration of [Curse|Curses] on you per 10 Devotion"
 			}
 		},
 		stats={
@@ -1051,7 +1051,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Armour, Evasion and Energy Shield from Equipped Shield per 10 Devotion"
+				text="{0}% increased [Armour], [Evasion] and [EnergyShield|Energy Shield] from Equipped Shield per 10 Devotion"
 			},
 			[2]={
 				[1]={
@@ -1064,7 +1064,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Armour, Evasion and Energy Shield from Equipped Shield per 10 Devotion"
+				text="{0}% reduced [Armour], [Evasion] and [EnergyShield|Energy Shield] from Equipped Shield per 10 Devotion"
 			}
 		},
 		stats={

@@ -166,7 +166,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Runemarks"
+				text="[Limit] {0} Runemarks"
 			}
 		},
 		stats={

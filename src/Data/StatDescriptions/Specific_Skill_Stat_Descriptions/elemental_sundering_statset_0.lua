@@ -94,7 +94,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Consumes one Ailment"
+				text="[Consume|Consumes] one [ElementalAilments|Ailment]"
 			},
 			[2]={
 				limit={
@@ -103,7 +103,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Consumes up to {0} Ailments"
+				text="[Consume|Consumes] up to {0} [ElementalAilments|Ailments]"
 			}
 		},
 		stats={

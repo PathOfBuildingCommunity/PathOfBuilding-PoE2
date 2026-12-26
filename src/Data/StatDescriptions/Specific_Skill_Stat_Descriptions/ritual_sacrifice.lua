@@ -19,7 +19,7 @@ return {
 						[2]=0
 					}
 				},
-				text="{0:+d} second to Modifier duration"
+				text="{0:+d} second to [MonsterModifiers|Modifier] duration"
 			},
 			[2]={
 				[1]={
@@ -36,7 +36,7 @@ return {
 						[2]=0
 					}
 				},
-				text="{0:+d} seconds to Modifier duration"
+				text="{0:+d} seconds to [MonsterModifiers|Modifier] duration"
 			},
 			[3]={
 				[1]={
@@ -53,7 +53,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Modifier duration is {0} second"
+				text="[MonsterModifiers|Modifier] duration is {0} second"
 			},
 			[4]={
 				[1]={
@@ -70,7 +70,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Modifier duration is {0} seconds"
+				text="[MonsterModifiers|Modifier] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -87,7 +87,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="When used on yourself, removes {0}% of maximum Life to grant a random Monster Modifier, replacing any previous\nModifier gained this way"
+				text="When used on yourself, removes {0}% of maximum Life to grant a random [MonsterModifiers|Monster Modifier], replacing any previous\n[MonsterModifiers|Modifier] gained this way"
 			}
 		},
 		stats={

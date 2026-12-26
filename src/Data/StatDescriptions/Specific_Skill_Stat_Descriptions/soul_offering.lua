@@ -99,7 +99,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff grants you {0}% increased Spell damage"
+				text="[Buff] grants you {0}% increased [Spell] damage"
 			},
 			[2]={
 				[1]={
@@ -112,7 +112,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Buff grants you {0}% reduced Spell damage"
+				text="[Buff] grants you {0}% reduced [Spell] damage"
 			}
 		},
 		stats={

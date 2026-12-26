@@ -83,7 +83,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Chaos damage taken by a linked target causes other linked targets to lose Life equal to {0}% of damage taken"
+				text="[Chaos] damage taken by a linked target causes other linked targets to lose Life equal to {0}% of damage taken"
 			}
 		},
 		stats={
@@ -132,7 +132,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Empowers one Attack per enemy Power in\nrange, counting up to {1} Power"
+				text="[Empowered|Empowers] one [Attack] per enemy [Power] in\nrange, counting up to {1} [Power]"
 			},
 			[2]={
 				limit={
@@ -145,7 +145,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Empowers one Attack per {0} enemy Power in\nrange, counting up to {1} Power"
+				text="[Empowered|Empowers] one [Attack] per {0} enemy [Power] in\nrange, counting up to {1} [Power]"
 			}
 		},
 		stats={
@@ -163,7 +163,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Empowered Attacks Gain {0:+d}% of damage as extra Chaos damage"
+				text="[Empowered] [Attack|Attacks] [Gain] {0:+d}% of damage as extra [Chaos] damage"
 			},
 			[2]={
 				limit={
@@ -172,7 +172,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Empowered Attacks Gain {0}% of damage as extra Chaos damage"
+				text="[Empowered] [Attack|Attacks] [Gain] {0}% of damage as extra [Chaos] damage"
 			}
 		},
 		stats={

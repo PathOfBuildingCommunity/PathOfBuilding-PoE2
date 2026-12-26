@@ -61,7 +61,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Grants a Frenzy Charge on Parried Consumption"
+				text="Grants a [Charges|Frenzy Charge] on [ParriedDebuff|Parried] [Consume|Consumption]"
 			},
 			[2]={
 				limit={
@@ -70,7 +70,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Grants {0} Frenzy Charges on Parried Consumption"
+				text="Grants {0} [Charges|Frenzy Charges] on [ParriedDebuff|Parried] [Consume|Consumption]"
 			}
 		},
 		stats={

@@ -37,7 +37,7 @@ return {
 						[2]=0
 					}
 				},
-				text="{1:+d} metres to explosion radius when lodged in a Poisoned target"
+				text="{1:+d} metres to explosion radius when lodged in a [Poison|Poisoned] target"
 			},
 			[2]={
 				[1]={
@@ -92,7 +92,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Explosion radius is {0} metre, {1:+d} metre if\nlodged in a Poisoned target"
+				text="Explosion radius is {0} metre, {1:+d} metre if\nlodged in a [Poison|Poisoned] target"
 			},
 			[5]={
 				[1]={
@@ -113,7 +113,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Explosion radius is {0} metres, {1:+d} metre if\nlodged in a Poisoned target"
+				text="Explosion radius is {0} metres, {1:+d} metre if\nlodged in a [Poison|Poisoned] target"
 			},
 			[6]={
 				[1]={
@@ -134,7 +134,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Explosion radius is {0} metre, {1:+d} metres if\nlodged in a Poisoned target"
+				text="Explosion radius is {0} metre, {1:+d} metres if\nlodged in a [Poison|Poisoned] target"
 			},
 			[7]={
 				[1]={
@@ -155,7 +155,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Explosion radius is {0} metres, {1:+d} metres if\nlodged in a Poisoned target"
+				text="Explosion radius is {0} metres, {1:+d} metres if\nlodged in a [Poison|Poisoned] target"
 			}
 		},
 		stats={

@@ -51,7 +51,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Area of Effect with Two-Handed Weapons"
+				text="{0}% more Area of Effect with [Two-Handed|Two-Handed Weapons]"
 			},
 			[2]={
 				[1]={
@@ -64,7 +64,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Area of Effect with Two-Handed Weapons"
+				text="{0}% less Area of Effect with [Two-Handed|Two-Handed Weapons]"
 			}
 		},
 		stats={
@@ -84,7 +84,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Drill Hits once per second"
+				text="Drill [Hit|Hits] once per second"
 			},
 			[2]={
 				[1]={
@@ -97,7 +97,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Drill Hits every {0} seconds"
+				text="Drill [Hit|Hits] every {0} seconds"
 			}
 		},
 		stats={

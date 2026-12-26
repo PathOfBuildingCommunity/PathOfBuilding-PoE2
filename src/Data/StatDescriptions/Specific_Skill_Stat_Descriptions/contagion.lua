@@ -55,7 +55,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Debuff duration is {0} second"
+				text="[Debuff] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -68,7 +68,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Debuff duration is {0} seconds"
+				text="[Debuff] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -91,7 +91,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Spreads Poison to {0} enemy"
+				text="[AilmentSpread|Spreads] [Poison] to {0} enemy"
 			},
 			[2]={
 				limit={
@@ -100,7 +100,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Spreads Poison to {0} enemies"
+				text="[AilmentSpread|Spreads] [Poison] to {0} enemies"
 			}
 		},
 		stats={

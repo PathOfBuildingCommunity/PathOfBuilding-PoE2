@@ -60,7 +60,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Triggers Starfall every second, targeting enemies if able"
+				text="[Trigger|Triggers] Starfall every second, targeting enemies if able"
 			},
 			[2]={
 				[1]={
@@ -73,7 +73,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Triggers Starfall every {0} seconds, targeting enemies if able"
+				text="[Trigger|Triggers] Starfall every {0} seconds, targeting enemies if able"
 			}
 		},
 		stats={
@@ -93,7 +93,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Starfall Trigger frequency per enemy in radius after the first, up to a maximum of {1}%"
+				text="{0}% increased Starfall [Trigger] frequency per enemy in radius after the first, up to a maximum of {1}%"
 			}
 		},
 		stats={
@@ -111,7 +111,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} Starfall Triggers required per large star"
+				text="{0:+d} Starfall [Trigger|Triggers] required per large star"
 			},
 			[2]={
 				limit={
@@ -120,7 +120,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Starfall creates a large star every {0} times Triggered"
+				text="Starfall creates a large star every {0} times [Trigger|Triggered]"
 			}
 		},
 		stats={
@@ -147,7 +147,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Cannot Trigger Starfall for more than one large star per target every {0} second"
+				text="Cannot [Trigger] Starfall for more than one large star per target every {0} second"
 			},
 			[2]={
 				[1]={
