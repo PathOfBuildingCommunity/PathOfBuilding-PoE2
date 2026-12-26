@@ -617,12 +617,13 @@ local function newKeywordTooltip(anchorKeywordRect)
 	tooltip:AddLine(16, colorCodes.MAGIC .. popup.name)
 	tooltip:AddSeparator(10)
 	tooltip.keywords = {}
-	for id, display in popup.description:gmatch("%[([^|%]]+)|?([^%]]*)%]") do
+	local escaped, keywords = keywordsOf(popup.description)
+	for display, id in pairs(keywords) do
 		if id ~= anchorKeywordRect.id then
-			tooltip.keywords[display ~= "" and display or id] = id
+			tooltip.keywords[display] = id
 		end
 	end
-	tooltip:AddLine(14, "^xA0A080" .. escapeGGGString(popup.description):gsub("\r", ""))
+	tooltip:AddLine(14, "^xA0A080" .. escaped:gsub("\r", ""))
 	return tooltip
 end
 

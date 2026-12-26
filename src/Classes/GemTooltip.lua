@@ -49,17 +49,6 @@ local function getDisplayInstance(gemInstance)
 	return gemInstance.displayEffect or gemInstance
 end
 
--- Extracts and strips the keywords from a piece of text
-local function keywordsOf(text)
-	local keywords
-	-- Matches [GGG|GGG] tags
-	for id, display in text:gmatch("%[([^|%]]+)|?([^%]]*)%]") do
-		keywords = keywords or {}
-		keywords[display ~= "" and display or id] = id
-	end
-	return escapeGGGString(text), keywords
-end
-
 ---@param tooltip Tooltip
 local function addGrantedEffectInfo(tooltip, build, gemInstance, grantedEffect, addReq, levelRange)
 	local fontSizeBig = getFontSizes()

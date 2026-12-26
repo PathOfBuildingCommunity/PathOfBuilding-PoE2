@@ -340,17 +340,12 @@ return function(stats, scopeName, quality)
 					return s_format("(%"..fmt..v.fmt.."-%"..fmt..v.fmt..")", v.min, v.max)
 				end
 			end):gsub("%%%%","%%")
-			for line in (statDesc.."\\n"):gmatch("([^\\]+)\\n") do
-				local keywords
+			for line in (statDesc .. "\\n"):gmatch("([^\\]+)\\n") do
 				-- GGG tags keywords as [id] or [id|displayed text]
-				for id, display in line:gmatch("%[([^|%]]+)|?([^%]]*)%]") do
-					keywords = keywords or { }
-					keywords[display ~= "" and display or id] = id
-				end
-				line = escapeGGGString(line)
+				local line, keywords = keywordsOf(line)
 				t_insert(out, line)
 				lineMap[line] = stat
-				lineKeywords[line] = keywords
+				lineKeywords[line] = next(keywords) and keywords or nil
 			end
 		end
 	end
