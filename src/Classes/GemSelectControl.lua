@@ -519,6 +519,10 @@ function GemSelectClass:Draw(viewPort, noTooltip)
 	local x, y = self:GetPos()
 	local width, height = self:GetSize()
 	local mOver, mOverComp = self:IsMouseOver()
+	local pinned = self.skillsTab.pinnedControl == self
+	if self.skillsTab.pinnedControl then
+		mOver = pinned
+	end
 	local dropHeight = (height - 4) * m_min(#self.list, 15)
 	local scrollBar = self.controls.scrollBar
 	scrollBar:SetContentDimension((height - 4) * #self.list, dropHeight)
@@ -576,11 +580,14 @@ function GemSelectClass:Draw(viewPort, noTooltip)
 		end
 		SetViewport()
 		self:DrawControls(viewPort, (noTooltip and not self.forceTooltip) and self)
-		if self:IsHoverSelectionReady() then
+		if not pinned or not self.gems[self.list[self.tooltipSel]] then
+			self.tooltipSel = self:IsHoverSelectionReady() and self.hoverSel
+		end
+		if self.tooltipSel then
 			local calcFunc, calcBase = self.skillsTab.build.calcsTab:GetMiscCalculator(self.build)
 			if calcFunc then
 				self.tooltip.maxWidth = 500
-				local gemData = self.gems[self.list[self.hoverSel]]
+				local gemData = self.gems[self.list[self.tooltipSel]]
 				-- Rebuilding this tooltip runs a full build calculation, so only rebuild when the hovered gem or the underlying build changes
 				if self.tooltip:CheckForUpdate(gemData, self.skillsTab.build.outputRevision, self.skillsTab.displayGroup, self.skillsTab.sortGemsByDPSField,
 						self.skillsTab.defaultGemLevel, self.skillsTab.defaultGemQuality, self.skillsTab.defaultCorruptionLevel, self.skillsTab.defaultCorruptionState) then
@@ -606,11 +613,12 @@ function GemSelectClass:Draw(viewPort, noTooltip)
 					self.tooltip:AddSeparator(10)
 					self.skillsTab.build:AddStatComparesToTooltip(self.tooltip, calcBase, output, "^7Selecting this gem will give you:")
 				end
-				self.tooltip:Draw(x, y + height + 2 + (self.hoverSel - 1) * (height - 4) - scrollBar.offset, width, height - 4, viewPort)
+				self.tooltip:Draw(x, y + height + 2 + (self.tooltipSel - 1) * (height - 4) - scrollBar.offset, width, height - 4, viewPort)
 			end
 		end
 		SetDrawLayer(nil, 0)
 	else
+		self.tooltipSel = nil
 		self.lastHoverSel = nil
 		self.hoverFrameCount = 0
 		-- not dropped
@@ -643,11 +651,11 @@ function GemSelectClass:Draw(viewPort, noTooltip)
 
 			colorS = 0.5
 			colorA = 0.5
-			if cursorX > (x + width - 18) then
+			if not pinned and cursorX > (x + width - 18) then
 				colorS = 1
 				self.tooltip:Clear()
 				self.tooltip:AddLine(16, "Only show Support gems")
-			elseif (cursorX > (x + width - 40) and cursorX < (cursorX + width - 20)) then
+			elseif not pinned and (cursorX > (x + width - 40) and cursorX < (cursorX + width - 20)) then
 				colorA = 1
 				self.tooltip:Clear()
 				self.tooltip:AddLine(16, "Only show Active gems")
@@ -684,7 +692,7 @@ function GemSelectClass:CheckSupporting(gemA, gemB)
 end
 
 function GemSelectClass:AddGemTooltip(gemInstance, includeBuildPlannerNote)
-	gemTooltip.AddGemTooltip(self.tooltip, self.skillsTab.build, gemInstance, { includeBuildPlannerNote = includeBuildPlannerNote })
+	gemTooltip.AddGemTooltip(self.tooltip, self.skillsTab.build, gemInstance, { includeBuildPlannerNote = includeBuildPlannerNote, showTabs = true })
 end
 function GemSelectClass:OnFocusGained()
 	self.EditControl:OnFocusGained()

@@ -166,6 +166,9 @@ function PassiveTreeViewClass:GetTooltipUnderCursor()
 			return tooltip, depth
 		end
 	end
+	if self.skillTooltip.drawnBounds and isMouseInRegion(self.skillTooltip.drawnBounds) then
+		return self.skillTooltip, 0
+	end
 end
 
 -- Opens the tooltip of the keyword under the cursor, replacing any opened from the same tooltip, and draws all open ones
@@ -243,7 +246,9 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 	for _, event in ipairs(inputEvents) do
 		if event.type == "KeyDown" then
 			if event.key == "LEFTBUTTON" then
-				if mOver then
+				if mOver and self.pinnedNode and self:GetTooltipUnderCursor() == self.skillTooltip then
+					self.skillTooltip:ClickTab()
+				elseif mOver then
 					-- Record starting coords of mouse drag
 					-- Dragging won't actually commence unless the cursor moves far enough
 					self.dragX, self.dragY = cursorX, cursorY
@@ -402,6 +407,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 	self.pinnedNode = pinnedNode
 	-- Set again by Draw, so it never describes a tooltip that is no longer shown
 	self.tooltip.drawnBounds = nil
+	self.skillTooltip.drawnBounds = nil
 	unseenPathHover = hoverNode and hoverNode.id == 5571 and not hoverNode.alloc or false
 	self.hoverNode = hoverNode
 	-- If hovering over a node, find the path to it (if unallocated) or the list of dependent nodes (if allocated)
@@ -2091,6 +2097,7 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 						local gem = data.gems[gemId]
 						local gemInst = { gemData = gem, level = 1, quality = 0, grantedEffect = grantedEffect }
 						gemTooltip.AddGemTooltip(self.skillTooltip, build, gemInst, {
+							showTabs = not self.skillTooltip.lines[1],
 							levelRange = true,
 							includeQualityRange = true,
 						})
