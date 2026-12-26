@@ -1113,6 +1113,93 @@ describe("TestTriggers", function()
 			assertNear(triggerSourceData().Speed, output.SkillTriggerRate)
 			assert.is_true(output.TotalDPS > 0)
 		end)
+
+		-- Adds or removes Strength with a custom modifier until the player has exactly the target
+		local function setStrength(target)
+			setConfig("customMods", "")
+			local strength = build.calcsTab.mainOutput.Str
+			setConfig("customMods", ("%+d to Strength"):format(target - strength))
+			assert.are.equals(target, build.calcsTab.mainOutput.Str)
+		end
+
+		local function setupSprinkler(attack)
+			equipUnique("mace", "Brutus' Lead Sprinkler")
+			if attack then
+				build.skillsTab:PasteSocketGroup(attack .. " 20/0  1")
+			end
+			runCallback("OnFrame")
+			selectSkill(groupIndex("Molten Shower"), 1)
+		end
+
+		it("Brutus' Lead Sprinkler has 5% chance to trigger Molten Shower per 25 Strength", function()
+			setupSprinkler("Boneshatter")
+			local function chance()
+				local skill = build.calcsTab.mainEnv.player.mainSkill
+				return skill.skillModList:Sum("BASE", skill.skillCfg, "TriggerChance")
+			end
+			setStrength(49)
+			assert.are.equals(5, chance())
+			setStrength(50)
+			assert.are.equals(10, chance())
+		end)
+
+		it("each Brutus' Lead Sprinkler only gives its own Molten Shower the chance to trigger", function()
+			equipUnique("mace", "Brutus' Lead Sprinkler")
+			setupSprinkler()
+			setStrength(100)
+			local count = 0
+			for _, skill in ipairs(build.calcsTab.mainEnv.player.activeSkillList) do
+				if skill.activeEffect.grantedEffect.id == "TriggeredMoltenShowerPlayer" then
+					count = count + 1
+					assert.are.equals(20, skill.skillModList:Sum("BASE", skill.skillCfg, "TriggerChance"))
+				end
+			end
+			assert.are.equals(2, count)
+		end)
+
+		it("Brutus' Lead Sprinkler triggers Molten Shower from attacks with it", function()
+			-- The Sprinkler grants Mace Strike, which attacks with it
+			setupSprinkler()
+			setStrength(100)
+			assert.are.equals("Molten Shower's Trigger: Mace Strike", build.calcsTab.mainEnv.player.mainSkill.infoMessage)
+			local output = build.calcsTab.mainOutput
+			local cached = triggerSourceData()
+			assertNear(1 / 0.25, output.TriggerRateCap)
+			assertNear(math.min(output.TriggerRateCap, (cached.HitSpeed or cached.Speed) * cached.HitChance / 100 * 20 / 100), output.SkillTriggerRate)
+			assert.is_true(output.TotalDPS > 0)
+			setStrength(24)
+			assert.are.equals(0, build.calcsTab.mainOutput.SkillTriggerRate)
+		end)
+
+		it("caps Brutus' Lead Sprinkler's chance to trigger Molten Shower at 100%", function()
+			setupSprinkler("Boneshatter")
+			setStrength(525) -- 105% before the cap
+			local output = build.calcsTab.mainOutput
+			local cached = triggerSourceData()
+			assertNear(math.min(output.TriggerRateCap, (cached.HitSpeed or cached.Speed) * cached.HitChance / 100), output.SkillTriggerRate)
+		end)
+
+		it("Brutus' Lead Sprinkler ignores attacks that don't use its hand", function()
+			-- Shield Charge and Raise Shield only attack with the shield in the off hand, and both are faster than Mace Strike
+			build.itemsTab:CreateDisplayItemFromRaw("New Item\nSplintered Tower Shield")
+			local shield = build.itemsTab.displayItem
+			build.itemsTab:AddDisplayItem()
+			build.itemsTab.slots["Weapon 2"]:SetSelItemId(shield.id)
+			build.itemsTab:PopulateSlots()
+			setupSprinkler("Shield Charge")
+			assert.are.equals("Molten Shower's Trigger: Mace Strike", build.calcsTab.mainEnv.player.mainSkill.infoMessage)
+		end)
+
+		it("Brutus' Lead Sprinkler in the off hand triggers Molten Shower from attacks with both weapons", function()
+			-- The plain Morning Star grants Mace Strike, which attacks with both maces
+			build.itemsTab:CreateDisplayItemFromRaw("New Item\nMorning Star")
+			build.itemsTab:AddDisplayItem()
+			runCallback("OnFrame")
+			setupSprinkler()
+			-- equipUnique puts the Sprinkler in the first free slot: it must end up in Weapon 2
+			assert.are.equals("Weapon 2", build.calcsTab.mainEnv.player.mainSkill.slotName)
+			assert.are.equals("Molten Shower's Trigger: Mace Strike", build.calcsTab.mainEnv.player.mainSkill.infoMessage)
+		end)
 	end)
 
 	describe("Support gem triggers", function()
