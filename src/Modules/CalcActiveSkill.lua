@@ -520,7 +520,7 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 		activeEffect.srcInstance.skillPart = nil
 		activeEffect.srcInstance.skillPartCalcs = nil
 	end
-	if (skillTypes[SkillType.RequiresShield] or skillFlags.shieldAttack) and not activeSkill.summonSkill
+	if (skillTypes[SkillType.RequiresShield] and activeGrantedEffect.weaponTypes or skillFlags.shieldAttack) and not activeSkill.summonSkill
 		and (not activeSkill.actor.itemList["Weapon 2"] or (activeSkill.actor.itemList["Weapon 2"].type ~= "Targe"
 			and activeSkill.actor.itemList["Weapon 2"].type ~= "Buckler"
 			and activeSkill.actor.itemList["Weapon 2"].type ~= "Crest Shield"
@@ -528,6 +528,20 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 		-- Skill requires a shield to be equipped
 		skillFlags.disable = true
 		activeSkill.disableReason = "This skill requires a Shield"
+	end
+	if skillTypes[SkillType.RequiresShield] and not activeGrantedEffect.weaponTypes and not activeSkill.summonSkill then
+		local canParry = false
+		for _, skill in ipairs(env.player.activeSkillList) do
+			if skill.skillTypes[SkillType.AppliesParried] and skill.skillTypes[SkillType.ActiveBlock]
+				and skill.socketGroup.usingSkillSet == activeSkill.socketGroup.usingSkillSet then
+				canParry = true
+				break
+			end
+		end
+		if not canParry then
+			skillFlags.disable = true
+			activeSkill.disableReason = "This skill requires Parry"
+		end
 	end
 
 	local skillStats = calcLib.buildSkillInstanceStats(activeEffect, activeGrantedEffect, activeStatSet, env.useAltGemQualityStats)
