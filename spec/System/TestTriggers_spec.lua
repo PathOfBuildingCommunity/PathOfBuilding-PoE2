@@ -29,7 +29,17 @@ describe("TestTriggers", function()
 	end
 
 	-- Equal DPS alone would also pass if the source were calculated twice.
-	local function checkSingleSourcePass(source, calculate, override)
+	local function checkSingleSourcePass(source, override)
+		-- The report returns a scalar. Keep its actual skill breakdown for the row checks.
+		local misc, base = build.calcsTab:GetMiscCalculator()
+		local result
+		local tab = setmetatable({ miscCalculator = { function(...)
+			result = misc(...)
+			return result
+		end, base } }, common.classes.CalcsTab)
+		local calculate, baseline = tab:GetPowerCalculator({ stat = "FullDPS" })
+		-- Record passive dependencies once before measuring an individual node.
+		assertNear(baseline, calculate({ addNodes = { } }))
 		local calcs = build.calcsTab.calcs
 		local perform, passes = calcs.perform, 0
 		calcs.perform = function(env, ...)
@@ -38,9 +48,10 @@ describe("TestTriggers", function()
 			end
 			return perform(env, ...)
 		end
-		local ok, result = pcall(calculate, override)
+		local ok, score = pcall(calculate, override)
 		calcs.perform = perform
-		assert(ok, result)
+		assert(ok, score)
+		assertNear(result.FullDPS, score)
 		assert.are.equal(1, passes, source)
 		return result
 	end
@@ -344,11 +355,10 @@ describe("TestTriggers", function()
 				selectSkill(#groups, 2)
 				assert.are.equal("Cast on Critical's Trigger: " .. source, build.calcsTab.mainEnv.player.mainSkill.infoMessage)
 
-				local calculate, base = build.calcsTab:GetPowerCalculator({ stat = "FullDPS" })
+				local ordinary, base = build.calcsTab:GetMiscCalculator()
 				local node = build.spec.nodes[630] -- Critical Damage
 				local override = { addNodes = { [node] = true } }
-				local tested = checkSingleSourcePass(source, calculate, override)
-				local ordinary = build.calcsTab:GetMiscCalculator()
+				local tested = checkSingleSourcePass(source, override)
 				local expected = ordinary(override, true, nil, true)
 				assert.is_true(tested.FullDPS > base.FullDPS)
 				assertNear(expected.FullDPS, tested.FullDPS)
@@ -474,8 +484,7 @@ describe("TestTriggers", function()
 			local cullNode = build.spec.nodes[20467] -- Culling Strike Threshold
 			local override = { addNodes = { [speedNode] = true, [cullNode] = true } }
 			local options = { fullDPSOnly = true, prepareTriggerHits = true }
-			local calculate = build.calcsTab:GetPowerCalculator({ stat = "FullDPS" })
-			local tested = checkSingleSourcePass("Quarterstaff Strike", calculate, override)
+			local tested = checkSingleSourcePass("Quarterstaff Strike", override)
 			local expected = calcFunc(copyTable(override, true), true, { fullDPSOnly = true })
 			local ordinary = calcFunc(override, true, nil, true)
 
