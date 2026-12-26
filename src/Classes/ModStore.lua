@@ -988,8 +988,8 @@ function ModStoreClass:EvalMod(mod, cfg, globalLimits)
 			end
 		elseif tag.type == "BaseFlag" then
 			local match = false
-			if cfg and cfg.skillGem and cfg.skillGem.grantedEffect and cfg.skillGem.grantedEffect.statSets and cfg.skillGem.grantedEffect.statSets[1] then
-				match = cfg.skillGem.grantedEffect.statSets[1].baseFlags[tag.baseFlag]
+			if cfg and cfg.skillGrantedEffect and cfg.skillGrantedEffect.statSets and cfg.skillGrantedEffect.statSets[1] then
+				match = cfg.skillGrantedEffect.statSets[1].baseFlags[tag.baseFlag]
 			else
 				match = cfg and cfg.baseFlags and cfg.baseFlags[tag.baseFlag]
 			end
