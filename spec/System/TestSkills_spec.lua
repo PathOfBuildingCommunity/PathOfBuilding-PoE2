@@ -2544,6 +2544,46 @@ describe("TestSkills", function()
 		assert.are.equals(22, activeEffect.level)
 	end)
 
+	it("applies sceptre quality to Purity of Ice resistance", function()
+		build.characterLevel = 90
+		build.characterLevelAutoMode = false
+		build.configTab.input.customMods = "+100 to Strength\n+150 to Intelligence"
+		build.configTab:BuildModList()
+		recalculate()
+		local coldResistWithoutAura = build.calcsTab.mainOutput.ColdResistTotal
+
+		for _, quality in ipairs({ 0, 10, 20, 30 }) do
+			local item = new("Item"):Item(("New Item\nShrine Sceptre (Purity of Cold)\nQuality: %d\nImplicits: 1\nGrants Skill: Level 20 Purity of Ice"):format(quality))
+			build.itemsTab:AddItem(item, true)
+			build.itemsTab.slots["Weapon 1"]:SetSelItemId(item.id)
+			recalculate()
+
+			assert.are.equals(coldResistWithoutAura + 41 + quality * 0.4, build.calcsTab.mainOutput.ColdResistTotal)
+		end
+	end)
+
+	it("keeps armour quality out of the granted Herald of Ice explosion radius", function()
+		local bow = new("Item"):Item("New Item\nCrude Bow")
+		local armour = new("Item"):Item("Rarity: UNIQUE\nThe Coming Calamity\nHeroic Armour\nQuality: 20\nImplicits: 3\nGrants Skill: Level 14 Herald of Ash\nGrants Skill: Level 14 Herald of Ice\nGrants Skill: Level 14 Herald of Thunder")
+		build.itemsTab:AddItem(bow, true)
+		build.itemsTab:AddItem(armour, true)
+		build.itemsTab.slots["Weapon 1"]:SetSelItemId(bow.id)
+		build.itemsTab.slots["Body Armour"]:SetSelItemId(armour.id)
+		recalculate()
+
+		local heraldGroup
+		for _, group in ipairs(build.skillsTab.socketGroupList) do
+			if group.sourceItem == armour and group.gemList[1].nameSpec == "Herald of Ice" then
+				heraldGroup = group
+				break
+			end
+		end
+		assert.is_not_nil(heraldGroup)
+		heraldGroup.gemList[1].statSetCalcs = { HeraldOfIcePlayer = 2 }
+		assert.is_truthy(selectActiveSkillById(heraldGroup, "HeraldOfIcePlayer"))
+		assert.are.equals(1.6, build.calcsTab.calcsEnv.player.output.AreaOfEffectRadiusMetres)
+	end)
+
 	it("does not cache untouched generated skill groups", function()
 		local item = new("Item"):Item("New Item\nRazor Quarterstaff\nGrants Skill: Level 1 Fireball")
 		build.itemsTab:AddItem(item, true)
