@@ -41434,6 +41434,12 @@ skills["BrinerotLivingLightningZapPlayer"] = {
 			label = "Living Bolt",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "brinerot_conduit_living_lightning_zap_attack",
+			statMap = {
+				["living_lightning_beam_attack_time_ms"] = {
+					skill("timeOverride", nil),
+					div = 1000,
+				},
+			},
 			baseFlags = {
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				chaining = true, -- Chains type with a chain count or per-chain damage stat
