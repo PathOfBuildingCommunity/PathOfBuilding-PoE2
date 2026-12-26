@@ -3203,4 +3203,31 @@ Elemental Weakness 20/0  1]])
 			end
 		end
 	end)
+
+	it("uses living_lightning_beam_attack_time_ms as timeOverride for Brinerot Living Bolt", function()
+		local sword = new("Item"):Item("Rarity: Normal\nShortsword")
+		build.itemsTab:AddItem(sword, true)
+		build.itemsTab.slots["Weapon 1"]:SetSelItemId(sword.id)
+		build.skillsTab:PasteSocketGroup("skillId:BrinerotConduitPlayer Conduit of the Stormy Seas 20/0  1")
+		local group = build.skillsTab.socketGroupList[1]
+		build.mainSocketGroup = 1
+		build.buildFlag = true
+		runCallback("OnFrame")
+
+		local boltIndex
+		for index, skill in ipairs(group.displaySkillList) do
+			if skill.activeEffect.grantedEffect.id == "BrinerotLivingLightningZapPlayer" then
+				boltIndex = index
+				break
+			end
+		end
+		assert.is_not_nil(boltIndex)
+		group.mainActiveSkill = boltIndex
+		build.buildFlag = true
+		runCallback("OnFrame")
+
+		assert.are.near(0.14, build.calcsTab.mainEnv.player.mainSkill.skillData.timeOverride, 0.0001)
+		assert.are.near(0.14, build.calcsTab.mainOutput.Time, 0.0001)
+		assert.are.near(1 / 0.14, build.calcsTab.mainOutput.Speed, 0.001)
+	end)
 end)

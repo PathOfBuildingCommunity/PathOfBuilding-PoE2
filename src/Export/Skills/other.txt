@@ -2740,6 +2740,12 @@ infoMessage = "Maximum DPS against one enemy in the storm",
 #skill BrinerotLivingLightningZapPlayer
 #set BrinerotLivingLightningZapPlayer
 #flags auto
+statMap = {
+	["living_lightning_beam_attack_time_ms"] = {
+		skill("timeOverride", nil),
+		div = 1000,
+	},
+},
 #mods
 #skillEnd
 
