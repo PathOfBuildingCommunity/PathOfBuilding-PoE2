@@ -324,7 +324,7 @@ function DropDownClass:Draw(viewPort, noTooltip)
 	else
 		local selItem = self.list[self.selIndex]
 		if type(selItem) == "table" then
-			selLabel = selItem.label
+			selLabel = selItem.shortLabel or selItem.label
 			selStrikethrough = selItem.strikethrough
 			if not self.hideSelDetail then
 				selDetail = selItem.detail
