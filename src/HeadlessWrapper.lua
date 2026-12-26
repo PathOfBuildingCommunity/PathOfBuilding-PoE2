@@ -71,8 +71,10 @@ function loadBuildFromJSON(characterJSON)
 	-- https://www.pathofexile.com/developer/docs/reference#characters-get
 	local dkjson = require "dkjson"
 	local input = dkjson.decode(characterJSON)
-	local charData = build.importTab:ImportItemsAndSkills(input)
-	build.importTab:ImportPassiveTreeAndJewels(input)
+	local charData = input and input.character or input
+	build.importTab:ImportPassiveTreeAndJewels(charData)
+	build.calcsTab:BuildOutput()
+	build.importTab:ImportItemsAndSkills(charData)
 	-- You now have a build without a correct main skill selected, or any configuration options set
 	-- Good luck!
 end

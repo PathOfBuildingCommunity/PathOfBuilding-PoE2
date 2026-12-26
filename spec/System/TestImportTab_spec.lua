@@ -530,3 +530,97 @@ describe("ImportTab quest reward import", function()
 		assert.is_false(build.configTab.varControls.configBossFaceBroken.shown())
 	end)
 end)
+
+describe("HeadlessWrapper loadBuildFromJSON", function()
+	local dkjson = require("dkjson")
+
+	local function makeCharacterPayload()
+		return {
+			name = "HeadlessTestChar",
+			class = "Witch",
+			league = "Standard",
+			level = 80,
+			jewels = {},
+			passives = {
+				hashes = {},
+				specialisations = {},
+				skill_overrides = {},
+				jewel_data = {},
+				quest_stats = {},
+			},
+			equipment = {
+				{
+					id = "test-wand-1",
+					frameType = 0,
+					name = "",
+					typeLine = "Attuned Wand",
+					baseType = "Attuned Wand",
+					inventoryId = "Weapon",
+					ilvl = 80,
+					properties = {},
+				},
+			},
+			skills = {},
+		}
+	end
+
+	before_each(function()
+		newBuild()
+	end)
+
+	it("unwraps an official PoE API character envelope", function()
+		local payload = dkjson.encode({ character = makeCharacterPayload() })
+
+		loadBuildFromJSON(payload)
+		runCallback("OnFrame")
+
+		assert.are.equals(80, build.characterLevel)
+		assert.are.equals("Witch", build.spec.curClassName)
+		assert.is_not_equal(0, build.itemsTab.slots["Weapon 1"].selItemId)
+	end)
+
+	it("still accepts an unwrapped character payload", function()
+		local payload = dkjson.encode(makeCharacterPayload())
+
+		loadBuildFromJSON(payload)
+		runCallback("OnFrame")
+
+		assert.are.equals(80, build.characterLevel)
+		assert.are.equals("Witch", build.spec.curClassName)
+		assert.is_not_equal(0, build.itemsTab.slots["Weapon 1"].selItemId)
+	end)
+
+	it("imports passives and builds output before importing items and skills", function()
+		local calls = {}
+		local importProto = getmetatable(build.importTab).__index
+		local calcsProto = getmetatable(build.calcsTab).__index
+		local origPassives = importProto.ImportPassiveTreeAndJewels
+		local origBuildOutput = calcsProto.BuildOutput
+		local origItems = importProto.ImportItemsAndSkills
+
+		finally(function()
+			importProto.ImportPassiveTreeAndJewels = origPassives
+			calcsProto.BuildOutput = origBuildOutput
+			importProto.ImportItemsAndSkills = origItems
+		end)
+
+		importProto.ImportPassiveTreeAndJewels = function(self, ...)
+			table.insert(calls, "passives")
+			return origPassives(self, ...)
+		end
+		calcsProto.BuildOutput = function(self, ...)
+			if #calls > 0 and calls[#calls] == "passives" then
+				table.insert(calls, "buildOutput")
+			end
+			return origBuildOutput(self, ...)
+		end
+		importProto.ImportItemsAndSkills = function(self, ...)
+			table.insert(calls, "items")
+			return origItems(self, ...)
+		end
+
+		loadBuildFromJSON(dkjson.encode({ character = makeCharacterPayload() }))
+
+		assert.are.same({ "passives", "buildOutput", "items" }, calls)
+	end)
+end)
