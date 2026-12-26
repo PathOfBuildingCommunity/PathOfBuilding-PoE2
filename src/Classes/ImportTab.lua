@@ -1179,11 +1179,22 @@ function ImportTabClass:ImportItemsAndSkills(charData)
 		end
 	end
 
+	-- The character response has no explicit weapon set for skills, but the default attack panel
+	-- has one column per set. In other panels, x is only the position of the skill.
+	local matchedSkills = {}
+	for _, skill in pairs(charData.skills) do
+		local variants = skill.inventoryId == "DefaultAttackSkills" and skill.x and defaultSkills[sanitiseText(skill.typeLine)]
+		local index = variants and isValueInArrayPred(variants, function(variant)
+			return variant.weaponSet == skill.x + 1
+		end)
+		if index then
+			matchedSkills[skill] = t_remove(variants, index)
+		end
+	end
 	-- Reserve exact weapon matches before assigning entries without requirements.
 	-- The character response need not list same-name skills in weapon set order.
-	local matchedSkills = { }
 	for _, skill in pairs(charData.skills) do
-		local requirement = skill.weaponRequirements and skill.weaponRequirements[1]
+		local requirement = not matchedSkills[skill] and skill.weaponRequirements and skill.weaponRequirements[1]
 		local value = requirement and requirement.values and requirement.values[1]
 		if value and value[1] then
 			local requiredType = escapeGGGString(value[1])
