@@ -2181,6 +2181,9 @@ return function(mod, flag, skill)
 ["damage_+%_per_chain"] = {
 	mod("Damage", "INC", nil, 0, 0, { type = "PerStat", stat = "Chain" }),
 },
+["active_skill_damage_+%_final_per_time_chained"] = {
+	mod("Damage", "MORE", nil, ModFlag.Hit, 0, { type = "PerStat", stat = "Chain" }),
+},
 ["projectiles_always_pierce_you"] = {
 	flag("AlwaysPierceSelf"),
 },
