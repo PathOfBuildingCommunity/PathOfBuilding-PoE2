@@ -108,6 +108,18 @@ describe("PowerBuilder", function()
 		assert.are.equal(10, visible.power.singleStat)
 		assert.are.equal(30, visible.power.pathPower)
 		assert.is_nil(visible.power.pathPowerPending)
+
+		calcsTab.nodePowerPerPoint = false
+		-- Helpers transport this same scalar. A flat MinionLife field would read as zero.
+		calcsTab.powerStat = { stat = "MinionLife" }
+		calcsTab.miscCalculator = { function(override)
+			local nodes = override.addNodes or override.removeNodes
+			return { Minion = { Life = nodes[connector] and 130 or 110 } }
+		end, { Minion = { Life = 100 } } }
+		runBuilder(calcsTab.PowerBuilder)
+		runBuilder(calcsTab.PathPowerBuilder)
+		assert.are.equal(10, visible.power.singleStat)
+		assert.are.equal(30, visible.power.pathPower)
 	end)
 
 	it("colours each stat by the path per point only when the passive itself improves that stat", function()
@@ -207,6 +219,9 @@ Ruby
 Implicits: 0
 {range:0.667}+(10-20) to Strength]])
 		build.itemsTab:AddItem(item, true)
+		local rune = { line = "+5 to Strength", rune = true }
+		item.runeModLines = { rune }
+		item.socketedAugmentItemEffectModifier = 0.2
 		local mods = item.explicitModLines
 		local range = mods[1].range
 		assert.is_not_nil(range)
@@ -214,21 +229,25 @@ Implicits: 0
 		local yielded = false
 		build.itemsTab:Save(snapshot, function() yielded = true end)
 		assert.is_true(yielded)
+		assert.is_nil(rune.displayValueScalar)
 		assert.is_true(item.explicitModLines == mods)
 		assert.are.equal(range, mods[1].range)
 		build.itemsTab:Save(normal)
 		assert.are.same(normal, snapshot)
 	end)
 
-	it("keeps unsaved notes and tree searches dirty after a report snapshot", function()
+	it("preserves the notes editor and unsaved tree search during a report snapshot", function()
 		newBuild()
 		local notes, viewer = build.notesTab, build.treeTab.viewer
-		local savedNotes, savedSearch = notes.lastContent, viewer.searchStrSaved
-		notes.controls.edit:SetText("work in progress")
+		local savedSearch = viewer.searchStrSaved
+		notes.controls.edit:SetText("^1work in progress")
+		notes:SetShowColorCodes(true)
+		local displayedNotes = notes.controls.edit.buf
 		viewer.searchStr = "speed"
 		build.configTab.modFlag, build.treeTab.modFlag = true, true
 		assert.is_string(build:SaveDB("power report", function() end))
-		assert.are.equal(savedNotes, notes.lastContent)
+		assert.is_true(notes.showColorCodes)
+		assert.are.equal(displayedNotes, notes.controls.edit.buf)
 		assert.are.equal(savedSearch, viewer.searchStrSaved)
 		assert.is_true(build.configTab.modFlag and build.treeTab.modFlag)
 	end)
@@ -306,28 +325,6 @@ describe("Power Report workers", function()
 		return { override = { addNodes = { [{ id = id }] = true } } }
 	end
 
-	it("preserves an infinite maximum hit for an immune character", function()
-		local stats = LoadModule("Modules/PowerReportStats")
-		local metric = { stat = "ChaosMaximumHitTaken" }
-		local encoded = stats.encode({ ChaosMaximumHitTaken = math.huge }, metric)
-		assert.are.equal(math.huge, stats.decode(encoded, metric.stat).ChaosMaximumHitTaken)
-	end)
-
-	it("preserves minion values and applies damage-taken transforms only once", function()
-		local stats = LoadModule("Modules/PowerReportStats")
-		local output = { Life = 300, Minion = { Life = 70 }, FireTakenHit = 12.25 }
-		local checked = 0
-		for _, metric in ipairs(data.powerStatList) do
-			if metric.stat == "MinionLife" or metric.stat == "FireTakenHit" then
-				local restored = stats.decode(stats.encode(output, metric), metric.stat)
-				assert.are.equal(metric.stat == "MinionLife" and 70 or -12.25,
-					data.powerStatList.GetFromOutput(restored, metric))
-				checked = checked + 1
-			end
-		end
-		assert.are.equal(2, checked)
-	end)
-
 	it("discards a stale hover and retries a lost comparison without counting it as a score", function()
 		pool.Warm(3)
 		warm()
@@ -344,7 +341,7 @@ describe("Power Report workers", function()
 		local other = { id = 8, alloc = true }
 		node.path = { node, other }
 		local first = tab:UpdatePowerReportHover(node)
-		now = 99
+		now = 49
 		tab:UpdatePowerReportHover(node)
 		assert.is_nil(report.hover)
 		local work = job(node.id)
@@ -365,7 +362,7 @@ describe("Power Report workers", function()
 			assert.is_not_nil(respond)
 			return respond, helper
 		end
-		now = 100
+		now = 50
 		tab:UpdatePowerReportHover(node)
 		local stale = hoverReply()
 		local second = tab:UpdatePowerReportHover(other)
@@ -375,7 +372,9 @@ describe("Power Report workers", function()
 		now = 200
 		tab:UpdatePowerReportHover(other)
 		local _, lost = hoverReply()
-		launch:OnSubError(lost, "lost worker")
+		local failedWorker = second.pending.worker
+		launch:OnSubError(lost, "private/path/Calc.lua:42: attempt to index <secret>")
+		assert.are.equal("Power Report worker " .. lost .. " (tooltip): Calc.lua:42: attempt to index", failedWorker.error)
 		local retry = hoverReply()
 		retry({ { Life = "120", Minion = { Life = "17" } } })
 		assert.are.equal(17, second.outputs[1].Minion.Life)
@@ -383,26 +382,65 @@ describe("Power Report workers", function()
 		score({ 130 })
 		local ok, output = coroutine.resume(builder)
 		assert(ok)
-		assert.are.equal(130, output.FullDPS)
+		assert.are.equal(130, output)
 		assert.are.equal(1, progress())
 		tab:CancelPowerReportWorker()
 		assert.is_nil(tab:UpdatePowerReportHover(other))
 	end)
 
-	it("resumes after the local sample and retries an incomplete batch off the UI", function()
+	it("retries incomplete Offence/Defence scores only on helpers with matching baselines", function()
+		local base = {
+			Life = 3000, LifeUnreserved = 2500, Armour = 1000, Evasion = 500, EnergyShield = 1000,
+			EnergyShieldRecoveryCap = 750, LifeRegenRecovery = 0, EnergyShieldRegenRecovery = 0,
+			CombinedDPS = 20, Minion = { CombinedDPS = 80 },
+		}
+		local tab = setmetatable({ miscCalculator = { error, base } }, common.classes.CalcsTab)
+		local _, baseline = tab:GetPowerCalculator()
 		pool.Warm(3)
-		local report = pool.Start(3, "<build/>", "FullDPS", 100)
+		warm()
+		local report = pool.Start(3, "<build/>", nil, baseline)
+		local stats = copyTable(baseline)
+		for i, state in ipairs(report.workers) do
+			local _, reply = receive(state.worker.id)
+			stats.EnergyShield = i == 1 and "1000" or "750"
+			reply(stats)
+		end
+		assert.matches("mismatched baseline", report.error)
+		local work = job(1)
+		local evaluate = report:Evaluator({ work }, error)
+		local builder = coroutine.create(function() return evaluate(work.override) end)
+		assert(coroutine.resume(builder))
+		assert.is_nil(PowerReportWorkerRequest(report.workers[1].worker.id))
+		local _, incomplete = receive(report.workers[2].worker.id)
+		stats.EnergyShield = nil
+		incomplete({ stats })
+		assert(coroutine.resume(builder))
+		local _, retry = receive(report.workers[3].worker.id)
+		stats.CombinedDPS, stats.EnergyShield = "125", "1125"
+		retry({ stats })
+		local ok, output = coroutine.resume(builder)
+		assert(ok)
+		local offence, defence = tab:CalculateCombinedOffDefStat(output, baseline)
+		assert.are.equal(0.25, offence)
+		assert.are.equal(0.125, defence)
+	end)
+
+	it("keeps scoring off the UI after the local sample, a failed tooltip and an incomplete batch", function()
+		pool.Warm(3)
+		local report = pool.Start(3, "<build/>", "MinionLife", 100)
 		local jobs = { job(1), job(2), job(3), job(4), job(5) }
+		report.hover = { jobs = { jobs[1].override }, tried = { } }
+		local snapshots = 0
 		local evaluate, progress = report:Evaluator(jobs, error, 1)
 		assert.are.equal(1, progress())
 		local builder = coroutine.create(function()
 			for i = 2, #jobs do
-				assert.are.equal(i, evaluate(jobs[i].override).FullDPS)
+				assert.are.equal(i, evaluate(jobs[i].override))
 			end
 		end)
 		assert(coroutine.resume(builder))
 		warm()
-		local failedBatch = false
+		local failedBatch, failedHover = false, false
 		while coroutine.status(builder) ~= "dead" do
 			assert(coroutine.resume(builder))
 			local received = false
@@ -410,17 +448,20 @@ describe("Power Report workers", function()
 				local request, reply = receive(id)
 				if request then
 					received = true
-					for _, task in ipairs(request.jobs or { }) do
-						assert.are_not.equal(1, task.add[1], "the desktop already scored the first node")
-					end
 					if request.snapshot then
+						snapshots = snapshots + 1
 						reply(100)
+					elseif request.tooltip then
+						PowerReportWorkerMessage(id, request.generation, request.seq, "failed:Calc.lua:42: attempt to index")
+						assert.is_nil(report.hover.pending)
+						failedHover = true
 					elseif not failedBatch then
 						failedBatch = true
 						reply({ })
 					else
 						local scores = { }
 						for i, task in ipairs(request.jobs) do
+							assert.are_not.equal(1, task.add[1], "the desktop already scored the first node")
 							scores[i] = task.add[1]
 						end
 						reply(scores)
@@ -429,30 +470,38 @@ describe("Power Report workers", function()
 			end
 			assert(received or coroutine.status(builder) == "dead", "no worker made progress")
 		end
-		assert.is_true(failedBatch)
+		assert.is_true(failedBatch and failedHover)
+		assert.matches("invalid or incomplete batch", report.error)
+		assert.is_true(snapshots > #ids)
 		assert.are.equal(#jobs, progress())
 	end)
 
 	it("rescores an optimizer batch locally if the first passive disagrees despite a matching baseline", function()
 		pool.Warm(1)
 		warm()
-		local report = pool.Start(1, "<build/>", "FullDPS", 100, { stat = "FullDPS" })
+		local report = pool.Start(1, "<build/>", "FullDPS", 100, true)
 		local _, ready = receive(ids[1])
 		ready(100)
 		local jobs = { job(1), job(2), job(3), job(4) }
 		local evaluate = report:Evaluator(jobs, function(override)
-			return { FullDPS = 100 + next(override.addNodes).id }
+			return 100 + next(override.addNodes).id
 		end)
-		assert.are.equal(101, evaluate(jobs[1].override).FullDPS)
+		assert.are.equal(101, evaluate(jobs[1].override))
 		local request, reply = receive(ids[1])
 		assert.are.equal(2, #request.jobs)
 		reply({ 999, 1000 })
 		for i = 2, #jobs do
-			assert.are.equal(100 + i, evaluate(jobs[i].override).FullDPS)
+			assert.are.equal(100 + i, evaluate(jobs[i].override))
 		end
 	end)
 
 	it("stops instead of scoring on the UI when all baselines disagree", function()
+		pool.Warm(1)
+		launch:OnSubFinished(ids[1], false, "private/path/Build.lua:42: cannot open private/file.xml")
+		local missing, reason = pool.Start(3, "<build/>", "FullDPS", 100)
+		assert.is_nil(missing)
+		assert.are.equal("Power Report worker 1 (startup): Build.lua:42: cannot open", reason)
+		ids = { }
 		pool.Warm(3)
 		warm()
 		local report = pool.Start(3, "<build/>", "FullDPS", 100)
@@ -473,6 +522,7 @@ describe("Power Report workers", function()
 		}, common.classes.CalcsTab)
 		tab:BuildPower()
 		assert.matches("No Power Report workers", failure)
+		assert.matches("snapshot.*mismatched baseline", failure)
 		assert.is_nil(tab.powerBuilder)
 		assert.is_nil(tab.powerReportWorker)
 	end)

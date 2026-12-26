@@ -427,8 +427,7 @@ function TreeTabClass:TreeTab(build)
 			return
 		end
 
-		local message = pathPower and "Scoring report paths" or "Scoring report nodes"
-		message = percent and string.format("%s... (%d%%)", message, percent) or message .. "..."
+		local message = string.format("Scoring report %s... (%d%%)", pathPower and "paths" or "nodes", percent)
 
 		self.controls.powerReportList.label = message
 		self.lastProgressToastUpdate = now

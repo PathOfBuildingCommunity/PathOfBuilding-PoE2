@@ -1,7 +1,6 @@
--- Runs in one isolated Lua state. All drawing functions use the existing host stubs.
+-- Runs in one isolated Lua state. The helper never draws on the desktop.
 local id, scriptPath, runtimePath, version = ...
-local inflate, deflate = Inflate, Deflate
-local open, load, send, receive = io.open, loadfile, PowerReportWorkerMessage, PowerReportWorkerRequest
+local open, send, receive = io.open, PowerReportWorkerMessage, PowerReportWorkerRequest
 
 local function absolute(name)
 	if name:match("^%a:") or name:match("^[/\\]") then
@@ -20,39 +19,55 @@ local function run()
 		socket = assert(package.loadlib(runtimePath .. "/socket.dll", "luaopen_socket_core"))()
 	end
 	function io.open(name, ...) return open(absolute(name), ...) end
-	function loadfile(name) return load(absolute(name)) end
-	function dofile(name) return assert(loadfile(name))() end
 
-	dofile("_SimpleGraphic.def.lua")
+	-- The headless test wrapper and _SimpleGraphic.def.lua are not shipped.
+	-- Supply only the bindings used when loading and calculating a build.
+	function LoadModule(name, ...)
+		if not name:match("%.lua$") then name = name .. ".lua" end
+		return assert(loadfile(absolute(name)))(...)
+	end
+
+	-- Loading a build runs a frame, even in a worker without a window.
+	local function noop() end
+	for _, name in ipairs({ "SetWindowTitle", "ConExecute", "SetMainObject", "ConPrintf", "SetDrawLayer",
+		"SetViewport", "SetDrawColor", "DrawImage", "DrawImageQuad", "DrawString",
+		"IsKeyDown", "MakeDir", "NewFileSearch" }) do
+		_G[name] = noop
+	end
+	function GetScreenSize() return 1920, 1080 end
+	function GetCursorPos() return 0, 0 end
+	function DrawStringWidth() return 1 end
+	function StripEscapes(text)
+		return (text:gsub("%^%d", ""):gsub("%^x%x%x%x%x%x%x", ""))
+	end
+	local image = { }
+	image.__index = image
+	image.Load = noop
+	function image:ImageSize() return 1, 1 end
+	function NewImageHandle() return setmetatable({ }, image) end
+
 	-- A host function call waits for the next desktop frame. Use the private
 	-- LuaSocket clock for the calculator's own relative times.
 	local epoch = socket.gettime()
 	function GetTime() return math.floor((socket.gettime() - epoch) * 1000) end
-	-- Keep the NewFileSearch stub. Native search handles cannot cross Lua states.
-	Inflate, Deflate = inflate, deflate
 	function GetScriptPath() return scriptPath end
-	function GetRuntimePath() return runtimePath end
-	function GetVirtualScreenSize() return 1920, 1080 end
-	function ConPrintf() end
-	__callbackTable__ = {}
 	arg = {}
 
 	POB_POWER_REPORT_CALCULATOR = true
-	dofile("Launch.lua")
-	-- The desktop's high collection threshold scales poorly across many builds.
-	collectgarbage("setpause", 135)
+	LoadModule("Launch")
 	launch.devMode = true
 	launch.startTime = GetTime()
 	launch.versionNumber = version
-	function launch:CheckForUpdate() end
 
 	local app = LoadModule("Modules/Main")
-	launch.main = app
 	-- The helper gets all build inputs from the desktop snapshot.
 	function app:ChangeUserPath() end
 	app:Init()
 	app.disableDevAutoSave = true
-	local stats = LoadModule("Modules/PowerReportStats")
+	-- A rejected snapshot has no build list to return to in a helper.
+	function app.modes.BUILD:CloseBuild()
+		error("Power Report snapshot failed to load", 0)
+	end
 	-- The normal tooltip formatter runs on the desktop. Do not send the
 	-- calculator's live environments, modifier lists or skill references.
 	local function comparisonStats(output)
@@ -75,23 +90,30 @@ local function run()
 		app:SetMode("BUILD", false, "Power Report", snapshot)
 		app:OnFrame()
 		local build = app.modes.BUILD
+		-- Shutdown clears this flag. Only a complete Init sets it to false.
+		assert(app.mode == "BUILD" and build.abortSave == false, "Power Report snapshot failed to load")
 		local tab = build.calcsTab
 		local compare = tab:GetMiscCalculator()
 		local metric
 		for _, entry in ipairs(build.treeTab.powerStatList) do
-			if entry.stat == stat or (entry.combinedOffDef and stat == "OffenceDefence") then
+			if entry.stat == stat then
 				metric = entry
 				break
 			end
 		end
 		assert(metric, "Unknown Power Report metric")
 		local calculate, baseline = tab:GetPowerCalculator(metric)
-		local nodes = {}
-		for _, node in pairs(build.spec.tree.clusterNodeMap) do
-			nodes[node.id] = node
+
+		local function score(value)
+			if metric.requiresEHP and math.abs(value) == math.huge then
+				return value > 0 and "unbounded" or "-unbounded"
+			end
+			assert(value == value and math.abs(value) ~= math.huge, "non-finite Power Report score")
+			return string.format("%.17g", value)
 		end
-		for _, node in pairs(build.spec.nodes) do
-			nodes[node.id] = node
+		local spec, clusters = build.spec, { }
+		for _, node in pairs(spec.tree.clusterNodeMap) do
+			clusters[node.id] = node
 		end
 		local function restore(ids)
 			if not ids or #ids == 0 then
@@ -99,12 +121,13 @@ local function run()
 			end
 			local restored = {}
 			for _, nodeId in ipairs(ids) do
-				restored[assert(nodes[nodeId], "Power Report node missing")] = true
+				restored[assert(spec.nodes[nodeId] or clusters[nodeId], "Power Report node missing")] = true
 			end
 			return restored
 		end
 
-		return stats.encode(baseline, metric), function(job, tooltip)
+		local initial = metric.combinedOffDef and dkjson.encode(comparisonStats(baseline)) or score(baseline)
+		return initial, function(job, tooltip)
 			local override = { addNodes = restore(job.add), removeNodes = restore(job.remove) }
 			if tooltip then
 				if job.granted then
@@ -113,7 +136,8 @@ local function run()
 				-- Stat differences need the complete player and minion outputs.
 				return comparisonStats(compare(override))
 			end
-			return stats.encode(calculate(override), metric)
+			local output = calculate(override)
+			return metric.combinedOffDef and comparisonStats(output) or score(output)
 		end
 	end
 
@@ -127,7 +151,7 @@ local function run()
 			generation = request.generation
 			return baseline
 		end
-		assert(generation == request.generation)
+		assert(generation == request.generation, "Power Report generation mismatch")
 		local results = { }
 		for index, job in ipairs(request.jobs) do
 			results[index] = evaluate(job, request.tooltip)
@@ -148,7 +172,7 @@ local function run()
 			local ok, response = pcall(handle, request)
 			if not ok then
 				generation, evaluate = nil, nil
-				response = "failed"
+				response = "failed:" .. tostring(response):sub(1, 1000)
 			end
 			send(id, request.generation, request.seq, response)
 			idle = GetTime()

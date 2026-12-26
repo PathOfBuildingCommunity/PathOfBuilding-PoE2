@@ -149,7 +149,7 @@ function main:Init()
 	end
 	-- Only the desktop can launch helpers and deliver their results.
 	self.activePowerReportWorkers = 1
-	if not launch.headless and not POB_POWER_REPORT_CALCULATOR then
+	if not launch.headless and not POB_POWER_REPORT_CALCULATOR and not self.saveNewModCache then
 		self.activePowerReportWorkers, self.preloadPowerReportWorkers = LoadModule("Modules/PowerReportWorkerCount")
 	end
 	if self.activePowerReportWorkers > 1 then

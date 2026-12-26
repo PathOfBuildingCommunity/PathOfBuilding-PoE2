@@ -197,7 +197,6 @@ Effective DPS: Curses and enemy properties (such as resistances and status condi
 	self.controls.breakdown = new("CalcBreakdownControl"):CalcBreakdownControl(self)
 
 	self.controls.scrollBar = new("ScrollBarControl"):ScrollBarControl({ "TOPRIGHT", self, "TOPRIGHT" }, { 0, 0, 18, 0 }, 50, "VERTICAL", true)
-	self.powerBuilderInitialized = nil
 	self.nodePowerMaxDepth = 5
 	return self
 end
@@ -534,11 +533,9 @@ function CalcsTabClass:BuildOutput(validateWeaponSets)
 	self.miscCalculator = { miscCalcFunc, miscCalcBase }
 end
 
-local reportStats = LoadModule("Modules/PowerReportStats")
-
 function CalcsTabClass:CanUsePowerReportWorkers(metric)
-	return main.powerReportPool and metric and not metric.ignoreForNodes and self.miscCalculator and
-		(metric.stat ~= nil or metric.combinedOffDef)
+	-- Before the first dropdown selection, nil means the default Offence/Defence heat map.
+	return main.powerReportPool and self.miscCalculator and (not metric or metric.combinedOffDef or (metric.stat ~= nil and not metric.ignoreForNodes))
 end
 
 -- Estimate the remaining work from real jobs. Count calculator time only,
@@ -571,7 +568,7 @@ local function waitForPowerWorkers(pool)
 	return true
 end
 
-local function startPowerWorker(self, metric, helpers, optimizer)
+local function startPowerWorker(self, metric, helpers, baseline, optimizer)
 	local start = GetTime()
 	local snapshot = self.build:SaveDB("power report", function()
 		if GetTime() - start >= 4 then
@@ -582,9 +579,7 @@ local function startPowerWorker(self, metric, helpers, optimizer)
 	-- Saving may have yielded while a report took over the helpers.
 	if optimizer and (self.powerReportWorker or self.preparingPowerReport) then return end
 	if snapshot then
-		local _, base = self:GetMiscCalculator()
-		local baseline = reportStats.encode(base, metric)
-		return main.powerReportPool.Start(helpers, snapshot, metric.stat or "OffenceDefence", baseline, optimizer and metric)
+		return main.powerReportPool.Start(helpers, snapshot, metric.stat, baseline, optimizer)
 	end
 end
 
@@ -595,7 +590,7 @@ local function createPowerBuilder(self, builder)
 	end
 	local helpers = main.activePowerReportWorkers - 1
 	local pool = main.powerReportPool
-	local function prepareWorker(jobs, calculate)
+	local function prepareWorker(jobs, calculate, baseline)
 		local completed, remaining = samplePowerJobs(jobs, calculate)
 		-- Small reports can finish before the helpers load the build. Starting
 		-- fresh Lua states also costs more than reusing an existing pool.
@@ -609,10 +604,11 @@ local function createPowerBuilder(self, builder)
 			coroutine.yield("warm")
 		end
 		self.optimizerWorker = nil
-		self.powerReportWorker = startPowerWorker(self, metric, helpers)
+		local reason
+		self.powerReportWorker, reason = startPowerWorker(self, metric, helpers, baseline)
 		self.preparingPowerReport = nil
 		if helpers >= 3 and not self.powerReportWorker then
-			error("Could not start Power Report workers.", 0)
+			error("Could not start Power Report workers.\n" .. (reason or "The build snapshot could not be created."), 0)
 		end
 		return completed
 	end
@@ -651,7 +647,7 @@ end
 function CalcsTabClass:UpdatePowerReportHover(node, tracePath)
 	local report = self.powerReportWorker
 	local active = self.powerBuilder or (self.pathPowerWanted and self.pathPowerQueue)
-	if not node or not active or not (report or self.preparingPowerReport) then
+	if not node or not active or (report and report.exhausted) or not (report or self.preparingPowerReport) then
 		self.powerReportHover = nil
 		if report then
 			report.hover = nil
@@ -667,7 +663,7 @@ function CalcsTabClass:UpdatePowerReportHover(node, tracePath)
 			report.hover = nil
 		end
 	end
-	if report and not hover.jobs and GetTime() - hover.since >= 100 then
+	if report and not hover.jobs and GetTime() - hover.since >= 50 then
 		hover.jobs = { self:GetNodeComparisonOverrides(node, path) }
 		hover.tried = { }
 		report.hover = hover
@@ -711,24 +707,22 @@ function CalcsTabClass:BuildPower()
 		-- can still compete after its cost, connectivity and score are checked again.
 		self.best = self.best and { previous = self.best.nodes or self.best.previous, excluded = self.best.excluded, required = self.best.required }
 		self.powerMax = nil
-		self.powerBuilderInitialized = nil
 		self.pathPowerQueue = nil
-		self.powerBuilder = createPowerBuilder(self, self.PowerBuilder)
-		self.powerBuilderProgress = nil
 		self.buildingPathPower = false
+		self.powerBuilder = createPowerBuilder(self, self.PowerBuilder)
 	elseif not self.powerBuilder and self.pathPowerQueue and self.pathPowerWanted then
-		self.powerBuilder = createPowerBuilder(self, self.PathPowerBuilder)
-		self.powerBuilderProgress = nil
 		self.buildingPathPower = true
+		self.powerBuilder = createPowerBuilder(self, self.PathPowerBuilder)
 	end
 	if self.powerBuilder then
+		-- The previous resume may have waited several frames for a worker.
+		self.powerBuilderFrameStart = GetTime()
 		local res, errMsg = coroutine.resume(self.powerBuilder, self)
 		if not res then
 			-- A failed coroutine is also dead. Never publish a partial report or
 			-- restart a failing path queue on every frame.
 			self:CancelPowerReportWorker()
 			self.pathPowerQueue = nil
-			self.powerBuilderInitialized = nil
 			self.build.treeTab:FailPowerReport(errMsg)
 			return
 		end
@@ -785,18 +779,57 @@ local function powerCacheKey(env, node)
 	return key
 end
 
--- Both the desktop and the helper calculate the same metric. Tooltip comparisons
--- always use the unrestricted misc calculator instead.
+local function block(output)
+	return (output.EffectiveAverageBlockChance or 0) * (output.BlockEffect or 100) / 100
+end
+
+local function resist(output, element)
+	if element == "Chaos" and output.ChaosInoculation then return 100 end
+	return output[element.."ResistWhenHit"] or output[element.."Resist"] or 0
+end
+
+local function recoup(output)
+	local life = not output.ChaosInoculation and not output.CannotGainLife and output.LifeRecoupPerSecond or 0
+	local es = (output.EnergyShieldRecoveryCap or output.EnergyShield) > 0 and not output.CannotGainEnergyShield and output.EnergyShieldRecoupPerSecond or 0
+	return (life + es + (output.DefensiveManaRecoup or 0)) / 100
+end
+
+-- Keep only the inputs to CalculateCombinedOffDefStat. The same fields
+-- also verify that each helper loaded the desktop's baseline.
+local function combinedPowerStats(output)
+	if output.recoupScore then return output end
+	return {
+		recoupScore = recoup(output),
+		blockScore = block(output),
+		FireResist = resist(output, "Fire"),
+		ColdResist = resist(output, "Cold"),
+		LightningResist = resist(output, "Lightning"),
+		ChaosResist = resist(output, "Chaos"),
+		CombinedDPS = output.CombinedDPS + (output.Minion and output.Minion.CombinedDPS or 0),
+		Life = output.Life,
+		LifeUnreserved = output.LifeUnreserved,
+		Armour = output.Armour,
+		EnergyShield = output.EnergyShieldRecoveryCap or output.EnergyShield,
+		Evasion = output.Evasion,
+		LifeRegenRecovery = output.LifeRegenRecovery,
+		EnergyShieldRegenRecovery = output.EnergyShieldRegenRecovery,
+	}
+end
+
+-- Resolve player, minion and transformed stats once, in the state that ran the calculation.
 function CalcsTabClass:GetPowerCalculator(metric)
 	local calculate, base = self:GetMiscCalculator()
 	local full = metric and metric.stat == "FullDPS"
-	if full and base.FullDPS then
-		local options = { fullDPSOnly = true, prepareTriggerHits = true }
-		-- Don't retain the actor attached to extraJewelFuncs in a queued override.
-		return function(override) return calculate(copyTable(override, true), true, options) end, base
-	end
 	local skipEHP = not (metric and metric.requiresEHP)
-	return function(override) return calculate(override, full, nil, skipEHP) end, base
+	if not metric or metric.combinedOffDef then
+		return function(override) return combinedPowerStats(calculate(override, full, nil, skipEHP)) end, combinedPowerStats(base)
+	end
+	local options = full and base.FullDPS and { fullDPSOnly = true, prepareTriggerHits = true, reusePassives = true } or nil
+	local get = data.powerStatList.GetFromOutput
+	return function(override)
+		-- A Full DPS override can retain the actor via extraJewelFuncs.
+		return get(calculate(options and copyTable(override, true) or override, full, options, skipEHP), metric)
+	end, get(base, metric)
 end
 
 -- Preserve traversal order for the heat map and use the first node for each
@@ -832,8 +865,16 @@ local function planPowerReportNodes(self, distanceList)
 	return jobs, entries
 end
 
-local function powerEvaluator(self, jobs, calculate, prepareWorker)
-	local completed = prepareWorker and prepareWorker(jobs, calculate) or 0
+local function yieldForPowerBudget(self)
+	if coroutine.running() and GetTime() - self.powerBuilderFrameStart > powerBuilderFrameBudget then
+		coroutine.yield()
+		self.powerBuilderFrameStart = GetTime()
+	end
+end
+
+local function powerEvaluator(self, jobs, calculate, prepareWorker, baseline)
+	local completed = prepareWorker and prepareWorker(jobs, calculate, baseline) or 0
+	self.powerBuilderFrameStart = GetTime()
 	local getCompleted
 	if self.powerReportWorker then
 		calculate, getCompleted = self.powerReportWorker:Evaluator(jobs, calculate, completed)
@@ -862,25 +903,25 @@ function CalcsTabClass:PassiveBatch(metric)
 	if not coroutine.running() or not self:CanUsePowerReportWorkers(metric)
 		or self.powerReportWorker or self.preparingPowerReport then return end
 	local worker = self.optimizerWorker
-	local stat = metric.stat or "OffenceDefence"
+	local stat = metric.stat
+	local calculate, original = self:GetPowerCalculator(metric)
 	if not worker or not worker:IsCurrent() or worker.stat ~= stat then
 		local pool, helpers = main.powerReportPool, main.activePowerReportWorkers - 1
 		if not waitForPowerWorkers(pool) or self.powerReportWorker or self.preparingPowerReport then return end
 		if pool.Ready() < helpers then
 			coroutine.yield(function() pool.Warm(helpers) end)
 		end
-		worker = startPowerWorker(self, metric, helpers, true)
+		worker = startPowerWorker(self, metric, helpers, original, true)
 		self.optimizerWorker = worker
 		if not worker then return end
 	end
-	local calculate, original = self:GetPowerCalculator(metric)
 	return function(jobs, progress, base)
 		local results, start = { }, GetTime()
 		local evaluate = worker:Evaluator(jobs, calculate)
 		for i, job in ipairs(jobs) do
 			local output = evaluate(job.override)
 			if metric.stat then
-				results[i] = { self:CalculatePowerStat(metric, output, base or original), 0 }
+				results[i] = { output - (base or original), 0 }
 			else
 				results[i] = { self:CalculateCombinedOffDefStat(output, base or original) }
 			end
@@ -1002,7 +1043,7 @@ function CalcsTabClass:BuildBestPassives(best)
 	local budget = self:GetBestPointBudget()
 	local function score(output, base)
 		if self.powerStat and self.powerStat.stat then
-			return self:CalculatePowerStat(self.powerStat, output, base), 0
+			return output - base, 0
 		end
 		return self:CalculateCombinedOffDefStat(output, base)
 	end
@@ -1121,9 +1162,8 @@ function CalcsTabClass:PowerBuilder(prepareWorker)
 	distanceMap = nil
 	table.sort(distanceList, function(a, b) return a[1] < b[1] end)
 	local jobs, entries = planPowerReportNodes(self, distanceList)
-	local evaluate = powerEvaluator(self, jobs, calcFunc, prepareWorker)
+	local evaluate = powerEvaluator(self, jobs, calcFunc, prepareWorker, calcBase)
 	local perPointJobs = { }
-	local start = GetTime()
 	local function updateMaximum(node)
 		if not node.path or node.ascendancyName then return end
 		local power = node.power
@@ -1140,7 +1180,7 @@ function CalcsTabClass:PowerBuilder(prepareWorker)
 		local output = evaluate(job)
 		job.output = output
 		if self.powerStat and self.powerStat.stat and not self.powerStat.ignoreForNodes then
-			power.singleStat = self:CalculatePowerStat(self.powerStat, output, calcBase)
+			power.singleStat = output - calcBase
 			-- Cluster notables have a standalone score but no tree path.
 			if distance and node.alloc then
 				if node.depends and self.build.treeTab:IsPowerReportNode(node) then
@@ -1173,10 +1213,7 @@ function CalcsTabClass:PowerBuilder(prepareWorker)
 				updateMaximum(node)
 			end
 		end
-		if coroutine.running() and GetTime() - start > powerBuilderFrameBudget then
-			coroutine.yield()
-			start = GetTime()
-		end
+		yieldForPowerBudget(self)
 	end
 
 	-- Identical passives can have different routes. Score each route separately,
@@ -1184,13 +1221,13 @@ function CalcsTabClass:PowerBuilder(prepareWorker)
 	if perPointJobs[1] then
 		self.buildingPathPower = true
 		self.powerBuilderProgress = nil
-		local evaluatePath = powerEvaluator(self, perPointJobs, calcFunc, not self.powerReportWorker and prepareWorker or nil)
+		local evaluatePath = powerEvaluator(self, perPointJobs, calcFunc, not self.powerReportWorker and prepareWorker or nil, calcBase)
 		for _, job in ipairs(perPointJobs) do
 			local node = job.node
 			local power, cost = node.power, #node.path
 			local output = evaluatePath(job)
 			if power.heatMapStat then
-				power.pathPower = self:CalculatePowerStat(self.powerStat, output, calcBase)
+				power.pathPower = output - calcBase
 				power.heatMapStat = power.pathPower / cost
 			else
 				local offence, defence = self:CalculateCombinedOffDefStat(output, calcBase)
@@ -1198,14 +1235,10 @@ function CalcsTabClass:PowerBuilder(prepareWorker)
 				power.heatMapDefence = power.defence > 0 and defence / cost or 0
 			end
 			updateMaximum(node)
-			if coroutine.running() and GetTime() - start > powerBuilderFrameBudget then
-				coroutine.yield()
-				start = GetTime()
-			end
+			yieldForPowerBudget(self)
 		end
 	end
 	self.powerMax = newPowerMax
-	self.powerBuilderInitialized = true
 	if pathQueue[1] then
 		self.pathPowerQueue = { list = pathQueue, calcFunc = calcFunc, calcBase = calcBase }
 	end
@@ -1214,16 +1247,12 @@ end
 -- Calculate the power of allocating (or removing) the whole path to each node queued by PowerBuilder
 function CalcsTabClass:PathPowerBuilder(prepareWorker)
 	local queue = self.pathPowerQueue
-	local evaluate = powerEvaluator(self, queue.list, queue.calcFunc, prepareWorker)
-	local start = GetTime()
+	local evaluate = powerEvaluator(self, queue.list, queue.calcFunc, prepareWorker, queue.calcBase)
 	for _, entry in ipairs(queue.list) do
 		local power = entry.node.power
-		power.pathPower = self:CalculatePowerStat(self.powerStat, evaluate(entry), queue.calcBase)
+		power.pathPower = evaluate(entry) - queue.calcBase
 		power.pathPowerPending = nil
-		if coroutine.running() and GetTime() - start > powerBuilderFrameBudget then
-			coroutine.yield()
-			start = GetTime()
-		end
+		yieldForPowerBudget(self)
 	end
 	self.pathPowerQueue = nil
 end
@@ -1242,21 +1271,6 @@ local function prevention(after, before)
 	return (after - before) / (100 - before)
 end
 
-local function block(output)
-	return (output.EffectiveAverageBlockChance or 0) * (output.BlockEffect or 100) / 100
-end
-
-local function resist(output, element)
-	if element == "Chaos" and output.ChaosInoculation then return 100 end
-	return output[element.."ResistWhenHit"] or output[element.."Resist"] or 0
-end
-
-local function recoup(output)
-	local life = not output.ChaosInoculation and not output.CannotGainLife and output.LifeRecoupPerSecond or 0
-	local es = (output.EnergyShieldRecoveryCap or output.EnergyShield) > 0 and not output.CannotGainEnergyShield and output.EnergyShieldRecoupPerSecond or 0
-	return (life + es + (output.DefensiveManaRecoup or 0)) / 100
-end
-
 local function existing(after, before, scale)
 	return (after - before) / m_max(scale, before) * math.min(1, before / scale)
 end
@@ -1265,26 +1279,28 @@ end
 -- value only breaks defensive ties, leaving PoB's original weights intact.
 local elements = { "Fire", "Cold", "Lightning" }
 function CalcsTabClass:CalculateCombinedOffDefStat(original, modified)
+	-- Tooltip and allocation previews pass full calculator outputs.
+	original, modified = combinedPowerStats(original), combinedPowerStats(modified)
 	local defence = (original.LifeUnreserved - modified.LifeUnreserved) / m_max(3000, modified.Life) +
 					(original.Armour - modified.Armour) / m_max(10000, modified.Armour) +
-					((original.EnergyShieldRecoveryCap or original.EnergyShield) - (modified.EnergyShieldRecoveryCap or modified.EnergyShield)) / m_max(3000, (modified.EnergyShieldRecoveryCap or modified.EnergyShield)) +
+					(original.EnergyShield - modified.EnergyShield) / m_max(3000, modified.EnergyShield) +
 					(original.Evasion - modified.Evasion) / m_max(10000, modified.Evasion) +
 					(original.LifeRegenRecovery - modified.LifeRegenRecovery) / 500 +
 					(original.EnergyShieldRegenRecovery - modified.EnergyShieldRegenRecovery) / 1000
-	local res = 0.2 * prevention(resist(original, "Chaos"), resist(modified, "Chaos"))
+	local res = 0.2 * prevention(original.ChaosResist, modified.ChaosResist)
 	for _, element in ipairs(elements) do
-		res = res + 0.4 / 3 * prevention(resist(original, element), resist(modified, element))
+		res = res + 0.4 / 3 * prevention(original[element.."Resist"], modified[element.."Resist"])
 	end
-	local blocked = prevention(block(original), block(modified))
-	local recovered = recoup(original) - recoup(modified)
+	local blocked = prevention(original.blockScore, modified.blockScore)
+	local recovered = original.recoupScore - modified.recoupScore
 	defence = defence + res + blocked + recovered
 	local reinforcement = existing(original.Armour, modified.Armour, 10000)
 		+ existing(original.Evasion, modified.Evasion, 10000)
-		+ existing(original.EnergyShieldRecoveryCap or original.EnergyShield, modified.EnergyShieldRecoveryCap or modified.EnergyShield, 3000)
+		+ existing(original.EnergyShield, modified.EnergyShield, 3000)
 		+ existing(original.LifeUnreserved, modified.LifeUnreserved, 3000)
-		+ (block(modified) > 0 and blocked or 0) + (recoup(modified) > 0 and recovered or 0)
-	local modifiedDps = modified.CombinedDPS + (modified.Minion and modified.Minion.CombinedDPS or 0)
-	local dpsIncr = original.CombinedDPS + (original.Minion and original.Minion.CombinedDPS or 0) - modifiedDps
+		+ (modified.blockScore > 0 and blocked or 0) + (modified.recoupScore > 0 and recovered or 0)
+	local modifiedDps = modified.CombinedDPS
+	local dpsIncr = original.CombinedDPS - modifiedDps
 	return dpsIncr / (modifiedDps ~= 0 and modifiedDps or 1), defence, reinforcement
 end
 

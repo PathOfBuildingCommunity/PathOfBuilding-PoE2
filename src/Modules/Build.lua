@@ -2802,7 +2802,7 @@ function buildMode:SaveDB(fileName, yieldForReport)
 
 	-- Call on all savers to save their data in their respective sections
 	for elem, saver in pairsSortByKey(self.savers) do
-		-- Serializing notes and the tree view marks their edits as saved.
+		-- Saving notes hides colour codes, and saving the tree view marks the search as saved.
 		if not yieldForReport or (elem ~= "Notes" and elem ~= "TreeView") then
 			local node = { elem = elem }
 			saver:Save(node, elem == "Items" and yieldForReport or nil)

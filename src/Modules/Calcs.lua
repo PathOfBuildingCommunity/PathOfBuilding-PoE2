@@ -19,6 +19,7 @@ require("Modules.CalcActiveSkill")
 require("Modules.CalcDefence")
 require("Modules.CalcOffence")
 require("Modules.CalcTriggers")
+require("Modules.CalcPassiveReuse")
 
 -- Get the average value of a table -- note this is unused
 function math.average(t)
@@ -83,6 +84,7 @@ end
 ---@field weaponSet integer?
 ---@field mainSocketGroup integer?
 ---@field skipWeaponSetContexts boolean?
+---@field onUnallocatedLookup fun(nodes: table, nodeId: integer)? Called when setup looks up a passive that isn't allocated
 
 -- Get calculator for other changes (adding/removing nodes, items, gems, etc)
 ---@param build Build
@@ -103,18 +105,29 @@ function calcs.getMiscCalculator(build)
 		env.player.output.FullDotDPS = fullDPS.TotalDotDPS
 	end
 	local fastEnv
+	local passiveRecording
 	return function(override, useFullDPS, fastCalcOptions, skipEHP)
 		if fastCalcOptions then
 			if fastCalcOptions.fullDPSOnly and usedFullDPS and useFullDPS then
 				-- The caller only reads the FullDPS roll-up (e.g. sorting gems by Full DPS), and
 				-- calcFullDPS builds its own environments, so the main-skill pass can be skipped entirely.
-				-- The base-pass cache store lets skills with unchanged inputs reuse their captured results.
-				-- It only tracks skill inputs, so it is only valid for in-place gem changes without an override
-				local fullDPSCache = not override and { store = fullDPSStore } or nil
-				local fullDPS = calcs.calcFullDPS(build, "CALCULATOR", override, {
+				-- The ordinary skill cache only tracks in-place gem changes. For passive previews,
+				-- reuse the entire result if possible, otherwise only reuse inert skills.
+				local fullDPS
+				local specEnv = {
 					cachedPlayerDB = cachedPlayerDB, cachedEnemyDB = cachedEnemyDB, cachedMinionDB = cachedMinionDB,
-					fullDPSCache = fullDPSCache, prepareTriggerHits = fastCalcOptions.prepareTriggerHits,
-				})
+					fullDPSCache = not override and { store = fullDPSStore } or nil,
+					prepareTriggerHits = fastCalcOptions.prepareTriggerHits,
+				}
+				if fastCalcOptions.reusePassives and override and (override.addNodes or override.removeNodes) then
+					if passiveRecording == nil then
+						-- A failed recording disables reuse for the lifetime of this calculator.
+						passiveRecording = calcs.recordPassiveReuse(build, specEnv) or false
+					end
+					fullDPS = passiveRecording and calcs.getPassiveReuse(passiveRecording, override)
+					specEnv.fullDPSCache = { store = fullDPSStore, inertOnly = true }
+				end
+				fullDPS = fullDPS or calcs.calcFullDPS(build, "CALCULATOR", override, specEnv)
 				return { SkillDPS = fullDPS.skills, FullDPS = fullDPS.combinedDPS, FullDotDPS = fullDPS.TotalDotDPS }
 			end
 			-- Accelerated pass for hot loops (e.g. gem dropdown DPS sorting): reuse the cached
@@ -282,6 +295,28 @@ local function getSocketGroupOverride(build, override, socketGroup)
 	return skillOverride
 end
 
+-- Returns whether a captured pass contributed nothing to Full DPS from a skill that cannot deal
+-- damage itself (e.g. meta gems and mirage spawners), so no passive or item change can alter it
+local function isInertPass(activeSkill, pass)
+	local skillFlags = activeSkill.activeEffect.statSet.skillFlags
+	if skillFlags.hit or skillFlags.dot or activeSkill.minion or activeSkill.mirage then
+		return false
+	end
+	for _, actor in ipairs(pass.actors) do
+		for _, field in ipairs(harvestFields) do
+			local value = actor.out[field]
+			if field == "CullMultiplier" then
+				if value and value > 1 then
+					return false
+				end
+			elseif value and value ~= 0 then
+				return false
+			end
+		end
+	end
+	return true
+end
+
 local function findActiveSkillInEnv(env, sourceSkill)
 	for _, candidate in ipairs(env.player.activeSkillList) do
 		if candidate.socketGroup == sourceSkill.socketGroup and candidate.activeEffect.srcInstance == sourceSkill.activeEffect.srcInstance
@@ -322,11 +357,12 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 	local fullDPSCache = specEnv and specEnv.fullDPSCache
 	local cacheStore = fullDPSCache and fullDPSCache.store
 	local surfaceSame = false
-	if cacheStore then
+	if cacheStore and not fullDPSCache.inertOnly then
 		local curSurface = captureCouplingSurface(fullEnv)
 		if fullDPSCache.capture then
 			cacheStore.snapshots = { }
 			cacheStore.refs = { }
+			cacheStore.inert = { }
 			cacheStore.surface = curSurface
 		else
 			surfaceSame = cacheStore.surface ~= nil and surfacesEqual(cacheStore.surface, curSurface)
@@ -370,10 +406,12 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 			end
 			activeSkill = findActiveSkillInEnv(skillEnv, sourceSkill) or activeSkill
 			local livingLightning = calcs.isLivingLightningSkill(activeSkill)
-			local uuid = cacheStore and cacheSkillUUID(activeSkill, skillEnv)
+			local uuid = cacheStore and cacheSkillUUID(activeSkill, skillEnv) .. "|" .. activeSkill.activeEffect.grantedEffect.id
 			local canCacheSkill = not crossSetSkill and not livingLightning and not (activeSkill.triggeredBy or activeSkill.skillData.triggered or calcs.hasTriggerConfig(activeSkill))
 			local cachedPasses = sourcePasses and sourcePasses[activeSkill]
-			if canCacheSkill and surfaceSame and activeSkill.baseSkillModList then
+			if not cachedPasses and canCacheSkill and cacheStore and fullDPSCache.inertOnly then
+				cachedPasses = cacheStore.inert[uuid] and cacheStore.snapshots[uuid]
+			elseif canCacheSkill and surfaceSame and activeSkill.baseSkillModList then
 				local ref = cacheStore.refs[uuid]
 				if ref and cacheStore.snapshots[uuid] and modListsEqual(ref, activeSkill.baseSkillModList) then
 					cachedPasses = cacheStore.snapshots[uuid]
@@ -430,6 +468,7 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 				if cacheStore and fullDPSCache.capture and ownRef then
 					cacheStore.snapshots[uuid] = { pass }
 					cacheStore.refs[uuid] = ownRef
+					cacheStore.inert[uuid] = isInertPass(activeSkill, pass)
 				end
 
 				local nextSkill

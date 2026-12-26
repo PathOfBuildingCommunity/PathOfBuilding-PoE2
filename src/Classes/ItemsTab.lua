@@ -1476,6 +1476,13 @@ function ItemsTabClass:Save(xml, yieldForReport)
 			-- Reparse a private copy so the report keeps the same ModRange
 			-- records as a save without replacing the live item's modifier lists.
 			item = copyTableSafe(item, true, true)
+			-- BuildRaw updates rune display values and ParseRaw reuses armour data.
+			if item.runeModLines[1] then
+				item.runeModLines = copyTableSafe(item.runeModLines)
+			end
+			if item.armourData then
+				item.armourData = copyTable(item.armourData, true)
+			end
 		end
 		item:BuildAndParseRaw()
 		t_insert(child, item.raw)
