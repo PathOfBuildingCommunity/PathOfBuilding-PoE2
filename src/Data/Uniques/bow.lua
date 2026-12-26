@@ -128,8 +128,7 @@ Grants Skill: Level (1-20) Blazing Vortex
 Targets can be affected by +1 of your Poisons at the same time
 {tags:elemental_damage,damage,elemental,fire,attack}Adds (152-195) to (449-517) Fire Damage
 {tags:attack,speed}(13-18)% increased Attack Speed
-{tags:elemental,fire,ailment}Ignites inflicted with this Weapon Spread to other
-{tags:elemental,fire,ailment}Enemies that stay within 2 metres for 0.5 seconds
+{tags:elemental,fire,ailment}Ignites inflicted with this Weapon Spread to other Enemies that stay within 2 metres for 0.5 seconds
 Modifiers which make Ignite deal damage faster also affect how quickly it Spreads
 {tags:elemental_damage,damage,elemental,fire,ailment}Ignites you inflict deal Damage (50-100)% faster
 {tags:elemental_damage,damage,elemental,fire}Avatar of Fire

@@ -203,8 +203,7 @@ Implicits: 1
 {version:1,2}{tags:elemental_resistance,fire_resistance,elemental,fire,resistance}+(15-25)% to Fire Resistance
 {version:3}{tags:elemental_resistance,fire_resistance,elemental,fire,resistance}+(25-35)% to Fire Resistance
 30% increased Light Radius
-{version:3}Increases and Reductions to Light Radius also
-{version:3}apply to Ignite Magnitude
+{version:3}Increases and Reductions to Light Radius also apply to Ignite Magnitude
 {version:1}Enemies in your Presence are Ignited as though dealt 100 Base Fire Damage
 {version:2}Enemies in your Presence are Ignited as though dealt 200 Base Fire Damage
 ]],[[
