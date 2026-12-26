@@ -1088,6 +1088,43 @@ Has +1 to maximum Runic Ward per 2 player levels
 		runCallback("OnFrame")
 		assert.are.equals(76, build.calcsTab.mainOutput.SpiritReserved)
 	end)
+
+	it("grants Onslaught while The Fall of the Axe is active", function()
+		local itemsTab = build.itemsTab
+		itemsTab:AddItem(new("Item"):Item("Rarity: Normal\nRawhide Belt\nImplicits: 1\nHas 1 Charm Slot"))
+		local charmRaw
+		for _, rawUnique in ipairs(data.uniques.flask) do
+			if rawUnique:match("^The Fall of the Axe\n") then
+				charmRaw = rawUnique
+				break
+			end
+		end
+		itemsTab:AddItem(new("Item"):Item(charmRaw))
+		build.configTab.input.customMods = "20% increased Damage while you have Onslaught"
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+
+		local baseSpeed = build.calcsTab.mainOutput.Speed
+		local baseMove = build.calcsTab.mainOutput.MovementSpeedMod
+		assert.are.equals(1, baseMove)
+		assert.is_false(build.calcsTab.mainEnv.player.modDB:Flag(nil, "Onslaught") == true)
+		assert.are.equals(0, build.calcsTab.mainEnv.player.modDB:Sum("INC", nil, "Damage"))
+
+		itemsTab.slots["Charm 1"].controls.activate.changeFunc(true)
+		runCallback("OnFrame")
+
+		assert.is_true(build.calcsTab.mainEnv.player.modDB:Flag(nil, "Onslaught") == true)
+		assert.are.near(baseSpeed * 1.2, build.calcsTab.mainOutput.Speed, 0.0001)
+		assert.are.near(1.1, build.calcsTab.mainOutput.MovementSpeedMod, 0.0001)
+		assert.are.equals(20, build.calcsTab.mainEnv.player.modDB:Sum("INC", nil, "Damage"))
+
+		itemsTab.slots["Charm 1"].controls.activate.changeFunc(false)
+		runCallback("OnFrame")
+		assert.is_false(build.calcsTab.mainEnv.player.modDB:Flag(nil, "Onslaught") == true)
+		assert.are.near(baseSpeed, build.calcsTab.mainOutput.Speed, 0.0001)
+		assert.are.equals(1, build.calcsTab.mainOutput.MovementSpeedMod)
+	end)
 	describe("TestAbyssalWasting", function()
 		local implicit = "Inflict Abyssal Wasting on Hit\n"
 		local explicits = [[
