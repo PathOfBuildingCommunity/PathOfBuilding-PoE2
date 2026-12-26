@@ -2544,6 +2544,40 @@ describe("TestSkills", function()
 		assert.are.equals(22, activeEffect.level)
 	end)
 
+	it("deals only Fire damage for item-granted Elemental Discharge on Consume Ignite", function()
+		local wand = new("Item"):Item("Rarity: Rare\nTest Wand\nVolatile Wand\nImplicits: 1\nGrants Skill: Level 20 Elemental Discharge")
+		build.itemsTab:AddItem(wand, true)
+		build.itemsTab.slots["Weapon 1"]:SetSelItemId(wand.id)
+		recalculate()
+
+		local grantedGroup = findGrantedGroup("sourceItem", wand)
+		assert.is_not_nil(grantedGroup)
+		for index, group in ipairs(build.skillsTab.socketGroupList) do
+			if group == grantedGroup then
+				build.mainSocketGroup = index
+				break
+			end
+		end
+		recalculate()
+
+		local output = build.calcsTab.mainOutput
+		assert.is_true(output.FireHitAverage > 0)
+		assert.are.equals(0, output.ColdHitAverage)
+		assert.are.equals(0, output.LightningHitAverage)
+		assert.are.equals(0, output.PhysicalHitAverage)
+		assert.are.equals(0, output.ChaosHitAverage)
+
+		-- Added non-Fire spell damage stays zeroed while added Fire spell damage applies
+		local baseFire = output.FireHitAverage
+		build.configTab.input.customMods = "Adds 100 to 200 Cold Damage to Spells\nAdds 100 to 200 Lightning Damage to Spells\nAdds 100 to 200 Fire Damage to Spells"
+		build.configTab:BuildModList()
+		recalculate()
+		output = build.calcsTab.mainOutput
+		assert.is_true(output.FireHitAverage > baseFire)
+		assert.are.equals(0, output.ColdHitAverage)
+		assert.are.equals(0, output.LightningHitAverage)
+	end)
+
 	it("does not cache untouched generated skill groups", function()
 		local item = new("Item"):Item("New Item\nRazor Quarterstaff\nGrants Skill: Level 1 Fireball")
 		build.itemsTab:AddItem(item, true)
