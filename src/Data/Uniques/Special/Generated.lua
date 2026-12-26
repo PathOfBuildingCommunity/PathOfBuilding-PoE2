@@ -94,7 +94,7 @@ do
 	local gems = { }
 	for _, gemData in pairs(data.gems) do
 		if not gemData.tags.support and not isValueInArray(excludedGems, gemData.name) and not gemData.grantedEffect.hidden and not gemData.grantedEffect.fromItem and not gemData.grantedEffect.fromTree then
-			gemData.name = gemData.name:gsub("Spectre: {0}", "Summon Spectre"):gsub("Companion: {0}", "Tamed Companion")
+			gemData.name = gemData.name:gsub("Spectre: {0}", "Summon Spectre"):gsub("Companion: {0}", "Tamed Companion"):gsub("Soul Crystal: {0}", "Soul Crystal")
 			table.insert(gems, gemData.name)
 		end
 	end

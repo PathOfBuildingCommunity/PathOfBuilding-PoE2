@@ -111,6 +111,26 @@ describe("TestItemParse", function()
 		assert.are.same({ "CorpsewadeCorpseCloudPlayer" }, grantedSkillIds(unique("boots", "Corpsewade")))
 	end)
 
+	it("generates and parses Prism of Belief for Soul Crystal without a placeholder", function()
+		local prismRaw
+		for _, rawUnique in ipairs(data.uniques.generated) do
+			if rawUnique:match("^Prism of Belief\n") then
+				prismRaw = rawUnique
+				break
+			end
+		end
+		assert.is_not_nil(prismRaw)
+		assert.is_nil(prismRaw:find("Soul Crystal: {0}", 1, true))
+		assert.is_not_nil(prismRaw:find("Variant: Soul Crystal\n", 1, true))
+
+		local mods, extra = modLib.parseMod("+3 to Level of all Soul Crystal Skills")
+		assert.is_nil(extra)
+		assert.are.equals(1, #mods)
+		assert.are.equals("GemProperty", mods[1].name)
+		assert.are.equals("soul crystal", mods[1].value.keyword)
+		assert.are.equals(3, mods[1].value.value)
+	end)
+
 	--it("Defence", function()
 	--	local item = new("Item"):Item(raw("Armour: 25"))
 	--	assert.are.equals(25, item.armourData.Armour)
