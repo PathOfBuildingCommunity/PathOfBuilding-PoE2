@@ -3203,4 +3203,34 @@ Elemental Weakness 20/0  1]])
 			end
 		end
 	end)
+
+	it("applies dual-wielding more projectiles bonus to Ethereal Knives and Whirling Blades", function()
+		local function check(skillLine, expectedSingle)
+			newBuild()
+			build.skillsTab:PasteSocketGroup(skillLine)
+			build.mainSocketGroup = 1
+			local mainHand = new("Item"):Item("Rarity: Normal\nGlass Shank")
+			build.itemsTab:AddItem(mainHand, true)
+			build.itemsTab.slots["Weapon 1"]:SetSelItemId(mainHand.id)
+			build.buildFlag = true
+			runCallback("OnFrame")
+			assert.are.near(expectedSingle, build.calcsTab.mainOutput.ProjectileCount, 0.0001, skillLine .. " single")
+
+			local shield = new("Item"):Item("Rarity: Normal\nSplintered Tower Shield")
+			build.itemsTab:AddItem(shield, true)
+			build.itemsTab.slots["Weapon 2"]:SetSelItemId(shield.id)
+			build.buildFlag = true
+			runCallback("OnFrame")
+			assert.are.near(expectedSingle, build.calcsTab.mainOutput.ProjectileCount, 0.0001, skillLine .. " shield")
+
+			local offHand = new("Item"):Item("Rarity: Normal\nGlass Shank")
+			build.itemsTab:AddItem(offHand, true)
+			build.itemsTab.slots["Weapon 2"]:SetSelItemId(offHand.id)
+			build.buildFlag = true
+			runCallback("OnFrame")
+			assert.are.near(expectedSingle * 1.35, build.calcsTab.mainOutput.ProjectileCount, 0.0001, skillLine .. " dual")
+		end
+		check("Ethereal Knives 20/0  1", 12)
+		check("Whirling Blades 20/0  1", 20)
+	end)
 end)
