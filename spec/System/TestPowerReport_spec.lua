@@ -72,13 +72,20 @@ describe("PowerBuilder", function()
 				return { TotalDPS = dps }
 			end, { TotalDPS = 100 } },
 		}, common.classes.CalcsTab)
-		local function runBuilder(func)
+		local function runBuilder(func, prepareWorker)
 			local builder = coroutine.create(func)
 			repeat
-				assert(coroutine.resume(builder, calcsTab))
+				assert(coroutine.resume(builder, calcsTab, prepareWorker))
 			until coroutine.status(builder) == "dead"
 		end
-		runBuilder(calcsTab.PowerBuilder)
+		local prepared = false
+		runBuilder(calcsTab.PowerBuilder, function()
+			-- The tree draws between snapshot slices, before scoring begins.
+			assert.are.equal(0, calcsTab.powerMax.singleStat)
+			prepared = true
+			coroutine.yield()
+		end)
+		assert.is_true(prepared)
 		assert.are.equal(0, pathCalls)
 		assert.is_true(visible.power.pathPowerPending)
 		runBuilder(calcsTab.PathPowerBuilder)
@@ -91,6 +98,17 @@ describe("PowerBuilder", function()
 		assert.are.equal(30, visible.power.pathPower)
 		assert.are.equal(0, allocated.power.singleStat)
 		assert.are.equal(-10, allocated.power.pathPower)
+
+		-- Helpers transport this same scalar. A flat MinionLife field would read as zero.
+		calcsTab.powerStat = { stat = "MinionLife" }
+		calcsTab.miscCalculator = { function(override)
+			local nodes = override.addNodes or override.removeNodes
+			return { Minion = { Life = nodes[connector] and 130 or 110 } }
+		end, { Minion = { Life = 100 } } }
+		runBuilder(calcsTab.PowerBuilder)
+		runBuilder(calcsTab.PathPowerBuilder)
+		assert.are.equal(10, visible.power.singleStat)
+		assert.are.equal(30, visible.power.pathPower)
 	end)
 
 	it("marks power stats that only the EHP pass sets as requiresEHP", function()
@@ -144,5 +162,34 @@ Implicits: 0
 		assert.are.equal(displayedNotes, notes.controls.edit.buf)
 		assert.are.equal(savedSearch, viewer.searchStrSaved)
 		assert.is_true(build.configTab.modFlag and build.treeTab.modFlag)
+	end)
+
+	it("refreshes the report without discarding pending character edits", function()
+		newBuild()
+		build.buildFlag = false
+		build.calcsTab.powerBuildFlag = false
+		build.treeTab:SetPowerCalc({ stat = "TotalDPS" })
+		assert.is_false(build.buildFlag)
+		assert.is_true(build.calcsTab.powerBuildFlag)
+		build.buildFlag = true
+		build.treeTab:SetPowerCalc({ stat = "TotalDPS" })
+		assert.is_true(build.buildFlag)
+	end)
+
+	it("draws the first heat map during a spec switch and stops it on the P shortcut", function()
+		newBuild()
+		build.viewMode = "TREE"
+		local tree = build.treeTab
+		local viewport = { x = 0, y = 0, width = 1920, height = 1080 }
+		table.insert(tree.specList, new("PassiveSpec"):PassiveSpec(build, build.spec.treeVersion))
+		local toggle = { type = "KeyDown", key = "p" }
+		tree:Draw(viewport, { { type = "KeyDown", key = "DOWN" }, toggle })
+		assert.are.equal(2, tree.activeSpec)
+		assert.is_true(tree.viewer.showHeatMap)
+		runCallback("OnFrame")
+		assert.is_not_nil(build.calcsTab.powerBuilder)
+		tree:Draw(viewport, { toggle })
+		assert.is_nil(build.calcsTab.powerBuilder)
+		assert.is_false(tree.powerBuilderToastActive)
 	end)
 end)

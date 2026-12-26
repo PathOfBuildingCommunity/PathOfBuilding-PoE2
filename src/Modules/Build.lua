@@ -20,7 +20,7 @@ end
 ---@class Build: ControlHost
 ---@field spec PassiveSpec added by TreeTab
 ---@field powerBuilderProgressCallback fun(progress: number, pathPower: boolean?)?
----@field powerBuilderCallback fun()?
+---@field powerBuilderCallback fun(pathsPending: boolean)?
 local buildMode = new("ControlHost"):ControlHost()
 
 local function InsertIfNew(t, val)
@@ -1117,6 +1117,12 @@ function buildMode:CanExit(mode)
 end
 
 function buildMode:Shutdown()
+	if self.treeTab then
+		self.treeTab:ClearPowerReportProgress()
+	end
+	if self.calcsTab then
+		self.calcsTab:CancelPowerReportWorker()
+	end
 	if launch.devMode and (not main.disableDevAutoSave) and self.targetVersion and not self.abortSave then
 		if self.dbFileName then
 			self:SaveDBFile()
