@@ -2562,26 +2562,29 @@ describe("TestSkills", function()
 		end
 	end)
 
-	it("keeps armour quality out of the granted Herald of Ice explosion radius", function()
-		local bow = new("Item"):Item("New Item\nCrude Bow")
-		local armour = new("Item"):Item("Rarity: UNIQUE\nThe Coming Calamity\nHeroic Armour\nQuality: 20\nImplicits: 3\nGrants Skill: Level 14 Herald of Ash\nGrants Skill: Level 14 Herald of Ice\nGrants Skill: Level 14 Herald of Thunder")
-		build.itemsTab:AddItem(bow, true)
-		build.itemsTab:AddItem(armour, true)
-		build.itemsTab.slots["Weapon 1"]:SetSelItemId(bow.id)
-		build.itemsTab.slots["Body Armour"]:SetSelItemId(armour.id)
+	it("keeps a rare Conduit Trap at two chains with 20% weapon quality", function()
+		build.characterLevel = 90
+		build.characterLevelAutoMode = false
+		build.configTab.input.customMods = "+150 to Dexterity\n+150 to Intelligence"
+		build.configTab:BuildModList()
+		local trap = new("Item"):Item("Rarity: RARE\nWoe Gear\nConduit Trap\nItem Level: 39\nQuality: 20\nImplicits: 2\nGrants Skill: Shrapnel Trap\nGrants Skill: Level 10 Conduit")
+		build.itemsTab:AddItem(trap, true)
+		build.itemsTab.slots["Weapon 1"]:SetSelItemId(trap.id)
 		recalculate()
 
-		local heraldGroup
+		local conduit
 		for _, group in ipairs(build.skillsTab.socketGroupList) do
-			if group.sourceItem == armour and group.gemList[1].nameSpec == "Herald of Ice" then
-				heraldGroup = group
+			if group.sourceItem == trap and group.gemList[1].skillId == "TrapConduitBeamPlayer" then
+				conduit = group
 				break
 			end
 		end
-		assert.is_not_nil(heraldGroup)
-		heraldGroup.gemList[1].statSetCalcs = { HeraldOfIcePlayer = 2 }
-		assert.is_truthy(selectActiveSkillById(heraldGroup, "HeraldOfIcePlayer"))
-		assert.are.equals(1.6, build.calcsTab.calcsEnv.player.output.AreaOfEffectRadiusMetres)
+		assert.is_not_nil(conduit)
+		assert.are.equal(20, trap.quality)
+		assert.is_truthy(selectActiveSkillById(conduit, conduit.gemList[1].skillId))
+		assert.are.equal(10, conduit.gemList[1].level)
+		assert.are.equal(0, conduit.gemList[1].quality)
+		assert.are.equal(2, build.calcsTab.mainOutput.ChainMax)
 	end)
 
 	it("does not cache untouched generated skill groups", function()
