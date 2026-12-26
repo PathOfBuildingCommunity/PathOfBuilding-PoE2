@@ -616,7 +616,7 @@ function CalcsTabClass:UpdatePowerReportHover(node, tracePath)
 			report.hover = nil
 		end
 	end
-	if report and not hover.jobs and GetTime() - hover.since >= 100 then
+	if report and not hover.jobs and GetTime() - hover.since >= 50 then
 		hover.jobs = { self:GetNodeComparisonOverrides(node, path) }
 		hover.tried = { }
 		report.hover = hover
