@@ -217,9 +217,20 @@ function PowerReportWorkerMessage(id, reportId, seq, payload)
 	if phase.dispatch then phase.dispatch() end
 end
 
+-- Shutdown is asynchronous. Let the old Lua states exit before allocating
+-- another pool, even when a cancelled report is restarted immediately.
+function Pool.IsStopping()
+	for _, worker in pairs(live) do
+		if worker.stopped and launch.subScripts[worker.subscript] then
+			return true
+		end
+	end
+	return false
+end
+
 function Pool.Warm(count)
 	launchError = nil
-	local slots = math.min(count, 3)
+	local slots = count
 	for _, worker in pairs(live) do
 		running(worker)
 		if live[worker.id] then
@@ -263,6 +274,16 @@ function Pool.Warm(count)
 	end
 end
 
+function Pool.Ready()
+	local count = 0
+	for _, worker in pairs(live) do
+		if worker.warm and running(worker) then
+			count = count + 1
+		end
+	end
+	return count
+end
+
 function Pool.Shutdown()
 	for _, worker in pairs(live) do
 		stop(worker)
@@ -302,10 +323,10 @@ function Pool.Start(count, snapshot, stat, baseline)
 	local reason
 	local report = setmetatable({
 		workers = { }, generation = generation, snapshot = snapshot, stat = stat, baseline = baseline,
-		started = GetTime(), backgroundOnly = count == 3,
+		started = GetTime(), backgroundOnly = count >= 3,
 	}, Report)
 	for _, worker in pairs(live) do
-		if running(worker) then
+		if #report.workers < count and running(worker) then
 			local state = { worker = worker, report = report }
 			report.workers[#report.workers + 1] = state
 			available(state)
@@ -354,10 +375,11 @@ local function sendHover(state, hover)
 	hover.tried[state] = true
 end
 
-function Report:Evaluator(jobs, calculate)
-	local phase = { scores = { }, completed = 0 }
+function Report:Evaluator(jobs, calculate, completed)
+	completed = completed or 0
+	local phase = { scores = { }, completed = completed }
 	local owners = { }
-	local ordinal, first, last = 0, 1, #jobs
+	local ordinal, first, last = completed, completed + 1, #jobs
 	local function dispatch()
 		local liveHelpers = false
 		for _, state in ipairs(self.workers) do
@@ -379,9 +401,9 @@ function Report:Evaluator(jobs, calculate)
 						size = size + 1
 					end
 				elseif self.backgroundOnly and first <= last then
-					-- In four-worker mode, give helpers the earliest unclaimed jobs so
+					-- Give helpers the earliest unclaimed jobs so
 					-- the heat map can still be populated in traversal order.
-					size = math.min(limit, math.ceil((last - first + 1) / 3))
+					size = math.min(limit, math.ceil((last - first + 1) / #self.workers))
 					start = first
 					first = first + size
 				elseif not self.backgroundOnly and last > ordinal then

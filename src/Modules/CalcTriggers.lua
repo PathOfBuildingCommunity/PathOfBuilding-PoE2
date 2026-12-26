@@ -325,8 +325,9 @@ local function isMeleeAttack(skill)
 	return skill.skillTypes[SkillType.Melee] and skill.skillTypes[SkillType.Attack]
 end
 
-local function usesMeleeHits(config)
-	return config and config.sourceCond == isMeleeAttack and not (config.onCrit or config.sourceEnergy or config.energy)
+local function usesHitInputs(config)
+	-- Ailments and other event types have separate Energy calculations.
+	return config and config.energyStat and not (config.sourceEnergy or config.energy)
 end
 
 -- Pick the skill whose hits trigger the meta gem most often.
@@ -336,7 +337,10 @@ local function hitEnergy(env, actor, metaData, energyMult, maxEnergy, config, ca
 	local source, bestEnergy, bestRate, bestTriggerRate, bestBreakdown, bestSourceMult = nil, 0, 0, 0, nil, 1
 	for _, skill in ipairs(env.player.activeSkillList) do
 		if isHitSource(env, skill, config.sourceCond, config.allowFakeHit) then
-			local hit = env.meleeHitInputs and usesMeleeHits(config) and env.meleeHitInputs[skill]
+			local hit = env.triggerHitInputs and env.triggerHitInputs[skill]
+			if hit and (not usesHitInputs(config) or hit.onCrit ~= config.onCrit) then
+				hit = nil
+			end
 			local cachedData = not hit and getSourceData(env, skill)
 			if hit or cachedData then
 				local sourceSkill = cachedData and cachedData.ActiveSkill
@@ -1202,25 +1206,24 @@ function calcs.hasTriggerConfig(skill)
 	return configTable[skill.activeEffect.grantedEffect.id] ~= nil
 end
 
--- In a passive-only Full DPS override, ordinary melee attacks can use the same
--- per-set refresh as direct skills. Keep the first consumer's recursion guard,
--- just as getSourceData does. Mixed trigger graphs use the normal lazy path.
-function calcs.prepareMeleeHits(env, refresh, capture)
+-- Reuse an ordinary hit source within one passive override. Resolve the trigger
+-- first so a spell or ranged attack can supply critical hits, but cannot supply
+-- a melee-only trigger. Keep the same recursion guard as getSourceData.
+function calcs.prepareTriggerHits(env, refresh, capture)
 	local group = env.build.skillsTab.socketGroupList[env.mainSocketGroup]
 	if not group or not group.enabled or env.limitedSkills then
 		return
 	end
-	local consumer
-	local sources = { }
+	local consumer, trigger
 	for _, skill in ipairs(env.player.activeSkillList) do
 		local socket = skill.socketGroup
 		if socket and socket.includeInFullDPS then
-			if socket.usingSkillSet ~= env.weaponSet or calcs.hasTriggerConfig(skill) then
+			if socket.usingSkillSet ~= env.weaponSet or calcs.hasTriggerConfig(skill) or calcs.isLivingLightningSkill(skill) then
 				return
 			end
 			if skill.triggeredBy and skill.skillData.energyPerCastTimeMs then
 				local config = metaGemConfigs[skill.triggeredBy.grantedEffect.id]
-				if not usesMeleeHits(config) then
+				if not usesHitInputs(config) or (trigger and trigger ~= config) then
 					return
 				end
 				local _, enabled = calcs.getActiveSkillCount(skill)
@@ -1232,17 +1235,27 @@ function calcs.prepareMeleeHits(env, refresh, capture)
 						return
 					end
 					consumer = consumer or cacheSkillUUID(skill, env)
+					trigger = config
 				end
 			end
 		end
-		if isHitSource(env, skill, isMeleeAttack) then
-			if not socket or not socket.enabled or skill.triggeredBy or skill.minion or calcs.hasTriggerConfig(skill) then
+	end
+	if not consumer then return end
+
+	-- An unrelated minion still gets its normal Full DPS pass. Only the
+	-- player's direct sources can be reused as trigger inputs.
+	local sources = { }
+	for _, skill in ipairs(env.player.activeSkillList) do
+		if isHitSource(env, skill, trigger.sourceCond) then
+			local socket = skill.socketGroup
+			if not socket or not socket.enabled or skill.triggeredBy or skill.minion or skill.skillPart == 2
+				or calcs.hasTriggerConfig(skill) or calcs.isLivingLightningSkill(skill) then
 				return
 			end
 			t_insert(sources, skill)
 		end
 	end
-	if not consumer or not sources[1] then
+	if not sources[1] then
 		return
 	end
 	local hits = { }
@@ -1257,12 +1270,13 @@ function calcs.prepareMeleeHits(env, refresh, capture)
 		cache[uuid] = previous
 		local output = env.player.output
 		capture(skill, output)
-		local damage, threshold, rate = hitInputs(output, output.HitSpeed or output.Speed, skill)
-		hits[skill] = { damage = damage, threshold = threshold, rate = rate, mult = skill.skillModList:More(skill.skillCfg, "EnergyGeneratedFromSkill") }
+		local damage, threshold, rate = hitInputs(output, output.HitSpeed or output.Speed, skill, trigger.onCrit)
+		hits[skill] = { damage = damage, threshold = threshold, rate = rate, onCrit = trigger.onCrit,
+			mult = skill.skillModList:More(skill.skillCfg, "EnergyGeneratedFromSkill") }
 		refresh()
 	end
 	env.limitedSkills = nil
-	env.meleeHitInputs = hits
+	env.triggerHitInputs = hits
 end
 
 ---@param env Env

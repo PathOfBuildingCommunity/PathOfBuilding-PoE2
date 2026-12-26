@@ -117,7 +117,7 @@ function calcs.getMiscCalculator(build)
 				local specEnv = {
 					cachedPlayerDB = cachedPlayerDB, cachedEnemyDB = cachedEnemyDB, cachedMinionDB = cachedMinionDB,
 					fullDPSCache = not override and { store = fullDPSStore } or nil,
-					prepareMeleeHits = fastCalcOptions.prepareMeleeHits,
+					prepareTriggerHits = fastCalcOptions.prepareTriggerHits,
 				}
 				if fastCalcOptions.reusePassives and override and (override.addNodes or override.removeNodes) then
 					if passiveRecording == nil then
@@ -335,16 +335,16 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 			env = fullEnv, accelerate = { nodeAlloc = true, requirementsItems = true, requirementsGems = true, skills = true, everything = true },
 		})
 	end
-	local meleePasses
-	if specEnv and specEnv.prepareMeleeHits and override and (override.addNodes or override.removeNodes) then
-		calcs.prepareMeleeHits(fullEnv, refresh, function(skill, output)
+	local sourcePasses
+	if specEnv and specEnv.prepareTriggerHits and override and (override.addNodes or override.removeNodes) then
+		calcs.prepareTriggerHits(fullEnv, refresh, function(skill, output)
 			-- A source may itself be a Full DPS contributor. Harvest its pass now
 			-- but merge in the original order so ties and sums are unchanged.
 			if skill.socketGroup.includeInFullDPS and not fullEnv.minion then
 				local count, enabled = calcs.getActiveSkillCount(skill)
 				if enabled then
-					meleePasses = meleePasses or { }
-					meleePasses[skill] = { { actors = { capturePlayer(skill, count, output) } } }
+					sourcePasses = sourcePasses or { }
+					sourcePasses[skill] = { { actors = { capturePlayer(skill, count, output) } } }
 				end
 			end
 		end)
@@ -408,7 +408,7 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 			local livingLightning = calcs.isLivingLightningSkill(activeSkill)
 			local uuid = cacheStore and cacheSkillUUID(activeSkill, skillEnv) .. "|" .. activeSkill.activeEffect.grantedEffect.id
 			local canCacheSkill = not crossSetSkill and not livingLightning and not (activeSkill.triggeredBy or activeSkill.skillData.triggered or calcs.hasTriggerConfig(activeSkill))
-			local cachedPasses = meleePasses and meleePasses[activeSkill]
+			local cachedPasses = sourcePasses and sourcePasses[activeSkill]
 			if not cachedPasses and canCacheSkill and cacheStore and fullDPSCache.inertOnly then
 				cachedPasses = cacheStore.inert[uuid] and cacheStore.snapshots[uuid]
 			elseif canCacheSkill and surfaceSame and activeSkill.baseSkillModList then
@@ -424,7 +424,7 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 				skillEnv.player.mainSkill = activeSkill
 			end
 			if cachedPasses then
-				-- Merge this override's captured melee pass or the unchanged base pass.
+				-- Merge this override's captured source pass or the unchanged base pass.
 				for _, pass in ipairs(cachedPasses) do
 					mergeFullDPSPass(fullDPS, sources, pass)
 				end

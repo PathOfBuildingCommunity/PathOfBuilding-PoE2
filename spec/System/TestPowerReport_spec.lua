@@ -337,16 +337,17 @@ describe("Power Report workers", function()
 		assert.are.equal(0.125, defence)
 	end)
 
-	it("keeps scoring off the UI through startup, a failed tooltip and an incomplete batch", function()
+	it("keeps scoring off the UI after the local sample, a failed tooltip and an incomplete batch", function()
 		pool.Warm(3)
 		local report = pool.Start(3, "<build/>", "MinionLife", 100)
-		local jobs = { job(1), job(2), job(3), job(4) }
+		local jobs = { job(1), job(2), job(3), job(4), job(5) }
 		report.hover = { jobs = { jobs[1].override }, tried = { } }
 		local snapshots = 0
-		local evaluate, progress = report:Evaluator(jobs, error)
+		local evaluate, progress = report:Evaluator(jobs, error, 1)
+		assert.are.equal(1, progress())
 		local builder = coroutine.create(function()
-			for i, work in ipairs(jobs) do
-				assert.are.equal(i, evaluate(work.override))
+			for i = 2, #jobs do
+				assert.are.equal(i, evaluate(jobs[i].override))
 			end
 		end)
 		assert(coroutine.resume(builder))
@@ -372,6 +373,7 @@ describe("Power Report workers", function()
 					else
 						local scores = { }
 						for i, task in ipairs(request.jobs) do
+							assert.are_not.equal(1, task.add[1], "the desktop already scored the first node")
 							scores[i] = task.add[1]
 						end
 						reply(scores)
