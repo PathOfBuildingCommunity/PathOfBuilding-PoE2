@@ -11405,6 +11405,12 @@ skills["GhostDancePlayer"] = {
 			label = "Ghost Dance",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "ghost_dance",
+			statMap = {
+				["skill_base_ghost_dance_grants_%_evasion_as_es_regeneration_per_minute_if_have_lost_ghost_dance_shroud_recently"] = {
+					mod("EvasionAsEnergyShieldRegen", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Ghost Dance" }, { type = "Condition", var = "LostGhostShroudRecently" }),
+					div = 60,
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {

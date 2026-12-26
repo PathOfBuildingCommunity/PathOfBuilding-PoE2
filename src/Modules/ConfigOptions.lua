@@ -811,6 +811,9 @@ Huge sets the radius to 11.
 	{ var = "overrideGhostShrouds", type = "count", label = "# of Ghost Shrouds (if not maximum):", ifOption = "useGhostShrouds", apply = function(val, modList, enemyModList)
 		modList:NewMod("GhostShrouds", "OVERRIDE", val, "Config", { type = "Condition", var = "Combat" })
 	end },
+	{ var = "conditionLostGhostShroudRecently", type = "check", label = "Have you lost a Ghost Shroud Recently?", ifCond = "LostGhostShroudRecently", apply = function(val, modList, enemyModList)
+		modList:NewMod("Condition:LostGhostShroudRecently", "FLAG", true, "Config")
+	end },
 	{ var = "configBossFaceBroken", type = "count", label = "# of Boss's Faces Broken:", ifMult = "BossFaceBroken", tooltip = "Boss's Face Broken refers to unique bosses defeated in the campaign that have a skull marker on the World Screen. Rare monster encounters with the skull marker do not count.", apply = function(val, modList, enemyModList)
 		modList:NewMod("Multiplier:BossFaceBroken", "BASE", val, "Config")
 	end },
