@@ -1753,6 +1753,9 @@ function calcs.defence(env, actor)
 				end
 			end
 			baseRegen = modDB:Sum("BASE", nil, resource.."Regen") + pool * modDB:Sum("BASE", nil, resource.."RegenPercent") / 100
+			if resource == "EnergyShield" then
+				baseRegen = baseRegen + (output.Evasion or 0) * modDB:Sum("BASE", nil, "EvasionAsEnergyShieldRegen") / 100
+			end
 			regen = baseRegen * (1 + inc/100) * more
 			if regen ~= 0 then -- Pious Path
 				for j=i+1,#resources do
