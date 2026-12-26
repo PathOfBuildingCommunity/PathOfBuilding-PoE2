@@ -104,4 +104,45 @@ describe("PowerBuilder", function()
 			end
 		end
 	end)
+
+	it("keeps item ranges in the worker snapshot without replacing the live modifiers", function()
+		newBuild()
+		local item = new("Item"):Item([[Rarity: RARE
+Test Jewel
+Ruby
+Implicits: 0
+{range:0.667}+(10-20) to Strength]])
+		build.itemsTab:AddItem(item, true)
+		local rune = { line = "+5 to Strength", rune = true }
+		item.runeModLines = { rune }
+		item.socketedAugmentItemEffectModifier = 0.2
+		local mods = item.explicitModLines
+		local range = mods[1].range
+		assert.is_not_nil(range)
+		local snapshot, normal = { }, { }
+		local yielded = false
+		build.itemsTab:Save(snapshot, function() yielded = true end)
+		assert.is_true(yielded)
+		assert.is_nil(rune.displayValueScalar)
+		assert.is_true(item.explicitModLines == mods)
+		assert.are.equal(range, mods[1].range)
+		build.itemsTab:Save(normal)
+		assert.are.same(normal, snapshot)
+	end)
+
+	it("preserves the notes editor and unsaved tree search during a report snapshot", function()
+		newBuild()
+		local notes, viewer = build.notesTab, build.treeTab.viewer
+		local savedSearch = viewer.searchStrSaved
+		notes.controls.edit:SetText("^1work in progress")
+		notes:SetShowColorCodes(true)
+		local displayedNotes = notes.controls.edit.buf
+		viewer.searchStr = "speed"
+		build.configTab.modFlag, build.treeTab.modFlag = true, true
+		assert.is_string(build:SaveDB("power report", function() end))
+		assert.is_true(notes.showColorCodes)
+		assert.are.equal(displayedNotes, notes.controls.edit.buf)
+		assert.are.equal(savedSearch, viewer.searchStrSaved)
+		assert.is_true(build.configTab.modFlag and build.treeTab.modFlag)
+	end)
 end)

@@ -2754,7 +2754,7 @@ function buildMode:LoadDBFile()
 	return self:LoadDB(xmlText, self.dbFileName)
 end
 
-function buildMode:SaveDB(fileName)
+function buildMode:SaveDB(fileName, yieldForReport)
 	local dbXML = { elem = "PathOfBuilding2" }
 
 	-- Save Build section first
@@ -2766,9 +2766,12 @@ function buildMode:SaveDB(fileName)
 
 	-- Call on all savers to save their data in their respective sections
 	for elem, saver in pairsSortByKey(self.savers) do
-		local node = { elem = elem }
-		saver:Save(node)
-		t_insert(dbXML, node)
+		-- Saving notes hides colour codes, and saving the tree view marks the search as saved.
+		if not yieldForReport or (elem ~= "Notes" and elem ~= "TreeView") then
+			local node = { elem = elem }
+			saver:Save(node, elem == "Items" and yieldForReport or nil)
+			t_insert(dbXML, node)
+		end
 	end
 
 	-- Compose the XML
