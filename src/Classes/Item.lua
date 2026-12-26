@@ -2363,7 +2363,8 @@ function ItemClass:UpdateRunes()
 	local addModLine = function(mod, line, order, bonded, fromIdolUnlockSource)
 		local orderValue = order or 0
 		local displayLine = bonded and "Bonded: " .. line or line
-		local orderKey = mod.type .. ":" .. (bonded and "Bonded:" or "") .. (fromIdolUnlockSource and "IdolUnlockSource:" or "") .. orderValue
+		-- Only combine lines with the same wording, as increased and reduced lines share an order
+		local orderKey = mod.type .. ":" .. (bonded and "Bonded:" or "") .. (fromIdolUnlockSource and "IdolUnlockSource:" or "") .. orderValue .. ":" .. line:gsub("%d%.?%d*", "#")
 		if statOrder[orderKey] then
 			-- Combine stats
 			local start = 1
