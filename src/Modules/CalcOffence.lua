@@ -2150,6 +2150,31 @@ function calcs.offence(env, actor, activeSkill)
 		output.WarcryCastTime = calcWarcryCastTime(skillModList, skillCfg, skillData, actor)
 	end
 
+	-- Recovery from using Warcries, assuming that every Warcry is used as soon as it is available
+	if (output.LifeOnWarcry or 0) > 0 or (output.ManaOnWarcry or 0) > 0 then
+		local usesPerSecond = 0
+		local countedWarcries = { }
+		for _, skill in ipairs(actor.activeSkillList) do
+			local grantedEffect = skill.activeEffect.grantedEffect
+			if skill.skillTypes[SkillType.Warcry] and not skill.skillTypes[SkillType.Triggered] and not countedWarcries[grantedEffect.id] then
+				countedWarcries[grantedEffect.id] = true
+				local cooldown = calcSkillCooldown(skill.skillModList, skill.skillCfg, skill.skillData)
+				usesPerSecond = usesPerSecond + 1 / (cooldown + calcWarcryCastTime(skill.skillModList, skill.skillCfg, skill.skillData, actor))
+			end
+		end
+		for _, resource in ipairs({ "Life", "Mana" }) do
+			local onWarcry = output[resource.."OnWarcry"]
+			output[resource.."OnWarcryRate"] = onWarcry * usesPerSecond
+			if breakdown then
+				breakdown[resource.."OnWarcryRate"] = {
+					s_format("%.1f ^8(%s recovered per Warcry)", onWarcry, resource:lower()),
+					s_format("x %.3f ^8(Warcries used per second, on cooldown)", usesPerSecond),
+					s_format("= %.1f per second", output[resource.."OnWarcryRate"]),
+				}
+			end
+		end
+	end
+
 	if skillFlags.corpse then
 		output.CorpseLevel = skillModList:Sum("BASE", skillCfg, "CorpseLevel")
 		output.BaseCorpseLife = env.data.monsterLifeTable[output.CorpseLevel or 1] * (env.data.monsterVarietyLifeMult[skillData.corpseMonsterVariety] or 1) * (env.data.mapLevelLifeMult[env.enemyLevel] or 1)
@@ -3612,7 +3637,7 @@ function calcs.offence(env, actor, activeSkill)
 	-- dynamic way of calculating the Ancestral Boost from a single source without duplicating the code
 	-- uptimeOverride: Ancestral Empowerment
 	-- combinedCalcs: ignore INC AoE as we will run that in calcCombinedAncestralBoost
-	local function calcAncestralBoost(skillName, moreDmg, uptimeOverride, combinedCalcs)
+	local function calcAncestralBoost(passOutput, skillName, moreDmg, uptimeOverride, combinedCalcs)
 		globalOutput.CreateWarcryOffensiveCalcSection = true -- labels for the CalcSection
 		local skillNameVar = skillName:gsub(" ", "")   -- Fist Of War -> FistOfWar
 		local skillNameLabel = skillName:lower()
@@ -3637,9 +3662,9 @@ function calcs.offence(env, actor, activeSkill)
 		end
 		globalOutput["Max" .. skillNameVar .. "DamageEffect"] = 1 + globalOutput[skillNameVar .. "DamageMultiplier"]
 		if activeSkill.skillModList:Flag(nil, "Condition:WarcryMaxHit") then
-			output[skillNameVar .. "DamageEffect"] = globalOutput["Max" .. skillNameVar .. "DamageEffect"]
+			passOutput[skillNameVar .. "DamageEffect"] = globalOutput["Max" .. skillNameVar .. "DamageEffect"]
 		else
-			output[skillNameVar .. "DamageEffect"] = globalOutput["Avg" .. skillNameVar .. "DamageEffect"]
+			passOutput[skillNameVar .. "DamageEffect"] = globalOutput["Avg" .. skillNameVar .. "DamageEffect"]
 		end
 		calcAreaOfEffect(skillModList, skillCfg, skillData, skillFlags, globalOutput, globalBreakdown)
 		globalOutput.TheoreticalOffensiveWarcryEffect = globalOutput.TheoreticalOffensiveWarcryEffect * globalOutput["Avg" .. skillNameVar .. "DamageEffect"]
@@ -3647,7 +3672,7 @@ function calcs.offence(env, actor, activeSkill)
 	end
 
 	-- combine Ancestral Empowerment with other sources of Slam Ancestral Boost, namely Fist of War, when both active
-	local function calcCombinedAncestralBoost(skillName, moreDmg, uptimeOverride, additionalSkillName)
+	local function calcCombinedAncestralBoost(passOutput, skillName, moreDmg, uptimeOverride, additionalSkillName)
 		globalOutput.CreateWarcryOffensiveCalcSection = true -- labels for the CalcSection
 		local skillNameVar = skillName:gsub(" ", "")   -- Fist Of War -> FistOfWar
 		local skillNameLabel = skillName:lower()
@@ -3683,9 +3708,9 @@ function calcs.offence(env, actor, activeSkill)
 		end
 		globalOutput["Max" .. skillNameVar .. "DamageEffect"] = 1 + globalOutput[skillNameVar .. "DamageMultiplier"]
 		if activeSkill.skillModList:Flag(nil, "Condition:WarcryMaxHit") then
-			output[skillNameVar .. "DamageEffect"] = globalOutput["Max" .. skillNameVar .. "DamageEffect"]
+			passOutput[skillNameVar .. "DamageEffect"] = globalOutput["Max" .. skillNameVar .. "DamageEffect"]
 		else
-			output[skillNameVar .. "DamageEffect"] = globalOutput["Avg" .. skillNameVar .. "DamageEffect"]
+			passOutput[skillNameVar .. "DamageEffect"] = globalOutput["Avg" .. skillNameVar .. "DamageEffect"]
 		end
 		calcAreaOfEffect(skillModList, skillCfg, skillData, skillFlags, globalOutput, globalBreakdown)
 		globalOutput.TheoreticalOffensiveWarcryEffect = globalOutput.TheoreticalOffensiveWarcryEffect * globalOutput["Avg" .. skillNameVar .. "DamageEffect"]
@@ -3958,19 +3983,19 @@ function calcs.offence(env, actor, activeSkill)
 			globalOutput.FistOfWarCooldown = skillModList:Sum("BASE", cfg, "FistOfWarCooldown") or 0
 			if skillModList:Flag(cfg, "AncestralEmpowerment") and activeSkill.skillTypes[SkillType.Slam] and not activeSkill.skillTypes[SkillType.Vaal] and not activeSkill.skillTypes[SkillType.OtherThingUsesSkill] then
 				if globalOutput.FistOfWarCooldown ~= 0 then -- get the fist of war calcs in output to use in Empowerment
-					calcAncestralBoost("Fist Of War", ancestrallyBoostedMoreDamageMulti, nil, true)
+					calcAncestralBoost(output, "Fist Of War", ancestrallyBoostedMoreDamageMulti, nil, true)
 					globalOutput.TheoreticalOffensiveWarcryEffect = 1 -- reset effects from FistOfWar calc, we combine later
 					globalOutput.TheoreticalMaxOffensiveWarcryEffect = 1
 
-					calcCombinedAncestralBoost("Ancestral Empowerment", ancestrallyBoostedMoreDamageMulti, 50, "Fist Of War")
+					calcCombinedAncestralBoost(output, "Ancestral Empowerment", ancestrallyBoostedMoreDamageMulti, 50, "Fist Of War")
 					globalOutput.FistOfWarUptimeRatio = nil -- hide from CalcSections, but we need it for the combined calc first
 				else
-					calcAncestralBoost("Ancestral Empowerment", ancestrallyBoostedMoreDamageMulti, 50)
+					calcAncestralBoost(output, "Ancestral Empowerment", ancestrallyBoostedMoreDamageMulti, 50)
 				end
 			end
 			-- If Fist of War & Active Skill is a Slam Skill & NOT a Vaal Skill & NOT used by mirage or other
 			if not skillModList:Flag(cfg, "AncestralEmpowerment") and globalOutput.FistOfWarCooldown ~= 0 and activeSkill.skillTypes[SkillType.Slam] and not activeSkill.skillTypes[SkillType.Vaal] and not activeSkill.skillTypes[SkillType.OtherThingUsesSkill] then
-				calcAncestralBoost("Fist Of War", ancestrallyBoostedMoreDamageMulti)
+				calcAncestralBoost(output, "Fist Of War", ancestrallyBoostedMoreDamageMulti)
 			else
 				output.FistOfWarDamageEffect = 1
 			end
@@ -3978,7 +4003,7 @@ function calcs.offence(env, actor, activeSkill)
 			globalOutput.AncestralCallCooldown = skillModList:Sum("BASE", cfg, "AncestralCallCooldown") or 0
 			-- If Ancestral Call & Active Skill is NOT a Vaal Skill & NOT used by mirage or other & NOT a Channel Skill
 			if globalOutput.AncestralCallCooldown ~= 0 and not activeSkill.skillTypes[SkillType.Vaal] and not activeSkill.skillTypes[SkillType.OtherThingUsesSkill] and not activeSkill.skillTypes[SkillType.Channel] then
-				calcAncestralBoost("Ancestral Call", ancestrallyBoostedMoreDamageMulti)
+				calcAncestralBoost(output, "Ancestral Call", ancestrallyBoostedMoreDamageMulti)
 			else
 				output.AncestralCallDamageEffect = 1
 			end
@@ -4069,6 +4094,46 @@ function calcs.offence(env, actor, activeSkill)
 				}
 			end
 			globalOutput.BoostedAttackUptimeRatioCalculated = true
+		end
+
+		-- Modifiers to Boosted Skills apply to every type of Boost, so use the highest uptime among all of them
+		if env.mode_combat and not globalOutput.BoostedSkillUptimeRatio then
+			local uptimeRatio = globalOutput.BoostedAttackUptimeRatio
+			local usedByOther = activeSkill.skillTypes[SkillType.OtherThingUsesSkill]
+			if globalBreakdown then
+				globalBreakdown.BoostedSkillUptimeRatio = { "Maximum of:", s_format("%d%% ^8(Ancestral Boost)", uptimeRatio) }
+			end
+			if skillModList:Flag(cfg, "Condition:Boosted") then
+				uptimeRatio = 100
+				if globalBreakdown then
+					t_insert(globalBreakdown.BoostedSkillUptimeRatio, "100% ^8(always Boosted)")
+				end
+			elseif not usedByOther and (globalOutput.Speed or 0) > 0 then
+				for _, value in ipairs(skillModList:Tabulate("BASE", cfg, "BoostInterval")) do
+					local intervalRatio = m_min(1 / globalOutput.Speed / value.value, 1) * 100
+					uptimeRatio = m_max(uptimeRatio, intervalRatio)
+					if globalBreakdown then
+						t_insert(globalBreakdown.BoostedSkillUptimeRatio, s_format("%d%% ^8(Boosted once every %.2f seconds, at %.2f uses per second)", intervalRatio, value.value, globalOutput.Speed))
+					end
+				end
+			end
+			if globalBreakdown then
+				t_insert(globalBreakdown.BoostedSkillUptimeRatio, s_format("= %d%%", uptimeRatio))
+			end
+			globalOutput.BoostedSkillUptimeRatio = uptimeRatio
+			if uptimeRatio > 0 then
+				globalOutput.CreateWarcryOffensiveCalcSection = true -- labels for the CalcSection
+				globalOutput.BoostedSkillAvgDmg = calcLib.mod(skillModList, cfg, "BoostedSkillDamage")
+				local maxHit = skillModList:Flag(nil, "Condition:WarcryMaxHit")
+				local scale = maxHit and 1 or uptimeRatio / 100
+				local source = maxHit and "Boosted Skills" or "Uptime Scaled Boosted Skills"
+				skillModList:NewMod("Damage", "INC", skillModList:Sum("INC", cfg, "BoostedSkillDamage") * scale, source)
+				skillModList:NewMod("AreaOfEffect", "INC", skillModList:Sum("INC", cfg, "BoostedSkillAreaOfEffect") * scale, source)
+				calcAreaOfEffect(skillModList, skillCfg, skillData, skillFlags, globalOutput, globalBreakdown)
+				if not usedByOther and not activeSkill.skillTypes[SkillType.Triggered] then
+					globalOutput.BoostedSkillGloryRate = skillModList:Sum("BASE", cfg, "GloryOnBoostedSkillUse") * (globalOutput.Speed or 0) * uptimeRatio / 100
+				end
+			end
 		end
 
 		-- Calculate maximum sustainable fuses and explosion rate for Explosive Arrow
@@ -4340,7 +4405,15 @@ function calcs.offence(env, actor, activeSkill)
 		-- Some slams have a separate stat set for the aftershock (e.g. Earthquake): only that set can cause additional aftershocks
 		output.AftershockEffect = 1
 		if activeSkill.skillTypes[SkillType.Slam] and not skillData.cannotCauseAftershock then
-			output.AftershockChance = skillModList:Sum("BASE", cfg, "AftershockChance")
+			-- Chance that only applies to Empowered Slams is scaled by how often the skill is Empowered
+			local empoweredUptime = globalOutput.ExertedAttackUptimeRatio / 100
+			if skillModList:Flag(nil, "Condition:WarcryMaxHit") or env.modDB:Flag(nil, "Condition:Empowered") or (empoweredUptime == 0 and skillModList:Flag(cfg, "Condition:Empowered")) then
+				empoweredUptime = 1
+			end
+			local function aftershockChance(empowered)
+				return skillModList:Sum("BASE", setmetatable({ overrideCond = setmetatable({ Empowered = empowered }, { __index = cfg.overrideCond }) }, { __index = cfg }), "AftershockChance")
+			end
+			output.AftershockChance = aftershockChance(true) * empoweredUptime + aftershockChance(false) * (1 - empoweredUptime)
 			output.AftershockEffect = 1 + output.AftershockChance / 100
 		end
 

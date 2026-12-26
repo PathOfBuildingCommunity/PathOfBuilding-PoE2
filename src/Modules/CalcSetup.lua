@@ -161,6 +161,25 @@ local function runRadiusJewelFunc(rad, node, out, data)
 	end
 end
 
+-- Add up identical modifiers granted by overlapping radius jewels.
+-- The game scales their total and truncates it once, instead of truncating the share of each jewel.
+local function mergeRadiusJewelMods(modList)
+	for i = #modList, 2, -1 do
+		local mod = modList[i]
+		if mod.parsedLine and (mod.type == "BASE" or mod.type == "INC") and type(mod.value) == "number" then
+			for j = 1, i - 1 do
+				local other = modList[j]
+				if other.parsedLine and other.parsedLine:gsub("%d*%.?%d+", "") == mod.parsedLine:gsub("%d*%.?%d+", "") and modLib.compareModParams(other, mod) then
+					other.value = other.value + mod.value
+					other.parsedLine = other.parsedLine:gsub("%d*%.?%d+", function(num) return num + mod.parsedLine:match("%d*%.?%d+") end, 1)
+					t_remove(modList, i)
+					break
+				end
+			end
+		end
+	end
+end
+
 local function refreshJewelStatCache(env)
 	local normalNode = { type = "Normal" }
 	local attributeNode = { type = "Normal", isAttribute = true }
@@ -213,14 +232,21 @@ function calcs.buildModListForNode(env, node, reuse, incSmallPassiveSkill, inclu
 		refreshJewelStatCache(env)
 	end
 	-- Run first pass radius jewels // jewel functions caught by jewelOtherFuncs
+	local timeLostSockets
+	local overlappingTimeLost = false
 	for _, rad in pairs(env.radiusJewelList) do
 		if rad.type == "Other" and rad.nodes[node.id] and rad.nodes[node.id].type ~= "Mastery" then
 			if rad.item.baseName:find("Time%-Lost") == nil and rad.item.baseName:find("Timeless Jewel") == nil then
 				runRadiusJewelFunc(rad, node, modList, rad.data)
-			elseif node.type == "Normal" or node.type == "Notable" then
+			elseif (node.type == "Normal" or node.type == "Notable") and not (timeLostSockets and timeLostSockets[rad.nodeId]) then
+				-- The cache holds every modifier of the jewel, so only apply it once per socket
+				overlappingTimeLost = timeLostSockets ~= nil
+				timeLostSockets = timeLostSockets or { }
+				timeLostSockets[rad.nodeId] = true
 				local cache = GlobalCache.cachedData[env.mode].radiusJewelData[rad.nodeId]
 				if not cache or (cache.hash ~= rad.jewelHash) then
 					refreshJewelStatCache(env)
+					cache = GlobalCache.cachedData[env.mode].radiusJewelData[rad.nodeId]
 				end
 				if node.type == "Normal" and node.isAttribute and cache and #cache.attributeModList > 0 then
 					modList:CopyList(cache.attributeModList)
@@ -229,7 +255,6 @@ function calcs.buildModListForNode(env, node, reuse, incSmallPassiveSkill, inclu
 				elseif node.type == "Notable" and cache and #cache.notableModList > 0 then
 					modList:CopyList(cache.notableModList)
 				end
-				break
 			end
 		end
 	end
@@ -388,6 +413,10 @@ function calcs.buildModListForNode(env, node, reuse, incSmallPassiveSkill, inclu
 				localNotableIncEffect = localNotableIncEffect + mod.value
 			end
 		end
+	end
+
+	if overlappingTimeLost then
+		mergeRadiusJewelMods(modList)
 	end
 
 	-- Apply Inc Node scaling from Hulking Form
@@ -1054,6 +1083,8 @@ function calcs.initEnv(build, mode, override, specEnv)
 		modDB:NewMod("AncestralBoostAreaOfEffect", "INC", 25, "Base", 0, 0, { type = "Multiplier", var = "AncestralBoostEffect" }, { type = "SkillType", skillType = SkillType.Slam }, { type = "Condition", var = "AncestrallyBoosted" })
 		modDB:NewMod("AdditionalStrikeTarget", "BASE", 2, "Base", 0, 0, { type = "Multiplier", var = "AncestralBoostEffect" }, { type = "SkillType", skillType = SkillType.Slam, neg = true }, { type = "Condition", var = "AncestrallyBoosted" })
 		modDB:NewMod("Condition:Empowered", "FLAG", 1, "Base", { type = "Condition", var = "AncestrallyBoosted" })
+		modDB:NewMod("Condition:Empowered", "FLAG", 1, "Base", { type = "Condition", var = "Boosted" })
+		modDB:NewMod("MaxEmpoweredUptimeRatio", "FLAG", true, "Base", { type = "Condition", var = "Boosted" })
 
 
 		-- Initialise enemy modifier database

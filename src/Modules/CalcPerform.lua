@@ -1013,6 +1013,10 @@ local function doActorMisc(env, actor)
 		if modDB:Flag(nil, "Condition:CanGainRage") or modDB:Sum("BASE", nil, "RageRegen") > 0 then
 			local maxStacks = modDB:Sum("BASE", skillCfg, "MaximumRage") * calcLib.mod(modDB, nil, "MaximumRage")
 			local minStacks = m_min(modDB:Sum("BASE", nil, "MinimumRage"), maxStacks)
+			if actor == env.player and not env.configInput.multiplierRage then
+				-- players that can gain Rage are assumed to be at maximum Rage, unless set in the config
+				modDB:NewMod("Multiplier:RageStack", "BASE", maxStacks, "Base")
+			end
 			local rageConfig = modDB:Sum("BASE", nil, "Multiplier:RageStack")
 			local stacks = m_max(m_min(rageConfig, maxStacks), (minStacks > 0 and minStacks) or 0)
 			output.RageEffect = modDB:Override(nil, "RageEffect") or m_floor(stacks * calcLib.mod(modDB, nil, "RageEffect"))

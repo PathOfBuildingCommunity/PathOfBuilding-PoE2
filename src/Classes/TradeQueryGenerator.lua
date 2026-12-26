@@ -827,6 +827,12 @@ local currencyTable = {
 	{ name = "Mirror of Kalandra", id = "mirror" }
 }
 
+local attributeTable = {
+	{ stat = "Str", id = "str", tradeId = "pseudo.pseudo_total_strength", label = colorCodes.STRENGTH .. "Strength" },
+	{ stat = "Dex", id = "dex", tradeId = "pseudo.pseudo_total_dexterity", label = colorCodes.DEXTERITY .. "Dexterity" },
+	{ stat = "Int", id = "int", tradeId = "pseudo.pseudo_total_intelligence", label = colorCodes.INTELLIGENCE .. "Intelligence" },
+}
+
 function TradeQueryGeneratorClass:StartQuery(slot, options)
 	if self.lastMaxPrice then
 		options.maxPrice = self.lastMaxPrice
@@ -899,12 +905,15 @@ function TradeQueryGeneratorClass:StartQuery(slot, options)
 		end
 		if itemCategory == "Jewel" then
 			itemCategory = options.jewelType .. "Jewel"
+			if options.jewelBase then
+				special.queryExtra = { type = options.jewelBase }
+			end
 		end
 	end
 
 	-- Create a temp item for the slot with no mods
 	local itemRawStr = "Rarity: RARE\nStat Tester\n" .. testItemType
-	if options.jewelType == "Radius" or (options.special and options.special.itemName) then
+	if options.jewelType == "Radius" or options.jewelType == "Any" or (options.special and options.special.itemName) then
 		itemRawStr = [[Rarity: RARE
 Stat Tester
 Time-Lost Sapphire
@@ -982,9 +991,14 @@ function TradeQueryGeneratorClass:ExecuteQuery()
 		end
 
 		self:GenerateModWeights(radiusMods)
+		if not self.calcContext.options.jewelBase then
+			-- corrupted mods can be on any jewel, so giving them a weight would
+			-- let other jewels into the results
+			return
+		end
 	else
-	-- radius mods are not filtered out here, but they are valued at zero and
-	-- ignored as the base item won't have a "radius:" line
+	-- radius mods are not filtered out here. for base jewels they are valued at
+	-- zero and ignored, as the base item won't have a "radius:" line
 		self:GenerateModWeights(self.modData["Explicit"])
 	end
 
@@ -1027,6 +1041,10 @@ function TradeQueryGeneratorClass:FinishQuery()
 	-- This Stat diff value will generally be higher than the weighted sum of the same item, because the stats are all applied at once and can thus multiply off each other.
 	-- So apply a modifier to get a reasonable min and hopefully approximate that the query will start out with small upgrades.
 	local minWeight = megalomaniacSpecialMinWeight or currentStatDiff * 0.5
+	if self.calcContext.options.jewelType == "Radius" and not self.calcContext.options.jewelBase then
+		-- only radius mods have a weight, so any other jewel has a sum of zero
+		minWeight = m_max(minWeight, 0.01)
+	end
 
 	-- what the trade site API uses for instant buyout etc.
 	self.tradeTypes = {
@@ -1175,6 +1193,14 @@ function TradeQueryGeneratorClass:FinishQuery()
 		}
 	end
 
+	if options.maxAttributeReqs then
+		queryTable.filters.req_filters = queryTable.filters.req_filters or { disabled = false, filters = {} }
+		for id, maxReq in pairs(options.maxAttributeReqs) do
+			complexityBudget = complexityBudget - 3
+			queryTable.filters.req_filters.filters[id] = { max = maxReq }
+		end
+	end
+
 	if options.sockets and options.sockets > 0 then
 		complexityBudget = complexityBudget - 3
 		queryTable.filters.equipment_filters = {
@@ -1211,6 +1237,104 @@ function TradeQueryGeneratorClass:FinishQuery()
 
 	-- Close blocker popup
 	main:ClosePopup()
+end
+
+-- Attributes used to limit the attribute requirements of items: the current ones without the item being replaced, or those set by the user
+---@param custom boolean
+function TradeQueryGeneratorClass:GetSearchAttributes(custom)
+	local output = self.emptySlotOutput
+	local attributes = { }
+	for _, attribute in ipairs(attributeTable) do
+		attributes[attribute.stat] = custom and self.customAttributes and self.customAttributes[attribute.stat] or output[attribute.stat] or 0
+	end
+	return attributes
+end
+
+-- Highest requirement an item can have for each attribute, before modifiers to attribute requirements
+---@param attributes table<string, number>
+---@param isWeapon boolean
+function TradeQueryGeneratorClass:GetMaxAttributeReqs(attributes, isWeapon)
+	local output = self.emptySlotOutput
+	local reqMult = output[isWeapon and "GlobalWeaponAttributeRequirements" or "GlobalItemAttributeRequirements"] or 1
+	if reqMult <= 0 then
+		return
+	end
+	local maxReqs = { }
+	for _, attribute in ipairs(attributeTable) do
+		-- requirements are rounded down after being multiplied
+		maxReqs[attribute.id] = math.ceil((attributes[attribute.stat] + 1) / reqMult) - 1
+	end
+	return maxReqs
+end
+
+-- Attributes given by the item being replaced that keep other items or gems usable, and how much of each a new item has to give
+---@param slotName string
+---@param item Item
+---@param calcFunc fun(override: table): table
+function TradeQueryGeneratorClass:GetNeededAttributes(slotName, item, calcFunc)
+	local mainEnv = self.itemsTab.build.calcsTab.mainEnv
+	local output = self.itemsTab.build.calcsTab.mainOutput
+	local emptySlotOutput = self.emptySlotOutput
+	local neededAttributes = { }
+	if mainEnv.modDB:Flag(nil, "IgnoreAttributeRequirements") then
+		return neededAttributes
+	end
+	local testOutput
+	for _, attribute in ipairs(attributeTable) do
+		local stat = attribute.stat
+		local required = 0
+		local sources = { }
+		for _, reqSource in ipairs(mainEnv.requirementsTable) do
+			local reqMult = 1
+			if reqSource.source == "Item" then
+				reqMult = reqSource.sourceItem.base.weapon and output.GlobalWeaponAttributeRequirements or output.GlobalItemAttributeRequirements
+			elseif reqSource.source == "Gem" then
+				reqMult = output.GlobalGemAttributeRequirements
+			end
+			local req = math.floor((reqSource[stat] or 0) * reqMult)
+			if reqSource.sourceSlot ~= slotName and req <= output[stat] and req > emptySlotOutput[stat] then
+				required = m_max(required, req)
+				t_insert(sources, s_format("%s (%d)", reqSource.sourceItem and reqSource.sourceItem.name or reqSource.sourceGem and reqSource.sourceGem.nameSpec or reqSource.source, req))
+			end
+		end
+		if required > 0 then
+			-- other modifiers can scale attributes, so check how much is gained from each point on the item
+			testOutput = testOutput or calcFunc({ repSlotName = slotName, repItem = new("Item"):Item("Rarity: RARE\nStat Tester\n" .. item.baseName .. "\n+100 to all Attributes") })
+			local missing = required - emptySlotOutput[stat]
+			local gainPerPoint = (testOutput[stat] - emptySlotOutput[stat]) / 100
+			t_insert(neededAttributes, {
+				attribute = attribute,
+				value = gainPerPoint > 0 and math.ceil(missing / gainPerPoint) or missing,
+				sources = sources,
+			})
+		end
+	end
+	return neededAttributes
+end
+
+function TradeQueryGeneratorClass:OpenCustomAttributesPopup()
+	local controls = { }
+	local attributes = self:GetSearchAttributes(true)
+	for i, attribute in ipairs(attributeTable) do
+		controls[attribute.stat] = new("EditControl"):EditControl({ "TOPLEFT", nil, "TOPLEFT" }, { 130, 25 + (i - 1) * 25, 100, 18 }, tostring(attributes[attribute.stat]), nil, "%D", 5)
+		controls[attribute.stat .. "Label"] = new("LabelControl"):LabelControl({ "RIGHT", controls[attribute.stat], "LEFT" }, { -5, 0, 0, 16 }, attribute.label .. ":")
+	end
+	controls.save = new("ButtonControl"):ButtonControl({ "BOTTOM", nil, "BOTTOM" }, { -90, -10, 80, 20 }, "Save", function()
+		self.customAttributes = { }
+		for _, attribute in ipairs(attributeTable) do
+			self.customAttributes[attribute.stat] = tonumber(controls[attribute.stat].buf)
+		end
+		main:ClosePopup()
+	end)
+	controls.current = new("ButtonControl"):ButtonControl({ "BOTTOM", nil, "BOTTOM" }, { 0, -10, 80, 20 }, "Use Current", function()
+		for stat, value in pairs(self:GetSearchAttributes(false)) do
+			controls[stat]:SetText(tostring(value))
+		end
+	end)
+	controls.cancel = new("ButtonControl"):ButtonControl({ "BOTTOM", nil, "BOTTOM" }, { 90, -10, 80, 20 }, "Cancel", function()
+		main:ClosePopup()
+	end)
+	main:OpenPopup(290, 140, "Custom Attributes", controls, "save", "Str", "cancel")
 end
 
 function TradeQueryGeneratorClass:RequestQuery(slot, context, statWeights, callback)
@@ -1308,13 +1432,22 @@ Remove: anoints are completely ignored, and removed from items.]]
 	local setAllModSelectors
 	-- jewel type selector
 	if isJewelSlot and not context.slotTbl.unique then
-		controls.jewelType = new("DropDownControl"):DropDownControl({ "TOPLEFT", lastItemAnchor, "BOTTOMLEFT" }, { 0, 5, 100, 18 }, { "Base", "Radius" }, function(index, value)
+		controls.jewelType = new("DropDownControl"):DropDownControl({ "TOPLEFT", lastItemAnchor, "BOTTOMLEFT" }, { 0, 5, 100, 18 }, { "Base", "Radius", "Any" }, function(index, value)
 			-- update mod list for selectors
 			setAllModSelectors()
 		end)
 		controls.jewelType.selIndex = self.lastJewelType or 1
 		controls.jewelTypeLabel = new("LabelControl"):LabelControl({ "RIGHT", controls.jewelType, "LEFT" }, { -5, 0, 0, 16 }, "Jewel Type:")
 		updateLastAnchor(controls.jewelType)
+
+		-- the trade site can only filter by one exact base type at a time
+		controls.jewelBase = new("DropDownControl"):DropDownControl({ "TOPLEFT", lastItemAnchor, "BOTTOMLEFT" }, { 0, 5, 100, 18 }, { "All", "Ruby", "Emerald", "Sapphire", "Diamond" }, nil, "Only search for jewels with this base type.\nNot available for the \"Any\" jewel type, as the trade site can only filter by one base type at a time.")
+		controls.jewelBase.selIndex = self.lastJewelBase or 1
+		controls.jewelBase.enabled = function()
+			return controls.jewelType:GetSelValue() ~= "Any"
+		end
+		controls.jewelBaseLabel = new("LabelControl"):LabelControl({ "RIGHT", controls.jewelBase, "LEFT" }, { -5, 0, 0, 16 }, "Jewel Base:")
+		updateLastAnchor(controls.jewelBase)
 	end
 	-- Add max price limit selection dropbox
 	local currencyDropdownNames = { }
@@ -1345,12 +1478,65 @@ Remove: anoints are completely ignored, and removed from items.]]
 		updateLastAnchor(controls.minWard)
 	end
 
+	local calcFunc
+	if slot and not context.slotTbl.unique then
+		calcFunc = self.itemsTab.build.calcsTab:GetMiscCalculator()
+		self.emptySlotOutput = calcFunc({ repSlotName = slotName })
+	end
+
 	-- basic filtering by slot for sockets Megalomaniac does not have slot and Sockets use "Jewel nodeId"
 	if slot and not isJewelSlot and not slot.slotName:find("Flask") and not slot.slotName:find("Belt") and not slot.slotName:find("Ring") and not slot.slotName:find("Amulet") and not slot.slotName:find("Charm") then
 		controls.sockets = new("EditControl"):EditControl({ "TOPLEFT", lastItemAnchor, "BOTTOMLEFT" }, { 0, 5, 70, 18 }, nil, nil, "%D")
 		controls.sockets.buf = self.lastSockets and tostring(self.lastSockets) or ""
 		controls.socketsLabel = new("LabelControl"):LabelControl({ "RIGHT", controls.sockets, "LEFT" }, { -5, 0, 0, 16 }, "^7# of Empty Sockets:")
 		updateLastAnchor(controls.sockets)
+
+		-- quivers never have attribute requirements
+		if category ~= "armour.quiver" then
+			local attributeReqTooltip = [[Controls how the attribute requirements of items are handled.
+
+Ignore: items are found regardless of their attribute requirements.
+
+Current: only finds items with requirements met by the current attributes of your character,
+without the attributes on the item being replaced.
+The trade site also leaves out the few bases that have no attribute requirement at all.
+
+Post-Process: searches for all items, then removes the ones that could not be used once equipped.
+Attributes on the found item are counted, and those on the item it replaces are lost.
+
+Custom: same as Current, but with the attributes you set using the button.]]
+			controls.attributeReq = new("DropDownControl"):DropDownControl({ "TOPLEFT", lastItemAnchor, "BOTTOMLEFT" }, { 0, 5, 100, 18 }, { "Ignore", "Current", "Post-Process", "Custom" }, nil, attributeReqTooltip)
+			controls.attributeReq.selIndex = self.lastAttributeReqIndex or 2
+			controls.attributeReqLabel = new("LabelControl"):LabelControl({ "RIGHT", controls.attributeReq, "LEFT" }, { -5, 0, 0, 16 }, "Attribute Reqs:")
+			controls.attributeReqCustom = new("ButtonControl"):ButtonControl({ "LEFT", controls.attributeReq, "RIGHT" }, { 5, 0, 170, 18 }, function()
+				local attributes = self:GetSearchAttributes(true)
+				return s_format("Str %d, Dex %d, Int %d", attributes.Str, attributes.Dex, attributes.Int)
+			end, function()
+				self:OpenCustomAttributesPopup()
+			end)
+			controls.attributeReqCustom.tooltipText = "Click to set the attributes used by the search."
+			controls.attributeReqCustom.shown = function()
+				return controls.attributeReq:GetSelValue() == "Custom"
+			end
+			updateLastAnchor(controls.attributeReq)
+		end
+	end
+
+	-- warn when replacing the item would leave other items or gems without the attributes they need
+	local neededAttributes = calcFunc and existingItem and self:GetNeededAttributes(slotName, existingItem, calcFunc) or { }
+	if #neededAttributes > 0 then
+		local amounts = { }
+		local tooltip = "Only finds items with enough attributes to keep using the rest of your equipment and gems.\nAttributes from augments on the item are counted by the trade site.\n\nWithout the current item:"
+		for _, needed in ipairs(neededAttributes) do
+			t_insert(amounts, s_format("%s +%d", needed.attribute.stat, needed.value))
+			tooltip = tooltip .. s_format("\n%s: %d^7, needed by %s", needed.attribute.label, self.emptySlotOutput[needed.attribute.stat], table.concat(needed.sources, ", "))
+		end
+		controls.neededAttributes = new("LabelControl"):LabelControl({ "TOPLEFT", lastItemAnchor, "BOTTOMLEFT" }, { 0, 5, 0, 16 }, colorCodes.WARNING .. "Current item gives attributes you need")
+		controls.neededAttributesLabel = new("LabelControl"):LabelControl({ "RIGHT", controls.neededAttributes, "LEFT" }, { -5, 0, 0, 16 }, colorCodes.WARNING .. "Warning:")
+		updateLastAnchor(controls.neededAttributes, 21)
+		controls.includeNeededAttributes = new("CheckBoxControl"):CheckBoxControl({ "TOPLEFT", lastItemAnchor, "BOTTOMLEFT" }, { 0, 5, 18 }, "Include in Search:", nil, tooltip, self.lastIncludeNeededAttributes)
+		controls.neededAttributesAmount = new("LabelControl"):LabelControl({ "LEFT", controls.includeNeededAttributes, "RIGHT" }, { 5, 0, 0, 16 }, table.concat(amounts, ", "))
+		updateLastAnchor(controls.includeNeededAttributes)
 	end
 
 	for i, stat in ipairs(statWeights) do
@@ -1410,6 +1596,10 @@ Remove: anoints are completely ignored, and removed from items.]]
 		if controls.jewelType then
 			self.lastJewelType = controls.jewelType.selIndex
 			options.jewelType = controls.jewelType:GetSelValue()
+			self.lastJewelBase = controls.jewelBase.selIndex
+			if controls.jewelBase:IsEnabled() and controls.jewelBase.selIndex > 1 then
+				options.jewelBase = (options.jewelType == "Radius" and "Time-Lost " or "") .. controls.jewelBase:GetSelValue()
+			end
 		end
 		if controls.jewelSlot then
 			slot = selectedJewelSlot
@@ -1433,8 +1623,29 @@ Remove: anoints are completely ignored, and removed from items.]]
 			options.sockets = tonumber(controls.sockets.buf)
 			self.lastSockets = options.sockets
 		end
+		if controls.attributeReq then
+			self.lastAttributeReqIndex = controls.attributeReq.selIndex
+			local attributeReq = controls.attributeReq:GetSelValue()
+			if self.itemsTab.build.calcsTab.mainEnv.modDB:Flag(nil, "IgnoreAttributeRequirements") then
+				attributeReq = "Ignore"
+			end
+			if attributeReq == "Current" or attributeReq == "Custom" then
+				options.maxAttributeReqs = self:GetMaxAttributeReqs(self:GetSearchAttributes(attributeReq == "Custom"), category ~= nil and category:find("^weapon") ~= nil)
+			end
+			-- used by TradeQuery once the items are fetched
+			context.onlyUsableItems = attributeReq == "Post-Process"
+		end
 		if #selectedMods > 0 then
 			options.requiredMods = copyTable(selectedMods)
+		end
+		if controls.includeNeededAttributes then
+			self.lastIncludeNeededAttributes = controls.includeNeededAttributes.state
+			if controls.includeNeededAttributes.state then
+				options.requiredMods = options.requiredMods or { }
+				for _, needed in ipairs(neededAttributes) do
+					t_insert(options.requiredMods, { tradeId = needed.attribute.tradeId, value = needed.value })
+				end
+			end
 		end
 		if #notMods > 0 then
 			options.blockedMods = copyTable(notMods)

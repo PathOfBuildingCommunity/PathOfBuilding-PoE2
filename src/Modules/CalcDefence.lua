@@ -1142,6 +1142,21 @@ function calcs.defence(env, actor)
 			modDB:NewMod("EnergyShieldRecharge", "INC", m_floor(mod.value * multiplier), mod.source, mod.flags, mod.keywordFlags, unpack(modifiers))
 		end
 	end
+	if modDB:Flag(nil, "HalvesSprintMovementSpeed") then
+		-- The default Sprint bonus and "increased Movement Speed while Sprinting" are the same stat, so both are halved
+		local sprintSpeed = 0
+		for _, value in ipairs(modDB:Tabulate("INC", nil, "MovementSpeed")) do
+			for _, tag in ipairs(value.mod) do
+				if tag.type == "Condition" and tag.var == "Sprinting" and not tag.neg then
+					sprintSpeed = sprintSpeed + value.value
+					break
+				end
+			end
+		end
+		if sprintSpeed ~= 0 then
+			modDB:NewMod("MovementSpeed", "INC", -sprintSpeed / 2, "Unwavering Stance", { type = "Condition", var = "Sprinting" })
+		end
+	end
 	if modDB:Flag(nil, "MovementSpeedAppliesToEnergyShieldRecharge") then
 		-- Jiquani's Thesis boots conversion
 		for i, value in ipairs(modDB:Tabulate("INC", {}, "MovementSpeed")) do
@@ -1971,12 +1986,15 @@ function calcs.defence(env, actor)
 	-- recovery on block, needs to be after primary defences
 	output.LifeOnBlock = 0
 	output.LifeOnSuppress = 0
+	output.LifeOnWarcry = 0
 	if not modDB:Flag(nil, "CannotRecoverLifeOutsideLeech") then
 		output.LifeOnBlock = modDB:Sum("BASE", nil, "LifeOnBlock")
+		output.LifeOnWarcry = modDB:Sum("BASE", nil, "LifeOnWarcry")
 		output.LifeOnSuppress = modDB:Sum("BASE", nil, "LifeOnSuppress")
 	end
 
 	output.ManaOnBlock = modDB:Sum("BASE", nil, "ManaOnBlock")
+	output.ManaOnWarcry = modDB:Sum("BASE", nil, "ManaOnWarcry")
 
 	output.WardOnBlock = modDB:Sum("BASE", nil, "WardOnBlock")
 
