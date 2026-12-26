@@ -977,6 +977,16 @@ local function doActorMisc(env, actor)
 				modDB:NewMod("Evasion", "MORE", m_floor(baseBlind * effect), "Blind")
 			end
 		end
+		if modDB:Flag(nil, "StolenSight") then
+			local effect = 1 + enemyDB:Sum("INC", nil, "BlindEffect") / 100
+			const override = enemyDB:Override(nil, "BlindEffect")
+			if override then
+				effect = m_min(override / 100, effect)
+			end
+			modDB:NewMod("Accuracy", "MORE", m_floor(20 * effect), "Stolen Sight")
+			modDB:NewMod("Evasion", "MORE", m_floor(20 * effect), "Stolen Sight")
+			modDB:NewMod("CritChance", "INC", m_floor(30 * effect), "Stolen Sight")
+		end
 		-- The enemy's Chill is applied with the other non-damaging ailments
 		if modDB:Flag(nil, "Chill") and actor ~= env.enemy then
 			local ailmentData = data.nonDamagingAilment

@@ -2664,10 +2664,6 @@ return function(mod, flag, skill)
 ["mine_throwing_speed_+%_per_frenzy_charge"] = {
 	mod("MineLayingSpeed", "INC", nil, 0, 0, { type = "Multiplier", var = "FrenzyCharge" }),
 },
-["remote_mined_by_support"] = {
-	flag("ManaCostGainAsReservation"),
-	flag("LifeCostGainAsReservation"),
-},
 ["mine_critical_strike_chance_+%_per_power_charge"] = {
 	mod("CritChance", "INC", nil, 0, KeywordFlag.Mine, { type = "Multiplier", var = "PowerCharge" }),
 },

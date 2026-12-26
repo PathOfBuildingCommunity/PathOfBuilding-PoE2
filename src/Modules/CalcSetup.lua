@@ -405,6 +405,16 @@ function calcs.buildModListForNode(env, node, reuse, incSmallPassiveSkill, inclu
 		modList = scaledList
 	end
 
+	for _, mod in ipairs(modList) do
+		for _, tag in ipairs(mod) do
+			for k, v in pairs(tag) do
+				if type(v) == "string" then
+					tag[k] = v:gsub("{Node}", "Tree:"..node.id)
+				end
+			end
+		end
+	end
+
 	return modList
 end
 

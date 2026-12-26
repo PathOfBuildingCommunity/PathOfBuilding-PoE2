@@ -838,6 +838,9 @@ function calcs.buildOutput(build, mode)
 		if env.modDB:Flag(nil, "Elusive") then
 			t_insert(combatList, "Elusive")
 		end
+		if env.modDB:Flag(nil, "StolenSight") then
+			t_insert(combatList, "Stolen Sight")
+		end
 		table.sort(buffList)
 		env.player.breakdown.SkillBuffs = { modList = { } }
 		for _, name in ipairs(buffList) do
