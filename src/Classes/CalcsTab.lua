@@ -723,7 +723,7 @@ function CalcsTabClass:GetPowerCalculator(metric)
 	if not metric or metric.combinedOffDef then
 		return function(override) return combinedPowerStats(calculate(override, full, nil, skipEHP)) end, combinedPowerStats(base)
 	end
-	local options = full and base.FullDPS and { fullDPSOnly = true, prepareMeleeHits = true } or nil
+	local options = full and base.FullDPS and { fullDPSOnly = true, prepareMeleeHits = true, reusePassives = true } or nil
 	local get = data.powerStatList.GetFromOutput
 	return function(override)
 		return get(calculate(override, full, options, skipEHP), metric)
