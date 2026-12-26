@@ -1652,7 +1652,6 @@ return function(mod, flag, skill)
 ["non_damaging_ailment_effect_+%"] = {
 	mod("EnemyChillMagnitude", "INC", nil),
 	mod("EnemyShockMagnitude", "INC", nil),
-	mod("EnemyFreezeBuildup", "INC", nil),
 },
 ["lightning_ailment_effect_+%"] = {
 	mod("EnemyShockMagnitude", "INC", nil),
@@ -1667,7 +1666,6 @@ return function(mod, flag, skill)
 },
 ["cold_ailment_effect_+%"] = {
 	mod("EnemyChillMagnitude", "INC", nil),
-	mod("EnemyFreezeBuildup", "INC", nil),
 },
 ["hit_damage_freeze_multiplier_+%"] = {
 	mod("EnemyFreezeBuildup", "INC", nil),
