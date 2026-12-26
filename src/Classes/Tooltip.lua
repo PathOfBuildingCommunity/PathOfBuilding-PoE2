@@ -611,6 +611,15 @@ end
 
 -- Opens the tooltip of the keyword under the cursor, replacing any opened from the same tooltip, and draws all open ones
 function TooltipClass:DrawKeywordTooltips(viewPort)
+	-- Close tooltips when the cursor leaves both them and their keyword
+	for i = #self.keywordTooltips, 1, -1 do
+		local bounds, anchor = self.keywordTooltips[i].drawnBounds, self.keywordTooltips[i].anchor
+		-- We also have an extra margin for crossing over gaps
+		if isMouseInRegion(anchor) or isMouseInRegion({ x = bounds.x - 6, y = bounds.y - 6, width = bounds.width + 12, height = bounds.height + 12 }) then
+			break
+		end
+		self.keywordTooltips[i] = nil
+	end
 	local tooltip, depth = self:GetTooltipUnderCursor()
 	if tooltip then
 		local hovered
