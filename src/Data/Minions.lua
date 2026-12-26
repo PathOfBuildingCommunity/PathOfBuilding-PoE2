@@ -74,7 +74,7 @@ minions["SummonedRagingSpirit"] = {
 		"MinionMeleeStep",
 	},
 	modList = {
-		mod("SkillData", "LIST", { key = "attackSpeedFinal" }, 0, 0), -- MonsterSummonedSkullFastAttack1 [active_skill_attack_speed_+%_final = 40]
+		mod("SkillData", "LIST", { key = "attackSpeedFinal", value = 40 }, 0, 0), -- MonsterSummonedSkullFastAttack1 [active_skill_attack_speed_+%_final = 40]
 		-- set_item_drop_slots [set_item_drop_slots = 0]
 		-- set_action_attack_or_cast_time_uses_animation_length [set_action_attack_or_cast_time_uses_animation_length = 0]
 	},

@@ -30421,6 +30421,9 @@ skills["ShadowAssaultPlayer"] = {
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				melee = true, -- melee attack type or stat, and not a projectile
 			},
+			baseMods = {
+				skill("doubleHitFraction", 2 / 3),
+			},
 			constantStats = {
 				{ "melee_conditional_step_distance", 10 },
 				{ "base_melee_dash_range", 68 },

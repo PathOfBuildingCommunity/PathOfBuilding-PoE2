@@ -359,10 +359,16 @@ directiveTable.emit = function(state, args, out)
 		for i = 1, 6 do
 			if mod["Stat"..i] then
 				modStats = ' [' .. mod["Stat"..i].Id .. ' = ' .. mod["Stat"..i.."Value"][1] .. ']'
-				if skillStatMap[mod["Stat"..i].Id] then
-					local newMod = skillStatMap[mod["Stat"..i].Id][1]
-					--mod("Speed", "INC", -80, ModFlag.Cast, KeywordFlag.Curse)
-					out:write('\t\tmod("', newMod.name, '", "', newMod.type, '", ', newMod.value and type(newMod.value) ~= "boolean" and tableToString(newMod.value) or (skillStatMap[mod["Stat"..i].Id].value or mod["Stat"..i.."Value"][1] * (skillStatMap[mod["Stat"..i].Id].mult or 1) / (skillStatMap[mod["Stat"..i].Id].div or 1)), ', ', newMod.flags or 0, ', ', newMod.keywordFlags or 0)
+				local map = skillStatMap[mod["Stat"..i].Id]
+				if map then
+					local newMod = map[1]
+					local value = map.value or mod["Stat"..i.."Value"][1] * (map.mult or 1) / (map.div or 1)
+					if newMod.name == "SkillData" and newMod.value.value == nil then
+						value = tableToString({ key = newMod.value.key, value = value })
+					elseif newMod.value and type(newMod.value) ~= "boolean" then
+						value = tableToString(newMod.value)
+					end
+					out:write('\t\tmod("', newMod.name, '", "', newMod.type, '", ', value, ', ', newMod.flags or 0, ', ', newMod.keywordFlags or 0)
 					for _, extra in ipairs(newMod) do
 						out:write(', ', tableToString(extra))
 					end
