@@ -2834,6 +2834,7 @@ local specialModList = {
 	["you cannot be impaled"] = { flag("ImpaleImmune") },
 	["cannot dodge roll or sprint"] = { flag("Condition:CannotDodgeRoll"), flag("Condition:CannotSprint") },
 	["you cannot sprint"] = { flag("Condition:CannotSprint") },
+	["movement speed bonus from sprinting is halved"] = { flag("HalvesSprintMovementSpeed") },
 	-- Exerted Attacks
 	["exerted attacks deal (%d+)%% increased damage"] = function(num) return { mod("ExertIncrease", "INC", num, nil, ModFlag.Attack, 0) } end,
 	["exerted attacks have (%d+)%% chance to deal double damage"] = function(num) return { mod("ExertDoubleDamageChance", "BASE", num, nil, ModFlag.Attack, 0) } end,
@@ -2843,16 +2844,26 @@ local specialModList = {
 	["ancestrally boosted attacks deal (%d+)%% increased damage"] = function(num) return { mod("AncestralBoostDamage", "INC", num, nil, ModFlag.Attack, 0) } end,
 	["(%d+)%% increased area of effect of ancestrally boosted attacks"] = function(num) return { mod("AncestralBoostAreaOfEffect", "INC", num, nil, ModFlag.Attack, 0) } end,
 	["every second slam skill you use yourself is ancestrally boosted"] = {
-		flag("AncestralEmpowerment", { type = "SkillType", skillType = SkillType.Slam }),
-		flag("Condition:AncestrallyBoosted", { type = "SkillType", skillType = SkillType.Slam }),
+		flag("AncestralEmpowerment", { type = "SkillType", skillType = SkillType.Slam }, { type = "SkillType", skillType = SkillType.Triggered, neg = true }),
+		flag("Condition:AncestrallyBoosted", { type = "SkillType", skillType = SkillType.Slam }, { type = "SkillType", skillType = SkillType.Triggered, neg = true }),
 	},
+	-- Boosted, by any type of Boost
+	["boosted skills deal (%d+)%% increased damage"] = function(num) return { mod("BoostedSkillDamage", "INC", num) } end,
+	["boosted skills have (%d+)%% increased area of effect"] = function(num) return { mod("BoostedSkillAreaOfEffect", "INC", num) } end,
+	["boosted skills have a (%d+)%% chance to intimidate on hit"] = { mod("EnemyModifier", "LIST", { mod = flag("Condition:Intimidated", { type = "Condition", var = "IntimidatedByBoostedSkill" }) }) },
+	["(%d+)%% increased effect of intimidate inflicted by boosted skills"] = function(num) return { -- scales the base 10% increased Damage taken and 10% reduced Damage
+		mod("EnemyModifier", "LIST", { mod = mod("DamageTaken", "INC", num / 10, { type = "Condition", var = "IntimidatedByBoostedSkill" }) }),
+		mod("EnemyModifier", "LIST", { mod = mod("Damage", "INC", -num / 10, { type = "Condition", var = "IntimidatedByBoostedSkill" }) }),
+	} end,
+	["gain onslaught for %d+ seconds on killing blow with boosted skills"] = { flag("Condition:Onslaught", { type = "Condition", var = "KilledWithBoostedSkillRecently" }) },
+	["skills gain (%d+) glory when you use a boosted skill"] = function(num) return { mod("GloryOnBoostedSkillUse", "BASE", num) } end,
 	-- Aftershocks (Surpassing: every full 100% is a guaranteed Aftershock)
 	["(%d+)%% surpassing chance for slam skills to cause an aftershock"] = function(num) return { mod("AftershockChance", "BASE", num, { type = "SkillType", skillType = SkillType.Slam }) } end,
-	["(%d+)%% surpassing chance for slam skills you use yourself to cause an aftershock"] = function(num) return { mod("AftershockChance", "BASE", num, { type = "SkillType", skillType = SkillType.Slam }) } end, -- Earthbreaker (Titan Ascendancy)
-	["(%d+)%% surpassing chance for mace slam skills you use yourself to cause an aftershock"] = function(num) return { mod("AftershockChance", "BASE", num, nil, ModFlag.Mace, 0, { type = "SkillType", skillType = SkillType.Slam }) } end,
-	["(%d+)%% surpassing chance for shapeshift slam skills you use yourself to cause an aftershock"] = function(num) return { mod("AftershockChance", "BASE", num, { type = "SkillType", skillType = SkillType.Slam }, { type = "SkillType", skillType = SkillType.Shapeshift }) } end,
+	["(%d+)%% surpassing chance for slam skills you use yourself to cause an aftershock"] = function(num) return { mod("AftershockChance", "BASE", num, { type = "SkillType", skillType = SkillType.Slam }, { type = "SkillType", skillType = SkillType.Triggered, neg = true }) } end, -- Earthbreaker (Titan Ascendancy)
+	["(%d+)%% surpassing chance for mace slam skills you use yourself to cause an aftershock"] = function(num) return { mod("AftershockChance", "BASE", num, nil, ModFlag.Mace, 0, { type = "SkillType", skillType = SkillType.Slam }, { type = "SkillType", skillType = SkillType.Triggered, neg = true }) } end,
+	["(%d+)%% surpassing chance for shapeshift slam skills you use yourself to cause an aftershock"] = function(num) return { mod("AftershockChance", "BASE", num, { type = "SkillType", skillType = SkillType.Slam }, { type = "SkillType", skillType = SkillType.Shapeshift }, { type = "SkillType", skillType = SkillType.Triggered, neg = true }) } end,
 	["(%d+)%% surpassing chance for empowered slams to cause an aftershock"] = function(num) return { mod("AftershockChance", "BASE", num, { type = "SkillType", skillType = SkillType.Slam }, { type = "Condition", var = "Empowered" }) } end,
-	["slam skills you use yourself cause an additional aftershock"] = { mod("AftershockChance", "BASE", 100, { type = "SkillType", skillType = SkillType.Slam }) }, -- Hrimnor's Hymn
+	["slam skills you use yourself cause an additional aftershock"] = { mod("AftershockChance", "BASE", 100, { type = "SkillType", skillType = SkillType.Slam }, { type = "SkillType", skillType = SkillType.Triggered, neg = true }) }, -- Hrimnor's Hymn
 	-- Leech Related
 	["life leech is instant"] = { mod("InstantLifeLeech", "BASE", 100), },
 	["mana leech is instant"] = { mod("InstantManaLeech", "BASE", 100), },
@@ -2987,6 +2998,18 @@ local specialModList = {
 	["grants %d+ rage on ([%D]+)"] = {
 		flag("Condition:CanGainRage"),
 	},
+	["gain %d+ rage when ([%D]+)"] = {
+		flag("Condition:CanGainRage"),
+	},
+	["gain %d+ rage when hit by an enemy during effect"] = {
+		flag("Condition:CanGainRage", { type = "Condition", var = "UsingFlask" }),
+	},
+	["gain %d+ rage when any life flask effect ends if you have at least (%d+) strength"] = function(num) return {
+		flag("Condition:CanGainRage", { type = "StatThreshold", stat = "Str", threshold = num }),
+	} end,
+	["gain %d+ rage per second while sprinting"] = {
+		flag("Condition:CanGainRage", { type = "Condition", var = "SprintedRecently" }),
+	},
 	["gain %d+ rage on hit with axes"] = {
 		flag("Condition:CanGainRage"),
 	},
@@ -3015,6 +3038,9 @@ local specialModList = {
 		flag("Condition:CanGainRage"),
 	},
 	["warcries grant (%d+) rage per (%d+) enemy power, up to (%d+)"] = {
+		flag("Condition:CanGainRage"),
+	},
+	["warcries grant %d+ rage per %d+ power of enemies in range"] = {
 		flag("Condition:CanGainRage"),
 	},
 	["exerted attacks deal (%d+)%% more attack damage if a warcry sacrificed rage recently"] = function(num) return { mod("ExertAttackIncrease", "MORE", num, nil, ModFlag.Attack, 0) } end,
@@ -5305,6 +5331,10 @@ local specialModList = {
 	["monsters cannot block your attacks"] = { mod("EnemyModifier", "LIST", { mod = flag("CannotBlockAttacks") }) },
 	["damage t?a?k?e?n? from blocked hits cannot bypass energy shield"] = { flag("BlockedDamageDoesntBypassES", { type = "Condition", var = "EVBypass", neg = true }) },
 	["damage t?a?k?e?n? from unblocked hits always bypasses energy shield"] = { flag("UnblockedDamageDoesBypassES", { type = "Condition", var = "EVBypass", neg = true }) },
+	["recover (%d+)%% of maximum life and mana when you use a warcry"] = function(num) return {
+		mod("LifeOnWarcry", "BASE", 1, { type = "PercentStat", stat = "Life", percent = num }),
+		mod("ManaOnWarcry", "BASE", 1, { type = "PercentStat", stat = "Mana", percent = num }),
+	} end,
 	["recover (%d+) life when you block"] = function(num) return { mod("LifeOnBlock", "BASE", num) } end,
 	["recover (%d+) runic ward when you block"] = function(num) return { mod("WardOnBlock", "BASE", num) } end,
 	["recover (%d+) energy shield when you block spell damage"] = function(num) return { mod("EnergyShieldOnSpellBlock", "BASE", num) } end,
@@ -6136,6 +6166,10 @@ local specialModList = {
 	},
 	["regenerate (%d+) rage per second for every (%d+) life recovery per second from regeneration"] = function(num, _, div) return {
 		mod("RageRegen", "BASE", num, {type = "PercentStat", stat = "LifeRegen", percent = tonumber(num/div*100) }),
+		flag("Condition:CanGainRage"),
+	} end,
+	["regenerate (%d+)%% of your maximum rage per second"] = function(num) return {
+		mod("RageRegenPercent", "BASE", num),
 		flag("Condition:CanGainRage"),
 	} end,
 	["regenerate (%d+) rage per second"] = function(num) return {

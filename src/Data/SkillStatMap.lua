@@ -857,6 +857,9 @@ return function(mod, flag, skill)
 ["skill_area_of_effect_+%_final_in_sand_stance"] = {
 	mod("AreaOfEffect", "MORE", nil, 0, 0, { type = "Condition", var = "SandStance" }),
 },
+["skill_area_of_effect_+%_final_if_sprinted_recently"] = {
+	mod("AreaOfEffect", "MORE", nil, 0, 0, { type = "Condition", var = "SprintedRecently" }),
+},
 ["area_of_effect_+%_final_per_removable_power_frenzy_or_endurance_charge"] = {
 	mod("AreaOfEffect", "MORE", nil, ModFlag.Spell, 0, { type = "Multiplier", var = "RemovableTotalCharges" }),
 },
@@ -2982,6 +2985,10 @@ return function(mod, flag, skill)
 ["slam_aftershock_chance_%"] = {
 	mod("AftershockChance", "BASE", nil)
 },
+["slam_aftershocks_+_if_sprinted_recently"] = {
+	mod("AftershockChance", "BASE", nil, 0, 0, { type = "Condition", var = "SprintedRecently" }),
+	mult = 100,
+},
 ["base_number_of_earthquakes_allowed"] = {
 	mod("ActiveEarthquakeLimit", "BASE", nil),
 },
@@ -3010,6 +3017,25 @@ return function(mod, flag, skill)
 ["double_ancestral_boost_effect"] = {
 	mod("Multiplier:AncestralBoostEffect", "BASE", nil),
 	value = 1,
+},
+["strikes_are_ancestrally_boosted"] = {
+	flag("Condition:AncestrallyBoosted"),
+	flag("MaxBoostedUptimeRatio"),
+},
+["support_ancestral_call_damage_+%_final"] = {
+	mod("Damage", "MORE", nil),
+},
+-- Only the uptime of these Boosts is modelled, for modifiers that apply to all Boosted Skills
+["support_infernal_ancestors_spells_have_ancestral_boost_when_cast_interval_ms"] = {
+	mod("BoostInterval", "BASE", nil),
+	div = 1000,
+},
+["support_vampiric_strikes_empower_after_x_ms"] = {
+	mod("BoostInterval", "BASE", nil),
+	div = 1000,
+},
+["your_strikes_are_vampirically_boosted"] = {
+	flag("Condition:Boosted"),
 },
 -- Curse
 ["curse_effect_+%"] = {
@@ -3273,6 +3299,20 @@ return function(mod, flag, skill)
 },
 ["gain_x%_of_maximum_rage_on_melee_hit"] = {
 	flag("Condition:CanGainRage", { type = "GlobalEffect", effectType = "Buff", effectName = "Rage" } ),
+},
+["gain_x_rage_on_hit_bleeding_enemy"] = {
+	flag("Condition:CanGainRage", { type = "GlobalEffect", effectType = "Buff", effectName = "Rage" } ),
+},
+["support_deaths_fury_gain_x%_of_darkness_consumed_as_rage"] = {
+	flag("Condition:CanGainRage", { type = "GlobalEffect", effectType = "Buff", effectName = "Rage" } ),
+},
+["support_hide_of_helbrym_gain_rage_from_%_of_damage_taken"] = {
+	flag("Condition:CanGainRage", { type = "GlobalEffect", effectType = "Buff", effectName = "Rage" } ),
+},
+["walking_calamity_base_rage_regeneration_per_minute"] = {
+	mod("RageRegen", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" }),
+	flag("Condition:CanGainRage", { type = "GlobalEffect", effectType = "Buff", effectName = "Rage" } ),
+	div = 60,
 },
 ["warcry_grant_X_rage_per_5_power"] = {
 	flag("Condition:CanGainRage", { type = "GlobalEffect", effectType = "Buff", effectName = "Rage" } ),
