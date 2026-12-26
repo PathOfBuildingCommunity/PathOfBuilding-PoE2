@@ -106,6 +106,21 @@ local function number(value)
 	end
 end
 
+-- Combined heat maps need every field, even when only one score changes.
+local function decodeHeatMap(stats, baseline, checkBaseline)
+	if type(stats) ~= "table" then
+		return
+	end
+	for key, expected in pairs(baseline) do
+		local value = number(stats[key])
+		if not value or (checkBaseline and value ~= expected) then
+			return
+		end
+		stats[key] = value
+	end
+	return stats
+end
+
 -- The worker sends only scalar output fields used for stat comparisons.
 -- Preserve floating point precision across the JSON boundary as for scores.
 local function decodeStats(output)
@@ -153,7 +168,12 @@ function PowerReportWorkerMessage(id, reportId, seq, payload)
 	end
 	local phase = pending.phase
 	if not phase and not pending.hover then
-		state.ready = number(payload) == state.report.baseline
+		if state.report.stat then
+			state.ready = number(payload) == state.report.baseline
+		else
+			local stats, pos = dkjson.decode(payload)
+			state.ready = pos == #payload + 1 and decodeHeatMap(stats, state.report.baseline, true) ~= nil
+		end
 		if not state.ready then
 			return reject(pending, "mismatched baseline")
 		end
@@ -178,7 +198,12 @@ function PowerReportWorkerMessage(id, reportId, seq, payload)
 		return
 	end
 	for index = 1, pending.count do
-		local score = number(values[index])
+		local score
+		if state.report.stat then
+			score = number(values[index])
+		else
+			score = decodeHeatMap(values[index], state.report.baseline)
+		end
 		if not score then
 			return reject(pending, "invalid score")
 		end

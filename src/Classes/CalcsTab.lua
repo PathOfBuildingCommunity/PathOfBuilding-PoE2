@@ -533,8 +533,8 @@ function CalcsTabClass:BuildOutput(validateWeaponSets)
 end
 
 function CalcsTabClass:CanUsePowerReportWorkers(metric)
-	-- Offence/Defence needs several outputs for each node.
-	return main.powerReportPool and self.miscCalculator and metric and metric.stat ~= nil and not metric.ignoreForNodes
+	-- Before the first dropdown selection, nil means the default Offence/Defence heat map.
+	return main.powerReportPool and self.miscCalculator and (not metric or metric.combinedOffDef or (metric.stat ~= nil and not metric.ignoreForNodes))
 end
 
 local function createPowerBuilder(self, builder)
@@ -558,7 +558,7 @@ local function createPowerBuilder(self, builder)
 		end)
 		local reason
 		if snapshot then
-			self.powerReportWorker, reason = pool.Start(helpers, snapshot, metric.stat, baseline)
+			self.powerReportWorker, reason = pool.Start(helpers, snapshot, metric and metric.stat, baseline)
 		end
 		self.preparingPowerReport = nil
 		if helpers == 3 and not self.powerReportWorker then
@@ -700,14 +700,28 @@ local function powerCacheKey(env, node)
 	return key
 end
 
--- Resolve player, minion and transformed stats once, in the state that ran
--- the calculation. Only the combined heat map needs the full output table.
+-- Keep only the inputs to CalculateCombinedOffDefStat. The same fields
+-- also verify that each helper loaded the desktop's baseline.
+local function combinedPowerStats(output)
+	return {
+		CombinedDPS = output.CombinedDPS + (output.Minion and output.Minion.CombinedDPS or 0),
+		Life = output.Life,
+		LifeUnreserved = output.LifeUnreserved,
+		Armour = output.Armour,
+		EnergyShield = output.EnergyShieldRecoveryCap or output.EnergyShield,
+		Evasion = output.Evasion,
+		LifeRegenRecovery = output.LifeRegenRecovery,
+		EnergyShieldRegenRecovery = output.EnergyShieldRegenRecovery,
+	}
+end
+
+-- Resolve player, minion and transformed stats once, in the state that ran the calculation.
 function CalcsTabClass:GetPowerCalculator(metric)
 	local calculate, base = self:GetMiscCalculator()
 	local full = metric and metric.stat == "FullDPS"
 	local skipEHP = not (metric and metric.requiresEHP)
-	if not metric or not metric.stat or metric.ignoreForNodes then
-		return function(override) return calculate(override, full, nil, skipEHP) end, base
+	if not metric or metric.combinedOffDef then
+		return function(override) return combinedPowerStats(calculate(override, full, nil, skipEHP)) end, combinedPowerStats(base)
 	end
 	local options = full and base.FullDPS and { fullDPSOnly = true } or nil
 	local get = data.powerStatList.GetFromOutput
@@ -895,13 +909,11 @@ end
 function CalcsTabClass:CalculateCombinedOffDefStat(original, modified)
 	local defence = (original.LifeUnreserved - modified.LifeUnreserved) / m_max(3000, modified.Life) +
 					(original.Armour - modified.Armour) / m_max(10000, modified.Armour) +
-					((original.EnergyShieldRecoveryCap or original.EnergyShield) - (modified.EnergyShieldRecoveryCap or modified.EnergyShield)) / m_max(3000, (modified.EnergyShieldRecoveryCap or modified.EnergyShield)) +
+					(original.EnergyShield - modified.EnergyShield) / m_max(3000, modified.EnergyShield) +
 					(original.Evasion - modified.Evasion) / m_max(10000, modified.Evasion) +
 					(original.LifeRegenRecovery - modified.LifeRegenRecovery) / 500 +
 					(original.EnergyShieldRegenRecovery - modified.EnergyShieldRegenRecovery) / 1000
-	local modifiedDps = modified.CombinedDPS + (modified.Minion and modified.Minion.CombinedDPS or 0)
-	local dpsIncr = original.CombinedDPS + (original.Minion and original.Minion.CombinedDPS or 0) - modifiedDps
-	return dpsIncr / modifiedDps, defence
+	return (original.CombinedDPS - modified.CombinedDPS) / modified.CombinedDPS, defence
 end
 
 function CalcsTabClass:GetMiscCalculator()

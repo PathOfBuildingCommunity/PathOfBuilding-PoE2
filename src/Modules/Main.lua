@@ -1058,7 +1058,7 @@ function main:OpenOptionsPopup(savedState)
 		{ defaultLabelSpacingPx, 0, 0, 16 }, "^7Power Report workers:")
 	controls.powerReportWorkersRestart = new("LabelControl"):LabelControl({ "LEFT", controls.powerReportWorkers, "RIGHT" },
 		{ 8, 0, 0, 16 }, "^7Restart required to take effect")
-	controls.powerReportWorkers.tooltipText = "With 4 workers, 3 calculate scores and 1 handles the interface.\nExtra workers load in the background and can use several GB of RAM.\nApplies to single-stat Power Reports. Offence/Defence runs on the main thread."
+	controls.powerReportWorkers.tooltipText = "With 4 workers, 3 calculate scores and 1 handles the interface.\nExtra workers load in the background and can use several GB of RAM."
 
 	nextRow()
 	controls.colorPositive = new("EditControl"):EditControl({ "TOPLEFT", controls.sectionAnchor, "TOPLEFT" }, { currentX + defaultLabelPlacementX, currentY, 100, 18 }, tostring(self.colorPositive:gsub('^(^)', '0')), nil, nil, 8, function(buf)

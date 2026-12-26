@@ -126,7 +126,8 @@ local function run()
 			return restored
 		end
 
-		return score(baseline), function(job, tooltip)
+		local initial = metric.combinedOffDef and dkjson.encode(comparisonStats(baseline)) or score(baseline)
+		return initial, function(job, tooltip)
 			local override = { addNodes = restore(job.add), removeNodes = restore(job.remove) }
 			if tooltip then
 				if job.granted then
@@ -135,7 +136,8 @@ local function run()
 				-- Stat differences need the complete player and minion outputs.
 				return comparisonStats(compare(override))
 			end
-			return score(calculate(override))
+			local output = calculate(override)
+			return metric.combinedOffDef and comparisonStats(output) or score(output)
 		end
 	end
 

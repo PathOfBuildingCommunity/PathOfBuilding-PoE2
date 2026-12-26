@@ -253,7 +253,7 @@ describe("Power Report workers", function()
 		local other = { id = 8, alloc = true }
 		node.path = { node, other }
 		local first = tab:UpdatePowerReportHover(node)
-		now = 99
+		now = 49
 		tab:UpdatePowerReportHover(node)
 		assert.is_nil(report.hover)
 		local work = job(node.id)
@@ -274,7 +274,7 @@ describe("Power Report workers", function()
 			assert.is_not_nil(respond)
 			return respond, helper
 		end
-		now = 100
+		now = 50
 		tab:UpdatePowerReportHover(node)
 		local stale = hoverReply()
 		local second = tab:UpdatePowerReportHover(other)
@@ -298,6 +298,43 @@ describe("Power Report workers", function()
 		assert.are.equal(1, progress())
 		tab:CancelPowerReportWorker()
 		assert.is_nil(tab:UpdatePowerReportHover(other))
+	end)
+
+	it("retries incomplete Offence/Defence scores only on helpers with matching baselines", function()
+		local base = {
+			Life = 3000, LifeUnreserved = 2500, Armour = 1000, Evasion = 500, EnergyShield = 1000,
+			EnergyShieldRecoveryCap = 750, LifeRegenRecovery = 0, EnergyShieldRegenRecovery = 0,
+			CombinedDPS = 20, Minion = { CombinedDPS = 80 },
+		}
+		local tab = setmetatable({ miscCalculator = { error, base } }, common.classes.CalcsTab)
+		local _, baseline = tab:GetPowerCalculator()
+		pool.Warm(3)
+		warm()
+		local report = pool.Start(3, "<build/>", nil, baseline)
+		local stats = copyTable(baseline)
+		for i, state in ipairs(report.workers) do
+			local _, reply = receive(state.worker.id)
+			stats.EnergyShield = i == 1 and "1000" or "750"
+			reply(stats)
+		end
+		assert.matches("mismatched baseline", report.error)
+		local work = job(1)
+		local evaluate = report:Evaluator({ work }, error)
+		local builder = coroutine.create(function() return evaluate(work.override) end)
+		assert(coroutine.resume(builder))
+		assert.is_nil(PowerReportWorkerRequest(report.workers[1].worker.id))
+		local _, incomplete = receive(report.workers[2].worker.id)
+		stats.EnergyShield = nil
+		incomplete({ stats })
+		assert(coroutine.resume(builder))
+		local _, retry = receive(report.workers[3].worker.id)
+		stats.CombinedDPS, stats.EnergyShield = "125", "1125"
+		retry({ stats })
+		local ok, output = coroutine.resume(builder)
+		assert(ok)
+		local offence, defence = tab:CalculateCombinedOffDefStat(output, baseline)
+		assert.are.equal(0.25, offence)
+		assert.are.equal(0.125, defence)
 	end)
 
 	it("keeps scoring off the UI through startup, a failed tooltip and an incomplete batch", function()
