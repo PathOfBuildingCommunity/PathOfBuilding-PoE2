@@ -1597,7 +1597,7 @@ function buildMode:OpenSavePopup(mode)
 		if mode == "LIST" then
 			self:CloseBuild()
 		elseif mode == "EXIT" then
-			Exit()
+			launch:RequestExit()
 		elseif mode == "UPDATE" then
 			launch:ApplyUpdate(launch.updateAvailable)
 		end
@@ -2815,7 +2815,7 @@ function buildMode:SaveDBFile()
 	if action == "LIST" then
 		self:CloseBuild()
 	elseif action == "EXIT" then
-		Exit()
+		launch:RequestExit()
 	elseif action == "UPDATE" then
 		launch:ApplyUpdate(launch.updateAvailable)
 	end
