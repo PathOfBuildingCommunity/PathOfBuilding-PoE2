@@ -237,6 +237,69 @@ describe("Power Report workers", function()
 		return { override = { addNodes = { [{ id = id }] = true } } }
 	end
 
+	it("discards a stale hover and retries a lost comparison without counting it as a score", function()
+		pool.Warm(3)
+		warm()
+		local report = pool.Start(3, "<build/>", "FullDPS", 100)
+		for _, id in ipairs(ids) do
+			local _, reply = receive(id)
+			reply(100)
+		end
+		local tab = setmetatable({
+			build = { spec = { allocMode = 0 } }, mainEnv = { grantedPassives = { } },
+			powerReportWorker = report, powerBuilder = true,
+		}, common.classes.CalcsTab)
+		local node = { id = 5, intuitiveLeapLikesAffecting = { } }
+		local other = { id = 8, alloc = true }
+		node.path = { node, other }
+		local first = tab:UpdatePowerReportHover(node)
+		now = 99
+		tab:UpdatePowerReportHover(node)
+		assert.is_nil(report.hover)
+		local work = job(node.id)
+		local evaluate, progress = report:Evaluator({ work }, error)
+		local builder = coroutine.create(function() return evaluate(work.override) end)
+		local score
+		local function hoverReply()
+			assert(coroutine.resume(builder))
+			local helper, respond
+			for _, id in ipairs(ids) do
+				local request, reply = receive(id)
+				if request and request.tooltip then
+					helper, respond = id, reply
+				elseif request then
+					score = reply
+				end
+			end
+			assert.is_not_nil(respond)
+			return respond, helper
+		end
+		now = 100
+		tab:UpdatePowerReportHover(node)
+		local stale = hoverReply()
+		local second = tab:UpdatePowerReportHover(other)
+		stale({ { Life = "1" }, { Life = "2" } })
+		assert.is_nil(first.outputs)
+		assert.is_nil(second.outputs)
+		now = 200
+		tab:UpdatePowerReportHover(other)
+		local _, lost = hoverReply()
+		local failedWorker = second.pending.worker
+		launch:OnSubError(lost, "private/path/Calc.lua:42: attempt to index <secret>")
+		assert.are.equal("Power Report worker " .. lost .. " (tooltip): Calc.lua:42: attempt to index", failedWorker.error)
+		local retry = hoverReply()
+		retry({ { Life = "120", Minion = { Life = "17" } } })
+		assert.are.equal(17, second.outputs[1].Minion.Life)
+		assert.are.equal(0, progress())
+		score({ 130 })
+		local ok, output = coroutine.resume(builder)
+		assert(ok)
+		assert.are.equal(130, output)
+		assert.are.equal(1, progress())
+		tab:CancelPowerReportWorker()
+		assert.is_nil(tab:UpdatePowerReportHover(other))
+	end)
+
 	it("keeps scoring off the UI through startup, a failed tooltip and an incomplete batch", function()
 		pool.Warm(3)
 		local report = pool.Start(3, "<build/>", "MinionLife", 100)

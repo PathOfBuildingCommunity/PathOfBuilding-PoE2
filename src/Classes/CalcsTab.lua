@@ -582,8 +582,51 @@ local function pathOverride(node, path)
 	return node.alloc and { removeNodes = nodes } or { addNodes = nodes }
 end
 
+-- The tooltip compares an item grant by ID, but allocated passives by node.
+function CalcsTabClass:GetNodeComparisonOverrides(node, path)
+	local granted = self.mainEnv.grantedPassives[node.id]
+	if granted and not node.alloc then
+		return { removeNodes = { [node.id] = true } }
+	end
+	local single = nodeOverride(node)
+	if not granted and path and #path > 1 and (node.alloc or #node.intuitiveLeapLikesAffecting == 0) then
+		return single, pathOverride(node, path)
+	end
+	return single
+end
+
+-- The timer belongs to one uninterrupted hover on the main tree. Start it
+-- even while the report is still preparing its snapshot.
+function CalcsTabClass:UpdatePowerReportHover(node, tracePath)
+	local report = self.powerReportWorker
+	local active = self.powerBuilder or (self.pathPowerWanted and self.pathPowerQueue)
+	if not node or not active or (report and report.exhausted) or not (report or self.preparingPowerReport) then
+		self.powerReportHover = nil
+		if report then
+			report.hover = nil
+		end
+		return
+	end
+	local hover = self.powerReportHover
+	local path = node.alloc and node.depends or tracePath or node.path
+	if not hover or hover.node ~= node or hover.path ~= path or hover.allocMode ~= self.build.spec.allocMode then
+		hover = { node = node, path = path, allocMode = self.build.spec.allocMode, since = GetTime() }
+		self.powerReportHover = hover
+		if report then
+			report.hover = nil
+		end
+	end
+	if report and not hover.jobs and GetTime() - hover.since >= 100 then
+		hover.jobs = { self:GetNodeComparisonOverrides(node, path) }
+		hover.tried = { }
+		report.hover = hover
+	end
+	return hover
+end
+
 function CalcsTabClass:CancelPowerReportWorker()
 	self.preparingPowerReport = nil
+	self.powerReportHover = nil
 	if self.powerReportWorker then
 		self.powerReportWorker:Stop()
 		self.powerReportWorker = nil
