@@ -630,7 +630,19 @@ function GemSelectClass:Draw(viewPort, noTooltip)
 			end
 		end
 		local gemInstance = self.skillsTab.displayGroup.gemList[self.index]
-		local pin = self.tooltip:UpdatePin(mOver and gemInstance or nil)
+		-- Each gem slot has its own tooltip, but only one of them should be pinned at a time
+		local otherHover = false
+		for _, slot in ipairs(self.skillsTab.gemSlots) do
+			local other = slot.nameSpec
+			if other ~= self and other:IsShown() then
+				if mOver and other.tooltip.pinned and other.tooltip:GetTooltipUnderCursor() then
+					-- This slot is covered by the other slot's pinned tooltip
+					mOver = false
+				end
+				otherHover = otherHover or other:IsMouseOver()
+			end
+		end
+		local pin = self.tooltip:UpdatePin(mOver and gemInstance or nil, otherHover)
 		if (mOver or pin) and (not self.skillsTab.selControl or self.skillsTab.selControl._className ~= "GemSelectControl" or not self.skillsTab.selControl.dropped) and (not noTooltip or self.forceTooltip) then
 			local cursorX, cursorY = GetCursorPos()
 			-- Clear the update params too, so the dropdown hover tooltip above knows to rebuild
