@@ -532,6 +532,44 @@ function CalcsTabClass:BuildOutput(validateWeaponSets)
 	self.miscCalculator = { miscCalcFunc, miscCalcBase }
 end
 
+function CalcsTabClass:CanUsePowerReportWorkers(metric)
+	-- Offence/Defence needs several outputs for each node.
+	return main.powerReportPool and self.miscCalculator and metric and metric.stat ~= nil and not metric.ignoreForNodes
+end
+
+local function createPowerBuilder(self, builder)
+	local metric = self.powerStat
+	if self.powerReportWorker or not self:CanUsePowerReportWorkers(metric) or coroutine.running() then
+		return coroutine.create(builder)
+	end
+	-- Only launch helpers from the main frame. Snapshot preparation can yield
+	-- between items and is cancelled with this builder if the build changes.
+	self.preparingPowerReport = true
+	local helpers = main.activePowerReportWorkers - 1
+	local pool = main.powerReportPool
+	pool.Warm(helpers)
+	local function prepareWorker(baseline)
+		local start = GetTime()
+		local snapshot = self.build:SaveDB("power report", function()
+			if GetTime() - start >= 4 then
+				coroutine.yield()
+				start = GetTime()
+			end
+		end)
+		local reason
+		if snapshot then
+			self.powerReportWorker, reason = pool.Start(helpers, snapshot, metric.stat, baseline)
+		end
+		self.preparingPowerReport = nil
+		if helpers == 3 and not self.powerReportWorker then
+			error("Could not start Power Report workers.\n" .. (reason or "The build snapshot could not be created."), 0)
+		end
+	end
+	return coroutine.create(function()
+		return builder(self, prepareWorker)
+	end)
+end
+
 local function nodeOverride(node)
 	return node.alloc and { removeNodes = { [node] = true } } or { addNodes = { [node] = true } }
 end
@@ -545,6 +583,11 @@ local function pathOverride(node, path)
 end
 
 function CalcsTabClass:CancelPowerReportWorker()
+	self.preparingPowerReport = nil
+	if self.powerReportWorker then
+		self.powerReportWorker:Stop()
+		self.powerReportWorker = nil
+	end
 	if self.powerBuilder then
 		self.powerBuilder = nil
 		self.powerBuilderProgress = nil
@@ -568,11 +611,12 @@ function CalcsTabClass:BuildPower()
 		self.powerBuildFlag = false
 		self.powerMax = nil
 		self.pathPowerQueue = nil
-		self.powerBuilder = coroutine.create(self.PowerBuilder)
+		self.powerBuilder = createPowerBuilder(self, self.PowerBuilder)
 	elseif not self.powerBuilder and self.pathPowerQueue and self.pathPowerWanted then
-		self.powerBuilder = coroutine.create(self.PathPowerBuilder)
+		self.powerBuilder = createPowerBuilder(self, self.PathPowerBuilder)
 	end
 	if self.powerBuilder then
+		-- The previous resume may have waited several frames for a worker.
 		self.powerBuilderFrameStart = GetTime()
 		local res, errMsg = coroutine.resume(self.powerBuilder, self)
 		if not res then
@@ -594,6 +638,7 @@ function CalcsTabClass:BuildPower()
 				self.build.powerBuilderCallback(pathsPending)
 			end
 		elseif self.build.powerBuilderProgressCallback then
+			-- A coroutine can yield while waiting for the helpers' results.
 			local progress = self.powerBuilderProgress
 			self.build.powerBuilderProgressCallback(progress and progress() or 0, self.pathPowerQueue ~= nil)
 		end
@@ -671,8 +716,12 @@ end
 local function powerEvaluator(self, jobs, calculate)
 	self.powerBuilderFrameStart = GetTime()
 	local completed = 0
+	local getCompleted
+	if self.powerReportWorker then
+		calculate, getCompleted = self.powerReportWorker:Evaluator(jobs, calculate)
+	end
 	self.powerBuilderProgress = function()
-		local count = completed
+		local count = getCompleted and getCompleted() or completed
 		return #jobs > 0 and math.min(99, m_floor(count / #jobs * 100)) or 0
 	end
 	return function(job)

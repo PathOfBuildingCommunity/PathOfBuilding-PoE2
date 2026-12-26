@@ -193,3 +193,128 @@ Implicits: 0
 		assert.is_false(tree.powerBuilderToastActive)
 	end)
 end)
+
+describe("Power Report workers", function()
+	local json = require("dkjson")
+	local pool, ids, now
+	local originalLaunch, originalPath, originalScripts, originalMessage, originalRequest, originalTime
+	before_each(function()
+		originalLaunch, originalPath, originalScripts = LaunchSubScript, GetScriptPath, launch.subScripts
+		originalMessage, originalRequest, originalTime = PowerReportWorkerMessage, PowerReportWorkerRequest, GetTime
+		launch.subScripts, ids, now = { }, { }, 0
+		_G.GetTime = function() return now end
+		_G.GetScriptPath = function() return "." end
+		_G.LaunchSubScript = function(_, _, _, id)
+			table.insert(ids, id)
+			return id
+		end
+		pool = LoadModule("Modules/PowerReportWorker")
+	end)
+
+	after_each(function()
+		_G.LaunchSubScript, _G.GetScriptPath, launch.subScripts = originalLaunch, originalPath, originalScripts
+		_G.PowerReportWorkerMessage, _G.PowerReportWorkerRequest, _G.GetTime = originalMessage, originalRequest, originalTime
+	end)
+
+	-- Stand in for SimpleGraphic's message delivery, leaving scheduling to the pool.
+	local function receive(id)
+		local raw = PowerReportWorkerRequest(id)
+		if raw and raw ~= "stop" then
+			local request = json.decode(raw)
+			return request, function(result)
+				PowerReportWorkerMessage(id, request.generation, request.seq, json.encode(result))
+			end
+		end
+	end
+
+	local function warm()
+		for _, id in ipairs(ids) do
+			PowerReportWorkerMessage(id, 0, 0, "warm")
+		end
+	end
+
+	local function job(id)
+		return { override = { addNodes = { [{ id = id }] = true } } }
+	end
+
+	it("keeps scoring off the UI through startup, a failed tooltip and an incomplete batch", function()
+		pool.Warm(3)
+		local report = pool.Start(3, "<build/>", "MinionLife", 100)
+		local jobs = { job(1), job(2), job(3), job(4) }
+		report.hover = { jobs = { jobs[1].override }, tried = { } }
+		local snapshots = 0
+		local evaluate, progress = report:Evaluator(jobs, error)
+		local builder = coroutine.create(function()
+			for i, work in ipairs(jobs) do
+				assert.are.equal(i, evaluate(work.override))
+			end
+		end)
+		assert(coroutine.resume(builder))
+		warm()
+		local failedBatch, failedHover = false, false
+		while coroutine.status(builder) ~= "dead" do
+			assert(coroutine.resume(builder))
+			local received = false
+			for _, id in ipairs(ids) do
+				local request, reply = receive(id)
+				if request then
+					received = true
+					if request.snapshot then
+						snapshots = snapshots + 1
+						reply(100)
+					elseif request.tooltip then
+						PowerReportWorkerMessage(id, request.generation, request.seq, "failed:Calc.lua:42: attempt to index")
+						assert.is_nil(report.hover.pending)
+						failedHover = true
+					elseif not failedBatch then
+						failedBatch = true
+						reply({ })
+					else
+						local scores = { }
+						for i, task in ipairs(request.jobs) do
+							scores[i] = task.add[1]
+						end
+						reply(scores)
+					end
+				end
+			end
+			assert(received or coroutine.status(builder) == "dead", "no worker made progress")
+		end
+		assert.is_true(failedBatch and failedHover)
+		assert.matches("invalid or incomplete batch", report.error)
+		assert.is_true(snapshots > #ids)
+		assert.are.equal(#jobs, progress())
+	end)
+
+	it("stops instead of scoring on the UI when all baselines disagree", function()
+		pool.Warm(1)
+		launch:OnSubFinished(ids[1], false, "private/path/Build.lua:42: cannot open private/file.xml")
+		local missing, reason = pool.Start(3, "<build/>", "FullDPS", 100)
+		assert.is_nil(missing)
+		assert.are.equal("Power Report worker 1 (startup): Build.lua:42: cannot open", reason)
+		ids = { }
+		pool.Warm(3)
+		warm()
+		local report = pool.Start(3, "<build/>", "FullDPS", 100)
+		for _, id in ipairs(ids) do
+			local _, reply = receive(id)
+			reply(99)
+		end
+		local work = job(1)
+		local evaluate = report:Evaluator({ work }, error)
+		local failure
+		local tab = setmetatable({
+			build = {
+				treeTab = { FailPowerReport = function(_, message) failure = message end },
+				powerBuilderCallback = function() error("published a partial report") end,
+			},
+			powerBuilder = coroutine.create(function() evaluate(work.override) end),
+			powerReportWorker = report,
+		}, common.classes.CalcsTab)
+		tab:BuildPower()
+		assert.matches("No Power Report workers", failure)
+		assert.matches("snapshot.*mismatched baseline", failure)
+		assert.is_nil(tab.powerBuilder)
+		assert.is_nil(tab.powerReportWorker)
+	end)
+end)

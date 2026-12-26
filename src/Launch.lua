@@ -224,6 +224,11 @@ function launch:OnSubError(id, errMsg)
 		if errMsg then
 			self:ShowErrMsg("In download callback: %s", errMsg)
 		end
+	elseif self.subScripts[id].onError then
+		local callbackErr = PCall(self.subScripts[id].onError, errMsg)
+		if callbackErr then
+			self:ShowErrMsg("In subscript error callback: %s", callbackErr)
+		end
 	end
 	self.subScripts[id] = nil
 end
@@ -251,11 +256,12 @@ function launch:OnSubFinished(id, ...)
 	self.subScripts[id] = nil
 end
 
-function launch:RegisterSubScript(id, callback)
+function launch:RegisterSubScript(id, callback, onError)
 	if id then
 		self.subScripts[id] = {
 			type = "CUSTOM",
 			callback = callback,
+			onError = onError,
 		}
 	end
 end
