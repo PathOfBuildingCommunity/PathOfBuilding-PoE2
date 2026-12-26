@@ -256,4 +256,42 @@ describe("TestAilments", function()
 		assert.are.near(baseHit * 0.60, build.calcsTab.mainOutput.AverageHit, baseHit * 0.005)
 		assert.are.near(2.5, build.calcsTab.mainOutput.IgniteMagnitudeEffect, 0.005)
 	end)
+
+	it("applies Herald of Blood buff increased Bleeding magnitude only to Bleeding while enabled", function()
+		build.itemsTab:CreateDisplayItemFromRaw([[
+			Rarity: Rare
+			Test Sword
+			Shortsword
+			100% chance to inflict Bleeding on Hit
+			100% chance to Poison on Hit
+		]])
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Herald of Blood 20/0  1")
+		runCallback("OnFrame")
+
+		local heraldGroup
+		for index, group in ipairs(build.skillsTab.socketGroupList) do
+			if group.displayLabel == "Herald of Blood" then
+				heraldGroup = group
+			else
+				build.mainSocketGroup = index
+			end
+		end
+		assert.is_not_nil(heraldGroup)
+		build.buildFlag = true
+		runCallback("OnFrame")
+
+		local withHerald = build.calcsTab.mainOutput
+		assert.are.near(1.26, withHerald.BleedMagnitudeEffect, 0.0001)
+		assert.are.equals(1, withHerald.PoisonMagnitudeEffect)
+
+		heraldGroup.enabled = false
+		build.buildFlag = true
+		runCallback("OnFrame")
+
+		local withoutHerald = build.calcsTab.mainOutput
+		assert.are.equals(1, withoutHerald.BleedMagnitudeEffect)
+		assert.are.equals(1, withoutHerald.PoisonMagnitudeEffect)
+		assert.are.near(withoutHerald.BleedDPS * 1.26, withHerald.BleedDPS, 0.0001)
+	end)
 end)
