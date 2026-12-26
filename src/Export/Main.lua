@@ -443,6 +443,8 @@ function main:OnFrame()
 		self.popups[1]:Draw(self.viewPort)
 		SetDrawLayer(0)
 	end
+	-- Tooltips can't be pinned here
+	self.pinnedTooltip = nil
 
 	wipeTable(self.inputEvents)
 	

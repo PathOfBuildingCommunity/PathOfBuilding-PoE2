@@ -329,13 +329,18 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			end
 		end
 	end
-	if self.tooltip:UpdatePin(hoverNode, hoverCompareNode) then
-		hoverNode = self.tooltip.pinned
-		hoverCompareNode = nil
-		treeClick = nil
-	end
-	if self.dragging then
-		self.tooltip.keywordTooltips = {}
+	if main.pinnedTooltip == self.tooltip then
+		local tooltip, depth = self.tooltip:GetTooltipUnderCursor()
+		-- The node's own tooltip can overlap the node, which should stay clickable
+		local inTooltip = tooltip and (depth > 0 or hoverNode ~= self.hoverNode)
+		if inTooltip or not (hoverNode or hoverCompareNode) then
+			hoverNode = self.hoverNode
+			hoverCompareNode = nil
+			treeClick = nil
+		end
+		if not hoverNode or IsKeyDown("CTRL") then
+			main.pinnedTooltip = nil
+		end
 	end
 	unseenPathHover = hoverNode and hoverNode.id == 5571 and not hoverNode.alloc or false
 	self.hoverNode = hoverNode
@@ -1294,15 +1299,12 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			SetDrawLayer(nil, 99)
 			-- draw below main tooltip
 			if fatSkill then
-				self.skillTooltip:Draw(ttX, ttY + ttHeight + 5, nil, nil,
+				self.skillTooltip:DrawNow(ttX, ttY + ttHeight + 5, nil, nil,
 					viewPort)
 			-- draw to the right of main tooltip
 			else
-				self.skillTooltip:Draw(ttX + ttWidth + 5, ttY, nil, nil,
+				self.skillTooltip:DrawNow(ttX + ttWidth + 5, ttY, nil, nil,
 					viewPort)
-			end
-			if self.tooltip.pinned then
-				self.tooltip:DrawKeywordTooltips(viewPort)
 			end
 		end
 		::continueNode::

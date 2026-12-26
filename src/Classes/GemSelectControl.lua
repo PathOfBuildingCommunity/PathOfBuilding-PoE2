@@ -629,21 +629,8 @@ function GemSelectClass:Draw(viewPort, noTooltip)
 			   DrawImage(nil, x, y, width, height)
 			end
 		end
-		local gemInstance = self.skillsTab.displayGroup.gemList[self.index]
-		-- Each gem slot has its own tooltip, but only one of them should be pinned at a time
-		local otherHover = false
-		for _, slot in ipairs(self.skillsTab.gemSlots) do
-			local other = slot.nameSpec
-			if other ~= self and other:IsShown() then
-				if mOver and other.tooltip.pinned and other.tooltip:GetTooltipUnderCursor() then
-					-- This slot is covered by the other slot's pinned tooltip
-					mOver = false
-				end
-				otherHover = otherHover or other:IsMouseOver()
-			end
-		end
-		local pin = self.tooltip:UpdatePin(mOver and gemInstance or nil, otherHover)
-		if (mOver or pin) and (not self.skillsTab.selControl or self.skillsTab.selControl._className ~= "GemSelectControl" or not self.skillsTab.selControl.dropped) and (not noTooltip or self.forceTooltip) then
+		if mOver and (not self.skillsTab.selControl or self.skillsTab.selControl._className ~= "GemSelectControl" or not self.skillsTab.selControl.dropped) and (not noTooltip or self.forceTooltip) then
+			local gemInstance = self.skillsTab.displayGroup.gemList[self.index]
 			local cursorX, cursorY = GetCursorPos()
 			-- Clear the update params too, so the dropdown hover tooltip above knows to rebuild
 			self.tooltip:Clear(true)
@@ -656,11 +643,11 @@ function GemSelectClass:Draw(viewPort, noTooltip)
 
 			colorS = 0.5
 			colorA = 0.5
-			if not pin and (cursorX > (x + width - 18)) then
+			if not IsKeyDown("ALT") and cursorX > (x + width - 18) then
 				colorS = 1
 				self.tooltip:Clear()
 				self.tooltip:AddLine(16, "Only show Support gems")
-			elseif not pin and (cursorX > (x + width - 40) and cursorX < (cursorX + width - 20)) then
+			elseif not IsKeyDown("ALT") and (cursorX > (x + width - 40) and cursorX < (cursorX + width - 20)) then
 				colorA = 1
 				self.tooltip:Clear()
 				self.tooltip:AddLine(16, "Only show Active gems")
@@ -686,9 +673,6 @@ function GemSelectClass:Draw(viewPort, noTooltip)
 
 			SetDrawLayer(nil, 10)
 			self.tooltip:Draw(x, y, width, height, viewPort)
-			if self.tooltip.pinned then
-				self.tooltip:DrawKeywordTooltips(viewPort)
-			end
 			SetDrawLayer(nil, 0)
 		end
 	end

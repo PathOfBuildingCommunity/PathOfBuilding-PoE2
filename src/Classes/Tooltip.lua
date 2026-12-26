@@ -570,29 +570,6 @@ function TooltipClass:CalculateColumns(ttY, ttX, ttH, ttW, viewPort)
 
 	return columns, maxColumnHeight, drawStack, extraColumnWidth
 end
--- Hold Alt to keep the tooltip open, so the cursor can move into it.
--- Hovering another node outside the tooltip switches to that node instead
----@return boolean holdTooltip
-function TooltipClass:UpdatePin(hover, other)
-	local alt = IsKeyDown("ALT")
-	local holdTooltip = false
-	if alt and self.pinned then
-		local tooltip, depth = self:GetTooltipUnderCursor()
-		-- The node's own tooltip can overlap the node, which should stay clickable
-		local inTooltip = tooltip and (depth > 0 or hover ~= self.pinned)
-		holdTooltip = inTooltip or not (hover or other)
-	end
-	local pinned = alt and (holdTooltip and self.pinned or hover) or nil
-	if pinned ~= self.pinned then
-		self.keywordTooltips = {}
-	end
-	self.pinned = pinned
-	self.drawnBounds = nil
-	if self.sideTooltip then
-		self.sideTooltip.drawnBounds = nil
-	end
-	return holdTooltip
-end
 
 -- Returns the topmost open tooltip under the cursor, and its depth: 0 is the node's tooltip, 1 and up are keywords
 function TooltipClass:GetTooltipUnderCursor()
@@ -600,6 +577,11 @@ function TooltipClass:GetTooltipUnderCursor()
 		local tooltip = self.keywordTooltips[depth] or self
 		if tooltip.drawnBounds and isMouseInRegion(tooltip.drawnBounds) then
 			return tooltip, depth
+		end
+	end
+	for _, child in ipairs(self.childTooltips or { }) do
+		if child.drawnBounds and isMouseInRegion(child.drawnBounds) then
+			return child, 0
 		end
 	end
 	local side = self.sideTooltip
@@ -649,9 +631,10 @@ function TooltipClass:DrawKeywordTooltips(viewPort)
 	for i, keywordTooltip in ipairs(self.keywordTooltips) do
 		local anchor = keywordTooltip.anchor
 		SetDrawLayer(nil, 100 + i)
-		keywordTooltip:Draw(anchor.x, anchor.y, anchor.width, anchor.height, viewPort)
+		keywordTooltip:DrawNow(anchor.x, anchor.y, anchor.width, anchor.height, viewPort)
 	end
 end
+
 --- Draws tooltip to screen
 ---@param x number x-coordinate to draw the tooltip at
 ---@param y number y-coordinate to draw the tooltip at
@@ -659,7 +642,32 @@ end
 ---@param h number|nil optional height of the UI element being hovered over. Needs to be provided alongside `w`
 ---@param viewPort table A table `{x, y, width, height}` contains active screen boundaries
 function TooltipClass:Draw(x, y, w, h, viewPort)
+	if not IsKeyDown("ALT") or self.alwaysShown then
+		return self:DrawNow(x, y, w, h, viewPort)
+	end
+	-- Once the owner stops drawing the pinned tooltip, main:OnFrame does so instead
+	local pinned = main.pinnedTooltip
+	if pinned and pinned ~= self and pinned:GetTooltipUnderCursor() then
+		return
+	end
+	if pinned ~= self or self.drawArgs[1] ~= x or self.drawArgs[2] ~= y then
+		self.keywordTooltips = { }
+	end
+	self.drawArgs = { x, y, w, h, viewPort }
+	main.pinnedTooltip = self
+	self:DrawPinned()
+end
+
+function TooltipClass:DrawPinned()
+	main.pinnedTooltipDrawn = true
+	self:DrawNow(unpack(self.drawArgs, 1, 5))
+	self:DrawKeywordTooltips(self.drawArgs[5])
+end
+
+-- Draws the tooltip without pinning it
+function TooltipClass:DrawNow(x, y, w, h, viewPort)
 	self.keywordRects = { }
+	self.drawnBounds = nil
 	if #self.lines == 0 then
 		return
 	end
@@ -947,7 +955,7 @@ function TooltipClass:Draw(x, y, w, h, viewPort)
 		for _, tt in ipairs(self.childTooltips) do
 			local childW, childH = tt:GetSize(viewPort)
 			local furthestAllowedX = viewPort.width - childW / 2
-			tt:Draw(math.min(ttX + ttW, furthestAllowedX), yPos, nil, nil,
+			tt:DrawNow(math.min(ttX + ttW, furthestAllowedX), yPos, nil, nil,
 				viewPort)
 			-- next tooltip goes below this one
 			yPos = yPos + childH
