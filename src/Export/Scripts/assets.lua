@@ -37,6 +37,7 @@ local defaultMaxWidth = 1500
 local sheets = {
 	assetSheets.newSheet("gem-icons", defaultMaxWidth, 100),
 	assetSheets.newSheet("gem-backgrounds", defaultMaxWidth, 100),
+	assetSheets.newSheet("gem-items", defaultMaxWidth, 100),
 }
 local function getSheet(name)
 	return name == "gem-icons" and sheets[1] or sheets[2]
@@ -61,6 +62,10 @@ for skillGem in dat("SkillGems"):Rows() do
 			hoverImage = asset and asset.path
 		end
 		assetSheets.addToSheet(getSheet("gem-backgrounds"), hoverImage, "gem-backgrounds", commonMetadata(name))
+	end
+	local gemImage = skillGem.BaseItemType.ItemVisualIdentityKey.DDSFile
+	if not skillGem.IsSupport and gemImage:find("/Gems/New/") and not gemImage:find("BlankGem") then
+		assetSheets.addToSheet(sheets[3], string.lower(gemImage), "gem-items", commonMetadata(skillGem.BaseItemType.Id))
 	end
 end
 
