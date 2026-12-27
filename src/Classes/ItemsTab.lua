@@ -748,6 +748,14 @@ holding Shift will put it in the second.]])
 	end
 
 	-- Section: Catalysts
+	local function refreshCatalyst()
+		self.displayItem:BuildAndParseRaw()
+		if self.displayItem.crafted then
+			-- Reselecting an affix would replace its independent rolls with the first slider's value.
+			self:UpdateAffixControls()
+		end
+		self:UpdateDisplayItemTooltip()
+	end
 	self.controls.displayItemSectionCatalyst = new("Control"):Control({ "TOPLEFT", self.controls.displayItemSectionQuality, "BOTTOMLEFT" }, { 0, 0, 0, function()
 		return (self.controls.displayItemCatalyst:IsShown() or self.controls.displayItemCatalystQualityEdit:IsShown()) and 28 or 0
 	end})
@@ -780,30 +788,14 @@ holding Shift will put it in the second.]])
 				end
 				self.controls.displayItemCatalystQualityEdit:SetText(self.displayItem.catalystQuality)
 			end
-			if self.displayItem.crafted then
-				for i = 1, self.displayItem.affixLimit do
-					-- Force affix selectors to update
-					local drop = self.controls["displayItemAffix"..i]
-					drop.selFunc(drop.selIndex, drop.list[drop.selIndex])
-				end
-			end
-			self.displayItem:BuildAndParseRaw()
-			self:UpdateDisplayItemTooltip()
+			refreshCatalyst()
 		end)
 	self.controls.displayItemCatalyst.shown = function()
 		return self.displayItem and (self.displayItem.crafted or self.displayItem.hasModTags) and (self.displayItem.canHaveCatalyst or self.displayItem.base.type == "Amulet" or self.displayItem.base.type == "Ring" or self.displayItem.base.type == "Jewel")
 	end
 	self.controls.displayItemCatalystQualityEdit = new("EditControl"):EditControl({ "LEFT", self.controls.displayItemCatalyst, "RIGHT" }, { 2, 0, 60, 20 }, nil, nil, "%D", 2, function(buf)
 		self.displayItem.catalystQuality = tonumber(buf)
-		if self.displayItem.crafted then
-			for i = 1, self.displayItem.affixLimit do
-				-- Force affix selectors to update
-				local drop = self.controls["displayItemAffix"..i]
-				drop.selFunc(drop.selIndex, drop.list[drop.selIndex])
-			end
-		end
-		self.displayItem:BuildAndParseRaw()
-		self:UpdateDisplayItemTooltip()
+		refreshCatalyst()
 	end)
 	self.controls.displayItemCatalystQualityEdit.shown = function()
 		return self.displayItem and (self.displayItem.crafted or self.displayItem.hasModTags) and self.displayItem.catalyst and self.displayItem.catalyst > 0
