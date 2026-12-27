@@ -5771,6 +5771,7 @@ local specialModList = {
 	["effect is not removed when unreserved mana is filled"] = {
 		flag("ManaFlaskEffectNotRemoved")
 	},
+	["this flask cannot be used but applies its effect constantly"] = { flag("ManaFlaskEffectNotRemoved") },
 	["life flask effects are not removed when unreserved life is filled"] = {
 		flag("LifeFlaskEffectNotRemoved")
 	},

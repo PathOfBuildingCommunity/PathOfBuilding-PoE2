@@ -213,6 +213,20 @@ describe("TestDefence", function()
 		assert.are.near(output.LifeRecovery * 0.15, output.WardRecovery, 0.01)
 	end)
 
+	it("applies recovery from Lavianga's Spirits constantly", function()
+		local flask = new("Item"):Item("Rarity: UNIQUE\nLavianga's Spirits\nGargantuan Mana Flask\nThis Flask cannot be Used but applies its Effect constantly")
+		build.itemsTab:AddItem(flask)
+		build.itemsTab.slots["Flask 2"]:SetSelItemId(flask.id)
+		build.itemsTab.slots["Flask 2"].active = true
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.are.near(flask.flaskData.manaTotal / flask.flaskData.duration, build.calcsTab.mainOutput.ManaRecovery, 0.1)
+
+		-- Unlocking Bonded modifiers rebuilds item mod lists, which must keep the constant effect
+		flask:GetActiveModListForSlotNum(nil, true)
+		assert.is_true(flask.flaskData.manaEffectNotRemoved)
+	end)
+
 	it("includes runic ward in comprehensive net recovery", function()
 		build.configTab.input.customMods = "+100 to maximum Runic Ward"
 		build.configTab.input.enemyDamageType = "DamageOverTime"
