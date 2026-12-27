@@ -1,6 +1,6 @@
 describe("CompareTab calcs", function()
 	local originalGetCursorPos
-	local cursorX, cursorY
+	local cursorX, cursorY = 0, 0
 
 	before_each(function()
 		newBuild()

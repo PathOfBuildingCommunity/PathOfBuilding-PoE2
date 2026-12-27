@@ -103,9 +103,9 @@ describe("TestPassiveScaling", function()
 		end)
 
 		it("scales and caps Area of Effect for Sword Skills only", function()
-			build.skillsTab:PasteSocketGroup("Bonespear Field 20/0  1")
+			build.skillsTab:PasteSocketGroup("Engage 20/0  1")
 			local baseSwordOutput = equipItem("Weapon 1", "Rarity: Normal\nShortsword")
-			assert.are.equals("Bonespear Field", build.calcsTab.mainEnv.player.mainSkill.activeEffect.grantedEffect.name)
+			assert.are.equals("Engage", build.calcsTab.mainEnv.player.mainSkill.activeEffect.grantedEffect.name)
 			local baseSwordArea = baseSwordOutput.AreaOfEffectMod
 			assert.is_true(baseSwordArea > 0)
 
@@ -123,7 +123,10 @@ describe("TestPassiveScaling", function()
 
 			-- Bow attack must not receive Sword Skills Area of Effect
 			build.configTab.input.multiplierKilledRecently = 0
+			build.skillsTab:PasteSocketGroup("Escape Shot 20/0  1")
+			build.mainSocketGroup = #build.skillsTab.socketGroupList
 			local baseBowOutput = equipItem("Weapon 1", "Rarity: Normal\nCrude Bow")
+			assert.is_true(baseBowOutput.AreaOfEffectMod > 0)
 			build.configTab.input.multiplierKilledRecently = 15
 			local activeBowOutput = recalculate()
 			assert.are.near(baseBowOutput.AreaOfEffectMod, activeBowOutput.AreaOfEffectMod, 1e-4)

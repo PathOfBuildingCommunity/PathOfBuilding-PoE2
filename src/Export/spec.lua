@@ -1664,6 +1664,196 @@ return {
 			width=150
 		}
 	},
+	affinities={
+		[1]={
+			list=false,
+			name="Tier",
+			refTo="AffinityTiers",
+			type="Key",
+			width=150
+		},
+		[2]={
+			list=false,
+			name="Key",
+			refTo="",
+			type="Int",
+			width=150
+		},
+		[3]={
+			list=false,
+			name="Name",
+			refTo="",
+			type="String",
+			width=240
+		},
+		[4]={
+			list=false,
+			name="Type",
+			refTo="AffinityTypes",
+			type="Key",
+			width=150
+		},
+		[5]={
+			list=false,
+			name="Stat1",
+			refTo="Stats",
+			type="Key",
+			width=200
+		},
+		[6]={
+			list=false,
+			name="Stat2",
+			refTo="Stats",
+			type="Key",
+			width=200
+		},
+		[7]={
+			list=false,
+			name="Stat3",
+			refTo="Stats",
+			type="Key",
+			width=200
+		},
+		[8]={
+			list=false,
+			name="Stat4",
+			refTo="Stats",
+			type="Key",
+			width=200
+		},
+		[9]={
+			list=false,
+			name="Stat5",
+			refTo="Stats",
+			type="Key",
+			width=200
+		},
+		[10]={
+			list=false,
+			name="Stat6",
+			refTo="Stats",
+			type="Key",
+			width=200
+		},
+		[11]={
+			list=false,
+			name="Stat7",
+			refTo="Stats",
+			type="Key",
+			width=200
+		},
+		[12]={
+			list=false,
+			name="Value1",
+			refTo="",
+			type="Int",
+			width=150
+		},
+		[13]={
+			list=false,
+			name="Value2",
+			refTo="",
+			type="Int",
+			width=150
+		},
+		[14]={
+			list=false,
+			name="Value3",
+			refTo="",
+			type="Int",
+			width=150
+		},
+		[15]={
+			list=false,
+			name="Value4",
+			refTo="",
+			type="Int",
+			width=150
+		},
+		[16]={
+			list=false,
+			name="Value5",
+			refTo="",
+			type="Int",
+			width=150
+		},
+		[17]={
+			list=false,
+			name="Value6",
+			refTo="",
+			type="Int",
+			width=150
+		},
+		[18]={
+			list=false,
+			name="Value7",
+			refTo="",
+			type="Int",
+			width=150
+		}
+	},
+	affinitystats={
+		[1]={
+			list=false,
+			name="Stat",
+			refTo="Stats",
+			type="Key",
+			width=200
+		},
+		[2]={
+			list=false,
+			name="Tier",
+			refTo="AffinityTiers",
+			type="Key",
+			width=150
+		}
+	},
+	affinitytiers={
+		[1]={
+			list=false,
+			name="Id",
+			refTo="",
+			type="String",
+			width=150
+		},
+		[2]={
+			list=false,
+			name="BonusCount",
+			refTo="",
+			type="Int",
+			width=150
+		},
+		[3]={
+			list=false,
+			name="AffinityCount",
+			refTo="",
+			type="Int",
+			width=150
+		}
+	},
+	affinitytypes={
+		[1]={
+			list=false,
+			name="Tag",
+			refTo="Tags",
+			type="Key",
+			width=150
+		},
+		[2]={
+			list=false,
+			name="ItemCountStat",
+			refTo="Stats",
+			type="Key",
+			width=250
+		},
+		[3]={
+			list=false,
+			name="TrackingStat",
+			refTo="Stats",
+			type="Key",
+			width=250
+		}
+	},
 	afflictionbalanceperlevel={
 		[1]={
 			list=false,
@@ -11588,6 +11778,36 @@ return {
 			list=false,
 			name="Animation",
 			refTo="MiscAnimated",
+			type="Key",
+			width=150
+		}
+	},
+	charmempowerments={
+		[1]={
+			list=false,
+			name="Id",
+			refTo="",
+			type="String",
+			width=150
+		},
+		[2]={
+			list=false,
+			name="BaseItemType",
+			refTo="BaseItemTypes",
+			type="Key",
+			width=150
+		},
+		[3]={
+			list=false,
+			name="Word",
+			refTo="Words",
+			type="Key",
+			width=150
+		},
+		[4]={
+			list=false,
+			name="BuffTemplate",
+			refTo="BuffTemplates",
 			type="Key",
 			width=150
 		}
@@ -48273,6 +48493,64 @@ return {
 			width=150
 		}
 	},
+	passiveskillqueststaticrewards={
+		[1]={
+			list=false,
+			name="PassiveSkill",
+			refTo="PassiveSkills",
+			type="Key",
+			width=150
+		},
+		[2]={
+			list=false,
+			name="",
+			refTo="",
+			type="Key",
+			width=150
+		},
+		[3]={
+			list=false,
+			name="UnlockText",
+			refTo="",
+			type="String",
+			width=150
+		},
+		[4]={
+			list=false,
+			name="",
+			refTo="",
+			type="Key",
+			width=150
+		},
+		[5]={
+			list=false,
+			name="Description",
+			refTo="",
+			type="String",
+			width=150
+		},
+		[6]={
+			list=false,
+			name="",
+			refTo="",
+			type="Bool",
+			width=150
+		},
+		[7]={
+			list=false,
+			name="Icon",
+			refTo="",
+			type="String",
+			width=150
+		},
+		[8]={
+			list=false,
+			name="",
+			refTo="PassiveSkills",
+			type="Key",
+			width=150
+		}
+	},
 	passiveskills={
 		[1]={
 			list=false,
@@ -48732,10 +49010,10 @@ return {
 		},
 		[66]={
 			list=false,
-			name="",
-			refTo="",
+			name="VariantType",
+			refTo="PassiveSkillVariantTypes",
 			type="Key",
-			width=150
+			width=230
 		},
 		[67]={
 			list=false,
@@ -48788,7 +49066,7 @@ return {
 		},
 		[74]={
 			list=false,
-			name="",
+			name="onlyWeaponSet",
 			refTo="",
 			type="Bool",
 			width=150

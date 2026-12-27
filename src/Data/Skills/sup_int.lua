@@ -4,7 +4,7 @@
 -- Intelligence support gems
 -- Skill data (c) Grinding Gear Games
 --
-			return function(skills, mod, flag, skill)
+return function(skills, mod, flag, skill)
 ---@cast mod SkillModFunction
 skills["SupportAbidingHexPlayer"] = {
 	name = "Abiding Hex",
@@ -939,7 +939,7 @@ skills["SupportBlazingCriticalPlayer"] = {
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
 				["support_blazing_crits_gain_%_fire_damage_with_attacks_on_critical_hit"] = {
-					mod("DamageGainAsFire", "BASE", nil, ModFlag.Attack, 0, { type = "Condition", var = "CritRecently" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Blazing Critical", unscalable = true }),
+					mod("DamageGainAsFire", "BASE", nil, ModFlag.Attack, 0, { type = "Condition", var = "BlazingCritical" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Blazing Critical", unscalable = true }),
 				},
 				["support_blazing_crits_base_duration_ms"] = {
 					-- Display only
@@ -1007,8 +1007,8 @@ skills["TriggeredBoneShrapnelPlayer"] = {
 			label = "Bone Shrapnel Explosion",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_bone_shrapnel",
--- 1.0 removed the life percentage stat, and it doesn't seem to exist elsewhere.
--- Do replace this if it returns later
+			-- 1.0 removed the life percentage stat, and it doesn't seem to exist elsewhere.
+			-- Do replace this if it returns later
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				spell = true, -- Spell type, support-granted non-attack with SpellHit context
@@ -2379,7 +2379,7 @@ skills["SupportCracklingBarrierPlayer"] = {
 	levels = {
 		[1] = { levelRequirement = 0, },
 	},
-			grantsThornsDamage = true,
+	grantsThornsDamage = true,
 	statSets = {
 		[1] = {
 			label = "Crackling Barrier",
@@ -3157,16 +3157,13 @@ skills["ChaosFrogExplosionPlayer"] = {
 		[39] = { critChance = 7, levelRequirement = 0, },
 		[40] = { critChance = 7, levelRequirement = 0, },
 	},
-			preDamageFunc = function(activeSkill, output)
-				local interval = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "ToadSpawnInterval")
-				if interval == 0 then
-					-- An inactive support cannot spawn toads or deal damage, including ailments.
-					activeSkill.skillData.hitTimeMultiplier = math.huge
-					activeSkill.skillModList:NewMod("DealNoDamage", "FLAG", true, "Doedre's Undoing")
-				else
-					activeSkill.skillData.hitTimeMultiplier = interval / 1000
-				end
-			end,
+	preDamageFunc = function(activeSkill, output)
+		local interval = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "ToadSpawnInterval")
+		if interval == 0 then
+			-- An inactive support cannot spawn toads or deal damage, including ailments.
+			activeSkill.skillModList:NewMod("DealNoDamage", "FLAG", true, "Doedre's Undoing")
+		end
+	end,
 	statSets = {
 		[1] = {
 			label = "Dark Consequences",
@@ -6409,9 +6406,6 @@ skills["TriggeredLivingLightningAttackPlayer"] = {
 				["living_lightning_maximum_number_of_attacks"] = {
 				mod("MinionModifier", "LIST", { mod = mod("RepeatCount", "BASE", nil), }),
 				},
-				["living_lightning_beam_attack_time_ms"] = {
-					mod("MinionModifier", "LIST", { mod = mod("Multiplier:LivingLightningAttackTime", "BASE", nil) }),
-				},
 			},
 			baseFlags = {
 				duration = true, -- duration stat on a minion summon, duration stat with Duration type
@@ -6535,9 +6529,6 @@ skills["TriggeredLivingLightningSpellPlayer"] = {
 			statMap = {
 				["living_lightning_maximum_number_of_attacks"] = {
 				mod("MinionModifier", "LIST", { mod = mod("RepeatCount", "BASE", nil), }),
-				},
-				["living_lightning_beam_attack_time_ms"] = {
-					mod("MinionModifier", "LIST", { mod = mod("Multiplier:LivingLightningAttackTime", "BASE", nil) }),
 				},
 			},
 			baseFlags = {
@@ -6692,9 +6683,6 @@ skills["TriggeredLivingLightningAttackPlayerTwo"] = {
 				["living_lightning_maximum_number_of_attacks"] = {
 				mod("MinionModifier", "LIST", { mod = mod("RepeatCount", "BASE", nil), }),
 				},
-				["living_lightning_beam_attack_time_ms"] = {
-					mod("MinionModifier", "LIST", { mod = mod("Multiplier:LivingLightningAttackTime", "BASE", nil) }),
-				},
 			},
 			baseFlags = {
 				duration = true, -- duration stat on a minion summon, duration stat with Duration type
@@ -6818,9 +6806,6 @@ skills["TriggeredLivingLightningSpellPlayerTwo"] = {
 			statMap = {
 				["living_lightning_maximum_number_of_attacks"] = {
 				mod("MinionModifier", "LIST", { mod = mod("RepeatCount", "BASE", nil), }),
-				},
-				["living_lightning_beam_attack_time_ms"] = {
-					mod("MinionModifier", "LIST", { mod = mod("Multiplier:LivingLightningAttackTime", "BASE", nil) }),
 				},
 			},
 			baseFlags = {
@@ -10939,7 +10924,7 @@ skills["TriggeredLundarasGalePlayer"] = {
 	name = "Gale",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/TwisterSkillIcon.dds",
-	description = "Fires multiple twisters over a short time, which moves forward erratically repeatedly Hitting enemies to deal Spell damage. The twisters will deal Passing extra damage of Elements matching Elemental Ground Surfaces they pass over, or which have already boosted the Triggering storm.",
+	description = "Fires multiple twisters over a short time, which moves forward erratically repeatedly Hitting enemies to deal Spell damage. The twisters will deal extra damage of Elements matching Elemental Ground Surfaces they pass over, or which have already boosted the Triggering storm.",
 	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Wind] = true, [SkillType.InteractsWithElementalGround] = true, [SkillType.AttackInPlace] = true, [SkillType.Spell] = true, [SkillType.Projectile] = true, [SkillType.ProjectilesNotFromUser] = true, [SkillType.Duration] = true, [SkillType.Physical] = true, },
 	castTime = 0,
 	qualityStats = {
@@ -10995,12 +10980,6 @@ skills["TriggeredLundarasGalePlayer"] = {
 			incrementalEffectiveness = 0.12999999523163,
 			damageIncrementalEffectiveness = 0.0068999999202788,
 			statDescriptionScope = "hurricane",
-			statMap = {
-				["twister_hit_interval_ms"] = {
-					skill("hitTimeOverride", nil),
-					div = 1000,
-				},
-			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				duration = true, -- duration stat with Duration type
@@ -11258,7 +11237,7 @@ skills["TriggeredManaFlareTwoPlayer"] = {
 	}
 }
 skills["TriggeredManaFlareTwoAttackPlayer"] = {
-	name = "Mana Flare(<<support_context_attack>>)",
+	name = "Mana Flare (<<support_context_attack>>)",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Triggerable] = true, [SkillType.Cooldown] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, [SkillType.UseGlobalStats] = true, [SkillType.NonWeaponAttack] = true, },
@@ -11272,7 +11251,7 @@ skills["TriggeredManaFlareTwoAttackPlayer"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Mana Flare()",
+			label = "Mana Flare ()",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_mana_flare",
 			baseFlags = {
@@ -11295,7 +11274,7 @@ skills["TriggeredManaFlareTwoAttackPlayer"] = {
 	}
 }
 skills["TriggeredManaFlareAttackPlayer"] = {
-	name = "Mana Flare(<<support_context_attack>>)",
+	name = "Mana Flare (<<support_context_attack>>)",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/iconbasicattack.dds",
 	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.Triggerable] = true, [SkillType.Cooldown] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Area] = true, [SkillType.AttackInPlace] = true, [SkillType.UseGlobalStats] = true, [SkillType.NonWeaponAttack] = true, },
@@ -11309,7 +11288,7 @@ skills["TriggeredManaFlareAttackPlayer"] = {
 	},
 	statSets = {
 		[1] = {
-			label = "Mana Flare()",
+			label = "Mana Flare ()",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_mana_flare",
 			baseFlags = {
@@ -12390,4 +12369,4 @@ skills["TriggeredWastingHexPlayer"] = {
 			},
 		},
 	}
-}			end
+}end

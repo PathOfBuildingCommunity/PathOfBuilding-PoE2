@@ -11,6 +11,7 @@ local Domains = {
 	Jewel = 11,
 	UniqueJewel = 22,
 	Veiled = 28,
+	Bloodmarked = 30,
 	-- not actually present on the table, but still referenced by mods
 	IncursionLimb = 37,
 	AssassinCoin = 40,
@@ -250,6 +251,9 @@ writeMods("../Data/ModItemExclusive.lua",
 	end)
 writeMods("../Data/ModVeiled.lua", function(mod)
 	return mod.Domain == Domains.Veiled and not mod.Id:match("Map")
+end)
+writeMods("../Data/ModBloodmarked.lua", function(mod)
+	return mod.Domain == Domains.Bloodmarked
 end)
 
 print("Mods exported.")
