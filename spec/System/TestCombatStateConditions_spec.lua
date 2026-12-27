@@ -60,6 +60,25 @@ describe("TestCombatStateConditions", function()
 		assert.is_true(math.abs(brokenOut.Evasion / baseEvasion - 1.3) < 1e-3)
 	end)
 
+	it("gates the Blazing Critical attack buff separately from a recent critical hit", function()
+		build.itemsTab:CreateDisplayItemFromRaw("New Item\nMarauding Mace\nQuality: 0")
+		build.itemsTab:AddDisplayItem()
+		build.skillsTab:PasteSocketGroup("Earthquake 20/0  1")
+		build.skillsTab:PasteSocketGroup("Spark 20/0  1\nBlazing Critical 1/0  1")
+		build.mainSocketGroup = 1
+
+		build.configTab.input.conditionCritRecently = true
+		assert.are.equals(0, recalc().MainHand.FireMin)
+		assert.True(build.configTab.varControls.conditionBlazingCritical.shown())
+
+		build.configTab.input.conditionCritRecently = false
+		build.configTab.input.conditionBlazingCritical = true
+		assert.is_true(recalc().MainHand.FireMin > 0)
+
+		build.mainSocketGroup = 2
+		assert.are.equals(0, recalc().FireMin)
+	end)
+
 	it("gates and toggles Ready Stance recently condition and implies UsedSkillRecently", function()
 		assertCleanParse("15% increased Damage if you have used a skill from Ready Stance Recently")
 

@@ -40,7 +40,8 @@ local weaponClassMap = {
 	["Bow"] = "Bow",
 	["Crossbow"] = "Crossbow",
 	["Fishing Rod"] = "Fishing Rod",
-	["Warstaff"] = "Staff",
+	["Warstaff"] = "Quarterstaff",
+	["Staff"] = "Staff",
 	["Two Hand Sword"] = "Two Hand Sword",
 	["Two Hand Axe"] = "Two Hand Axe",
 	["Two Hand Mace"] = "Two Hand Mace",
@@ -48,6 +49,10 @@ local weaponClassMap = {
 	["Flail"] = "Flail",
 	["Spear"] = "Spear",
 	["Talisman"] = "Talisman",
+	["Targe"] = "Targe",
+	["Tower Shield"] = "Tower Shield",
+	["Crest Shield"] = "Crest Shield",
+	["Buckler"] = "Buckler",
 }
 
 local gems = { }
