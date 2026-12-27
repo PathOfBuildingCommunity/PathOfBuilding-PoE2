@@ -15,7 +15,7 @@ describe("TestItemParse", function()
 		assert.are.equals("UNIQUE", item.rarity)
 	end)
 
-	it("ignores display-only Spear Throw grants without affecting levelled item skills", function()
+	it("keeps levelled item skills when a display line or affix grants a skill without a level", function()
 		for _, line in ipairs({ "Grants Skill: Spear Throw", "grants skill: spear throw" }) do
 			local mods, extra = modLib.parseMod(line)
 			assert.are.same({ }, mods)
@@ -25,6 +25,16 @@ describe("TestItemParse", function()
 		assert.are.equals(1, #item.grantedSkills)
 		assert.are.equals("FireballPlayer", item.grantedSkills[1].skillId)
 		assert.are.equals(5, item.grantedSkills[1].level)
+
+		local grant = "Grants Skill: Level 17 Purity of Fire"
+		local affix = "Grants Skill: Purity of Fire"
+		for _, lines in ipairs({ grant .. "\n" .. affix, affix .. "\n" .. grant }) do
+			local skills = new("Item"):Item(raw(lines, "Heavy Belt")).grantedSkills
+			assert.are.equal(1, #skills)
+			assert.are.equal(17, skills[1].level)
+		end
+		assert.are.equal(1, new("Item"):Item(raw(affix, "Heavy Belt")).grantedSkills[1].level)
+		assert.are.equal(2, #new("Item"):Item(raw(grant .. "\nGrants Skill: Level 1 Purity of Fire", "Heavy Belt")).grantedSkills)
 	end)
 
 	it("parses per-pierce projectile mods worded with 'they have Pierced'", function()
