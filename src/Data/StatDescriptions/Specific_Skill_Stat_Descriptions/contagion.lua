@@ -82,9 +82,35 @@ return {
 			[1]="skill_effect_duration"
 		}
 	},
+	[5]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]=1
+					}
+				},
+				text="Spreads Poison to {0} enemy"
+			},
+			[2]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Spreads Poison to {0} enemies"
+			}
+		},
+		stats={
+			[1]="skill_spreads_each_poison_X_times_across_available_targets_when_spreading_poisons"
+		}
+	},
 	["active_skill_area_of_effect_radius"]=1,
 	["active_skill_base_area_of_effect_radius"]=2,
 	["base_skill_effect_duration"]=3,
 	parent="skill_stat_descriptions",
-	["skill_effect_duration"]=4
+	["skill_effect_duration"]=4,
+	["skill_spreads_each_poison_X_times_across_available_targets_when_spreading_poisons"]=5
 }

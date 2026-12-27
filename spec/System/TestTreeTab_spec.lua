@@ -33,32 +33,42 @@ describe("TreeTab", function()
 		viewer:Draw(build, viewport, {})
 	end)
 
-	it("chooses and changes a multiple-choice variant through the popup", function()
+	local function lucidDreaming()
 		local spec = build.spec
-		spec:SelectClass(spec.tree.classNameMap.Ranger)
-		spec:SelectAscendClass(spec.tree.ascendNameMap.Pathfinder.ascendClassId)
-		local node = spec.nodes[16433]
+		spec:SelectClass(spec.tree.classNameMap.Monk)
+		spec:SelectAscendClass(spec.tree.ascendNameMap["Acolyte of Chayula"].ascendClassId)
+		local node = spec.nodes[spec.tree.ascendancyMap["lucid dreaming"].id]
+		assert.is_true(node.isMultipleChoiceVariant)
+		return node
+	end
 
+	it("chooses and changes a multiple-choice variant through the popup", function()
+		local node = lucidDreaming()
+		local first, second = node.options[1].name, node.options[2].name
+		assert.are_not.equal(first, second)
 		build.treeTab:ModifyVariantPopup(node)
 		local controls = main.popups[1].controls
-		assert.are.same({ "Path of the Sorceress", "Path of the Warrior" }, controls.variantSelect.list)
+		assert.are.equals(#node.options, #controls.variantSelect.list)
+		for index, option in ipairs(node.options) do
+			assert.are.equals(option.name, controls.variantSelect.list[index])
+		end
 		controls.variantSelect:SetSel(2)
 		controls.save:Click()
 		assert.is_true(node.alloc)
-		assert.are.equals("Path of the Warrior", node.dn)
+		assert.are.equals(second, node.dn)
 
 		build.treeTab:ModifyVariantPopup(node)
 		controls = main.popups[1].controls
 		assert.are.equals(2, controls.variantSelect.selIndex)
 		controls.variantSelect:SetSel(1)
 		controls.close:Click()
-		assert.are.equals("Path of the Warrior", node.dn)
+		assert.are.equals(second, node.dn)
 
 		build.treeTab:ModifyVariantPopup(node)
 		controls = main.popups[1].controls
 		controls.variantSelect:SetSel(1)
 		controls.save:Click()
-		assert.are.equals("Path of the Sorceress", node.dn)
+		assert.are.equals(first, node.dn)
 	end)
 
 	it("reveals and allocates only the chosen Warband's passives", function()
@@ -136,20 +146,24 @@ describe("TreeTab", function()
 	end)
 
 	it("shows the hovered or selected variant's stats in the dropdown tooltip", function()
-		build.treeTab:ModifyVariantPopup(build.spec.nodes[16433])
+		local node = lucidDreaming()
+		build.treeTab:ModifyVariantPopup(node)
 		local dropdown = main.popups[1].controls.variantSelect
 		local tooltip = dropdown.tooltip
 
-		dropdown.tooltipFunc(tooltip, "HOVER", 1)
-		assert.are.equals("^7Can Allocate Passive Skills from the Sorceress's starting point", tooltip.lines[1].text)
-		assert.are.equals("^7Grants 4 Passive Skill Points", tooltip.lines[2].text)
+		local function checkTooltip(mode, index)
+			dropdown.tooltipFunc(tooltip, mode, index)
+			local stats = node.options[index].sd
+			assert.is_true(#stats > 0)
+			assert.are.equals(#stats, #tooltip.lines)
+			for i, stat in ipairs(stats) do
+				assert.are.equals("^7" .. stat, tooltip.lines[i].text)
+			end
+		end
 
-		dropdown.tooltipFunc(tooltip, "HOVER", 2)
-		assert.are.equals("^7Can Allocate Passive Skills from the Warrior's starting point", tooltip.lines[1].text)
-		assert.are.equals(2, #tooltip.lines)
-
-		dropdown.tooltipFunc(tooltip, "BODY", 1)
-		assert.are.equals("^7Can Allocate Passive Skills from the Sorceress's starting point", tooltip.lines[1].text)
+		checkTooltip("HOVER", 1)
+		checkTooltip("HOVER", 2)
+		checkTooltip("BODY", 1)
 		dropdown.tooltipFunc(tooltip, "OUT", 1)
 		assert.are.equals(0, #tooltip.lines)
 		main:ClosePopup()
