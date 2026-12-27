@@ -119,8 +119,8 @@ describe("TestItemsTab", function()
 
 		assert.same({ "Ruby Ring" }, search("Ring", "ruby fire resistance"))
 		assert.same({ "Thawing Charm" }, search("Charm", "immune to freeze"))
-		assert.same({ "Runeforged Ornate Buckler (Level 65)", "Runeforged Ornate Buckler (Level 54)" }, search("Shield: Evasion", "runeforged ornate buckler"))
-		assert.same({ "Runeforged Ornate Buckler (Level 54)" }, search("Shield: Evasion", "runeforged ornate buckler level 54 parry"))
+		assert.same({ "Runeforged Ornate Buckler (Level 65)", "Runeforged Ornate Buckler (Level 54)" }, search("Buckler: Evasion", "runeforged ornate buckler"))
+		assert.same({ "Runeforged Ornate Buckler (Level 54)" }, search("Buckler: Evasion", "runeforged ornate buckler level 54 parry"))
 	end)
 
 	describe("Crafted affix limits", function()
@@ -1547,7 +1547,7 @@ Rarity: Unique
 Doedre's Tenure
 Runemastered Stitched Gloves
 --------
-Sockets: S 
+Sockets: S
 --------
 Item Level: 66
 --------

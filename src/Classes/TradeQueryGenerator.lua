@@ -22,7 +22,11 @@ local tradeCategoryNames = {
 	["Gloves"] = { "Gloves: Armour", "Gloves: Armour/Energy Shield", "Gloves: Armour/Evasion", "Gloves: Armour/Evasion/Energy Shield", "Gloves: Energy Shield", "Gloves: Evasion", "Gloves: Evasion/Energy Shield" },
 	["Boots"] = { "Boots", "Boots: Armour", "Boots: Armour/Energy Shield", "Boots: Armour/Evasion", "Boots: Armour/Evasion/Energy Shield", "Boots: Energy Shield", "Boots: Evasion", "Boots: Evasion/Energy Shield" },
 	["Quiver"] = { "Quiver" },
-	["Shield"] = { "Shield", "Shield: Armour", "Shield: Armour/Energy Shield", "Shield: Armour/Evasion", "Shield: Evasion" },
+	["Shield"] = { "Targe", "Tower Shield", "Crest Shield", "Buckler" },
+	["Targe"] = { "Targe" },
+	["TowerShield"] = { "Tower Shield" },
+	["CrestShield"] = { "Crest Shield" },
+	["Buckler"] = { "Buckler" },
 	["Focus"] = { "Focus" },
 	["1HWeapon"] = { "Wand", "Sceptre" },
 	["2HWeapon"] = { "Staff" },
@@ -1182,6 +1186,11 @@ function TradeQueryGeneratorClass:FinishQuery()
 			}
 		}
 	end
+	if options.minWard and options.minWard > 0 then
+		complexityBudget = complexityBudget - 3
+		queryTable.filters.equipment_filters = queryTable.filters.equipment_filters or { disabled = false, filters = {} }
+		queryTable.filters.equipment_filters.filters.ward = { min = options.minWard }
+	end
 
 	for _, entry in ipairs(statFilters) do
 		-- leave some room for the exact search account name and price query
@@ -1234,7 +1243,7 @@ function TradeQueryGeneratorClass:RequestQuery(slot, context, statWeights, callb
 	updateLastAnchor(controls.includeMirrored)
 
 	-- there are also some exceptions like the darkness enthroned belt, but runes on these are not yet working pob
-	local isAugmentableSlot = slot and (slot.slotName:find("Weapon 1") or slot.slotName:find("Weapon 2") or slot.slotName:find("Helmet") or slot.slotName:find("Body Armour") or slot.slotName:find("Gloves") or slot.slotName:find("Boots"))
+	local isAugmentableSlot = slot and not isJewelSlot and (slot.slotName:find("Weapon 1") or slot.slotName:find("Weapon 2") or slot.slotName:find("Helmet") or slot.slotName:find("Body Armour") or slot.slotName:find("Gloves") or slot.slotName:find("Boots"))
 	if isAugmentableSlot then
 		local augmentTooltip = [[Controls how augments are used in the search.
 
@@ -1252,7 +1261,7 @@ Remove: augments are completely ignored, and removed from items.]]
 		updateLastAnchor(controls.augmentBehaviour)
 	end
 
-	local isAmulet = slot and (slot.slotName:find("Amulet"))
+	local isAmulet = slot and slot.slotName == "Amulet"
 	if isAmulet then
 		local augmentTooltip = [[Controls how anoints are used in the search.
 
@@ -1323,6 +1332,18 @@ Remove: anoints are completely ignored, and removed from items.]]
 	controls.maxLevel.buf = self.lastMaxLevel and tostring(self.lastMaxLevel) or ""
 	controls.maxLevelLabel = new("LabelControl"):LabelControl({ "RIGHT", controls.maxLevel, "LEFT" }, { -5, 0, 0, 16 }, "Max Level:")
 	updateLastAnchor(controls.maxLevel)
+
+	local slotName = slot and slot.slotName or ""
+	local existingItem = slot and self.itemsTab.items[slot.selItemId]
+	local category = slot and tradeHelpers.getTradeCategory(slotName, existingItem)
+	if slotName == "Helmet" or slotName == "Body Armour" or slotName == "Gloves" or slotName == "Boots"
+		or category == "armour.shield" or category == "armour.focus" then
+		controls.minWard = new("EditControl"):EditControl({ "TOPLEFT", lastItemAnchor, "BOTTOMLEFT" }, { 0, 5, 100, 18 }, nil, nil, "%D")
+		controls.minWard.buf = self.lastMinWard and tostring(self.lastMinWard) or ""
+		controls.minWard.tooltipText = "Minimum Runic Ward on the item, including local modifiers and maximum quality."
+		controls.minWardLabel = new("LabelControl"):LabelControl({ "RIGHT", controls.minWard, "LEFT" }, { -5, 0, 0, 16 }, "Min Runic Ward:")
+		updateLastAnchor(controls.minWard)
+	end
 
 	-- basic filtering by slot for sockets Megalomaniac does not have slot and Sockets use "Jewel nodeId"
 	if slot and not isJewelSlot and not slot.slotName:find("Flask") and not slot.slotName:find("Belt") and not slot.slotName:find("Ring") and not slot.slotName:find("Amulet") and not slot.slotName:find("Charm") then
@@ -1403,6 +1424,10 @@ Remove: anoints are completely ignored, and removed from items.]]
 		if controls.maxLevel.buf then
 			options.maxLevel = tonumber(controls.maxLevel.buf)
 			self.lastMaxLevel = options.maxLevel
+		end
+		if controls.minWard then
+			options.minWard = tonumber(controls.minWard.buf)
+			self.lastMinWard = options.minWard
 		end
 		if controls.sockets and controls.sockets.buf then
 			options.sockets = tonumber(controls.sockets.buf)

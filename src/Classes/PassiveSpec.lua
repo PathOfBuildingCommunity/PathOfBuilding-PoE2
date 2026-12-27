@@ -221,15 +221,31 @@ function PassiveSpecClass:Load(xml, dbFileName)
 				masteryEffects[tonumber(mastery)] = tonumber(effect)
 			end
 		end
+		-- Some saved trees encode a choice as an effect on its parent rather than a separate node.
+		local function importChoice(parentId, choiceId)
+			local parent, choice = self.nodes[parentId], self.nodes[choiceId]
+			if not (parent and parent.isMultipleChoice and choice and choice.isMultipleChoiceOption
+				and isValueInArray(hashList, parentId) and isValueInArray(parent.linked, choice)) then
+				return false
+			end
+			for _, option in ipairs(parent.linked) do
+				if option.isMultipleChoiceOption and isValueInArray(hashList, option.id) then
+					return true -- An explicit allocation takes precedence.
+				end
+			end
+			t_insert(hashList, choiceId)
+			return true
+		end
 		local variantOverrides = { }
 		for _, node in ipairs(xml) do
 			if type(node) == "table" and node.elem == "Overrides" then
 				for _, child in ipairs(node) do
 					if child.elem == "VariantOverride" then
 						local nodeId = tonumber(child.attrib.nodeId)
-						if self:SwitchVariantNode(nodeId, tonumber(child.attrib.effectId)) then
+						local effectId = tonumber(child.attrib.effectId)
+						if self:SwitchVariantNode(nodeId, effectId) then
 							variantOverrides[nodeId] = self.hashOverrides[nodeId]
-						else
+						elseif not importChoice(nodeId, effectId) then
 							ConPrintf("[PassiveSpecClass:Load] Invalid variant override for node " .. tostring(child.attrib.nodeId))
 						end
 					end

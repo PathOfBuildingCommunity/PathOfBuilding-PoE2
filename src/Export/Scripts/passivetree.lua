@@ -19,6 +19,14 @@ if not loadStatFile then
 end
 loadStatFile("passive_skill_stat_descriptions.csd")
 
+-- Options keep their keywords on the parent node, as the tree fills in anything they lack from it
+local function addKeywords(node, keywords)
+	for display, id in pairs(keywords) do
+		node["keywords"] = node["keywords"] or { }
+		node["keywords"][display] = id
+	end
+end
+
 local function CalcOrbitAngles(nodesInOrbit)
 	local orbitAngles = {}
 
@@ -479,7 +487,7 @@ local tree = {
 		["skillsPerOrbit"]= {},
 		["orbitAnglesByOrbit"] = {},
 		["orbitRadii"]= {
-			0, 82, 162, 335, 493, 662, 846, 251, 1080, 1322
+			0, 82, 164, 334, 488, 657, 839, 250, 1076, 1320
 		},
 	},
 	["nodeOverlay"] = {
@@ -792,6 +800,8 @@ for i, group in ipairs(psg.groups) do
 			if dat("passiveskillqueststaticrewards"):GetRow("PassiveSkill", passiveRow) then
 				node["isQuestReward"] = true
 				frameArt = dat("passiveskilltreenodeframeart"):GetRow("Id", passiveRow.VariantType and "BonusMultiChoice" or "Bonus")
+			elseif passiveRow.QuestFlag ~= nil then
+				node["isQuestFlagNode"] = true
 			end
 
 			-- enable custom frameArt by node
@@ -851,7 +861,8 @@ for i, group in ipairs(psg.groups) do
 					totalStats = totalStats + 1
 					namesStats = namesStats .. stat.Id .. " | "
 				end
-				local out, orders, missing = describeStats(parseStats)
+				local out, orders, missing, keywords = describeStats(parseStats)
+				addKeywords(node, keywords)
 				if #out < totalStats then
 					table.insert(missingStatInfo, "====================================")
 					table.insert(missingStatInfo,"Stats not found for passive " .. passiveRow.Name .. " " .. passive.id)
@@ -972,7 +983,8 @@ for i, group in ipairs(psg.groups) do
 					for k, stat in ipairs(switchNode.SwitchedNode.Stats) do
 						parseStats[stat.Id] = { min = switchNode.SwitchedNode["Stat" .. k], max = switchNode.SwitchedNode["Stat" .. k] }
 					end
-					local out, orders = describeStats(parseStats)
+					local out, orders, _, keywords = describeStats(parseStats)
+					addKeywords(node, keywords)
 					for k, line in ipairs(out) do
 						table.insert(nodeInfo["stats"], line)
 					end
@@ -1008,7 +1020,8 @@ for i, group in ipairs(psg.groups) do
 						for k, stat in ipairs(switchNode.SwitchedNode.Stats) do
 							parseStats[stat.Id] = { min = switchNode.SwitchedNode["Stat" .. k], max = switchNode.SwitchedNode["Stat" .. k] }
 						end
-						local out, orders = describeStats(parseStats)
+						local out, orders, _, keywords = describeStats(parseStats)
+						addKeywords(node, keywords)
 						for k, line in ipairs(out) do
 							table.insert(nodeInfo["stats"], line)
 						end
@@ -1102,7 +1115,8 @@ for i, group in ipairs(psg.groups) do
 						for k, stat in ipairs(variant.Variant.Stats) do
 							parseStats[stat.Id] = { min = variant.Variant["Stat" .. k], max = variant.Variant["Stat" .. k] }
 						end
-						local out, orders = describeStats(parseStats)
+						local out, orders, _, keywords = describeStats(parseStats)
+						addKeywords(node, keywords)
 						for k, line in ipairs(out) do
 							table.insert(nodeVariantInfo["stats"], line)
 						end

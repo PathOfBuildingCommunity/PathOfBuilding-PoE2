@@ -188,6 +188,10 @@ return {
 			["baseTypeId"] = "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSwordVerisium6",
 			["name"] = "Runeforged Arced Blade",
 		},
+		{
+			["baseTypeId"] = "Metadata/Items/Weapons/TwoHandWeapons/TwoHandSwords/FourTwoHandSwordVerisium6b",
+			["name"] = "Runeforged Arced Blade",
+		},
 	},
 	["Archon Crown"] = {
 		{
@@ -215,6 +219,10 @@ return {
 		{
 			["baseTypeId"] = "Metadata/Items/Armours/BodyArmours/FourBodyDexInt8Verisium",
 			["name"] = "Runeforged Ascetic Garb",
+		},
+		{
+			["baseTypeId"] = "Metadata/Items/Armours/BodyArmours/FourBodyDexInt8VerisiumUnique1",
+			["name"] = "Runemastered Ascetic Garb",
 		},
 	},
 	["Assassin Garb"] = {
@@ -369,10 +377,20 @@ return {
 			["name"] = "Runemastered Blazon Crest Shield",
 		},
 	},
+	["Bloodletting Dagger"] = {
+		{
+			["baseTypeId"] = "Metadata/Items/Weapons/OneHandWeapons/Daggers/FourDaggerVerisium8",
+			["name"] = "Runeforged Bloodletting Dagger",
+		},
+	},
 	["Bold Sabatons"] = {
 		{
 			["baseTypeId"] = "Metadata/Items/Armours/Boots/FourBootsStrDex6Verisium",
 			["name"] = "Runeforged Bold Sabatons",
+		},
+		{
+			["baseTypeId"] = "Metadata/Items/Armours/Boots/FourBootsStrDex6VerisiumUnique1",
+			["name"] = "Runemastered Bold Sabatons",
 		},
 	},
 	["Bolstered Mitts"] = {
@@ -586,6 +604,10 @@ return {
 			["baseTypeId"] = "Metadata/Items/Armours/BodyArmours/FourBodyStr10Verisium",
 			["name"] = "Runeforged Chieftain Cuirass",
 		},
+		{
+			["baseTypeId"] = "Metadata/Items/Armours/BodyArmours/FourBodyStr10VerisiumUnique1",
+			["name"] = "Runemastered Chieftain Cuirass",
+		},
 	},
 	["Chiseled Targe"] = {
 		{
@@ -633,6 +655,10 @@ return {
 		{
 			["baseTypeId"] = "Metadata/Items/Armours/Helmets/FourHelmetStrDex6Verisium",
 			["name"] = "Runeforged Closed Helm",
+		},
+		{
+			["baseTypeId"] = "Metadata/Items/Armours/Helmets/FourHelmetStrDex6VerisiumUnique1",
+			["name"] = "Runemastered Closed Helm",
 		},
 	},
 	["Colosseum Plate"] = {
@@ -751,6 +777,12 @@ return {
 		{
 			["baseTypeId"] = "Metadata/Items/Armours/Shields/FourShieldStrDex4VerisiumUnique1",
 			["name"] = "Runemastered Crescent Targe",
+		},
+	},
+	["Crone Knife"] = {
+		{
+			["baseTypeId"] = "Metadata/Items/Weapons/OneHandWeapons/Daggers/FourDaggerVerisium2",
+			["name"] = "Runeforged Crone Knife",
 		},
 	},
 	["Crucible Tower Shield"] = {
@@ -904,6 +936,10 @@ return {
 			["baseTypeId"] = "Metadata/Items/Armours/Shields/FourShieldStrInt11Verisium",
 			["name"] = "Runeforged Deified Crest Shield",
 		},
+		{
+			["baseTypeId"] = "Metadata/Items/Armours/Shields/FourShieldStrInt11VerisiumUnique1",
+			["name"] = "Runemastered Deified Crest Shield",
+		},
 	},
 	["Dekharan Crest Shield"] = {
 		{
@@ -927,6 +963,10 @@ return {
 		{
 			["baseTypeId"] = "Metadata/Items/Armours/Gloves/FourGlovesStr8Verisium",
 			["name"] = "Runeforged Destroyer Mitts",
+		},
+		{
+			["baseTypeId"] = "Metadata/Items/Armours/Gloves/FourGlovesStr8VerisiumUnique1",
+			["name"] = "Runemastered Destroyer Mitts",
 		},
 	},
 	["Detailed Mitts"] = {
@@ -1231,6 +1271,12 @@ return {
 			["name"] = "Runemastered Feathered Tiara",
 		},
 	},
+	["Featherweight Boots"] = {
+		{
+			["baseTypeId"] = "Metadata/Items/Armours/Boots/FourBootsDexUnique1VerisiumUnique1",
+			["name"] = "Runemastered Featherweight Boots",
+		},
+	},
 	["Felled Greatclub"] = {
 		{
 			["baseTypeId"] = "Metadata/Items/Weapons/TwoHandWeapons/TwoHandMaces/FourTwoHandMaceVerisium1a",
@@ -1330,6 +1376,10 @@ return {
 			["baseTypeId"] = "Metadata/Items/Armours/Boots/FourBootsDexInt1Verisium",
 			["name"] = "Runeforged Frayed Shoes",
 		},
+		{
+			["baseTypeId"] = "Metadata/Items/Armours/Boots/FourBootsDexInt1VerisiumUnique1",
+			["name"] = "Runemastered Frayed Shoes",
+		},
 	},
 	["Freebooter Cap"] = {
 		{
@@ -1420,11 +1470,21 @@ return {
 			["baseTypeId"] = "Metadata/Items/Armours/BodyArmours/FourBodyStrDex10Verisium",
 			["name"] = "Runeforged Gladiator Armour",
 		},
+		{
+			["baseTypeId"] = "Metadata/Items/Armours/BodyArmours/FourBodyStrDex10VerisiumUnique1",
+			["name"] = "Runemastered Gladiator Armour",
+		},
 	},
 	["Gladiatorial Helm"] = {
 		{
 			["baseTypeId"] = "Metadata/Items/Armours/Helmets/FourHelmetStrDex6EndgameVerisium",
 			["name"] = "Runeforged Gladiatorial Helm",
+		},
+	},
+	["Glass Shank"] = {
+		{
+			["baseTypeId"] = "Metadata/Items/Weapons/OneHandWeapons/Daggers/FourDaggerVerisium1",
+			["name"] = "Runeforged Glass Shank",
 		},
 	},
 	["Gleaming Cuffs"] = {
@@ -1493,6 +1553,10 @@ return {
 		{
 			["baseTypeId"] = "Metadata/Items/Armours/Helmets/FourHelmetStr10Verisium",
 			["name"] = "Runeforged Goliath Greathelm",
+		},
+		{
+			["baseTypeId"] = "Metadata/Items/Armours/Helmets/FourHelmetStr10VerisiumUnique1",
+			["name"] = "Runemastered Goliath Greathelm",
 		},
 	},
 	["Gothic Quarterstaff"] = {
@@ -2028,11 +2092,19 @@ return {
 			["baseTypeId"] = "Metadata/Items/Armours/BodyArmours/FourBodyStrDex9Verisium",
 			["name"] = "Runeforged Lamellar Mail",
 		},
+		{
+			["baseTypeId"] = "Metadata/Items/Armours/BodyArmours/FourBodyStrDex9VerisiumUnique1",
+			["name"] = "Runemastered Lamellar Mail",
+		},
 	},
 	["Laminate Buckler"] = {
 		{
 			["baseTypeId"] = "Metadata/Items/Armours/Shields/FourShieldDex9Verisium",
 			["name"] = "Runeforged Laminate Buckler",
+		},
+		{
+			["baseTypeId"] = "Metadata/Items/Armours/Shields/FourShieldDex9VerisiumUnique1",
+			["name"] = "Runemastered Laminate Buckler",
 		},
 	},
 	["Lattice Sandals"] = {
@@ -2049,6 +2121,10 @@ return {
 		{
 			["baseTypeId"] = "Metadata/Items/Armours/Helmets/FourHelmetStrInt7Verisium",
 			["name"] = "Runeforged Lavish Crown",
+		},
+		{
+			["baseTypeId"] = "Metadata/Items/Armours/Helmets/FourHelmetStrInt7VerisiumUnique1",
+			["name"] = "Runemastered Lavish Crown",
 		},
 	},
 	["Layered Gauntlets"] = {
@@ -2090,6 +2166,10 @@ return {
 		},
 		{
 			["baseTypeId"] = "Metadata/Items/Armours/BodyArmours/FourBodyDex1VerisiumUnique1",
+			["name"] = "Runemastered Leather Vest",
+		},
+		{
+			["baseTypeId"] = "Metadata/Items/Armours/BodyArmours/FourBodyDex1VerisiumUnique2",
 			["name"] = "Runemastered Leather Vest",
 		},
 	},
@@ -2181,8 +2261,8 @@ return {
 	},
 	["Maji Platemail"] = {
 		{
-			["baseTypeId"] = "Metadata/Items/Armours/BodyArmours/FourBodyStrDex5VerisiumUnique1",
-			["name"] = "Runemastered Explorer Armour",
+			["baseTypeId"] = "Metadata/Items/Armours/BodyArmours/FourBodyStrDexVerisium1Unique1",
+			["name"] = "Runemastered Maji Platemail",
 		},
 	},
 	["Makeshift Crossbow"] = {
@@ -2261,6 +2341,10 @@ return {
 		{
 			["baseTypeId"] = "Metadata/Items/Armours/Boots/FourBootsStr7Verisium",
 			["name"] = "Runeforged Monument Greaves",
+		},
+		{
+			["baseTypeId"] = "Metadata/Items/Armours/Boots/FourBootsStr7VerisiumUnique1",
+			["name"] = "Runemastered Monument Greaves",
 		},
 	},
 	["Morning Star"] = {
@@ -2493,6 +2577,12 @@ return {
 			["name"] = "Runeforged Phalanx Tower Shield",
 		},
 	},
+	["Piercing Crossbow"] = {
+		{
+			["baseTypeId"] = "Metadata/Items/Weapons/TwoHandWeapons/Crossbows/FourCrossbowVerisium10",
+			["name"] = "Runeforged Piercing Crossbow",
+		},
+	},
 	["Pilgrim Vestments"] = {
 		{
 			["baseTypeId"] = "Metadata/Items/Armours/BodyArmours/FourBodyStrInt1Verisium",
@@ -2646,7 +2736,7 @@ return {
 		},
 		{
 			["baseTypeId"] = "Metadata/Items/Armours/BodyArmours/FourBodyDexInt11VerisiumUnique1",
-			["name"] = "Runemastered Torment Jacket",
+			["name"] = "Runemastered Reckoner Jacket",
 		},
 	},
 	["Recurve Bow"] = {
@@ -2659,6 +2749,10 @@ return {
 		{
 			["baseTypeId"] = "Metadata/Items/Armours/Boots/FourBootsStr6Verisium",
 			["name"] = "Runeforged Reefsteel Greaves",
+		},
+		{
+			["baseTypeId"] = "Metadata/Items/Armours/Boots/FourBootsStr6VerisiumUnique1",
+			["name"] = "Runemastered Reefsteel Greaves",
 		},
 	},
 	["Refined Bracers"] = {
@@ -3021,6 +3115,12 @@ return {
 			["name"] = "Runeforged Saintly Crown",
 		},
 	},
+	["Sanctuary Sword"] = {
+		{
+			["baseTypeId"] = "Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSwordVerisium3",
+			["name"] = "Runeforged Sanctuary Sword",
+		},
+	},
 	["Sandsworn Sandals"] = {
 		{
 			["baseTypeId"] = "Metadata/Items/Armours/Boots/FourBootsInt5EndgameVerisium",
@@ -3168,6 +3268,10 @@ return {
 			["baseTypeId"] = "Metadata/Items/Armours/Helmets/FourHelmetDexInt7Verisium",
 			["name"] = "Runeforged Shaded Mask",
 		},
+		{
+			["baseTypeId"] = "Metadata/Items/Armours/Helmets/FourHelmetDexInt7VerisiumUnique1",
+			["name"] = "Runemastered Shaded Mask",
+		},
 	},
 	["Shaman Mantle"] = {
 		{
@@ -3209,6 +3313,16 @@ return {
 		{
 			["baseTypeId"] = "Metadata/Items/Weapons/TwoHandWeapons/Bows/FourBowVerisium2a",
 			["name"] = "Runeforged Shortbow",
+		},
+	},
+	["Shortsword"] = {
+		{
+			["baseTypeId"] = "Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSwordVerisium1a",
+			["name"] = "Runeforged Shortsword",
+		},
+		{
+			["baseTypeId"] = "Metadata/Items/Weapons/OneHandWeapons/OneHandSwords/FourOneHandSwordVerisium1b",
+			["name"] = "Runeforged Shortsword",
 		},
 	},
 	["Shrouded Mail"] = {
@@ -3414,6 +3528,10 @@ return {
 		},
 		{
 			["baseTypeId"] = "Metadata/Items/Armours/Gloves/FourGlovesDexInt3VerisiumUnique1",
+			["name"] = "Runemastered Spiral Wraps",
+		},
+		{
+			["baseTypeId"] = "Metadata/Items/Armours/Gloves/FourGlovesDexInt3VerisiumUnique2",
 			["name"] = "Runemastered Spiral Wraps",
 		},
 	},
@@ -3745,6 +3863,10 @@ return {
 		{
 			["baseTypeId"] = "Metadata/Items/Armours/Gloves/FourGlovesStr7Verisium",
 			["name"] = "Runeforged Titan Mitts",
+		},
+		{
+			["baseTypeId"] = "Metadata/Items/Armours/Gloves/FourGlovesStr7VerisiumUnique1",
+			["name"] = "Runemastered Titan Mitts",
 		},
 		{
 			["baseTypeId"] = "Metadata/Items/Armours/Gloves/FourGlovesStr7VerisiumUnique1",

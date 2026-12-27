@@ -714,6 +714,53 @@ local function isSupportedBy(skill, srcInstance)
 	return false
 end
 
+---@param skill ActiveSkill
+---@return boolean
+function calcs.isLivingLightningSkill(skill)
+	local gemData = skill.activeEffect.gemData
+	local id = gemData and gemData.grantedEffectId
+	return id == "SupportLivingLightningPlayer" or id == "SupportLivingLightningPlayerTwo"
+end
+
+local function dealsLightningHit(output)
+	if not output or (output.HitChance or 0) <= 0 then
+		return false
+	end
+	local critChance = output.CritChance or 0
+	return (critChance < 100 and (output.LightningHitAverage or 0) > 0)
+		or (critChance > 0 and (output.LightningCritAverage or 0) > 0)
+end
+
+-- Of the four skills granted by Living Lightning, only the two bolts are used by a proxy.
+---@param env Env
+---@param skill ActiveSkill
+---@return boolean
+function calcs.canTriggerLivingBolt(env, skill)
+	if not skill.skillTypes[SkillType.UsedByProxy] then
+		return false
+	end
+	for _, source in ipairs(env.player.activeSkillList) do
+		-- A superseded support can leave its own bolts in the group.
+		if source.socketGroup == skill.socketGroup and not calcs.isLivingLightningSkill(source)
+			and isSupportedBy(source, skill.activeEffect.srcInstance) then
+			local flags = getSkillFlags(env, source)
+			local cached = flags.hit and not flags.fakeHit and not flags.disable and getSourceData(env, source)
+			if cached then
+				local player = cached.Env.player
+				local output = player.output
+				-- Matching falls back to the weapon only for skills that are neither attacks nor spells.
+				local attack = source.skillTypes[SkillType.Attack] or (not source.skillTypes[SkillType.Spell] and player.modDB.conditions.UsingMartialWeapon)
+				-- A triggered source can have damage per hit even when it never fires.
+				if output.SkillTriggerRate ~= 0 and skill.skillTypes[attack and SkillType.Attack or SkillType.Spell] and
+					(dealsLightningHit(output) or dealsLightningHit(output.MainHand) or dealsLightningHit(output.OffHand)) then
+					return true
+				end
+			end
+		end
+	end
+	return false
+end
+
 ---@param env Env
 ---@param actor Actor
 ---@param config TriggerConfig

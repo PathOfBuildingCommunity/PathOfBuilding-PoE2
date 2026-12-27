@@ -5,6 +5,18 @@
 
 -- spell-checker: disable
 return {
+	["Buckler"] = {
+		["Grants Skill: Parry"] = {
+			["gameId"] = "Metadata/Items/Gem/SkillGemParry",
+			["offHandOnly"] = false,
+		},
+	},
+	["Crest Shield"] = {
+		["Grants Skill: Raise Shield"] = {
+			["gameId"] = "Metadata/Items/Gem/SkillGemShieldBlock",
+			["offHandOnly"] = false,
+		},
+	},
 	["Dagger"] = {
 		["Grants Skill: Parry"] = {
 			["gameId"] = "Metadata/Items/Gem/SkillGemParryDagger",
@@ -17,7 +29,13 @@ return {
 			["offHandOnly"] = true,
 		},
 	},
-	["Shield"] = {
+	["Spear"] = {
+		["Grants Skill: Spear Throw"] = {
+			["gameId"] = "Metadata/Items/Gem/SkillGemPlayerDefaultSpearThrow",
+			["offHandOnly"] = false,
+		},
+	},
+	["Targe"] = {
 		["Grants Skill: Parry"] = {
 			["gameId"] = "Metadata/Items/Gem/SkillGemParry",
 			["offHandOnly"] = false,
@@ -27,9 +45,13 @@ return {
 			["offHandOnly"] = false,
 		},
 	},
-	["Spear"] = {
-		["Grants Skill: Spear Throw"] = {
-			["gameId"] = "Metadata/Items/Gem/SkillGemPlayerDefaultSpearThrow",
+	["Tower Shield"] = {
+		["Grants Skill: Parry"] = {
+			["gameId"] = "Metadata/Items/Gem/SkillGemParry",
+			["offHandOnly"] = false,
+		},
+		["Grants Skill: Raise Shield"] = {
+			["gameId"] = "Metadata/Items/Gem/SkillGemShieldBlock",
 			["offHandOnly"] = false,
 		},
 	},

@@ -928,7 +928,7 @@ function TradeQueryClass:GetResultEvaluation(row_idx, result_index, calcFunc, ba
 		local statDetails = self:ComputeStatDetails(baseOutput, fullNewOutput)
 		result.evaluation = {{ output = output, weight = weight, statDetails = statDetails }}
 	else
-		local slotName = jewelNodeId and "Jewel " .. tostring(jewelNodeId) or slotTbl.slotName
+		local slotName = jewelNodeId and "Jewel " .. tostring(jewelNodeId) or slotTbl.fullName or slotTbl.slotName
 		local item = new("Item"):Item(result.item_string)
 
 		local fullNewOutput = calcFunc({ repSlotName = slotName, repItem = item })
@@ -1349,7 +1349,7 @@ you can add them, copy the link here, and press "Price Item" to evaluate the ite
 		self.itemsTab:AddDisplayItem(true)
 		-- Autoequip it
 		local jewelNodeId = slotTbl.nodeId or slotTbl.selectedJewelNodeId
-		local slot = jewelNodeId and self.itemsTab.sockets[jewelNodeId] or self.itemsTab.slots[slotTbl.slotName]
+		local slot = getSelectedSlot()
 		if slot and (jewelNodeId or slotTbl.slotName == slot.label) and slot:IsShown() and self.itemsTab:IsItemValidForSlot(item, slot.slotName) then
 			slot:SetSelItemId(item.id)
 			self.itemsTab:PopulateSlots()

@@ -49,6 +49,7 @@ League: Conquerors of Wraeclast
 {tags:flask}Gains (2-5) Charges when you use a skill per 1% of maximum Life in that Skill's Upfront Cost
 {tags:flask}(200-400)% increased maximum Charges
 {tags:flask}Requires no charge to use
+{tags:flask}Cannot be used more than once per second
 {tags:flask}Consumes all charges when used to grant Bloodwell for (8-12) seconds
 ]],[[
 Lavianga's Spirits

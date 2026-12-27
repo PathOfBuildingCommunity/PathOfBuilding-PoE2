@@ -1128,6 +1128,54 @@ describe("TestTriggers", function()
 			selectSkill(groupIndex(skill), 2)
 		end
 
+		local function livingSkillsInFullDPS()
+			local names = { }
+			for _, skill in ipairs(build.calcsTab.mainOutput.SkillDPS) do
+				if skill.name:match("^Living ") then
+					table.insert(names, skill.name)
+				end
+			end
+			return names
+		end
+
+		for _, case in ipairs({
+			{ "Fireball", "Living Lightning II", "Spell" },
+			{ "Wind Blast", "Living Lightning I", "Attack", "Wrapped Quarterstaff" },
+		}) do
+			it(case[2] .. " only counts the matching Living Bolt in Full DPS when " .. case[1] .. " deals lightning damage", function()
+				setupSupport(case[1], case[2], case[4])
+				-- An unlinked lightning hit must not enable the bolt.
+				build.skillsTab:PasteSocketGroup("Spark 20/0  1")
+				local index = groupIndex(case[1])
+				build.skillsTab.socketGroupList[index].includeInFullDPS = true
+				selectSkill(index, 1)
+
+				assert.same({ }, livingSkillsInFullDPS())
+				setConfig("customMods", "Adds 10 to 20 Lightning Damage to " .. case[3] .. "s")
+				assert.same({ "Living Bolt (" .. case[3] .. ")" }, livingSkillsInFullDPS())
+			end)
+		end
+
+		it("ignores bolts granted by a superseded Living Lightning support", function()
+			setupSupport("Fireball", "Living Lightning I", nil, "\nLiving Lightning II 1/0  1")
+			build.skillsTab.socketGroupList[1].includeInFullDPS = true
+			selectSkill(1, 1)
+			assert.same({ }, livingSkillsInFullDPS())
+			setConfig("customMods", "Adds 10 to 20 Lightning Damage to Spells")
+			assert.same({ "Living Bolt (Spell)" }, livingSkillsInFullDPS())
+		end)
+
+		it("excludes Living Bolt from Full DPS when the supported spell never triggers", function()
+			build.skillsTab:PasteSocketGroup("Fireball 20/0  1")
+			build.skillsTab:PasteSocketGroup("Cast on Critical 20/0  1\nSpark 20/0  1\nLiving Lightning II 1/0  1")
+			build.skillsTab.socketGroupList[2].includeInFullDPS = true
+			selectSkill(2, 2)
+			assert.same({ "Living Bolt (Spell)" }, livingSkillsInFullDPS())
+			setConfig("customMods", "Never deal Critical Hits")
+			assert.are.equals(0, build.calcsTab.mainOutput.SkillTriggerRate)
+			assert.are.equals(0, build.calcsTab.mainOutput.FullDPS)
+		end)
+
 		for _, case in ipairs({
 			{ "Spark", "TriggeredManaFlarePlayer" },
 			{ "Wind Blast", "TriggeredManaFlareAttackPlayer", "Wrapped Quarterstaff" },

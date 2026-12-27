@@ -73,12 +73,17 @@ describe("Unique item grants and rolls", function()
 
 	it("keeps the two required affinities without a blank third modifier", function()
 		local item = dbItem("Pale Sovereign's Demand, Diamond")
-		assert.same({ 1, 20, 79 }, item.variantGroupSelections)
+		local lesser = assert(isValueInArray(item.variantList, "Lesser Molten Affinity"))
+		local moderate = assert(isValueInArray(item.variantList, "Moderate Molten Affinity"))
+		local greater = assert(isValueInArray(item.variantList, "Greater Molten Affinity"))
+		local none = assert(isValueInArray(item.variantList, "No Greater Affinity"))
+		item.variantGroupSelections = { lesser, moderate, greater }
+		item:BuildAndParseRaw()
 		assert.equals(3, #activeLines(item, ".*"))
-		item.variantGroupSelections[3] = 98
+		item.variantGroupSelections[3] = none
 		item:BuildAndParseRaw()
 		item = new("Item"):Item(item.raw)
-		assert.same({ 1, 20, 98 }, item.variantGroupSelections)
+		assert.same({ lesser, moderate, none }, item.variantGroupSelections)
 		assert.same({ "Grants Lesser Molten Affinity", "Grants Moderate Molten Affinity" }, activeLines(item, ".*"))
 	end)
 
