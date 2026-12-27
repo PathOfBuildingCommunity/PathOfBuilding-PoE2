@@ -179,5 +179,46 @@ describe("TestDecay", function()
 			assert.are.near(output.DecayInflictedTotal / skillData.decayRemovedPerSecond * 100, output.DecayUptimeRatio, 1e-6)
 			assert.True(output.DecayBonusUptime > 0)
 		end)
+
+		it("ignores Decay from inactive weapon-set and disabled skills", function()
+			-- Weapon Set 1: Soul Extraction (removes Decay)
+			build.skillsTab:PasteSocketGroup("Soul Extraction 20/0  1")
+			local extractGroup = build.skillsTab.socketGroupList[1]
+			extractGroup.set1 = true
+			extractGroup.set2 = false
+
+			-- Weapon Set 2 only: Essence Drain (inflicts Decay) must not leak onto Weapon Set 1
+			build.skillsTab:PasteSocketGroup("Essence Drain 20/0  1")
+			local drainGroup = build.skillsTab.socketGroupList[2]
+			drainGroup.set1 = false
+			drainGroup.set2 = true
+
+			build.itemsTab.activeItemSet.weaponSet = 1
+			setMainGroup(1)
+			assert.are.equals(0, build.calcsTab.mainOutput.DecayInflictedTotal)
+			assert.are.equals(0, build.calcsTab.mainOutput.DecayUptimeRatio)
+			assert.are.equals(0, build.calcsTab.mainOutput.DecayBonusUptime)
+
+			-- Positive control: enabling Essence Drain on Weapon Set 1 restores Decay infliction
+			drainGroup.set1 = true
+			setMainGroup(1)
+			assert.True(build.calcsTab.mainOutput.DecayInflictedTotal > 0)
+			assert.True(build.calcsTab.mainOutput.DecayUptimeRatio > 0)
+
+			-- Disabled Decay skill (supported by two triggers -> skillFlags.disable) must not inflict Decay
+			drainGroup.enabled = false
+			build.skillsTab:PasteSocketGroup("Essence Drain 20/0  1\nCast on Critical 20/0  1\nCast on Elemental Ailment 20/0  1")
+			setMainGroup(1)
+			local disabledDrain
+			for _, skill in ipairs(build.calcsTab.mainEnv.player.activeSkillList) do
+				if skill.activeEffect.grantedEffect.id == "EssenceDrainPlayer" then
+					disabledDrain = skill
+					break
+				end
+			end
+			assert.is_not_nil(disabledDrain)
+			assert.is_true(disabledDrain.activeEffect.statSet.skillFlags.disable)
+			assert.are.equals(0, build.calcsTab.mainOutput.DecayInflictedTotal)
+		end)
 	end)
 end)

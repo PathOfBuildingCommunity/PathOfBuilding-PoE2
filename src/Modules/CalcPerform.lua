@@ -274,18 +274,23 @@ local function doDecay(env)
 	local breakdown = env.player.breakdown
 	local inflictedBySkill, removedBySkill, skillOrder = { }, { }, { }
 	for _, activeSkill in ipairs(env.player.activeSkillList) do
-		local skillData = getDecaySkillData(env, activeSkill)
-		if skillData then
-			local id = activeSkill.activeEffect.grantedEffect.id
-			local inflicted = (skillData.decayPerSecond or 0) * calcLib.mod(activeSkill.skillModList, activeSkill.skillCfg, "DecayInflicted")
-			local removed = skillData.decayRemovedPerSecond or 0
-			activeSkill.decayInflicted = inflicted
-			activeSkill.decayRemoved = removed
-			if not inflictedBySkill[id] then
-				t_insert(skillOrder, { id = id, name = activeSkill.activeEffect.grantedEffect.name })
+		local statSet = env.mode == "CALCS" and activeSkill.activeEffect.statSetCalcs or activeSkill.activeEffect.statSet
+		local skillFlags = statSet and statSet.skillFlags
+		local isOffSet = activeSkill.socketGroup and env.weaponSet and activeSkill.socketGroup["set"..env.weaponSet] == false
+		if not (skillFlags and skillFlags.disable) and not isOffSet then
+			local skillData = getDecaySkillData(env, activeSkill)
+			if skillData then
+				local id = activeSkill.activeEffect.grantedEffect.id
+				local inflicted = (skillData.decayPerSecond or 0) * calcLib.mod(activeSkill.skillModList, activeSkill.skillCfg, "DecayInflicted")
+				local removed = skillData.decayRemovedPerSecond or 0
+				activeSkill.decayInflicted = inflicted
+				activeSkill.decayRemoved = removed
+				if not inflictedBySkill[id] then
+					t_insert(skillOrder, { id = id, name = activeSkill.activeEffect.grantedEffect.name })
+				end
+				inflictedBySkill[id] = m_max(inflictedBySkill[id] or 0, inflicted)
+				removedBySkill[id] = m_max(removedBySkill[id] or 0, removed)
 			end
-			inflictedBySkill[id] = m_max(inflictedBySkill[id] or 0, inflicted)
-			removedBySkill[id] = m_max(removedBySkill[id] or 0, removed)
 		end
 	end
 	local extraInflicted = modDB:Sum("BASE", nil, "DecayInflictedPerSecond")
