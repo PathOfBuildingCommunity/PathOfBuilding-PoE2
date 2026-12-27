@@ -622,6 +622,35 @@ Fireball 20/0  1
 		assert.is_falsy(spark.gemList[1].fromItem)
 	end)
 
+	it("keeps The Coming Calamity's Herald separate from a same-name gem on import", function()
+		local body = makeImportItem("Heroic Armour", "BodyArmour")
+		body.frameType = 3
+		body.name = "The Coming Calamity"
+		body.properties = { { name = "Quality", values = { { "+20%", 0 } } } }
+		body.grantedSkills = { { name = "Grants Skill", values = { { "Level 14 Herald of Ice", 25 } } } }
+		local bow = makeImportItem("Crude Bow", "Weapon", "test-import-bow")
+		local regular = makeGemEntry(false, "Herald of Ice", 14)
+		regular.id = "test-import-herald"
+		regular.inventoryId = "SkillSlots"
+		regular.properties[2].values[1][1] = "+20%"
+		build.configTab.input.customMods = "+100 to Spirit"
+		build.configTab:BuildModList()
+		build.importTab:ImportItemsAndSkills(buildImportPayload({ body, bow }, {
+			regular,
+			makeGemEntry(false, "Herald of Ice", 14, { makeGemEntry(true, "Execute III", 1) }),
+		}))
+		runCallback("OnFrame")
+
+		local gem, grant = unpack(build.skillsTab.socketGroupList)
+		assert.are.equal("HeraldOfIcePlayer", gem.gemList[1].skillId)
+		assert.are.equal(20, gem.gemList[1].quality)
+		assert.is_nil(gem.sourceItem)
+		assert.are.equal("UniqueHeraldOfIcePlayer", grant.gemList[1].skillId)
+		assert.are.equal("Body Armour", grant.slot)
+		assert.are.equal("Execute III", grant.gemList[2].nameSpec)
+		assert.are.equal(30, build.calcsTab.mainOutput.SpiritReserved)
+	end)
+
 	it("keeps supports on an item-granted Crater separate from Crater support", function()
 		local hammer = makeImportItem("Fortified Hammer", "Weapon2")
 		hammer.grantedSkills = { { name = "Grants Skill", values = { { "Level 18 Crater", 25 } } } }

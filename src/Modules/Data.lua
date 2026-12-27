@@ -1160,6 +1160,7 @@ for _, offHandSkills in pairs(data.characterMeleeSkills) do
 	end
 end
 
+data.itemGrantedSkillVariants = LoadModule("Data/ItemGrantedSkillVariants")
 data.characterSkillDisplayMods = { }
 for itemType, skills in pairs(LoadModule("Data/CharacterSkillDisplayMods")) do
 	data.characterSkillDisplayMods[itemType] = { }

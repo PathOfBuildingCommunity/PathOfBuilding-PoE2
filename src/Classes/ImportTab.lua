@@ -1333,6 +1333,14 @@ function ImportTabClass:ImportItemsAndSkills(charData)
 		local gemInstance, weaponSet = funcGetGemInstance(skillData)
 
 		if gemInstance then
+			-- The character lists unique item grants alongside socketed gems with the same name.
+			local grant = itemTriggeredSkills[gemInstance.nameSpec:lower()]
+			if grant and grant.uniqueVariant and not skillData.support and not skillData.id
+				and skillData.inventoryId ~= "SkillSlots" and not skillData.corrupted then
+				gemInstance.gemId = nil
+				gemInstance.skillId = grant.skillId
+				gemInstance.level = grant.level
+			end
 			local group = { label = "", enabled = true, gemList = { } }
 			defaultWeaponSets[group] = weaponSet
 			t_insert(group.gemList, gemInstance )
