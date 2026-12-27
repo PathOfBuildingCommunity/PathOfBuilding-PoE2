@@ -8922,7 +8922,7 @@ c["Gain 1 Reckoning when Hit by an Enemy Adds 48 to 79 Physical Damage"]={{[1]={
 c["Gain 1 Runefather's Boast per Power of targets affected by Runefather's Challenge you kill"]={{}," Runefather's Boast per Power of targets affected by Runefather's Challenge you kill "}
 c["Gain 1 Runic Binding on Hit with Spells, no more than once every 0.5 seconds"]={{}," Runic Binding , no more than once every 0.5 seconds "}
 c["Gain 1 Runic Binding on Hit with Spells, no more than once every 0.5 seconds Lose all Runic Bindings when you Shapeshift to gain that much Unbound Potential"]={{}," Runic Binding , no more than once every 0.5 seconds Lose all Runic Bindings when you Shapeshift to gain that much Unbound Potential "}
-c["Gain 1 Satiated each second while standing on Blood Ground"]={{}," Satiated each second while standing on Blood Ground "}
+c["Gain 1 Satiated each second while standing on Blood Ground"]={{[1]={flags=0,keywordFlags=0,name="Condition:CanGainSatiated",type="FLAG",value=true}},nil}
 c["Gain 1 Tailwind after expending a total of 10 Combo"]={{[1]={flags=0,keywordFlags=0,name="Condition:CanHaveTailwind",type="BASE",value=1}},"  after expending a total of 10 Combo "}
 c["Gain 1 Tailwind when you enter Stealth"]={{[1]={flags=0,keywordFlags=0,name="Condition:CanHaveTailwind",type="BASE",value=1}},"  when you enter Stealth "}
 c["Gain 1 Tailwind when you enter Stealth 80% increased Evasion and Energy Shield"]={{[1]={flags=0,keywordFlags=0,name="Condition:CanHaveTailwind",type="BASE",value=1}},"  when you enter Stealth 80% increased Evasion and Energy Shield "}
@@ -12297,7 +12297,7 @@ c["You have Iron Reflexes while at maximum Frenzy Charges"]={{[1]={[1]={stat="Fr
 c["You have Mind over Matter while at maximum Power Charges"]={{[1]={[1]={stat="PowerCharges",thresholdStat="PowerChargesMax",type="StatThreshold"},flags=0,keywordFlags=0,name="Keystone",type="LIST",value="Mind Over Matter"}},nil}
 c["You have Onslaught while Fortified"]={{[1]={[1]={type="Condition",var="Fortified"},flags=0,keywordFlags=0,name="Condition:Onslaught",type="FLAG",value=true}},nil}
 c["You have Onslaught while at maximum Endurance Charges"]={{[1]={[1]={stat="EnduranceCharges",thresholdStat="EnduranceChargesMax",type="StatThreshold"},flags=0,keywordFlags=0,name="Condition:Onslaught",type="FLAG",value=true}},nil}
-c["You have Onslaught while at maximum Satiated"]={{[1]={flags=0,keywordFlags=0,name="Condition:Onslaught",type="FLAG",value=true}}," while at maximum Satiated "}
+c["You have Onslaught while at maximum Satiated"]={{[1]={[1]={type="Condition",var="HaveMaximumSatiated"},flags=0,keywordFlags=0,name="Condition:Onslaught",type="FLAG",value=true}},nil}
 c["You have Phasing if Energy Shield Recharge has started Recently"]={{[1]={[1]={type="Condition",var="EnergyShieldRechargeRecently"},flags=0,keywordFlags=0,name="Condition:Phasing",type="FLAG",value=true}},nil}
 c["You have Phasing if you've Killed Recently"]={{[1]={[1]={type="Condition",var="KilledRecently"},flags=0,keywordFlags=0,name="Condition:Phasing",type="FLAG",value=true}},nil}
 c["You have Stolen Sight while a Blinded enemy is in your Presence"]={{[1]={flags=0,keywordFlags=0,name="Condition:Blinded",type="FLAG",value=true}},"Stolen Sight while a  enemy is in your Presence "}

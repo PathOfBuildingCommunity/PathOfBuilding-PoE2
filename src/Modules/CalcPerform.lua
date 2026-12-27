@@ -821,6 +821,14 @@ local function doActorMisc(env, actor)
 			end
 			modDB.multipliers["BuffOnSelf"] = (modDB.multipliers["BuffOnSelf"] or 0) + 1
 		end
+		if modDB:Flag(nil, "Condition:CanGainSatiated") then
+			-- Satiated has max 10 stacks with nothing to change that for now.
+			modDB:NewMod("Life", "INC", 1, "Satiated", { type = "Multiplier", var = "SatiatedStack", limit = 10 })
+			modDB:NewMod("GainAsPhysical", "BASE", 2, "Satiated", { type = "Multiplier", var = "SatiatedStack", limit = 10 })
+			if modDB:Sum("BASE", nil, "Multiplier:SatiatedStack") >= 10 then
+				modDB:NewMod("Condition:HaveMaximumSatiated", "FLAG", true, "")
+			end
+		end
 		if modDB:Flag(nil, "Onslaught") then
 			local effect
 			--Loop detects if a Silver flask is used to grant Onslaught. If statement adds flask effect to calculation if one is being used
