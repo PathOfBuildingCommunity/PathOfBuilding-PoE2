@@ -3203,4 +3203,53 @@ Elemental Weakness 20/0  1]])
 			end
 		end
 	end)
+
+	it("forwards SummonsTotem supports to UsedByTotem skills without leaking onto minion proxies", function()
+		local function hasSupport(activeSkill, supportId)
+			for _, effect in ipairs(activeSkill.effectList) do
+				if effect.grantedEffect.id == supportId then
+					return true
+				end
+			end
+			return false
+		end
+
+		local function findActiveSkill(skillId)
+			for _, activeSkill in ipairs(build.calcsTab.mainEnv.player.activeSkillList) do
+				if activeSkill.activeEffect.grantedEffect.id == skillId then
+					return activeSkill
+				end
+			end
+		end
+
+		-- Built-in totem projectile skill (Dark Effigy) should receive SummonsTotem supports.
+		newBuild()
+		build.skillsTab:PasteSocketGroup("Dark Effigy 20/0  1\nReinforced Totems I 1/0  1\nHardy Totems I 1/0  1")
+		build.mainSocketGroup = 1
+		runCallback("OnFrame")
+		local effigyProjectile = findActiveSkill("DarkEffigyProjectilePlayer")
+		assert.is_not_nil(effigyProjectile)
+		assert.is_true(hasSupport(effigyProjectile, "SupportReinforcedTotemsPlayer"))
+		assert.is_true(hasSupport(effigyProjectile, "SupportHardyTotemsPlayer"))
+
+		-- Spell Totem supported spell should also receive SummonsTotem supports.
+		newBuild()
+		build.skillsTab:PasteSocketGroup("Spell Totem 20/0  1\nSpark 20/0  1\nReinforced Totems I 1/0  1")
+		build.mainSocketGroup = 1
+		runCallback("OnFrame")
+		local totemSpark = findActiveSkill("SparkPlayer")
+		assert.is_not_nil(totemSpark)
+		assert.is_true(hasSupport(totemSpark, "SupportReinforcedTotemsPlayer"))
+
+		-- Negative control: Dead Ringer adds UsedByTotem, so Totem-only supports must not apply to its spell.
+		newBuild()
+		build.skillsTab:PasteSocketGroup("Dead Ringer 20/0  1\nSpark 20/0  1\nReinforced Totems I 1/0  1\nUrgent Totems I 1/0  1")
+		build.mainSocketGroup = 1
+		runCallback("OnFrame")
+		local proxySpark = findActiveSkill("SparkPlayer")
+		assert.is_not_nil(proxySpark)
+		assert.is_true(proxySpark.skillTypes[SkillType.SupportedByDeadRinger])
+		assert.is_false(hasSupport(proxySpark, "SupportReinforcedTotemsPlayer"))
+		assert.is_false(hasSupport(proxySpark, "SupportUrgentTotemsPlayer"))
+	end)
 end)
