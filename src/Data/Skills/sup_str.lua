@@ -303,11 +303,6 @@ skills["SupportArmourDemolisherPlayer"] = {
 			label = "Armour Demolisher I",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
-			statMap = {
-				["support_increased_armour_break_armour_break_amount_+%_final"] = {
-					mod("ArmourBreakEffect", "MORE", nil),
-				},
-			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -338,11 +333,6 @@ skills["SupportArmourDemolisherPlayerTwo"] = {
 			label = "Armour Demolisher II",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
-			statMap = {
-				["support_increased_armour_break_armour_break_amount_+%_final"] = {
-					mod("ArmourBreakEffect", "MORE", nil),
-				},
-			},
 			baseFlags = {
 			},
 			constantStats = {

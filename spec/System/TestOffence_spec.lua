@@ -78,4 +78,25 @@ describe("TestOffence", function()
 		assert.is_true(negativeDPS > normalDPS)
 		assert.are.equal(normalDPS, calcFunc(normalOverride, true, options).FullDPS)
 	end)
+
+	it("applies Armour Demolisher I, II, and Uruk's Smelting more Armour Break to ArmourBreakPerHit", function()
+		local function armourBreakWith(supportName)
+			newBuild()
+			build.itemsTab:AddItem(new("Item"):Item("Rarity: NORMAL\nSmithing Hammer"))
+			if supportName then
+				build.skillsTab:PasteSocketGroup("Armour Breaker 20/0  1\n" .. supportName .. " 1/0  1")
+			else
+				build.skillsTab:PasteSocketGroup("Armour Breaker 20/0  1")
+			end
+			build.mainSocketGroup = 1
+			runCallback("OnFrame")
+			return build.calcsTab.mainOutput.ArmourBreakPerHit
+		end
+
+		local baseBreak = armourBreakWith(nil)
+		assert.is_true(baseBreak > 0)
+		assert.are.near(baseBreak * 1.5, armourBreakWith("Armour Demolisher I"), 0.01)
+		assert.are.near(baseBreak * 1.7, armourBreakWith("Armour Demolisher II"), 0.01)
+		assert.are.near(baseBreak * 1.7, armourBreakWith("Uruk's Smelting"), 0.01)
+	end)
 end)
