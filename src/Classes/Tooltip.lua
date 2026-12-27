@@ -53,7 +53,6 @@ local tooltipAssetCache = {
 	header = {},
 	influence = {},
 	separator = {},
-	tab = {},
 }
 
 local function getCachedImage(cache, key, path)
@@ -66,10 +65,6 @@ local function getCachedImage(cache, key, path)
 	end
 
 	return image
-end
-
-local function getTabImage(name)
-	return getCachedImage(tooltipAssetCache.tab, name, "Assets/gemhover" .. name .. ".png")
 end
 
 local function getHeaderImage(rarity, location, isRunic)
@@ -360,18 +355,26 @@ function TooltipClass:AddTabs(labels, owner)
 	end
 	self.tabRects = self.tabRects or { }
 	local font = main.showFlavourText and "FONTIN SC" or "VAR"
+	local prev = #self.lines
+	while self.lines[prev].tab and self.lines[prev].tab ~= self.tab do
+		prev -= 1
+	end
+	local hasTopLine = not self.lines[prev].tabs
+	if hasTopLine then
+		self:AddLine(4, "")
+	end
 	local row
 	for index, label in ipairs(labels) do
 		local width = DrawStringWidth(16, font, label) + 20
 		if not row or row.width + width > self.minWidth - H_PAD then
-			row = { width = 0, isSubRow = self.tab ~= nil }
-			t_insert(self.lines, { size = 24, text = "", block = #self.blocks, font = font, center = true, tabs = row, tab = self.tab })
-			self.blocks[#self.blocks].height += 26
+			row = { width = 0, isSubRow = self.tab ~= nil, hasTopLine = hasTopLine and not row }
+			t_insert(self.lines, { size = 18, text = "", block = #self.blocks, font = font, center = true, tabs = row, tab = self.tab })
+			self.blocks[#self.blocks].height += 20
 		end
 		t_insert(row, { index = index, label = label, width = width })
 		row.width += width
 	end
-	row.hasDivider = true
+	row.hasBottomLine = true
 end
 
 function TooltipClass:ClickTab()
@@ -418,19 +421,18 @@ end
 
 function TooltipClass:DrawTabs(line)
 	local x = m_floor(line[1] - line.tabs.width / 2)
+	local divider = getCachedImage(tooltipAssetCache.separator, "TABS", "Assets/gemhoverdividergreenbig.png")
 	SetDrawColor(1, 1, 1)
-	if line.tabs.hasDivider then
-		DrawImage(getTabImage("dividergreenbig"), line[1] - self.minWidth / 2, line[2] + 17, self.minWidth, 3)
+	if line.tabs.hasTopLine then
+		DrawImage(divider, line[1] - self.minWidth / 2, line[2] - 5, self.minWidth, 3)
+	end
+	if line.tabs.hasBottomLine then
+		DrawImage(divider, line[1] - self.minWidth / 2, line[2] + 15, self.minWidth, 3)
 	end
 	for _, tab in ipairs(line.tabs) do
-		local rect = { x = x + 2, y = line[2], width = tab.width - 4, height = 20, index = tab.index, isSubTab = line.tabs.isSubRow }
+		local rect = { x = x, y = line[2], width = tab.width, height = line[4], index = tab.index, isSubTab = line.tabs.isSubRow }
 		local selected = tab.index == (rect.isSubTab and self.selSubTab or self.selTab)
-		local art = selected and "tabactive" or "tabinactive"
-		SetDrawColor(1, 1, 1)
-		DrawImage(getTabImage(art .. "left"), rect.x, rect.y, 7, rect.height)
-		DrawImage(getTabImage(art .. "center"), rect.x + 7, rect.y, rect.width - 14, rect.height)
-		DrawImage(getTabImage(art .. "right"), rect.x + rect.width - 7, rect.y, 7, rect.height)
-		DrawString(rect.x + rect.width / 2, rect.y + 2, "CENTER_X", 16, line[5], ((selected or isMouseInRegion(rect)) and colorCodes.GEMINFO or "^x486463") .. tab.label)
+		DrawString(rect.x + rect.width / 2, rect.y, "CENTER_X", 16, line[5], ((selected or isMouseInRegion(rect)) and colorCodes.GEMINFO or "^x486463") .. tab.label)
 		t_insert(self.tabRects, rect)
 		x += tab.width
 	end

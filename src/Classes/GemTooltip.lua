@@ -41,7 +41,7 @@ local function getDisplayInstance(gemInstance)
 	return gemInstance.displayEffect or gemInstance
 end
 
-local function addGrantedEffectInfo(tooltip, build, gemInstance, grantedEffect, addReq, levelRange, hideAttackDamage)
+local function addGrantedEffectInfo(tooltip, build, gemInstance, grantedEffect, addReq, levelRange)
 	local fontSizeBig = getFontSizes()
 	local displayInstance = getDisplayInstance(gemInstance)
 	local levelStats = grantedEffect.levels[levelRange and 1 or displayInstance.level] or { }
@@ -169,7 +169,7 @@ local function addGrantedEffectInfo(tooltip, build, gemInstance, grantedEffect, 
 	end
 
 	if levelStats.cooldown then
-		local line = colorCodes.GEMINFO .. string.format("   Cooldown Time: ^7%ss", valueOrRange("cooldown", "%.2f"))
+		local line = colorCodes.GEMINFO .. string.format("   Cooldown Time: ^7%s sec", valueOrRange("cooldown", "%.2f"))
 		if levelStats.storedUses and levelStats.storedUses > 1 then
 			line = line .. string.format(" (%s uses)", valueOrRange("storedUses"))
 		end
@@ -186,14 +186,14 @@ local function addGrantedEffectInfo(tooltip, build, gemInstance, grantedEffect, 
 			tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. string.format("   Attack Speed: ^7%s%% of base", valueOrRange("attackSpeedMultiplier", nil, 100)), "FONTIN SC")
 		end
 		if levelStats.attackTime then
-			tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. string.format("   Attack Time: ^7%ss", valueOrRange("attackTime", "%.2f", nil, 1000)), "FONTIN SC")
+			tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. string.format("   Attack Time: ^7%s sec", valueOrRange("attackTime", "%.2f", nil, 1000)), "FONTIN SC")
 		end
-		if levelStats.baseMultiplier and not hideAttackDamage then
+		if levelStats.baseMultiplier then
 			tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. string.format("   Attack Damage: ^7%s%% of base", valueOrRange("baseMultiplier", "%g", nil, nil, 100)), "FONTIN SC")
 		end
 	elseif not grantedEffect.hidden then
 		if (grantedEffect.castTime or 0) > 0 then
-			tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. string.format("   Cast Time: ^7%.2fs", grantedEffect.castTime), "FONTIN SC")
+			tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. string.format("   Cast Time: ^7%.2f sec", grantedEffect.castTime), "FONTIN SC")
 		else
 			tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. "   Cast Time: ^7Instant", "FONTIN SC")
 		end
@@ -317,7 +317,6 @@ end
 
 local function addSkillTabs(tooltip, build, gemInstance, skillTabs, levelRange)
 	local gemData = gemInstance.gemData
-	tooltip:AddSeparator(10)
 	if skillTabs[2] then
 		local labels = { }
 		for i, skillTab in ipairs(skillTabs) do
@@ -330,8 +329,10 @@ local function addSkillTabs(tooltip, build, gemInstance, skillTabs, levelRange)
 		local hasSubTabs = skillTab.setLabels[2] ~= nil
 		tooltip.tab = i
 		if effect ~= gemData.grantedEffect then
-			addGrantedEffectInfo(tooltip, build, gemInstance, effect, nil, levelRange, hasSubTabs)
-			tooltip:AddSeparator(10)
+			addGrantedEffectInfo(tooltip, build, gemInstance, effect, nil, levelRange)
+			if not hasSubTabs then
+				tooltip:AddSeparator(10)
+			end
 		end
 		if hasSubTabs then
 			tooltip:AddTabs(skillTab.setLabels, gemData)
@@ -339,9 +340,6 @@ local function addSkillTabs(tooltip, build, gemInstance, skillTabs, levelRange)
 		for index, statSet in ipairs(effect.statSets) do
 			if hasSubTabs then
 				tooltip.subTab = index
-				if index == 1 and gemData.tags.attack then
-					addAttackDamage(tooltip, effect.levels, levelRange and 1 or getDisplayInstance(gemInstance).level, levelRange)
-				end
 			end
 			addStatSetInfo(tooltip, build, gemInstance, effect, statSet, true, index, levelRange)
 		end
@@ -406,7 +404,7 @@ function GemTooltip.AddGemTooltip(tooltip, build, gemInstance, options)
 	tooltip.center = false
 	tooltip.color = colorCodes.GEM
 	tooltip.minWidth = 600
-	tooltip.maxWidth = m_min(tooltip.maxWidth or 600, 600)
+	tooltip.maxWidth = m_min(tooltip.maxWidth or 500, 500)
 	tooltip.tooltipHeader = "GEM"
 	tooltip.gemIcon = gemInstance.gemData.grantedEffect.icon
 	tooltip.gemBackground = gemInstance.gemData.grantedEffect.id
@@ -445,7 +443,7 @@ function GemTooltip.AddGemTooltip(tooltip, build, gemInstance, options)
 	-- Default mode preserves the old GemSelectControl tooltip. levelRange is only for passive-tree granted skills.
 	local skillTabs = options.showTabs and getSkillTabs(build, gemInstance) or { }
 	local showTabs = #skillTabs > 1 or skillTabs[1] and skillTabs[1].setLabels[2] ~= nil
-	addGrantedEffectInfo(tooltip, build, gemInstance, grantedEffect, true, levelRange, showTabs and grantedEffect.statSets[2] ~= nil)
+	addGrantedEffectInfo(tooltip, build, gemInstance, grantedEffect, true, levelRange)
 	if showTabs then
 		addSkillTabs(tooltip, build, gemInstance, skillTabs, levelRange)
 	else
@@ -486,7 +484,9 @@ function GemTooltip.AddGemTooltip(tooltip, build, gemInstance, options)
 		tooltip:AddLine(14, colorCodes.TIP .. "Tip: Hold Alt and click a tab to see that part of the skill.")
 	end
 	if options.includeBuildPlannerNote then
-		tooltip:AddSeparator(10)
+		if not showTabs then
+			tooltip:AddSeparator(10)
+		end
 		tooltip:AddLine(14, colorCodes.TIP .. "Shift + Right-Click to add a build note (PoE2 .build export)")
 		if gemInstance.note and gemInstance.note ~= "" then
 			tooltip:AddBuildPlannerNote(14, gemInstance.note, "^7Note: ")
