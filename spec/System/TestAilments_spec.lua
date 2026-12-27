@@ -186,6 +186,111 @@ describe("TestAilments", function()
 		assert.are.equal(1.28, build.calcsTab.mainOutput.AreaOfEffectMod)
 	end)
 
+	local function equipRadiantGrief()
+		local helmet = new("Item"):Item([[
+			Rarity: UNIQUE
+			Radiant Grief
+			Lace Hood
+			Implicits: 1
+			Grants Skill: Level 20 Radiance
+		]])
+		build.itemsTab:AddItem(helmet)
+		build.itemsTab:EquipItemInSet(helmet, build.itemsTab.activeItemSetId)
+		runCallback("OnFrame")
+	end
+
+	it("reapplies Radiance on the first pulse at or after its Ignite expires", function()
+		equipRadiantGrief()
+		build.skillsTab.socketGroupList[1].includeInFullDPS = true
+
+		local function check(reduced, blinded, duration, interval)
+			build.configTab.input.conditionEnemyBlinded = blinded
+			build.configTab.input.customMods = [[
+				Ignites you inflict deal Damage 25% faster
+				Ignites you inflict on Blinded targets deal Damage 100% faster
+				20% less Ignite Duration on Enemies
+			]] .. reduced .. "% reduced Ignite Duration on Enemies"
+			build.configTab:BuildModList()
+			runCallback("OnFrame")
+
+			local output = build.calcsTab.mainOutput
+			assert.are.near(duration, output.IgniteDuration, 1e-9)
+			assert.are.near(interval, output.IgniteReapplyTime, 1e-9)
+			assert.are.near(output.IgniteActiveDPS * duration, output.IgniteDamage, 1e-9)
+			assert.are.near(output.IgniteDamage / interval, output.IgniteDPS, 1e-9)
+			assert.are.equal(output.IgniteDPS, output.FullDPS)
+			return output.IgniteActiveDPS
+		end
+
+		-- Solerai doubles the ordinary 1.25 rate. A pulse at exactly 0.528s is eligible.
+		local active = check(67, true, 0.528, 0.528)
+		assert.is_true(active > 0)
+		assert.are.equal(active, check(68, true, 0.512, 0.528))
+		assert.are.equal(active, check(66, true, 0.544, 1.056))
+		assert.are.equal(active / 2, check(67, false, 1.056, 1.056))
+		check(100, true, 0, 0.528)
+	end)
+
+	it("excludes Radiance's expired Ignite only when applying the next Ignite", function()
+		build.characterLevel = 90
+		build.characterLevelAutoMode = false
+		equipRadiantGrief()
+		local input = build.configTab.input
+		input.enemyFireResist = 50
+		local function calculate()
+			build.configTab:BuildModList()
+			runCallback("OnFrame")
+			return build.calcsTab.mainOutput
+		end
+
+		local base = calculate()
+		for _, id in ipairs({ 39050, 51213, 24630 }) do -- Exploit, Wasting, Fulmination
+			local node = build.spec.nodes[id]
+			node.alloc = true
+			build.spec.allocNodes[id] = node
+		end
+		local passives = calculate()
+		assert.is_true(build.configTab.varControls.conditionEnemyElectrocuted.shown())
+		assert.is_true(build.configTab.varControls.conditionEnemyPoisoned.shown())
+		assert.are.near(base.IgniteDuration * 1.3, passives.IgniteDuration, 1e-9)
+		assert.are.near(base.IgniteFlammabilityMin * 1.8, passives.IgniteFlammabilityMin, 1e-9)
+
+		input.conditionEnemyIgnited = true
+		local ignited = calculate()
+		assert.are.equal(passives.IgniteDPS, ignited.IgniteDPS)
+		assert.are.equal(passives.IgniteFlammabilityMin, ignited.IgniteFlammabilityMin)
+		for _, condition in ipairs({ "conditionEnemyChilled", "conditionEnemyElectrocuted" }) do
+			input[condition] = true
+			assert.are.near(base.IgniteFireMin * 1.55, calculate().IgniteFireMin, 0.5)
+			input[condition] = nil
+		end
+		input.conditionEnemyPoisoned = true
+		assert.are.near(base.IgniteFireMin * 1.3, calculate().IgniteFireMin, 0.5)
+		input.conditionEnemyPoisoned = nil
+
+		input.customMods = [[
+			Enemies Ignited by you have -15% to Fire Resistance
+			20% increased Damage with Hits against Burning Enemies
+			50% increased Fire Damage while Ignited
+		]]
+		local burning = calculate()
+		assert.are.equal(base.IgniteFireMin, burning.IgniteFireMin)
+		assert.are.equal(0.65, burning.IgniteEffMult)
+		input.conditionEnemyBurning = true
+		assert.are.near(base.IgniteFireMin * 1.2, calculate().IgniteFireMin, 0.5)
+		input.conditionEnemyBurning = nil
+		input.conditionIgnited = true
+		assert.are.near(base.IgniteFireMin * 1.5, calculate().IgniteFireMin, 0.5)
+
+		input.customMods = nil
+		input.conditionIgnited = nil
+		build.skillsTab:PasteSocketGroup("Fireball 20/0  1")
+		build.mainSocketGroup = 2
+		local fireball = calculate()
+		input.conditionEnemyIgnited = nil
+		assert.are.near(calculate().IgniteFireMin * 1.95, fireball.IgniteFireMin, 0.5)
+	end)
+
 	it("adds Flammability from other hits in the last 8 seconds to the chance to Ignite", function()
 		build.skillsTab:PasteSocketGroup("Fireball 20/0  1\n")
 		build.configTab.input.customMods = "Never deal Critical Hits"

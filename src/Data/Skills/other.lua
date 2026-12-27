@@ -33501,7 +33501,7 @@ skills["RadiancePlayer"] = {
 				fakeHit = true,
 			},
 			baseMods = {
-				mod("EnemyIgniteChance", "BASE", 100),
+				skill("ignitePulseTicks", 16),
 				flag("NeverCrit"),
 			},
 			constantStats = {

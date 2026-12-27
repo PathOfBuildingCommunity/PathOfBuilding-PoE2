@@ -679,6 +679,57 @@ local function calcPooledDualWieldLeech(mhOutput, ohOutput, res, mhInstances, oh
 	return pooledAmount
 end
 
+local function calcRadianceFlammability(output, breakdown, pulseTime, hitMin, hitAvg, enemyThreshold, inc, more)
+	-- Non-hits check total Flammability instead of rolling a chance. Other sources can contribute.
+	local pulses = m_ceil(data.gameConstants.BaseFlammabilityDuration / pulseTime)
+	local scale = data.gameConstants.IgniteChanceMultiplier * data.gameConstants.IgniteNonHitFlammabilityModifier * (1 + inc / 100) * more / enemyThreshold
+	output.IgniteFlammabilityMin = hitMin * scale * pulses
+	output.IgniteFlammabilityAvg = hitAvg * scale * pulses
+	if breakdown then
+		local threshold = data.gameConstants.NonHitFlammabilityPermyriadThresholdToIgnite / 100
+		breakdown.IgniteFlammabilityMin = {
+			s_format("%.0f ^8(minimum source damage)", hitMin),
+			s_format("/ %.0f ^8(enemy ailment threshold)", enemyThreshold),
+			s_format("x %g ^8(Flammability per threshold)", data.gameConstants.IgniteChanceMultiplier),
+			s_format("x %g ^8(non-hit modifier)", data.gameConstants.IgniteNonHitFlammabilityModifier),
+			s_format("x %.2f ^8(increased/reduced Flammability)", 1 + inc / 100),
+			s_format("x %.2f ^8(more/less Flammability)", more),
+			s_format("= %.2f%% ^8(minimum per pulse)", hitMin * scale),
+			s_format("x %d ^8(pulses in the last %gs)", pulses, data.gameConstants.BaseFlammabilityDuration),
+			s_format("= %.2f%% ^8(minimum total at a pulse)", output.IgniteFlammabilityMin),
+			s_format("%.2f%% ^8(average total at a pulse)", output.IgniteFlammabilityAvg),
+			s_format("^8DPS assumes at least %g%% total Flammability, including other sources.", threshold),
+		}
+		if output.IgniteFlammabilityMin < threshold then
+			t_insert(breakdown.IgniteFlammabilityMin, colorCodes.NEGATIVE.."Radiance alone may fall short of this threshold.")
+		end
+	end
+end
+
+local function calcRadianceIgniteUptime(output, breakdown, pulseTicks, pulseTime)
+	-- Radiance cannot replace its own Ignite. The first pulse at or after expiry can apply it again.
+	local pulses = m_max(1, m_ceil(output.IgniteDuration / pulseTime - 1e-9))
+	output.IgniteReapplyTime = pulses * pulseTime
+	local uptime = m_min(1, output.IgniteDuration / output.IgniteReapplyTime)
+	if breakdown then
+		breakdown.IgniteStackPotential = {
+			s_format("%d ^8(server ticks per Radiance pulse)", pulseTicks),
+			s_format("x %.3fs ^8(server tick)", data.misc.ServerTickTime),
+			s_format("= %.3fs ^8(pulse interval)", pulseTime),
+			s_format("x %d ^8(pulses to the next eligible application)", pulses),
+			s_format("= %.3fs ^8(time between Ignites)", output.IgniteReapplyTime),
+			"",
+			s_format("%.6fs ^8(Ignite duration)", output.IgniteDuration),
+			s_format("/ %.3fs ^8(time between Ignites)", output.IgniteReapplyTime),
+			s_format("= %.2f%% ^8(Ignite uptime)", uptime * 100),
+			"^8Radiance's previous Ignite expires before the next application.",
+			"^8The enemy Ignited setting applies only during the burn for Radiance.",
+			"^8Other ailments can still enable conditional damage bonuses.",
+		}
+	end
+	return uptime
+end
+
 -- Performs all offensive calculations
 ---@param env Env
 ---@param actor Actor
@@ -900,6 +951,11 @@ function calcs.offence(env, actor, activeSkill)
 		else
 			skillData[value.key] = value.value
 		end
+	end
+
+	-- Radiance's previous Ignite has expired when the next pulse can apply one.
+	if skillData.ignitePulseTicks then
+		skillCfg.skillCond.RadianceApplication = true
 	end
 
 	-- Add addition stat bonuses
@@ -5693,6 +5749,8 @@ function calcs.offence(env, actor, activeSkill)
 		end
 
 		local critMetatable = { __index = |_, key| -> skillCfg.skillCond[key] or cfg.skillCond[key] }
+		local ignitePulseTime = skillData.ignitePulseTicks and skillData.ignitePulseTicks * data.misc.ServerTickTime
+
 		---Calculate global / breakdown values for a damaging ailment
 		---@param ailment string
 		---@param ailmentDamageType table
@@ -5720,6 +5778,10 @@ function calcs.offence(env, actor, activeSkill)
 			}
 
 			local dotCfg = pass.label ~= "Off Hand" and activeSkill[ailment:lower() .. "Cfg"] or activeSkill["OH" .. ailment:lower() .. "Cfg"]
+			-- The burn inherits the source conditions, but the enemy can now be Ignited.
+			if ignitePulseTime then
+				dotCfg.skillCond.RadianceApplication = false
+			end
 			-- Assume repeated hits sustain aggravated bleeding for this skill only.
 			if ailment == "Bleed" and (skillData.aggravateBleedingOnHitChance or 0) >= 100 then
 				dotCfg.overrideCond = { BleedAggravated = true }
@@ -5735,6 +5797,7 @@ function calcs.offence(env, actor, activeSkill)
 
 			-- We will be using a weighted average calculation
 			local maxStacks = 1
+			local pulsedIgnite = ailment == "Ignite" and ignitePulseTime ~= nil
 			local gasCloud = ailment == "Poison" and skillFlags.gasCloudPoison
 			local necrotic = ailment == "Poison" and skillFlags.necroticPoison
 			if gasCloud then
@@ -5743,7 +5806,7 @@ function calcs.offence(env, actor, activeSkill)
 				globalOutput.NecroticPoison = true
 				skillFlags.poisonCanStack = true
 				maxStacks = math.huge
-			elseif skillModList:Flag(skillCfg, ailment .. "CanStack") then
+			elseif not pulsedIgnite and skillModList:Flag(skillCfg, ailment .. "CanStack") then
 				skillFlags[ailment:lower() .. "CanStack"] = true
 				maxStacks = skillModList:Override(cfg, ailment .. "Stacks") or ((maxStacks + skillModList:Sum("BASE", cfg, ailment .. "Stacks")) * skillModList:More(cfg, ailment .. "Stacks"))
 			end
@@ -5768,8 +5831,10 @@ function calcs.offence(env, actor, activeSkill)
 
 			-- The average number of ailment that will be active on the enemy at once
 			local ailmentStacks = output.HitChance / 100 * ailmentChance * output.DpsMultiplier
-			local configStacks = (gasCloud or necrotic) and 0 or enemyDB:Sum("BASE", nil, "Multiplier:" .. ailment .. "Stacks")
-			if gasCloud then
+			local configStacks = (gasCloud or necrotic or pulsedIgnite) and 0 or enemyDB:Sum("BASE", nil, "Multiplier:" .. ailment .. "Stacks")
+			if pulsedIgnite then
+				ailmentStacks = calcRadianceIgniteUptime(globalOutput, globalBreakdown, skillData.ignitePulseTicks, ignitePulseTime)
+			elseif gasCloud then
 				-- Assume one active poison while the target is inside the cloud.
 				ailmentStacks = 1
 			elseif not skillData.triggeredOnDeath then
@@ -5795,7 +5860,10 @@ function calcs.offence(env, actor, activeSkill)
 			-- Ratio of ailments applied : max effective ailments
 			globalOutput[ailment .. "StackPotential"] = ailmentStacks / maxStacks
 			globalOutput[ailment .. "StackPotentialPercent"] = globalOutput[ailment .. "StackPotential"] * 100
-			if globalBreakdown and not gasCloud then
+			if env.mode == "CALCS" and ailment == "Ignite" then
+				globalOutput.DisplayIgniteRate = pulsedIgnite and s_format("%.2f%% uptime", globalOutput.IgniteStackPotentialPercent) or round(globalOutput.IgniteChancePerHit) .. "%"
+			end
+			if globalBreakdown and not gasCloud and not pulsedIgnite then
 				globalBreakdown[ailment .. "StackPotential"] = {
 					s_format(colorCodes.CUSTOM.."The percentage of your max stacks that are applied on average if you are attacking constantly"),
 					s_format(""),
@@ -5918,7 +5986,8 @@ function calcs.offence(env, actor, activeSkill)
 
 				local effectMod = calcLib.mod(skillModList, dotCfg, "AilmentEffect")
 				globalOutput[ailment .. "UnmitigatedDamage"] = applicationVal * effectMod * rateMod * globalOutput[ailment .. "Duration"]
-				local activeAilments = m_min(ailmentStacks, maxStacks)
+				-- Apply Radiance uptime after the DPS cap and damage per Ignite have been calculated.
+				local activeAilments = pulsedIgnite and 1 or m_min(ailmentStacks, maxStacks)
 				local unmitigatedDPS = baseVal * effectMod * rateMod * activeAilments
 				if ailment == "Poison" then
 					output.PoisonDPSUnmitigated = unmitigatedDPS
@@ -6039,7 +6108,24 @@ function calcs.offence(env, actor, activeSkill)
 						if debuffDurationMult ~= 1 then
 							t_insert(globalBreakdown[ailment .. "Duration"], s_format("/ %.2f ^8(debuff expires slower/faster)", 1 / debuffDurationMult))
 						end
-						t_insert(globalBreakdown[ailment .. "Duration"], s_format("= %.2fs", globalOutput[ailment .. "Duration"]))
+						t_insert(globalBreakdown[ailment .. "Duration"], s_format(pulsedIgnite and "= %.6fs" or "= %.2fs", globalOutput[ailment .. "Duration"]))
+					end
+				end
+				if pulsedIgnite then
+					output.IgniteActiveDPS = ailmentDPSCapped
+					output.IgniteDPS = ailmentDPSCapped * ailmentStacks
+					if breakdown then
+						breakdown.IgniteDamage = {
+							s_format("%.1f ^8(DPS while Ignited)", output.IgniteActiveDPS),
+							s_format("x %.6fs ^8(Ignite duration)", output.IgniteDuration),
+							s_format("= %.1f ^8(damage per Ignite)", output.IgniteDamage),
+						}
+						breakdown.IgniteActiveDPS = breakdown.IgniteDPS
+						breakdown.IgniteDPS = {
+							s_format("%.1f ^8(DPS while Ignited)", output.IgniteActiveDPS),
+							s_format("x %.2f%% ^8(Ignite uptime)", output.IgniteStackPotentialPercent),
+							s_format("= %.1f ^8(sustained Ignite DPS)", output.IgniteDPS),
+						}
 					end
 				end
 			end
@@ -6150,7 +6236,10 @@ function calcs.offence(env, actor, activeSkill)
 			hitElementalAilmentChance = (hitElementalAilmentChance + base) * (1 + inc / 100) * more
 			local critElementalAilmentChance = critAvg / enemyThreshold * data.gameConstants[ailment .. "ChanceMultiplier"]
 			critElementalAilmentChance = (critElementalAilmentChance + base) * (1 + inc / 100) * more
-			if ailment == "Ignite" then
+			if ailment == "Ignite" and ignitePulseTime then
+				calcRadianceFlammability(globalOutput, globalBreakdown, ignitePulseTime, hitMin, hitAvg, enemyThreshold, inc, more)
+				hitElementalAilmentChance, critElementalAilmentChance = 100, 100
+			elseif ailment == "Ignite" then
 				-- Each hit inflicts Flammability of this magnitude, and the chance to Ignite is the total Flammability
 				-- on the target, including stacks from other hits in the last 8 seconds
 				local hitRate = output.HitChance / 100 * (globalOutput.HitSpeed or globalOutput.Speed) * output.DpsMultiplier

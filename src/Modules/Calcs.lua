@@ -661,11 +661,11 @@ function calcs.buildOutput(build, mode)
 					else
 						addVarTag(env.minionConditionsUsed, tag, mod)
 					end
-				elseif tag.type == "ActorCondition" and tag.var then
+				elseif tag.type == "ActorCondition" and (tag.var or tag.varList) then
 					if tag.actor == "enemy" then
-						addTo(env.enemyConditionsUsed, tag.var, mod)
+						addVarTag(env.enemyConditionsUsed, tag, mod)
 					else
-						addTo(env.conditionsUsed, tag.var, mod)
+						addVarTag(env.conditionsUsed, tag, mod)
 					end
 				elseif tag.type == "Multiplier" or tag.type == "MultiplierThreshold" then
 					if not tag.actor then
