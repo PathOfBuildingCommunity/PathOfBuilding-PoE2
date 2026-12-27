@@ -862,6 +862,12 @@ statMap = {
 #mods
 #set OilBarrageEmpoweredPlayer
 #flags auto
+statMap = {
+	-- Empowered Oil Barrage does not create Oil Ground; suppress Oil Exposure from base/ground stat sets and gem quality.
+	["skill_base_oil_exposure_-_to_total_elemental_resistance"] = {
+		suppressGlobalMerge = true,
+	},
+},
 #mods
 #skillEnd
 
