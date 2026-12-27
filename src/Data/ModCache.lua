@@ -11253,7 +11253,8 @@ c["Recover Mana equal to 20% of Life Flask's Recovery Amount when used"]={nil,"R
 c["Recover all Mana when Used"]={nil,"Recover all Mana when Used "}
 c["Recover all Mana when Used Deals 25% of current Mana as Chaos Damage to you when Effect ends"]={nil,"Recover all Mana when Used Deals 25% of current Mana as Chaos Damage to you when Effect ends "}
 c["Recovery from Life Flasks cannot be Instant"]={{[1]={flags=0,keywordFlags=0,name="LifeFlaskRecoveryCannotBeInstant",type="FLAG",value=true}},nil}
-c["Recovery from your Life Flasks cannot be applied to anything other than you"]={{},nil}
+c["Recovery from your Life Flasks cannot be applied to anything other than you"]={nil,"Recovery from your Life Flasks cannot be applied to anything other than you "}
+c["Recovery from your Life Flasks cannot be applied to anything other than you 60% less Life Flask Recovery"]={nil,"Recovery from your Life Flasks cannot be applied to anything other than you 60% less Life Flask Recovery "}
 c["Red: Hits against you have no Critical Damage Bonus"]={{[1]={[1]={type="Condition",var="MostNumerousRedSocketedSupports"},flags=0,keywordFlags=0,name="ReduceCritExtraDamage",type="BASE",value=100}},nil}
 c["Red: Ignite"]={{[1]={[1]={type="Condition",var="MajorityRedSocketedSupports"},flags=0,keywordFlags=0,name="IgniteImmune",type="FLAG",value=true}},nil}
 c["Reduce Attack, Cast and Movement Speed 10% every second during Effect"]={nil,"Reduce Attack, Cast and Movement Speed 10% every second during Effect "}
