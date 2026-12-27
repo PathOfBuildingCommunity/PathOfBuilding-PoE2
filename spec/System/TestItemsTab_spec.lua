@@ -65,6 +65,33 @@ describe("TestItemsTab", function()
 		end
 	end)
 
+	it("computes EmptyCharms before applying per-empty-charm CharmEffect modifiers", function()
+		local itemsTab = build.itemsTab
+		local baseFireResist = build.calcsTab.mainOutput.FireResist
+		local belt = new("Item"):Item("Rarity: Normal\nRawhide Belt\nImplicits: 1\nHas 3 Charm Slots")
+		itemsTab:AddItem(belt)
+		local rubyCharm = new("Item"):Item("Rarity: Normal\nRuby Charm")
+		itemsTab:AddItem(rubyCharm)
+		itemsTab.slots["Charm 1"].controls.activate.changeFunc(true)
+		build.configTab.input.customMods = "100% increased Effect of Charms for each of your empty Charm slots"
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+
+		assert.are.equal(3, build.calcsTab.mainOutput.CharmLimit)
+		assert.are.equal(2, build.calcsTab.mainOutput.EmptyCharms)
+		-- 25% base Fire Resistance * (1 + 2 * 100%) = 75%
+		assert.are.equal(75, build.calcsTab.mainOutput.FireResist - baseFireResist)
+
+		-- Filling the remaining two slots drops EmptyCharms to 0 and restores base 25% Fire Resistance.
+		itemsTab:AddItem(new("Item"):Item("Rarity: Normal\nThawing Charm"))
+		itemsTab:AddItem(new("Item"):Item("Rarity: Normal\nStaunching Charm"))
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.are.equal(0, build.calcsTab.mainOutput.EmptyCharms)
+		assert.are.equal(25, build.calcsTab.mainOutput.FireResist - baseFireResist)
+	end)
+
 	it("colours complete multiline rune modifiers without joining normal and Bonded lines", function()
 		local firstLine = { line = "Increases and Reductions to Spell Damage also", bonded = false }
 		local continuation = { line = " apply to Attacks", bonded = false }
