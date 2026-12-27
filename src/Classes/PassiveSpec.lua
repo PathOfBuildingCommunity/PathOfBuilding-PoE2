@@ -2190,7 +2190,7 @@ function PassiveSpecClass:BuildAllDependsAndPaths()
 					if allocatable then
 						if intuitiveLeapMap.from == "Keystone" then
 							for keyName, keyNode in pairs(self.tree.keystoneMap) do
-								if keyNode.nodesInRadius and keyNode.nodesInRadius[intuitiveLeapMap.radiusIndex][depNode.id] then
+								if self.allocNodes[keyNode.id] and keyNode.nodesInRadius and keyNode.nodesInRadius[intuitiveLeapMap.radiusIndex][depNode.id] then
 									-- Hold off on the pruning; this node could be supported by Intuitive Leap-like jewel
 									prune = false
 									if not intuitiveLeaps[keyNode.id] then
