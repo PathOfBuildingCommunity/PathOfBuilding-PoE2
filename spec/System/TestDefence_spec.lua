@@ -907,25 +907,58 @@ describe("TestDefence", function()
 		end)
 	end)
 
-	it("exhausts the Chaos hit pool with Ward, life loss prevention and partial ES bypass", function()
+	local function buildChaosWardPlayer(extraMods)
 		build.characterLevel = 1
 		build.characterLevelAutoMode = false
 		build.configTab.input.customMods = [[
 			+32 to maximum Runic Ward
 			+1500 to maximum Energy Shield
+		]] .. extraMods
+		build.configTab:BuildModList()
+		build.configTab.modList:NewMod("Life", "OVERRIDE", 65, "Test")
+		build.calcsTab:BuildOutput()
+		return build.calcsTab.calcsEnv.player
+	end
+
+	it("lets Runic Ward absorb the remaining Chaos damage after partial Energy Shield bypass", function()
+		local player = buildChaosWardPlayer("10% of Damage taken bypasses Energy Shield")
+		local pools = build.calcsTab.calcs.reducePoolsByDamage(nil, { Chaos = 683 }, player)
+		local losses = pools.resourcesLostToTypeDamage.Chaos
+		assert.are.near(270.6, pools.EnergyShield, 1e-9)
+		assert.are.equal(1, pools.Life)
+		assert.are.near(27.7, pools.Ward, 1e-9)
+		assert.are.equal(0, pools.OverkillDamage)
+		assert.are.near(1229.4, losses.energyShield, 1e-9)
+		assert.are.equal(64, losses.life)
+		assert.are.near(4.3, losses.runicWard, 1e-9)
+		assert.are.near(847, player.output.ChaosTotalHitPool, 1e-9)
+	end)
+
+	it("excludes bypassed Runic Ward from the Chaos Energy Shield cap", function()
+		local player = buildChaosWardPlayer([[
+			10% of Damage taken bypasses Energy Shield
+			All damage taken bypasses Runic Ward
+		]])
+		local pools = build.calcsTab.calcs.reducePoolsByDamage(nil, { Chaos = 683 }, player)
+		assert.are.equal(650, player.output.ChaosTotalHitPool)
+		assert.are.equal(330, pools.EnergyShield)
+		assert.are.equal(0, pools.Life)
+		assert.are.equal(32, pools.Ward)
+		assert.are.equal(33, pools.OverkillDamage)
+	end)
+
+	it("exhausts the Chaos hit pool with Ward, life loss prevention and partial ES bypass", function()
+		local player = buildChaosWardPlayer([[
 			+1000 to maximum Mana
 			20% of Damage is taken from Mana before Life
 			50% of Damage taken bypasses Energy Shield
 			20% of Life Loss from Hits is prevented, then that much Life is lost over 4 seconds instead
-		]]
-		build.configTab:BuildModList()
-		build.calcsTab:BuildOutput()
-
+		]])
 		local calcs = build.calcsTab.calcs
-		local player = build.calcsTab.calcsEnv.player
 		assert.are.equal(65, player.output.LifeRecoverable)
 		local hitPool = player.output.ChaosTotalHitPool
-		assert.are.near(235.125, hitPool, 1e-9)
+		-- The bypassed half must exhaust Life, MoM and Ward together, giving (65 / 0.8 / 0.8 + 32) / 0.5.
+		assert.are.near(267.125, hitPool, 1e-9)
 
 		local pools = calcs.reducePoolsByDamage(nil, { Chaos = hitPool }, player)
 		assert.are.equal(0, pools.Life)
