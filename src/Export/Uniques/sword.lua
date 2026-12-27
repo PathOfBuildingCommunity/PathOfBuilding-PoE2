@@ -5,6 +5,7 @@ return {
 [[
 Benevolence
 Commander Sword
+League: Conquerors of Wraeclast
 UniqueGrantsTearThroughReality1
 UniqueHitsWithWeaponIgniteMagnitude1
 UniqueKeeperOfTheFlame1
@@ -13,6 +14,7 @@ UniqueLocalCriticalStrikeChance19
 ]],[[
 Bluetongue
 Shortsword
+League: Conquerors of Wraeclast
 UniqueDamageOnLowMana1
 UniqueInsufficientManaDoesNotPreventSwordSkills1
 UniqueLocalAddedPhysicalDamage29
@@ -21,6 +23,7 @@ UniqueLocalIncreasedAttackSpeed1
 ]],[[
 Elysium
 Sickle Sword
+League: Conquerors of Wraeclast
 UniqueAreaOfEffect3
 UniqueGainCoatedInSandOnReadiedSkillUse1
 UniqueGrantsSiegeOfSands1
@@ -31,6 +34,7 @@ UniqueLocalIncreasedAttackSpeed36
 ]],[[
 Greentusk
 Sanctuary Sword
+League: Conquerors of Wraeclast
 Base Implicits: false
 Implicits: 2
 Grants Skill: Parry
@@ -42,6 +46,7 @@ UniqueLocalIncreasedAttackSpeed44
 ]],[[
 Redbeak
 Shortsword
+League: Conquerors of Wraeclast
 Version: Pre 1.0.0
 Version: Current
 Base Implicits: false
@@ -63,6 +68,7 @@ UniqueLocalIncreasedAttackSpeed1
 [[
 Agnar
 Vampiric Longsword
+League: Conquerors of Wraeclast
 UniqueColdDamagePerPlayerLevel1
 UniqueColdPenetrationVsFrozen1
 UniqueFangsOfAgnarSkill1
@@ -73,6 +79,7 @@ UniqueLocalCriticalStrikeChance17
 ]],[[
 Edge of Confluence
 Arced Blade
+League: Conquerors of Wraeclast
 UniqueAdditionalWindBladeAgainstUniqueEnemies1
 UniqueLocalIncreasedAttackSpeed45
 UniqueLocalIncreasedPhysicalDamagePercent39
@@ -81,6 +88,7 @@ UniqueSandIngrainedAfterApplyingWindBlades1
 ]],[[
 Hiltless
 Arced Blade
+League: Conquerors of Wraeclast
 UniqueAlwaysCoatedInBlood1
 UniqueBloodLossAppliesToBloodiedSkillsDamage1
 UniqueLocalIncreasedAttackSpeed40
@@ -89,6 +97,7 @@ UniqueTakeDamageEqualToPercentMaxLifeAsBloodLossOnAttack1
 ]],[[
 Makoto
 Cursed Blade
+League: Conquerors of Wraeclast
 UniqueEntropicWastingDamageTakenPerSecond1
 UniqueGainEntropicWasting1
 UniqueLocalIncreasedAttackSpeed39
@@ -99,6 +108,7 @@ UniqueSwordSkillsConvertPhysicalToChaos1
 ]],[[
 Oro's Sacrifice
 Twilight Longsword
+League: Conquerors of Wraeclast
 UniqueDamageAsExtraFirePerSacrificialFlame1
 UniqueFrenzyChargePerSecondAtMaximumSacrificialFlame1
 UniqueGrantsInfernalStep1
@@ -109,6 +119,7 @@ UniqueLocalNoWeaponPhysicalDamage2
 ]],[[
 Sable Edge
 Covetous Blade
+League: Conquerors of Wraeclast
 UniqueAttackSpeedWhileLeeching1
 UniqueBloodHarvest1
 UniqueFasterBleeding1
@@ -119,6 +130,7 @@ UniqueStrengthAndDexterity4
 ]],[[
 Shiversting
 Bastard Sword
+League: Conquerors of Wraeclast
 UniqueCannotBeFrozen1
 UniqueFreezeDamageIncrease5
 UniqueGrantsArcticCycloneSkill1

@@ -5,6 +5,7 @@ return {
 [[
 Belmund's Bandolier
 Loaded Belt
+League: Conquerors of Wraeclast
 Base Implicits: false
 Implicits: 3
 BeltImplicitCharmSlots2
@@ -128,6 +129,7 @@ LocalSocketItemsEffectUnique__1
 ]],[[
 Siegebreaker
 Ornate Belt
+League: Conquerors of Wraeclast
 Base Implicits: false
 Implicits: 2
 BeltImplicitCharmSlots2
@@ -141,6 +143,7 @@ UniqueStrength52
 ]],[[
 Solerai's Radiance
 Plate Belt
+League: Conquerors of Wraeclast
 Base Implicits: false
 Implicits: 2
 BeltImplicitCharmSlots2

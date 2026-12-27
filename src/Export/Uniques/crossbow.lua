@@ -5,6 +5,7 @@ return {
 [[
 Ancestral Arbalest
 Piercing Crossbow
+League: Conquerors of Wraeclast
 UniqueAncestralBond1
 UniqueIncreasedSpirit17
 UniqueLocalAddedPhysicalPerSpirit1
@@ -58,6 +59,7 @@ UniqueFreezeDamageIncrease3
 ]],[[
 Penance
 Conscripted Instrument
+League: Conquerors of Wraeclast
 UniqueGrantsGravenStakesSkill1
 UniqueLocalIncreasedPhysicalDamagePercent15
 UniqueProjectileSpeed4

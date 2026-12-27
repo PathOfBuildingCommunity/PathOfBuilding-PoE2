@@ -46,6 +46,7 @@ Grants Skill: Spear Throw
 ]],[[
 Riptide
 Seaglass Spear
+League: Conquerors of Wraeclast
 Implicits: 3
 Grants Skill: Spear Throw
 Grants Skill: Level (1-20) Tasalio's Charge

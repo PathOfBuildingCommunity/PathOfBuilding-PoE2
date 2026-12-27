@@ -39,6 +39,7 @@ UniqueTriggerDecomposeOnStep1
 ]],[[
 Kaom's Roots
 Monument Greaves
+League: Conquerors of Wraeclast
 UniqueCannotBeKnockedBack1
 UniqueCannotBeLightStunned2
 UniqueIncreasedLife60
@@ -77,6 +78,7 @@ UniqueBlockPercent1
 ]],[[
 Torchoak Step
 Reefsteel Greaves
+League: Conquerors of Wraeclast
 UniqueFireResist20
 UniqueLocalIncreasedPhysicalDamageReductionRatingPercent22
 UniqueMovementVelocity16
@@ -129,6 +131,7 @@ UniqueRandomMovementVelocityOnHit1
 ]],[[
 Seven-League Step
 Featherweight Boots
+League: Conquerors of Wraeclast
 UniqueMovementVelocity32
 ]],[[
 Thunderstep
@@ -223,6 +226,7 @@ UniqueMaximumFrenzyCharges1
 ]],[[
 Duskblight
 Bold Sabatons
+League: Conquerors of Wraeclast
 UniqueArmourAppliesToChaosDamage2
 UniqueImpuritySkill1
 UniqueLightRadius22
@@ -318,6 +322,7 @@ UniqueDodgeRollPhasing1
 ]],[[
 Nightwalker
 Frayed Shoes
+League: Conquerors of Wraeclast
 UniqueAmbushingDamage1
 UniqueLocalBaseEvasionRatingAndEnergyShield4
 UniqueMovementSpeedWhileStealth1

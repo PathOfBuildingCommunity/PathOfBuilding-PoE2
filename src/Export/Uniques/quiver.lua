@@ -49,6 +49,7 @@ UniqueProjectileIncreasedDamagePerPierce1
 ]],[[
 Spinehail
 Penetrating Quiver
+League: Conquerors of Wraeclast
 UniqueMinionReservationEfficiency1
 UniqueMinionReviveSpeed6
 UniqueSacrificedMinionBowAttacksArePinning1
@@ -97,6 +98,7 @@ UniqueBlockPercent2
 ]],[[
 The Thaumic Draw
 Volant Quiver
+League: Conquerors of Wraeclast
 UniqueArchmageAffectsAttacks1
 UniqueGrantsArchmageSkill1
 UniqueGrantsManaTempestSkill1

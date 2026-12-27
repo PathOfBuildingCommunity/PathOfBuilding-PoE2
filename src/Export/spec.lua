@@ -48493,6 +48493,64 @@ return {
 			width=150
 		}
 	},
+	passiveskillqueststaticrewards={
+		[1]={
+			list=false,
+			name="PassiveSkill",
+			refTo="PassiveSkills",
+			type="Key",
+			width=150
+		},
+		[2]={
+			list=false,
+			name="",
+			refTo="",
+			type="Key",
+			width=150
+		},
+		[3]={
+			list=false,
+			name="UnlockText",
+			refTo="",
+			type="String",
+			width=150
+		},
+		[4]={
+			list=false,
+			name="",
+			refTo="",
+			type="Key",
+			width=150
+		},
+		[5]={
+			list=false,
+			name="Description",
+			refTo="",
+			type="String",
+			width=150
+		},
+		[6]={
+			list=false,
+			name="",
+			refTo="",
+			type="Bool",
+			width=150
+		},
+		[7]={
+			list=false,
+			name="Icon",
+			refTo="",
+			type="String",
+			width=150
+		},
+		[8]={
+			list=false,
+			name="",
+			refTo="PassiveSkills",
+			type="Key",
+			width=150
+		}
+	},
 	passiveskills={
 		[1]={
 			list=false,

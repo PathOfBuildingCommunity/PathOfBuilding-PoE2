@@ -5,6 +5,7 @@ return {
 [[
 Belmund's Bane
 Winged Dagger
+League: Conquerors of Wraeclast
 UniqueBatwingBrumeSkill1
 UniqueExtractingImpalePreventsTargetLifeRecovery1
 UniqueLocalCriticalStrikeChance18
@@ -14,6 +15,7 @@ UniqueRecoverPercentOfExtractedDamageAsLife1
 ]],[[
 Seske's Spoon
 Crone Knife
+League: Conquerors of Wraeclast
 UniqueDazeOnHitAgainstFullLife1
 UniqueIncreasedCriticalStrikeChanceForAmbushingHits2
 UniqueLocalAddedPhysicalDamage33
@@ -22,6 +24,7 @@ UniqueRecoverXManaOnCriticalKillingBlow1
 ]],[[
 Viper's Pledge
 Bloodletting Dagger
+League: Conquerors of Wraeclast
 UniqueDaggerProjectilesChainFromBleedingEnemies1
 UniqueGrantsBloodSacrifice1
 UniqueLifeRegenerationPerCorruptedBloodRemovedRecently1
@@ -32,6 +35,7 @@ UniquePresenceRadius3
 ]],[[
 Winter's Bite
 Glass Shank
+League: Conquerors of Wraeclast
 Version: Pre 1.0.0
 Version: Current
 UniqueLocalNoWeaponPhysicalDamage1

@@ -18,6 +18,7 @@ Grants Skill: Pinnacle of Power
 ]],[[
 Ashcaller
 Searing Wand
+League: Conquerors of Wraeclast
 Implicits: 2
 Grants Skill: Level (1-20) Burning Effigy
 Grants Skill: Level (1-20) Spirits of Ngamahu
@@ -64,6 +65,7 @@ Grants Skill: Level (1-20) Volatile Dead
 ]],[[
 Grasp of Undeath
 Galvanic Wand
+League: Conquerors of Wraeclast
 Implicits: 2
 Grants Skill: Level (1-20) Mana Drain
 Grants Skill: Level (1-20) Raise Husk
@@ -128,6 +130,7 @@ Grants Skill: Level (1-20) Bone Blast
 ]],[[
 Shattered Moon
 Frigid Wand
+League: Conquerors of Wraeclast
 Implicits: 2
 Grants Skill: Level (1-20) Arohongui's Bloodmoon
 {tags:skill}Grants Skill: Level (1-20) Bloodmoon Crystals

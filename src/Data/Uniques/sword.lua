@@ -5,6 +5,7 @@ return {
 [[
 Benevolence
 Commander Sword
+League: Conquerors of Wraeclast
 Implicits: 3
 Grants Skill: Parry
 Grants Skill: Level (1-20) Tear Through Reality
@@ -16,6 +17,7 @@ Chaos Incarnate
 ]],[[
 Bluetongue
 Shortsword
+League: Conquerors of Wraeclast
 Implicits: 1
 Grants Skill: Parry
 {tags:physical_damage,damage,physical,attack}Adds (6-8) to (10-12) Physical Damage
@@ -26,6 +28,7 @@ Grants Skill: Parry
 ]],[[
 Elysium
 Sickle Sword
+League: Conquerors of Wraeclast
 Implicits: 3
 Grants Skill: Parry
 Grants Skill: Level (1-20) Siege of Sands
@@ -39,6 +42,7 @@ Breaks (100-150) Armour on Hit
 ]],[[
 Greentusk
 Sanctuary Sword
+League: Conquerors of Wraeclast
 Implicits: 2
 Grants Skill: Parry
 Parried lasts for an additional +(1-2) second
@@ -51,6 +55,7 @@ All Hits count as Consuming the Parried Debuff while in your Main Hand
 ]],[[
 Redbeak
 Shortsword
+League: Conquerors of Wraeclast
 Version: Pre 1.0.0
 Version: Current
 Implicits: 1
@@ -71,6 +76,7 @@ Implicits: 1
 [[
 Agnar
 Vampiric Longsword
+League: Conquerors of Wraeclast
 Implicits: 2
 Grants Skill: Level (1-20) Fangs of Agnar
 {tags:resource,life,physical,attack}Leeches (8-12)% of Physical Damage as Life
@@ -83,6 +89,7 @@ Grants Skill: Level (1-20) Fangs of Agnar
 ]],[[
 Edge of Confluence
 Arced Blade
+League: Conquerors of Wraeclast
 {tags:physical_damage,damage,physical,attack}(80-120)% increased Physical Damage
 {tags:attack,speed}(10-20)% increased Attack Speed
 Hits from your Sand Disks inflict 1 Wind Blade
@@ -91,6 +98,7 @@ Gain Sand-Ingrained after inflicting a total of 50 Wind Blades
 ]],[[
 Hiltless
 Arced Blade
+League: Conquerors of Wraeclast
 {tags:physical_damage,damage,physical,attack}(90-130)% increased Physical Damage
 {tags:attack,speed}(8-12)% increased Attack Speed
 You are Blood-Soaked
@@ -101,6 +109,7 @@ You are Blood-Soaked
 ]],[[
 Makoto
 Cursed Blade
+League: Conquerors of Wraeclast
 Implicits: 2
 Grants Skill: Level (1-20) Perfect Draw
 {tags:block}(10-20)% increased Parried Debuff Magnitude
@@ -113,6 +122,7 @@ Lose all Entropic Wasting when you Perfectly Time a Skill
 ]],[[
 Oro's Sacrifice
 Twilight Longsword
+League: Conquerors of Wraeclast
 Implicits: 2
 Grants Skill: Level (1-20) Infernal Step
 Bejewelled
@@ -125,6 +135,7 @@ Bejewelled
 ]],[[
 Sable Edge
 Covetous Blade
+League: Conquerors of Wraeclast
 Implicits: 2
 Grants Skill: Level (1-20) Feasting Blade
 {tags:resource,life,physical,attack}Leeches (15-20)% of Physical Damage as Life
@@ -137,6 +148,7 @@ Grants Skill: Level (1-20) Feasting Blade
 ]],[[
 Shiversting
 Bastard Sword
+League: Conquerors of Wraeclast
 Implicits: 1
 Grants Skill: Level (1-20) Arctic Cyclone
 {tags:physical_damage,damage,physical,attack}(60-90)% increased Physical Damage

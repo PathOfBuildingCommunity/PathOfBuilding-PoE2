@@ -5,6 +5,7 @@ return {
 [[
 Bonemeld
 Gold Amulet
+League: Conquerors of Wraeclast
 Requires Level 45
 Implicits: 1
 {tags:drop}(12-20)% increased Rarity of Items found
@@ -16,6 +17,7 @@ Implicits: 1
 ]],[[
 Dreadroar
 Bloodstone Amulet
+League: Conquerors of Wraeclast
 Requires Level 42
 Implicits: 2
 Grants Skill: Level (1-20) Maul
@@ -30,6 +32,7 @@ Feral
 ]],[[
 Fellflight
 Stellar Amulet
+League: Conquerors of Wraeclast
 Requires Level 42
 Implicits: 2
 Grants Skill: Level (1-20) Rend
@@ -44,6 +47,7 @@ Feral
 ]],[[
 Hinekora's Will
 Stellar Amulet
+League: Conquerors of Wraeclast
 Requires Level 44
 Implicits: 2
 Grants Skill: Level (1-20) Future-Past
@@ -56,6 +60,7 @@ Skills have 33% chance to not expend their Cooldowns when used
 ]],[[
 Nighthowl
 Lunar Amulet
+League: Conquerors of Wraeclast
 Requires Level 42
 Implicits: 2
 Grants Skill: Level (1-20) Shred
@@ -70,6 +75,7 @@ Feral
 ]],[[
 Reins of the Lord
 Scarlet Pendant
+League: Conquerors of Wraeclast
 Implicits: 1
 {tags:resource,life}(15-25)% of Skill Mana Costs Converted to Life Costs
 {tags:defences,armour}(25-50)% increased Armour
@@ -417,6 +423,7 @@ Implicits: 1
 ]],[[
 Vile Communion
 Lapis Amulet
+League: Conquerors of Wraeclast
 Requires Level 53
 Implicits: 1
 {tags:attribute}+(10-15) to Intelligence

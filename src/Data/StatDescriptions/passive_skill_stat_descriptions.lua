@@ -1186,7 +1186,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Non-Keystone Passive Skills in Medium Radius of allocated Keystone Passive Skills can be allocated without being connected to your tree"
+				text="Non-Keystone Passive Skills in Very Large Radius of allocated Keystone Passive Skills can be allocated without being connected to your tree"
 			}
 		},
 		stats={
@@ -4278,6 +4278,22 @@ return {
 			[1]={
 				limit={
 					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="{0}% increased Critical Damage Bonus with Traps"
+			}
+		},
+		stats={
+			[1]="trap_critical_strike_multiplier_+"
+		}
+	},
+	[217]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
 						[1]=1,
 						[2]="#"
 					}
@@ -4289,7 +4305,7 @@ return {
 			[1]="unravelling_cycling_buff_every_x_ms"
 		}
 	},
-	[217]={
+	[218]={
 		[1]={
 			[1]={
 				limit={
@@ -4318,7 +4334,7 @@ return {
 			[1]="wand_mod_effect_+%"
 		}
 	},
-	[218]={
+	[219]={
 		[1]={
 			[1]={
 				limit={
@@ -4334,7 +4350,7 @@ return {
 			[1]="warcries_cause_molten_fissures_to_aftershock"
 		}
 	},
-	[219]={
+	[220]={
 		[1]={
 			[1]={
 				limit={
@@ -4350,7 +4366,7 @@ return {
 			[1]="ward_+_per_armour_and_evasion_rating_on_body_armour"
 		}
 	},
-	[220]={
+	[221]={
 		[1]={
 			[1]={
 				limit={
@@ -4366,7 +4382,7 @@ return {
 			[1]="ward_+_per_maximum_energy_shield_on_body_armour"
 		}
 	},
-	[221]={
+	[222]={
 		[1]={
 			[1]={
 				limit={
@@ -4382,7 +4398,7 @@ return {
 			[1]="weapon_damage_%_granted_to_companions"
 		}
 	},
-	[222]={
+	[223]={
 		[1]={
 			[1]={
 				limit={
@@ -4398,7 +4414,7 @@ return {
 			[1]="weaponmaster_added_attack_damage_%_of_sacrificed_weapon_cold_damage"
 		}
 	},
-	[223]={
+	[224]={
 		[1]={
 			[1]={
 				limit={
@@ -4414,7 +4430,7 @@ return {
 			[1]="weaponmaster_added_attack_damage_%_of_sacrificed_weapon_fire_damage"
 		}
 	},
-	[224]={
+	[225]={
 		[1]={
 			[1]={
 				limit={
@@ -4430,7 +4446,7 @@ return {
 			[1]="weaponmaster_added_attack_damage_%_of_sacrificed_weapon_lightning_damage"
 		}
 	},
-	[225]={
+	[226]={
 		[1]={
 			[1]={
 				limit={
@@ -4459,7 +4475,7 @@ return {
 			[1]="weaponmaster_attacks_consume_endurance_charge_for_damage_+%_final"
 		}
 	},
-	[226]={
+	[227]={
 		[1]={
 			[1]={
 				limit={
@@ -4475,7 +4491,7 @@ return {
 			[1]="x%_of_armour_applies_to_elemental_damage_while_totem_active"
 		}
 	},
-	[227]={
+	[228]={
 		[1]={
 			[1]={
 				limit={
@@ -4491,7 +4507,7 @@ return {
 			[1]="your_impale_explosions_apply_paralysis"
 		}
 	},
-	[228]={
+	[229]={
 		[1]={
 			[1]={
 				limit={
@@ -4507,7 +4523,7 @@ return {
 			[1]="base_phasing_without_visual"
 		}
 	},
-	[229]={
+	[230]={
 		[1]={
 			[1]={
 				limit={
@@ -4520,7 +4536,7 @@ return {
 						[2]=0
 					}
 				},
-				text="Chosen Skill has {0}% increased Runic Ward Cost Efficiency and no Reservation"
+				text="Chosen Skill has {0}% increased Runic Ward Cost Efficiency and no base Reservation"
 			}
 		},
 		stats={
@@ -4528,7 +4544,7 @@ return {
 			[2]="infilitrator_stolen_kalguuran_skill_no_reservation"
 		}
 	},
-	[230]={
+	[231]={
 		[1]={
 			[1]={
 				limit={
@@ -4544,7 +4560,7 @@ return {
 			[1]="lich_offering_effect_+%_per_enemy_power"
 		}
 	},
-	[231]={
+	[232]={
 		[1]={
 			[1]={
 				limit={
@@ -4569,7 +4585,7 @@ return {
 			[1]="local_jewel_display_number_of_allocated_passives_between_jewel_and_class_start"
 		}
 	},
-	[232]={
+	[233]={
 		[1]={
 			[1]={
 				limit={
@@ -4585,7 +4601,7 @@ return {
 			[1]="keystone_alternate_dexterity_bonus"
 		}
 	},
-	[233]={
+	[234]={
 		[1]={
 			[1]={
 				limit={
@@ -4601,7 +4617,7 @@ return {
 			[1]="keystone_alternate_es_recovery"
 		}
 	},
-	[234]={
+	[235]={
 		[1]={
 			[1]={
 				limit={
@@ -4617,7 +4633,7 @@ return {
 			[1]="keystone_alternate_intelligence_bonus"
 		}
 	},
-	[235]={
+	[236]={
 		[1]={
 			[1]={
 				limit={
@@ -4633,7 +4649,7 @@ return {
 			[1]="keystone_alternate_strength_bonus"
 		}
 	},
-	[236]={
+	[237]={
 		[1]={
 			[1]={
 				limit={
@@ -4649,7 +4665,7 @@ return {
 			[1]="keystone_amanamus_defiance"
 		}
 	},
-	[237]={
+	[238]={
 		[1]={
 			[1]={
 				limit={
@@ -4665,7 +4681,7 @@ return {
 			[1]="keystone_auto_invocation"
 		}
 	},
-	[238]={
+	[239]={
 		[1]={
 			[1]={
 				limit={
@@ -4681,7 +4697,7 @@ return {
 			[1]="keystone_barbed_tips"
 		}
 	},
-	[239]={
+	[240]={
 		[1]={
 			[1]={
 				limit={
@@ -4697,7 +4713,7 @@ return {
 			[1]="keystone_blind_monk"
 		}
 	},
-	[240]={
+	[241]={
 		[1]={
 			[1]={
 				limit={
@@ -4713,7 +4729,7 @@ return {
 			[1]="keystone_call_to_arms"
 		}
 	},
-	[241]={
+	[242]={
 		[1]={
 			[1]={
 				limit={
@@ -4729,7 +4745,7 @@ return {
 			[1]="keystone_charge_cycle"
 		}
 	},
-	[242]={
+	[243]={
 		[1]={
 			[1]={
 				limit={
@@ -4745,7 +4761,7 @@ return {
 			[1]="keystone_darkness"
 		}
 	},
-	[243]={
+	[244]={
 		[1]={
 			[1]={
 				limit={
@@ -4761,7 +4777,7 @@ return {
 			[1]="keystone_disciple_of_kitava"
 		}
 	},
-	[244]={
+	[245]={
 		[1]={
 			[1]={
 				limit={
@@ -4777,7 +4793,7 @@ return {
 			[1]="keystone_divine_flesh"
 		}
 	},
-	[245]={
+	[246]={
 		[1]={
 			[1]={
 				limit={
@@ -4793,7 +4809,7 @@ return {
 			[1]="keystone_divine_shield"
 		}
 	},
-	[246]={
+	[247]={
 		[1]={
 			[1]={
 				limit={
@@ -4809,7 +4825,7 @@ return {
 			[1]="keystone_druidic_rage"
 		}
 	},
-	[247]={
+	[248]={
 		[1]={
 			[1]={
 				limit={
@@ -4825,7 +4841,7 @@ return {
 			[1]="keystone_elemental_overload"
 		}
 	},
-	[248]={
+	[249]={
 		[1]={
 			[1]={
 				limit={
@@ -4841,7 +4857,7 @@ return {
 			[1]="keystone_emergency_aid"
 		}
 	},
-	[249]={
+	[250]={
 		[1]={
 			[1]={
 				limit={
@@ -4857,7 +4873,7 @@ return {
 			[1]="keystone_emperors_heart"
 		}
 	},
-	[250]={
+	[251]={
 		[1]={
 			[1]={
 				limit={
@@ -4873,7 +4889,7 @@ return {
 			[1]="keystone_eternal_youth"
 		}
 	},
-	[251]={
+	[252]={
 		[1]={
 			[1]={
 				limit={
@@ -4889,7 +4905,7 @@ return {
 			[1]="keystone_fire_spells_become_chaos_spells"
 		}
 	},
-	[252]={
+	[253]={
 		[1]={
 			[1]={
 				limit={
@@ -4905,7 +4921,7 @@ return {
 			[1]="keystone_focused_rage"
 		}
 	},
-	[253]={
+	[254]={
 		[1]={
 			[1]={
 				limit={
@@ -4921,7 +4937,7 @@ return {
 			[1]="keystone_glancing_blows"
 		}
 	},
-	[254]={
+	[255]={
 		[1]={
 			[1]={
 				limit={
@@ -4937,7 +4953,7 @@ return {
 			[1]="keystone_heartstopper"
 		}
 	},
-	[255]={
+	[256]={
 		[1]={
 			[1]={
 				limit={
@@ -4953,7 +4969,7 @@ return {
 			[1]="keystone_herald_of_doom"
 		}
 	},
-	[256]={
+	[257]={
 		[1]={
 			[1]={
 				limit={
@@ -4969,7 +4985,7 @@ return {
 			[1]="keystone_hex_master"
 		}
 	},
-	[257]={
+	[258]={
 		[1]={
 			[1]={
 				limit={
@@ -4985,7 +5001,7 @@ return {
 			[1]="keystone_hollow_palm_technique"
 		}
 	},
-	[258]={
+	[259]={
 		[1]={
 			[1]={
 				limit={
@@ -5001,7 +5017,7 @@ return {
 			[1]="keystone_iron_grip"
 		}
 	},
-	[259]={
+	[260]={
 		[1]={
 			[1]={
 				limit={
@@ -5017,7 +5033,7 @@ return {
 			[1]="keystone_iron_will"
 		}
 	},
-	[260]={
+	[261]={
 		[1]={
 			[1]={
 				limit={
@@ -5033,7 +5049,7 @@ return {
 			[1]="keystone_kulemaks_sovereignty"
 		}
 	},
-	[261]={
+	[262]={
 		[1]={
 			[1]={
 				limit={
@@ -5049,7 +5065,7 @@ return {
 			[1]="keystone_kurgals_ambition"
 		}
 	},
-	[262]={
+	[263]={
 		[1]={
 			[1]={
 				limit={
@@ -5065,7 +5081,7 @@ return {
 			[1]="keystone_lord_of_the_wilds"
 		}
 	},
-	[263]={
+	[264]={
 		[1]={
 			[1]={
 				limit={
@@ -5081,7 +5097,7 @@ return {
 			[1]="keystone_magnetic_charge"
 		}
 	},
-	[264]={
+	[265]={
 		[1]={
 			[1]={
 				limit={
@@ -5097,7 +5113,7 @@ return {
 			[1]="keystone_mental_conditioning"
 		}
 	},
-	[265]={
+	[266]={
 		[1]={
 			[1]={
 				limit={
@@ -5113,7 +5129,7 @@ return {
 			[1]="keystone_natures_presence"
 		}
 	},
-	[266]={
+	[267]={
 		[1]={
 			[1]={
 				limit={
@@ -5129,7 +5145,7 @@ return {
 			[1]="keystone_oasis"
 		}
 	},
-	[267]={
+	[268]={
 		[1]={
 			[1]={
 				limit={
@@ -5145,7 +5161,7 @@ return {
 			[1]="keystone_precise_technique"
 		}
 	},
-	[268]={
+	[269]={
 		[1]={
 			[1]={
 				limit={
@@ -5161,7 +5177,7 @@ return {
 			[1]="keystone_prismatic_bulwark"
 		}
 	},
-	[269]={
+	[270]={
 		[1]={
 			[1]={
 				limit={
@@ -5177,7 +5193,7 @@ return {
 			[1]="keystone_quiet_might"
 		}
 	},
-	[270]={
+	[271]={
 		[1]={
 			[1]={
 				limit={
@@ -5193,7 +5209,7 @@ return {
 			[1]="keystone_runebinder"
 		}
 	},
-	[271]={
+	[272]={
 		[1]={
 			[1]={
 				limit={
@@ -5209,7 +5225,7 @@ return {
 			[1]="keystone_sacred_bastion"
 		}
 	},
-	[272]={
+	[273]={
 		[1]={
 			[1]={
 				limit={
@@ -5225,7 +5241,7 @@ return {
 			[1]="keystone_secrets_of_suffering"
 		}
 	},
-	[273]={
+	[274]={
 		[1]={
 			[1]={
 				limit={
@@ -5241,7 +5257,7 @@ return {
 			[1]="keystone_sharp_and_brittle"
 		}
 	},
-	[274]={
+	[275]={
 		[1]={
 			[1]={
 				limit={
@@ -5257,7 +5273,7 @@ return {
 			[1]="keystone_supreme_prodigy"
 		}
 	},
-	[275]={
+	[276]={
 		[1]={
 			[1]={
 				limit={
@@ -5273,7 +5289,7 @@ return {
 			[1]="keystone_tecrods_brutality"
 		}
 	},
-	[276]={
+	[277]={
 		[1]={
 			[1]={
 				limit={
@@ -5289,7 +5305,7 @@ return {
 			[1]="keystone_tempered_by_war"
 		}
 	},
-	[277]={
+	[278]={
 		[1]={
 			[1]={
 				limit={
@@ -5305,7 +5321,7 @@ return {
 			[1]="keystone_trarthan_rebellion_technique"
 		}
 	},
-	[278]={
+	[279]={
 		[1]={
 			[1]={
 				limit={
@@ -5321,7 +5337,7 @@ return {
 			[1]="keystone_ulamans_vision"
 		}
 	},
-	[279]={
+	[280]={
 		[1]={
 			[1]={
 				limit={
@@ -5337,7 +5353,7 @@ return {
 			[1]="keystone_versatile_combatant"
 		}
 	},
-	[280]={
+	[281]={
 		[1]={
 			[1]={
 				limit={
@@ -5353,7 +5369,7 @@ return {
 			[1]="keystone_veterans_awareness"
 		}
 	},
-	[281]={
+	[282]={
 		[1]={
 			[1]={
 				limit={
@@ -5403,7 +5419,7 @@ return {
 	["base_number_of_raging_spirits_allowed"]=24,
 	["base_number_of_skeletons_allowed"]=23,
 	["base_number_of_spectres_allowed"]=22,
-	["base_phasing_without_visual"]=228,
+	["base_phasing_without_visual"]=229,
 	["base_rage_regeneration_rate_per_minute_%"]=76,
 	["base_strength"]=5,
 	["base_strength_and_dexterity"]=40,
@@ -5490,91 +5506,91 @@ return {
 	["immune_to_volatility_damage"]=136,
 	["impale_magnitude_+%_per_impale_extracted_last_8_seconds_up_to_40%"]=137,
 	["impales_are_spectral"]=138,
-	["infilitrator_stolen_kalguuran_skill_no_reservation"]=229,
-	["infilitrator_stolen_kalguuran_skill_ward_cost_efficiency_+%"]=229,
+	["infilitrator_stolen_kalguuran_skill_no_reservation"]=230,
+	["infilitrator_stolen_kalguuran_skill_ward_cost_efficiency_+%"]=230,
 	["inflict_%_of_killed_targets_decay_to_another_target"]=142,
 	["intelligence_+%"]=10,
 	["keystone_2_companions"]=143,
 	["keystone_acrobatics"]=25,
 	["keystone_add_mana_to_thresholds_instead_of_energy_shield"]=144,
-	["keystone_alternate_dexterity_bonus"]=232,
-	["keystone_alternate_es_recovery"]=233,
-	["keystone_alternate_intelligence_bonus"]=234,
-	["keystone_alternate_strength_bonus"]=235,
-	["keystone_amanamus_defiance"]=236,
+	["keystone_alternate_dexterity_bonus"]=233,
+	["keystone_alternate_es_recovery"]=234,
+	["keystone_alternate_intelligence_bonus"]=235,
+	["keystone_alternate_strength_bonus"]=236,
+	["keystone_amanamus_defiance"]=237,
 	["keystone_ancestral_bond"]=21,
 	["keystone_arcane_archery"]=145,
-	["keystone_auto_invocation"]=237,
+	["keystone_auto_invocation"]=238,
 	["keystone_avatar_of_fire"]=19,
-	["keystone_barbed_tips"]=238,
-	["keystone_blind_monk"]=239,
+	["keystone_barbed_tips"]=239,
+	["keystone_blind_monk"]=240,
 	["keystone_blood_magic"]=29,
 	["keystone_bulwark"]=146,
-	["keystone_call_to_arms"]=240,
+	["keystone_call_to_arms"]=241,
 	["keystone_chaos_inoculation"]=32,
-	["keystone_charge_cycle"]=241,
+	["keystone_charge_cycle"]=242,
 	["keystone_conduit"]=28,
 	["keystone_crimson_assault"]=147,
 	["keystone_crimson_dance"]=148,
 	["keystone_dance_with_death"]=149,
-	["keystone_darkness"]=242,
-	["keystone_disciple_of_kitava"]=243,
-	["keystone_divine_flesh"]=244,
-	["keystone_divine_shield"]=245,
-	["keystone_druidic_rage"]=246,
+	["keystone_darkness"]=243,
+	["keystone_disciple_of_kitava"]=244,
+	["keystone_divine_flesh"]=245,
+	["keystone_divine_shield"]=246,
+	["keystone_druidic_rage"]=247,
 	["keystone_eldritch_battery"]=20,
 	["keystone_elemental_equilibrium"]=31,
-	["keystone_elemental_overload"]=247,
-	["keystone_emergency_aid"]=248,
-	["keystone_emperors_heart"]=249,
-	["keystone_eternal_youth"]=250,
-	["keystone_fire_spells_become_chaos_spells"]=251,
-	["keystone_focused_rage"]=252,
+	["keystone_elemental_overload"]=248,
+	["keystone_emergency_aid"]=249,
+	["keystone_emperors_heart"]=250,
+	["keystone_eternal_youth"]=251,
+	["keystone_fire_spells_become_chaos_spells"]=252,
+	["keystone_focused_rage"]=253,
 	["keystone_giants_blood"]=150,
-	["keystone_glancing_blows"]=253,
-	["keystone_heartstopper"]=254,
-	["keystone_herald_of_doom"]=255,
-	["keystone_hex_master"]=256,
-	["keystone_hollow_palm_technique"]=257,
-	["keystone_iron_grip"]=258,
+	["keystone_glancing_blows"]=254,
+	["keystone_heartstopper"]=255,
+	["keystone_herald_of_doom"]=256,
+	["keystone_hex_master"]=257,
+	["keystone_hollow_palm_technique"]=258,
+	["keystone_iron_grip"]=259,
 	["keystone_iron_reflexes"]=18,
-	["keystone_iron_will"]=259,
-	["keystone_kulemaks_sovereignty"]=260,
-	["keystone_kurgals_ambition"]=261,
-	["keystone_lord_of_the_wilds"]=262,
-	["keystone_magnetic_charge"]=263,
+	["keystone_iron_will"]=260,
+	["keystone_kulemaks_sovereignty"]=261,
+	["keystone_kurgals_ambition"]=262,
+	["keystone_lord_of_the_wilds"]=263,
+	["keystone_magnetic_charge"]=264,
 	["keystone_mana_shield"]=36,
-	["keystone_mental_conditioning"]=264,
+	["keystone_mental_conditioning"]=265,
 	["keystone_minion_instability"]=30,
-	["keystone_natures_presence"]=265,
-	["keystone_oasis"]=266,
+	["keystone_natures_presence"]=266,
+	["keystone_oasis"]=267,
 	["keystone_pain_attunement"]=26,
 	["keystone_point_blank"]=27,
-	["keystone_precise_technique"]=267,
-	["keystone_prismatic_bulwark"]=268,
-	["keystone_quiet_might"]=269,
-	["keystone_runebinder"]=270,
-	["keystone_sacred_bastion"]=271,
-	["keystone_secrets_of_suffering"]=272,
-	["keystone_sharp_and_brittle"]=273,
-	["keystone_supreme_prodigy"]=274,
-	["keystone_tecrods_brutality"]=275,
-	["keystone_tempered_by_war"]=276,
-	["keystone_trarthan_rebellion_technique"]=277,
-	["keystone_ulamans_vision"]=278,
+	["keystone_precise_technique"]=268,
+	["keystone_prismatic_bulwark"]=269,
+	["keystone_quiet_might"]=270,
+	["keystone_runebinder"]=271,
+	["keystone_sacred_bastion"]=272,
+	["keystone_secrets_of_suffering"]=273,
+	["keystone_sharp_and_brittle"]=274,
+	["keystone_supreme_prodigy"]=275,
+	["keystone_tecrods_brutality"]=276,
+	["keystone_tempered_by_war"]=277,
+	["keystone_trarthan_rebellion_technique"]=278,
+	["keystone_ulamans_vision"]=279,
 	["keystone_unwavering_stance"]=38,
 	["keystone_vaal_pact"]=33,
-	["keystone_versatile_combatant"]=279,
-	["keystone_veterans_awareness"]=280,
-	["keystone_wildsurge_incantation"]=281,
+	["keystone_versatile_combatant"]=280,
+	["keystone_veterans_awareness"]=281,
+	["keystone_wildsurge_incantation"]=282,
 	["keystone_withering_disintegration"]=151,
 	["keystone_zealots_oath"]=152,
 	["leech_also_recovers_based_on_chaos_damage_as_well"]=153,
-	["lich_offering_effect_+%_per_enemy_power"]=230,
+	["lich_offering_effect_+%_per_enemy_power"]=231,
 	["life_leech_is_instant_for_empowered_attacks"]=154,
 	["life_mastery_nearby_enemy_life_regeneration_rate_+%"]=155,
 	["lightning_damage_resistance_%_while_totem_active"]=156,
-	["local_jewel_display_number_of_allocated_passives_between_jewel_and_class_start"]=231,
+	["local_jewel_display_number_of_allocated_passives_between_jewel_and_class_start"]=232,
 	["lose_elemental_archone_on_reaching_full_infernal_flame"]=141,
 	["mana_regeneration_rate_modifiers_apply_to_rage_regeneration"]=157,
 	["mana_regeneration_rate_per_minute_%"]=11,
@@ -5652,17 +5668,18 @@ return {
 	["totems_apply_ravenous_on_hit_ms"]=213,
 	["totems_cannot_die_if_summoned_recently"]=214,
 	["totems_grant_onslaught_to_allies_in_presence_after_X_ms"]=215,
+	["trap_critical_strike_multiplier_+"]=216,
 	["tribute_+%"]=4,
-	["unravelling_cycling_buff_every_x_ms"]=216,
-	["wand_mod_effect_+%"]=217,
-	["warcries_cause_molten_fissures_to_aftershock"]=218,
-	["ward_+_per_armour_and_evasion_rating_on_body_armour"]=219,
-	["ward_+_per_maximum_energy_shield_on_body_armour"]=220,
-	["weapon_damage_%_granted_to_companions"]=221,
-	["weaponmaster_added_attack_damage_%_of_sacrificed_weapon_cold_damage"]=222,
-	["weaponmaster_added_attack_damage_%_of_sacrificed_weapon_fire_damage"]=223,
-	["weaponmaster_added_attack_damage_%_of_sacrificed_weapon_lightning_damage"]=224,
-	["weaponmaster_attacks_consume_endurance_charge_for_damage_+%_final"]=225,
-	["x%_of_armour_applies_to_elemental_damage_while_totem_active"]=226,
-	["your_impale_explosions_apply_paralysis"]=227
+	["unravelling_cycling_buff_every_x_ms"]=217,
+	["wand_mod_effect_+%"]=218,
+	["warcries_cause_molten_fissures_to_aftershock"]=219,
+	["ward_+_per_armour_and_evasion_rating_on_body_armour"]=220,
+	["ward_+_per_maximum_energy_shield_on_body_armour"]=221,
+	["weapon_damage_%_granted_to_companions"]=222,
+	["weaponmaster_added_attack_damage_%_of_sacrificed_weapon_cold_damage"]=223,
+	["weaponmaster_added_attack_damage_%_of_sacrificed_weapon_fire_damage"]=224,
+	["weaponmaster_added_attack_damage_%_of_sacrificed_weapon_lightning_damage"]=225,
+	["weaponmaster_attacks_consume_endurance_charge_for_damage_+%_final"]=226,
+	["x%_of_armour_applies_to_elemental_damage_while_totem_active"]=227,
+	["your_impale_explosions_apply_paralysis"]=228
 }

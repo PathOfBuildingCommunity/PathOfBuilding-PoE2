@@ -4149,6 +4149,11 @@
 #mods
 #skillEnd
 
+#skill SupportScatteredFragmentsPlayer
+#set SupportScatteredFragmentsPlayer
+#mods
+#skillEnd
+
 #skill SupportSecondWindPlayer
 #set SupportSecondWindPlayer
 #mods
@@ -4251,6 +4256,11 @@
 
 #skill SupportTasaliosRhythmPlayer
 #set SupportTasaliosRhythmPlayer
+#mods
+#skillEnd
+
+#skill SupportToxicResiduePlayer
+#set SupportToxicResiduePlayer
 #mods
 #skillEnd
 
@@ -4621,7 +4631,7 @@
 #set ConcussiveTrapFrozenExplosionPlayer
 #flags auto
 #mods
-#set ConcussiveTrapFireExplosionPlayer
+#set ConcussiveTrapFireProjectilesPlayer
 #flags auto
 #mods
 #skillEnd
