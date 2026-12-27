@@ -1780,7 +1780,7 @@ describe("TestSkills", function()
 		assert.True(build.calcsTab.mainOutput.SpiritReserved > 0)
 	end)
 
-	it("resolves Both reservations against the Items-tab weapon set", function()
+	it("reserves Spirit in each enabled weapon set using that set's reservation efficiency", function()
 		build.configTab.input.customMods = "+100 to Spirit"
 		build.configTab:BuildModList()
 		build.skillsTab:PasteSocketGroup("Spark 20/0  1")
@@ -1789,17 +1789,29 @@ describe("TestSkills", function()
 		local bannerGroup = build.skillsTab.socketGroupList[2]
 		assignWeaponSet(sparkGroup, 2)
 		assignWeaponSet(bannerGroup)
+		local efficiencyNode = build.spec.nodes[2745] -- The Noble Wolf, 5% increased Spirit Reservation Efficiency
+		efficiencyNode.alloc = true
+		efficiencyNode.allocMode = 2
+		build.spec.allocNodes[efficiencyNode.id] = efficiencyNode
 		build.itemsTab.activeItemSet.weaponSet = 1
 		build.mainSocketGroup = 1
 		recalculate()
 
 		assert.are.equals(2, build.calcsTab.mainEnv.weaponSet)
 		assert.are.equals(1, bannerGroup.usingSkillSet)
-		assert.are.equals(0, build.calcsTab.mainOutput.SpiritReserved)
+		assert.are.equals(29, build.calcsTab.mainOutput.SpiritReserved)
 
 		build.itemsTab.activeItemSet.weaponSet = 2
 		recalculate()
-		assert.True(build.calcsTab.mainOutput.SpiritReserved > 0)
+		assert.are.equals(29, build.calcsTab.mainOutput.SpiritReserved)
+
+		assignWeaponSet(sparkGroup, 1)
+		recalculate()
+		assert.are.equals(30, build.calcsTab.mainOutput.SpiritReserved)
+
+		assignWeaponSet(bannerGroup, 2)
+		recalculate()
+		assert.are.equals(0, build.calcsTab.mainOutput.SpiritReserved)
 	end)
 
 	it("bounds environment setup work for cross-set Full DPS", function()

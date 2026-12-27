@@ -181,8 +181,9 @@ function calcs.getActiveSkillCount(activeSkill)
 end
 
 -- Calculate life/mana/spirit reservation
+---@param env table
 ---@param actor table
-function calcs.doActorLifeManaSpiritReservation(actor)
+function calcs.doActorLifeManaSpiritReservation(env, actor)
 	local modDB = actor.modDB
 	local output = actor.output
 	local condList = modDB.conditions
@@ -202,8 +203,14 @@ function calcs.doActorLifeManaSpiritReservation(actor)
 		breakdown.ManaReserved = { reservations = { } }
 		breakdown.SpiritReserved = { reservations = { } }
 	end
-	for _, activeSkill in ipairs(actor.activeSkillList) do
-		local activeInWeaponSet = activeSkill.actor == actor or activeSkill.skillData.reservesInAllWeaponSets
+	-- Use the original skills for this set so shared reservations use its modifiers
+	-- even when the Items tab selects a different set for auxiliary effects.
+	local setSkills = actor == env.player and env.weaponSetValidationSkillList
+	local skillList = setSkills or actor.activeSkillList
+	local setKey = setSkills and "set" .. env.weaponSet
+	for _, activeSkill in ipairs(skillList) do
+		local disabledInSet = setKey and activeSkill.socketGroup and activeSkill.socketGroup[setKey] == false
+		local activeInWeaponSet = activeSkill.actor == actor and not disabledInSet or activeSkill.skillData.reservesInAllWeaponSets
 		local isTotemAndAncestralBond = activeSkill.skillTypes[SkillType.SummonsTotem] and modDB:Flag(nil, "AncestralBond")
 		if activeInWeaponSet and ((activeSkill.skillTypes[SkillType.HasReservation] or activeSkill.skillData.SupportedByAutoexertion) and not activeSkill.skillTypes[SkillType.ReservationBecomesCost] or isTotemAndAncestralBond) then
 			local skillModList = activeSkill.skillModList
@@ -254,8 +261,8 @@ function calcs.doActorLifeManaSpiritReservation(actor)
 				for name, values in pairs(pool) do
 					values.baseFlat = values.baseFlat + (activeSkill.skillData["enduringLegacyReservationFlat" .. name] or 0) * instances
 				end
-				-- Supported Banners reserve no Spirit of their own. They follow Enduring Legacy in activeSkillList
-				for _, supportedSkill in ipairs(actor.activeSkillList) do
+				-- Supported Banners reserve no Spirit of their own. They follow Enduring Legacy in the skill list.
+				for _, supportedSkill in ipairs(skillList) do
 					if activeSkill.activeEffect.srcInstance.supportEffect.isSupporting[supportedSkill.activeEffect.srcInstance] then
 						supportedSkill.skillData.spiritReservationFlat = 0
 						supportedSkill.skillData.spiritReservationPercent = 0
@@ -1027,7 +1034,7 @@ function calcs.defence(env, actor)
 	end
 	if actor == env.minion or actor == env.player then
 		calcs.doActorLifeManaSpirit(actor, true)
-		calcs.doActorLifeManaSpiritReservation(actor)
+		calcs.doActorLifeManaSpiritReservation(env, actor)
 	end
 
 	-- Block
@@ -1703,7 +1710,7 @@ function calcs.defence(env, actor)
 	calcs.doActorLifeManaSpirit(actor)
 
 	-- Calculate life and mana reservations
-	calcs.doActorLifeManaSpiritReservation(actor)
+	calcs.doActorLifeManaSpiritReservation(env, actor)
 
 	-- Calculate nightguard and nightguard reservation
 	calcs.doActorNightguard(actor)
