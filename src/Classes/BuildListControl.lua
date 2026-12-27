@@ -310,7 +310,8 @@ function BuildListClass:AddBuildTooltip(tooltip, build)
 	addLine(self:GetRowValue(2, nil, build), 16)
 
 	newSection = true
-	local stats = buildListHelpers.ReadBuildStats(build.fullFileName)
+	build.stats = build.stats or buildListHelpers.ReadBuildStats(build.fullFileName)
+	local stats = build.stats
 	if not stats.Life then
 		addLine("^x808080No saved stats. Open and save the build to add them.")
 		return
@@ -342,19 +343,22 @@ function BuildListClass:AddBuildTooltip(tooltip, build)
 		end
 	end
 
-	local primaryDPS, primaryName = math.max(stats.CombinedDPS or 0, stats.MinionDPS or 0), nil
-	for _, skill in ipairs(stats.fullDPSSkills) do
-		if skill.dps >= primaryDPS and not skill.name:match(" DPS$") then
-			primaryDPS, primaryName = skill.dps, skill.name
+	local mainSkill = stats.activeSkills[math.min(stats.mainActiveSkill or 1, #stats.activeSkills)]
+	local mainDPS = math.max(stats.CombinedDPS or 0, stats.MinionDPS or 0)
+	local mainDamage = stats.CombinedAvg or 0
+	if mainDPS == 0 and mainDamage == 0 then
+		for _, skill in ipairs(stats.fullDPSSkills) do
+			if skill.dps > mainDPS and not skill.name:match(" DPS$") then
+				mainSkill, mainDPS = skill.name, skill.dps
+			end
 		end
 	end
-	local mainSkill = primaryName or stats.activeSkills[math.min(stats.mainActiveSkill or 1, #stats.activeSkills)]
 	local skillName = mainSkill and mainSkill:gsub("^[%d%.]+x ", "") or ""
 	local damageText
-	if primaryDPS > 0 then
-		damageText = formatStat(primaryDPS).." DPS"
-	elseif (stats.CombinedAvg or 0) > 0 then
-		damageText = formatStat(stats.CombinedAvg).." Damage"
+	if mainDPS > 0 then
+		damageText = formatStat(mainDPS).." DPS"
+	elseif mainDamage > 0 then
+		damageText = formatStat(mainDamage).." Damage"
 	end
 	if mainSkill or damageText then
 		local icons = stats.skillIcons[skillName] or { }
@@ -389,7 +393,9 @@ function BuildListClass:AddBuildTooltip(tooltip, build)
 		end)
 	end
 
-	if stats.keystones[1] then
+	if stats.oldTree then
+		addLine("^x808080Keystones only shown for the latest tree")
+	elseif stats.keystones[1] then
 		addLine(" ", 4)
 	end
 	for first = 1, #stats.keystones, 2 do
@@ -442,7 +448,11 @@ function BuildListClass:Draw(viewPort, noTooltip)
 	local rowY = y + 2 + (self.hoverIndex - 1) * self.rowHeight - self.controls.scrollBarV.offset
 	SetDrawLayer(nil, 100)
 	local tooltipArea = { x = viewPort.x, y = viewPort.y + 10, width = viewPort.width, height = viewPort.height - 20 }
-	self.tooltip:Draw(x, rowY, math.min(width, viewPort.x + viewPort.width - x - ttWidth - 10), self.rowHeight, tooltipArea)
+	local tooltipX = math.min(x + width, viewPort.x + viewPort.width - ttWidth - 10)
+	if GetCursorPos() > tooltipX then
+		tooltipX = viewPort.x
+	end
+	self.tooltip:Draw(tooltipX, rowY, 0, self.rowHeight, tooltipArea)
 	for _, art in ipairs(self.tooltipArt) do
 		art.draw(self.tooltip.drawnBounds.x, self.tooltip.drawnBounds.y + art.y, ttWidth)
 	end

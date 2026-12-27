@@ -53,10 +53,18 @@ end
 local function GetGroupSkillNames(group, skillIcons)
 	local names = { }
 	for _, gem in ipairs(group) do
-		local skill = gem.elem == "Gem" and data.skills[gem.attrib.skillId]
-		if skill and not skill.support and gem.attrib.enabled ~= "false" then
-			t_insert(names, gem.attrib.nameSpec)
-			skillIcons[gem.attrib.nameSpec or ""] = { gem = gem.attrib.gemId, skill = skill.icon }
+		if gem.elem == "Gem" and gem.attrib.enabled ~= "false" then
+			local variants = data.gemsByGameId[gem.attrib.gemId]
+			local gemData = variants and (variants[gem.attrib.variantId] or variants[next(variants)])
+			local gemSkill = gemData and gemData.grantedEffect or data.skills[gem.attrib.skillId]
+			for index, skill in ipairs(gemData and gemData.grantedEffectList or { gemSkill }) do
+				local globalEnabled = (gem.attrib["enableGlobal"..index] or tostring(index == 1)) == "true"
+				if not skill.support and not skill.hideFromSideBar and skill.statSets[1] and (not skill.hasGlobalEffect or globalEnabled) then
+					local name = skill == gemSkill and gem.attrib.nameSpec ~= "" and gem.attrib.nameSpec or skill.name
+					t_insert(names, name)
+					skillIcons[name] = { gem = gem.attrib.gemId, skill = skill.icon }
+				end
+			end
 		end
 	end
 	return names
@@ -110,7 +118,8 @@ local function ReadBuildStats(fullFileName)
 	for spec in (text or ""):gmatch("<Spec%s[^>]*>") do
 		specIndex = specIndex + 1
 		if specIndex == activeSpec then
-			for id in (spec:match('%snodes="([^"]*)"') or ""):gmatch("%d+") do
+			stats.oldTree = spec:match('treeVersion="([^"]*)"') ~= latestTreeVersion
+			for id in (not stats.oldTree and spec:match('%snodes="([^"]*)"') or ""):gmatch("%d+") do
 				local node = main.tree[latestTreeVersion].nodes[tonumber(id)]
 				if node and node.type == "Keystone" then
 					t_insert(stats.keystones, node)
