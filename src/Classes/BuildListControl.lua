@@ -8,6 +8,8 @@ local s_format = string.format
 local buildListHelpers = LoadModule("Modules/BuildListHelpers")
 
 local BANNER_HEIGHT = 120
+local SKILL_ICON_SIZE = 52
+local KEYSTONE_ICON_SIZE = 26
 
 ---@class BuildListControl: ListControl
 local BuildListClass = newClass("BuildListControl", "ListControl")
@@ -229,6 +231,19 @@ local function formatStat(value, fmt)
 	return (formatNumSep(s_format(fmt or "%.0f", value or 0)))
 end
 
+local iconSheets = { }
+local function getSkillIcon(name)
+	for file, coords in pairs(data.skillAssets.ddsCoords) do
+		if name and coords[name] then
+			if not iconSheets[file] then
+				iconSheets[file] = NewImageHandle()
+				iconSheets[file]:Load("Data/Skills/"..file, "CLAMP")
+			end
+			return applyDDSCoords({ handle = iconSheets[file] }, coords[name], iconSheets[file]:ImageSize())
+		end
+	end
+end
+
 function BuildListClass:AddBuildTooltip(tooltip, build)
 	if not tooltip:CheckForUpdate(build) then return end
 	self.tooltipArt = { }
@@ -239,12 +254,12 @@ function BuildListClass:AddBuildTooltip(tooltip, build)
 	tooltip.color = build.className and colorCodes[build.className:upper()] or tooltip.color
 
 	local newSection = false
-	local function addLine(text, size)
+	local function addLine(text, size, font)
 		if newSection then
 			tooltip:AddSeparator(10)
 			newSection = false
 		end
-		tooltip:AddLine(size or 14, text)
+		tooltip:AddLine(size or 14, text, font)
 	end
 	local function addArt(height, draw)
 		addLine(" ", height)
@@ -292,11 +307,21 @@ function BuildListClass:AddBuildTooltip(tooltip, build)
 	end
 	local mainSkill = primaryName or stats.activeSkills[math.min(stats.mainActiveSkill or 1, #stats.activeSkills)]
 	local skillName = mainSkill and mainSkill:gsub("^[%d%.]+x ", "") or ""
-	if mainSkill then
-		addLine("^7Main Skill: "..colorCodes.GEM..mainSkill, 16)
-	end
-	if primaryDPS > 0 then
-		addLine("^7DPS: "..formatStat(primaryDPS))
+	if mainSkill or primaryDPS > 0 then
+		local icons = stats.skillIcons[skillName] or { }
+		local icon = getSkillIcon(icons.gem) or getSkillIcon(icons.skill)
+		addArt(SKILL_ICON_SIZE, function(x, y)
+			local textX = x + 6
+			if icon then
+				SetDrawColor(1, 1, 1)
+				DrawImage(icon.handle, textX, y, SKILL_ICON_SIZE, SKILL_ICON_SIZE, unpack(icon))
+				textX = textX + SKILL_ICON_SIZE + 8
+			end
+			DrawString(textX, y + (primaryDPS > 0 and 4 or 18), "LEFT", 16, "VAR", colorCodes.GEM..(mainSkill or ""))
+			if primaryDPS > 0 then
+				DrawString(textX, y + 21, "LEFT", 26, "VAR BOLD", "^7"..formatStat(primaryDPS).." DPS")
+			end
+		end)
 	end
 	if primaryDPS == mainDPS then
 		addStat("Combined Total Damage", "CombinedAvg")
@@ -320,6 +345,22 @@ function BuildListClass:AddBuildTooltip(tooltip, build)
 	end
 	if otherSkills[1] then
 		addLine("^7Other Skills: ^x808080"..table.concat(otherSkills, ", "))
+	end
+
+	newSection = true
+	for first = 1, #stats.keystones, 2 do
+		addArt(KEYSTONE_ICON_SIZE + 4, function(x, y, width)
+			for index = first, math.min(first + 1, #stats.keystones) do
+				local node = stats.keystones[index]
+				local icon = main.tree[latestTreeVersion]:GetAssetByName(node.icon)
+				local iconX = x + 6 + (index - first) * (width - 12) / 2
+				if icon then
+					SetDrawColor(1, 1, 1)
+					DrawImage(icon.handle, iconX, y + 2, KEYSTONE_ICON_SIZE, KEYSTONE_ICON_SIZE, unpack(icon))
+				end
+				DrawString(iconX + KEYSTONE_ICON_SIZE + 6, y + 8, "LEFT", 14, "VAR", "^xF8E6CA"..node.dn)
+			end
+		end)
 	end
 
 	newSection = true

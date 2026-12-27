@@ -50,19 +50,20 @@ local function ReadBuild(subPath, fileName, modified)
 	}
 end
 
-local function GetGroupSkillNames(group)
+local function GetGroupSkillNames(group, skillIcons)
 	local names = { }
 	for _, gem in ipairs(group) do
 		local skill = gem.elem == "Gem" and data.skills[gem.attrib.skillId]
 		if skill and not skill.support and gem.attrib.enabled ~= "false" then
 			t_insert(names, gem.attrib.nameSpec)
+			skillIcons[gem.attrib.nameSpec or ""] = { gem = gem.attrib.gemId, skill = skill.icon }
 		end
 	end
 	return names
 end
 
 local function ReadBuildStats(fullFileName)
-	local stats = { fullDPSSkills = { }, activeSkills = { }, otherSkills = { } }
+	local stats = { fullDPSSkills = { }, activeSkills = { }, otherSkills = { }, skillIcons = { }, keystones = { } }
 	local fileHnd = io.open(fullFileName, "r")
 	if not fileHnd then return stats end
 	local text = fileHnd:read("*a")
@@ -95,7 +96,7 @@ local function ReadBuildStats(fullFileName)
 		local mainSocketGroup = tonumber(xml[1].attrib.mainSocketGroup) or 1
 		for index, group in ipairs(groups) do
 			if group.elem == "Skill" then
-				local names = GetGroupSkillNames(group)
+				local names = GetGroupSkillNames(group, stats.skillIcons)
 				if index == mainSocketGroup then
 					stats.activeSkills = names
 					stats.mainActiveSkill = tonumber(group.attrib.mainActiveSkill)
@@ -108,6 +109,20 @@ local function ReadBuildStats(fullFileName)
 		end
 	end
 
+	local activeSpec = text and tonumber(text:match('<Tree%s[^>]-activeSpec="(%d+)"')) or 1
+	local specIndex = 0
+	for spec in (text or ""):gmatch("<Spec%s[^>]*>") do
+		specIndex = specIndex + 1
+		if specIndex == activeSpec then
+			for id in (spec:match('%snodes="([^"]*)"') or ""):gmatch("%d+") do
+				local node = main.tree[latestTreeVersion].nodes[tonumber(id)]
+				if node and node.type == "Keystone" then
+					t_insert(stats.keystones, node)
+				end
+			end
+			break
+		end
+	end
 	return stats
 end
 
