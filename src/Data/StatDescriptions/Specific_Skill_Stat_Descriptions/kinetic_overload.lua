@@ -6,7 +6,7 @@ return {
 		[1]={
 		},
 		stats={
-			[1]="active_skill_area_of_effect_radius"
+			[1]="active_skill_secondary_area_of_effect_radius"
 		}
 	},
 	[2]={
@@ -39,7 +39,7 @@ return {
 			}
 		},
 		stats={
-			[1]="active_skill_base_area_of_effect_radius"
+			[1]="active_skill_base_secondary_area_of_effect_radius"
 		}
 	},
 	[3]={
@@ -51,7 +51,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Kinetic Overload always Light Stuns"
+				text="Hits inflict Light Stun"
 			}
 		},
 		stats={
@@ -74,8 +74,8 @@ return {
 			[1]="damage_+%_final_per_5%_heavy_stun_threshold_buildup"
 		}
 	},
-	["active_skill_area_of_effect_radius"]=1,
-	["active_skill_base_area_of_effect_radius"]=2,
+	["active_skill_base_secondary_area_of_effect_radius"]=2,
+	["active_skill_secondary_area_of_effect_radius"]=1,
 	["always_light_stun"]=3,
 	["damage_+%_final_per_5%_heavy_stun_threshold_buildup"]=4,
 	parent="skill_stat_descriptions"

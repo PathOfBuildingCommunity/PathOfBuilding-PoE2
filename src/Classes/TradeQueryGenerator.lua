@@ -22,7 +22,11 @@ local tradeCategoryNames = {
 	["Gloves"] = { "Gloves: Armour", "Gloves: Armour/Energy Shield", "Gloves: Armour/Evasion", "Gloves: Armour/Evasion/Energy Shield", "Gloves: Energy Shield", "Gloves: Evasion", "Gloves: Evasion/Energy Shield" },
 	["Boots"] = { "Boots", "Boots: Armour", "Boots: Armour/Energy Shield", "Boots: Armour/Evasion", "Boots: Armour/Evasion/Energy Shield", "Boots: Energy Shield", "Boots: Evasion", "Boots: Evasion/Energy Shield" },
 	["Quiver"] = { "Quiver" },
-	["Shield"] = { "Shield", "Shield: Armour", "Shield: Armour/Energy Shield", "Shield: Armour/Evasion", "Shield: Evasion" },
+	["Shield"] = { "Targe", "Tower Shield", "Crest Shield", "Buckler" },
+	["Targe"] = { "Targe" },
+	["TowerShield"] = { "Tower Shield" },
+	["CrestShield"] = { "Crest Shield" },
+	["Buckler"] = { "Buckler" },
 	["Focus"] = { "Focus" },
 	["1HWeapon"] = { "Wand", "Sceptre" },
 	["2HWeapon"] = { "Staff" },
@@ -107,6 +111,7 @@ local function getStatEntries(modType)
 		["Rune"] = "rune",
 		["HeartOfTheWell"] = "explicit",
 		["AgainstTheDarkness"] = "explicit",
+		["PaleSovereignsDemand"] = "explicit",
 		["pseudo"] = "pseudo",
 		["Enchant"] = "enchant",
 	}
@@ -229,6 +234,14 @@ function TradeQueryGeneratorClass:ProcessMod(mod, itemCategoriesMask, itemCatego
 		-- still get parsed correctly if we combine them, and that makes it
 		-- simpler to process them
 		local modLine = table.concat(modLines, " ")
+		-- Mods whose value is shown as a name have a trade stat for each name, e.g. explicit.stat_264262054|1 for "Legacy of Amethyst"
+		local lookupOptions = itemLib.getLookupOptions(modLine)
+		if lookupOptions then
+			for _, option in ipairs(lookupOptions) do
+				self:ProcessMod({ type = mod.type, weightKey = mod.weightKey, weightVal = mod.weightVal, tradeHashes = { [tradeHash .. "|" .. option.index] = { option.line } } }, itemCategoriesMask, itemCategoriesOverride)
+			end
+			goto nextModLine
+		end
 		if modLine:find("Grants Level") or modLine:find("inflict Decay") then -- skip mods that grant skills / decay, as they will often be overwhelmingly powerful but don't actually fit into the build
 			goto nextModLine
 		end
@@ -260,11 +273,19 @@ function TradeQueryGeneratorClass:ProcessMod(mod, itemCategoriesMask, itemCatego
 			for _, v in ipairs(getStatEntries(modType) or {}) do
 				-- prefix removed
 				local ids = v.id:gsub(".+..stat_", "").."|"
-				-- split by non-integer
-				for id in ids:gmatch("%d+") do
-					if tradeHashStr == id then
+				if tradeHashStr:find("|", 1, true) then
+					-- an option of a stat must match exactly
+					if ids == tradeHashStr .. "|" then
 						entry = v
 						goto finish
+					end
+				else
+					-- split by non-integer
+					for id in ids:gmatch("%d+") do
+						if tradeHashStr == id then
+							entry = v
+							goto finish
+						end
 					end
 				end
 			end
@@ -440,6 +461,7 @@ function TradeQueryGeneratorClass:BuildModData(queryModFilePath)
 		["Rune"] = { },
 		["HeartOfTheWell"] = { },
 		["AgainstTheDarkness"] = { },
+		["PaleSovereignsDemand"] = { },
 	}
 
 	-- create mask for regular mods
@@ -450,6 +472,7 @@ function TradeQueryGeneratorClass:BuildModData(queryModFilePath)
 
 	self:GenerateModData(data.itemMods.Item, regularItemMask)
 	self:GenerateModData(data.itemMods.Desecrated, regularItemMask)
+	self:GenerateModData(data.itemMods.Bloodmarked, regularItemMask)
 	self:GenerateModData(data.itemMods.Corruption, regularItemMask)
 	self:GenerateModData(data.itemMods.Jewel, { ["BaseJewel"] = true, ["AnyJewel"] = true, ["RadiusJewel"] = true })
 	self:GenerateModData(data.itemMods.Flask, { ["LifeFlask"] = true, ["ManaFlask"] = true })
@@ -532,6 +555,14 @@ function TradeQueryGeneratorClass:BuildModData(queryModFilePath)
 		end
 	end
 	self:GenerateModData(darknessMods, { ["RadiusJewel"] = true, ["AnyJewel"] = true }, { ["AnyJewel"] = "AnyJewel" })
+
+	-- pale sovereign's demand affinities. the trade ids end with "|[affinity index]"
+	for _, entry in ipairs(getStatEntries("PaleSovereignsDemand") or {}) do
+		local affinity = entry.text:match("^Grants (.+ Affinity)$")
+		if affinity and data.affinities[affinity:lower()] then
+			self.modData.PaleSovereignsDemand[entry.id] = { tradeMod = entry, specialCaseData = { }, AnyJewel = { min = 1, max = 1 } }
+		end
+	end
 
 	-- implicit mods
 	for baseName, entry in pairsSortByKey(data.itemBases) do
@@ -848,6 +879,18 @@ function TradeQueryGeneratorClass:StartQuery(slot, options)
 			itemCategory = "AnyJewel"
 			itemCategoryQueryStr = "jewel"
 		end
+		if options.special.itemName == "Pale Sovereign's Demand" then
+			special = {
+				queryFilters = {},
+				queryExtra = {
+					name = options.special.itemName,
+					type = "Diamond"
+				},
+				PaleSovereignsDemand = true
+			}
+			itemCategory = "AnyJewel"
+			itemCategoryQueryStr = "jewel"
+		end
 	else
 		itemCategoryQueryStr, itemCategory = tradeHelpers.getTradeCategory(slot.slotName, existingItem)
 		if not itemCategory then
@@ -920,6 +963,10 @@ function TradeQueryGeneratorClass:ExecuteQuery()
 		if self.calcContext.options.includeCorrupted then
 			self:GenerateModWeights(self.modData["Corrupted"])
 		end
+		return
+	end
+	if self.calcContext.special.PaleSovereignsDemand then
+		self:GenerateModWeights(self.modData.PaleSovereignsDemand)
 		return
 	end
 
@@ -1139,6 +1186,11 @@ function TradeQueryGeneratorClass:FinishQuery()
 			}
 		}
 	end
+	if options.minWard and options.minWard > 0 then
+		complexityBudget = complexityBudget - 3
+		queryTable.filters.equipment_filters = queryTable.filters.equipment_filters or { disabled = false, filters = {} }
+		queryTable.filters.equipment_filters.filters.ward = { min = options.minWard }
+	end
 
 	for _, entry in ipairs(statFilters) do
 		-- leave some room for the exact search account name and price query
@@ -1191,7 +1243,7 @@ function TradeQueryGeneratorClass:RequestQuery(slot, context, statWeights, callb
 	updateLastAnchor(controls.includeMirrored)
 
 	-- there are also some exceptions like the darkness enthroned belt, but runes on these are not yet working pob
-	local isAugmentableSlot = slot and (slot.slotName:find("Weapon 1") or slot.slotName:find("Weapon 2") or slot.slotName:find("Helmet") or slot.slotName:find("Body Armour") or slot.slotName:find("Gloves") or slot.slotName:find("Boots"))
+	local isAugmentableSlot = slot and not isJewelSlot and (slot.slotName:find("Weapon 1") or slot.slotName:find("Weapon 2") or slot.slotName:find("Helmet") or slot.slotName:find("Body Armour") or slot.slotName:find("Gloves") or slot.slotName:find("Boots"))
 	if isAugmentableSlot then
 		local augmentTooltip = [[Controls how augments are used in the search.
 
@@ -1209,7 +1261,7 @@ Remove: augments are completely ignored, and removed from items.]]
 		updateLastAnchor(controls.augmentBehaviour)
 	end
 
-	local isAmulet = slot and (slot.slotName:find("Amulet"))
+	local isAmulet = slot and slot.slotName == "Amulet"
 	if isAmulet then
 		local augmentTooltip = [[Controls how anoints are used in the search.
 
@@ -1231,7 +1283,7 @@ Remove: anoints are completely ignored, and removed from items.]]
 		options.special = { itemName = context.slotTbl.slotName }
 	end
 
-	if context.slotTbl.slotName == "Megalomaniac" or context.slotTbl.slotName == "Heart of the Well" or context.slotTbl.slotName == "Against the Darkness" then
+	if context.slotTbl.slotName == "Megalomaniac" or context.slotTbl.slotName == "Heart of the Well" or context.slotTbl.slotName == "Against the Darkness" or context.slotTbl.slotName == "Pale Sovereign's Demand" then
 		local activeSocketList = { }
 		for nodeId, jewelSlot in pairs(self.itemsTab.sockets) do
 			if not jewelSlot.inactive and not self.itemsTab.build.spec.nodes[nodeId].containJewelSocket then
@@ -1280,6 +1332,18 @@ Remove: anoints are completely ignored, and removed from items.]]
 	controls.maxLevel.buf = self.lastMaxLevel and tostring(self.lastMaxLevel) or ""
 	controls.maxLevelLabel = new("LabelControl"):LabelControl({ "RIGHT", controls.maxLevel, "LEFT" }, { -5, 0, 0, 16 }, "Max Level:")
 	updateLastAnchor(controls.maxLevel)
+
+	local slotName = slot and slot.slotName or ""
+	local existingItem = slot and self.itemsTab.items[slot.selItemId]
+	local category = slot and tradeHelpers.getTradeCategory(slotName, existingItem)
+	if slotName == "Helmet" or slotName == "Body Armour" or slotName == "Gloves" or slotName == "Boots"
+		or category == "armour.shield" or category == "armour.focus" then
+		controls.minWard = new("EditControl"):EditControl({ "TOPLEFT", lastItemAnchor, "BOTTOMLEFT" }, { 0, 5, 100, 18 }, nil, nil, "%D")
+		controls.minWard.buf = self.lastMinWard and tostring(self.lastMinWard) or ""
+		controls.minWard.tooltipText = "Minimum Runic Ward on the item, including local modifiers and maximum quality."
+		controls.minWardLabel = new("LabelControl"):LabelControl({ "RIGHT", controls.minWard, "LEFT" }, { -5, 0, 0, 16 }, "Min Runic Ward:")
+		updateLastAnchor(controls.minWard)
+	end
 
 	-- basic filtering by slot for sockets Megalomaniac does not have slot and Sockets use "Jewel nodeId"
 	if slot and not isJewelSlot and not slot.slotName:find("Flask") and not slot.slotName:find("Belt") and not slot.slotName:find("Ring") and not slot.slotName:find("Amulet") and not slot.slotName:find("Charm") then
@@ -1360,6 +1424,10 @@ Remove: anoints are completely ignored, and removed from items.]]
 		if controls.maxLevel.buf then
 			options.maxLevel = tonumber(controls.maxLevel.buf)
 			self.lastMaxLevel = options.maxLevel
+		end
+		if controls.minWard then
+			options.minWard = tonumber(controls.minWard.buf)
+			self.lastMinWard = options.minWard
 		end
 		if controls.sockets and controls.sockets.buf then
 			options.sockets = tonumber(controls.sockets.buf)
