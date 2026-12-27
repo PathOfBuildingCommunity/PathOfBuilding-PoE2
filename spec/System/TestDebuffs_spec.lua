@@ -397,4 +397,32 @@ Grants Skill: Level 15 Malice
 		assert.are.equal(98, critChance(false, 10))
 		assert.are.equal(100, critChance(true, 10))
 	end)
+
+	it("converts millisecond ExposureDuration skill stats to seconds while keeping InflictExposure boolean", function()
+		local function checkSupport(skillLine, supportLine, condVar, expectedDuration)
+			newBuild()
+			build.skillsTab:PasteSocketGroup(skillLine .. "\n" .. supportLine)
+			build.mainSocketGroup = 1
+			if condVar then
+				-- Negative control: condition off -> 0 duration, no InflictExposure
+				build.configTab:BuildModList()
+				runCallback("OnFrame")
+				local offSkill = build.calcsTab.mainEnv.player.mainSkill
+				assert.are.equal(0, offSkill.skillModList:Sum("BASE", offSkill.skillCfg, "ExposureDuration"))
+				assert.is_false(not not offSkill.skillModList:Flag(offSkill.skillCfg, "InflictExposure"))
+
+				build.configTab.input[condVar] = true
+				build.configTab:BuildModList()
+			end
+			runCallback("OnFrame")
+			local skill = build.calcsTab.mainEnv.player.mainSkill
+			assert.are.equal(expectedDuration, skill.skillModList:Sum("BASE", skill.skillCfg, "ExposureDuration"))
+			assert.is_true(skill.skillModList:Flag(skill.skillCfg, "InflictExposure"))
+		end
+
+		checkSupport("Arc 20/0  1", "Lightning Exposure 1/0  1", "conditionEnemyShocked", 8)
+		checkSupport("Frostbolt 20/0  1", "Cold Exposure 1/0  1", "conditionEnemyFrozen", 8)
+		checkSupport("Fireball 20/0  1", "Fire Exposure 1/0  1", "conditionEnemyIgnited", 8)
+		checkSupport("Seismic Cry 20/0  1", "Exposing Cry 1/0  1", nil, 5)
+	end)
 end)

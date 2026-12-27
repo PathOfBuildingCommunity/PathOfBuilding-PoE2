@@ -1991,20 +1991,44 @@ return function(mod, flag, skill)
 	mod("FireExposureChance", "BASE", nil),
 },
 ["inflict_exposure_for_x_ms_on_shock"] = {
-	mod("ExposureDuration", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Shocked"}),
-	flag("InflictExposure", { type = "ActorCondition", actor = "enemy", var = "Shocked"}),
+	{
+		mod("ExposureDuration", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Shocked"}),
+		div = 1000,
+	},
+	{
+		flag("InflictExposure", { type = "ActorCondition", actor = "enemy", var = "Shocked"}),
+		value = true,
+	},
 },
 ["support_apply_exposure_for_X_ms_on_freeze"] = {
-	mod("ExposureDuration", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Frozen"}),
-	flag("InflictExposure", { type = "ActorCondition", actor = "enemy", var = "Frozen"}),
+	{
+		mod("ExposureDuration", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Frozen"}),
+		div = 1000,
+	},
+	{
+		flag("InflictExposure", { type = "ActorCondition", actor = "enemy", var = "Frozen"}),
+		value = true,
+	},
 },
 ["inflict_exposure_for_x_ms_on_cold_crit"] = {
-	mod("ExposureDuration", "BASE", nil, 0, 0, { type = "Condition", var = "CritInPast8Sec"}, { type = "Condition", var = "ColdHasDamage"}),
-	flag("InflictExposure", { type = "Condition", var = "CritInPast8Sec"}, { type = "Condition", var = "ColdHasDamage"}),
+	{
+		mod("ExposureDuration", "BASE", nil, 0, 0, { type = "Condition", var = "CritInPast8Sec"}, { type = "Condition", var = "ColdHasDamage"}),
+		div = 1000,
+	},
+	{
+		flag("InflictExposure", { type = "Condition", var = "CritInPast8Sec"}, { type = "Condition", var = "ColdHasDamage"}),
+		value = true,
+	},
 },
 ["inflict_exposure_for_x_ms_on_ignite"] = {
-	mod("ExposureDuration", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited"}),
-	flag("InflictExposure", { type = "ActorCondition", actor = "enemy", var = "Ignited"}),
+	{
+		mod("ExposureDuration", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited"}),
+		div = 1000,
+	},
+	{
+		flag("InflictExposure", { type = "ActorCondition", actor = "enemy", var = "Ignited"}),
+		value = true,
+	},
 },
 ["inflict_exposure_on_hit_%_chance"] = {
 	mod("LightningExposureChance", "BASE", nil),
@@ -2012,8 +2036,14 @@ return function(mod, flag, skill)
 	mod("FireExposureChance", "BASE", nil),
 },
 ["all_exposure_on_hit_for_duration_ms"] = {
-	mod("ExposureDuration", "BASE", nil),
-	flag("InflictExposure"),
+	{
+		mod("ExposureDuration", "BASE", nil),
+		div = 1000,
+	},
+	{
+		flag("InflictExposure"),
+		value = true,
+	},
 },
 ["inflict_all_exposure_on_hit"] = {
 	flag("InflictExposure"),
