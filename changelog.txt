@@ -1,3 +1,148 @@
+VERSION[0.28.1][2026/12/24]
+
+--- Fixed Bugs ---
+* Fix various 0.28.0 issues (vaisest)
+
+--- Other changes ---
+* Reduce peak RAM usage when calculating path power (vaisest)
+
+
+VERSION[0.28.0][2026/12/24]
+
+--- New to Path of Building ---
+* Add support for Cradle of Blood (vaisest)
+* Update 1.0.1 passive tree nodes (trompetin17)
+* Fix Bejewelled 2H Sword Jewel and Rune sockets (liurr90)
+* Add support for various unique lines (vaisest)
+* Add support for Craving Slaughter notable (515k4)
+* Add Skittering Stone minion (515k4)
+* Add support for Waistgate's flask slot modifier (AdamZ-8113)
+* Show DPS for Infernal Step (vaisest)
+* Add support for Enduring Legacy and Ezomyte Standard (Blitz54)
+* Add support for Radiant Grief and Blackflame (vaisest)
+* Add support for Indomitable Will and fix threshold breakdowns (vaisest)
+* Add more support for Treefingers, Ngamahu's Chosen (vaisest)
+* Add support for Unbound Avatar (JoeMarsh)
+* Implement basic breakdown graphs for defences (vaisest)
+
+--- Fixed Crashes ---
+* Fix Abyssal Wasting config crash (vaisest)
+* Fix crash when importing jewel with unknown socket index (MattiaMM)
+* Fix item-granted skill import crashes and preserve socketed supports (AdamZ-8113 and Samusia)
+* Fix crashes when managing linked loadouts (AdamZ-8113)
+
+--- User Interface ---
+* Add Tooltip support for Keywords in Passive Tree (cupkax)
+* Add minimum Runic Ward trade filter (Samusia)
+* Fix pasted item's granted skill showing as an explicit (AdamZ-8113)
+* Fix weapon jewel search (vaisest)
+* Fix resistance breakdown having incorrect numbers (vaisest)
+
+--- Fixed Calculations ---
+* Fix Barrage, Detonating Arrow, Sand Disk skills (AdamZ-8113)
+* Restore Pure Brutality's physical damage multiplier (AdamZ-8113)
+* Update generic Exposure to 30% (JoeMarsh)
+* Fix Full DPS calculations with Hollow Palm Technique (AdamZ-8113)
+* Fix Full DPS calculations losing Charm Slots and Spirit from equipment (AdamZ-8113)
+* Fix default curse values applied by items (AdamZ-8113)
+* Fix Time-lost Jewels with reduced and increased effect (vaisest)
+* Fix incorrect Full DPS previews for builds that scale with the number of allocated passives (AdamZ-8113)
+* Fix skill level modifiers not applying to item-granted skills without a gem (HametAk)
+* Generalize hit frequency mappings for skills that hit at fixed intervals (AdamZ-8113 and rntsza)
+* Fix Swift Affliction I & II, and Acute Affliction duration penalty being applied twice (AdamZ-8113)
+* Fix skills incorrectly missing or having dual wield double hits (vaisest)
+* Fix Avg Burst ignoring main hand and double hits (vaisest)
+* Fix Living Lightning I and II action time and Full DPS calculations (AdamZ-8113)
+* Fix modifiers for targets that are not Poisoned (JoeMarsh)
+* Fix damage conversion result depending on table iteration order (Pyiner)
+
+--- Fixed Behaviours ---
+* Fix Parry to make attacks non-evadable, fix Pin tooltip (AdamZ-8113)
+* Preserve crossbow skill mana cost when paired ammo skill has no cost (JoeMarsh)
+* Inherently triggered skills without own cost have no cost (HametAk)
+* Fix Shield Darkness Enthroned not working properly (vaisest)
+* Fix Concoction skill damage calculations and add missing skill mechanics (AdamZ-8113)
+
+--- Fixed Bugs ---
+* Fix importing item-triggered skills with socketed supports (Samusia)
+* Fix recalculation bug on skill gem page when dropdown is closed and no skill gems were selected (anycookie112)
+* Fix trade search error for traps due to missing sockets (les0327)
+* Fix importing passive choices not being saved (JoeMarsh)
+
+VERSION[0.27.0][2026/12/20]
+
+--- New to Path of Building ---
+* Quest nodes can now be found on the tree instead of the Config tab (trompetin17, vaisest)
+* Add and improve skill support (vaisest, TPlant, Blitz54, 515k4, JoeMarsh, Jetttyy777, filipecavalc, APXEOLOG)
+  * Imminent Doom
+  * Necrotic Poison
+  * Toxic Growth
+  * Plague Bearer
+  * Surpassing aftershock chance for Slam skills
+  * Searing Flame hit damage and ignite magnitude modifiers 
+  * Glacial Cascade Final Burst
+  * Trap modifiers
+  * Jagged Edge Shards
+  * Kurgal's Leash Support
+  * Parry damage per ev/armour on shield
+  * Inspiring Leader banner elemental resistances
+  * Trap Limit, Shield Skills, Channelling cost, and totem max resistance wording
+  * And many more!
+* Update unique item templates for PoE2 1.0 (AdamZ-8113, dzikidziki, Fakebl0cks, YayFeminism, generalct83, juddisjudd, JoeMarsh, kylande01)
+* Add support for several 1.0 uniques (vaisest)
+* Add support for multiple unique mods (Blitz54)
+* Add support for Pale Sovereign's Demand (vaisest)
+* Add minimal support for Corrupting Blood (TPlant)
+* Add 1.0 Bloodmarked mods (vaisest)
+* Track Blazing Critical separately from recent critical hits (JoeMarsh)
+* Add mod parsing for "enemies you <verb> have ..." (moxaj)
+* Add support for up to six charm slots (AdamZ-8113)
+* Add support for totem Cost Efficiency and Unaffected by Bleeding wording (filipecavalc)
+* Add option to import .build files (vaisest)
+* Show selected travel attributes in build planner notes (JoeMarsh)
+
+--- User Interface ---
+* Jump to node when clicking calcs breakdown tree cell (vaisest)
+* Fix nodes keeping weapon set colour after undo (Blitz54)
+* Search item bases by modifier and sort alphabetically in Craft Item menu (AdamZ-8113)
+* Add user experience improvements around build saving, item sorting, catalysts, and damage restrictions (AdamZ-8113)
+* Highlight sections on calcs tab if they contain a search result (vaisest)
+* Fix dropped item sets always going to the end of the shared item set list (filipecavalc)
+* Save PoE login tokens refreshed during a character download (filipecavalc)
+* Show element name on weapon tooltip with one elemental damage type (Blitz54)
+* Add item type icons and (equipped) text to items tab (vaisest)
+* Include node ID in Ctrl+C copy text (BaoAL31)
+
+--- Fixed Calculations ---
+* Update Soul Eater to PoE2 value (vaisest)
+* Fix Enfeeble not working (vaisest)
+* Fix stat differences for Shock and Awe, Scrap Collector, and Mud Burrower spectres (filipecavalc)
+* Fix minimum light stun chance being too high (OrsusGames)
+* Fix Flameblast hit rate calculation (AdamZ-8113)
+* Fix Loyalty stacking additively (vaisest)
+* Fix getting Low Life applied with Chaos Inoculation (JoeMarsh)
+* Fix inactive charms counting as unequipped (JoeMarsh)
+* Fix leech breakdown for `useAverage` skills (majochem)
+* Fix channel timing for Snipe, Perfect Strike, and Gathering Storm (JoeMarsh)
+* Fix the base projectile count on skills with a fixed count (JoeMarsh)
+
+--- Fixed Behaviours ---
+* Fix Fox Idol affecting itself and Flame Breath attack speed (Popcorn8493)
+* Fix Presence and aura effects applying to the Artillery Squad (APXEOLOG)
+* Fix banner auras not reaching minions and party members (515k4)
+
+--- Accuracy Improvements ---
+* Fix Perforate, Pestilent Volley, and Ice Nova descriptions (Blitz54)
+* Add source league to new uniques (Blitz54)
+
+--- Fixed Bugs ---
+* Fix several tree-related bugs by exporting from the game data (trompetin17)
+* Fix offhand modifier sorting and previews across item and weapon sets (AdamZ-8113)
+* Export anoint recipes for preview passive tree (APXEOLOG)
+* Fix OAuth callback server failing on requests without code or error_description (filipecavalc)
+* Fix nil in Calcs load and Party import error messages (filipecavalc)
+* Fix incorrect number of augment sockets in certain cases (JoeMarsh)
+
 VERSION[0.26.0][2026/12/14]
 
 --- New to Path of Building ---

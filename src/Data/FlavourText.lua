@@ -356,6 +356,7 @@ return {
 	{
 		["id"] = "FourUniqueBodyStrDex5",
 		["name"] = "Belly of the Beast",
+		["origin"] = "Vaal",
 		["text"] = {
 			"\"I have gorged myself on the sweet succour of Nightmare,",
 			"and now we are melded – the Beast to me and I to it.",
@@ -985,6 +986,7 @@ return {
 	{
 		["id"] = "FourUniqueHelmetStrInt5",
 		["name"] = "Cornathaum",
+		["origin"] = "Vaal",
 		["text"] = {
 			"Pain brings clarity.",
 		},
@@ -1311,6 +1313,7 @@ return {
 	{
 		["id"] = "FourUniqueGlovesStrInt2",
 		["name"] = "Shackles of the Wretched",
+		["origin"] = "Vaal",
 		["text"] = {
 			"Captivity breeds creativity.",
 		},
@@ -1333,6 +1336,7 @@ return {
 	{
 		["id"] = "FourUniqueGlovesDexInt1",
 		["name"] = "Plaguefinger",
+		["origin"] = "Vaal",
 		["text"] = {
 			"Ulcers, scabs, and pocks, the third army makes its claim.",
 		},
@@ -1819,6 +1823,7 @@ return {
 	{
 		["id"] = "FourUniqueShieldDex4",
 		["name"] = "Bloodbarrier",
+		["origin"] = "Vaal",
 		["text"] = {
 			"A window onto a realm of red,",
 			"where countless voices scream...",
@@ -1899,6 +1904,7 @@ return {
 	{
 		["id"] = "FourUniqueFocus5",
 		["name"] = "Serpent's Lesson",
+		["origin"] = "Vaal",
 		["text"] = {
 			"Sinuous, entwined... inextricable.",
 		},
@@ -2187,6 +2193,7 @@ return {
 	{
 		["id"] = "FourUniqueAmulet20",
 		["name"] = "Serpent's Egg",
+		["origin"] = "Vaal",
 		["text"] = {
 			"When Kabala the Serpent Queen was banished from Keth,",
 			"the Sekhemas took a single hostage as punishment.",
@@ -2303,6 +2310,7 @@ return {
 	{
 		["id"] = "FourUniqueRing6",
 		["name"] = "Seed of Cataclysm",
+		["origin"] = "Vaal",
 		["text"] = {
 			"The dawn of a new era is set into motion",
 		},
@@ -2814,6 +2822,7 @@ return {
 	{
 		["id"] = "FourUniqueOneHandSword1c",
 		["name"] = "Greentusk",
+		["origin"] = "Ezomyte",
 		["text"] = {
 			"\"By the green tusks of Gorthir were the Eternal dogs repelled,",
 			"sent scurrying back to Sarn with their tails between their legs...",
@@ -3245,6 +3254,7 @@ return {
 	{
 		["id"] = "FourUniqueDagger8",
 		["name"] = "Viper's Pledge",
+		["origin"] = "Vaal",
 		["text"] = {
 			"The blade wove a river through her flesh,",
 			"and with each serpentine twist, Napuatzi relished the pain.",
@@ -3866,6 +3876,7 @@ return {
 	{
 		["id"] = "FourUniqueTalisman8",
 		["name"] = "The Flesh Poppet",
+		["origin"] = "Vaal",
 		["text"] = {
 			"Long ago, the witches of the Azak Tribe learned",
 			"how to tap into the flow of Vivid lifeforce to",
@@ -4180,6 +4191,7 @@ return {
 	{
 		["id"] = "FourUniqueDelirium4",
 		["name"] = "Collapsing Horizon",
+		["origin"] = "Vaal",
 		["text"] = {
 			"The edges bend, the world flexes, the infinite spills into view.",
 		},

@@ -149,21 +149,27 @@ end
 
 -- Output fields harvested from each Full DPS calc pass; captured into plain snapshot
 -- tables so that cached passes can be merged identically to freshly computed ones
-local harvestFields = { "TotalDPS", "BleedDPS", "CorruptingBloodDPS", "IgniteDPS", "BurningGroundDPS", "PoisonDPS", "CausticGroundDPS", "ImpaleDPS", "DecayDPS", "TotalDot", "CullMultiplier" }
+local harvestFields = { "TotalDPS", "BleedDPS", "IgniteDPS", "BurningGroundDPS", "PoisonDPS", "CausticGroundDPS", "ImpaleDPS", "DecayDPS", "TotalDot", "CullMultiplier" }
 local function captureFields(output)
 	local captured = { }
 	for _, field in ipairs(harvestFields) do
 		captured[field] = output[field]
+	end
+	if output.GasCloudPoison then
+		captured.GasCloudPoisonDPS, captured.PoisonDPS = captured.PoisonDPS, nil
+	elseif output.NecroticPoison then
+		captured.NecroticPoisonDPS, captured.PoisonDPS = captured.PoisonDPS, nil
 	end
 	return captured
 end
 
 local mergeStatsSpec = {
 	{ key = "BleedDPS", target = "bleedDPS", mode = "max" },
-	{ key = "CorruptingBloodDPS", target = "corruptingBloodDPS", mode = "max" },
 	{ key = "IgniteDPS", target = "igniteDPS", mode = "max" },
 	{ key = "BurningGroundDPS", target = "burningGroundDPS", mode = "max" },
 	{ key = "PoisonDPS", target = "poisonDPS", mode = "max" },
+	{ key = "GasCloudPoisonDPS", target = "gasCloudPoisonDPS", mode = "max" },
+	{ key = "NecroticPoisonDPS", target = "necroticPoisonDPS", mode = "add", scaled = true },
 	{ key = "CausticGroundDPS", target = "causticGroundDPS", mode = "max" },
 	{ key = "ImpaleDPS", target = "impaleDPS", mode = "add", scaled = true },
 	{ key = "DecayDPS", target = "decayDPS", mode = "add" },
@@ -295,12 +301,13 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 		TotalDotDPS = 0,
 		skills = { },
 		poisonDPS = 0,
+		gasCloudPoisonDPS = 0,
+		necroticPoisonDPS = 0,
 		causticGroundDPS = 0,
 		impaleDPS = 0,
 		igniteDPS = 0,
 		burningGroundDPS = 0,
 		bleedDPS = 0,
-		corruptingBloodDPS = 0,
 		decayDPS = 0,
 		dotDPS = 0,
 		cullingMulti = 0
@@ -325,8 +332,9 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 				skillEnv.triggerSourceCache = fullEnv.triggerSourceCache
 			end
 			activeSkill = findActiveSkillInEnv(skillEnv, sourceSkill) or activeSkill
+			local livingLightning = calcs.isLivingLightningSkill(activeSkill)
 			local uuid = cacheStore and cacheSkillUUID(activeSkill, skillEnv)
-			local canCacheSkill = not crossSetSkill and not (activeSkill.triggeredBy or activeSkill.skillData.triggered or calcs.hasTriggerConfig(activeSkill))
+			local canCacheSkill = not crossSetSkill and not livingLightning and not (activeSkill.triggeredBy or activeSkill.skillData.triggered or calcs.hasTriggerConfig(activeSkill))
 			local cachedPasses
 			if canCacheSkill and surfaceSame and activeSkill.baseSkillModList then
 				local ref = cacheStore.refs[uuid]
@@ -337,6 +345,8 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 			local activeSkillCount, enabled
 			if not cachedPasses then
 				activeSkillCount, enabled = calcs.getActiveSkillCount(activeSkill)
+				-- Source lookups exclude the skill being evaluated to prevent trigger loops.
+				skillEnv.player.mainSkill = activeSkill
 			end
 			if cachedPasses then
 				-- This skill's own mod list and the coupling surface are unchanged since the
@@ -344,7 +354,7 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 				for _, pass in ipairs(cachedPasses) do
 					mergeFullDPSPass(fullDPS, sources, pass)
 				end
-			elseif enabled then
+			elseif enabled and (not livingLightning or calcs.canTriggerLivingBolt(skillEnv, activeSkill)) then
 				local ownRef
 				if canCacheSkill and cacheStore and fullDPSCache.capture and activeSkill.baseSkillModList then
 					-- Reference the skill's pre-perform mod list for later input diffing
@@ -353,7 +363,6 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 						ownRef[i] = mod
 					end
 				end
-				skillEnv.player.mainSkill = activeSkill
 				calcs.perform(skillEnv, true)
 				usedEnv = skillEnv
 				-- Capture this pass's results into a plain snapshot, then merge it into the totals;
@@ -432,10 +441,6 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 		t_insert(fullDPS.skills, { name = "Best Bleed DPS", dps = fullDPS.bleedDPS, count = 1, source = sources.bleedDPS or "" })
 		fullDPS.TotalDotDPS = fullDPS.TotalDotDPS + fullDPS.bleedDPS
 	end
-	if fullDPS.corruptingBloodDPS > 0 then
-		t_insert(fullDPS.skills, { name = "Best Corr. Blood DPS", dps = fullDPS.corruptingBloodDPS, count = 1, source = sources.corruptingBloodDPS or "" })
-		fullDPS.TotalDotDPS = fullDPS.TotalDotDPS + fullDPS.corruptingBloodDPS
-	end
 	if fullDPS.igniteDPS > 0 then
 		t_insert(fullDPS.skills, { name = "Best Ignite DPS", dps = fullDPS.igniteDPS, count = 1, source = sources.igniteDPS or "" })
 		fullDPS.TotalDotDPS = fullDPS.TotalDotDPS + fullDPS.igniteDPS
@@ -447,6 +452,14 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 	if fullDPS.poisonDPS > 0 then
 		t_insert(fullDPS.skills, { name = "Best Poison DPS", dps = fullDPS.poisonDPS, count = 1, source = sources.poisonDPS or "" })
 		fullDPS.TotalDotDPS = fullDPS.TotalDotDPS + fullDPS.poisonDPS
+	end
+	if fullDPS.gasCloudPoisonDPS > 0 then
+		t_insert(fullDPS.skills, { name = "Best Gas Cloud DPS", dps = fullDPS.gasCloudPoisonDPS, count = 1, source = sources.gasCloudPoisonDPS })
+		fullDPS.TotalDotDPS = fullDPS.TotalDotDPS + fullDPS.gasCloudPoisonDPS
+	end
+	if fullDPS.necroticPoisonDPS > 0 then
+		t_insert(fullDPS.skills, { name = "Necrotic Poison DPS", dps = fullDPS.necroticPoisonDPS, count = 1 })
+		fullDPS.TotalDotDPS = fullDPS.TotalDotDPS + fullDPS.necroticPoisonDPS
 	end
 	if fullDPS.causticGroundDPS > 0 then
 		t_insert(fullDPS.skills, { name = "Best Caustic Ground DPS", dps = fullDPS.causticGroundDPS, count = 1, source = sources.causticGroundDPS or "" })
@@ -791,6 +804,9 @@ function calcs.buildOutput(build, mode)
 		end
 		if env.modDB:Flag(nil, "ChaoticMight") then
 			t_insert(combatList, "Chaotic Might")
+		end
+		if env.modDB:Flag(nil, "Bloodwell") then
+			t_insert(combatList, "Bloodwell")
 		end
 		if env.modDB:Flag(nil, "Tailwind") then
 			t_insert(combatList, "Tailwind")

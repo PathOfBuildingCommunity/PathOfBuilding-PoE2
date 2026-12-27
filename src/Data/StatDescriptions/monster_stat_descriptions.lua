@@ -513,6 +513,22 @@ return {
 						[2]="#"
 					}
 				},
+				text="Mageblood"
+			}
+		},
+		stats={
+			[1]="monster_bait_and_tackle_box"
+		}
+	},
+	[30]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
 				text="Empowered by Molten Gold"
 			}
 		},
@@ -520,7 +536,7 @@ return {
 			[1]="monster_immune_to_damage_in_lava_text"
 		}
 	},
-	[30]={
+	[31]={
 		[1]={
 			[1]={
 				limit={
@@ -549,7 +565,7 @@ return {
 			[1]="monster_slow_potency_+%_final"
 		}
 	},
-	[31]={
+	[32]={
 		[1]={
 			[1]={
 				limit={
@@ -578,7 +594,7 @@ return {
 			[1]="rare_monster_mod_area_of_effect_+%_final"
 		}
 	},
-	[32]={
+	[33]={
 		[1]={
 			[1]={
 				limit={
@@ -610,6 +626,7 @@ return {
 	["is_blight_fire_monster"]=26,
 	["is_blight_lightning_monster"]=27,
 	["is_blight_physical_monster"]=28,
+	["monster_bait_and_tackle_box"]=29,
 	["monster_casts_bleed_nova_text"]=17,
 	["monster_casts_fire_nova_text"]=15,
 	["monster_casts_flask_charge_nova_text"]=16,
@@ -621,9 +638,9 @@ return {
 	["monster_has_damage_taken_aura_text"]=18,
 	["monster_has_movement_skill_damage_aura_text"]=20,
 	["monster_has_temporal_chains_aura_text"]=19,
-	["monster_immune_to_damage_in_lava_text"]=29,
-	["monster_slow_potency_+%_final"]=30,
+	["monster_immune_to_damage_in_lava_text"]=30,
+	["monster_slow_potency_+%_final"]=31,
 	["necromancer_additional_rarity_levels_can_be_raised"]=7,
-	["rare_monster_mod_area_of_effect_+%_final"]=31,
-	["trigger_charge_additional_block_chance_against_projectiles_%"]=32
+	["rare_monster_mod_area_of_effect_+%_final"]=32,
+	["trigger_charge_additional_block_chance_against_projectiles_%"]=33
 }

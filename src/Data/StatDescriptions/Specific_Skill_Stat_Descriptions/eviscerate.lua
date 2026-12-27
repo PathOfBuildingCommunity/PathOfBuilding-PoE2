@@ -32,125 +32,6 @@ return {
 			[1]={
 				limit={
 					[1]={
-						[1]=1,
-						[2]=1
-					},
-					[2]={
-						[1]=1,
-						[2]=1
-					},
-					[3]={
-						[1]=1,
-						[2]=1
-					}
-				},
-				text="Normal monsters grant {0} additional Strike\nMagic monsters grant {1} additional Strike\nRare and Unique monsters grant {2} additional Strike"
-			},
-			[2]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]=1
-					},
-					[2]={
-						[1]=1,
-						[2]=1
-					},
-					[3]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Normal monsters grant {0} additional Strike\nMagic monsters grant {1} additional Strike\nRare and Unique monsters grant {2} additional Strikes"
-			},
-			[3]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]=1
-					},
-					[2]={
-						[1]="#",
-						[2]="#"
-					},
-					[3]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Normal monsters grant {0} additional Strike\nMagic monsters grant {1} additional Strikes\nRare and Unique monsters grant {2} additional Strikes"
-			},
-			[4]={
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					},
-					[2]={
-						[1]=1,
-						[2]=1
-					},
-					[3]={
-						[1]=1,
-						[2]=1
-					}
-				},
-				text="Normal monsters grant {0} additional Strikes\nMagic monsters grant {1} additional Strike\nRare and Unique monsters grant {2} additional Strike"
-			},
-			[5]={
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					},
-					[2]={
-						[1]=1,
-						[2]=1
-					},
-					[3]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Normal monsters grant {0} additional Strikes\nMagic monsters grant {1} additional Strike\nRare and Unique monsters grant {2} additional Strikes"
-			},
-			[6]={
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					},
-					[2]={
-						[1]="#",
-						[2]="#"
-					},
-					[3]={
-						[1]=1,
-						[2]=1
-					}
-				},
-				text="Normal monsters grant {0} additional Strikes\nMagic monsters grant {1} additional Strikes\nRare and Unique monsters grant {2} additional Strike"
-			},
-			[7]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]=1
-					},
-					[2]={
-						[1]="#",
-						[2]="#"
-					},
-					[3]={
-						[1]=1,
-						[2]=1
-					}
-				},
-				text="Normal monsters grant {0} additional Strike\nMagic monsters grant {1} additional Strikes\nRare and Unique monsters grant {2} additional Strike"
-			},
-			[8]={
-				limit={
-					[1]={
 						[1]="#",
 						[2]="#"
 					},
@@ -163,7 +44,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Normal monsters grant {0} additional Strikes\nMagic monsters grant {1} additional Strikes\nRare and Unique monsters grant {2} additional Strikes"
+				text="Killing Blows grant Additional Strikes"
 			}
 		},
 		stats={
