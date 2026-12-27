@@ -7,6 +7,8 @@ local ipairs = ipairs
 local s_format = string.format
 local buildListHelpers = LoadModule("Modules/BuildListHelpers")
 
+local BANNER_HEIGHT = 120
+
 ---@class BuildListControl: ListControl
 local BuildListClass = newClass("BuildListControl", "ListControl")
 
@@ -229,10 +231,12 @@ end
 
 function BuildListClass:AddBuildTooltip(tooltip, build)
 	if not tooltip:CheckForUpdate(build) then return end
+	self.tooltipArt = { }
 	if build.folderName then return end
 
 	tooltip.minWidth = 400
 	tooltip.maxWidth = 320
+	tooltip.color = build.className and colorCodes[build.className:upper()] or tooltip.color
 
 	local newSection = false
 	local function addLine(text, size)
@@ -242,7 +246,20 @@ function BuildListClass:AddBuildTooltip(tooltip, build)
 		end
 		tooltip:AddLine(size or 14, text)
 	end
+	local function addArt(height, draw)
+		addLine(" ", height)
+		local _, tooltipHeight = tooltip:GetSize()
+		table.insert(self.tooltipArt, { y = tooltipHeight - 10 - height, draw = draw })
+	end
 
+	local artName = build.ascendClassName ~= "None" and build.ascendClassName or build.className
+	local banner = artName and main.showFlavourText and main.tree[latestTreeVersion]:GetAssetByName("Classes"..artName)
+	if banner then
+		addArt(BANNER_HEIGHT, function(x, y, width)
+			SetDrawColor(1, 1, 1)
+			DrawImage(banner.handle, x + 1, y - 1, width - 2, BANNER_HEIGHT, 0.08, 0.22, 0.92, 0.22 + 0.84 * BANNER_HEIGHT / (width - 2), banner[1])
+		end)
+	end
 	addLine("^7"..build.buildName, 18)
 	addLine(self:GetRowValue(2, nil, build), 16)
 
@@ -338,6 +355,9 @@ function BuildListClass:Draw(viewPort, noTooltip)
 	SetDrawLayer(nil, 100)
 	local tooltipArea = { x = viewPort.x, y = viewPort.y + 10, width = viewPort.width, height = viewPort.height - 20 }
 	self.tooltip:Draw(x, rowY, math.min(width, viewPort.x + viewPort.width - x - ttWidth - 10), self.rowHeight, tooltipArea)
+	for _, art in ipairs(self.tooltipArt) do
+		art.draw(self.tooltip.drawnBounds.x, self.tooltip.drawnBounds.y + art.y, ttWidth)
+	end
 	SetDrawLayer(nil, 0)
 end
 
