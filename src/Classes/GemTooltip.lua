@@ -245,7 +245,9 @@ local function addStatSetInfo(tooltip, build, gemInstance, grantedEffect, statSe
 	if statSetLevel.critChance then
 		tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. string.format("Critical Hit Chance: ^7%.2f%%", statSetLevel.critChance), "FONTIN SC")
 	end
-	addAttackDamage(tooltip, statSet.levels, levelRange and gemInstance.level or displayInstance.level, levelRange)
+	if statSetLevel.baseMultiplier then
+		tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. string.format("Attack Damage: ^7%d%%", statSetLevel.baseMultiplier * 100), "FONTIN SC")
+	end
 	if build.data.describeStats then
 		if not noLabel then tooltip:AddSeparator(10) end
 		local stats
@@ -440,9 +442,9 @@ function GemTooltip.AddGemTooltip(tooltip, build, gemInstance, options)
 	if gemInstance.gemData.gemFamily then
 		tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. "   Category: ^7" .. gemInstance.gemData.gemFamily, "FONTIN SC")
 	end
-	-- Default mode preserves the old GemSelectControl tooltip. levelRange is only for passive-tree granted skills.
 	local skillTabs = options.showTabs and getSkillTabs(build, gemInstance) or { }
 	local showTabs = #skillTabs > 1 or skillTabs[1] and skillTabs[1].setLabels[2] ~= nil
+	-- Default mode preserves the old GemSelectControl tooltip. levelRange is only for passive-tree granted skills.
 	addGrantedEffectInfo(tooltip, build, gemInstance, grantedEffect, true, levelRange)
 	if showTabs then
 		addSkillTabs(tooltip, build, gemInstance, skillTabs, levelRange)
