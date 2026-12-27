@@ -52,6 +52,7 @@ end
 ---@param tooltip Tooltip
 local function addGrantedEffectInfo(tooltip, build, gemInstance, grantedEffect, addReq, levelRange)
 	local fontSizeBig = getFontSizes()
+	local paddingSize = DrawStringWidth(fontSizeBig, "FONTIN", "   ")
 	local displayInstance = getDisplayInstance(gemInstance)
 	local levelStats = grantedEffect.levels[levelRange and 1 or displayInstance.level] or { }
 	local maxStats = levelRange and (grantedEffect.levels[20] or levelStats) or levelStats
@@ -211,6 +212,7 @@ local function addGrantedEffectInfo(tooltip, build, gemInstance, grantedEffect, 
 		tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. string.format("   Critical Hit Chance: ^7%s%%", valueOrRange("critChance", "%.2f")), "FONTIN SC")
 	end
 	if not levelRange and addReq then
+		tooltip:AddSeparator(8, "GEMHALF", paddingSize, 200)
 		local reqLevel = grantedEffect.levels[gemInstance.level] and grantedEffect.levels[gemInstance.level].levelRequirement or 1
 		build:AddRequirementsToTooltip(tooltip, reqLevel,
 			calcLib.getGemStatRequirement(reqLevel, gemInstance.gemData.reqStr, grantedEffect.support),
@@ -374,8 +376,10 @@ function GemTooltip.AddGemTooltip(tooltip, build, gemInstance, options)
 		tooltip:AddLine(fontSizeBig, colorCodes.WARNING .. "   Gem only exists in Standard League", "FONTIN SC")
 	end
 	if gemInstance.gemData.tagString ~= "" then
+		local paddingSize = DrawStringWidth(fontSizeBig, "FONTIN", "   ")
 		local line, keywords = keywordsOf(gemInstance.gemData.tagString)
 		tooltip:AddLine(fontSizeBig, "   ^x7F7F7F" .. line, "FONTIN", nil, nil, keywords)
+		tooltip:AddSeparator(8, "GEMHALF", paddingSize, 200)
 	end
 	if gemInstance.gemData.gemFamily then
 		tooltip:AddLine(fontSizeBig, colorCodes.GEMINFO .. "   Category: ^7" .. gemInstance.gemData.gemFamily, "FONTIN SC")

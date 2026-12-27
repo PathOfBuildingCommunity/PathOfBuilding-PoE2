@@ -132,7 +132,7 @@ Afflictions can be either Minor or Major, providing varying negative effects to 
 \13\
 Once a [Bleeding] [Debuff] has been Aggravated, it will remain Aggravated until its duration expires.\13\
 \13\
-Each [Bleeding] [Debuff] can be Aggravated, or not, independently — one [Bleeding] [Debuff] being Aggravated does not mean other [Bleeding] [Debuff|Debuffs] on the target are also Aggravated, and Aggravating some or all of them will have no effect on new [Bleeding] [Debuff|Debuffs] applied afterwards. However, effects which Aggravate [Bleeding] on a target do so to all [Bleeding] [Debuff|Debuffs] currently on that target unless otherwise specified.",
+Each [Bleeding] [Debuff] can be Aggravated, or not, independently - one [Bleeding] [Debuff] being Aggravated does not mean other [Bleeding] [Debuff|Debuffs] on the target are also Aggravated, and Aggravating some or all of them will have no effect on new [Bleeding] [Debuff|Debuffs] applied afterwards. However, effects which Aggravate [Bleeding] on a target do so to all [Bleeding] [Debuff|Debuffs] currently on that target unless otherwise specified.",
 		["name"] = "Aggravated Bleeding",
 	},
 	["AggravateIgnite"] = {
@@ -304,7 +304,7 @@ For [Shield|Shields], pure [Strength] has a 3% penalty, hybrid [Strength] and [D
 		["name"] = "Armour Movement Penalties",
 	},
 	["ArmouredShield"] = {
-		["description"] = "Armoured [Shield|Shields] are any [Shield|Shields] that grant the player [Armour] — that is, any type of [Shield] other than [Buckler|Bucklers].",
+		["description"] = "Armoured [Shield|Shields] are any [Shield|Shields] that grant the player [Armour] - that is, any type of [Shield] other than [Buckler|Bucklers].",
 		["name"] = "Armoured Shields",
 	},
 	["ArtificersOrb"] = {
@@ -338,7 +338,7 @@ Difficulty above 4 has no additional effect.",
 \13\
 The base damage, attack speed and [Critical|Critical Hit] chance of an attack are determined using your [MartialWeapon|Martial Weapon]'s stats unless the skill says otherwise.\13\
 \13\
-Attacks do not necessarily deal [Physical] damage — they can deal any damage type.",
+Attacks do not necessarily deal [Physical] damage - they can deal any damage type.",
 		["name"] = "Attacks",
 	},
 	["Attributes"] = {
@@ -503,7 +503,7 @@ Cities and special biomes are less likely to be encountered.",
 	["Bleeding"] = {
 		["description"] = "Bleeding is an [Ailments|Ailment] that deals [Physical|Physical] damage over time based on the [Physical] damage dealt by the inflicting [Hit]. By default, Bleeding lasts 5 seconds on players and 8 seconds on non-players. Damage from Bleeding bypasses [EnergyShield|Energy Shield].\13\
 \13\
-Physical damage does not inherently inflict Bleeding — inflicting it requires a source of Bleeding chance.\13\
+Physical damage does not inherently inflict Bleeding - inflicting it requires a source of Bleeding chance.\13\
 \13\
 The base [BuffMagnitude|Magnitude] of Bleeding is [Physical] damage per second equal to 30% of the [Premitigation|Pre-mitigation] [Physical] damage of the [Hit] that inflicted it. This magnitude is not further affected by any modifiers to the damage you deal. Bleeding deals an extra 100% damage while the target is moving, or if the Bleeding is [Aggravate|Aggravated].\13\
 \13\
@@ -765,7 +765,7 @@ Enemies with Broken Stance cannot be [Daze|Dazed] again.",
 	["Buff"] = {
 		["description"] = "Buffs are effects that boost a player or monster's stats for a duration or while a condition is met.\13\
 \13\
-Unless otherwise stated, Buffs of the same type do not stack — only the copy with the strongest effect applies.",
+Unless otherwise stated, Buffs of the same type do not stack - only the copy with the strongest effect applies.",
 		["name"] = "Buffs",
 	},
 	["BuffEffect"] = {
@@ -876,7 +876,7 @@ Maximum 3 stacks.",
 	["Charges"] = {
 		["description"] = "Charges can be gained from a number of Skills, passives, and other effects. They do not grant any inherent benefits, but can be consumed to fuel many skills and other effects. Charges last for 15 seconds by default, refreshing whenever you gain another charge of the same type.\13\
 \13\
-There are three types of Charges — Endurance, Frenzy and Power. By default players can have up to 3 of each type of Charge at once.",
+There are three types of Charges - Endurance, Frenzy and Power. By default players can have up to 3 of each type of Charge at once.",
 		["name"] = "Charges",
 	},
 	["Charm"] = {
@@ -1444,7 +1444,7 @@ Deadly Map Bosses can also drop items that grant access to [PinnacleBoss|Pinnacl
 	["Debuff"] = {
 		["description"] = "Debuffs are negative effects that deal damage or penalise an entity's stats, either for a set duration or when a condition is met.\13\
 \13\
-Unless otherwise stated, Debuffs of the same type do not stack — only the copy with the strongest effect applies.",
+Unless otherwise stated, Debuffs of the same type do not stack - only the copy with the strongest effect applies.",
 		["name"] = "Debuffs",
 	},
 	["Decay"] = {
@@ -3026,8 +3026,8 @@ Increases to [Waystone] Drop Chance gives a chance for additional Crisis Fragmen
 	},
 	["ItemRarity"] = {
 		["description"] = "Items can be Normal (grey), Magic (blue), Rare (yellow) or Unique (brown). Item Classes which do not have these rarities, such as Currency, have individual rarity for each item.\13\
-Magic items can have up to 2 Modifiers — 1 Prefix and 1 Suffix.\13\
-Rare items can have up to 6 Modifiers — 3 Prefixes and 3 Suffixes.\13\
+Magic items can have up to 2 Modifiers - 1 Prefix and 1 Suffix.\13\
+Rare items can have up to 6 Modifiers - 3 Prefixes and 3 Suffixes.\13\
 More powerful and dangerous enemies are more likely to drop rarer Items.",
 		["name"] = "Item Rarity",
 	},
@@ -4321,7 +4321,7 @@ Hits against you have 50% more [CriticalDamageBonus|Critical Damage Bonus]",
 		["name"] = "Parry",
 	},
 	["ParryingShield"] = {
-		["description"] = "Parrying [Shield|Shields] are any [Shield|Shields] that can be used to [Parry] — that is, [Buckler|Bucklers] or [Targe|Targes].",
+		["description"] = "Parrying [Shield|Shields] are any [Shield|Shields] that can be used to [Parry] - that is, [Buckler|Bucklers] or [Targe|Targes].",
 		["name"] = "Parrying Shields",
 	},
 	["Payoff"] = {
@@ -4844,11 +4844,11 @@ Skills take 5% longer to perform for each time they Repeat.",
 		["name"] = "Researcher's Strongbox",
 	},
 	["Reservation"] = {
-		["description"] = "Reservation effects prevent a portion of a given resource — usually [Spirit], though it can also be Life or Mana — from being used for other purposes while active. Reserving a resource does not change the maximum value of that resource.",
+		["description"] = "Reservation effects prevent a portion of a given resource - usually [Spirit], though it can also be Life or Mana - from being used for other purposes while active. Reserving a resource does not change the maximum value of that resource.",
 		["name"] = "Reservation",
 	},
 	["Resistances"] = {
-		["description"] = "Resistances reduce damage taken of the corresponding damage type — [Fire], [Cold], [Lightning] or [Chaos] — up to a [MaximumResistances|Maximum]. [Fire], [Cold] and [Lightning] Resistances are Elemental Resistances. Resistances can be improved with Equipment, Passives & Quest items.\13\
+		["description"] = "Resistances reduce damage taken of the corresponding damage type - [Fire], [Cold], [Lightning] or [Chaos] - up to a [MaximumResistances|Maximum]. [Fire], [Cold] and [Lightning] Resistances are Elemental Resistances. Resistances can be improved with Equipment, Passives & Quest items.\13\
 \13\
 Your Elemental Resistances are lowered as you progress through the game. Elemental Resistances are a vital defensive tool, and should be one of the first things to check if you're having difficulty surviving.",
 		["name"] = "Resistances",
@@ -5083,7 +5083,7 @@ Using a skill that is not compatible with your Shapeshifted form will automatica
 	["Shield"] = {
 		["description"] = "Shields are defensive items that are equipped in your off hand, usually granting [Armour]. While holding a Shield you have a chance to passively [Block]. Shields also grant a [ActiveBlocking|Blocking] Skill that lets you [Block] incoming [Hit|Hits] more actively, either raising your Shield to absorb the [Hit] or [Parry|Parrying] the [Hit] depending on the type of Shield.\13\
 \13\
-There are multiple types of Shields — [TowerShield|Tower Shields], [CrestShield|Crest Shields], [Targe|Targes] and [Buckler|Bucklers].",
+There are multiple types of Shields - [TowerShield|Tower Shields], [CrestShield|Crest Shields], [Targe|Targes] and [Buckler|Bucklers].",
 		["name"] = "Shields",
 	},
 	["Shock"] = {
@@ -5134,7 +5134,7 @@ They are entirely disconnected from the rest of your passive skill tree - they a
 		["name"] = "Slams",
 	},
 	["Slow"] = {
-		["description"] = "Slows are modifiers from [Debuff|Debuffs] that cause actions to take longer. Slows can apply to a specific stat (such as attack speed or movement speed) — if a specific type of slow is not specified, it applies to everything the affected entity does. Slows are always multiplicative with each other.\13\
+		["description"] = "Slows are modifiers from [Debuff|Debuffs] that cause actions to take longer. Slows can apply to a specific stat (such as attack speed or movement speed) - if a specific type of slow is not specified, it applies to everything the affected entity does. Slows are always multiplicative with each other.\13\
 \13\
 Higher [Rarity] enemies are less affected by Slows:\13\
 \13\

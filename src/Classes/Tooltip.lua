@@ -45,6 +45,8 @@ local separatorConfigs = {
 	MAGIC = "Assets/itemsseparatormagic.png",
 	NORMAL = "Assets/itemsseparatorwhite.png",
 	GEM = "Assets/itemsseparatorgem.png",
+	GEMHALF = "Assets/itemsseparatorgemhalf.png",
+	KEYWORD = "Assets/itemsseparatorkeyword.png",
 }
 -- spell-checker: enable
 
@@ -321,25 +323,29 @@ function TooltipClass:SetRecipe(recipe)
 	self.recipe = recipe
 end
 
-function TooltipClass:AddSeparator(size)
+function TooltipClass:AddSeparator(size, imageOverride, leftPadding, separatorWidth)
 	size = size or 10
 
 	local lastLine = self.lines[#self.lines]
 	if lastLine and lastLine.separatorImage then
-		-- Prevent back-to-back separator lines
+		-- Prevent back-to-back separator lines by keeping only the last one
+		table.remove(self.lines)
+		lastLine = self.lines[#self.lines]
 		return
 	end
 
 	local separatorImage = nil
 
-	if self.tooltipHeader then
-		local rarity = tostring(self.tooltipHeader):upper()
+	if self.tooltipHeader or imageOverride then
+		local rarity = tostring(imageOverride or self.tooltipHeader):upper()
 		separatorImage = getSeparatorImage(rarity)
 	end
 
 	local lastBlock = lastLine and lastLine.block or 1
 	t_insert(self.lines, {
 		separatorImage = separatorImage,
+		separatorWidth = separatorWidth,
+		separatorLeftPadding = leftPadding,
 		size = size,
 		block = lastBlock,
 	})
@@ -516,7 +522,9 @@ function TooltipClass:CalculateColumns(ttY, ttX, ttH, ttW, viewPort)
 				columns = columns + 1
 			end
 			currentBlock = data.block
-			t_insert(drawStack, {{ handle = data.separatorImage, isSeparator = true }, x + (H_PAD / 2), y, ttW - H_PAD, sepSize})
+			local sepX = x + (H_PAD / 2) + (data.separatorLeftPadding or 0)
+			local sepWidth = data.separatorWidth or ttW - H_PAD
+			t_insert(drawStack, { { handle = data.separatorImage, isSeparator = true }, sepX, y, sepWidth, sepSize })
 			y = y + sepSize
 
 		elseif self.lines[i + 1] and self.lines[i - 1] and self.lines[i + 1].text then
@@ -590,14 +598,31 @@ function TooltipClass:GetTooltipUnderCursor()
 	end
 end
 
+-- Returns the colour code at a given position in the text
+local function getColourAt(text, length)
+	local colour = "^7"
+	for pos, kind in s_gmatch(text, "()%^([%dx])") do
+		if #StripEscapes(text:sub(1, pos - 1)) > length then
+			break
+		end
+		colour = text:sub(pos, kind == "x" and pos + 7 or pos + 1)
+	end
+	return colour
+end
+
 local function newKeywordTooltip(anchorKeywordRect)
 	local popup = data.keywordPopups[anchorKeywordRect.id]
 	local tooltip = new("Tooltip"):Tooltip()
 	tooltip.keywordId = anchorKeywordRect.id
 	tooltip.anchor = anchorKeywordRect
-	tooltip.maxWidth = 500
-	tooltip:AddLine(16, colorCodes.MAGIC .. popup.name)
-	tooltip:AddSeparator(10)
+	tooltip.center = true
+	tooltip.maxWidth = 420
+	tooltip.minWidth = 500
+	tooltip.titleYOffset = 6
+	tooltip.color = colorCodes.GEMDESCRIPTION
+	-- The heading uses a slightly lighter font
+	tooltip:AddLine(22, "^xF0E4C2" .. popup.name, "FONTIN")
+	tooltip:AddSeparator(10, "KEYWORD")
 	tooltip.keywords = {}
 	local escaped, keywords = keywordsOf(popup.description)
 	for display, id in pairs(keywords) do
@@ -605,7 +630,9 @@ local function newKeywordTooltip(anchorKeywordRect)
 			tooltip.keywords[display] = id
 		end
 	end
-	tooltip:AddLine(14, "^xA0A080" .. escaped:gsub("\r", ""))
+	tooltip:AddLine(18, colorCodes.GEMDESCRIPTION .. escaped:gsub("\r", ""), "FONTIN")
+	-- Hacky offset from bottom
+	tooltip:AddLine(4, "")
 	return tooltip
 end
 
@@ -917,8 +944,8 @@ function TooltipClass:DrawNow(x, y, w, h, viewPort)
 				local prevR, prevG, prevB, prevA = GetDrawColor()
 				local textW = DrawStringWidth(line[4], line[5], line[6])
 				local textX = line[3] == "CENTER_X" and line[1] - textW / 2 or line[1]
-				SetDrawColor(0.65, 0.65, 0.65, 0.8)
 				for _, span in ipairs(line.keywords) do
+					SetDrawColor(getColourAt(line[6], #span.prefix))
 					local x = textX + DrawStringWidth(line[4], line[5], span.prefix)
 					local width = DrawStringWidth(line[4], line[5], span.text)
 					DrawImage(nil, x, line[2] + line[4], width, 1)
