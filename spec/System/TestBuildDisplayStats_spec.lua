@@ -66,6 +66,9 @@ describe("Build display stats", function()
 	end)
 
 	it("identifies a modifier missing its source in the sidebar", function()
+		build.configTab.input.customMods = "+100 to Spirit"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
 		local line = getSidebarLine("Total Spirit")
 		assert.is_not_nil(line)
 		build.calcsTab.mainEnv.player.modDB:NewMod("Spirit", "BASE", 12)

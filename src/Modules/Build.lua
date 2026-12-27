@@ -80,24 +80,15 @@ function buildMode:Init(dbFileName, buildName, buildXML, convertBuild, importLin
 	end
 
 	self.abortSave = true
-	-- calculate acts Table based on data.questRewards
-	self.acts = { { level = 1 , questPoints = 0 } }
-	for _, quest in ipairs(data.questRewards) do
-		if not quest.questPoints then
-			goto nextQuest
-		end
-		local act = quest.Act + (quest.Type == "Cruel" and 3 or 0) + 1
-		if not self.acts[act] then
-			self.acts[act] = {
-				level = quest.AreaLevel,
-				questPoints = quest.questPoints + self.acts[act - 1].questPoints,
-			}
-		else
-			self.acts[act].questPoints = self.acts[act].questPoints + quest.questPoints
-			self.acts[act].level = m_max(self.acts[act].level, quest.AreaLevel)
-		end
-		:: nextQuest ::
-	end
+	self.acts = {
+		{ level = 1, questPoints = 0 },
+		{ level = 16, questPoints = 4 },
+		{ level = 33, questPoints = 8 },
+		{ level = 46, questPoints = 12 },
+		{ level = 54, questPoints = 16 },
+		{ level = 61, questPoints = 20 },
+		{ level = 65, questPoints = 24 },
+	}
 	self.maxActs = #self.acts
 	self.maxWeaponSets = self.acts[self.maxActs].questPoints
 
@@ -799,6 +790,7 @@ function buildMode:CopyLoadout(copyLoadoutName, loadoutName)
 	local newSkillSet = self.skillsTab:CopySkillSet(loadout.skillSetId or 1, loadoutName)
 	local newConfigSet = self.configTab:CopyConfigSet(loadout.configSetId or 1, loadoutName)
 
+	self:SyncLoadouts()
 	local copyLoadout = self:GetLoadoutByName(loadoutName)
 	self:SetActiveLoadout(copyLoadout)
 
@@ -839,6 +831,7 @@ function buildMode:CustomLoadout(specId, itemSetId, skillSetId, configSetId, nam
 		newConfigSet = self.configTab:CopyConfigSet(configSetId, name)
 	end
 
+	self:SyncLoadouts()
 	local customLoadout = self:GetLoadoutByName(name)
 	self:SetActiveLoadout(customLoadout)
 
@@ -857,8 +850,13 @@ function buildMode:DeleteLoadout(loadoutName, nextLoadoutName)
 	end
 
 	local loadout = self:GetLoadoutByName(loadoutName)
+	-- Resolve links before removing a tree shifts the indices in the link lookup.
+	local nextLoadout = self:GetLoadoutByName(nextLoadoutName)
 	if loadout.specId then
 		t_remove(self.treeTab.specList, loadout.specId)
+		if nextLoadout and nextLoadout.specId and nextLoadout.specId > loadout.specId then
+			nextLoadout.specId = nextLoadout.specId - 1
+		end
 	end
 	if loadout.itemSetId and #self.itemsTab.itemSetOrderList > 1 then
 		local index = reverseLookup(self.itemsTab.itemSetOrderList, loadout.itemSetId)
@@ -874,7 +872,6 @@ function buildMode:DeleteLoadout(loadoutName, nextLoadoutName)
 	end
 	self.modFlag = true
 
-	local nextLoadout = self:GetLoadoutByName(nextLoadoutName)
 	self:SetActiveLoadout(nextLoadout)
 end
 
@@ -1090,7 +1087,7 @@ function buildMode:EstimatePlayerProgress()
 			end
 		end
 
-		self.Act = act == self.maxActs and "Endgame" or "Act " .. act
+		self.Act = act
 
 		local weaponSetPointStr = ""
 		for set = 1, weaponSetCount do
@@ -1106,7 +1103,7 @@ function buildMode:EstimatePlayerProgress()
 		)
 		self.controls.pointDisplay.req = string.format(
 			"Required Level: %d\nEstimated Progress:\nAct: %s\nExtra Skillpoints: %d%s",
-			level, self.Act, extra, labSuggest
+			level, act == self.maxActs and "Endgame" or "Act " .. act, extra, labSuggest
 		)
 	end
 end
@@ -1280,8 +1277,8 @@ end
 
 function buildMode:ResetModFlags()
 	self.modFlag = false
-	self.notesTab.modFlag = false
-	self.partyTab.modFlag = false
+	self.notesTab:ResetModFlags()
+	self.partyTab:ResetModFlags()
 	self.configTab.modFlag = false
 	self.treeTab.modFlag = false
 	self.treeTab.searchFlag = false
@@ -2514,6 +2511,17 @@ function buildMode:AddDisplayStatList(statList, actor, actorName)
 end
 
 function buildMode:InsertItemWarnings()
+	local enabledCharms = 0
+	for _, slot in ipairs(self.itemsTab.orderedSlots) do
+		local item = slot.active and self.itemsTab.items[slot.selItemId]
+		if item and item.type == "Charm" then
+			enabledCharms = enabledCharms + 1
+		end
+	end
+	local charmLimit = self.calcsTab.mainOutput.CharmLimit
+	if enabledCharms > charmLimit then
+		InsertIfNew(self.controls.warnings.lines, s_format("Enabled charms exceed available charm slots (%d enabled, %d available).", enabledCharms, charmLimit))
+	end
 	if self.calcsTab.mainEnv.itemWarnings.jewelLimitWarning then
 		for _, warning in ipairs(self.calcsTab.mainEnv.itemWarnings.jewelLimitWarning) do
 			InsertIfNew(self.controls.warnings.lines, "You are exceeding jewel limit with the jewel "..warning)

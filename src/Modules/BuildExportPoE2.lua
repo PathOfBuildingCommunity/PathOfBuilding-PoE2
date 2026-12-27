@@ -13,6 +13,7 @@ local t_insert = table.insert
 local t_concat = table.concat
 local t_sort = table.sort
 local s_format = string.format
+local m_max = math.max
 
 local dkjson = require "dkjson"
 
@@ -368,5 +369,187 @@ function M.WriteAllLoadouts(build, basePath, metadata, loadouts)
 		end
 	end
 	return written, errors
+end
+
+--- Lists the .build files in a directory as { label, path } entries.
+function M.ListBuildFiles(dir)
+	local out = {}
+	local handle = NewFileSearch(dir .. "*.build")
+	while handle do
+		local fileName = handle:GetFileName()
+		t_insert(out, { label = fileName:gsub("%.build$", ""), path = dir .. fileName })
+		if not handle:NextFile() then break end
+	end
+	t_sort(out, function(a, b) return a.label:lower() < b.label:lower() end)
+	return out
+end
+
+--- Returns (buildTable, nil) on success, or (nil, errorMessage) on failure.
+function M.ReadFile(path)
+	local file = io.open(path, "r")
+	if not file then return nil, "Couldn't open the file." end
+	local text = file:read("*a")
+	file:close()
+	local buildTable, _, err = dkjson.decode(text)
+	if type(buildTable) ~= "table" then
+		return nil, "Invalid .build file: " .. tostring(err or "not a JSON object")
+	end
+	return buildTable
+end
+
+local function stripMarkup(text)
+	return (text:gsub("\r", ""):gsub("<[^<>{}]*>{", ""):gsub("[{}]", ""))
+end
+
+-- Notes recommend an attribute by name, or on some sites (e.g. maxroll) by the attribute's colour.
+local attributeColours = { ["200, 103, 110"] = "Strength", ["134, 189, 163"] = "Dexterity", ["162, 207, 251"] = "Intelligence" }
+local function recommendedAttribute(text)
+	local textLower = text:lower()
+	local rgb = text:match("<rgb%(([%d, ]+)%)>")
+	return rgb and attributeColours[rgb] or textLower:match("strength") or textLower:match("dexterity") or textLower:match("intelligence")
+end
+
+-- Normalises a list of ids or { id = ... } entries. If any entries have level intervals, only the
+-- ones still present at the highest level are kept. This is technically not correct, but nobody
+-- seems to be using the level interval feature of GGG's format, so it's probably fine.
+local function finalEntries(list)
+	local entries, levels = {}, {}
+	local maxLevel = 0
+	for _, entry in ipairs(type(list) == "table" and list or {}) do
+		if type(entry) == "string" then
+			entry = { id = entry }
+		end
+		if type(entry) == "table" then
+			local interval = entry.level_interval
+			local level = type(interval) == "table" and tonumber(interval[2]) or math.huge
+			if level < math.huge then
+				maxLevel = m_max(maxLevel, level)
+			end
+			t_insert(entries, entry)
+			t_insert(levels, level)
+		end
+	end
+	local out = {}
+	for i, entry in ipairs(entries) do
+		if levels[i] >= maxLevel then
+			t_insert(out, entry)
+		end
+	end
+	return out
+end
+
+local function inferClassId(spec, nodeIds)
+	local firstFound
+	for _, id in ipairs(nodeIds) do
+		for _, other in ipairs(spec.nodes[id].linked) do
+			for _, className in ipairs(other.type == "ClassStart" and other.classesStart or {}) do
+				local classId = spec.tree.classNameMap[className]
+				if classId == spec.curClassId then
+					return classId
+				end
+				firstFound = firstFound or classId
+			end
+		end
+	end
+	return firstFound or spec.curClassId
+end
+
+--- Allocates the passives of a .build table on the given spec. If any passives have level intervals,
+--- only the ones still allocated at the highest level are used.
+--- Returns the list of unknown passive ids and the number of passives that couldn't be connected.
+function M.ImportTree(spec, buildTable)
+	local tree = spec.tree
+	if not tree.nodeIdByStringId then
+		tree.nodeIdByStringId = {}
+		for id, node in pairs(tree.nodes) do
+			if node.stringId then
+				tree.nodeIdByStringId[node.stringId] = id
+			end
+		end
+	end
+
+	local hashList, weaponSets, notes, unknown = {}, {}, {}, {}
+	for _, passive in ipairs(finalEntries(buildTable.passives)) do
+		local id = tree.nodeIdByStringId[passive.id]
+		if not id then
+			t_insert(unknown, tostring(passive.id))
+		else
+			t_insert(hashList, id)
+			weaponSets[id] = tonumber(passive.weapon_set) or 0
+			notes[id] = type(passive.additional_text) == "string" and passive.additional_text or nil
+		end
+	end
+
+	local ascendancy = type(buildTable.ascendancy) == "string" and tree.internalAscendNameMap[buildTable.ascendancy] or nil
+	local classId = ascendancy and ascendancy.classId or inferClassId(spec, hashList)
+	spec:ImportFromNodeList(nil, classId, ascendancy and ascendancy.ascendClassId or 0, 0, hashList, weaponSets, {}, {})
+
+	for id, note in pairs(notes) do
+		local attribute = recommendedAttribute(note)
+		local attributeIndex = attribute and spec:GetAttributeIndexForNodeId(id, attribute) or 0
+		if attributeIndex > 0 then
+			spec:SwitchAttributeNode(id, attributeIndex)
+		end
+		-- Avoid putting our own allocation hint in the note
+		if note ~= "Allocate " .. tostring(attribute) then
+			spec.nodeNotes[id] = stripMarkup(note)
+		end
+	end
+	local disconnected = 0
+	for id in pairs(weaponSets) do
+		if not spec.allocNodes[id] then
+			disconnected = disconnected + 1
+		elseif spec.nodes[id].isAttribute and not spec.hashOverrides[id] then
+			spec:SwitchAttributeNode(id, spec.attributeIndex or 1)
+		end
+		if spec.hashOverrides[id] then
+			spec:ReplaceNode(spec.nodes[id], spec.hashOverrides[id])
+		end
+	end
+	return unknown, disconnected, ascendancy ~= nil
+end
+
+local function importGem(skillsTab, entry)
+	local variants = data.gemsByGameId[entry.id]
+	local gemData = variants and variants[next(variants)]
+	if not gemData then return end
+	return {
+		gemId = gemData.id,
+		nameSpec = gemData.name,
+		skillId = gemData.grantedEffectId,
+		level = skillsTab:ProcessGemLevel(gemData),
+		quality = skillsTab.defaultGemQuality or 0,
+		corrupted = skillsTab.defaultCorruptionState == true,
+		corruptLevel = skillsTab.defaultCorruptionLevel,
+		count = 1,
+		enabled = true,
+		enableGlobal1 = true,
+		enableGlobal2 = true,
+	}
+end
+
+--- Adds the skills of a .build table to the given skill set as socket groups. Supports are
+--- added to the group of the skill they're listed under. Returns the list of unknown gem ids.
+function M.ImportSkills(skillsTab, skillSet, buildTable)
+	local unknown = {}
+	for _, skill in ipairs(finalEntries(buildTable.skills)) do
+		local active = importGem(skillsTab, skill)
+		if active then
+			local group = { label = "", enabled = true, mainActiveSkill = 1, gemList = { active } }
+			for _, support in ipairs(finalEntries(skill.support_skills)) do
+				local gem = importGem(skillsTab, support)
+				if gem then
+					t_insert(group.gemList, gem)
+				else
+					t_insert(unknown, tostring(support.id))
+				end
+			end
+			skillsTab:ProcessSocketGroup(group)
+			t_insert(skillSet.socketGroupList, group)
+		else
+			t_insert(unknown, tostring(skill.id))
+		end
+	end
+	return unknown
 end
 return M

@@ -1133,8 +1133,8 @@ worldAreas["HideoutDivine"] = {
 }
 
 worldAreas["HideoutOrianasDream"] = {
-	name = "Oriana's Dream Hideout (Act 1)",
-	baseName = "Oriana's Dream Hideout",
+	name = "The Fractured Church Hideout (Act 1)",
+	baseName = "The Fractured Church Hideout",
 	tags = {  },
 	act = 1,
 	level = 65,
@@ -1157,8 +1157,8 @@ worldAreas["HideoutExilecon2026"] = {
 }
 
 worldAreas["HideoutMembrane"] = {
-	name = "Membrane Hideout (Act 1)",
-	baseName = "Membrane Hideout",
+	name = "Edge of Corruption Hideout (Act 1)",
+	baseName = "Edge of Corruption Hideout",
 	tags = {  },
 	act = 1,
 	level = 65,
@@ -6216,7 +6216,7 @@ worldAreas["MapMausoleum"] = {
 	monsterVarieties = {
 	},
 	bossVarieties = {
-		"Core of the Blight",
+		"Ravaging Blightfiend",
 	},
 }
 
@@ -9000,7 +9000,7 @@ worldAreas["Conquerors_Castle_Vampire_Arena"] = {
 	name = "The Sanguar Sanctuary",
 	baseName = "The Sanguar Sanctuary",
 	description = "Surrounded by the rising crimson lakes, his revival nears with every passing battle.",
-	tags = {  },
+	tags = { "pinnacle_boss" },
 	act = 10,
 	level = 80,
 	isMap = false,

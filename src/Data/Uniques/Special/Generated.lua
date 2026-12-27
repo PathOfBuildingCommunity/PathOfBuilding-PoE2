@@ -8,8 +8,16 @@ data.uniques.generated = { }
 
 local excludedItemKeystones = {
 	"Acrobatics",
+	"Dance with Death",
 	"Walker of the Wilds",
 }
+
+local itemKeystones = { }
+for _, name in ipairs(data.keystones) do
+	if not isValueInArray(excludedItemKeystones, name) then
+		table.insert(itemKeystones, name)
+	end
+end
 
 local uniqueMods = data.itemMods.Exclusive
 
@@ -18,7 +26,7 @@ do
 	for modName, mod in pairs(uniqueMods) do
 		local name = modName:match("^UniqueJewelRadius(.+)$")
 		if name and mod.nodeType then
-			table.insert(againstMods, { mod = mod, name = name:gsub("([a-z])([A-Z])", "%1 %2"):gsub("Strenth", "Strength") })
+			table.insert(againstMods, { mod = mod, key = name, name = name:gsub("([a-z])([A-Z])", "%1 %2"):gsub("Strenth", "Strength") })
 		end
 	end
 	table.sort(againstMods, function(a, b) return a.name < b.name end)
@@ -27,48 +35,52 @@ do
 		"Time-Lost Diamond",
 		"Source: Drops from unique{Zarokh, the Temporal}",
 		"Limited to: 1",
-		"Has Alt Variant: true",
+		"Version: Pre 0.2.0",
+		"Version: Pre 1.0.0",
+		"Version: Current",
 	}
 	for _, mod in ipairs(againstMods) do
 		table.insert(against, "Variant: " .. mod.name)
 	end
-	local variantCount = #against
-	table.insert(against, "Selected Variant: 1")
-	table.insert(against, "Selected Alt Variant: 2")
 	table.insert(against, "Radius: Small")
 	table.insert(against, "Implicits: 0")
-	local smallLine = "Small Passive Skills in Radius also grant "
-	local notableLine = "Notable Passive Skills in Radius also grant "
+	-- Radius headers are shared across versions. Apply the Time-Lost radius override to old copies.
+	table.insert(against, "{version:1}" .. data.itemMods.Jewel.JewelRadiusLargeSize[1])
 	for index, mod in ipairs(againstMods) do
-		if mod.mod.nodeType == 1 then
-			table.insert(against, "{variant:" .. index .. "," .. variantCount .. "}" .. smallLine .. mod.mod[1])
+		local prefix = mod.mod.nodeType == 1 and "Small Passive Skills" or "Notable Passive Skills"
+		local line = "{variant:" .. index .. "}{group:1,2}" .. prefix .. " in Radius also grant " .. mod.mod[1]
+		if mod.key == "Life" or mod.key == "Mana" then
+			table.insert(against, "{version:1}" .. line)
+		elseif mod.key == "IncreasedLife" or mod.key == "IncreasedMana" then
+			table.insert(against, "{version:2,3}" .. line)
+		elseif mod.key == "PercentStrenth" or mod.key == "PercentDexterity" or mod.key == "PercentIntelligence" then
+			table.insert(against, "{version:1}" .. line:gsub("%(%d+%-%d+%)", "(2-4)"))
+			table.insert(against, "{version:2,3}" .. line)
+		elseif mod.key == "Spirit" then
+			table.insert(against, "{version:1,2}" .. line:gsub("%(%d+%-%d+%)", "(8-12)"))
+			table.insert(against, "{version:3}" .. line)
 		else
-			table.insert(against, "{variant:" .. index .. "," .. variantCount .. "}" .. notableLine .. mod.mod[1])
+			table.insert(against, line)
 		end
 	end
 	table.insert(data.uniques.generated, table.concat(against, "\n"))
 end
 
 do
-	local fromNothingKeystones = {}
-	for _, name in ipairs(data.keystones) do
-		if not isValueInArray(excludedItemKeystones, name) then
-			table.insert(fromNothingKeystones, name)
-		end
-	end
 	local fromNothing = {
 		"From Nothing",
 		"Diamond",
 		"Source: Drops from unique{The King in the Mists} in normal{Crux of Nothingness}",
 		"Limited to: 1",
 		"Radius: Small",
+		"Selected Variant: 1",
 	}
-	for _, name in ipairs(fromNothingKeystones) do
+	for _, name in ipairs(itemKeystones) do
 		table.insert(fromNothing, "Variant: " .. name)
 	end
 	table.insert(fromNothing, "Variant: Everything (QoL Test Variant)")
-	local variantCount = #fromNothingKeystones + 1
-	for index, name in ipairs(fromNothingKeystones) do
+	local variantCount = #itemKeystones + 1
+	for index, name in ipairs(itemKeystones) do
 		table.insert(fromNothing, "{variant:" .. index .. "," .. variantCount .. "}Passives in radius of " .. name .. " can be Allocated without being connected to your tree")
 	end
 	table.insert(fromNothing, "Corrupted")
@@ -78,7 +90,6 @@ end
 do
 	local excludedGems = {
 		"Detonate Minion",
-		"Rhoa Mount",
 	}
 	local gems = { }
 	for _, gemData in pairs(data.gems) do
@@ -143,27 +154,23 @@ do
 		"Diamond",
 		"Source: Drops from unique{Atziri's Vault} in normal{Vaal Temple}",
 		"Limited to: 1",
-		"Has Alt Variant: true",
 	}
 	local crucibleMods = { }
-	for _, name in ipairs(data.keystones) do
-		if not isValueInArray(excludedItemKeystones, name) then
-			table.insert(crucibleMods, name)
-		end
-	end
 	for modName, mod in pairs(uniqueMods) do
 		if modName:match("^UniqueVivisectionPrice") then
 			table.insert(crucibleMods, mod[1])
 		end
 	end
 	table.sort(crucibleMods)
+	local priceCount = #crucibleMods
+	for _, name in ipairs(itemKeystones) do
+		table.insert(crucibleMods, name)
+	end
 	for _, name in ipairs(crucibleMods) do
 		table.insert(fleshCrucible, "Variant: " .. name)
 	end
-	table.insert(fleshCrucible, "Selected Variant: 1")
-	table.insert(fleshCrucible, "Selected Alt Variant: 25")
 	for index, text in ipairs(crucibleMods) do
-		table.insert(fleshCrucible, "{variant:"..index.."}"..text)
+		table.insert(fleshCrucible, "{variant:" .. index .. "}{group:" .. (index <= priceCount and 2 or 1) .. "}" .. text)
 	end
 	table.insert(fleshCrucible, "Corrupted")
     table.insert(data.uniques.generated, table.concat(fleshCrucible, "\n"))
@@ -173,7 +180,7 @@ do
 	local kulemakMods = { }
 	for modName, mod in pairs(uniqueMods) do
 		local name = modName:match("^PassageUnique(.+)$")
-		if name then
+		if name and name ~= "AmanamuReducedMovementPenalty" and name ~= "KurgalAbyssalWastingVolatility" then
 			table.insert(kulemakMods, {
 				mod = mod,
 				name = name
@@ -195,12 +202,12 @@ do
 	for _, mod in ipairs(kulemakMods) do
 		table.insert(kulemak, "Variant: " .. mod.name)
 	end
-	table.insert(kulemak, "Selected Variant: 1")
-	table.insert(kulemak, "Selected Alt Variant: 2")
-	table.insert(kulemak, "Selected Alt Variant Two: 3")
-	table.insert(kulemak, "Selected Alt Variant Three: 4")
+	-- The last option is the default for each of the four optional modifiers.
+	table.insert(kulemak, "Variant: None")
 	table.insert(kulemak, "Implicits: 1")
-	table.insert(kulemak, "Inflict Abyssal Wasting on Hit")
+	table.insert(kulemak, uniqueMods.AbyssalWastingOnHit[1])
+	table.insert(kulemak, uniqueMods.TokenOfPassageReducedPresenceUnique_1[1])
+	table.insert(kulemak, uniqueMods.TokenOfPassageReducedLightUnique_1[1])
 	for index, mod in ipairs(kulemakMods) do
 		for _, line in ipairs(mod.mod) do
 			table.insert(kulemak, "{variant:" .. index .. "}" .. line)
@@ -297,7 +304,9 @@ do
 		end
 	end
 	for index, mod in ipairs(loreweaveMods) do
-		table.insert(loreweave, "{variant:" .. index .. "}" .. mod.mod[1])
+		for _, line in ipairs(mod.mod) do
+			table.insert(loreweave, "{variant:" .. index .. "}" .. line)
+		end
 	end
 	table.insert(data.uniques.generated, table.concat(loreweave, "\n"))
 end

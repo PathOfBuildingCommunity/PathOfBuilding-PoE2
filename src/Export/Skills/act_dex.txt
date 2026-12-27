@@ -111,15 +111,28 @@ statMap = {
 #skillEnd
 
 #skill DetonatingArrowPlayer
+-- Preserve the Arrow's stage selection when the other view shows the Explosion.
+parts = { { stages = true } },
 preDamageFunc = function(activeSkill, output)
-	activeSkill.skillData.hitTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:DetonatingArrowStage")
-	activeSkill.skillData.channelTimeMultiplier = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:DetonatingArrowStage")
+	local effect = activeSkill.activeEffect
+	local selected = effect.statSet or effect.statSetCalcs
+	local arrow = effect.grantedEffect.statSets[1]
+	local stages
+	if selected.statSet == arrow then
+		stages = activeSkill.skillModList:Sum("BASE", activeSkill.skillCfg, "Multiplier:DetonatingArrowStage")
+	else
+		-- The explosion only occurs at full charge and has no stage cap of its own.
+		stages = calcLib.buildSkillInstanceStats(effect, effect.grantedEffect, arrow).detonating_arrow_max_number_of_stages
+		activeSkill.skillModList:NewMod("Multiplier:DetonatingArrowStage", "BASE", stages, effect.grantedEffect.modSource)
+	end
+	activeSkill.skillData.hitTimeMultiplier = stages
+	activeSkill.skillData.channelTimeMultiplier = stages
 end,
 #set DetonatingArrowPlayer
 #flags auto
 statMap = {
 	["detonating_arrow_all_damage_%_to_gain_as_fire_per_stage"] = {
-		mod("DamageGainAsFire", "BASE", nil, 0, 0, { type = "Multiplier", var = "DetonatingArrowStage" }),
+		mod("SkillDamageGainAsFire", "BASE", nil, 0, 0, { type = "Multiplier", var = "DetonatingArrowStage" }),
 	},
 	["detonating_arrow_max_number_of_stages"] = {
 		mod("Multiplier:DetonatingArrowMaxStages", "BASE", nil),
@@ -129,8 +142,8 @@ statMap = {
 #set DetonatingArrowExplosionPlayer
 #flags auto
 statMap = {
-	["detonating_arrow_max_number_of_stages"] = {
-		mod("Multiplier:DetonatingArrowMaxStages", "BASE", nil),
+	["detonating_arrow_all_damage_%_to_gain_as_fire_per_stage"] = {
+		mod("SkillDamageGainAsFire", "BASE", nil, 0, 0, { type = "Multiplier", var = "DetonatingArrowStage" }),
 	},
 },
 #mods
@@ -678,10 +691,6 @@ statMap = {
 	},
 	["twister_damage_+%_final_per_whirling_slash_stage"] = {
 		mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "WhirlwindStages" }),
-	},
-	["twister_hit_interval_ms"] = {
-		skill("hitTimeOverride", nil),
-		div = 1000,
 	},
 },
 #mods

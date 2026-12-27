@@ -936,6 +936,144 @@ describe("TestLeech", function()
 			assertGreater(totemLeechOutput.LifeLeechRateTotal, 0, "totem applies DamageLifeLeechToPlayer")
 		end)
 
+		it("disables leech and gain on hit for fakeHit skills", function()
+			equipItem([[
+				Test Bow
+				Crude Bow
+				Quality: 0
+				Adds 200 to 200 Physical Damage
+			]], "Weapon 1")
+			addSkill("Gas Arrow 10/0  1")
+			setEnemyLevel(1)
+
+			local arrowOutput = setCustomMods([[
+				Leech 5% of Physical Damage as Life
+				Leech 5% of Physical Damage as Mana
+				Leech 5% of Physical Damage as Energy Shield
+				Gain 10 Life per Enemy Hit with Attacks
+			]])
+			assertGreater(arrowOutput.LifeLeechRateTotal, 0, "real hit statSet leeches Life")
+			assert.are.equals(10, arrowOutput.LifeOnHit, "real hit statSet gains Life on Hit")
+
+			-- StatSet 2 ("Gas Cloud") has fakeHit = true and must not leech or trigger Gain on Hit
+			local group = build.skillsTab.socketGroupList[build.mainSocketGroup]
+			local grantedEffectId = build.calcsTab.mainEnv.player.mainSkill.activeEffect.grantedEffect.id
+			group.gemList[1].statSet = { [grantedEffectId] = 2 }
+			group.gemList[1].statSetCalcs = { [grantedEffectId] = 2 }
+			local gasOutput = recalculate()
+			assert.is_true(build.calcsTab.mainEnv.player.mainSkill.activeEffect.statSet.skillFlags.fakeHit, "Gas Cloud statSet has fakeHit flag")
+			assert.are.equals(0, gasOutput.LifeLeechRateTotal, "fakeHit zeroes LifeLeechRateTotal")
+			assert.are.equals(0, gasOutput.LifeLeechAmountTotal, "fakeHit zeroes LifeLeechAmountTotal")
+			assert.are.equals(0, gasOutput.ManaLeechRateTotal, "fakeHit zeroes ManaLeechRateTotal")
+			assert.are.equals(0, gasOutput.EnergyShieldLeechRateTotal, "fakeHit zeroes EnergyShieldLeechRateTotal")
+			assert.are.equals(0, gasOutput.LifeOnHit, "fakeHit zeroes LifeOnHit")
+		end)
+
+		it("models showAverage skills as a single use across rate, duration, dual-wield, and sidebar outputs", function()
+			-- Single-weapon high-variance setup: showAverage must use 1 instance (50% roll), not attack-speed overlap
+			equipItem([[
+				Variance Mace
+				Marauding Mace
+				Quality: 0
+				Adds 100 to 500 Physical Damage
+				100% increased Attack Speed
+			]], "Weapon 1")
+			setEnemyLevel(1)
+
+			setCustomMods("Leech 5% of Physical Damage as Life")
+			build.configTab.modList:NewMod("SkillData", "LIST", { key = "showAverage", value = true }, "Test")
+			local baseOutput = recalculate()
+			local resMult = enemyLeechResMult(1)
+			assert.are.equals(1, baseOutput.MainHand.LifeLeechInstances, "showAverage uses 1 instance per hand")
+			assert.are.near(baseOutput.MainHand.LifeLeechAmountAvg, baseOutput.MainHand.LifeLeechBaseEffective, 1e-4, "Stage 1 uses single-hit average roll")
+			assert.are.near(baseOutput.MainHand.LifeLeechAmountAvg * resMult, baseOutput.LifeLeechAmountTotal, 1e-4, "Stage 2 uses single-hit amount")
+			assert.are.near(baseOutput.LifeLeechAmountTotal, baseOutput.LifeLeechRateTotal, 1e-4, "at 1s duration and 1x recovery rate, rate equals amount")
+			assert.are.near(baseOutput.LifeLeechAmountTotal, baseOutput.LifeLeechAmountPerHit, 1e-4, "sidebar per-hit matches amount at 1x recovery rate")
+
+			-- Faster leech halves duration and doubles rate while keeping amount and per-hit constant
+			setCustomMods([[
+				Leech 5% of Physical Damage as Life
+				Leech Life 100% faster
+			]])
+			build.configTab.modList:NewMod("SkillData", "LIST", { key = "showAverage", value = true }, "Test")
+			local fastOutput = recalculate()
+			assert.are.near(0.5, fastOutput.LifeLeechDuration, 1e-6, "100% faster leech halves duration to 0.5s")
+			assert.are.near(baseOutput.LifeLeechAmountTotal, fastOutput.LifeLeechAmountTotal, 1e-4, "faster leech preserves amount")
+			assert.are.near(baseOutput.LifeLeechAmountTotal * 2, fastOutput.LifeLeechRateTotal, 1e-4, "faster leech doubles over-time rate")
+			assert.are.near(baseOutput.LifeLeechAmountPerHit, fastOutput.LifeLeechAmountPerHit, 1e-4, "faster leech preserves per-hit total")
+
+			-- Recovery rate scales both over-time rate and sidebar per-hit
+			setCustomMods([[
+				Leech 5% of Physical Damage as Life
+				50% increased Life Recovery Rate
+			]])
+			build.configTab.modList:NewMod("SkillData", "LIST", { key = "showAverage", value = true }, "Test")
+			local recOutput = recalculate()
+			assert.are.near(baseOutput.LifeLeechAmountTotal * 1.5, recOutput.LifeLeechRateTotal, 1e-4, "recovery rate scales rate")
+			assert.are.near(baseOutput.LifeLeechAmountTotal * 1.5, recOutput.LifeLeechAmountPerHit, 1e-4, "recovery rate scales sidebar per-hit")
+
+			-- Dual-wield doubleHitsWhenDualWielding with partial instant leech
+			equipItem([[
+				Offhand Mace
+				Marauding Mace
+				Quality: 0
+				Adds 100 to 500 Physical Damage
+			]], "Weapon 2")
+			addSkill("skillId:MeleeMaceMacePlayer Mace Strike 20/0  1")
+			setCustomMods([[
+				Leech 5% of Physical Damage as Life
+				20% of Life Leech is Instant
+				Gain 10 Life per Enemy Hit with Attacks
+			]])
+			build.configTab.modList:NewMod("SkillData", "LIST", { key = "showAverage", value = true }, "Test")
+			build.configTab.modList:NewMod("SkillData", "LIST", { key = "doubleHitsWhenDualWielding", value = true }, "Test")
+			local dwOutput = recalculate()
+			local avgHandBase = (dwOutput.MainHand.LifeLeechAmountAvg + dwOutput.OffHand.LifeLeechAmountAvg) / 2
+			local expectedInstant = (dwOutput.MainHand.LifeLeechAmountAvg + dwOutput.OffHand.LifeLeechAmountAvg) * resMult * 0.20
+			assert.are.equals(1, dwOutput.MainHand.LifeLeechInstances, "DW showAverage MH uses 1 instance")
+			assert.are.equals(1, dwOutput.OffHand.LifeLeechInstances, "DW showAverage OH uses 1 instance")
+			assert.are.near(expectedInstant, dwOutput.LifeLeechAmountInstant, 1e-4, "doubleHits showAverage instant leech sums both weapons")
+			assert.are.equals(0, dwOutput.LifeLeechRateInstant, "showAverage does not multiply instant leech by hitRate")
+			assert.are.near(dwOutput.LifeLeechRateOverTime, dwOutput.LifeLeechRateTotal, 1e-4, "showAverage rate equals over-time rate")
+			local overTimeAmt = dwOutput.LifeLeechAmountTotal - dwOutput.LifeLeechAmountInstant
+			assertGreater(overTimeAmt, avgHandBase * resMult * 0.80, "doubleHits showAverage over-time uses stronger of the two simultaneous hits")
+			assert.are.near(dwOutput.LifeLeechAmountTotal, dwOutput.LifeLeechAmountPerHit, 1e-4, "sidebar per-hit matches Stage 2 total at 1x recovery rate")
+			assert.are.near(dwOutput.LifeLeechAmountPerHit + dwOutput.LifeOnHit, dwOutput.LifeLeechGainPerHit, 1e-4, "sidebar LeechGainPerHit = LeechAmountPerHit + OnHit")
+
+			local dwBd = build.calcsTab.calcsEnv.player.breakdown
+			assert.is_table(dwBd.MainHand.LifeLeechBase, "showAverage MH LifeLeechBase breakdown populated")
+			assert.is_table(dwBd.OffHand.LifeLeechBase, "showAverage OH LifeLeechBase breakdown populated")
+			assert.is_table(dwBd.LifeLeechAmount, "showAverage LifeLeechAmount breakdown populated")
+			assert.is_table(dwBd.LifeLeech, "showAverage LifeLeech breakdown populated")
+			assert.is_table(dwBd.LifeLeechGain, "showAverage LifeLeechGain breakdown populated")
+			for _, line in ipairs(dwBd.MainHand.LifeLeechBase) do
+				assert.is_nil(line:find("Overlapping Instances", 1, true), "showAverage Stage 1 omits Overlapping Instances")
+			end
+
+			-- Dual-wield alternating with showAverage averages MH and OH (50/50) instead of overlapping max
+			newBuild()
+			equipItem([[
+				Strong Mace
+				Marauding Mace
+				Quality: 0
+				Adds 500 to 500 Physical Damage
+			]], "Weapon 1")
+			equipItem([[
+				Weak Mace
+				Marauding Mace
+				Quality: 0
+				Adds 100 to 100 Physical Damage
+			]], "Weapon 2")
+			addSkill("skillId:MeleeMaceMacePlayer Mace Strike 20/0  1")
+			setEnemyLevel(1)
+			setCustomMods("Leech 5% of Physical Damage as Life")
+			build.configTab.modList:NewMod("SkillData", "LIST", { key = "showAverage", value = true }, "Test")
+			local altAvgOutput = recalculate()
+			local expectedAltAmt = ((altAvgOutput.MainHand.LifeLeechAmountAvg + altAvgOutput.OffHand.LifeLeechAmountAvg) / 2) * resMult
+			assert.are.near(expectedAltAmt, altAvgOutput.LifeLeechAmountTotal, 1e-4, "alternating showAverage uses 50/50 MH/OH average")
+			assert.are.near(expectedAltAmt, altAvgOutput.LifeLeechRateTotal, 1e-4, "alternating showAverage rate matches 50/50 average at 1s duration")
+		end)
+
 		it("populates combined sidebar LeechGain outputs for both rate and showAverage modes", function()
 			equipItem([[
 				Test Mace

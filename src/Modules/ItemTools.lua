@@ -13,8 +13,16 @@ itemLib = { }
 
 local function getCharacterMeleeSkillClass(item)
 	local base = item and item.base
-	if base and base.type == "Shield" then
-		return base.tags.buckler and "Buckler" or base.tags.targe and "Targe" or base.tags.crest and "CrestShield" or "TowerShield"
+	if base and base.type == "Buckler" then
+		return "Buckler"
+	elseif base and base.type == "Targe" then
+		return "Targe"
+	elseif base and base.type == "Crest Shield" then
+		return "CrestShield"
+	elseif base and base.type == "Tower Shield" then
+		return "TowerShield"
+	elseif base and base.type == "Quarterstaff" then
+		return "Warstaff"
 	elseif base and base.type == "Trap" then
 		-- CharacterMeleeSkills uses the game's item class ID for traps.
 		return "TrapTool"
@@ -86,7 +94,7 @@ function itemLib.getDefaultSkills(mainItem, offItem)
 	if mainDisplay and (not mainDisplay.offHandOnly or mainGranted) then
 		mainSkills = applyDisplaySkill(mainSkills, mainDisplay, mainDisabled)
 	end
-	if offItem and offItem.type == "Shield" then
+	if offItem and offItem.base.tags.shield then
 		-- Legacy and runemastered shields can override their class's grant.
 		if not offDisplay or offDisabled then
 			offSkills = noDefaultSkills
@@ -152,9 +160,25 @@ local function addRuneforgingImplicits(item, bases)
 	for line in (item.base.implicit or ""):gmatch("[^\n]+") do
 		originalBaseImplicits[line] = true
 	end
-	local existingItemImplicits = { }
+	-- A legacy implicit can match a craft that still needs the line on newer versions.
+	-- An empty set means the item already supplies it on every version.
+	local missingVersions = { }
 	for _, modLine in ipairs(item.implicitModLines) do
-		existingItemImplicits[modLine.line] = true
+		local missing = missingVersions[modLine.line]
+		if not modLine.versionList then
+			missingVersions[modLine.line] = { }
+		else
+			if not missing then
+				missing = { }
+				for version in ipairs(item.versionList) do
+					missing[version] = true
+				end
+				missingVersions[modLine.line] = missing
+			end
+			for version in pairs(modLine.versionList) do
+				missing[version] = nil
+			end
+		end
 	end
 	-- Only update original lines below, not the crafted implicits appended here.
 	local originalImplicitCount = #item.implicitModLines
@@ -166,9 +190,11 @@ local function addRuneforgingImplicits(item, bases)
 			implicitIndex += 1
 			craftImplicits[line] = true
 			-- Add only new base implicits; keep existing unique overrides intact.
-			if not originalBaseImplicits[line] and not existingItemImplicits[line] then
+			local versions = missingVersions[line]
+			if not originalBaseImplicits[line] and (not versions or next(versions)) then
 				t_insert(item.implicitModLines, {
 					line = line,
+					versionList = versions,
 					range = 1,
 					modTags = baseData.implicitModTypes and baseData.implicitModTypes[implicitIndex],
 					baseVariantList = { [baseId] = true },
@@ -370,9 +396,7 @@ end
 
 -- Returns the mods that can be crafted on items of a base
 function itemLib.getAffixPool(base)
-	return (base.subType and data.itemMods[base.type .. base.subType])
-		or data.itemMods[base.type]
-		or data.itemMods.Item
+	return data.itemMods[base.type] or data.itemMods.Item
 end
 
 -- Returns the lines that a mod line can roll as when its value is shown as a name, e.g. "Legacy of (1-14)"

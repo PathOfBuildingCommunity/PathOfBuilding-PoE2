@@ -19,6 +19,14 @@ if not loadStatFile then
 end
 loadStatFile("passive_skill_stat_descriptions.csd")
 
+-- Options keep their keywords on the parent node, as the tree fills in anything they lack from it
+local function addKeywords(node, keywords)
+	for display, id in pairs(keywords) do
+		node["keywords"] = node["keywords"] or { }
+		node["keywords"][display] = id
+	end
+end
+
 local function CalcOrbitAngles(nodesInOrbit)
 	local orbitAngles = {}
 
@@ -145,6 +153,17 @@ main.ggpk:ExtractList({psgFile, uiImagesFile}, cacheExtract)
 local uiImages = parseUIImages(uiImagesFile)
 -- uncomment next line if wanna print what we found
 -- print_table(uiImages, 0)
+
+-- Quest reward passives have no icon of their own, the passive screen shows a UI image instead
+local function getPassiveIcon(passiveRow)
+	if passiveRow.Icon ~= "" then
+		return passiveRow.Icon
+	end
+	local reward = dat("passiveskillqueststaticrewards"):GetRow("PassiveSkill", passiveRow)
+	local uiImage = reward and uiImages[string.lower(reward.Icon)]
+	return uiImage and uiImage.path or ""
+end
+
 
 --printf("Parsing passives tree " .. idPassiveTree .. " from " .. main.ggpk.oozPath .. psgFile)
 
@@ -379,7 +398,7 @@ local ascStart = uiImages[string.lower("Art/2DArt/UIImages/InGame/PassiveSkillSc
 addToSheet(getSheet("group-background"), ascStart, "startNode", commonMetadata("PSStartNodeBackgroundInactive"))
 
 -- adding passive tree assets
-addToSheet(getSheet("ascendancy-background"), "art/textures/interface/2d/2dart/uiimages/ingame/passivetree/passivetreemaincircle.dds", "AscendancyBackground", commonMetadata("BGTree"))
+addToSheet(getSheet("ascendancy-background"), "art/textures/interface/2d/2dart/uiimages/ingame/passivetree/passivetreemaincirclebonuses.dds", "AscendancyBackground", commonMetadata("BGTree"))
 addToSheet(getSheet("ascendancy-background"), "art/textures/interface/2d/2dart/uiimages/ingame/passivetree/passivetreemaincircleactive2.dds", "AscendancyBackground", commonMetadata("BGTreeActive"))
 
 -- adding jewel sockets
@@ -468,7 +487,7 @@ local tree = {
 		["skillsPerOrbit"]= {},
 		["orbitAnglesByOrbit"] = {},
 		["orbitRadii"]= {
-			0, 82, 162, 335, 493, 662, 846, 251, 1080, 1322
+			0, 82, 164, 334, 488, 657, 839, 250, 1076, 1320
 		},
 	},
 	["nodeOverlay"] = {
@@ -694,27 +713,27 @@ for i, group in ipairs(psg.groups) do
 			-- PassiveSkills.Id (e.g. "projectiles18", "AscendancyMercenary2Notable5"); needed to
 			-- to emit valid IDs in PoE2 .build (BuildPlanner) files.
 			node["stringId"] = passiveRow.Id
-			node["icon"] = passiveRow.Icon
+			node["icon"] = getPassiveIcon(passiveRow)
 			if passiveRow.FlavourText ~= "" then
 				node["flavourText"] = passiveRow.FlavourText:gsub('\r',''):gsub('\n','\\n')
 			end
 			if passiveRow.Keystone then
 				node["isKeystone"] = true
-				addToSheet(getSheet("skills"), passiveRow.Icon, "keystoneActive", commonMetadata(nil))
-				addToSheet(getSheet("skills-disabled"), passiveRow.Icon, "keystoneInactive", commonMetadata(nil))
+				addToSheet(getSheet("skills"), node["icon"], "keystoneActive", commonMetadata(nil))
+				addToSheet(getSheet("skills-disabled"), node["icon"], "keystoneInactive", commonMetadata(nil))
 			elseif passiveRow.Notable then
 				node["isNotable"] = true
-				addToSheet(getSheet("skills"), passiveRow.Icon, "notableActive", commonMetadata(nil))
-				addToSheet(getSheet("skills-disabled"), passiveRow.Icon, "notableInactive", commonMetadata(nil))
+				addToSheet(getSheet("skills"), node["icon"], "notableActive", commonMetadata(nil))
+				addToSheet(getSheet("skills-disabled"), node["icon"], "notableInactive", commonMetadata(nil))
 			elseif passiveRow.IsOnlyImage then
 				node["isOnlyImage"] = true
 			elseif passiveRow.JewelSocket then
 				node["isJewelSocket"] = true
-				addToSheet(getSheet("skills"), passiveRow.Icon, "socketActive", commonMetadata(nil))
-				addToSheet(getSheet("skills-disabled"), passiveRow.Icon, "socketInactive", commonMetadata(nil))
+				addToSheet(getSheet("skills"), node["icon"], "socketActive", commonMetadata(nil))
+				addToSheet(getSheet("skills-disabled"), node["icon"], "socketInactive", commonMetadata(nil))
 			else
-				addToSheet(getSheet("skills"), passiveRow.Icon, "normalActive", commonMetadata(nil))
-				addToSheet(getSheet("skills-disabled"), passiveRow.Icon, "normalInactive", commonMetadata(nil))
+				addToSheet(getSheet("skills"), node["icon"], "normalActive", commonMetadata(nil))
+				addToSheet(getSheet("skills-disabled"), node["icon"], "normalInactive", commonMetadata(nil))
 			end
 
 			-- Sinister jewel support
@@ -776,9 +795,17 @@ for i, group in ipairs(psg.groups) do
 				ascendancyGroups[passiveRow.Ascendancy.Name][i] = true
 			end
 
+			-- Quest reward passives have no FrameArt, the passive screen uses the bonus frames for them
+			local frameArt = passiveRow.FrameArt
+			if dat("passiveskillqueststaticrewards"):GetRow("PassiveSkill", passiveRow) then
+				node["isQuestReward"] = true
+				frameArt = dat("passiveskilltreenodeframeart"):GetRow("Id", passiveRow.VariantType and "BonusMultiChoice" or "Bonus")
+			elseif passiveRow.QuestFlag ~= nil then
+				node["isQuestFlagNode"] = true
+			end
+
 			-- enable custom frameArt by node
-			if passiveRow.FrameArt ~= nil and node["isOnlyImage"] == nil then
-				local frameArt = passiveRow.FrameArt
+			if frameArt ~= nil and node["isOnlyImage"] == nil then
 				if frameArt ~= nil then
 					local uiNormal = uiImages[string.lower(frameArt.Normal)]
 					addToSheet(getSheet("group-background"), uiNormal.path, "frame", commonMetadata(nil))
@@ -834,7 +861,8 @@ for i, group in ipairs(psg.groups) do
 					totalStats = totalStats + 1
 					namesStats = namesStats .. stat.Id .. " | "
 				end
-				local out, orders, missing = describeStats(parseStats)
+				local out, orders, missing, keywords = describeStats(parseStats)
+				addKeywords(node, keywords)
 				if #out < totalStats then
 					table.insert(missingStatInfo, "====================================")
 					table.insert(missingStatInfo,"Stats not found for passive " .. passiveRow.Name .. " " .. passive.id)
@@ -955,7 +983,8 @@ for i, group in ipairs(psg.groups) do
 					for k, stat in ipairs(switchNode.SwitchedNode.Stats) do
 						parseStats[stat.Id] = { min = switchNode.SwitchedNode["Stat" .. k], max = switchNode.SwitchedNode["Stat" .. k] }
 					end
-					local out, orders = describeStats(parseStats)
+					local out, orders, _, keywords = describeStats(parseStats)
+					addKeywords(node, keywords)
 					for k, line in ipairs(out) do
 						table.insert(nodeInfo["stats"], line)
 					end
@@ -991,7 +1020,8 @@ for i, group in ipairs(psg.groups) do
 						for k, stat in ipairs(switchNode.SwitchedNode.Stats) do
 							parseStats[stat.Id] = { min = switchNode.SwitchedNode["Stat" .. k], max = switchNode.SwitchedNode["Stat" .. k] }
 						end
-						local out, orders = describeStats(parseStats)
+						local out, orders, _, keywords = describeStats(parseStats)
+						addKeywords(node, keywords)
 						for k, line in ipairs(out) do
 							table.insert(nodeInfo["stats"], line)
 						end
@@ -1066,13 +1096,18 @@ for i, group in ipairs(psg.groups) do
 					local nodeVariantInfo = {
 						["effectId"] = variant.Variant.PassiveSkillNodeId,
 						["name"] = variant.Variant.Name,
-						["icon"] = variant.Variant.Icon,
+						["icon"] = getPassiveIcon(variant.Variant),
 						["stats"] = {},
 					}
 
 					-- add to assets
-					addToSheet(getSheet("skills"), variant.Variant.Icon, "normalActive", commonMetadata(nil))
-					addToSheet(getSheet("skills-disabled"), variant.Variant.Icon, "normalInactive", commonMetadata(nil))
+					addToSheet(getSheet("skills"), nodeVariantInfo["icon"], "normalActive", commonMetadata(nil))
+					addToSheet(getSheet("skills-disabled"), nodeVariantInfo["icon"], "normalInactive", commonMetadata(nil))
+
+					if node["isQuestReward"] then
+						local number = uiImages[string.lower("Art/2DArt/UIImages/Common/GoldenNumber" .. k)]
+						addToSheet(getSheet("group-background"), number.path, "frame", commonMetadata("GoldenNumber" .. k))
+					end
 
 					-- Stats
 					if variant.Variant.Stats ~= nil then
@@ -1080,7 +1115,8 @@ for i, group in ipairs(psg.groups) do
 						for k, stat in ipairs(variant.Variant.Stats) do
 							parseStats[stat.Id] = { min = variant.Variant["Stat" .. k], max = variant.Variant["Stat" .. k] }
 						end
-						local out, orders = describeStats(parseStats)
+						local out, orders, _, keywords = describeStats(parseStats)
+						addKeywords(node, keywords)
 						for k, line in ipairs(out) do
 							table.insert(nodeVariantInfo["stats"], line)
 						end

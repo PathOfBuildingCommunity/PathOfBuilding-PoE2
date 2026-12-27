@@ -27,48 +27,59 @@ Variant: Current
 ]],[[
 Deathrattle
 Twig Focus
+Version: Pre 1.0.0
+Version: Current
 {tags:defences,energy_shield}+(10-20) to maximum Energy Shield
-{tags:caster_damage,damage,caster}(20-40)% increased Spell Damage
+{version:2}(13-16)% more Spell Damage
+{version:1}{tags:caster_damage,damage,caster}(20-40)% increased Spell Damage
 {tags:attribute}+(5-10) to Intelligence
 {tags:defences,energy_shield}20% chance for Energy Shield Recharge to start when you Kill an Enemy
 ]],[[
 Effigy of Cruelty
 Antler Focus
-Variant: Pre 0.3.0
-Variant: Pre 0.4.0
-Variant: Current
+Version: Pre 0.3.0
+Version: Pre 0.4.0
+Version: Pre 1.0.0
+Version: Current
 League: Dawn of the Hunt
 {tags:defences,energy_shield}+(20-30) to maximum Energy Shield
-{variant:1,2}{tags:caster_damage,damage,caster}(60-80)% increased Spell Damage
-{variant:3}{tags:caster_damage,damage,caster}(40-50)% increased Spell Damage
+{version:4}(13-18)% more Spell Damage
+{version:1,2}{tags:caster_damage,damage,caster}(60-80)% increased Spell Damage
+{version:3}{tags:caster_damage,damage,caster}(40-50)% increased Spell Damage
 {tags:attribute}+10 to Intelligence
 {tags:chaos_resistance,chaos,resistance}+(7-13)% to Chaos Resistance
-{variant:1}{tags:caster_critical,caster,critical}Critical Hits with Spells apply (3-5) Stacks of Critical Weakness
-{variant:2,3}{tags:caster_critical,caster,critical}Critical Hits with Spells apply (1-3) Stack of Critical Weakness
+{version:1}{tags:caster_critical,caster,critical}Critical Hits with Spells apply (3-5) Stacks of Critical Weakness
+{version:2,3,4}{tags:caster_critical,caster,critical}Critical Hits with Spells apply (1-3) Stack of Critical Weakness
 ]],[[
 The Eternal Spark
 Crystal Focus
-Variant: Pre 0.1.1
-Variant: Current
+Version: Pre 0.1.1
+Version: Pre 1.0.0
+Version: Current
 {tags:defences,energy_shield}(50-70)% increased Energy Shield
 {tags:elemental_resistance,lightning_resistance,elemental,lightning,resistance}+5% to Maximum Lightning Resistance
 {tags:elemental_resistance,lightning_resistance,elemental,lightning,resistance}+(20-30)% to Lightning Resistance
-{variant:2}{tags:resource,mana}40% increased Mana Regeneration Rate
-{variant:1}{tags:resource,mana}50% increased Mana Regeneration Rate while stationary
-{variant:2}{tags:resource,mana}40% increased Mana Regeneration Rate while stationary
+{version:2,3}{tags:resource,mana}40% increased Mana Regeneration Rate
+{version:1}{tags:resource,mana}50% increased Mana Regeneration Rate while stationary
+{version:2}{tags:resource,mana}40% increased Mana Regeneration Rate while stationary
+{version:3}100% more Mana Recovery from Flasks
 ]],[[
 Rathpith Globe
 Sacred Focus
 League: Dawn of the Hunt
-Variant: Pre 0.4.0
-Variant: Current
+Version: Pre 0.4.0
+Version: Pre 1.0.0
+Version: Current
 {tags:defences,energy_shield}(60-100)% increased Energy Shield
 {tags:resource,life}+(60-100) to maximum Life
-{tags:resource,life,caster}Non-Channelling Spells cost an additional 6% of your maximum Life
-{variant:1}{tags:caster_critical,caster,critical}Non-Channelling Skills have 5% increased Spell Critical Hit Chance per 100 maximum Life
-{variant:2}{tags:caster_critical,caster,critical}Non-Channelling Skills have 3% increased Spell Critical Hit Chance per 100 maximum Life
-{variant:1}{tags:caster}Non-Channelling Skills deal 10% increased Spell Damage per 100 maximum Life
-{variant:2}{tags:caster}Non-Channelling Skills deal 6% increased Spell Damage per 100 maximum Life
+{version:1,2}{tags:resource,life,caster}Non-Channelling Spells cost an additional 6% of your maximum Life
+{version:3}{tags:caster_critical,caster_damage,resource,life,damage,caster,critical}Non-Channelling Spells cost an additional 6% of your maximum Life
+{version:1}{tags:caster_critical,caster,critical}Non-Channelling Skills have 5% increased Spell Critical Hit Chance per 100 maximum Life
+{version:2}{tags:caster_critical,caster,critical}Non-Channelling Skills have 3% increased Spell Critical Hit Chance per 100 maximum Life
+{version:3}{tags:caster_critical,caster_damage,resource,life,damage,caster,critical}Non-Channelling Skills have 1% increased Spell Critical Hit Chance per 100 maximum Life
+{version:1}{tags:caster}Non-Channelling Skills deal 10% increased Spell Damage per 100 maximum Life
+{version:2}{tags:caster}Non-Channelling Skills deal 6% increased Spell Damage per 100 maximum Life
+{version:3}{tags:caster_critical,caster_damage,resource,life,damage,caster,critical}Non-Channelling Skills deal 7% increased Spell Damage per 100 maximum Life
 ]],[[
 Serpent's Lesson
 Tonal Focus
