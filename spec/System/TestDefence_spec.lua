@@ -227,6 +227,35 @@ describe("TestDefence", function()
 		assert.is_true(flask.flaskData.manaEffectNotRemoved)
 	end)
 
+	it("applies recovery from non-unique life flasks constantly with Reverie", function()
+		local function equipFlask(raw)
+			local item = new("Item"):Item(raw)
+			build.itemsTab:AddItem(item)
+			build.itemsTab.slots["Flask 1"]:SetSelItemId(item.id)
+			build.itemsTab.slots["Flask 1"].active = true
+			return item
+		end
+		local function lifeRecovery(mods)
+			build.configTab.input.customMods = mods
+			build.configTab:BuildModList()
+			build.buildFlag = true
+			runCallback("OnFrame")
+			return build.calcsTab.mainOutput.LifeRecovery
+		end
+		local reverie = "Cannot use Life Flasks\nNon-Unique Life Flasks apply their Effects constantly\nRecovery from Life Flasks cannot be Instant"
+
+		local flask = equipFlask("Rarity: MAGIC\nUltimate Life Flask\nInstant Recovery")
+		local lifePerSecond = flask.flaskData.lifeTotal / flask.flaskData.duration
+		assert.are.equals(0, lifeRecovery(""))
+		assert.are.near(lifePerSecond, lifeRecovery(reverie), 0.1)
+		assert.are.near(lifePerSecond * 0.4, lifeRecovery(reverie .. "\n60% less Life Flask Recovery"), 0.1)
+
+		-- Unique life flasks cannot be used, and do not have their effect applied either
+		equipFlask("Rarity: UNIQUE\nTest Flask\nUltimate Life Flask\nLife Flask Effects are not removed when Unreserved Life is Filled")
+		assert.is_true(lifeRecovery("") > 0)
+		assert.are.equals(0, lifeRecovery(reverie))
+	end)
+
 	it("includes runic ward in comprehensive net recovery", function()
 		build.configTab.input.customMods = "+100 to maximum Runic Ward"
 		build.configTab.input.enemyDamageType = "DamageOverTime"
