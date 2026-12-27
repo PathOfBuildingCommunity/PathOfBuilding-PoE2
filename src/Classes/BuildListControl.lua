@@ -10,7 +10,7 @@ local buildListHelpers = LoadModule("Modules/BuildListHelpers")
 local BANNER_HEIGHT = 120
 local SKILL_ICON_SIZE = 52
 local KEYSTONE_ICON_SIZE = 26
-local CELL_HEIGHT = 52
+local CELL_HEIGHT = 48
 
 ---@class BuildListControl: ListControl
 local BuildListClass = newClass("BuildListControl", "ListControl")
@@ -229,7 +229,15 @@ function BuildListClass:GetRowValue(column, index, build)
 end
 
 local function formatStat(value, fmt)
-	return (formatNumSep(s_format(fmt or "%.0f", value or 0)))
+	value = value or 0
+	if not fmt and value < math.huge then
+		if value >= 1000000 then
+			value, fmt = value / 1000000, "%.1fM"
+		elseif value >= 10000 then
+			value, fmt = value / 1000, "%.1fk"
+		end
+	end
+	return (formatNumSep(s_format(fmt or "%.0f", value)))
 end
 
 local iconSheets = { }
@@ -307,8 +315,12 @@ function BuildListClass:AddBuildTooltip(tooltip, build)
 		end
 		if title and shownCells[1] then
 			addLine("^7"..title)
+			addLine(" ", 4)
 		end
 		for first = 1, #shownCells, columns do
+			if first > 1 then
+				addLine(" ", 2)
+			end
 			addArt(CELL_HEIGHT, function(x, y, width)
 				local cellWidth = (width - 12) / columns
 				for index = first, math.min(first + columns - 1, #shownCells) do
@@ -385,26 +397,26 @@ function BuildListClass:AddBuildTooltip(tooltip, build)
 		{ label = "Deflection", value = stats.DeflectionRating, color = colorCodes.EVASION },
 	})
 	newSection = true
+	addCells(nil, 4, {
+		{ label = "Strength", value = stats.Str, color = colorCodes.STRENGTH },
+		{ label = "Dexterity", value = stats.Dex, color = colorCodes.DEXTERITY },
+		{ label = "Intelligence", value = stats.Int, color = colorCodes.INTELLIGENCE },
+		{ label = "Move Speed", value = ((stats.EffectiveMovementSpeedMod or 1) - 1) * 100, color = colorCodes.NORMAL, fmt = "%+.1f%%" },
+	})
+	newSection = true
 	addCells("Resistances", 4, {
 		{ label = "Fire", value = stats.FireResist, color = colorCodes.FIRE, fmt = "%.0f%%" },
 		{ label = "Cold", value = stats.ColdResist, color = colorCodes.COLD, fmt = "%.0f%%" },
 		{ label = "Lightning", value = stats.LightningResist, color = colorCodes.LIGHTNING, fmt = "%.0f%%" },
 		{ label = "Chaos", value = stats.ChaosResist, color = colorCodes.CHAOS, fmt = "%.0f%%" },
 	})
-	addLine(" ", 4)
+	newSection = true
 	addCells("Max Hit", 5, {
 		{ label = "Physical", value = stats.PhysicalMaximumHitTaken, color = colorCodes.PHYS },
 		{ label = "Fire", value = stats.FireMaximumHitTaken, color = colorCodes.FIRE },
 		{ label = "Cold", value = stats.ColdMaximumHitTaken, color = colorCodes.COLD },
 		{ label = "Lightning", value = stats.LightningMaximumHitTaken, color = colorCodes.LIGHTNING },
 		{ label = "Chaos", value = stats.ChaosMaximumHitTaken, color = colorCodes.CHAOS },
-	})
-	addLine(" ", 4)
-	addCells(nil, 4, {
-		{ label = "Strength", value = stats.Str, color = colorCodes.STRENGTH },
-		{ label = "Dexterity", value = stats.Dex, color = colorCodes.DEXTERITY },
-		{ label = "Intelligence", value = stats.Int, color = colorCodes.INTELLIGENCE },
-		{ label = "Move Speed", value = ((stats.EffectiveMovementSpeedMod or 1) - 1) * 100, color = colorCodes.NORMAL, fmt = "%+.1f%%" },
 	})
 end
 
