@@ -10,6 +10,7 @@ local buildListHelpers = LoadModule("Modules/BuildListHelpers")
 local BANNER_HEIGHT = 120
 local SKILL_ICON_SIZE = 52
 local KEYSTONE_ICON_SIZE = 26
+local CELL_HEIGHT = 38
 
 ---@class BuildListControl: ListControl
 local BuildListClass = newClass("BuildListControl", "ListControl")
@@ -290,12 +291,30 @@ function BuildListClass:AddBuildTooltip(tooltip, build)
 			addLine((color or "^7")..label..": ^7"..formatStat(stats[stat]))
 		end
 	end
-	local function addGroup(label, fmt, ...)
-		local values = { }
-		for _, entry in ipairs({ ... }) do
-			table.insert(values, entry[1]..formatStat(stats[entry[2]], fmt))
+	local function addCells(title, columns, cells)
+		local shownCells = { }
+		for _, cell in ipairs(cells) do
+			if cell.value and cell.value ~= 0 then
+				cell.text = cell.text or formatStat(cell.value, cell.fmt)
+				table.insert(shownCells, cell)
+			end
 		end
-		addLine("^7"..label..": "..table.concat(values, "^7 / "))
+		if title and shownCells[1] then
+			addLine("^7"..title)
+		end
+		for first = 1, #shownCells, columns do
+			addArt(CELL_HEIGHT, function(x, y, width)
+				local cellWidth = (width - 12) / columns
+				for index = first, math.min(first + columns - 1, #shownCells) do
+					local cell = shownCells[index]
+					local cellX = x + 6 + (index - first) * cellWidth
+					DrawString(cellX, y, "LEFT", 14, "VAR", "^xB0B0B0"..cell.label)
+					DrawString(cellX, y + 14, "LEFT", 18, "VAR BOLD", "^7"..cell.text)
+					SetDrawColor(cell.color)
+					DrawImage(nil, cellX, y + 33, cellWidth - 8, 2)
+				end
+			end)
+		end
 	end
 
 	local mainDPS = math.max(stats.CombinedDPS or 0, stats.MinionDPS or 0)
@@ -364,24 +383,40 @@ function BuildListClass:AddBuildTooltip(tooltip, build)
 	end
 
 	newSection = true
-	addStat("Effective Hit Pool", "TotalEHP")
-	addStat("Life", "Life", colorCodes.LIFE)
-	addStat("Energy Shield", "EnergyShield", colorCodes.ES)
-	addStat("Runic Ward", "Ward", colorCodes.WARD)
-	addStat("Mana", "Mana", colorCodes.MANA)
-	addStat("Spirit", "Spirit", colorCodes.SPIRIT)
-	addGroup("Resistances", "%.0f%%", { colorCodes.FIRE, "FireResist" }, { colorCodes.COLD, "ColdResist" }, { colorCodes.LIGHTNING, "LightningResist" }, { colorCodes.CHAOS, "ChaosResist" })
-	addStat("Armour", "Armour", colorCodes.ARMOUR)
-	addStat("Evasion", "Evasion", colorCodes.EVASION)
-	addStat("Deflection Rating", "DeflectionRating", colorCodes.EVASION)
-	addGroup("Max Hit", "%.0f", { colorCodes.PHYS, "PhysicalMaximumHitTaken" }, { colorCodes.FIRE, "FireMaximumHitTaken" }, { colorCodes.COLD, "ColdMaximumHitTaken" }, { colorCodes.LIGHTNING, "LightningMaximumHitTaken" }, { colorCodes.CHAOS, "ChaosMaximumHitTaken" })
-
+	local spirit = stats.SpiritUnreserved or stats.Spirit or 0
+	addCells(nil, 4, {
+		{ label = "Effective HP", value = stats.TotalEHP, color = colorCodes.NORMAL },
+		{ label = "Life", value = stats.Life, color = colorCodes.LIFE },
+		{ label = "Energy Shield", value = stats.EnergyShield, color = colorCodes.ES },
+		{ label = "Runic Ward", value = stats.Ward, color = colorCodes.WARD },
+		{ label = "Mana", value = stats.Mana, color = colorCodes.MANA },
+		{ label = "Spirit", value = stats.Spirit, color = colorCodes.SPIRIT, text = (spirit < 0 and colorCodes.WARNING or "^7")..formatStat(spirit).."^7 / "..formatStat(stats.Spirit) },
+		{ label = "Armour", value = stats.Armour, color = colorCodes.ARMOUR },
+		{ label = "Evasion", value = stats.Evasion, color = colorCodes.EVASION },
+		{ label = "Deflection", value = stats.DeflectionRating, color = colorCodes.EVASION },
+	})
 	newSection = true
-	addGroup("Attributes", "%.0f", { colorCodes.STRENGTH, "Str" }, { colorCodes.DEXTERITY, "Dex" }, { colorCodes.INTELLIGENCE, "Int" })
-	local moveSpeed = ((stats.EffectiveMovementSpeedMod or 1) - 1) * 100
-	if moveSpeed ~= 0 then
-		addLine("^7Movement Speed Modifier: "..formatStat(moveSpeed, "%+.1f%%"))
-	end
+	addCells("Resistances", 4, {
+		{ label = "Fire", value = stats.FireResist, color = colorCodes.FIRE, fmt = "%.0f%%" },
+		{ label = "Cold", value = stats.ColdResist, color = colorCodes.COLD, fmt = "%.0f%%" },
+		{ label = "Lightning", value = stats.LightningResist, color = colorCodes.LIGHTNING, fmt = "%.0f%%" },
+		{ label = "Chaos", value = stats.ChaosResist, color = colorCodes.CHAOS, fmt = "%.0f%%" },
+	})
+	newSection = true
+	addCells("Max Hit", 5, {
+		{ label = "Physical", value = stats.PhysicalMaximumHitTaken, color = colorCodes.PHYS },
+		{ label = "Fire", value = stats.FireMaximumHitTaken, color = colorCodes.FIRE },
+		{ label = "Cold", value = stats.ColdMaximumHitTaken, color = colorCodes.COLD },
+		{ label = "Lightning", value = stats.LightningMaximumHitTaken, color = colorCodes.LIGHTNING },
+		{ label = "Chaos", value = stats.ChaosMaximumHitTaken, color = colorCodes.CHAOS },
+	})
+	newSection = true
+	addCells(nil, 4, {
+		{ label = "Strength", value = stats.Str, color = colorCodes.STRENGTH },
+		{ label = "Dexterity", value = stats.Dex, color = colorCodes.DEXTERITY },
+		{ label = "Intelligence", value = stats.Int, color = colorCodes.INTELLIGENCE },
+		{ label = "Move Speed", value = ((stats.EffectiveMovementSpeedMod or 1) - 1) * 100, color = colorCodes.NORMAL, fmt = "%+.1f%%" },
+	})
 end
 
 function BuildListClass:Draw(viewPort, noTooltip)
