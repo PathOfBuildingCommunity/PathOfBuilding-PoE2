@@ -1205,7 +1205,7 @@ function ConfigTabClass:GetConditionSources(optionMods)
 				local granted = false
 				for _, row in ipairs(env[actor].modDB:Tabulate("FLAG", nil, optionMod.name)) do
 					local source = row.mod.source
-					if row.value and source ~= optionMod.source and source ~= "Base" then
+					if row.value and source and source ~= optionMod.source and source ~= "Base" then
 						granted = true
 						local sourceType, sourceId = source:match("^(%a+):?(%d*)")
 						local node = sourceType == "Tree" and self.build.spec.nodes[tonumber(sourceId)]

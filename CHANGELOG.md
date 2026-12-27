@@ -1,5 +1,157 @@
 # Changelog
 
+## [v0.28.1](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/tree/v0.28.1) (2026/12/24)
+
+[Full Changelog](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/compare/v0.28.0...v0.28.1)
+
+
+## What's Changed
+### Fixed Bugs
+- Fix various 0.28.0 issues [\#3074](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/3074) ([vaisest](https://github.com/vaisest))
+### Other changes
+- Reduce peak RAM usage when calculating path power [\#3071](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/3071) ([vaisest](https://github.com/vaisest))
+
+
+
+## [v0.28.0](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/tree/v0.28.0) (2026/12/24)
+
+[Full Changelog](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/compare/v0.27.0...v0.28.0)
+
+
+## What's Changed
+### New to Path of Building
+- Add support for Cradle of Blood [\#3038](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/3038) ([vaisest](https://github.com/vaisest))
+- Update 1.0.1 passive tree nodes [\#3066](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/3066) ([trompetin17](https://github.com/justjuangui))
+- Fix Bejewelled 2H Sword Jewel and Rune sockets [\#3067](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/3067) ([liurr90](https://github.com/liurr90))
+- Add support for various unique lines [\#3049](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/3049) ([vaisest](https://github.com/vaisest))
+- Add support for Craving Slaughter notable [\#3044](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/3044) ([515k4](https://github.com/515k4))
+- Add Skittering Stone minion [\#3042](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/3042) ([515k4](https://github.com/515k4))
+- Add support for Waistgate's flask slot modifier [\#3041](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/3041) ([AdamZ-8113](https://github.com/AdamZ-8113))
+- Show DPS for Infernal Step [\#3028](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/3028) ([vaisest](https://github.com/vaisest))
+- Add support for Enduring Legacy and Ezomyte Standard [\#3024](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/3024) ([Blitz54](https://github.com/Blitz54))
+- Add support for Radiant Grief and Blackflame [\#3011](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/3011) ([vaisest](https://github.com/vaisest))
+- Add support for Indomitable Will and fix threshold breakdowns [\#2993](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2993) ([vaisest](https://github.com/vaisest))
+- Add more support for Treefingers, Ngamahu's Chosen [\#2988](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2988) ([vaisest](https://github.com/vaisest))
+- Add support for Unbound Avatar [\#2983](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2983) ([JoeMarsh](https://github.com/JoeMarsh))
+- Implement basic breakdown graphs for defences [\#2539](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2539) ([vaisest](https://github.com/vaisest))
+### Fixed Crashes
+- Fix Abyssal Wasting config crash [\#3037](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/3037) ([vaisest](https://github.com/vaisest))
+- Fix crash when importing jewel with unknown socket index [\#3008](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/3008) ([MattiaMM](https://github.com/MattiaMM))
+- Fix item-granted skill import crashes and preserve socketed supports [\#3039](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/3039) ([AdamZ-8113](https://github.com/AdamZ-8113) and [Samusia](https://github.com/Samusia))
+- Fix crashes when managing linked loadouts [\#3026](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/3026) ([AdamZ-8113](https://github.com/AdamZ-8113))
+### User Interface
+- Add Tooltip support for Keywords in Passive Tree [\#2921](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2921) ([cupkax](https://github.com/cupkax))
+- Add minimum Runic Ward trade filter [\#2978](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2978) ([Samusia](https://github.com/Samusia))
+- Fix pasted item's granted skill showing as an explicit [\#3001](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/3001) ([AdamZ-8113](https://github.com/AdamZ-8113))
+- Fix weapon jewel search [\#2987](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2987) ([vaisest](https://github.com/vaisest))
+- Fix resistance breakdown having incorrect numbers [\#2986](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2986) ([vaisest](https://github.com/vaisest))
+### Fixed Calculations
+- Fix Barrage, Detonating Arrow, Sand Disk skills [\#2985](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2985) ([AdamZ-8113](https://github.com/AdamZ-8113))
+- Restore Pure Brutality's physical damage multiplier [\#3040](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/3040) ([AdamZ-8113](https://github.com/AdamZ-8113))
+- Update generic Exposure to 30% [\#3057](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/3057) ([JoeMarsh](https://github.com/JoeMarsh))
+- Fix Full DPS calculations with Hollow Palm Technique [\#3065](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/3065) ([AdamZ-8113](https://github.com/AdamZ-8113))
+- Fix Full DPS calculations losing Charm Slots and Spirit from equipment [\#3064](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/3064) ([AdamZ-8113](https://github.com/AdamZ-8113))
+- Fix default curse values applied by items [\#3046](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/3046) ([AdamZ-8113](https://github.com/AdamZ-8113))
+- Fix Time-lost Jewels with reduced and increased effect [\#3023](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/3023) ([vaisest](https://github.com/vaisest))
+- Fix incorrect Full DPS previews for builds that scale with the number of allocated passives [\#3020](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/3020) ([AdamZ-8113](https://github.com/AdamZ-8113))
+- Fix skill level modifiers not applying to item-granted skills without a gem [\#3048](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/3048) ([HametAk](https://github.com/HametAk))
+- Generalize hit frequency mappings for skills that hit at fixed intervals [\#3010](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/3010) ([AdamZ-8113](https://github.com/AdamZ-8113) and [rntsza](https://github.com/rntsza))
+- Fix Swift Affliction I & II, and Acute Affliction duration penalty being applied twice [\#2999](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2999) ([AdamZ-8113](https://github.com/AdamZ-8113))
+- Fix skills incorrectly missing or having dual wield double hits [\#2995](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2995) ([vaisest](https://github.com/vaisest))
+- Fix Avg Burst ignoring main hand and double hits [\#2989](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2989) ([vaisest](https://github.com/vaisest))
+- Fix Living Lightning I and II action time and Full DPS calculations [\#3050](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/3050) ([AdamZ-8113](https://github.com/AdamZ-8113))
+- Fix modifiers for targets that are not Poisoned [\#3059](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/3059) ([JoeMarsh](https://github.com/JoeMarsh))
+- Fix damage conversion result depending on table iteration order [\#2588](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2588) ([Pyiner](https://github.com/Pyiner))
+### Fixed Behaviours
+- Fix Parry to make attacks non-evadable, fix Pin tooltip [\#3060](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/3060) ([AdamZ-8113](https://github.com/AdamZ-8113))
+- Preserve crossbow skill mana cost when paired ammo skill has no cost [\#2878](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2878) ([JoeMarsh](https://github.com/JoeMarsh))
+- Inherently triggered skills without own cost have no cost [\#3047](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/3047) ([HametAk](https://github.com/HametAk))
+- Fix Shield Darkness Enthroned not working properly [\#3019](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/3019) ([vaisest](https://github.com/vaisest))
+- Fix Concoction skill damage calculations and add missing skill mechanics [\#3036](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/3036) ([AdamZ-8113](https://github.com/AdamZ-8113))
+### Fixed Bugs
+- Fix importing item-triggered skills with socketed supports [\#2979](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2979) ([Samusia](https://github.com/Samusia))
+- Fix recalculation bug on skill gem page when dropdown is closed and no skill gems were selected [\#3005](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/3005) ([anycookie112](https://github.com/anycookie112))
+- Fix trade search error for traps due to missing sockets [\#2996](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2996) ([les0327](https://github.com/les0327))
+- Fix importing passive choices not being saved [\#2984](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2984) ([JoeMarsh](https://github.com/JoeMarsh))
+
+
+## [v0.27.0](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/tree/v0.27.0) (2026/12/20)
+
+[Full Changelog](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/compare/v0.26.0...v0.27.0)
+
+
+## What's Changed
+### New to Path of Building
+- Quest nodes can now be found on the tree instead of the Config tab [\#2970](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2970) ([trompetin17](https://github.com/justjuangui), [vaisest](https://github.com/vaisest))
+* Add and improve skill support by [vaisest](https://github.com/vaisest), [TPlant](https://github.com/PJacek), [Blitz54](https://github.com/Blitz54), [515k4](https://github.com/515k4), [JoeMarsh](https://github.com/JoeMarsh), [Jetttyy777](https://github.com/Jetttyy777), [filipecavalc](https://github.com/filipecavalc), [APXEOLOG](https://github.com/APXEOLOG)
+  * Add support for Imminent Doom trigger in [\#2923](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2923)
+  * Add Necrotic Poison and Toxic Growth mods, and Plague Bearer support in [\#2779](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2779)
+  * Add Surpassing aftershock chance for Slam skills and cap Earthquake's Aftershock at its limit in [\#2535](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2535)
+  * Add support for Searing Flame hit damage and ignite magnitude modifiers in [\#2946](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2946)
+  * Add support for Glacial Cascade Final Burst freeze stat in [\#2952](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2952)
+  * Add support for Trap Limit, Shield Skills, Channelling cost, and totem max resistance wording in [\#2783](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2783)
+  * Apply Trap modifiers to 1.0 Trap skills in [\#2787](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2787)
+  * Add support for Jagged Edge Shards in [\#2809](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2809)
+  * Add support for Kurgal's Leash Support in [\#2888](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2888)
+  * Add support for Parry damage per ev/armour on shield in [\#2863](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2863)
+  * Add support for Inspiring Leader banner elemental resistances in [\#2949](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2949)
+  * And many more!
+- Update unique item templates for PoE2 1.0 [\#2726](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2726) ([AdamZ-8113](https://github.com/AdamZ-8113), [dzikidziki](https://github.com/dzikidziki), [Fakebl0cks](https://github.com/Fakebl0cks), [YayFeminism](https://github.com/YayFeminism), [generalct83](https://github.com/generalct83), [juddisjudd](https://github.com/juddisjudd), [JoeMarsh](https://github.com/JoeMarsh), [kylande01](https://github.com/kylande01))
+- Add support for several 1.0 uniques [\#2876](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2876) ([vaisest](https://github.com/vaisest))
+- Add support for multiple unique mods [\#2968](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2968) ([Blitz54](https://github.com/Blitz54))
+- Add support for Pale Sovereign's Demand [\#2854](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2854) ([vaisest](https://github.com/vaisest))
+* Add minimal support for Corrupting Blood by [TPlant](https://github.com/PJacek)
+- Add 1.0 Bloodmarked mods [\#2873](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2873) ([vaisest](https://github.com/vaisest))
+- Track Blazing Critical separately from recent critical hits [\#2932](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2932) ([JoeMarsh](https://github.com/JoeMarsh))
+- Add mod parsing for "enemies you <verb> have ..." [\#2378](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2378) ([moxaj](https://github.com/moxaj))
+- Add support for up to six charm slots [\#2661](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2661) ([AdamZ-8113](https://github.com/AdamZ-8113))
+- Add support for totem Cost Efficiency and Unaffected by Bleeding wording [\#2781](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2781) ([filipecavalc](https://github.com/filipecavalc))
+- Add option to import .build files [\#2814](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2814) ([vaisest](https://github.com/vaisest))
+- Show selected travel attributes in build planner notes [\#2913](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2913) ([JoeMarsh](https://github.com/JoeMarsh))
+
+### User Interface
+- Jump to node when clicking calcs breakdown tree cell [\#2834](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2834) ([vaisest](https://github.com/vaisest))
+- Fix nodes keeping weapon set colour after undo [\#2943](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2943) ([Blitz54](https://github.com/Blitz54))
+- Search item bases by modifier and sort alphabetically in Craft Item menu [\#2859](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2859) ([AdamZ-8113](https://github.com/AdamZ-8113))
+- Add user experience improvements around build saving, item sorting, catalysts, and damage restrictions [\#2858](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2858) ([AdamZ-8113](https://github.com/AdamZ-8113))
+- Highlight sections on calcs tab if they contain a search result [\#2889](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2889) ([vaisest](https://github.com/vaisest))
+- Fix dropped item sets always going to the end of the shared item set list [\#2899](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2899) ([filipecavalc](https://github.com/filipecavalc))
+- Save PoE login tokens refreshed during a character download [\#2919](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2919) ([filipecavalc](https://github.com/filipecavalc))
+- Show element name on weapon tooltip with one elemental damage type [\#2746](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2746) ([Blitz54](https://github.com/Blitz54))
+- Add item type icons and (equipped) text to items tab [\#2856](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2856) ([vaisest](https://github.com/vaisest))
+- Include node ID in Ctrl+C copy text [\#2855](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2855) ([BaoAL31](https://github.com/BaoAL31))
+
+### Fixed Calculations
+- Update Soul Eater to PoE2 value [\#2851](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2851) ([vaisest](https://github.com/vaisest))
+- Fix Enfeeble not working [\#2853](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2853) ([vaisest](https://github.com/vaisest))
+- Fix stat differences for Shock and Awe, Scrap Collector, and Mud Burrower spectres [\#2838](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2838) ([filipecavalc](https://github.com/filipecavalc))
+- Fix minimum light stun chance being too high [\#2934](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2934) ([OrsusGames](https://github.com/OrsusGames))
+- Fix Flameblast hit rate calculation [\#2861](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2861) ([AdamZ-8113](https://github.com/AdamZ-8113))
+- Fix Loyalty stacking additively [\#2944](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2944) ([vaisest](https://github.com/vaisest))
+- Fix getting Low Life applied with Chaos Inoculation [\#2960](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2960) ([JoeMarsh](https://github.com/JoeMarsh))
+- Fix inactive charms counting as unequipped [\#2958](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2958) ([JoeMarsh](https://github.com/JoeMarsh))
+- Fix leech breakdown for `useAverage` skills [\#2892](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2892) ([majochem](https://github.com/majochem))
+- Fix channel timing for Snipe, Perfect Strike, and Gathering Storm [\#2909](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2909) ([JoeMarsh](https://github.com/JoeMarsh))
+- Fix the base projectile count on skills with a fixed count [\#2911](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2911) ([JoeMarsh](https://github.com/JoeMarsh))
+
+### Fixed Behaviours
+- Fix Fox Idol affecting itself and Flame Breath attack speed [\#2827](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2827) ([Popcorn8493](https://github.com/Popcorn8493))
+- Fix Presence and aura effects applying to the Artillery Squad [\#2891](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2891) ([APXEOLOG](https://github.com/APXEOLOG))
+- Fix banner auras not reaching minions and party members [\#2807](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2807) ([515k4](https://github.com/515k4))
+
+### Accuracy Improvements
+- Fix Perforate, Pestilent Volley, and Ice Nova descriptions [\#2926](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2926) ([Blitz54](https://github.com/Blitz54))
+- Add source league to new uniques [\#2966](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2966) ([Blitz54](https://github.com/Blitz54))
+
+### Fixed Bugs
+- Fix several tree-related bugs by exporting from the game data [\#2833](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2833) ([trompetin17](https://github.com/justjuangui))
+- Fix offhand modifier sorting and previews across item and weapon sets [\#2860](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2860) ([AdamZ-8113](https://github.com/AdamZ-8113))
+- Export anoint recipes for preview passive tree [\#2890](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2890) ([APXEOLOG](https://github.com/APXEOLOG))
+- Fix OAuth callback server failing on requests without code or error_description [\#2901](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2901) ([filipecavalc](https://github.com/filipecavalc))
+- Fix nil in Calcs load and Party import error messages [\#2900](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2900) ([filipecavalc](https://github.com/filipecavalc))
+- Fix incorrect number of augment sockets in certain cases [\#2912](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/pull/2912) ([JoeMarsh](https://github.com/JoeMarsh))
+
+
 ## [v0.26.0](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/tree/v0.26.0) (2026/12/14)
 
 [Full Changelog](https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/compare/v0.25.0...v0.26.0)

@@ -498,13 +498,27 @@ function CalcSectionClass:SetOverlayDisplayStat(colData)
 	self.overlayBreakdownCell = self.calcsTab.displayData == colData
 end
 
+function CalcSectionClass:HasCollapsedSearchMatch(index)
+	for i = index, index == 1 and #self.subSection or index do
+		local subSec = self.subSection[i]
+		if i ~= index and self.calcsTab:SearchMatch(subSec.label) then
+			return true
+		end
+		for _, rowData in ipairs(subSec.data) do
+			if rowData.label and self.calcsTab:SearchMatch(rowData.label) and self.calcsTab:CheckFlag(rowData) then
+				return true
+			end
+		end
+	end
+	return false
+end
 function CalcSectionClass:DrawContent(drawX, startLineY, drawWidth, actor, viewPort, isOverlay, noTooltip)
 	local cursorX, cursorY = GetCursorPos()
 	local lineY = startLineY
 	local primary = true
 	local enabled = isOverlay and (actor and self.calcsTab:CheckFlag(self)) or self.enabled
 
-	for _, subSec in ipairs(self.subSection) do
+	for i, subSec in ipairs(self.subSection) do
 		-- Top border
 		SetDrawColor(self.colour)
 		DrawImage(nil, drawX + 2, lineY, drawWidth - 4, 2)
@@ -516,7 +530,7 @@ function CalcSectionClass:DrawContent(drawX, startLineY, drawWidth, actor, viewP
 		else
 			local lx = isOverlay and drawX + 4 or drawX + 3
 			local textColor = "^7"
-			if not isOverlay and self.calcsTab:SearchMatch(subSec.label) then
+			if not isOverlay and (self.calcsTab:SearchMatch(subSec.label) or subSec.collapsed and self:HasCollapsedSearchMatch(i)) then
 				textColor = colorCodes.HIGHLIGHT
 			end
 			DrawString(lx, lineY + 3, "LEFT", 16, "VAR BOLD", textColor..(subSec.label or "")..":")

@@ -142,6 +142,8 @@ return function(modDB, output, actor)
 			t_insert(out, s_format("%d%% ^8(resistance)", resist))
 			if pen < 0 then
 				t_insert(out, s_format("+ %d%% ^8(penetration)", -pen))
+			elseif pen == math.huge then
+				t_insert(out, "- infinite ^8(penetration)")
 			elseif pen > 0 then
 				t_insert(out, s_format("- %d%% ^8(penetration)", pen))
 			end
@@ -276,7 +278,9 @@ return function(modDB, output, actor)
 	---@param effectiveAmt number resulting effective leech amount
 	---@param singleLabel string label for the `<= 1` fallback case
 	local function appendLeechRollLines(out, header, countLine, rollMin, rollMax, instances, rollFactor, effectiveAmt, singleLabel)
-		t_insert(out, "")
+		if #out > 0 then
+			t_insert(out, "")
+		end
 		t_insert(out, header)
 		if countLine then
 			t_insert(out, countLine)
@@ -287,7 +291,7 @@ return function(modDB, output, actor)
 			if instances > 1 then
 				t_insert(out, s_format("%.2f / (%.2f + 1) = %.1f%% ^8(expected roll)", instances, instances, rollPct))
 			else
-				t_insert(out, s_format("50.0%% ^8(expected roll; <= 1 %s)", singleLabel))
+				t_insert(out, s_format("50.0%% ^8(expected roll; %s)", singleLabel))
 			end
 			t_insert(out, s_format("%d + (%d - %d) x %.1f%% ^8(min + (max - min) x expected roll)", rMin, rMax, rMin, rollPct))
 		end
@@ -303,9 +307,10 @@ return function(modDB, output, actor)
 	---@param passData table|nil per-pass leechable damage & share table from CalcOffence Part 2
 	---@param totalCritMax number|nil total maximum crit hit damage from CalcOffence
 	---@param rollData table|nil intermediate roll values & factors from `calcHandEffectiveLeech`
+	---@param showAverage boolean|nil true when skill is evaluated per single use (not sustained hit rate)
 	---@return table breakdown main breakdown (non-crit or 100% crit)
 	---@return table|nil critBreakdown second table for critical hits when crit differs from non-crit
-	function breakdown.leechBase(handOutput, res, dmgTypeList, hitRate, passData, totalCritMax, rollData)
+	function breakdown.leechBase(handOutput, res, dmgTypeList, hitRate, passData, totalCritMax, rollData, showAverage)
 		local out = { }
 		local critChance = (handOutput.CritChance or 0) / 100
 		local hitAvgTotal = handOutput[res .. "LeechAmountHitAvg"] or 0
@@ -329,7 +334,7 @@ return function(modDB, output, actor)
 			t_insert(out, "")
 		end
 
-		if activeInstances > 0 then
+		if activeInstances > 0 and not showAverage then
 			t_insert(out, activeInstances > 1 and "Overlapping Instances:" or "Active Instances:")
 			t_insert(out, s_format("%.2fs ^8(leech duration)", duration))
 			t_insert(out, s_format("x %.2f ^8(hits per second)", hitRate or 0))
@@ -349,18 +354,27 @@ return function(modDB, output, actor)
 			local critInst = rollData and rollData.critInstances or (critMaxTotal > 0 and (totalInst * critChance) or 0)
 			local nonCritEff = rollData and rollData.nonCritEffective or 0
 			local critEff = rollData and rollData.critEffective or 0
-			appendLeechRollLines(out, "Non-Crit Base Leech:", s_format("%.2f ^8(active instances when no hit crits)", nonCritInst), hitMinTotal, hitMaxTotal, nonCritInst, rollData and rollData.nonCritRollFactor, nonCritEff, "active instance")
-			appendLeechRollLines(out, "Crit Base Leech:", s_format("%.2f x %.1f%% = %.2f ^8(crit instances)", totalInst, critChance * 100, critInst), critMinTotal, critMaxTotal, critInst, rollData and rollData.critRollFactor, critEff, "crit instance")
+			local nonCritCountLine = not showAverage and s_format("%.2f ^8(active instances when no hit crits)", nonCritInst) or nil
+			local critCountLine = not showAverage and s_format("%.2f x %.1f%% = %.2f ^8(crit instances)", totalInst, critChance * 100, critInst) or nil
+			local nonCritSingleLabel = showAverage and "single use" or "<= 1 active instance"
+			local critSingleLabel = showAverage and "single use" or "<= 1 crit instance"
+			appendLeechRollLines(out, "Non-Crit Base Leech:", nonCritCountLine, hitMinTotal, hitMaxTotal, nonCritInst, rollData and rollData.nonCritRollFactor, nonCritEff, nonCritSingleLabel)
+			appendLeechRollLines(out, "Crit Base Leech:", critCountLine, critMinTotal, critMaxTotal, critInst, rollData and rollData.critRollFactor, critEff, critSingleLabel)
 			t_insert(out, "")
 			t_insert(out, "Effective Base Leech:")
 			t_insert(out, s_format("%d x %.1f%% ^8(non-crit portion)", m_floor(nonCritEff + 0.5), (1 - critActiveChance) * 100))
-			t_insert(out, s_format("+ %d x %.1f%% ^8(chance of >= 1 crit in %.2f instances)", m_floor(critEff + 0.5), critActiveChance * 100, m_max(activeInstances, 1)))
+			if showAverage then
+				t_insert(out, s_format("+ %d x %.1f%% ^8(crit chance)", m_floor(critEff + 0.5), critActiveChance * 100))
+			else
+				t_insert(out, s_format("+ %d x %.1f%% ^8(chance of >= 1 crit in %.2f instances)", m_floor(critEff + 0.5), critActiveChance * 100, m_max(activeInstances, 1)))
+			end
 			t_insert(out, s_format("= %d", m_floor(baseEff + 0.5)))
 		else
 			local isCritBranch = critChance >= 1 or (hitMaxTotal <= 0 and critMaxTotal > 0)
 			local singleInst = rollData and (isCritBranch and rollData.critInstances or rollData.nonCritRollInstances) or activeInstances
 			local singleFactor = rollData and (isCritBranch and rollData.critRollFactor or rollData.nonCritRollFactor) or 0.5
-			appendLeechRollLines(out, "Effective Base Leech:", nil, handOutput[res .. "LeechBaseMin"] or 0, handOutput[res .. "LeechBaseMax"] or 0, singleInst, singleFactor, baseEff, "active instance")
+			local singleLabel = showAverage and "single use" or "<= 1 active instance"
+			appendLeechRollLines(out, "Effective Base Leech:", nil, handOutput[res .. "LeechBaseMin"] or 0, handOutput[res .. "LeechBaseMax"] or 0, singleInst, singleFactor, baseEff, singleLabel)
 		end
 
 		local critOut = nil
@@ -468,10 +482,22 @@ return function(modDB, output, actor)
 			if #out > 0 then
 				t_insert(out, "")
 			end
-			t_insert(out, "Instant Leech Amount (average instance):")
-			t_insert(out, "^8(uses average instance, not strongest active instance)")
+			local showAverage = actor.mainSkill.skillData.showAverage
+			local isDualWieldDoubleHitInstant = showAverage and leechData.isDualWield and leechData.doubleHits
+			if isDualWieldDoubleHitInstant then
+				t_insert(out, "Instant Leech Amount (both weapons hit):")
+				t_insert(out, s_format("%d ^8(Main Hand average)", m_floor((leechData.mhAvg or 0) + 0.5)))
+				t_insert(out, s_format("+ %d ^8(Off Hand average)", m_floor((leechData.ohAvg or 0) + 0.5)))
+				t_insert(out, s_format("= %d", m_floor(leechData.avgBasePerHit + 0.5)))
+				t_insert(out, "")
+			else
+				t_insert(out, "Instant Leech Amount (average instance):")
+				if not showAverage then
+					t_insert(out, "^8(uses average instance, not strongest active instance)")
+				end
+			end
 			local hitInstantLines = breakdown.multiChain(out, {
-				base = { "%d ^8(average base leech)", m_floor(leechData.avgBasePerHit + 0.5) },
+				base = { "%d ^8(%s)", m_floor(leechData.avgBasePerHit + 0.5), isDualWieldDoubleHitInstant and "combined average base leech" or "average base leech" },
 				{ "%.2f ^8(leech amount modifier)", leechData.amountMod },
 				{ "%.4f ^8(level %d enemy leech resistance: %.2f%%)", enemyLeechResMod, enemyLevel or 1, enemyLeechResistance },
 				noTotal = true,
@@ -496,7 +522,7 @@ return function(modDB, output, actor)
 		return out
 	end
 
-	--- Creates breakdown for Stage 3: leech recovery rate per second (or per hit when showAverage).
+	--- Creates breakdown for Stage 3: leech recovery rate per second.
 	---@param res "Life" | "Mana" | "EnergyShield"
 	---@param hitRate number effective hits per second
 	---@param leechData table breakdown data table from CalcOffence Part 4
@@ -513,61 +539,41 @@ return function(modDB, output, actor)
 		local overTimeAmount = leechData.hitOverTimeAmount or 0
 		local activeInstances = leechData.overTimeInstances or 0
 		local hitInstantPerHit = leechData.hitInstantPerHit or 0
+		local showAverage = actor.mainSkill.skillData.showAverage
 
-		if actor.mainSkill.skillData.showAverage then
-			local perHit = output[res .. "LeechAmountPerHit"] or 0
-			local overTimePerHit = m_max(perHit - instantAmt, 0)
-			if instantAmt > 0 then
-				t_insert(out, "Instant Leech:")
-				t_insert(out, s_format("%.1f ^8(%d%% instant)", instantAmt, m_floor(instantProp * 100 + 0.5)))
-			end
-			if overTimePerHit > 0 then
-				if instantAmt > 0 then
-					t_insert(out, "")
-				end
-				breakdown.multiChain(out, {
-					label = "Over-Time Leech:",
-					base = { "%.1f ^8(over-time leech per hit)", overTimePerHit / (recoveryRateMod > 0 and recoveryRateMod or 1) },
-					{ "%.2f ^8(recovery rate modifier)", recoveryRateMod },
-					total = s_format("= %.1f", overTimePerHit),
-				})
-			end
-			if instantAmt > 0 and overTimePerHit > 0 then
-				t_insert(out, "")
-				t_insert(out, "Total Leech per Hit:")
-				t_insert(out, s_format("%.1f ^8(instant)", instantAmt))
-				t_insert(out, s_format("+ %.1f ^8(over-time)", overTimePerHit))
-				t_insert(out, s_format("= %.1f ^8per hit", perHit))
-			end
-		else
+		if instantRate > 0 then
+			breakdown.multiChain(out, {
+				label = "Instant Leech Rate:",
+				base = { "%.1f ^8(instant leech per instance; %d%% instant)", hitInstantPerHit, m_floor(instantProp * 100 + 0.5) },
+				{ "%.2f ^8(hits per second)", hitRate },
+				total = s_format("= %.1f ^8per second", instantRate),
+			})
+		end
+		if overTimeRate > 0 then
 			if instantRate > 0 then
-				breakdown.multiChain(out, {
-					label = "Instant Leech Rate:",
-					base = { "%.1f ^8(instant leech per instance; %d%% instant)", hitInstantPerHit, m_floor(instantProp * 100 + 0.5) },
-					{ "%.2f ^8(hits per second)", hitRate },
-					total = s_format("= %.1f ^8per second", instantRate),
-				})
-			end
-			if overTimeRate > 0 then
-				if instantRate > 0 then
-					t_insert(out, "")
-				end
-				t_insert(out, "Over-Time Leech Rate:")
-				t_insert(out, s_format("%.1f ^8(active instance over-time amount)", overTimeAmount))
-				t_insert(out, s_format("/ %.2fs ^8(leech duration)", duration))
-				breakdown.multiChain(out, {
-					{ "%.2f ^8(recovery rate modifier)", recoveryRateMod },
-					{ "%.2f ^8(uptime with %.2f active instances)", m_min(activeInstances, 1), activeInstances },
-					total = s_format("= %.1f ^8per second", overTimeRate),
-				})
-			end
-			if instantRate > 0 and overTimeRate > 0 then
 				t_insert(out, "")
-				t_insert(out, "Total Leech Rate:")
-				t_insert(out, s_format("%.1f ^8(instant)", instantRate))
-				t_insert(out, s_format("+ %.1f ^8(over-time)", overTimeRate))
-				t_insert(out, s_format("= %.1f ^8per second", totalRate))
 			end
+			t_insert(out, "Over-Time Leech Rate:")
+			t_insert(out, s_format("%.1f ^8(%s)", overTimeAmount, showAverage and "over-time leech amount" or "active instance over-time amount"))
+			t_insert(out, s_format("/ %.2fs ^8(leech duration)", duration))
+			breakdown.multiChain(out, {
+				{ "%.2f ^8(recovery rate modifier)", recoveryRateMod },
+				{ "%.2f ^8(%s)", m_min(activeInstances, 1), showAverage and "chance to apply leech on use" or s_format("uptime with %.2f active instances", activeInstances) },
+				total = s_format("= %.1f ^8per second", overTimeRate),
+			})
+		end
+		if showAverage and instantAmt > 0 then
+			if #out > 0 then
+				t_insert(out, "")
+			end
+			t_insert(out, s_format("^8(%.1f instant leech per use is not included in per-second rate)", instantAmt))
+		end
+		if instantRate > 0 and overTimeRate > 0 then
+			t_insert(out, "")
+			t_insert(out, "Total Leech Rate:")
+			t_insert(out, s_format("%.1f ^8(instant)", instantRate))
+			t_insert(out, s_format("+ %.1f ^8(over-time)", overTimeRate))
+			t_insert(out, s_format("= %.1f ^8per second", totalRate))
 		end
 		return out
 	end
@@ -581,22 +587,49 @@ return function(modDB, output, actor)
 		local out = { }
 		if actor.mainSkill.skillData.showAverage then
 			local leechPerHit = output[res .. "LeechAmountPerHit"] or 0
+			local instantAmt = m_min(output[res .. "LeechAmountInstant"] or 0, leechPerHit)
+			local overTimePerHit = m_max(leechPerHit - instantAmt, 0)
+			local recoveryRateMod = output[res .. "RecoveryRateMod"] or 1
 			local onHit = output[res .. "OnHit"] or 0
-			if onHit <= 0 then
-				return leechBreakdown
+			local partCount = (instantAmt > 0 and 1 or 0) + (overTimePerHit > 0 and 1 or 0) + (onHit > 0 and 1 or 0)
+
+			if instantAmt > 0 then
+				t_insert(out, "Instant Leech:")
+				t_insert(out, s_format("= %.1f", instantAmt))
 			end
-			if leechPerHit > 0 then
-				t_insert(out, "Leech per Hit:")
-				t_insert(out, s_format("= %.1f", leechPerHit))
-				t_insert(out, "")
+			if overTimePerHit > 0 then
+				if #out > 0 then
+					t_insert(out, "")
+				end
+				breakdown.multiChain(out, {
+					label = "Over-Time Leech:",
+					base = { "%.1f ^8(over-time leech amount)", overTimePerHit / (recoveryRateMod > 0 and recoveryRateMod or 1) },
+					{ "%.2f ^8(recovery rate modifier)", recoveryRateMod },
+					total = s_format("= %.1f%s", overTimePerHit, partCount == 1 and " ^8per hit" or ""),
+				})
 			end
-			t_insert(out, "Gain on Hit:")
-			t_insert(out, s_format("= %.1f", onHit))
-			if leechPerHit > 0 then
+			if onHit > 0 then
+				if #out > 0 then
+					t_insert(out, "")
+				end
+				t_insert(out, "Gain on Hit:")
+				t_insert(out, s_format("= %.1f", onHit))
+			end
+			if partCount > 1 then
 				t_insert(out, "")
 				t_insert(out, "Total Recovery per Hit:")
-				t_insert(out, s_format("%.1f ^8(leech)", leechPerHit))
-				t_insert(out, s_format("+ %.1f ^8(gain on hit)", onHit))
+				local first = true
+				if instantAmt > 0 then
+					t_insert(out, s_format("%.1f ^8(instant leech)", instantAmt))
+					first = false
+				end
+				if overTimePerHit > 0 then
+					t_insert(out, s_format("%s%.1f ^8(over-time leech)", first and "" or "+ ", overTimePerHit))
+					first = false
+				end
+				if onHit > 0 then
+					t_insert(out, s_format("%s%.1f ^8(gain on hit)", first and "" or "+ ", onHit))
+				end
 				t_insert(out, s_format("= %.1f ^8per hit", leechPerHit + onHit))
 			end
 		else
