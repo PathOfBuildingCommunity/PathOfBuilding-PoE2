@@ -3,6 +3,15 @@
 
 return {
 	ddsCoords={
+		["attributes_996_348_BC7.dds.zst"]={
+			Attributes={
+				[1]=640,
+				[2]=60,
+				[3]=298,
+				[4]=220,
+				[5]=1
+			}
+		},
 		["monster-categories_44_44_BC7.dds.zst"]={
 			Beast={
 				[1]=0,

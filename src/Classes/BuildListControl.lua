@@ -7,8 +7,8 @@ local ipairs = ipairs
 local s_format = string.format
 local buildListHelpers = LoadModule("Modules/BuildListHelpers")
 
-local BANNER_HEIGHT = 120
-local SKILL_ICON_SIZE = 52
+local BANNER_HEIGHT = 132
+local SKILL_ICON_SIZE = 88
 local KEYSTONE_ICON_SIZE = 26
 local CELL_HEIGHT = 48
 
@@ -228,28 +228,43 @@ function BuildListClass:GetRowValue(column, index, build)
 	end
 end
 
-local function formatStat(value, fmt)
+local function formatStat(value, fmt, truncateFrom)
 	value = value or 0
 	if not fmt and value < math.huge then
 		if value >= 1000000 then
 			value, fmt = value / 1000000, "%.1fM"
-		elseif value >= 10000 then
+		elseif value >= (truncateFrom or 10000) then
 			value, fmt = value / 1000, "%.1fk"
 		end
 	end
 	return (formatNumSep(s_format(fmt or "%.0f", value)))
 end
 
-local iconSheets = { }
-local function getSkillIcon(name)
-	for file, coords in pairs(data.skillAssets.ddsCoords) do
+local sheets = { }
+local function getAsset(assets, folder, name)
+	for file, coords in pairs(assets.ddsCoords) do
 		if name and coords[name] then
-			if not iconSheets[file] then
-				iconSheets[file] = NewImageHandle()
-				iconSheets[file]:Load("Data/Skills/"..file, "CLAMP")
+			if not sheets[file] then
+				sheets[file] = NewImageHandle()
+				sheets[file]:Load(folder..file, "CLAMP")
 			end
-			return applyDDSCoords({ handle = iconSheets[file] }, coords[name], iconSheets[file]:ImageSize())
+			return applyDDSCoords({ handle = sheets[file] }, coords[name], sheets[file]:ImageSize())
 		end
+	end
+end
+
+local function drawImageCircle(image, x, y, width, height, centerX, centerY, radius)
+	local function getPoint(index, distance)
+		local angle = index * math.pi / 12
+		local pointX, pointY = centerX + distance * math.sin(angle), centerY - distance * math.cos(angle)
+		return x + pointX, y + pointY, image[1] + (image[3] - image[1]) * pointX / width, image[2] + (image[4] - image[2]) * pointY / height
+	end
+	local x1, y1, s1, t1 = getPoint(0, 0)
+	for index = 0, 22, 2 do
+		local x2, y2, s2, t2 = getPoint(index, radius)
+		local x3, y3, s3, t3 = getPoint(index + 1, radius)
+		local x4, y4, s4, t4 = getPoint(index + 2, radius)
+		DrawImageQuad(image.handle, x1, y1, x2, y2, x3, y3, x4, y4, s1, t1, s2, t2, s3, t3, s4, t4, image[5])
 	end
 end
 
@@ -258,12 +273,13 @@ function BuildListClass:AddBuildTooltip(tooltip, build)
 	self.tooltipArt = { }
 	if build.folderName then return end
 
-	tooltip.minWidth = 400
+	tooltip.minWidth = 440
 	tooltip.maxWidth = 320
 	tooltip.color = build.className and colorCodes[build.className:upper()] or tooltip.color
 
 	local red, green, blue = unpack(type(tooltip.color) == "string" and hexToRGB(tooltip.color) or tooltip.color)
 	tooltip.color = { red * 0.4, green * 0.4, blue * 0.4 }
+	local font = main.showFlavourText and "FONTIN" or "VAR"
 	local newSection = false
 	local addArt
 	local function addLine(text, size)
@@ -274,7 +290,7 @@ function BuildListClass:AddBuildTooltip(tooltip, build)
 				DrawImage(nil, x + 6, y + 4, width - 12, 1.25)
 			end)
 		end
-		tooltip:AddLine(size or 14, text)
+		tooltip:AddLine(size or 14, text, font)
 	end
 	function addArt(height, draw)
 		addLine(" ", height)
@@ -300,22 +316,13 @@ function BuildListClass:AddBuildTooltip(tooltip, build)
 		return
 	end
 
-	local function addStat(label, stat)
-		if stats[stat] and stats[stat] ~= 0 then
-			addLine("^7"..label..": ^7"..formatStat(stats[stat]))
-		end
-	end
-	local function addCells(title, columns, cells)
+	local function addCells(columns, cells, showZeros)
 		local shownCells = { }
 		for _, cell in ipairs(cells) do
-			if cell.value and cell.value ~= 0 then
-				cell.text = cell.text or formatStat(cell.value, cell.fmt)
+			if cell.value and (showZeros or cell.value ~= 0) then
+				cell.text = formatStat(cell.value, cell.fmt)
 				table.insert(shownCells, cell)
 			end
-		end
-		if title and shownCells[1] then
-			addLine("^7"..title)
-			addLine(" ", 4)
 		end
 		for first = 1, #shownCells, columns do
 			if first > 1 then
@@ -325,19 +332,17 @@ function BuildListClass:AddBuildTooltip(tooltip, build)
 				local cellWidth = (width - 12) / columns
 				for index = first, math.min(first + columns - 1, #shownCells) do
 					local cell = shownCells[index]
-					local cellX = x + 6 + (index - first) * cellWidth
-					local barWidth = cellWidth - 8
-					DrawString(cellX + barWidth / 2, y, "CENTER_X", 14, "VAR", "^xB0B0B0"..cell.label)
-					DrawString(cellX + barWidth / 2, y + 17, "CENTER_X", 18, "VAR BOLD", "^7"..cell.text)
+					local centerX = x + 6 + (index - first + 0.5) * cellWidth
+					DrawString(centerX, y, "CENTER_X", 14, font, "^xB0B0B0"..cell.label)
+					DrawString(centerX, y + 17, "CENTER_X", 18, "VAR BOLD", "^7"..cell.text)
 					SetDrawColor(cell.color)
-					DrawImage(nil, cellX, y + 40, barWidth, 2.5)
+					DrawImage(nil, centerX - 18, y + 40, 36, 3)
 				end
 			end)
 		end
 	end
 
-	local mainDPS = math.max(stats.CombinedDPS or 0, stats.MinionDPS or 0)
-	local primaryDPS, primaryName = mainDPS, nil
+	local primaryDPS, primaryName = math.max(stats.CombinedDPS or 0, stats.MinionDPS or 0), nil
 	for _, skill in ipairs(stats.fullDPSSkills) do
 		if skill.dps >= primaryDPS and not skill.name:match(" DPS$") then
 			primaryDPS, primaryName = skill.dps, skill.name
@@ -345,24 +350,43 @@ function BuildListClass:AddBuildTooltip(tooltip, build)
 	end
 	local mainSkill = primaryName or stats.activeSkills[math.min(stats.mainActiveSkill or 1, #stats.activeSkills)]
 	local skillName = mainSkill and mainSkill:gsub("^[%d%.]+x ", "") or ""
-	if mainSkill or primaryDPS > 0 then
+	local damageText
+	if primaryDPS > 0 then
+		damageText = formatStat(primaryDPS).." DPS"
+	elseif (stats.CombinedAvg or 0) > 0 then
+		damageText = formatStat(stats.CombinedAvg).." Damage"
+	end
+	if mainSkill or damageText then
 		local icons = stats.skillIcons[skillName] or { }
-		local icon = getSkillIcon(icons.gem) or getSkillIcon(icons.skill)
-		addArt(SKILL_ICON_SIZE, function(x, y)
+		local icon = getAsset(data.skillAssets, "Data/Skills/", icons.gem) or getAsset(data.skillAssets, "Data/Skills/", icons.skill)
+		local attributesArt = getAsset(data.assets, "Assets/", "Attributes")
+		local attributes = {
+			{ value = stats.Str, x = 30.2, y = 67.2 },
+			{ value = stats.Int, x = 58.7, y = 19 },
+			{ value = stats.Dex, x = 89, y = 67.2 },
+		}
+		addArt(SKILL_ICON_SIZE, function(x, y, width)
+			if attributesArt then
+				local artX = x + width - 120
+				SetDrawColor(1, 1, 1)
+				for _, attribute in ipairs(attributes) do
+					drawImageCircle(attributesArt, artX, y, 119, 88, attribute.x, attribute.y, 18)
+				end
+				for _, attribute in ipairs(attributes) do
+					DrawString(artX + attribute.x, y + attribute.y - 7, "CENTER_X", 14, font, "^7"..formatStat(attribute.value, nil, 1000))
+				end
+			end
 			local textX = x + 6
 			if icon then
 				SetDrawColor(1, 1, 1)
 				DrawImage(icon.handle, textX, y, SKILL_ICON_SIZE, SKILL_ICON_SIZE, unpack(icon))
 				textX = textX + SKILL_ICON_SIZE + 8
 			end
-			DrawString(textX, y + (primaryDPS > 0 and 4 or 18), "LEFT", 16, "VAR", colorCodes.GEM..(mainSkill or ""))
-			if primaryDPS > 0 then
-				DrawString(textX, y + 21, "LEFT", 26, "VAR BOLD", "^7"..formatStat(primaryDPS).." DPS")
+			DrawString(textX, y + (damageText and 18 or 36), "LEFT", 16, font, colorCodes.GEM..(mainSkill or ""))
+			if damageText then
+				DrawString(textX, y + 36, "LEFT", 32, "VAR BOLD", "^7"..damageText)
 			end
 		end)
-	end
-	if primaryDPS == mainDPS then
-		addStat("Combined Total Damage", "CombinedAvg")
 	end
 
 	if stats.keystones[1] then
@@ -378,46 +402,33 @@ function BuildListClass:AddBuildTooltip(tooltip, build)
 					SetDrawColor(1, 1, 1)
 					DrawImage(icon.handle, iconX, y + 2, KEYSTONE_ICON_SIZE, KEYSTONE_ICON_SIZE, unpack(icon))
 				end
-				DrawString(iconX + KEYSTONE_ICON_SIZE + 6, y + 8, "LEFT", 14, "VAR", "^xF8E6CA"..node.dn)
+				DrawString(iconX + KEYSTONE_ICON_SIZE + 6, y + 8, "LEFT", 14, font, "^xF8E6CA"..node.dn)
 			end
 		end)
 	end
 
 	newSection = true
-	local spirit = stats.SpiritUnreserved or stats.Spirit or 0
-	addCells(nil, 4, {
+	addCells(4, {
 		{ label = "Effective HP", value = stats.TotalEHP, color = colorCodes.NORMAL },
 		{ label = "Life", value = stats.Life, color = colorCodes.LIFE },
 		{ label = "Energy Shield", value = stats.EnergyShield, color = colorCodes.ES },
-		{ label = "Runic Ward", value = stats.Ward, color = colorCodes.WARD },
 		{ label = "Mana", value = stats.Mana, color = colorCodes.MANA },
-		{ label = "Spirit", value = stats.Spirit, color = colorCodes.SPIRIT, text = (spirit < 0 and colorCodes.WARNING or "^7")..formatStat(spirit).."^7 / "..formatStat(stats.Spirit) },
+		{ label = "Runic Ward", value = stats.Ward, color = colorCodes.WARD },
+		{ label = "Spirit", value = stats.Spirit, color = colorCodes.SPIRIT },
 		{ label = "Armour", value = stats.Armour, color = colorCodes.ARMOUR },
 		{ label = "Evasion", value = stats.Evasion, color = colorCodes.EVASION },
 		{ label = "Deflection", value = stats.DeflectionRating, color = colorCodes.EVASION },
-	})
-	newSection = true
-	addCells(nil, 4, {
-		{ label = "Strength", value = stats.Str, color = colorCodes.STRENGTH },
-		{ label = "Dexterity", value = stats.Dex, color = colorCodes.DEXTERITY },
-		{ label = "Intelligence", value = stats.Int, color = colorCodes.INTELLIGENCE },
 		{ label = "Move Speed", value = ((stats.EffectiveMovementSpeedMod or 1) - 1) * 100, color = colorCodes.NORMAL, fmt = "%+.1f%%" },
 	})
 	newSection = true
-	addCells("Resistances", 4, {
-		{ label = "Fire", value = stats.FireResist, color = colorCodes.FIRE, fmt = "%.0f%%" },
-		{ label = "Cold", value = stats.ColdResist, color = colorCodes.COLD, fmt = "%.0f%%" },
-		{ label = "Lightning", value = stats.LightningResist, color = colorCodes.LIGHTNING, fmt = "%.0f%%" },
-		{ label = "Chaos", value = stats.ChaosResist, color = colorCodes.CHAOS, fmt = "%.0f%%" },
-	})
-	newSection = true
-	addCells("Max Hit", 5, {
-		{ label = "Physical", value = stats.PhysicalMaximumHitTaken, color = colorCodes.PHYS },
-		{ label = "Fire", value = stats.FireMaximumHitTaken, color = colorCodes.FIRE },
-		{ label = "Cold", value = stats.ColdMaximumHitTaken, color = colorCodes.COLD },
-		{ label = "Lightning", value = stats.LightningMaximumHitTaken, color = colorCodes.LIGHTNING },
-		{ label = "Chaos", value = stats.ChaosMaximumHitTaken, color = colorCodes.CHAOS },
-	})
+	addCells(5, {
+		{ label = "Max Phys", value = stats.PhysicalMaximumHitTaken, color = colorCodes.PHYS },
+		{ label = "Max Fire", value = stats.FireMaximumHitTaken, color = colorCodes.FIRE },
+		{ label = "Max Cold", value = stats.ColdMaximumHitTaken, color = colorCodes.COLD },
+		{ label = "Max Light.", value = stats.LightningMaximumHitTaken, color = colorCodes.LIGHTNING },
+		{ label = "Max Chaos", value = stats.ChaosMaximumHitTaken, color = colorCodes.CHAOS },
+	}, true)
+	addLine(" ", 2)
 end
 
 function BuildListClass:Draw(viewPort, noTooltip)

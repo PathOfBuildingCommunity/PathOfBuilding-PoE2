@@ -97,11 +97,18 @@ for category in dat("MonsterCategories"):Rows() do
 	end
 end
 
-assetSheets.extractSheetFiles({ monsterCategorySheet }, false, nil, main.assetCacheExtract)
+local attributeSheet = assetSheets.newSheet("attributes", defaultMaxWidth, 100)
+local attributeBackground = uiImages["art/2dart/uiimages/ingame/characterpanelbackdrop"]
+assetSheets.addToSheet(attributeSheet, attributeBackground.path, "attributes", { alias = "Attributes", x = 640, y = 60, w = 298, h = 220 })
+
+local uiSheets = { monsterCategorySheet, attributeSheet }
+assetSheets.extractSheetFiles(uiSheets, false, nil, main.assetCacheExtract)
 MakeDir(GetWorkDir() .. "/../Assets/")
-assetSheets.calculateDDSPack(monsterCategorySheet, main.ggpk.oozPath, GetWorkDir() .. "/../Assets/", false)
-for file, fileInfo in pairs(monsterCategorySheet.ddsCoords) do
-	assets.ddsCoords[file] = fileInfo
+for _, sheet in ipairs(uiSheets) do
+	assetSheets.calculateDDSPack(sheet, main.ggpk.oozPath, GetWorkDir() .. "/../Assets/", false)
+	for file, fileInfo in pairs(sheet.ddsCoords) do
+		assets.ddsCoords[file] = fileInfo
+	end
 end
 
 out = io.open("../Data/Assets.lua", "w")
