@@ -4,7 +4,7 @@
 -- Strength support gems
 -- Skill data (c) Grinding Gear Games
 --
-			return function(skills, mod, flag, skill)
+return function(skills, mod, flag, skill)
 ---@cast mod SkillModFunction
 skills["SupportAftershockChancePlayer"] = {
 	name = "Aftershock I",
@@ -636,35 +636,35 @@ skills["SupportBarbsPlayer"] = {
 		},
 	}
 }
-			skills["TriggeredBarbsPlayer"] = {
-				name = "Barbs I",
-				hidden = true,
-				description = "Deal your thorns damage.",
-				skillTypes = { [SkillType.Damage] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.AttackInPlace] = true },
-				cannotBeSupported = true,
-				qualityStats = {},
-				levels = {
-					[1] = { levelRequirement = 0 },
-				},
-				statSets = {
-					[1] = {
-						label = "Barbs I",
-						incrementalEffectiveness = 0,
-						statDescriptionScope = "skill_stat_descriptions",
-						baseFlags = {
-							thorns = true,
-							triggeredOnHitBySupportedSkill = true,
-						},
-						baseMods = {
-						},
-						constantStats = {},
-						stats = {},
-						levels = {
-							[1] = {},
-						},
-					},
-				},
-			}
+skills["TriggeredBarbsPlayer"] = {
+	name = "Barbs I",
+	hidden = true,
+	description = "Deal your thorns damage.",
+	skillTypes = { [SkillType.Damage] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.AttackInPlace] = true },
+	cannotBeSupported = true,
+	qualityStats = {},
+	levels = {
+		[1] = { levelRequirement = 0 },
+	},
+	statSets = {
+		[1] = {
+			label = "Barbs I",
+			incrementalEffectiveness = 0,
+			statDescriptionScope = "skill_stat_descriptions",
+			baseFlags = {
+				thorns = true,
+				triggeredOnHitBySupportedSkill = true,
+			},
+			baseMods = {
+			},
+			constantStats = {},
+			stats = {},
+			levels = {
+				[1] = {},
+			},
+		},
+	},
+}
 
 skills["SupportBarbsPlayerTwo"] = {
 	name = "Barbs II",
@@ -702,35 +702,35 @@ skills["SupportBarbsPlayerTwo"] = {
 		},
 	}
 }
-			skills["TriggeredBarbsPlayerTwo"] = {
-				name = "Barbs II",
-				hidden = true,
-				description = "Deal your thorns damage.",
-				skillTypes = { [SkillType.Damage] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.AttackInPlace] = true },
-				cannotBeSupported = true,
-				qualityStats = {},
-				levels = {
-					[1] = { levelRequirement = 0 },
-				},
-				statSets = {
-					[1] = {
-						label = "Barbs II",
-						incrementalEffectiveness = 0,
-						statDescriptionScope = "skill_stat_descriptions",
-						baseFlags = {
-							thorns = true,
-							triggeredOnHitBySupportedSkill = true,
-						},
-						baseMods = {
-						},
-						constantStats = {},
-						stats = {},
-						levels = {
-							[1] = {},
-						},
-					},
-				},
-			}
+skills["TriggeredBarbsPlayerTwo"] = {
+	name = "Barbs II",
+	hidden = true,
+	description = "Deal your thorns damage.",
+	skillTypes = { [SkillType.Damage] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.AttackInPlace] = true },
+	cannotBeSupported = true,
+	qualityStats = {},
+	levels = {
+		[1] = { levelRequirement = 0 },
+	},
+	statSets = {
+		[1] = {
+			label = "Barbs II",
+			incrementalEffectiveness = 0,
+			statDescriptionScope = "skill_stat_descriptions",
+			baseFlags = {
+				thorns = true,
+				triggeredOnHitBySupportedSkill = true,
+			},
+			baseMods = {
+			},
+			constantStats = {},
+			stats = {},
+			levels = {
+				[1] = {},
+			},
+		},
+	},
+}
 
 skills["SupportBarbsPlayerThree"] = {
 	name = "Barbs III",
@@ -768,36 +768,36 @@ skills["SupportBarbsPlayerThree"] = {
 		},
 	}
 }
-			skills["TriggeredBarbsPlayerThree"] = {
-				name = "Barbs III",
-				hidden = true,
-				description = "Deal twice your thorns damage.",
-				skillTypes = { [SkillType.Damage] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.AttackInPlace] = true },
-				cannotBeSupported = true,
-				qualityStats = {},
-				levels = {
-					[1] = { levelRequirement = 0 },
-				},
-				statSets = {
-					[1] = {
-						label = "Barbs III",
-						incrementalEffectiveness = 0,
-						statDescriptionScope = "skill_stat_descriptions",
-						baseFlags = {
-							thorns = true,
-							triggeredOnHitBySupportedSkill = true,
-						},
-						baseMods = {
-							mod("DoubleDamageChance", "BASE", 100, 0, 0),
-						},
-						constantStats = {},
-						stats = {},
-						levels = {
-							[1] = {},
-						},
-					},
-				},
-			}
+skills["TriggeredBarbsPlayerThree"] = {
+	name = "Barbs III",
+	hidden = true,
+	description = "Deal twice your thorns damage.",
+	skillTypes = { [SkillType.Damage] = true, [SkillType.SkillGrantedBySupport] = true, [SkillType.AttackInPlace] = true },
+	cannotBeSupported = true,
+	qualityStats = {},
+	levels = {
+		[1] = { levelRequirement = 0 },
+	},
+	statSets = {
+		[1] = {
+			label = "Barbs III",
+			incrementalEffectiveness = 0,
+			statDescriptionScope = "skill_stat_descriptions",
+			baseFlags = {
+				thorns = true,
+				triggeredOnHitBySupportedSkill = true,
+			},
+			baseMods = {
+				mod("DoubleDamageChance", "BASE", 100, 0, 0),
+			},
+			constantStats = {},
+			stats = {},
+			levels = {
+				[1] = {},
+			},
+		},
+	},
+}
 
 skills["SupportBattershoutPlayer"] = {
 	name = "Battershout",
@@ -1473,11 +1473,6 @@ skills["SupportBrutalityPlayer"] = {
 			label = "Brutality I",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
-			statMap = {
-				["support_brutality_physical_damage_+%_final"] = {
-					mod("PhysicalDamage", "MORE", nil),
-				},
-			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -1509,11 +1504,6 @@ skills["SupportBrutalityPlayerTwo"] = {
 			label = "Brutality II",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
-			statMap = {
-				["support_brutality_physical_damage_+%_final"] = {
-					mod("PhysicalDamage", "MORE", nil),
-				},
-			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -2039,14 +2029,18 @@ skills["TriggeredCorruptingCryPlayer"] = {
 			damageIncrementalEffectiveness = 0.012600000016391,
 			statDescriptionScope = "triggered_corrupting_cry",
 			statMap = {
+				["corrupted_blood_is_multiplied_by_monster_power"] = {
+					flag("UsesMonsterPower", { type = "GlobalEffect", effectType = "Buff" }),
+					flag("CorruptedBloodMultiplyByMonsterPower"),
+				},
 				["skill_corrupted_blood_amount_to_apply"] = {
-					skill("CorruptedBloodAmount", nil),
+					mod("CorruptedBlood", "BASE", nil),
+				},
+				["support_corrupting_cry_corrupted_blood_inflicted_on_uniques_+%_final"] = {
+					mod("CorruptedBlood", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Unique" }),
 				},
 			},
 			baseFlags = {
-			},
-			baseMods = {
-				skill("debuff", true),
 			},
 			constantStats = {
 				{ "support_corrupting_cry_corrupted_blood_inflicted_on_uniques_+%_final", -50 },
@@ -2195,14 +2189,18 @@ skills["TriggeredCorruptingCryTwoPlayer"] = {
 			damageIncrementalEffectiveness = 0.012600000016391,
 			statDescriptionScope = "triggered_corrupting_cry",
 			statMap = {
+				["corrupted_blood_is_multiplied_by_monster_power"] = {
+					flag("UsesMonsterPower", { type = "GlobalEffect", effectType = "Buff" }),
+					flag("CorruptedBloodMultiplyByMonsterPower"),
+				},
 				["skill_corrupted_blood_amount_to_apply"] = {
-					skill("CorruptedBloodAmount", nil),
+					mod("CorruptedBlood", "BASE", nil),
+				},
+				["support_corrupting_cry_corrupted_blood_inflicted_on_uniques_+%_final"] = {
+					mod("CorruptedBlood", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Unique" }),
 				},
 			},
 			baseFlags = {
-			},
-			baseMods = {
-				skill("debuff", true),
 			},
 			constantStats = {
 				{ "support_corrupting_cry_corrupted_blood_inflicted_on_uniques_+%_final", -50 },
@@ -3207,6 +3205,11 @@ skills["SupportElementalArmamentPlayerThree"] = {
 			label = "Elemental Confluence",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["support_attack_skills_elemental_damage_+%_final"] = {
+					mod("ElementalDamage", "MORE", nil, 0, KeywordFlag.Attack),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -3359,11 +3362,6 @@ skills["SupportIgniteDurationPlayer"] = {
 			label = "Eternal Flame I",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
-			statMap = {
-				["support_eternal_flame_chance_to_ignite_+%_final"] = {
-					mod("EnemyIgniteChance", "MORE", nil),
-				},
-			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -4229,6 +4227,17 @@ skills["SupportFlamepiercePlayer"] = {
 			label = "Innocence's Ambition",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["flamepierce_minimum_added_fire_damage_if_pierced_ignited_enemy"] = {
+					mod("FireMin", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }),
+				},
+				["flamepierce_maximum_added_fire_damage_if_pierced_ignited_enemy"] = {
+					mod("FireMax", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }),
+				},
+				["flamepierce_pierce_one_ignited_enemy"] = {
+					mod("PierceCount", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Ignited" }),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -4300,8 +4309,8 @@ skills["SupportFreshClipPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
-				["support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_6_seconds"] = {
-					mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "BoltsReloadedPastSixSeconds" } ),
+				["support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_8_seconds"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "BoltsReloadedPastEightSeconds" } ),
 				},
 			},
 			baseFlags = {
@@ -4335,8 +4344,8 @@ skills["SupportFreshClipPlayerTwo"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
-				["support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_8_seconds"] = {
-					mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "BoltsReloadedPastEightSeconds" } ),
+				["support_damage_+%_final_per_crossbow_bolt_reloaded_in_past_4_seconds"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "BoltsReloadedPastFourSeconds" } ),
 				},
 			},
 			baseFlags = {
@@ -4815,9 +4824,6 @@ skills["SupportIgnitePlayerThree"] = {
 				["support_ignition_chance_to_ignite_+%_final"] = {
 					mod("EnemyIgniteChance", "MORE", nil),
 				},
-				["faster_burn_%"] = {
-					mod("IgniteFaster", "INC", nil)
-				},
 			},
 			baseFlags = {
 			},
@@ -4953,10 +4959,12 @@ skills["SupportInfernalLegionPlayer"] = {
 					mod("MinionModifier", "LIST", { mod = mod("FireDegen", "BASE", nil, 0, 0, { type = "PerStat", stat = "Life" }, { type = "GlobalEffect", effectType = "Buff" }) }),
 					div = 6000,
 				},
-				["support_minion_instability_minion_base_fire_area_damage_per_minute"] = {
+				["support_minions_ignite_for_%_max_life"] = {
 					mod("MinionModifier", "LIST", { mod = mod("Multiplier:InfernalLegionBaseDamage", "BASE", nil, 0, 0, { type = "PercentStat", stat = "Life", percent = 1 }) }),
-					div = 60,
 					mod("ExtraMinionSkill", "LIST", { skillId = "InfernalLegion" }),
+				},
+				["infernal_legion_minion_burning_effect_radius"] = {
+					mod("MinionModifier", "LIST", { mod = mod("Multiplier:InfernalLegionRadius", "BASE", nil) }),
 				},
 			},
 			baseFlags = {
@@ -4996,10 +5004,12 @@ skills["SupportInfernalLegionPlayerTwo"] = {
 					mod("MinionModifier", "LIST", { mod = mod("FireDegen", "BASE", nil, 0, 0, { type = "PerStat", stat = "Life" }, { type = "GlobalEffect", effectType = "Buff" }) }),
 					div = 6000,
 				},
-				["support_minion_instability_minion_base_fire_area_damage_per_minute"] = {
+				["support_minions_ignite_for_%_max_life"] = {
 					mod("MinionModifier", "LIST", { mod = mod("Multiplier:InfernalLegionBaseDamage", "BASE", nil, 0, 0, { type = "PercentStat", stat = "Life", percent = 1 }) }),
-					div = 60,
 					mod("ExtraMinionSkill", "LIST", { skillId = "InfernalLegion" }),
+				},
+				["infernal_legion_minion_burning_effect_radius"] = {
+					mod("MinionModifier", "LIST", { mod = mod("Multiplier:InfernalLegionRadius", "BASE", nil) }),
 				},
 			},
 			baseFlags = {
@@ -5041,10 +5051,12 @@ skills["SupportInfernalLegionPlayerThree"] = {
 					mod("MinionModifier", "LIST", { mod = mod("FireDegen", "BASE", nil, 0, 0, { type = "PerStat", stat = "Life" }, { type = "GlobalEffect", effectType = "Buff" }) }),
 					div = 6000,
 				},
-				["support_minion_instability_minion_base_fire_area_damage_per_minute"] = {
+				["support_minions_ignite_for_%_max_life"] = {
 					mod("MinionModifier", "LIST", { mod = mod("Multiplier:InfernalLegionBaseDamage", "BASE", nil, 0, 0, { type = "PercentStat", stat = "Life", percent = 1 }) }),
-					div = 60,
 					mod("ExtraMinionSkill", "LIST", { skillId = "InfernalLegion" }),
+				},
+				["infernal_legion_minion_burning_effect_radius"] = {
+					mod("MinionModifier", "LIST", { mod = mod("Multiplier:InfernalLegionRadius", "BASE", nil) }),
 				},
 			},
 			baseFlags = {
@@ -5447,7 +5459,7 @@ skills["SupportMarkForDeathPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
-				["marked_target_%_physical_damage_taken_as_armour_break"] = {
+				["marked_enemy_armour_break_taken_+%"] = {
 					flag("Condition:CanArmourBreak", { type = "GlobalEffect", effectType = "Buff", effectName = "ArmourBreak" } ),
 				},
 			},
@@ -5481,6 +5493,11 @@ skills["SupportMarkForDeathPlayerTwo"] = {
 			label = "Mark for Death II",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
+			statMap = {
+				["marked_enemy_armour_break_taken_+%"] = {
+					flag("Condition:CanArmourBreak", { type = "GlobalEffect", effectType = "Buff", effectName = "ArmourBreak" } ),
+				},
+			},
 			baseFlags = {
 			},
 			constantStats = {
@@ -5758,8 +5775,15 @@ skills["TriggeredCorruptingCryThreePlayer"] = {
 			damageIncrementalEffectiveness = 0.010599999688566,
 			statDescriptionScope = "triggered_corrupting_cry",
 			statMap = {
+				["corrupted_blood_is_multiplied_by_monster_power"] = {
+					flag("UsesMonsterPower", { type = "GlobalEffect", effectType = "Buff" }),
+					flag("CorruptedBloodMultiplyByMonsterPower"),
+				},
 				["skill_corrupted_blood_amount_to_apply"] = {
-					skill("CorruptedBloodAmount", nil),
+					mod("CorruptedBlood", "BASE", nil),
+				},
+				["support_corrupting_cry_corrupted_blood_inflicted_on_uniques_+%_final"] = {
+					mod("CorruptedBlood", "MORE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Unique" }),
 				},
 			},
 			baseFlags = {
@@ -6271,7 +6295,7 @@ skills["SupportRagingCryPlayer"] = {
 }
 skills["SupportRefractionPlayer"] = {
 	name = "Refraction I",
-	description = "Supports Banner Skills, causing those affected by Auras they create to gain Refractive Plating, a Buff which grants Deflection Rating and causes Armour to partially apply to Elemental Hit damage.",
+	description = "Supports Banner Skills, causing those affected by Auras of Banners you place to gain Refractive Plating, a Buff which grants Deflection Rating and causes Armour to partially apply to Elemental Hit damage.",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.Banner, SkillType.Persistent, SkillType.Buff, SkillType.AND, SkillType.AND, },
@@ -6312,7 +6336,7 @@ skills["SupportRefractionPlayer"] = {
 }
 skills["SupportRefractionPlayerTwo"] = {
 	name = "Refraction II",
-	description = "Supports Banner Skills, causing those affected by Auras they create to gain Refractive Plating, a Buff which grants Deflection Rating and causes Armour to partially apply to Elemental Hit damage.",
+	description = "Supports Banner Skills, causing those affected by Auras of Banners you place to gain Refractive Plating, a Buff which grants Deflection Rating and causes Armour to partially apply to Elemental Hit damage.",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.Banner, SkillType.Persistent, SkillType.Buff, SkillType.AND, SkillType.AND, },
@@ -6353,7 +6377,7 @@ skills["SupportRefractionPlayerTwo"] = {
 }
 skills["SupportRefractionPlayerThree"] = {
 	name = "Subjugation",
-	description = "Supports Banner Skills, causing enemies within their area to have lowered Elemental Resistances.",
+	description = "Supports Banner Skills, causing enemies within the area of Banners you place to have lowered Elemental Resistances.",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.Banner, SkillType.Persistent, SkillType.Buff, SkillType.AND, SkillType.AND, },
@@ -7079,6 +7103,9 @@ skills["TriggeredSkitteringStonePlayer"] = {
 	name = "Skittering Stone",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/SkitteringStoneSkillIcon.dds",
+	minionList = {
+		"SkitteringStone",
+	},
 	description = "Creates Skittering Stone Minions from shattered objects created by Supported Skill.",
 	skillTypes = { [SkillType.SkillGrantedBySupport] = true, [SkillType.CreatesMinion] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Duration] = true, [SkillType.AttackInPlace] = true, },
 	minionSkillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Physical] = true, [SkillType.Strike] = true, },
@@ -7140,7 +7167,8 @@ skills["TriggeredSkitteringStonePlayer"] = {
 				},
 			},
 			baseFlags = {
-				duration = true, -- duration stat with Duration type
+				duration = true, -- duration stat on a minion summon, duration stat with Duration type
+				minion = true, -- has a #minionList
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 20000 },
@@ -7229,6 +7257,9 @@ skills["TriggeredSkitteringStonePlayerTwo"] = {
 	name = "Skittering Stone",
 	hidden = true,
 	icon = "Art/2DArt/SkillIcons/SkitteringStoneSkillIcon.dds",
+	minionList = {
+		"SkitteringStone",
+	},
 	description = "Creates Skittering Stone Minions from shattered objects created by Supported Skill.",
 	skillTypes = { [SkillType.SkillGrantedBySupport] = true, [SkillType.CreatesMinion] = true, [SkillType.Triggerable] = true, [SkillType.Triggered] = true, [SkillType.InbuiltTrigger] = true, [SkillType.Duration] = true, [SkillType.AttackInPlace] = true, },
 	minionSkillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.Area] = true, [SkillType.Physical] = true, [SkillType.Strike] = true, },
@@ -7290,7 +7321,8 @@ skills["TriggeredSkitteringStonePlayerTwo"] = {
 				},
 			},
 			baseFlags = {
-				duration = true, -- duration stat with Duration type
+				duration = true, -- duration stat on a minion summon, duration stat with Duration type
+				minion = true, -- has a #minionList
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 20000 },
@@ -7658,14 +7690,6 @@ skills["StompingGroundShockwavePlayer"] = {
 			label = "Shockwave",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "stomping_ground_shockwave",
-			statMap = {
-				["attack_minimum_added_physical_damage_as_%_of_strength"] = {
-					skill("PhysicalMin", nil, { type = "PercentStat", stat = "Str", percent = 1 }),
-				},
-				["attack_maximum_added_physical_damage_as_%_of_strength"] = {
-					skill("PhysicalMax", nil, { type = "PercentStat", stat = "Str", percent = 1 }),
-				},
-			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
@@ -10688,6 +10712,9 @@ skills["TriggeredBloodNovaPlayer"] = {
 				area = true, -- is_area_damage stat
 				nonWeaponAttack = true, -- Attack + NonWeaponAttack types
 			},
+			baseMods = {
+				skill("currentLifePercentage", true),
+			},
 			constantStats = {
 				{ "support_blood_nova_%_of_current_life_consumed", 25 },
 				{ "active_skill_base_area_of_effect_radius", 20 },
@@ -10778,7 +10805,7 @@ skills["TriggeredBloodNovaPlayer"] = {
 }
 skills["SupportStunforgedPlayer"] = {
 	name = "Stunforged",
-	description = "Supports Strikes you use yourself, cvausing enemies Heavily Stunned bythose Strikes to grant Forged in Flame when Struck.",
+	description = "Supports Strikes you use yourself, causing enemies Heavily Stunned by those Strikes to grant Forged in Flame when Struck.",
 	color = 1,
 	support = true,
 	requireSkillTypes = { SkillType.Strike, },
@@ -10838,4 +10865,4 @@ skills["SupportJaggedGroundThreePlayer"] = {
 			},
 		},
 	}
-}			end
+}end
