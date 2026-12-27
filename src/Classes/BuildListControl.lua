@@ -10,7 +10,7 @@ local buildListHelpers = LoadModule("Modules/BuildListHelpers")
 local BANNER_HEIGHT = 120
 local SKILL_ICON_SIZE = 52
 local KEYSTONE_ICON_SIZE = 26
-local CELL_HEIGHT = 38
+local CELL_HEIGHT = 52
 
 ---@class BuildListControl: ListControl
 local BuildListClass = newClass("BuildListControl", "ListControl")
@@ -254,15 +254,21 @@ function BuildListClass:AddBuildTooltip(tooltip, build)
 	tooltip.maxWidth = 320
 	tooltip.color = build.className and colorCodes[build.className:upper()] or tooltip.color
 
+	local red, green, blue = unpack(type(tooltip.color) == "string" and hexToRGB(tooltip.color) or tooltip.color)
+	tooltip.color = { red * 0.4, green * 0.4, blue * 0.4 }
 	local newSection = false
-	local function addLine(text, size, font)
+	local addArt
+	local function addLine(text, size)
 		if newSection then
-			tooltip:AddSeparator(10)
 			newSection = false
+			addArt(10, function(x, y, width)
+				SetDrawColor(red * 0.4, green * 0.4, blue * 0.4)
+				DrawImage(nil, x + 6, y + 4, width - 12, 1.25)
+			end)
 		end
-		tooltip:AddLine(size or 14, text, font)
+		tooltip:AddLine(size or 14, text)
 	end
-	local function addArt(height, draw)
+	function addArt(height, draw)
 		addLine(" ", height)
 		local _, tooltipHeight = tooltip:GetSize()
 		table.insert(self.tooltipArt, { y = tooltipHeight - 10 - height, draw = draw })
@@ -286,9 +292,9 @@ function BuildListClass:AddBuildTooltip(tooltip, build)
 		return
 	end
 
-	local function addStat(label, stat, color)
+	local function addStat(label, stat)
 		if stats[stat] and stats[stat] ~= 0 then
-			addLine((color or "^7")..label..": ^7"..formatStat(stats[stat]))
+			addLine("^7"..label..": ^7"..formatStat(stats[stat]))
 		end
 	end
 	local function addCells(title, columns, cells)
@@ -308,10 +314,11 @@ function BuildListClass:AddBuildTooltip(tooltip, build)
 				for index = first, math.min(first + columns - 1, #shownCells) do
 					local cell = shownCells[index]
 					local cellX = x + 6 + (index - first) * cellWidth
-					DrawString(cellX, y, "LEFT", 14, "VAR", "^xB0B0B0"..cell.label)
-					DrawString(cellX, y + 14, "LEFT", 18, "VAR BOLD", "^7"..cell.text)
+					local barWidth = cellWidth - 8
+					DrawString(cellX + barWidth / 2, y, "CENTER_X", 14, "VAR", "^xB0B0B0"..cell.label)
+					DrawString(cellX + barWidth / 2, y + 17, "CENTER_X", 18, "VAR BOLD", "^7"..cell.text)
 					SetDrawColor(cell.color)
-					DrawImage(nil, cellX, y + 33, cellWidth - 8, 2)
+					DrawImage(nil, cellX, y + 40, barWidth, 2.5)
 				end
 			end)
 		end
@@ -345,28 +352,10 @@ function BuildListClass:AddBuildTooltip(tooltip, build)
 	if primaryDPS == mainDPS then
 		addStat("Combined Total Damage", "CombinedAvg")
 	end
-	if #stats.fullDPSSkills > 1 then
-		addStat("Full DPS", "FullDPS", colorCodes.CURRENCY)
-		for _, skill in ipairs(stats.fullDPSSkills) do
-			addLine("^x808080  "..skill.name..": ^7"..formatStat(skill.dps))
-		end
-	end
 
-	local shown = { [skillName] = true }
-	local otherSkills = { }
-	for _, list in ipairs({ stats.activeSkills, stats.otherSkills }) do
-		for _, name in ipairs(list) do
-			if not shown[name] then
-				shown[name] = true
-				table.insert(otherSkills, name)
-			end
-		end
+	if stats.keystones[1] then
+		addLine(" ", 4)
 	end
-	if otherSkills[1] then
-		addLine("^7Other Skills: ^x808080"..table.concat(otherSkills, ", "))
-	end
-
-	newSection = true
 	for first = 1, #stats.keystones, 2 do
 		addArt(KEYSTONE_ICON_SIZE + 4, function(x, y, width)
 			for index = first, math.min(first + 1, #stats.keystones) do
@@ -402,7 +391,7 @@ function BuildListClass:AddBuildTooltip(tooltip, build)
 		{ label = "Lightning", value = stats.LightningResist, color = colorCodes.LIGHTNING, fmt = "%.0f%%" },
 		{ label = "Chaos", value = stats.ChaosResist, color = colorCodes.CHAOS, fmt = "%.0f%%" },
 	})
-	newSection = true
+	addLine(" ", 4)
 	addCells("Max Hit", 5, {
 		{ label = "Physical", value = stats.PhysicalMaximumHitTaken, color = colorCodes.PHYS },
 		{ label = "Fire", value = stats.FireMaximumHitTaken, color = colorCodes.FIRE },
@@ -410,7 +399,7 @@ function BuildListClass:AddBuildTooltip(tooltip, build)
 		{ label = "Lightning", value = stats.LightningMaximumHitTaken, color = colorCodes.LIGHTNING },
 		{ label = "Chaos", value = stats.ChaosMaximumHitTaken, color = colorCodes.CHAOS },
 	})
-	newSection = true
+	addLine(" ", 4)
 	addCells(nil, 4, {
 		{ label = "Strength", value = stats.Str, color = colorCodes.STRENGTH },
 		{ label = "Dexterity", value = stats.Dex, color = colorCodes.DEXTERITY },

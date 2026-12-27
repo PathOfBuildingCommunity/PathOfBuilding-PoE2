@@ -63,7 +63,7 @@ local function GetGroupSkillNames(group, skillIcons)
 end
 
 local function ReadBuildStats(fullFileName)
-	local stats = { fullDPSSkills = { }, activeSkills = { }, otherSkills = { }, skillIcons = { }, keystones = { } }
+	local stats = { fullDPSSkills = { }, activeSkills = { }, skillIcons = { }, keystones = { } }
 	local fileHnd = io.open(fullFileName, "r")
 	if not fileHnd then return stats end
 	local text = fileHnd:read("*a")
@@ -100,10 +100,6 @@ local function ReadBuildStats(fullFileName)
 				if index == mainSocketGroup then
 					stats.activeSkills = names
 					stats.mainActiveSkill = tonumber(group.attrib.mainActiveSkill)
-				elseif group.attrib.enabled ~= "false" and not group.attrib.source and not group.attrib.removed then
-					for _, name in ipairs(names) do
-						t_insert(stats.otherSkills, name)
-					end
 				end
 			end
 		end
