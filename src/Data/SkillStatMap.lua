@@ -2316,6 +2316,9 @@ return function(mod, flag, skill)
 --
 -- Attack modifiers
 --
+["attack_speed_+%_applies_to_critical_bonus"] = {
+	skill("attackSpeedAppliesToCritMultiplier", true),
+},
 ["attack_speed_+%"] = {
 	mod("Speed", "INC", nil, ModFlag.Attack),
 },

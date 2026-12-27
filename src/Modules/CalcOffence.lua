@@ -3221,6 +3221,14 @@ function calcs.offence(env, actor, activeSkill)
 			end
 			local inc = skillModList:Sum("INC", cfg, "Speed")
 
+			if skillData.attackSpeedAppliesToCritMultiplier then
+				local handCondition = pass.label == "Off Hand" and "OffHandAttack" or "MainHandAttack"
+				for _, value in ipairs(skillModList:Tabulate("INC", cfg, "Speed")) do
+					if value.value > 0 then
+						skillModList:NewMod("CritMultiplier", "INC", value.value, value.mod.source, 0, 0, { type = "Condition", var = handCondition })
+					end
+				end
+			end
 			if fixedAttackTime then
 				output.Speed = 1 / baseTime
 			elseif skillFlags.warcry then

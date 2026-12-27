@@ -32677,6 +32677,7 @@ skills["PerfectDrawPlayer"] = {
 			baseFlags = {
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				channelRelease = true, -- non-sustained channel with a release hit
+				ignoreBaseCooldown = true,
 				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {

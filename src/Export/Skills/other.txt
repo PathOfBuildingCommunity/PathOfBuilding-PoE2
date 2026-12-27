@@ -2287,7 +2287,7 @@ statMap = {
 #flags auto
 #mods
 #set PerfectDrawSlashPlayer
-#flags auto
+#flags auto ignoreBaseCooldown
 #mods
 #skillEnd
 
