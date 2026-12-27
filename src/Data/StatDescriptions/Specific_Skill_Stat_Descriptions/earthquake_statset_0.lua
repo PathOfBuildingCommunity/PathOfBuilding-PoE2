@@ -132,6 +132,39 @@ return {
 	[6]={
 		[1]={
 			[1]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]=1000,
+						[2]=1000
+					}
+				},
+				text="Creates Jagged Ground with {0} second Detonation Time"
+			},
+			[2]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Creates Jagged Ground with {0} seconds Detonation Time"
+			}
+		},
+		stats={
+			[1]="base_skill_detonation_time"
+		}
+	},
+	[7]={
+		[1]={
+			[1]={
 				limit={
 					[1]={
 						[1]="#",
@@ -145,44 +178,11 @@ return {
 			[1]="number_of_earthquakes_allowed"
 		}
 	},
-	[7]={
+	[8]={
 		[1]={
 		},
 		stats={
 			[1]="skill_effect_duration"
-		}
-	},
-	[8]={
-		[1]={
-			[1]={
-				[1]={
-					k="milliseconds_to_seconds_2dp_if_required",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]=1000,
-						[2]=1000
-					}
-				},
-				text="Jagged Ground duration is {0} second"
-			},
-			[2]={
-				[1]={
-					k="milliseconds_to_seconds_2dp_if_required",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Jagged Ground duration is {0} seconds"
-			}
-		},
-		stats={
-			[1]="skill_jagged_ground_base_duration_ms"
 		}
 	},
 	["active_skill_area_of_effect_radius"]=1,
@@ -190,9 +190,9 @@ return {
 	["active_skill_base_tertiary_area_of_effect_radius"]=3,
 	["active_skill_tertiary_area_of_effect_radius"]=4,
 	["base_number_of_earthquakes_allowed"]=5,
-	["number_of_earthquakes_allowed"]=6,
+	["base_skill_detonation_time"]=6,
+	["number_of_earthquakes_allowed"]=7,
 	parent="skill_stat_descriptions",
 	["quality_display_earthquake_is_gem"]=5,
-	["skill_effect_duration"]=7,
-	["skill_jagged_ground_base_duration_ms"]=8
+	["skill_effect_duration"]=8
 }

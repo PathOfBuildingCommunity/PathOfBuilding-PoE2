@@ -24,7 +24,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% decreased Cast Speed while in Demon Form"
+				text="{0}% reduced Cast Speed while in Demon Form"
 			}
 		},
 		stats={

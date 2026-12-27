@@ -37,12 +37,133 @@ return {
 	},
 	[2]={
 		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]=1
+					},
+					[2]={
+						[1]="!",
+						[2]=0
+					}
+				},
+				text="Fires tendrils at up to {0} Target"
+			},
+			[2]={
+				limit={
+					[1]={
+						[1]=2,
+						[2]="#"
+					},
+					[2]={
+						[1]="!",
+						[2]=0
+					}
+				},
+				text="Fires tendrils at up to {0} Targets"
+			},
+			[3]={
+				limit={
+					[1]={
+						[1]=0,
+						[2]=0
+					},
+					[2]={
+						[1]=0,
+						[2]=0
+					}
+				},
+				text="Fires tendrils at up to {0:+d} Targets"
+			},
+			[4]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]=1
+					},
+					[2]={
+						[1]=0,
+						[2]=0
+					}
+				},
+				text="Fires tendrils at up to {0:+d} Target"
+			},
+			[5]={
+				limit={
+					[1]={
+						[1]=2,
+						[2]="#"
+					},
+					[2]={
+						[1]=0,
+						[2]=0
+					}
+				},
+				text="Fires tendrils at up to {0:+d} Targets"
+			}
+		},
+		stats={
+			[1]="blood_tendrils_beam_count",
+			[2]="quality_display_exsanguinate_beam_targets_is_gem"
+		}
+	},
+	[3]={
+		[1]={
 		},
 		stats={
 			[1]="skill_effect_duration"
 		}
 	},
+	[4]={
+		[1]={
+			[1]={
+				["gem_quality"]=true,
+				limit={
+					[1]={
+						[1]=1,
+						[2]=1
+					}
+				},
+				text="Chains {0:+d} time"
+			},
+			[2]={
+				["gem_quality"]=true,
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Chains {0:+d} times"
+			},
+			[3]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]=1
+					}
+				},
+				text="Chains {0} time"
+			},
+			[4]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Chains {0} times"
+			}
+		},
+		stats={
+			[1]="number_of_chains"
+		}
+	},
 	["base_skill_effect_duration"]=1,
+	["blood_tendrils_beam_count"]=2,
+	["number_of_chains"]=4,
 	parent="skill_stat_descriptions",
-	["skill_effect_duration"]=2
+	["quality_display_exsanguinate_beam_targets_is_gem"]=2,
+	["skill_effect_duration"]=3
 }

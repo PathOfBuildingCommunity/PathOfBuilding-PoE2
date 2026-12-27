@@ -40,6 +40,13 @@ return {
 	},
 	[3]={
 		[1]={
+		},
+		stats={
+			[1]="spellflux_delay_between_fluxes_ms"
+		}
+	},
+	[4]={
+		[1]={
 			[1]={
 				limit={
 					[1]={
@@ -67,7 +74,7 @@ return {
 			[1]="spellflux_frequency_+%_final_per_socketed_valid_spell"
 		}
 	},
-	[4]={
+	[5]={
 		[1]={
 			[1]={
 				limit={
@@ -99,6 +106,7 @@ return {
 	["base_cooldown_modifiable_repeat_interval_ms"]=1,
 	["cooldown_recovery_modifiers_also_apply_to_repeat_interval"]=2,
 	parent="skill_stat_descriptions",
-	["spellflux_frequency_+%_final_per_socketed_valid_spell"]=3,
-	["spellflux_spell_damage_+%_final_if_matching_flux_cast"]=4
+	["spellflux_delay_between_fluxes_ms"]=3,
+	["spellflux_frequency_+%_final_per_socketed_valid_spell"]=4,
+	["spellflux_spell_damage_+%_final_if_matching_flux_cast"]=5
 }

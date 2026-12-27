@@ -121,14 +121,10 @@ function main:Init()
 				else
 					printf("Unknown directive '%s'", spec)
 				end
+			elseif line == "" then
+				out:write("\n")
 			else
-				if line:match("^%-%-") or line:match("^local") or line == "" then
-					out:write(line, "\n")
-				elseif line:match("^legacy") then
-					out:write("\t"..line, ",\n")
-				else
-					out:write("\t\t\t"..line, "\n")
-				end
+				out:write(string.rep("\t", state.indent or 0), line, "\n")
 			end
 		end
 		out:close()
@@ -213,7 +209,17 @@ function main:Init()
 	self.controls.clearAutoClearOutput = new("CheckBoxControl"):CheckBoxControl({ "TOPLEFT", self.controls.clearOutput, "BOTTOMLEFT" }, { 120, 10, 20, 20 }, "Auto Clear Output:", function(state)
 		self.clearAutoClearOutput = state
 	end, nil, false)
-	self.controls.helpText = new("LabelControl"):LabelControl({ "TOPLEFT", self.controls.clearOutput, "BOTTOMLEFT" }, { 0, 42, 100, 16 }, "Press Ctrl+F5 to re-export\ndata from the game")
+	self.controls.reExport = new("ButtonControl"):ButtonControl({ "TOPLEFT", self.controls.clearOutput, "BOTTOMLEFT" }, { 0, 42, 120, 18 }, "Re-export Data", function()
+		self:LoadDatSource(self.datSource)
+	end) {
+		shown = function()
+			return not self.curDatFile
+		end,
+		enabled = function()
+			return self.datSource ~= nil
+		end,
+		tooltipText = "Re-extract data from the game files (same as Ctrl+F5)",
+	}
 
 	self.controls.scriptList = new("ScriptListControl"):ScriptListControl(nil, { 270, 35, 140, 575 }) {
 		shown = function()

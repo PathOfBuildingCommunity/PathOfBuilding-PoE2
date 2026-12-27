@@ -7,22 +7,6 @@ return {
 			[1]={
 				limit={
 					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Generates {0}% of Runic Ward spent as Glory for this Skill"
-			}
-		},
-		stats={
-			[1]="active_skill_generates_%_of_ward_spent_as_glory"
-		}
-	},
-	[2]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
 						[1]=1,
 						[2]=1
 					}
@@ -43,7 +27,7 @@ return {
 			[1]="verisium_comet_number_of_minions_to_create"
 		}
 	},
-	[3]={
+	[2]={
 		[1]={
 			[1]={
 				limit={
@@ -68,14 +52,14 @@ return {
 			[1]="base_number_of_verisium_octopus_minions_allowed"
 		}
 	},
-	[4]={
+	[3]={
 		[1]={
 		},
 		stats={
 			[1]="active_skill_area_of_effect_radius"
 		}
 	},
-	[5]={
+	[4]={
 		[1]={
 			[1]={
 				[1]={
@@ -108,10 +92,9 @@ return {
 			[1]="active_skill_base_area_of_effect_radius"
 		}
 	},
-	["active_skill_area_of_effect_radius"]=4,
-	["active_skill_base_area_of_effect_radius"]=5,
-	["active_skill_generates_%_of_ward_spent_as_glory"]=1,
-	["base_number_of_verisium_octopus_minions_allowed"]=3,
+	["active_skill_area_of_effect_radius"]=3,
+	["active_skill_base_area_of_effect_radius"]=4,
+	["base_number_of_verisium_octopus_minions_allowed"]=2,
 	parent="skill_stat_descriptions",
-	["verisium_comet_number_of_minions_to_create"]=2
+	["verisium_comet_number_of_minions_to_create"]=1
 }

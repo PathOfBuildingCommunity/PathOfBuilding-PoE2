@@ -30,22 +30,6 @@ return {
 	[2]={
 		[1]={
 			[1]={
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					}
-				},
-				text="Level of Minions is based on Level of Triggering Skill"
-			}
-		},
-		stats={
-			[1]="display_minion_level_from_triggering_skill_level"
-		}
-	},
-	[3]={
-		[1]={
-			[1]={
 				[1]={
 					k="milliseconds_to_seconds_2dp_if_required",
 					v=1
@@ -76,7 +60,7 @@ return {
 			[1]="base_skill_effect_duration"
 		}
 	},
-	[4]={
+	[3]={
 		[1]={
 			[1]={
 				limit={
@@ -101,17 +85,16 @@ return {
 			[1]="maximum_hatching_elementals_allowed"
 		}
 	},
-	[5]={
+	[4]={
 		[1]={
 		},
 		stats={
 			[1]="minion_duration"
 		}
 	},
-	["base_skill_effect_duration"]=3,
-	["display_minion_level_from_triggering_skill_level"]=2,
-	["maximum_hatching_elementals_allowed"]=4,
-	["minion_duration"]=5,
+	["base_skill_effect_duration"]=2,
+	["maximum_hatching_elementals_allowed"]=3,
+	["minion_duration"]=4,
 	parent="skill_stat_descriptions",
 	["support_hatching_elementals_number_of_elementals_per_hatch"]=1
 }

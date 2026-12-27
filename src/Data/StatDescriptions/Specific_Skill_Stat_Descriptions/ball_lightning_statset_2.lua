@@ -120,7 +120,7 @@ return {
 		[1]={
 		},
 		stats={
-			[1]="skill_effect_duration"
+			[1]="skill_ignited_ground_effect_duration_ms"
 		}
 	},
 	[5]={
@@ -148,7 +148,7 @@ return {
 	["active_skill_tertiary_area_of_effect_radius"]=2,
 	["base_skill_effect_duration"]=3,
 	parent="skill_stat_descriptions",
-	["skill_effect_duration"]=4,
+	["skill_ignited_ground_effect_duration_ms"]=4,
 	["spell_maximum_base_fire_damage"]=5,
 	["spell_minimum_base_fire_damage"]=5
 }

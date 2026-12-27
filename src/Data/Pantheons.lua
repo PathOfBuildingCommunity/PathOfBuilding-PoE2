@@ -134,7 +134,7 @@ return {
 			[2] = { name = "Megaera",
 				mods = {
 					-- unaffected_by_burning_ground
-					[1] = { line = "Unaffected by Ignited Ground", value = { 1 }, },
+					[1] = { line = "", value = { 1 }, },
 					-- movement_speed_+%_while_on_burning_ground
 					[2] = { line = "10% increased Movement Speed while on Burning Ground", value = { 10 }, },
 				},
@@ -228,8 +228,8 @@ return {
 			},
 			[2] = { name = "Drek, Apex Hunter",
 				mods = {
-					-- cannot_gain_corrupted_blood_while_you_have_at_least_5_stacks
-					[1] = { line = "Corrupted Blood cannot be inflicted on you if you have at least 5 Corrupted Blood Debuffs on you", value = { 1 }, },
+					-- dummy_stat_display_nothing
+					[1] = { line = "", value = { 1 }, },
 				},
 			},
 		},

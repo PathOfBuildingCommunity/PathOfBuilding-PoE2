@@ -3,6 +3,11 @@
 
 return {
 	[1]={
+		stats={
+			[1]="skill_can_flicker"
+		}
+	},
+	[2]={
 		[1]={
 			[1]={
 				limit={
@@ -148,7 +153,8 @@ return {
 		}
 	},
 	parent="skill_stat_descriptions",
-	["skill_grant_X_power_charges_against_normal_and_magic_monsters"]=1,
-	["skill_grant_X_power_charges_against_rare_monsters"]=1,
-	["skill_grant_X_power_charges_against_unique_monsters"]=1
+	["skill_can_flicker"]=1,
+	["skill_grant_X_power_charges_against_normal_and_magic_monsters"]=2,
+	["skill_grant_X_power_charges_against_rare_monsters"]=2,
+	["skill_grant_X_power_charges_against_unique_monsters"]=2
 }

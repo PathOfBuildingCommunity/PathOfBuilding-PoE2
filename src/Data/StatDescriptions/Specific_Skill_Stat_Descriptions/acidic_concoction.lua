@@ -55,7 +55,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Burst radius is {0} metre"
+				text="Cloud radius is {0} metre"
 			},
 			[2]={
 				[1]={
@@ -68,7 +68,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Burst radius is {0} metres"
+				text="Cloud radius is {0} metres"
 			}
 		},
 		stats={
@@ -76,6 +76,39 @@ return {
 		}
 	},
 	[4]={
+		[1]={
+			[1]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]=1000,
+						[2]=1000
+					}
+				},
+				text="Cloud duration is {0} second"
+			},
+			[2]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Cloud duration is {0} seconds"
+			}
+		},
+		stats={
+			[1]="base_skill_effect_duration"
+		}
+	},
+	[5]={
 		[1]={
 			[1]={
 				limit={
@@ -91,31 +124,6 @@ return {
 			[1]="cannot_poison"
 		}
 	},
-	[5]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]=100,
-						[2]=100
-					}
-				},
-				text="Enemies lose Life equal to the expected remaining Damage of the Consumed Poison"
-			},
-			[2]={
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Enemies lose Life equal to {0}% of the expected remaining Damage of the Consumed Poison"
-			}
-		},
-		stats={
-			[1]="poison_concoction_poison_burst_physical_damage_equal_to_%_of_strongest_active_poison"
-		}
-	},
 	[6]={
 		[1]={
 			[1]={
@@ -125,7 +133,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Area of Effect per Poison affecting the Enemy"
+				text="{0}% more Area of Effect per Poison consumed affecting the Enemy"
 			},
 			[2]={
 				[1]={
@@ -138,7 +146,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Area of Effect per Poison affecting the Enemy"
+				text="{0}% less Area of Effect per Poison consumed affecting the Enemy"
 			}
 		},
 		stats={
@@ -148,8 +156,8 @@ return {
 	["active_skill_area_of_effect_radius"]=1,
 	["active_skill_base_area_of_effect_radius"]=2,
 	["active_skill_base_secondary_area_of_effect_radius"]=3,
-	["cannot_poison"]=4,
+	["base_skill_effect_duration"]=4,
+	["cannot_poison"]=5,
 	parent="skill_stat_descriptions",
-	["poison_concoction_poison_burst_physical_damage_equal_to_%_of_strongest_active_poison"]=5,
 	["poisonous_concoction_area_of_effect_+%_final_per_active_poison_consumed"]=6
 }

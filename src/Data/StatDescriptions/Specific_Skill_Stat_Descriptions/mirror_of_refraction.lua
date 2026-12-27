@@ -160,19 +160,35 @@ return {
 	},
 	[9]={
 		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Returning projectiles are not copied by Mirrors"
+			}
 		},
 		stats={
-			[1]="skill_effect_duration"
+			[1]="returning_projectiles_cannot_trigger_mirror_nova"
 		}
 	},
 	[10]={
 		[1]={
 		},
 		stats={
-			[1]="total_number_of_projectiles_to_fire_from_stats"
+			[1]="skill_effect_duration"
 		}
 	},
 	[11]={
+		[1]={
+		},
+		stats={
+			[1]="total_number_of_projectiles_to_fire_from_stats"
+		}
+	},
+	[12]={
 		[1]={
 		},
 		stats={
@@ -186,7 +202,8 @@ return {
 	["cooldown_recovery_modifiers_also_apply_to_repeat_interval"]=7,
 	["mirror_of_refraction_limit"]=8,
 	parent="skill_stat_descriptions",
-	["skill_effect_duration"]=9,
-	["total_number_of_projectiles_to_fire_from_stats"]=10,
-	["virtual_cooldown_modifiable_repeat_interval_ms"]=11
+	["returning_projectiles_cannot_trigger_mirror_nova"]=9,
+	["skill_effect_duration"]=10,
+	["total_number_of_projectiles_to_fire_from_stats"]=11,
+	["virtual_cooldown_modifiable_repeat_interval_ms"]=12
 }

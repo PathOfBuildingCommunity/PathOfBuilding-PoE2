@@ -65,6 +65,39 @@ return {
 						[2]=1000
 					}
 				},
+				text="Shard duration is {0} second"
+			},
+			[2]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Shard duration is {0} seconds"
+			}
+		},
+		stats={
+			[1]="base_skill_effect_duration"
+		}
+	},
+	[6]={
+		[1]={
+			[1]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]=1000,
+						[2]=1000
+					}
+				},
 				text="Shards arm after {0} second"
 			},
 			[2]={
@@ -85,7 +118,7 @@ return {
 			[1]="permafrost_shard_arming_time_ms"
 		}
 	},
-	[6]={
+	[7]={
 		[1]={
 			[1]={
 				[1]={
@@ -162,7 +195,7 @@ return {
 			[3]="permafrost_shard_bonus_damage_delay_ms"
 		}
 	},
-	[7]={
+	[8]={
 		[1]={
 			[1]={
 				limit={
@@ -187,14 +220,23 @@ return {
 			[1]="permafrost_shard_limit"
 		}
 	},
+	[9]={
+		[1]={
+		},
+		stats={
+			[1]="skill_effect_duration"
+		}
+	},
 	["active_skill_area_of_effect_radius"]=3,
 	["active_skill_base_area_of_effect_radius"]=4,
 	["base_knockback_distance"]=1,
+	["base_skill_effect_duration"]=5,
 	["hazard_damage_+%_final_for_first_500_ms_when_not_killed_by_self"]=2,
 	parent="skill_stat_descriptions",
-	["permafrost_shard_arming_time_ms"]=5,
-	["permafrost_shard_bonus_damage_delay_ms"]=6,
-	["permafrost_shard_damage_+%_final_after_1_second"]=6,
-	["permafrost_shard_limit"]=7,
-	["quality_display_permafrost_shard_damage_+%_final_after_1_second_is_gem"]=6
+	["permafrost_shard_arming_time_ms"]=6,
+	["permafrost_shard_bonus_damage_delay_ms"]=7,
+	["permafrost_shard_damage_+%_final_after_1_second"]=7,
+	["permafrost_shard_limit"]=8,
+	["quality_display_permafrost_shard_damage_+%_final_after_1_second_is_gem"]=7,
+	["skill_effect_duration"]=9
 }

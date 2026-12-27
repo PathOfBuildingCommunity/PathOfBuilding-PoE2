@@ -74,6 +74,38 @@ return {
 			[1]={
 				limit={
 					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="{0}% more explosion area of effect if at least 50% of\nremoved Curse duration had expired"
+			}
+		},
+		stats={
+			[1]="hexblast_area_of_effect_+%_final_while_curse_is_50%_expired"
+		}
+	},
+	[6]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Deals {0}% more damage if at least 50% of\nremoved Curse duration had expired"
+			}
+		},
+		stats={
+			[1]="hexblast_damage_+%_final_while_curse_is_50%_expired"
+		}
+	},
+	[7]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
 						[1]=1,
 						[2]="#"
 					}
@@ -89,6 +121,8 @@ return {
 	["active_skill_base_area_of_effect_radius"]=2,
 	["active_skill_base_secondary_area_of_effect_radius"]=3,
 	["active_skill_secondary_area_of_effect_radius"]=4,
-	["hexblast_maximum_number_of_explosions"]=5,
+	["hexblast_area_of_effect_+%_final_while_curse_is_50%_expired"]=5,
+	["hexblast_damage_+%_final_while_curse_is_50%_expired"]=6,
+	["hexblast_maximum_number_of_explosions"]=7,
 	parent="skill_stat_descriptions"
 }

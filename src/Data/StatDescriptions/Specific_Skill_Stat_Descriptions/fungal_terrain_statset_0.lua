@@ -15,7 +15,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="DNT Mushroom duration is {0} second"
+				text="Mushroom duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -28,7 +28,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="DNT Mushroom duration is {0} seconds"
+				text="Mushroom duration is {0} seconds"
 			}
 		},
 		stats={
@@ -44,7 +44,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="DNT Maximum {0} Mushrooms"
+				text="Maximum {0} Mushrooms"
 			}
 		},
 		stats={
@@ -60,15 +60,23 @@ return {
 						[2]="#"
 					}
 				},
-				text="DNT Spawns {0} Mushrooms per Skill Use"
+				text="Cultivates {0} Mushrooms per Skill Use"
 			}
 		},
 		stats={
 			[1]="fungal_terrain_number_of_mushrooms_per_use"
 		}
 	},
+	[4]={
+		[1]={
+		},
+		stats={
+			[1]="skill_effect_duration"
+		}
+	},
 	["base_skill_effect_duration"]=1,
 	["fungal_terrain_maximum_mushrooms"]=2,
 	["fungal_terrain_number_of_mushrooms_per_use"]=3,
-	parent="skill_stat_descriptions"
+	parent="skill_stat_descriptions",
+	["skill_effect_duration"]=4
 }

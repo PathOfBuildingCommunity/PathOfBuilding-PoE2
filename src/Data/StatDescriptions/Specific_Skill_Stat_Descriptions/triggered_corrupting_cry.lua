@@ -87,10 +87,61 @@ return {
 			[1]="skill_effect_duration"
 		}
 	},
+	[5]={
+		[1]={
+			[1]={
+				[1]={
+					k="divide_by_one_hundred",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Inflict {0}% more Corrupted Blood per 10 Upfront Life Cost of Triggered Skill"
+			}
+		},
+		stats={
+			[1]="support_corrupting_cry_apply_corrupted_blood_+%_final_permyriad_per_10_upfront_life_cost_of_triggering_skill"
+		}
+	},
+	[6]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Inflict {0}% more Corrupted Blood on Unique enemies"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Inflict {0}% less Corrupted Blood on Unique enemies"
+			}
+		},
+		stats={
+			[1]="support_corrupting_cry_corrupted_blood_inflicted_on_uniques_+%_final"
+		}
+	},
 	["add_buff_to_target_skill_number_of_corrupted_blood_debuffs_to_inflict"]=1,
 	["base_physical_damage_to_deal_per_minute"]=2,
 	["base_skill_effect_duration"]=3,
 	parent="skill_stat_descriptions",
 	["quality_display_base_skill_effect_duration_is_gem"]=3,
-	["skill_effect_duration"]=4
+	["skill_effect_duration"]=4,
+	["support_corrupting_cry_apply_corrupted_blood_+%_final_permyriad_per_10_upfront_life_cost_of_triggering_skill"]=5,
+	["support_corrupting_cry_corrupted_blood_inflicted_on_uniques_+%_final"]=6
 }

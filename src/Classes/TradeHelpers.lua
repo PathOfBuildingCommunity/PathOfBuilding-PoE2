@@ -317,16 +317,22 @@ end
 function M.getTradeCategory(slotName, item)
 	if not slotName then return nil, nil end
 	local itemType = item and (item.type or (item.base and item.base.type))
-	if slotName:find("^Weapon %d") then
+	if slotName:find("Jewel") then return "jewel", "Jewel"
+	elseif slotName:find("^Weapon %d") then
 		if not itemType then return "weapon.one", "1HWeapon" end
 		if itemType == "Shield" then return "armour.shield", "Shield"
+		elseif itemType == "Targe" then return "armour.focus", "Targe"
+		elseif itemType == "Tower Shield" then return "armour.towershield", "TowerShield"
+		elseif itemType == "Crest Shield" then return "armour.crestshield", "CrestShield"
+		elseif itemType == "Buckler" then return "armour.buckler", "Buckler"
 		elseif itemType == "Focus" then return "armour.focus", "Focus"
 		elseif itemType == "Buckler" then return "armour.buckler", "Buckler"
 		elseif itemType == "Quiver" then return "armour.quiver", "Quiver"
 		elseif itemType == "Bow" then return "weapon.bow", "Bow"
 		elseif itemType == "Crossbow" then return "weapon.crossbow", "Crossbow"
+		elseif itemType == "Trap" then return "weapon.trap", "Trap"
 		elseif itemType == "Talisman" then return "weapon.talisman", "Talisman"
-		elseif itemType == "Staff" and item.base.subType == "Warstaff" then return "weapon.warstaff", "Quarterstaff"
+		elseif itemType == "Quarterstaff" then return "weapon.warstaff", "Quarterstaff"
 		elseif itemType == "Staff" then return "weapon.staff", "Staff"
 		elseif itemType == "Two Hand Sword" then return "weapon.twosword", "2HSword"
 		elseif itemType == "Two Hand Axe" then return "weapon.twoaxe", "2HAxe"
@@ -334,7 +340,7 @@ function M.getTradeCategory(slotName, item)
 		elseif itemType == "Fishing Rod" then return "weapon.rod", "FishingRod"
 		elseif itemType == "One Hand Sword" then return "weapon.onesword", "1HSword"
 		elseif itemType == "Spear" then return "weapon.spear", "Spear"
-		elseif itemType == "Flail" then return "weapon.flail", "weapon.flail"
+		elseif itemType == "Flail" then return "weapon.flail", "Flail"
 		elseif itemType == "One Hand Axe" then return "weapon.oneaxe", "1HAxe"
 		elseif itemType == "One Hand Mace" then return "weapon.onemace", "1HMace"
 		elseif itemType == "Sceptre" then return "weapon.sceptre", "Sceptre"
@@ -353,9 +359,8 @@ function M.getTradeCategory(slotName, item)
 	elseif slotName == "Amulet" then return "accessory.amulet", "Amulet"
 	elseif slotName == "Ring 1" or slotName == "Ring 2" or slotName == "Ring 3" then return "accessory.ring", "Ring"
 	elseif slotName == "Belt" then return "accessory.belt", "Belt"
-	elseif slotName:find("Jewel") then return "jewel", "Jewel"
-	elseif slotName:find("Flask 1") then return "flask.life", "Life Flask"
-	elseif slotName:find("Flask 2") then return "flask.mana", "Mana Flask"
+	elseif slotName:find("Flask 1") then return "flask.life", "LifeFlask"
+	elseif slotName:find("Flask 2") then return "flask.mana", "ManaFlask"
 	-- these don't have a unique string so overlapping mods of the same benefit could interfere. , "Charm"
 	elseif slotName:find("Charm") ~= nil then return "flask"
 	else return nil, nil

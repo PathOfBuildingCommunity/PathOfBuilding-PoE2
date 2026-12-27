@@ -40,6 +40,35 @@ return {
 						[2]="#"
 					}
 				},
+				text="{0}% increased Critical Hit Chance while\nyou have a Power Charge"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="{0}% reduced Critical Hit Chance while\nyou have a Power Charge"
+			}
+		},
+		stats={
+			[1]="charge_mastery_crit_chance_+%_with_power_charges"
+		}
+	},
+	[3]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
 				text="{0}% more Armour, Evasion and Energy Shield while you have an Endurance Charge"
 			},
 			[2]={
@@ -60,7 +89,7 @@ return {
 			[1]="charge_mastery_armour_evasion_energy_shield_+%_final_with_endurance_charges"
 		}
 	},
-	[3]={
+	[4]={
 		[1]={
 			[1]={
 				limit={
@@ -89,7 +118,7 @@ return {
 			[1]="charge_mastery_skill_speed_+%_final_with_frenzy_charges"
 		}
 	},
-	[4]={
+	[5]={
 		[1]={
 			[1]={
 				limit={
@@ -118,7 +147,7 @@ return {
 			[1]="charge_mastery_skill_speed_+%_with_frenzy_charges"
 		}
 	},
-	[5]={
+	[6]={
 		[1]={
 			[1]={
 				limit={
@@ -147,10 +176,11 @@ return {
 			[1]="consume_frenzy_power_and_endurance_charge_every_x_ms"
 		}
 	},
-	["charge_mastery_armour_evasion_energy_shield_+%_final_with_endurance_charges"]=2,
+	["charge_mastery_armour_evasion_energy_shield_+%_final_with_endurance_charges"]=3,
 	["charge_mastery_crit_chance_+%_final_with_power_charges"]=1,
-	["charge_mastery_skill_speed_+%_final_with_frenzy_charges"]=3,
-	["charge_mastery_skill_speed_+%_with_frenzy_charges"]=4,
-	["consume_frenzy_power_and_endurance_charge_every_x_ms"]=5,
+	["charge_mastery_crit_chance_+%_with_power_charges"]=2,
+	["charge_mastery_skill_speed_+%_final_with_frenzy_charges"]=4,
+	["charge_mastery_skill_speed_+%_with_frenzy_charges"]=5,
+	["consume_frenzy_power_and_endurance_charge_every_x_ms"]=6,
 	parent="skill_stat_descriptions"
 }

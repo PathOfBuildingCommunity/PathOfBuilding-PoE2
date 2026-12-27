@@ -16,17 +16,14 @@ return {
 					k="divide_by_ten_1dp_if_required",
 					v=1
 				},
+				["gem_quality"]=true,
 				limit={
 					[1]={
-						[1]=10,
-						[2]=10
-					},
-					[2]={
-						[1]=0,
-						[2]=0
+						[1]="#",
+						[2]="#"
 					}
 				},
-				text="{0:+d} metre to explosion radius"
+				text="{0:+d} metres to explosion radius"
 			},
 			[2]={
 				[1]={
@@ -35,15 +32,11 @@ return {
 				},
 				limit={
 					[1]={
-						[1]="#",
-						[2]="#"
-					},
-					[2]={
-						[1]=0,
-						[2]=0
+						[1]=10,
+						[2]=10
 					}
 				},
-				text="{0:+d} metre to explosion radius"
+				text="Explosion radius is {0} metre"
 			},
 			[3]={
 				[1]={
@@ -52,27 +45,6 @@ return {
 				},
 				limit={
 					[1]={
-						[1]=10,
-						[2]=10
-					},
-					[2]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Explosion radius is {0} metre"
-			},
-			[4]={
-				[1]={
-					k="divide_by_ten_1dp_if_required",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					},
-					[2]={
 						[1]="#",
 						[2]="#"
 					}
@@ -81,11 +53,26 @@ return {
 			}
 		},
 		stats={
-			[1]="active_skill_base_area_of_effect_radius",
-			[2]="quality_display_active_skill_base_area_of_effect_radius_is_gem"
+			[1]="active_skill_base_area_of_effect_radius"
 		}
 	},
 	[3]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Modifiers to Shade damage apply to explosion damage"
+			}
+		},
+		stats={
+			[1]="apply_modifiers_to_damage_with_shades"
+		}
+	},
+	[4]={
 		[1]={
 			[1]={
 				[1]={
@@ -98,7 +85,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Illusion duration is {0} second"
+				text="Shade duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -111,14 +98,14 @@ return {
 						[2]="#"
 					}
 				},
-				text="Illusion duration is {0} seconds"
+				text="Shade duration is {0} seconds"
 			}
 		},
 		stats={
 			[1]="base_skill_effect_duration"
 		}
 	},
-	[4]={
+	[5]={
 		[1]={
 		},
 		stats={
@@ -127,8 +114,8 @@ return {
 	},
 	["active_skill_area_of_effect_radius"]=1,
 	["active_skill_base_area_of_effect_radius"]=2,
-	["base_skill_effect_duration"]=3,
+	["apply_modifiers_to_damage_with_shades"]=3,
+	["base_skill_effect_duration"]=4,
 	parent="skill_stat_descriptions",
-	["quality_display_active_skill_base_area_of_effect_radius_is_gem"]=2,
-	["skill_effect_duration"]=4
+	["skill_effect_duration"]=5
 }

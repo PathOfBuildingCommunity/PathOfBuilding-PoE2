@@ -15,6 +15,46 @@ return {
 						[2]="#"
 					}
 				},
+				text="Buff duration is {0} seconds"
+			}
+		},
+		stats={
+			[1]="elemental_power_buff_base_duration_ms"
+		}
+	},
+	[2]={
+		[1]={
+			[1]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Buff duration is {0} seconds"
+			}
+		},
+		stats={
+			[1]="elemental_power_buff_duration_ms"
+		}
+	},
+	[3]={
+		[1]={
+			[1]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
 				text="Buff duration is {0} seconds per Power Charge Consumed"
 			}
 		},
@@ -22,7 +62,7 @@ return {
 			[1]="elemental_power_buff_duration_per_power_charge_ms"
 		}
 	},
-	[2]={
+	[4]={
 		[1]={
 			[1]={
 				limit={
@@ -56,8 +96,10 @@ return {
 			[2]="quality_stat_elemental_power_elemental_damage_+%_final_per_power_charge_is_gem"
 		}
 	},
-	["elemental_power_buff_duration_per_power_charge_ms"]=1,
-	["elemental_power_elemental_damage_+%_final_per_power_charge"]=2,
+	["elemental_power_buff_base_duration_ms"]=1,
+	["elemental_power_buff_duration_ms"]=2,
+	["elemental_power_buff_duration_per_power_charge_ms"]=3,
+	["elemental_power_elemental_damage_+%_final_per_power_charge"]=4,
 	parent="skill_stat_descriptions",
-	["quality_stat_elemental_power_elemental_damage_+%_final_per_power_charge_is_gem"]=2
+	["quality_stat_elemental_power_elemental_damage_+%_final_per_power_charge_is_gem"]=4
 }

@@ -89,8 +89,25 @@ return {
 			[1]="tangmazu_raven_flock_count"
 		}
 	},
+	[5]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Up to {0} Ravens may join your Flock"
+			}
+		},
+		stats={
+			[1]="skill_specific_stat_description_mode"
+		}
+	},
 	["base_skill_area_of_effect_+%"]=1,
 	parent="skill_stat_descriptions",
+	["skill_specific_stat_description_mode"]=5,
 	["tangmazu_raven_added_to_your_flock_every_x_msec_a_rare_or_unique_enemy_is_in_your_presence"]=2,
 	["tangmazu_raven_added_to_your_flock_every_x_power_of_enemies_killed"]=3,
 	["tangmazu_raven_flock_count"]=4

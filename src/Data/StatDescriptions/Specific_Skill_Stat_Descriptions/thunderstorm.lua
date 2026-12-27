@@ -241,38 +241,6 @@ return {
 						[2]="#"
 					}
 				},
-				text="Drenched enemies receive {0}% more Freeze buildup"
-			}
-		},
-		stats={
-			[1]="thunderstorm_wet_debuff_hit_damage_freeze_multiplier_+%_final"
-		}
-	},
-	[11]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Drenched enemies have {0}% more chance to be Shocked"
-			}
-		},
-		stats={
-			[1]="thunderstorm_wet_debuff_shock_chance_on_+%_final"
-		}
-	},
-	[12]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
 				text="Thunderstorm Limit@{0}"
 			}
 		},
@@ -280,7 +248,7 @@ return {
 			[1]="virtual_lightning_storm_max_number_of_storms"
 		}
 	},
-	[13]={
+	[11]={
 		[1]={
 			[1]={
 				[1]={
@@ -293,21 +261,21 @@ return {
 						[2]="#"
 					}
 				},
-				text="Drenched lingers for {0} second duration"
+				text="Drenched lingers on targets for a {0} second duration"
 			}
 		},
 		stats={
 			[1]="base_secondary_skill_effect_duration"
 		}
 	},
-	[14]={
+	[12]={
 		[1]={
 		},
 		stats={
 			[1]="secondary_skill_effect_duration"
 		}
 	},
-	[15]={
+	[13]={
 		[1]={
 			[1]={
 				limit={
@@ -336,16 +304,14 @@ return {
 	["active_skill_base_area_of_effect_radius"]=2,
 	["active_skill_base_secondary_area_of_effect_radius"]=3,
 	["active_skill_secondary_area_of_effect_radius"]=4,
-	["base_secondary_skill_effect_duration"]=13,
+	["base_secondary_skill_effect_duration"]=11,
 	["base_skill_effect_duration"]=5,
 	["lightning_storm_hit_frequency_ms"]=6,
 	["lightning_storm_hit_prevention_duration_ms"]=7,
-	["lightning_storm_max_number_of_storms"]=15,
+	["lightning_storm_max_number_of_storms"]=13,
 	parent="skill_stat_descriptions",
-	["secondary_skill_effect_duration"]=14,
+	["secondary_skill_effect_duration"]=12,
 	["skill_effect_duration"]=8,
 	["thunderstorm_wet_debuff_cannot_apply_to_targets_above_level"]=9,
-	["thunderstorm_wet_debuff_hit_damage_freeze_multiplier_+%_final"]=10,
-	["thunderstorm_wet_debuff_shock_chance_on_+%_final"]=11,
-	["virtual_lightning_storm_max_number_of_storms"]=12
+	["virtual_lightning_storm_max_number_of_storms"]=10
 }

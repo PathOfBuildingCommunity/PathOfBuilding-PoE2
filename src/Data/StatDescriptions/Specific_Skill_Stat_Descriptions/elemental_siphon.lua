@@ -3,11 +3,6 @@
 
 return {
 	[1]={
-		stats={
-			[1]="cannot_break_armour"
-		}
-	},
-	[2]={
 		[1]={
 			[1]={
 				[1]={
@@ -40,15 +35,14 @@ return {
 			[1]="base_skill_effect_duration"
 		}
 	},
-	[3]={
+	[2]={
 		[1]={
 		},
 		stats={
 			[1]="skill_effect_duration"
 		}
 	},
-	["base_skill_effect_duration"]=2,
-	["cannot_break_armour"]=1,
+	["base_skill_effect_duration"]=1,
 	parent="skill_stat_descriptions",
-	["skill_effect_duration"]=3
+	["skill_effect_duration"]=2
 }

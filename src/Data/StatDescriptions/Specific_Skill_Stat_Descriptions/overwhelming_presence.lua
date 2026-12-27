@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Enemies in your Presence have {0}% increased\nElemental Ailment Threshold"
+				text="Enemies in your Presence have {0}% more\nElemental Ailment Threshold"
 			},
 			[2]={
 				[1]={
@@ -24,18 +24,18 @@ return {
 						[2]=-1
 					}
 				},
-				text="Enemies in your Presence have {0}% reduced\nElemental Ailment Threshold"
+				text="Enemies in your Presence have {0}% less\nElemental Ailment Threshold"
 			}
 		},
 		stats={
-			[1]="skill_overwhelming_pressure_aura_enemy_ailment_threshold_+%"
+			[1]="skill_overwhelming_pressure_aura_enemy_ailment_threshold_+%_final"
 		}
 	},
 	[2]={
 		[1]={
 		},
 		stats={
-			[1]="skill_overwhelming_pressure_aura_enemy_ailment_threshold_+%_to_apply"
+			[1]="skill_overwhelming_pressure_aura_enemy_ailment_threshold_+%_final_to_apply"
 		}
 	},
 	[3]={
@@ -47,7 +47,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Enemies in your Presence have {0}% increased Stun Threshold"
+				text="Enemies in your Presence have {0}% more Stun Threshold"
 			},
 			[2]={
 				[1]={
@@ -60,23 +60,23 @@ return {
 						[2]=-1
 					}
 				},
-				text="Enemies in your Presence have {0}% reduced Stun Threshold"
+				text="Enemies in your Presence have {0}% less Stun Threshold"
 			}
 		},
 		stats={
-			[1]="skill_overwhelming_pressure_aura_enemy_stun_threshold_+%"
+			[1]="skill_overwhelming_pressure_aura_enemy_stun_threshold_+%_final"
 		}
 	},
 	[4]={
 		[1]={
 		},
 		stats={
-			[1]="skill_overwhelming_pressure_aura_enemy_stun_threshold_+%_to_apply"
+			[1]="skill_overwhelming_pressure_aura_enemy_stun_threshold_+%_final_to_apply"
 		}
 	},
 	parent="skill_stat_descriptions",
-	["skill_overwhelming_pressure_aura_enemy_ailment_threshold_+%"]=1,
-	["skill_overwhelming_pressure_aura_enemy_ailment_threshold_+%_to_apply"]=2,
-	["skill_overwhelming_pressure_aura_enemy_stun_threshold_+%"]=3,
-	["skill_overwhelming_pressure_aura_enemy_stun_threshold_+%_to_apply"]=4
+	["skill_overwhelming_pressure_aura_enemy_ailment_threshold_+%_final"]=1,
+	["skill_overwhelming_pressure_aura_enemy_ailment_threshold_+%_final_to_apply"]=2,
+	["skill_overwhelming_pressure_aura_enemy_stun_threshold_+%_final"]=3,
+	["skill_overwhelming_pressure_aura_enemy_stun_threshold_+%_final_to_apply"]=4
 }

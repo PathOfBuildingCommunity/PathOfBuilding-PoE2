@@ -75,6 +75,32 @@ return {
 						[2]="#"
 					}
 				},
+				text="{0:+d}% more Ignite duration for each Fragment in a single hit"
+			},
+			[2]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="{0}% more Ignite duration for each Fragment in a single hit"
+			}
+		},
+		stats={
+			[1]="incendiary_shot_ignite_duration_+%_final_per_shotgun_pellet_hit"
+		}
+	},
+	[8]={
+		[1]={
+			[1]={
+				["gem_quality"]=true,
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
 				text="{0:+d}% increased Ignite duration for each Fragment in a single hit"
 			},
 			[2]={
@@ -95,7 +121,8 @@ return {
 	["active_skill_base_area_of_effect_radius"]=5,
 	["base_knockback_distance"]=3,
 	["base_number_of_projectiles"]=6,
-	["ignite_duration_+%_per_shotgun_pellet_hit"]=7,
+	["ignite_duration_+%_per_shotgun_pellet_hit"]=8,
+	["incendiary_shot_ignite_duration_+%_final_per_shotgun_pellet_hit"]=7,
 	parent="skill_stat_descriptions",
 	["projectiles_can_shotgun"]=2,
 	["quality_display_base_number_of_projectiles_is_gem"]=1,

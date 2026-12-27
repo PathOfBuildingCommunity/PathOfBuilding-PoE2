@@ -84,6 +84,31 @@ return {
 						[2]=1
 					}
 				},
+				text="Creates {0} Bramble"
+			},
+			[2]={
+				limit={
+					[1]={
+						[1]=2,
+						[2]="#"
+					}
+				},
+				text="Creates {0} Brambles"
+			}
+		},
+		stats={
+			[1]="create_X_briar_thorns_on_slam"
+		}
+	},
+	[5]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]=1
+					}
+				},
 				text="Limit {0} Bramble"
 			},
 			[2]={
@@ -100,14 +125,14 @@ return {
 			[1]="maximum_briarpatches_allowed"
 		}
 	},
-	[5]={
+	[6]={
 		[1]={
 		},
 		stats={
 			[1]="skill_effect_duration"
 		}
 	},
-	[6]={
+	[7]={
 		[1]={
 		},
 		stats={
@@ -117,8 +142,9 @@ return {
 	["active_skill_area_of_effect_radius"]=1,
 	["active_skill_base_area_of_effect_radius"]=2,
 	["base_skill_effect_duration"]=3,
-	["maximum_briarpatches_allowed"]=4,
+	["create_X_briar_thorns_on_slam"]=4,
+	["maximum_briarpatches_allowed"]=5,
 	parent="skill_stat_descriptions",
-	["skill_effect_duration"]=5,
-	["virtual_maximum_briarpatches_allowed"]=6
+	["skill_effect_duration"]=6,
+	["virtual_maximum_briarpatches_allowed"]=7
 }

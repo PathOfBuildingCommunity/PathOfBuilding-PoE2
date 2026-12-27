@@ -5,62 +5,80 @@
 
 -- spell-checker: disable
 return {
+	["Any"] = {
+		["Buckler"] = {
+			"Metadata/Items/Gem/SkillGemParry",
+		},
+		["CrestShield"] = {
+			"Metadata/Items/Gem/SkillGemShieldBlock",
+		},
+		["Targe"] = {
+			"Metadata/Items/Gem/SkillGemParry",
+		},
+		["TowerShield"] = {
+			"Metadata/Items/Gem/SkillGemShieldBlock",
+		},
+	},
 	["Bow"] = {
-		["Unarmed"] = {
+		["Any"] = {
 			"Metadata/Items/Gem/SkillGemPlayerDefaultBow",
 		},
 	},
 	["Claw"] = {
+		["Any"] = {
+			"Metadata/Items/Gem/SkillGemPlayerDefaultClaw",
+		},
 		["Claw"] = {
 			"Metadata/Items/Gem/SkillGemPlayerDefaultClawClaw",
 		},
-		["Unarmed"] = {
-			"Metadata/Items/Gem/SkillGemPlayerDefaultClaw",
-		},
 	},
 	["Crossbow"] = {
-		["Unarmed"] = {
+		["Any"] = {
 			"Metadata/Items/Gem/SkillGemPlayerDefaultCrossbow",
 		},
 	},
 	["Dagger"] = {
+		["Any"] = {
+			"Metadata/Items/Gem/SkillGemPlayerDefaultDagger",
+		},
 		["Dagger"] = {
 			"Metadata/Items/Gem/SkillGemPlayerDefaultDaggerDagger",
 		},
-		["Unarmed"] = {
-			"Metadata/Items/Gem/SkillGemPlayerDefaultDagger",
-		},
 	},
 	["Flail"] = {
-		["Unarmed"] = {
+		["Any"] = {
 			"Metadata/Items/Gem/SkillGemPlayerDefaultFlail",
 		},
 	},
 	["One Hand Axe"] = {
+		["Any"] = {
+			"Metadata/Items/Gem/SkillGemPlayerDefault1HAxe",
+		},
 		["One Hand Axe"] = {
 			"Metadata/Items/Gem/SkillGemPlayerDefaultAxeAxe",
 		},
 		["Two Hand Axe"] = {
 			"Metadata/Items/Gem/SkillGemPlayerDefaultAxeAxe",
 		},
-		["Unarmed"] = {
-			"Metadata/Items/Gem/SkillGemPlayerDefault1HAxe",
-		},
 	},
 	["One Hand Mace"] = {
+		["Any"] = {
+			"Metadata/Items/Gem/SkillGemPlayerDefault1HMace",
+		},
 		["One Hand Mace"] = {
 			"Metadata/Items/Gem/SkillGemPlayerDefaultMaceMace",
 		},
 		["Two Hand Mace"] = {
 			"Metadata/Items/Gem/SkillGemPlayerDefaultMaceMace",
 		},
-		["Unarmed"] = {
-			"Metadata/Items/Gem/SkillGemPlayerDefault1HMace",
-		},
 	},
 	["One Hand Sword"] = {
+		["Any"] = {
+			"Metadata/Items/Gem/SkillGemPlayerDefaultSwordShield",
+		},
 		["One Hand Sword"] = {
 			"Metadata/Items/Gem/SkillGemPlayerDefaultSwordSword",
+			"Metadata/Items/Gem/SkillGemParrySword",
 		},
 		["Two Hand Sword"] = {
 			"Metadata/Items/Gem/SkillGemPlayerDefaultSwordSword",
@@ -70,7 +88,7 @@ return {
 		},
 	},
 	["Spear"] = {
-		["Buckler"] = {
+		["Any"] = {
 			"Metadata/Items/Gem/SkillGemPlayerDefaultSpearOffHand",
 			"Metadata/Items/Gem/SkillGemPlayerDefaultSpearThrow",
 		},
@@ -80,44 +98,53 @@ return {
 		},
 	},
 	["Talisman"] = {
-		["Unarmed"] = {
+		["Any"] = {
 			"Metadata/Items/Gem/SkillGemPlayerDefaultUnarmed",
 		},
 	},
+	["TrapTool"] = {
+		["Any"] = {
+			"Metadata/Items/Gems/SkillGemShrapnelTrap",
+		},
+	},
 	["Two Hand Axe"] = {
+		["Any"] = {
+			"Metadata/Items/Gem/SkillGemPlayerDefault2HAxe",
+		},
 		["One Hand Axe"] = {
 			"Metadata/Items/Gem/SkillGemPlayerDefaultAxeAxe",
 		},
 		["Two Hand Axe"] = {
 			"Metadata/Items/Gem/SkillGemPlayerDefaultAxeAxe",
 		},
-		["Unarmed"] = {
-			"Metadata/Items/Gem/SkillGemPlayerDefault2HAxe",
-		},
 	},
 	["Two Hand Mace"] = {
+		["Any"] = {
+			"Metadata/Items/Gem/SkillGemPlayerDefault2HMace",
+		},
 		["One Hand Mace"] = {
 			"Metadata/Items/Gem/SkillGemPlayerDefaultMaceMace",
 		},
 		["Two Hand Mace"] = {
 			"Metadata/Items/Gem/SkillGemPlayerDefaultMaceMace",
 		},
-		["Unarmed"] = {
-			"Metadata/Items/Gem/SkillGemPlayerDefault2HMace",
-		},
 	},
 	["Two Hand Sword"] = {
+		["Any"] = {
+			"Metadata/Items/Gem/SkillGemPlayerDefault2HSword",
+		},
 		["One Hand Sword"] = {
 			"Metadata/Items/Gem/SkillGemPlayerDefaultSwordSword",
+			"Metadata/Items/Gem/SkillGemParrySword",
 		},
 		["Two Hand Sword"] = {
 			"Metadata/Items/Gem/SkillGemPlayerDefaultSwordSword",
 		},
-		["Unarmed"] = {
-			"Metadata/Items/Gem/SkillGemPlayerDefault2HSword",
-		},
 	},
 	["Unarmed"] = {
+		["Any"] = {
+			"Metadata/Items/Gem/SkillGemPlayerDefaultUnarmed",
+		},
 		["Claw"] = {
 			"Metadata/Items/Gem/SkillGemPlayerDefaultClaw",
 		},
@@ -142,12 +169,9 @@ return {
 		["Two Hand Sword"] = {
 			"Metadata/Items/Gem/SkillGemPlayerDefault1HSword",
 		},
-		["Unarmed"] = {
-			"Metadata/Items/Gem/SkillGemPlayerDefaultUnarmed",
-		},
 	},
 	["Warstaff"] = {
-		["Unarmed"] = {
+		["Any"] = {
 			"Metadata/Items/Gem/SkillGemPlayerDefaultQuarterstaff",
 		},
 	},

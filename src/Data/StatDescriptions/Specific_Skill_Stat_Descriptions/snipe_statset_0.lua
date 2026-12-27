@@ -47,25 +47,8 @@ return {
 			[1]="active_skill_base_area_of_effect_radius"
 		}
 	},
-	[4]={
-		[1]={
-			[1]={
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Modifers to Attack speed also affect this skill's cost"
-			}
-		},
-		stats={
-			[1]="attack_speed_modifiers_apply_to_over_time_cost"
-		}
-	},
 	["active_skill_area_of_effect_radius"]=2,
 	["active_skill_base_area_of_effect_radius"]=3,
-	["attack_speed_modifiers_apply_to_over_time_cost"]=4,
 	["never_freeze"]=1,
 	parent="skill_stat_descriptions"
 }

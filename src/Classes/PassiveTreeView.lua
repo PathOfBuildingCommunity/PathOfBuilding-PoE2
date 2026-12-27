@@ -16,11 +16,30 @@ local b_rshift = bit.rshift
 --This variable is used to display the Unseen Path nodes in green when unallocated and hovered over
 --When true the checkUnlockConstraint function will return true for the check
 local unseenPathHover = false
+local clickAllocModes = { LEFT = 1, RIGHT = 2, MIDDLE = 3 }
 
 local gemTooltip = LoadModule("Classes/GemTooltip")
 local JEWEL_RADIUS_TINT_NEUTRAL = { 1, 1, 1, 0.7 }
 local JEWEL_RADIUS_TINT_PRIMARY_ONLY = { 1, 0, 0, 0.7 }
 local JEWEL_RADIUS_TINT_COMPARE_ONLY = { 0, 1, 0, 0.7 }
+
+local function newKeywordTooltip(anchor)
+	local popup = data.keywordPopups[anchor.id]
+	local tooltip = new("Tooltip"):Tooltip()
+	tooltip.keywordId = anchor.id
+	tooltip.anchor = anchor
+	tooltip.maxWidth = 500
+	tooltip:AddLine(16, colorCodes.MAGIC .. popup.name)
+	tooltip:AddSeparator(10)
+	tooltip.keywords = { }
+	for id, display in popup.description:gmatch("%[([^|%]]+)|?([^%]]*)%]") do
+		if id ~= anchor.id then
+			tooltip.keywords[display ~= "" and display or id] = id
+		end
+	end
+	tooltip:AddLine(14, "^xA0A080" .. escapeGGGString(popup.description):gsub("\r", ""))
+	return tooltip
+end
 
 ---@class PassiveTreeView
 local PassiveTreeViewClass = newClass("PassiveTreeView")
@@ -41,6 +60,7 @@ function PassiveTreeViewClass:PassiveTreeView()
 
 	self.tooltip = new("Tooltip"):Tooltip()
 	self.skillTooltip = new("Tooltip"):Tooltip()
+	self.keywordTooltips = { }
 
 	self.zoomLevel = 3
 	self.zoom = 1.2 ^ self.zoomLevel
@@ -138,21 +158,62 @@ local function compareJewelsEqual(a, b)
 	return a:BuildRaw() == b:BuildRaw()
 end
 
+-- Returns the topmost open tooltip under the cursor, and its depth: 0 is the node's tooltip, 1 and up are keywords
+function PassiveTreeViewClass:GetTooltipUnderCursor()
+	for depth = #self.keywordTooltips, 0, -1 do
+		local tooltip = self.keywordTooltips[depth] or self.tooltip
+		if tooltip.drawnBounds and isMouseInRegion(tooltip.drawnBounds) then
+			return tooltip, depth
+		end
+	end
+end
+
+-- Opens the tooltip of the keyword under the cursor, replacing any opened from the same tooltip, and draws all open ones
+function PassiveTreeViewClass:DrawKeywordTooltips(viewPort)
+	local tooltip, depth = self:GetTooltipUnderCursor()
+	if tooltip then
+		local hovered
+		for _, rect in ipairs(tooltip.keywordRects) do
+			-- Keywords can overlap, like "Energy Shield" and "Energy Shield Recharge", so use the longest
+			if isMouseInRegion(rect) and (not hovered or rect.width > hovered.width) then
+				hovered = rect
+			end
+		end
+		local open = self.keywordTooltips[depth + 1]
+		if hovered and not (open and open.keywordId == hovered.id) then
+			for i = #self.keywordTooltips, depth + 1, -1 do
+				self.keywordTooltips[i] = nil
+			end
+			t_insert(self.keywordTooltips, newKeywordTooltip(hovered))
+		end
+	end
+	for i, keywordTooltip in ipairs(self.keywordTooltips) do
+		local anchor = keywordTooltip.anchor
+		SetDrawLayer(nil, 100 + i)
+		keywordTooltip:Draw(anchor.x, anchor.y, anchor.width, anchor.height, viewPort)
+	end
+end
+
 -- Returns the draw color for a node when compare overlay is active.
--- Handles diff coloring for allocated/unallocated, mastery changes, and jewel socket differences.
+-- Handles diff coloring for allocated/unallocated, weapon set changes, mastery changes, and jewel socket differences.
+-- Nodes without a difference are drawn white.
 ---@param node Node
 ---@param compareNode Node?
 ---@param spec PassiveSpec
 ---@param build Build
----@param nodeDefaultColor any
-function PassiveTreeViewClass:GetCompareNodeColor(node, compareNode, spec, build, nodeDefaultColor)
+function PassiveTreeViewClass:GetCompareNodeColor(node, compareNode, spec, build)
 	if not compareNode then
-		return nodeDefaultColor
+		return 1, 1, 1
 	end
 	if compareNode.alloc and not node.alloc then
+		-- Base has, current has not, color green (take these nodes to match)
 		return 0, 1, 0
 	elseif not compareNode.alloc and node.alloc then
+		-- Base has not, current has, color red (Remove nodes to match)
 		return 1, 0, 0
+	elseif compareNode.alloc and node.alloc and (node.allocMode or 0) ~= (compareNode.allocMode or 0) then
+		-- Both have, but in a different weapon set (or one has it outside of weapon sets)
+		return 0, 0, 1
 	elseif node.type == "Mastery" and compareNode.alloc and node.alloc and node.sd ~= compareNode.sd then
 		return 0, 0, 1
 	elseif node.type == "Socket" and compareNode.alloc and node.alloc then
@@ -163,7 +224,7 @@ function PassiveTreeViewClass:GetCompareNodeColor(node, compareNode, spec, build
 			return 0, 0, 1
 		end
 	end
-	return nodeDefaultColor
+	return 1, 1, 1
 end
 
 ---@param build Build
@@ -191,14 +252,14 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 				if event.key == "WHEELDOWN" then
 					spec.allocMode = math.max(0, spec.allocMode - 1)
 				elseif event.key == "WHEELUP" then
-					spec.allocMode = math.min(2, spec.allocMode + 1)
+					spec.allocMode = math.min(build.itemsTab:GetWeaponSetCount(), spec.allocMode + 1)
 				end
 			elseif event.key == "p" then
 				self.showHeatMap = not self.showHeatMap
 			elseif event.key == "d" and IsKeyDown("CTRL") then
 				self.showStatDifferences = not self.showStatDifferences
 			elseif event.key == "c" and IsKeyDown("CTRL") and self.hoverNode and self.hoverNode.type ~= "Socket" then
-				local result = "# ".. self.hoverNode.dn .. "\n"
+				local result = "# ".. self.hoverNode.dn .. " (#".. self.hoverNode.id ..")\n"
 				for _, line in ipairs(self.hoverNode.sd) do
 					result = result .. line .. "\n"
 				end
@@ -219,6 +280,8 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			elseif mOver then
 				if event.key == "RIGHTBUTTON" then
 					treeClick = "RIGHT"
+				elseif event.key == "MIDDLEBUTTON" and IsKeyDown("CTRL") and IsKeyDown("SHIFT") and build.itemsTab:GetWeaponSetCount() == 3 then
+					treeClick = "MIDDLE"
 				elseif event.key == "WHEELUP" and not IsKeyDown("ALT") then
 					self:Zoom(IsKeyDown("SHIFT") and 3 or 1, viewPort)
 				elseif event.key == "WHEELDOWN" and not IsKeyDown("ALT") then
@@ -248,10 +311,16 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 		end
 	end
 
-	-- Ctrl-click to zoom
+	-- Ctrl + Shift + LMB/RMB/MMB allocates directly into weapon set 1/2/3, Ctrl + LMB/RMB zooms
+	local clickAllocMode
 	if treeClick and IsKeyDown("CTRL") then
-		self:Zoom(treeClick == "RIGHT" and -2 or 2, viewPort)
-		treeClick = nil
+		if IsKeyDown("SHIFT") then
+			clickAllocMode = clickAllocModes[treeClick]
+			treeClick = "LEFT"
+		else
+			self:Zoom(treeClick == "RIGHT" and -2 or 2, viewPort)
+			treeClick = nil
+		end
 	end
 
 	-- Clamp zoom offset
@@ -273,7 +342,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			(y - offsetY) / scale
 	end
 
-	if IsKeyDown("SHIFT") then
+	if IsKeyDown("SHIFT") and not IsKeyDown("CTRL") then
 		-- Enable path tracing mode
 		self.traceMode = true
 		self.tracePath = self.tracePath or { }
@@ -288,7 +357,8 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 		-- Cursor is over the tree, check if it is over a node
 		local curTreeX, curTreeY = screenToTree(cursorX, cursorY)
 		for nodeId, node in pairs(spec.nodes) do
-			if node.rsq and node.group and not node.isProxy and not node.group.isProxy and not node.isAscendancyStart then
+			if node.rsq and node.group and not node.isProxy and not node.group.isProxy and not node.isAscendancyStart
+				and (not node.variantRequirement or spec:IsNodeVariantVisible(node)) then
 				-- Node has a defined size (i.e. has artwork)
 				local vX = curTreeX - node.x
 				local vY = curTreeY - node.y
@@ -313,7 +383,25 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			end
 		end
 	end
-
+	-- Hold Alt to keep the node's tooltip open, so the cursor can move into it.
+	-- Hovering another node outside the tooltip switches to that node instead
+	if IsKeyDown("ALT") and self.pinnedNode then
+		local tooltip, depth = self:GetTooltipUnderCursor()
+		-- The node's own tooltip can overlap the node, which should stay clickable
+		local inTooltip = tooltip and (depth > 0 or hoverNode ~= self.pinnedNode)
+		if inTooltip or not (hoverNode or hoverCompareNode) then
+			hoverNode = self.pinnedNode
+			hoverCompareNode = nil
+			treeClick = nil
+		end
+	end
+	local pinnedNode = IsKeyDown("ALT") and hoverNode or nil
+	if pinnedNode ~= self.pinnedNode or self.dragging then
+		self.keywordTooltips = { }
+	end
+	self.pinnedNode = pinnedNode
+	-- Set again by Draw, so it never describes a tooltip that is no longer shown
+	self.tooltip.drawnBounds = nil
 	unseenPathHover = hoverNode and hoverNode.id == 5571 and not hoverNode.alloc or false
 	self.hoverNode = hoverNode
 	-- If hovering over a node, find the path to it (if unallocated) or the list of dependent nodes (if allocated)
@@ -377,14 +465,14 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 	-- we always want to keep track of last used attribute
 	local function processAttributeHotkeys(switchAttribute)
 		if IsKeyDown("2") or IsKeyDown("S") then
-			spec.attributeIndex = 1
-			if switchAttribute then spec:SwitchAttributeNode(hoverNode.id, 1) end
+			spec.attributeIndex = spec:GetAttributeIndexForNodeId(hoverNode.id, "Strength")
+			if switchAttribute then spec:SwitchAttributeNode(hoverNode.id, spec.attributeIndex) end
 		elseif IsKeyDown("3") or IsKeyDown("D") then
-			spec.attributeIndex = 2
-			if switchAttribute then spec:SwitchAttributeNode(hoverNode.id, 2) end
+			spec.attributeIndex = spec:GetAttributeIndexForNodeId(hoverNode.id, "Dexterity")
+			if switchAttribute then spec:SwitchAttributeNode(hoverNode.id, spec.attributeIndex) end
 		elseif IsKeyDown("1") or IsKeyDown("I") then
-			spec.attributeIndex = 3
-			if switchAttribute then spec:SwitchAttributeNode(hoverNode.id, 3) end
+			spec.attributeIndex = spec:GetAttributeIndexForNodeId(hoverNode.id, "Intelligence")
+			if switchAttribute then spec:SwitchAttributeNode(hoverNode.id, spec.attributeIndex) end
 		end
 	end
 
@@ -422,6 +510,11 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 		return shouldBlock
 	end
 
+	-- Ascendancy nodes are always global, and their class switch popup can return early before the mode is restored
+	local prevAllocMode = spec.allocMode
+	if clickAllocMode and hoverNode and not hoverNode.ascendancyName then
+		spec.allocMode = clickAllocMode
+	end
 	if treeClick == "LEFT" then
 		if hoverNode then
 			-- User left-clicked on a node
@@ -535,8 +628,10 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 				end
 				if hoverNode.path and not shouldBlockGlobalNodeAllocation(hoverNode) then
 					-- Handle allocation of unallocated nodes
-					if hoverNode.isAttribute and not hotkeyPressed then
-						build.treeTab:ModifyAttributePopup(hoverNode)
+					if hoverNode.isMultipleChoiceVariant then
+						build.treeTab:ModifyVariantPopup(hoverNode)
+					elseif hoverNode.isAttribute and not hotkeyPressed then
+						build.treeTab:ModifyAttributePopup(hoverNode, spec.allocMode)
 					else
 						-- the odd conditional here is so the popup only calls AllocNode inside and to avoid duplicating some code
 						-- same flow for hotkey attribute and non attribute nodes
@@ -562,6 +657,8 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 					spec.nodeNotes[nodeId] = text
 					build.modFlag = true
 				end)
+			elseif hoverNode.alloc and hoverNode.isMultipleChoiceVariant then
+				build.treeTab:ModifyVariantPopup(hoverNode)
 			elseif hoverNode.alloc and (hoverNode.type == "Socket" or hoverNode.containJewelSocket) then
 				local slot = build.itemsTab.sockets[hoverNode.id]
 				if slot:IsEnabled() then
@@ -578,13 +675,10 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 					processAttributeHotkeys(hoverNode.isAttribute)
 				elseif hoverNode.isAttribute then
 					-- If the attribute node is already set to str, int, or dex create a toggle effect between attrs
-					if hoverNode.dn == "Intelligence" then
-						spec.attributeIndex = 1
-					elseif hoverNode.dn == "Dexterity" then
-						spec.attributeIndex = 3
-					elseif hoverNode.dn == "Strength" then
-						spec.attributeIndex = 2
+					if spec:GetAttributeIndexForNodeId(hoverNode.id, hoverNode.dn) > 0 then
+						spec.attributeIndex = spec:GetNextAttributeIndexForNodeId(hoverNode.id, hoverNode.dn)
 					end
+
 					spec:SwitchAttributeNode(hoverNode.id, spec.attributeIndex or 1)
 				end
 				spec:AllocNode(hoverNode, self.tracePath and hoverNode == self.tracePath[#self.tracePath] and self.tracePath)
@@ -593,8 +687,10 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			end
 		end
 	end
+	spec.allocMode = prevAllocMode
 
-	main:DrawBackground(viewPort)
+	-- Draw on the caller's sublayer so embedded views (e.g. breakdown node preview) aren't covered
+	main:DrawBackground(viewPort, true)
 
 	-- draw allocMode text
 	self:DrawAllocMode(spec.allocMode, viewPort)
@@ -711,11 +807,15 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 	local inactiveGray = "^xBFBFBF"
 	local brightRed = colorCodes.HIGHLIGHT
 	local brightGreen = "^x00FF00"
-	local alloc1Red = colorCodes.NEGATIVE
-	local alloc2Green = colorCodes.POSITIVE
 	local white = "^xFFFFFF"
 	local function renderConnector(connector)
 		local node1, node2 = spec.nodes[connector.nodeId1], spec.nodes[connector.nodeId2]
+
+		-- support for isHiddenConnection
+		if node1.isHideConnection or node2.isHideConnection then
+			return
+		end
+
 		connector.colour = white
 		local state = getState(node1, node2)
 		local baseState = state
@@ -733,18 +833,12 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			connector.colour = brightRed
 		end
 		if baseState == "Intermediate" and spec.allocMode > 0 and not connector.ascendancyName then
-			if spec.allocMode == 1 then
-				connector.colour = alloc1Red
-			elseif spec.allocMode == 2 then
-				connector.colour = alloc2Green
-			end
+			connector.colour = colorCodes["WEAPONSET" .. spec.allocMode]
 		end
 		if baseState == "Active" and state == "Active" and not connector.ascendancyName then
 			local allocMode = (node1 and node1.allocMode and node1.allocMode ~= 0 and node1.allocMode) or (node2 and node2.allocMode and node2.allocMode ~= 0 and node2.allocMode) or 0
-			if allocMode == 1 then
-				connector.colour = alloc1Red
-			elseif allocMode == 2 then
-				connector.colour = alloc2Green
+			if allocMode > 0 then
+				connector.colour = colorCodes["WEAPONSET" .. allocMode]
 			end
 		end
 
@@ -790,12 +884,16 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			and vpMinY <= connector.maxY and connector.minY <= vpMaxY then
 			local node1 = spec.nodes[connector.nodeId1]
 			local node2 = spec.nodes[connector.nodeId2]
+			if (node1.variantRequirement and not spec:IsNodeVariantVisible(node1)) or (node2.variantRequirement and not spec:IsNodeVariantVisible(node2)) then
+				goto continueConnector
+			end
 			if not node1.unlockConstraint and not node2.unlockConstraint then
 				renderConnector(connector)
 			elseif self:checkUnlockConstraints(build, node1) and self:checkUnlockConstraints(build, node2) then
 				renderConnector(connector)
 			end
 		end
+		::continueConnector::
 	end
 
 	for _, subGraph in pairs(spec.subGraphs) do
@@ -861,12 +959,11 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 
 		local function prepSearch(search)
 			search = search:lower()
-			--gsub("([%[%]%%])", "%%%1")
 			local searchWords = {}
-			for matchstring, v in search:gmatch('"([^"]*)"') do
-				searchWords[#searchWords+1] = matchstring
-				search = search:gsub('"'..matchstring:gsub("([%(%)])", "%%%1")..'"', "")
-			end
+			search = search:gsub('"([^"]*)"', function(phrase)
+				searchWords[#searchWords+1] = phrase
+				return " "
+			end)
 			for matchstring, v in search:gmatch("(%S*)") do
 				if matchstring:match("%S") ~= nil then
 					searchWords[#searchWords+1] = matchstring
@@ -898,7 +995,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 		for _, connection in ipairs(hoverNode.connections) do
 			-- draw connections by hand
 			local node2 = spec.nodes[connection.id]
-			if connection.orbit ~= 0 and tree.orbitRadii[math.abs(connection.orbit) + 1] then
+			if node2 ~= nil and connection.orbit ~= 0 and tree.orbitRadii[math.abs(connection.orbit) + 1] then
 				local r =  tree.orbitRadii[math.abs(connection.orbit) + 1] * tree.scaleImage
 
 				local dx, dy = node2.x - node1.x, node2.y - node1.y
@@ -928,13 +1025,16 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 	-- Draw the nodes
 	local halfGray = "^x808080"
 	for nodeId, node in pairs(spec.nodes) do
+		if node.variantRequirement and not spec:IsNodeVariantVisible(node) then
+			goto continueNode
+		end
 		-- Determine the base and overlay images for this node based on type and state
 		local compareNode = self.compareSpec and self.compareSpec.nodes[nodeId] or nil
 
 		local base, overlay, effect
 		local isAlloc = node.alloc or build.calcsTab.mainEnv.grantedPassives[nodeId] or (compareNode and compareNode.alloc)
 		local allocMode = nodeWillAllocateWithAllocMode(node) and spec.allocMode or node.allocMode
-		local allocModeColor = not self.showHeatMap and not launch.devModeAlt and not compareNode and allocMode and allocMode > 0 and not nodeWillChangeAllocMode(node)
+		local allocModeColor = not self.showHeatMap and not launch.devModeAlt and not compareNode and isAlloc and allocMode and allocMode > 0 and not nodeWillChangeAllocMode(node)
 		SetDrawLayer(nil, 25)
 		if node.type == "ClassStart" then
 			overlay = nil
@@ -1029,20 +1129,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 					end
 				end
 			else
-				if compareNode then
-					if compareNode.alloc and not node.alloc then
-						-- Base has, current has not, color green (take these nodes to match)
-						SetDrawColor(0, 1, 0)
-					elseif not compareNode.alloc and node.alloc then
-						-- Base has not, current has, color red (Remove nodes to match)
-						SetDrawColor(1, 0, 0)
-					else
-						-- Both have or both have not, use white
-						SetDrawColor(1, 1, 1)
-					end
-				else
-					SetDrawColor(1, 1, 1)
-				end
+				SetDrawColor(self:GetCompareNodeColor(node, compareNode, spec, build))
 			end
 		elseif launch.devModeAlt then
 			-- Debug display
@@ -1054,20 +1141,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 				SetDrawColor(0, 0, 0)
 			end
 		else
-			if compareNode then
-				if compareNode.alloc and not node.alloc then
-					-- Base has, current has not, color green (take these nodes to match)
-					SetDrawColor(0, 1, 0)
-				elseif not compareNode.alloc and node.alloc then
-					-- Base has not, current has, color red (Remove nodes to match)
-					SetDrawColor(1, 0, 0)
-				else
-					-- Both have or both have not, use white
-					SetDrawColor(1, 1, 1)
-				end
-			else
-				SetDrawColor(1, 1, 1)
-			end
+			SetDrawColor(self:GetCompareNodeColor(node, compareNode, spec, build))
 		end
 
 		-- Draw mastery effect artwork
@@ -1085,6 +1159,15 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			self:DrawAsset(effect, scrX, scrY, scale)
 			SetDrawColor(1, 1, 1)
 			SetDrawLayer(nil, 25)
+		end
+
+		-- Quest reward frames are solid discs, so they are drawn below the icon
+		if overlay and node.isQuestReward then
+			local overlayImage = tree:GetAssetByName(overlay)
+			overlayImage.width = node.targetSize["overlay"].width
+			overlayImage.height = node.targetSize["overlay"].height
+			self:DrawAsset(overlayImage, scrX, scrY, scale)
+			overlay = nil
 		end
 
 		-- Draw base artwork
@@ -1105,12 +1188,17 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 				self:DrawAsset(base, scrX, scrY, scale)
 			else
 
-				if not self.showHeatMap and not launch.devModeAlt and not node.alloc then
+				local shouldFadeOut = not self.showHeatMap
+					and not launch.devModeAlt
+					and not node.alloc
+					and not (node.name == hoverNode?.name)
+				if shouldFadeOut then
 					SetDrawColor(halfGray)
 				end
 
 				self:DrawAsset(base, scrX, scrY, scale)
-				if not self.showHeatMap and not launch.devModeAlt and not node.alloc then
+
+				if shouldFadeOut then
 					SetDrawColor(1, 1, 1, 1);
 				end
 			end
@@ -1118,7 +1206,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 
 		if overlay then
 			if allocModeColor then
-				SetDrawColor(allocMode == 1 and alloc1Red or alloc2Green)
+				SetDrawColor(colorCodes["WEAPONSET" .. allocMode])
 			end
 			-- Draw overlay
 			if node.type ~= "ClassStart" and node.type ~= "AscendClassStart" then
@@ -1146,8 +1234,10 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 							end
 						else
 							-- Jewel in socket is not Thread of Hope or similar
+							-- Use the increased radii instead of the base ones if the socketed jewel is upgraded
+							local isIncreased = jewel and spec:GetJewelRadiusIndex(jewel) ~= jewel.jewelRadiusIndex
 							for index, data in ipairs(build.data.jewelRadius) do
-								if hoverNode.nodesInRadius[index][node.id] then
+								if (not data.increased) == (not isIncreased) and hoverNode.nodesInRadius[index][node.id] then
 									-- Draw normal jewel radii
 									if data.inner == 0 then
 										SetDrawColor(data.col)
@@ -1178,6 +1268,17 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 				SetDrawColor(1, 1, 1)
 			end
 		end
+		-- Quest reward choices show the number of the selected option
+		local variantOverride = node.isQuestReward and node.alloc and spec.hashOverrides[nodeId]
+		if variantOverride and variantOverride.variantIndex then
+			local numberImage = tree:GetAssetByName("GoldenNumber" .. variantOverride.variantIndex)
+			if numberImage then
+				numberImage.width = node.targetSize["number"].width
+				numberImage.height = node.targetSize["number"].height
+				self:DrawAsset(numberImage, scrX, scrY, scale)
+			end
+		end
+
 		if self.searchStrResults[nodeId] then
 			-- Node matches the search string, show the highlight circle
 			SetDrawLayer(nil, 30)
@@ -1255,6 +1356,9 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			else
 				self.tooltip:Draw(m_max(ttX, viewPort.x), m_min(nodeY, viewPort.height - ttHeight + viewPort.y), nil, nil, viewPort)
 			end
+			if self.pinnedNode then
+				self:DrawKeywordTooltips(viewPort)
+			end
 			SetDrawLayer(nil, 99)
 			-- draw below main tooltip
 			if fatSkill then
@@ -1266,11 +1370,13 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 					viewPort)
 			end
 		end
+		::continueNode::
 	end
 
 	-- Draw ring overlays for jewel sockets
-	local function drawJewelRadius(jewel, scrX, scrY, tint)
-		local radData = build.data.jewelRadius[jewel.jewelRadiusIndex]
+	local function drawJewelRadius(jewel, scrX, scrY, tint, jewelSpec)
+		-- Use the spec the ring belongs to, so compared trees can differ (e.g. Baryanic Leylines)
+		local radData = build.data.jewelRadius[jewelSpec:GetJewelRadiusIndex(jewel)]
 		local outerSize = radData.outer * data.gameConstants["PassiveTreeJewelDistanceMultiplier"] * scale
 		local innerSize = radData.inner * data.gameConstants["PassiveTreeJewelDistanceMultiplier"] * scale * 1.06
 		SetDrawColor(tint[1], tint[2], tint[3], tint[4])
@@ -1307,6 +1413,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			self:DrawImageRotated(self.jewelShadedInnerRingFlipped, scrX, scrY, innerSize * 2, innerSize * 2, 0.7)
 		end
 	end
+
 	SetDrawLayer(nil, 25)
 	for nodeId in pairs(tree.sockets) do
 		local node = spec.nodes[nodeId]
@@ -1318,6 +1425,9 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			if node == hoverNode then
 				local effectiveJewel = jewel or cJewel
 				local isThreadOfHope = effectiveJewel and effectiveJewel.jewelRadiusLabel == "Variable"
+				-- Preview the increased radii instead of the base ones if the socketed jewel is upgraded
+				local jewelSpec = jewel and spec or self.compareSpec
+				local isIncreased = effectiveJewel and jewelSpec and jewelSpec:GetJewelRadiusIndex(effectiveJewel) ~= effectiveJewel.jewelRadiusIndex
 				for _, radData in ipairs(build.data.jewelRadius) do
 					local outerSize = radData.outer * data.gameConstants["PassiveTreeJewelDistanceMultiplier"] * scale
 					local innerSize = radData.inner * data.gameConstants["PassiveTreeJewelDistanceMultiplier"] * scale
@@ -1330,7 +1440,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 						end
 					else
 						-- Standard jewel: draw the full-disc radii (inner == 0)
-						if innerSize == 0 then
+						if innerSize == 0 and (not radData.increased) == (not isIncreased) then
 							SetDrawColor(radData.col)
 							DrawImage(self.ring, scrX - outerSize, scrY - outerSize, outerSize * 2, outerSize * 2)
 						end
@@ -1341,12 +1451,16 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 				local pHasRadius = jewel and jewel.jewelRadiusIndex
 				local cHasRadius = cJewel and cJewel.jewelRadiusIndex
 				local sameJewel = compareJewelsEqual(jewel, cJewel)
+				if sameJewel and pHasRadius and cHasRadius then
+					-- Identical jewels can have different radii when only one spec has a Time-Lost radius upgrade
+					sameJewel = spec:GetJewelRadiusIndex(jewel) == self.compareSpec:GetJewelRadiusIndex(cJewel)
+				end
 				if pHasRadius then
 					local tint = (not self.compareSpec or sameJewel) and JEWEL_RADIUS_TINT_NEUTRAL or JEWEL_RADIUS_TINT_PRIMARY_ONLY
-					drawJewelRadius(jewel, scrX, scrY, tint)
+					drawJewelRadius(jewel, scrX, scrY, tint, spec)
 				end
 				if cHasRadius and not sameJewel then
-					drawJewelRadius(cJewel, scrX, scrY, JEWEL_RADIUS_TINT_COMPARE_ONLY)
+					drawJewelRadius(cJewel, scrX, scrY, JEWEL_RADIUS_TINT_COMPARE_ONLY, self.compareSpec)
 				end
 			end
 		end
@@ -1388,7 +1502,7 @@ function PassiveTreeViewClass:DrawAsset(data, x, y, scale, isHalf)
 		DrawImage(data.handle, x - width, y, width * 2, height * 2, 0, 1, 1, 0)
 	else
 		if data[2] then
-			DrawImage(data.handle, x - width, y - height, width * 2, height * 2, data[1], data[2], data[3], data[4], data[5])
+			DrawImage(data.handle, x - width, y - height, width * 2, height * 2, data[1], data[2], data[3], data[4], data[5] or 1)
 		else
 			DrawImage(data.handle, x - width, y - height, width * 2, height * 2, data[1])
 		end
@@ -1438,7 +1552,7 @@ function PassiveTreeViewClass:DrawImageRotated(handle, x, y, width, height, angl
 			-- bottom-left
 			data[1], data[4],
 			-- stack idx
-			data[5]
+			data[5] or 1
 		)
 	else
 		error("Invalid DrawImageRotated data length")
@@ -1490,7 +1604,7 @@ function PassiveTreeViewClass:DrawQuadAndRotate(data, xTree, yTree, angleRad, tr
 			-- bottom-left
 			data[1], data[4],
 			-- stack idx
-			data[5]
+			data[5] or 1
 		)
 	else
 		error("Invalid DrawQuadAndRotate data length")
@@ -1514,15 +1628,16 @@ function PassiveTreeViewClass:Zoom(level, viewPort)
 end
 
 ---@param build Build
-function PassiveTreeViewClass:Focus(x, y, viewPort, build)
-	self.zoomLevel = 20
+function PassiveTreeViewClass:Focus(node, viewPort, build)
+	self.zoomLevel = 12
 	self.zoom = 1.2 ^ self.zoomLevel
 
 	local tree = build.spec.tree
 	local scale = m_min(viewPort.width, viewPort.height) / tree.size * self.zoom
 
-	self.zoomX = -x * scale
-	self.zoomY = -y * scale
+	self.zoomX = -node.x * scale
+	self.zoomY = -node.y * scale
+	self.searchStr = tostring(node.id)
 end
 
 function PassiveTreeViewClass:DoesNodeMatchSearchParams(build, node)
@@ -1530,7 +1645,7 @@ function PassiveTreeViewClass:DoesNodeMatchSearchParams(build, node)
 		return
 	end
 
-	if node.unlockConstraint and not self:checkUnlockConstraints(build, node) then
+	if node.unlockConstraint and not self:checkUnlockConstraints(build, node) or node.variantRequirement and not build.spec:IsNodeVariantVisible(node) then
 		return
 	end
 
@@ -1607,13 +1722,20 @@ function PassiveTreeViewClass:DoesNodeMatchSearchParams(build, node)
 		end
 	end
 
-	-- Check node id for devs
+	-- Check node id, allowing partial matches for devs
+	local nodeId = tostring(node.id)
 	if launch.devMode then
-		err, needMatches = PCall(search, tostring(node.id), needMatches)
+		err, needMatches = PCall(search, nodeId, needMatches)
 		if err then return false end
-		if #needMatches == 0 then
-			return true
+	else
+		for i = #needMatches, 1, -1 do
+			if needMatches[i] == nodeId then
+				table.remove(needMatches, i)
+			end
 		end
+	end
+	if #needMatches == 0 then
+		return true
 	end
 end
 
@@ -1635,7 +1757,7 @@ function PassiveTreeViewClass:AddNodeName(tooltip, node, build)
 	else
 		tooltip.tooltipHeader = tooltipMap[node.type] or "UNKNOWN"
 	end
-	if node.unlockConstraint then
+	if node.unlockConstraint and node.unlockConstraint.ascendancy then
 		tooltip.tooltipHeader = "ORACLE_" .. tooltip.tooltipHeader
 	end
 	local nodeName = node.dn
@@ -1764,8 +1886,19 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 		tooltip:AddSeparator(14)
 	end
 
+	local showedVariantHeader = false
 	local function addModInfoToTooltip(node, i, line, localIncEffect)
-		if node.mods[i] then
+		if node.mods[i] and node.mods[i].isVariantName then
+			tooltip:AddSeparator(14)
+			if not showedVariantHeader then
+				tooltip:AddLine(14, "^7Available node options are:")
+				tooltip:AddLine(6, "")
+				showedVariantHeader = true
+			end
+			if line ~= node.dn then
+				tooltip:AddLine(fontSizeBig, "^xF8E6CA" .. line, "FONTIN")
+			end
+		elseif node.mods[i] then
 			if launch.devModeAlt and node.mods[i].list then
 				-- Modifier debugging info
 				local modStr
@@ -1781,7 +1914,7 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 			end
 
 			-- Apply Inc Node scaling from Hulking Form + Radius Jewels only visually
-			if (((incSmallPassiveSkillEffect + localIncEffect) > 0 and node.type == "Normal") or (localIncEffect > 0 and node.type == "Notable")) and not node.isAttribute and not node.ascendancyName and node.mods[i].list then
+			if (((incSmallPassiveSkillEffect + localIncEffect) ~= 0 and node.type == "Normal") or (localIncEffect > 0 and node.type == "Notable")) and not node.isQuestReward and not node.isAttribute and not node.ascendancyName and node.mods[i].list then
 				local base = (localIncEffect or 0)
 				local scale = 1 + ((node.type == "Normal" and ((incSmallPassiveSkillEffect or 0) + base) or base) / 100)
 
@@ -1851,7 +1984,7 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 		local localIncEffect = 0
 		local hasWSCondition = false
 		local newSd = copyTable(mNode.sd)
-		local weaponSet = build.calcsTab.mainEnv and build.calcsTab.mainEnv.weaponSet or (build.itemsTab.activeItemSet.useSecondWeaponSet and 2 or 1)
+		local weaponSet = build.calcsTab.mainEnv and build.calcsTab.mainEnv.weaponSet or build.itemsTab.activeItemSet.weaponSet
 		for _, mod in ipairs(mNode.finalModList) do
 			-- if the jewelMod has a WS Condition, only add the incEffect given it matches the activeWeaponSet
 			-- otherwise the mod came from a jewel that is allocMode 0, so it always applies
@@ -1859,9 +1992,9 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 				if modCriteria.type == "Condition" and modCriteria.var and modCriteria.var:match("^WeaponSet") then
 					if tonumber(modCriteria.var:match("(%d)")) == weaponSet then
 						if mod.name == "JewelSmallPassiveSkillEffect" then
-							localIncEffect = mod.value
+							localIncEffect = localIncEffect + mod.value
 						elseif mod.name == "JewelNotablePassiveSkillEffect" then
-							localIncEffect = mod.value
+							localIncEffect = localIncEffect + mod.value
 						elseif mod.parsedLine then
 							mergeStats(newSd, mod.parsedLine, build.spec)
 						end
@@ -1871,9 +2004,9 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 			end
 			if not hasWSCondition then
 				if mod.name == "JewelSmallPassiveSkillEffect" then
-					localIncEffect = mod.value
+					localIncEffect = localIncEffect + mod.value
 				elseif mod.name == "JewelNotablePassiveSkillEffect" then
-						localIncEffect = mod.value
+						localIncEffect = localIncEffect + mod.value
 				elseif mod.parsedLine then
 					mergeStats(newSd, mod.parsedLine, build.spec)
 				end
@@ -1887,11 +2020,42 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 	-- we only want to run the timeLost function on a node that can could be in a jewel socket radius of up to Large
 	-- essentially trying to avoid calling ProcessStats for a Normal/Notable node that can't possibly be affected
 	-- loops potentially every socket (24) until itemsTab is loaded or a jewel socket is hovered, then it will only loop the allocated sockets
+	-- Radius indexes to probe: Very Large (4) plus any Time-Lost upgrade tiers (e.g. Baryanic Leylines'
+	-- "Very Large +40%" at 16) that the current build actually has access to.
+	local radiusProbeIndexes = { 4 }
+	local timeLostRadiusUpgrade = build.calcsTab and build.calcsTab.mainEnv and build.calcsTab.mainEnv.modDB
+		and build.calcsTab.mainEnv.modDB:Sum("INC", nil, "NonUniqueTimeLostJewelRadius") or 0
+	if timeLostRadiusUpgrade > 0 and data.nonUniqueTimeLostJewelRadiusUpgrades then
+		for pct, map in pairs(data.nonUniqueTimeLostJewelRadiusUpgrades) do
+			if pct <= timeLostRadiusUpgrade then
+				for _, upgradedIndex in pairs(map) do
+					local seen = false
+					for _, existing in ipairs(radiusProbeIndexes) do
+						if existing == upgradedIndex then
+							seen = true
+							break
+						end
+					end
+					if not seen then
+						t_insert(radiusProbeIndexes, upgradedIndex)
+					end
+				end
+			end
+		end
+	end
 	local function isNodeInARadius(node)
 		local isInRadius = false
 		for id, socket in pairs(build.itemsTab.sockets) do
 			if build.itemsTab.activeSocketList and socket.inactive == false or socket.inactive == nil then
-				isInRadius = isInRadius or (build.spec.nodes[id] and build.spec.nodes[id].nodesInRadius and build.spec.nodes[id].nodesInRadius[4][node.id] ~= nil)
+				local socketNode = build.spec.nodes[id]
+				if socketNode and socketNode.nodesInRadius then
+					for _, radiusIndex in ipairs(radiusProbeIndexes) do
+						if socketNode.nodesInRadius[radiusIndex] and socketNode.nodesInRadius[radiusIndex][node.id] ~= nil then
+							isInRadius = true
+							break
+						end
+					end
+				end
 				if isInRadius then break end
 			end
 		end
@@ -1912,9 +2076,11 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 		if not (mNode.isAttribute and not mNode.conqueredBy) and (mNode.type == "Normal" or mNode.type == "Notable") and isNodeInARadius(node) then
 			localIncEffect = processTimeLostModsAndGetLocalEffect(mNode, build)
 		end
+		tooltip.keywords = tooltip == self.tooltip and mNode.keywords
 		for i, line in ipairs(mNode.sd) do
 			addModInfoToTooltip(mNode, i, line, localIncEffect)
 		end
+		tooltip.keywords = nil
 		-- add child tooltip for skills
 		self.skillTooltip:Clear()
 		self.skillTooltip.maxWidth = 600
@@ -2008,6 +2174,18 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 		tooltip:AddLine(14, colorCodes.TIP.."Tip: Press Ctrl+D to enable the display of stat differences.")
 	end
 
+	-- add isOnlyWeaponSet warning message if allow mode is 0
+	if node.isOnlyWeaponSet and build.spec.allocMode == 0 then
+		tooltip:AddSeparator(14)
+		tooltip:AddLine(14, "^1This node can only be allocated to a weapon set, but you are not in weapon set allocation mode.")
+	end
+
+	-- add isQuestFlagNode warning message
+	if node.isQuestFlagNode then
+		tooltip:AddSeparator(14)
+		tooltip:AddLine(14, "^1This node is a quest flag node and may have special allocation requirements in game.")
+	end
+
 	-- Pathing distance
 	tooltip:AddSeparator(14)
 	if node.path and #node.path > 0 then
@@ -2081,6 +2259,9 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 	else
 		tooltip:AddLine(14, colorCodes.TIP.."Tip: Hold Ctrl to hide this tooltip.")
 		tooltip:AddLine(14, colorCodes.TIP.."Tip: Press Ctrl+C to copy this node's text.")
+		if node.keywords and tooltip == self.tooltip then
+			tooltip:AddLine(14, colorCodes.TIP.."Tip: Hold Alt and hover an underlined keyword to see what it means.")
+		end
 	end
 	-- Per-node author note (Shift+Right-Click to set/edit) emitted into the PoE2 .build export.
 	if node.id and build.spec and build.spec.nodeNotes then
@@ -2154,14 +2335,10 @@ function PassiveTreeViewClass:AddGlobalNodeWarningsToTooltip(tooltip, node, buil
 end
 
 function PassiveTreeViewClass:DrawAllocMode(allocMode, viewPort)
-	local rgbColor
 	if allocMode == 0 then
 		return
-	elseif allocMode == 1 then
-		rgbColor = hexToRGB(colorCodes["NEGATIVE"]:sub(3))
-	elseif allocMode == 2 then
-		rgbColor = hexToRGB(colorCodes["POSITIVE"]:sub(3))
 	end
+	local rgbColor = hexToRGB(colorCodes["WEAPONSET" .. allocMode]:sub(3))
 
 	SetDrawLayer(nil, 80)
 	SetDrawColor(rgbColor[1], rgbColor[2], rgbColor[3], 0.4)
@@ -2182,7 +2359,7 @@ function PassiveTreeViewClass:checkUnlockConstraints(build, node)
 	end
 	if node.unlockConstraint then
 			for _, nodeId in ipairs(node.unlockConstraint.nodes) do
-				if nodeId and not build.spec.nodes[nodeId].alloc then
+				if nodeId and not build.spec.nodes[nodeId]?.alloc then
 					return false
 				end
 			end

@@ -3,13 +3,18 @@
 
 return {
 	[1]={
+		stats={
+			[1]="attack_speed_cannot_be_modified"
+		}
+	},
+	[2]={
 		[1]={
 		},
 		stats={
 			[1]="active_skill_area_of_effect_radius"
 		}
 	},
-	[2]={
+	[3]={
 		[1]={
 			[1]={
 				[1]={
@@ -42,7 +47,8 @@ return {
 			[1]="active_skill_base_area_of_effect_radius"
 		}
 	},
-	["active_skill_area_of_effect_radius"]=1,
-	["active_skill_base_area_of_effect_radius"]=2,
+	["active_skill_area_of_effect_radius"]=2,
+	["active_skill_base_area_of_effect_radius"]=3,
+	["attack_speed_cannot_be_modified"]=1,
 	parent="skill_stat_descriptions"
 }

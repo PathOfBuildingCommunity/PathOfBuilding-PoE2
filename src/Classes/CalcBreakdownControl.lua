@@ -13,6 +13,7 @@ local m_cos = math.cos
 local m_pi = math.pi
 local band = AND64  -- bit.band
 
+local graph = require("Modules.BreakdownGraph")
 ---@class CalcBreakdownControl: Control, ControlHost
 local CalcBreakdownClass = newClass("CalcBreakdownControl", "Control", "ControlHost")
 
@@ -176,6 +177,14 @@ function CalcBreakdownClass:AddBreakdownSection(sectionData)
 		})
 	end
 
+	if breakdown.graph then
+		t_insert(self.sectionList, {
+			type = "GRAPH",
+			graph = breakdown.graph,
+			width = 400,
+			height = 200,
+		})
+	end
 	if breakdown.rowList and #breakdown.rowList > 0 then
 		-- sort by the first column (the value)
 		local rowList = copyTable(breakdown.rowList, true)
@@ -358,6 +367,8 @@ function CalcBreakdownClass:AddModSection(sectionData, modList)
 		end)
 	end
 
+	local modActor = sectionData.enemy and actor.enemy or actor
+	local breakdown = sectionData.breakdown or (self.sourceData and self.sourceData[1] and self.sourceData[1].breakdown)
 	local sourceTotals = { }
 	if not modList and not sectionData.modSource then
 		-- Build list of totals from each modifier source
@@ -369,10 +380,7 @@ function CalcBreakdownClass:AddModSection(sectionData, modList)
 				types[row.mod.type] = true
 				t_insert(typeList, row.mod.type)
 			end
-			if not row.mod.source then
-				ConPrintTable(row.mod)
-			end
-			local sourceType = row.mod.source:match("[^:]+")
+			local sourceType = modLib.getSourceType(row.mod, modActor, breakdown or row.mod.name)
 			if not sourceTotals[sourceType] then
 				sourceTotals[sourceType] = { }
 			end
@@ -417,7 +425,7 @@ function CalcBreakdownClass:AddModSection(sectionData, modList)
 			-- Multiple stat names specified, add this modifier's stat to the table
 			row.name = self:FormatModName(row.mod.name)
 		end
-		local sourceType = row.mod.source:match("[^:]+") or ""
+		local sourceType = modLib.getSourceType(row.mod, modActor, breakdown or row.mod.name)
 		row.source = sourceType
 		if not modList and not sectionData.modSource then
 			-- No modifier source specified, add the source type to the table
@@ -460,8 +468,6 @@ function CalcBreakdownClass:AddModSection(sectionData, modList)
 			row.sourceName = row.mod.source:match("Pantheon:(.+)")
 		elseif sourceType == "Spectre" then
 			row.sourceName = row.mod.source:match("Spectre:(.+)")
-		elseif sourceType == "Quest" then
-			row.sourceName = row.mod.source:match("Quest:(.+)")
 		elseif sourceType == "Custom" then
 			row.sourceName = row.mod.source:match("Custom:(.+)")
 		elseif sourceType == "Rune" then
@@ -642,6 +648,7 @@ function CalcBreakdownClass:DrawBreakdownTable(viewPort, x, y, section)
 						ttFunc(self.tooltip)
 						self.tooltip:Draw(col.x, rowY, col.width, 12, viewPort)
 					elseif ttNode and ttNode.x and ttNode.y then -- The source "node" from cluster jewels don't know their location because it's the abstract node in tree.lua rather than the generated node from the cluster jewel.
+						self.hoverNode = ttNode
 						local viewerX = col.x + col.width + 5
 						if viewPort.x + viewPort.width < viewerX + 304 then
 							viewerX = col.x - 309
@@ -750,6 +757,7 @@ function CalcBreakdownClass:Draw(viewPort)
 	DrawImage(nil, x + width - borderThickness, y, borderThickness, height)
 	SetDrawLayer(nil, 10)
 	self:DrawControls(viewPort)
+	self.hoverNode = nil
 	-- Draw the sections
 	y = y - scrollBar.offset
 	for i, section in ipairs(self.sectionList) do
@@ -768,6 +776,8 @@ function CalcBreakdownClass:Draw(viewPort)
 			SetDrawColor(1, 1, 1)
 			DrawImage(nil, x + 2, sectionY, section.width - 4, section.height)
 			self:DrawRadiusVisual(x + 4, sectionY + 2, section.width - 8, section.height - 4, section.radius)
+		elseif section.type == "GRAPH" then
+			graph.DrawGraph(x + 1, sectionY + 1, section.width - 2, section.height - 2, section.graph)
 		end
 	end
 	SetDrawLayer(nil, 0)
@@ -791,6 +801,13 @@ function CalcBreakdownClass:OnKeyDown(key, doubleClick)
 				self.calcsTab:ClearDisplayStat()
 			end
 			self.shown = false
+			return
+		end
+		local node = self.hoverNode
+		if key == "LEFTBUTTON" and node then
+			local build = self.calcsTab.build
+			build.treeTab.jumpToNode = node
+			build.viewMode = "TREE"
 			return
 		end
 	end

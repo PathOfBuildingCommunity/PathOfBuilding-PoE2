@@ -89,13 +89,13 @@ return {
 		[1]={
 		},
 		stats={
-			[1]="skill_effect_duration"
+			[1]="skill_ground_effect_duration"
 		}
 	},
 	["active_skill_area_of_effect_radius"]=3,
 	["active_skill_base_area_of_effect_radius"]=4,
 	["base_skill_effect_duration"]=5,
 	parent="specific_skill_stat_descriptions/toxic_grenade_statset_0",
-	["skill_effect_duration"]=6,
+	["skill_ground_effect_duration"]=6,
 	["total_number_of_projectiles_to_fire_from_stats"]=2
 }

@@ -32,54 +32,23 @@ return {
 			}
 		},
 		stats={
-			[1]="igneous_shield_charge_up_time_ms"
+			[1]="base_cooldown_modifiable_repeat_interval_ms"
 		}
 	},
 	[2]={
 		[1]={
 			[1]={
-				[1]={
-					k="negate",
-					v=1
-				},
-				["gem_quality"]=true,
 				limit={
 					[1]={
 						[1]="#",
 						[2]="#"
 					}
 				},
-				text="{0}% reduced Imbuement time"
-			},
-			[2]={
-				[1]={
-					k="negate",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]="#",
-						[2]=-1
-					}
-				},
-				text="{0}% reduced Imbuement time"
-			},
-			[3]={
-				[1]={
-					k="negate",
-					v=1
-				},
-				limit={
-					[1]={
-						[1]=1,
-						[2]="#"
-					}
-				},
-				text="{0}% increased Imbuement time"
+				text="Modifiers to Cooldown Recovery Rate also apply to\nImbuement rate"
 			}
 		},
 		stats={
-			[1]="igneous_shield_charge_up_time_+%"
+			[1]="cooldown_recovery_modifiers_also_apply_to_repeat_interval"
 		}
 	},
 	[3]={
@@ -125,12 +94,12 @@ return {
 		[1]={
 		},
 		stats={
-			[1]="virtual_igneous_shield_charge_up_time_ms"
+			[1]="virtual_cooldown_modifiable_repeat_interval_ms"
 		}
 	},
-	["igneous_shield_charge_up_time_+%"]=2,
-	["igneous_shield_charge_up_time_ms"]=1,
+	["base_cooldown_modifiable_repeat_interval_ms"]=1,
+	["cooldown_recovery_modifiers_also_apply_to_repeat_interval"]=2,
 	parent="skill_stat_descriptions",
 	["skill_igneous_shield_grants_block_chance_+%"]=3,
-	["virtual_igneous_shield_charge_up_time_ms"]=4
+	["virtual_cooldown_modifiable_repeat_interval_ms"]=4
 }

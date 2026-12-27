@@ -8,13 +8,33 @@ return {
 		}
 	},
 	[2]={
+		stats={
+			[1]="display_skill_hits_with_both_weapons_when_dual_wielding"
+		}
+	},
+	[3]={
+		stats={
+			[1]="active_skill_damage_+%_final_while_dual_wielding"
+		}
+	},
+	[4]={
+		stats={
+			[1]="active_skill_attack_speed_+%_final_while_dual_wielding"
+		}
+	},
+	[5]={
+		stats={
+			[1]="double_number_of_projectiles_from_dual_wielding"
+		}
+	},
+	[6]={
 		[1]={
 		},
 		stats={
 			[1]="active_skill_area_of_effect_radius"
 		}
 	},
-	[3]={
+	[7]={
 		[1]={
 			[1]={
 				limit={
@@ -23,7 +43,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="While Dual Wielding, fires twice as many Projectiles with {0}% more attack speed"
+				text="While Dual Wielding, fires twice as many Projectiles distributed between your weapons, with {0}% more attack speed"
 			},
 			[2]={
 				[1]={
@@ -36,14 +56,14 @@ return {
 						[2]=-1
 					}
 				},
-				text="While Dual Wielding, fires twice as many Projectiles with {0}% less attack speed"
+				text="While Dual Wielding, fires twice as many Projectiles distributed between your weapons, with {0}% less attack speed"
 			}
 		},
 		stats={
 			[1]="active_skill_attack_speed_+%_final_while_dual_wielding"
 		}
 	},
-	[4]={
+	[8]={
 		[1]={
 			[1]={
 				[1]={
@@ -76,9 +96,12 @@ return {
 			[1]="active_skill_base_area_of_effect_radius"
 		}
 	},
-	["active_skill_area_of_effect_radius"]=2,
-	["active_skill_attack_speed_+%_final_while_dual_wielding"]=3,
-	["active_skill_base_area_of_effect_radius"]=4,
+	["active_skill_area_of_effect_radius"]=6,
+	["active_skill_attack_speed_+%_final_while_dual_wielding"]=7,
+	["active_skill_base_area_of_effect_radius"]=8,
+	["active_skill_damage_+%_final_while_dual_wielding"]=3,
 	["base_skill_effect_duration"]=1,
+	["display_skill_hits_with_both_weapons_when_dual_wielding"]=2,
+	["double_number_of_projectiles_from_dual_wielding"]=5,
 	parent="skill_stat_descriptions"
 }

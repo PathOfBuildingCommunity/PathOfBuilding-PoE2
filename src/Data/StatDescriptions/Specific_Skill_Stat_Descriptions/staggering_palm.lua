@@ -37,12 +37,28 @@ return {
 	},
 	[2]={
 		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Dashes and Strikes additional valid targets"
+			}
+		},
+		stats={
+			[1]="skill_can_flicker"
+		}
+	},
+	[3]={
+		[1]={
 		},
 		stats={
 			[1]="skill_effect_duration"
 		}
 	},
-	[3]={
+	[4]={
 		[1]={
 			[1]={
 				[1]={
@@ -77,6 +93,7 @@ return {
 	},
 	["base_skill_effect_duration"]=1,
 	parent="skill_stat_descriptions",
-	["skill_effect_duration"]=2,
-	["staggering_palm_buff_max_duration_ms"]=3
+	["skill_can_flicker"]=2,
+	["skill_effect_duration"]=3,
+	["staggering_palm_buff_max_duration_ms"]=4
 }

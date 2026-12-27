@@ -131,7 +131,7 @@ describe("TestFacebreaker", function()
 		build.configTab.input.customMods = "Hollow Palm Technique"
 		build.configTab:BuildModList()
 		runCallback("OnFrame")
-		build.skillsTab:PasteSocketGroup("Quarterstaff Strike 1/0  1")
+		build.skillsTab:PasteSocketGroup("skillId:MeleeQuarterstaffPlayer Quarterstaff Strike 1/0  1")
 		runCallback("OnFrame")
 		local skillModList = build.calcsTab.mainEnv.player.mainSkill.skillModList
 		assert.is_true(skillModList:Sum("BASE", { flags = ModFlag.Attack }, "PhysicalMin") > 0)

@@ -63,9 +63,26 @@ return {
 			[1]="skill_effect_duration"
 		}
 	},
+	[5]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Normal and Magic monsters grant 1 Frenzy Charge\nRare monsters grant 2 Frenzy Charges\nUnique monsters grant 3 Frenzy Charges"
+			}
+		},
+		stats={
+			[1]="skill_specific_stat_description_mode"
+		}
+	},
 	["active_skill_base_secondary_area_of_effect_radius"]=1,
 	["base_skill_effect_duration"]=2,
 	["enemy_additional_critical_strike_multiplier_against_self"]=3,
 	parent="skill_stat_descriptions",
-	["skill_effect_duration"]=4
+	["skill_effect_duration"]=4,
+	["skill_specific_stat_description_mode"]=5
 }

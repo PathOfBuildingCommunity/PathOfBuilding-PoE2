@@ -16,7 +16,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Triggers Ice Fragments on Hit against\nFrozen enemies, no more than once per use"
+				text="Triggers Ice Fragments on the first Frozen target Hit"
 			}
 		},
 		stats={

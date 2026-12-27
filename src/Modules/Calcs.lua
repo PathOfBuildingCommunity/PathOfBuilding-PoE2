@@ -19,7 +19,6 @@ require("Modules.CalcActiveSkill")
 require("Modules.CalcDefence")
 require("Modules.CalcOffence")
 require("Modules.CalcTriggers")
-require("Modules.CalcMirages")
 
 -- Get the average value of a table -- note this is unused
 function math.average(t)
@@ -87,7 +86,7 @@ end
 
 -- Get calculator for other changes (adding/removing nodes, items, gems, etc)
 ---@param build Build
----@return fun(override?: CalcOverride, useFullDPS?: boolean, fastCalcOptions?: table): Output calcFunc
+---@return fun(override?: CalcOverride, useFullDPS?: boolean, fastCalcOptions?: table, skipEHP?: boolean): Output calcFunc
 ---@return Output output
 function calcs.getMiscCalculator(build)
 	-- Run base calculation pass
@@ -104,13 +103,15 @@ function calcs.getMiscCalculator(build)
 		env.player.output.FullDotDPS = fullDPS.TotalDotDPS
 	end
 	local fastEnv
-	return function(override, useFullDPS, fastCalcOptions)
+	return function(override, useFullDPS, fastCalcOptions, skipEHP)
 		if fastCalcOptions then
 			if fastCalcOptions.fullDPSOnly and usedFullDPS and useFullDPS then
 				-- The caller only reads the FullDPS roll-up (e.g. sorting gems by Full DPS), and
 				-- calcFullDPS builds its own environments, so the main-skill pass can be skipped entirely.
-				-- The base-pass cache store lets skills with unchanged inputs reuse their captured results
-				local fullDPS = calcs.calcFullDPS(build, "CALCULATOR", override, { cachedPlayerDB = cachedPlayerDB, cachedEnemyDB = cachedEnemyDB, cachedMinionDB = cachedMinionDB, env = nil, fullDPSCache = { store = fullDPSStore } })
+				-- The base-pass cache store lets skills with unchanged inputs reuse their captured results.
+				-- It only tracks skill inputs, so it is only valid for in-place gem changes without an override
+				local fullDPSCache = not override and { store = fullDPSStore } or nil
+				local fullDPS = calcs.calcFullDPS(build, "CALCULATOR", override, { cachedPlayerDB = cachedPlayerDB, cachedEnemyDB = cachedEnemyDB, cachedMinionDB = cachedMinionDB, env = nil, fullDPSCache = fullDPSCache })
 				return { SkillDPS = fullDPS.skills, FullDPS = fullDPS.combinedDPS, FullDotDPS = fullDPS.TotalDotDPS }
 			end
 			-- Accelerated pass for hot loops (e.g. gem dropdown DPS sorting): reuse the cached
@@ -120,9 +121,10 @@ function calcs.getMiscCalculator(build)
 			local accelerate = fastEnv and fastCalcOptions or nil
 			fastEnv = calcs.initEnv(build, "CALCULATOR", override, { cachedPlayerDB = cachedPlayerDB, cachedEnemyDB = cachedEnemyDB, cachedMinionDB = cachedMinionDB, env = fastEnv, accelerate = accelerate })
 			fastEnv.override = override
+			fastEnv.triggerSourceCache = {}
 			calcs.perform(fastEnv, fastCalcOptions.skipEHP)
-			if (useFullDPS ~= false or build.viewMode == "TREE") and usedFullDPS then
-				local fullDPS = calcs.calcFullDPS(build, "CALCULATOR", override, { cachedPlayerDB = cachedPlayerDB, cachedEnemyDB = cachedEnemyDB, cachedMinionDB = cachedMinionDB, env = nil})
+			if useFullDPS ~= false and usedFullDPS then
+				local fullDPS = calcs.calcFullDPS(build, "CALCULATOR", override, { cachedPlayerDB = cachedPlayerDB, cachedEnemyDB = cachedEnemyDB, cachedMinionDB = cachedMinionDB, env = nil, triggerSourceCache = fastEnv.triggerSourceCache })
 				fastEnv.player.output.SkillDPS = fullDPS.skills
 				fastEnv.player.output.FullDPS = fullDPS.combinedDPS
 				fastEnv.player.output.FullDotDPS = fullDPS.TotalDotDPS
@@ -130,14 +132,13 @@ function calcs.getMiscCalculator(build)
 			return fastEnv.player.output
 		end
 		local env, cachedPlayerDB, cachedEnemyDB, cachedMinionDB = calcs.initEnv(build, "CALCULATOR", override)
-		-- we need to preserve the override somewhere for use by possible trigger-based build-outs with overrides
-		env.override = override
-		calcs.perform(env)
-		if (useFullDPS ~= false or build.viewMode == "TREE") and usedFullDPS then
+		env.triggerSourceCache = {}
+		calcs.perform(env, skipEHP)
+		if useFullDPS ~= false and usedFullDPS then
 			-- prevent upcoming calculation from using Cached Data and thus forcing it to re-calculate new FullDPS roll-up
 			-- without this, FullDPS increase/decrease when for node/item/gem comparison would be all 0 as it would be comparing
 			-- A with A (due to cache reuse) instead of A with B
-			local fullDPS = calcs.calcFullDPS(build, "CALCULATOR", override, { cachedPlayerDB = cachedPlayerDB, cachedEnemyDB = cachedEnemyDB, cachedMinionDB = cachedMinionDB, env = nil})
+			local fullDPS = calcs.calcFullDPS(build, "CALCULATOR", override, { cachedPlayerDB = cachedPlayerDB, cachedEnemyDB = cachedEnemyDB, cachedMinionDB = cachedMinionDB, env = nil, triggerSourceCache = env.triggerSourceCache })
 			env.player.output.SkillDPS = fullDPS.skills
 			env.player.output.FullDPS = fullDPS.combinedDPS
 			env.player.output.FullDotDPS = fullDPS.TotalDotDPS
@@ -148,21 +149,27 @@ end
 
 -- Output fields harvested from each Full DPS calc pass; captured into plain snapshot
 -- tables so that cached passes can be merged identically to freshly computed ones
-local harvestFields = { "TotalDPS", "BleedDPS", "CorruptingBloodDPS", "IgniteDPS", "BurningGroundDPS", "PoisonDPS", "CausticGroundDPS", "ImpaleDPS", "DecayDPS", "TotalDot", "CullMultiplier" }
+local harvestFields = { "TotalDPS", "BleedDPS", "IgniteDPS", "BurningGroundDPS", "PoisonDPS", "CausticGroundDPS", "ImpaleDPS", "DecayDPS", "TotalDot", "CullMultiplier" }
 local function captureFields(output)
 	local captured = { }
 	for _, field in ipairs(harvestFields) do
 		captured[field] = output[field]
+	end
+	if output.GasCloudPoison then
+		captured.GasCloudPoisonDPS, captured.PoisonDPS = captured.PoisonDPS, nil
+	elseif output.NecroticPoison then
+		captured.NecroticPoisonDPS, captured.PoisonDPS = captured.PoisonDPS, nil
 	end
 	return captured
 end
 
 local mergeStatsSpec = {
 	{ key = "BleedDPS", target = "bleedDPS", mode = "max" },
-	{ key = "CorruptingBloodDPS", target = "corruptingBloodDPS", mode = "max" },
 	{ key = "IgniteDPS", target = "igniteDPS", mode = "max" },
 	{ key = "BurningGroundDPS", target = "burningGroundDPS", mode = "max" },
 	{ key = "PoisonDPS", target = "poisonDPS", mode = "max" },
+	{ key = "GasCloudPoisonDPS", target = "gasCloudPoisonDPS", mode = "max" },
+	{ key = "NecroticPoisonDPS", target = "necroticPoisonDPS", mode = "add", scaled = true },
 	{ key = "CausticGroundDPS", target = "causticGroundDPS", mode = "max" },
 	{ key = "ImpaleDPS", target = "impaleDPS", mode = "add", scaled = true },
 	{ key = "DecayDPS", target = "decayDPS", mode = "add" },
@@ -226,13 +233,13 @@ local exposureElements = { "Fire", "Cold", "Lightning", "Chaos" }
 local function captureCouplingSurface(env)
 	local surface = { mods = { }, meta = { } }
 	for _, skill in ipairs(env.player.activeSkillList) do
-		for _, buff in ipairs(skill.buffList or { }) do
-			surface.meta[#surface.meta + 1] = tostring(buff.type) .. "/" .. tostring(buff.name)
+		local modList = skill.baseSkillModList
+		for _, buff in ipairs(calcs.getSkillBuffs(env, skill, modList)) do
+			surface.meta[#surface.meta + 1] = tostring(buff.type) .. "/" .. tostring(buff.name) .. (buff.remnantsAffectAllies and "/allyRemnants" or "")
 			for _, mod in ipairs(buff.modList or { }) do
 				surface.mods[#surface.mods + 1] = mod
 			end
 		end
-		local modList = skill.baseSkillModList
 		if modList then
 			if modList:HasMod("FLAG", nil, "InflictExposure") then
 				surface.meta[#surface.meta + 1] = "expoFlag"
@@ -269,6 +276,7 @@ end
 
 function calcs.calcFullDPS(build, mode, override, specEnv)
 	local fullEnv, cachedPlayerDB, cachedEnemyDB, cachedMinionDB = calcs.initEnv(build, mode, override, specEnv)
+	fullEnv.triggerSourceCache = mode == "CALCULATOR" and (specEnv and specEnv.triggerSourceCache or {}) or nil
 	local usedEnv = nil
 	-- Optional per-skill result cache driven by input diffing (specEnv.fullDPSCache):
 	-- with capture set, each skill's harvested results are stored in the cache store along
@@ -293,12 +301,13 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 		TotalDotDPS = 0,
 		skills = { },
 		poisonDPS = 0,
+		gasCloudPoisonDPS = 0,
+		necroticPoisonDPS = 0,
 		causticGroundDPS = 0,
 		impaleDPS = 0,
 		igniteDPS = 0,
 		burningGroundDPS = 0,
 		bleedDPS = 0,
-		corruptingBloodDPS = 0,
 		decayDPS = 0,
 		dotDPS = 0,
 		cullingMulti = 0
@@ -320,10 +329,12 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 				if not skillEnv then
 					skillEnv = calcs.initEnv(build, mode, getSocketGroupOverride(build, override, activeSkill.socketGroup))
 				end
+				skillEnv.triggerSourceCache = fullEnv.triggerSourceCache
 			end
 			activeSkill = findActiveSkillInEnv(skillEnv, sourceSkill) or activeSkill
+			local livingLightning = calcs.isLivingLightningSkill(activeSkill)
 			local uuid = cacheStore and cacheSkillUUID(activeSkill, skillEnv)
-			local canCacheSkill = not crossSetSkill and not (activeSkill.triggeredBy or activeSkill.skillData.triggered)
+			local canCacheSkill = not crossSetSkill and not livingLightning and not (activeSkill.triggeredBy or activeSkill.skillData.triggered or calcs.hasTriggerConfig(activeSkill))
 			local cachedPasses
 			if canCacheSkill and surfaceSame and activeSkill.baseSkillModList then
 				local ref = cacheStore.refs[uuid]
@@ -334,6 +345,8 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 			local activeSkillCount, enabled
 			if not cachedPasses then
 				activeSkillCount, enabled = calcs.getActiveSkillCount(activeSkill)
+				-- Source lookups exclude the skill being evaluated to prevent trigger loops.
+				skillEnv.player.mainSkill = activeSkill
 			end
 			if cachedPasses then
 				-- This skill's own mod list and the coupling surface are unchanged since the
@@ -341,7 +354,7 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 				for _, pass in ipairs(cachedPasses) do
 					mergeFullDPSPass(fullDPS, sources, pass)
 				end
-			elseif enabled then
+			elseif enabled and (not livingLightning or calcs.canTriggerLivingBolt(skillEnv, activeSkill)) then
 				local ownRef
 				if canCacheSkill and cacheStore and fullDPSCache.capture and activeSkill.baseSkillModList then
 					-- Reference the skill's pre-perform mod list for later input diffing
@@ -350,7 +363,6 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 						ownRef[i] = mod
 					end
 				end
-				skillEnv.player.mainSkill = activeSkill
 				calcs.perform(skillEnv, true)
 				usedEnv = skillEnv
 				-- Capture this pass's results into a plain snapshot, then merge it into the totals;
@@ -379,19 +391,6 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 				end
 
 				local playerOut = captureFields(usedEnv.player.output)
-				if activeSkill.mirage then
-					local mirageCount = (activeSkill.mirage.count or 1) * activeSkillCount
-					t_insert(pass.actors, {
-						out = captureFields(activeSkill.mirage.output),
-						name = activeSkill.mirage.name .. " (Mirage)",
-						count = mirageCount,
-						trigger = activeSkill.mirage.infoTrigger,
-						skillPart = activeSkill.mirage.skillPartName,
-						sourceName = skillName .. " (Mirage)",
-						dotScale = (dotCanStack or (playerOut.TotalDot and playerOut.TotalDot == 0)) and (dotCanStack and mirageCount or 1) or nil,
-					})
-				end
-
 				local minionContributed = minionOut and minionOut.TotalDPS and minionOut.TotalDPS > 0
 				t_insert(pass.actors, {
 					out = playerOut,
@@ -417,9 +416,9 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 					end
 				end
 				if nextSkill then
-					if fullEnv.weaponSetEnvs or nextSkill.socketGroup.usingSkillSet ~= fullEnv.weaponSet then
-						-- Per-set databases cannot be reused across a set transition, and paired
-						-- environments share auxiliary skill objects mutated by perform().
+					if (skillEnv ~= fullEnv and fullEnv.weaponSetEnvs) or nextSkill.socketGroup.usingSkillSet ~= fullEnv.weaponSet then
+						-- Per-set databases cannot be reused across a set transition, and a pass on
+						-- the paired environment leaves its database dirty for the composed skill list.
 						fullEnv, cachedPlayerDB, cachedEnemyDB, cachedMinionDB = calcs.initEnv(build, mode, getSocketGroupOverride(build, override, nextSkill.socketGroup))
 					else
 						local accelerationTbl = {
@@ -442,10 +441,6 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 		t_insert(fullDPS.skills, { name = "Best Bleed DPS", dps = fullDPS.bleedDPS, count = 1, source = sources.bleedDPS or "" })
 		fullDPS.TotalDotDPS = fullDPS.TotalDotDPS + fullDPS.bleedDPS
 	end
-	if fullDPS.corruptingBloodDPS > 0 then
-		t_insert(fullDPS.skills, { name = "Best Corr. Blood DPS", dps = fullDPS.corruptingBloodDPS, count = 1, source = sources.corruptingBloodDPS or "" })
-		fullDPS.TotalDotDPS = fullDPS.TotalDotDPS + fullDPS.corruptingBloodDPS
-	end
 	if fullDPS.igniteDPS > 0 then
 		t_insert(fullDPS.skills, { name = "Best Ignite DPS", dps = fullDPS.igniteDPS, count = 1, source = sources.igniteDPS or "" })
 		fullDPS.TotalDotDPS = fullDPS.TotalDotDPS + fullDPS.igniteDPS
@@ -457,6 +452,14 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 	if fullDPS.poisonDPS > 0 then
 		t_insert(fullDPS.skills, { name = "Best Poison DPS", dps = fullDPS.poisonDPS, count = 1, source = sources.poisonDPS or "" })
 		fullDPS.TotalDotDPS = fullDPS.TotalDotDPS + fullDPS.poisonDPS
+	end
+	if fullDPS.gasCloudPoisonDPS > 0 then
+		t_insert(fullDPS.skills, { name = "Best Gas Cloud DPS", dps = fullDPS.gasCloudPoisonDPS, count = 1, source = sources.gasCloudPoisonDPS })
+		fullDPS.TotalDotDPS = fullDPS.TotalDotDPS + fullDPS.gasCloudPoisonDPS
+	end
+	if fullDPS.necroticPoisonDPS > 0 then
+		t_insert(fullDPS.skills, { name = "Necrotic Poison DPS", dps = fullDPS.necroticPoisonDPS, count = 1 })
+		fullDPS.TotalDotDPS = fullDPS.TotalDotDPS + fullDPS.necroticPoisonDPS
 	end
 	if fullDPS.causticGroundDPS > 0 then
 		t_insert(fullDPS.skills, { name = "Best Caustic Ground DPS", dps = fullDPS.causticGroundDPS, count = 1, source = sources.causticGroundDPS or "" })
@@ -801,6 +804,9 @@ function calcs.buildOutput(build, mode)
 		end
 		if env.modDB:Flag(nil, "ChaoticMight") then
 			t_insert(combatList, "Chaotic Might")
+		end
+		if env.modDB:Flag(nil, "Bloodwell") then
+			t_insert(combatList, "Bloodwell")
 		end
 		if env.modDB:Flag(nil, "Tailwind") then
 			t_insert(combatList, "Tailwind")

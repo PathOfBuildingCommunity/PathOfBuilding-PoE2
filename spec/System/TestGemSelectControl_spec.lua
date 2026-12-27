@@ -18,6 +18,17 @@ describe("TestGemSelectControl", function()
 		assert.are.equal(gemName, build.skillsTab.displayGroup.gemList[1].nameSpec)
 	end
 
+	it("can preview Squire commands without replacing the selected skill", function()
+		local control = getGemSelect()
+		local calcFunc = build.calcsTab:GetMiscCalculator()
+		for _, command in ipairs({ "ShieldWall", "Warcry", "LeapSlam" }) do
+			local gem = data.gems["Metadata/Items/Gems/SkillGemCommandSquire" .. command]
+			local output = control:CalcOutputWithThisGem(calcFunc, gem, false)
+			assert.is_table(output)
+			assert.are.equal("Fireball", build.skillsTab.displayGroup.gemList[1].gemData.name)
+		end
+	end)
+
 	it("queues DPS sorting with PoE2's fast calculation options", function()
 		local control = getGemSelect()
 		assert.is_false(control.dpsBuildFlag)

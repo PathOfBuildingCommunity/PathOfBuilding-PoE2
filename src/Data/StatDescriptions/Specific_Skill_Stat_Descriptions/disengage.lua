@@ -8,13 +8,18 @@ return {
 		}
 	},
 	[2]={
+		stats={
+			[1]="base_cannot_apply_parried"
+		}
+	},
+	[3]={
 		[1]={
 		},
 		stats={
 			[1]="active_skill_area_of_effect_radius"
 		}
 	},
-	[3]={
+	[4]={
 		[1]={
 			[1]={
 				[1]={
@@ -47,7 +52,7 @@ return {
 			[1]="active_skill_base_area_of_effect_radius"
 		}
 	},
-	[4]={
+	[5]={
 		[1]={
 			[1]={
 				limit={
@@ -72,8 +77,9 @@ return {
 			[1]="consume_parry_debuff_on_hit_to_gain_X_frenzy_charges"
 		}
 	},
-	["active_skill_area_of_effect_radius"]=2,
-	["active_skill_base_area_of_effect_radius"]=3,
-	["consume_parry_debuff_on_hit_to_gain_X_frenzy_charges"]=4,
+	["active_skill_area_of_effect_radius"]=3,
+	["active_skill_base_area_of_effect_radius"]=4,
+	["base_cannot_apply_parried"]=2,
+	["consume_parry_debuff_on_hit_to_gain_X_frenzy_charges"]=5,
 	parent="skill_stat_descriptions"
 }

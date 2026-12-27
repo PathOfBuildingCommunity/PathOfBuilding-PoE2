@@ -234,7 +234,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Fire Infusion grants {0}% increased Damage"
+				text="Fire Infusion grants {0}% more Damage"
 			},
 			[2]={
 				[1]={
@@ -247,11 +247,11 @@ return {
 						[2]=-1
 					}
 				},
-				text="Fire Infusion grants {0}% reduced Damage"
+				text="Fire Infusion grants {0}% less Damage"
 			}
 		},
 		stats={
-			[1]="firestorm_damage_+%_if_consumed_fire_infusion"
+			[1]="firestorm_damage_+%_final_if_consumed_fire_infusion"
 		}
 	},
 	[9]={
@@ -342,7 +342,7 @@ return {
 	["base_skill_effect_duration"]=5,
 	["fire_storm_fireball_delay_ms"]=6,
 	["firestorm_bolt_frequency_+%_if_consumed_fire_infusion"]=7,
-	["firestorm_damage_+%_if_consumed_fire_infusion"]=8,
+	["firestorm_damage_+%_final_if_consumed_fire_infusion"]=8,
 	["firestorm_max_number_of_storms"]=12,
 	["firestorm_secondary_radius_+_if_consumed_fire_infusion"]=9,
 	parent="skill_stat_descriptions",

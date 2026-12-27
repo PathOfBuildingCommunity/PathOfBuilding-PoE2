@@ -15,7 +15,7 @@ return {
 			}
 		},
 		stats={
-			[1]="display_bear_warcry"
+			[1]="skill_triggered_by_bear_warcry"
 		}
 	},
 	[2]={
@@ -81,6 +81,22 @@ return {
 			[1]={
 				limit={
 					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Banner Auras also apply socketed Curse Skills to enemies"
+			}
+		},
+		stats={
+			[1]="skill_triggered_by_cultural_banner_ezomyte"
+		}
+	},
+	[5]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
 						[1]=1,
 						[2]="#"
 					}
@@ -105,7 +121,7 @@ return {
 			[1]="support_blasphemy_curse_effect_+%_final"
 		}
 	},
-	[5]={
+	[6]={
 		[1]={
 			[1]={
 				limit={
@@ -134,7 +150,7 @@ return {
 			[1]="support_spell_totem_cast_speed_+%_final"
 		}
 	},
-	[6]={
+	[7]={
 		[1]={
 			[1]={
 				limit={
@@ -163,7 +179,7 @@ return {
 			[1]="support_attack_totem_attack_speed_+%_final"
 		}
 	},
-	[7]={
+	[8]={
 		[1]={
 			[1]={
 				limit={
@@ -179,9 +195,55 @@ return {
 			[1]="disable_skill_if_melee_attack"
 		}
 	},
-	[8]={
+	[9]={
 		[1]={
 			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Socketed Skills have {0}% increased Cast Speed per Summoned Totem"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Socketed Skills have {0}% reduced Cast Speed per Summoned Totem"
+			}
+		},
+		stats={
+			[1]="totems_spells_cast_speed_+%_per_active_totem"
+		}
+	},
+	[10]={
+		[1]={
+			[1]={
+				[1]={
+					k="divide_by_ten_1dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]=10,
+						[2]=10
+					},
+					[2]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Socketed Skills have {0:+d} metre to base radius"
+			},
+			[2]={
 				[1]={
 					k="divide_by_ten_1dp_if_required",
 					v=1
@@ -204,7 +266,7 @@ return {
 			[2]="quality_display_active_skill_base_area_of_effect_radius_is_gem"
 		}
 	},
-	[9]={
+	[11]={
 		[1]={
 			[1]={
 				limit={
@@ -233,7 +295,7 @@ return {
 			[1]="base_cooldown_speed_+%"
 		}
 	},
-	[10]={
+	[12]={
 		[1]={
 			[1]={
 				["gem_quality"]=true,
@@ -272,7 +334,7 @@ return {
 			[1]="base_curse_duration_+%"
 		}
 	},
-	[11]={
+	[13]={
 		[1]={
 			[1]={
 				limit={
@@ -301,7 +363,7 @@ return {
 			[1]="base_skill_area_of_effect_+%"
 		}
 	},
-	[12]={
+	[14]={
 		[1]={
 			[1]={
 				limit={
@@ -330,7 +392,7 @@ return {
 			[1]="base_skill_cost_efficiency_+%"
 		}
 	},
-	[13]={
+	[15]={
 		[1]={
 			[1]={
 				limit={
@@ -346,7 +408,7 @@ return {
 			[1]="base_skill_ward_cost_as_%_of_life_and_mana_cost"
 		}
 	},
-	[14]={
+	[16]={
 		[1]={
 			[1]={
 				limit={
@@ -362,7 +424,7 @@ return {
 			[1]="cannot_consume_power_frenzy_endurance_charges"
 		}
 	},
-	[15]={
+	[17]={
 		[1]={
 			[1]={
 				["gem_quality"]=true,
@@ -401,7 +463,7 @@ return {
 			[1]="curse_effect_+%"
 		}
 	},
-	[16]={
+	[18]={
 		[1]={
 			[1]={
 				limit={
@@ -430,27 +492,65 @@ return {
 			[1]="damage_+%"
 		}
 	},
-	[17]={
+	[19]={
 		[1]={
 			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Socketed Banner Skills have {0}% more Aura Magnitudes"
+			},
+			[2]={
 				[1]={
-					k="divide_by_one_hundred_2dp_if_required",
+					k="negate",
 					v=1
 				},
 				limit={
 					[1]={
 						[1]="#",
-						[2]="#"
+						[2]=-1
 					}
 				},
-				text="Socketed Attacks consume 10 Energy per {0} seconds of Base Skill Attack Time to create a visage"
+				text="Socketed Banner Skills have {0}% less Aura Magnitudes"
 			}
 		},
 		stats={
-			[1]="feral_invocation_energy_cost_per_X_ms_of_base_attack_time"
+			[1]="enduring_legacy_aura_effect_+%_final"
 		}
 	},
-	[18]={
+	[20]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Socketed Banner Skills have {0}% more Area of Effect"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Socketed Banner Skills have {0}% less Area of Effect"
+			}
+		},
+		stats={
+			[1]="enduring_legacy_banner_area_of_effect_+%_final"
+		}
+	},
+	[21]={
 		[1]={
 			[1]={
 				[1]={
@@ -492,7 +592,7 @@ return {
 			[2]="generic_ongoing_trigger_triggers_at_maximum_energy"
 		}
 	},
-	[19]={
+	[22]={
 		[1]={
 			[1]={
 				limit={
@@ -521,7 +621,7 @@ return {
 			[1]="mantra_of_illusions_triggered_skill_attack_speed_+%_final"
 		}
 	},
-	[20]={
+	[23]={
 		[1]={
 			[1]={
 				limit={
@@ -550,7 +650,7 @@ return {
 			[1]="mantra_of_illusions_triggered_skill_damage_+%_final"
 		}
 	},
-	[21]={
+	[24]={
 		[1]={
 			[1]={
 				["gem_quality"]=true,
@@ -589,7 +689,52 @@ return {
 			[1]="mark_effect_+%"
 		}
 	},
-	[22]={
+	[25]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Socketed Skills have {0}% more Mana Cost"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Socketed Skills have {0}% less Mana Cost"
+			}
+		},
+		stats={
+			[1]="meta_totem_support_mana_cost_+%_final"
+		}
+	},
+	[26]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Socketed Skills' base Cooldown times are\nadded to Mortar Cannon's Cooldown"
+			}
+		},
+		stats={
+			[1]="skill_base_cooldown_is_added_to_mortar_cannon"
+		}
+	},
+	[27]={
 		[1]={
 			[1]={
 				limit={
@@ -618,7 +763,49 @@ return {
 			[1]="skill_effect_duration_+%"
 		}
 	},
-	[23]={
+	[28]={
+		[1]={
+			[1]={
+				[1]={
+					k="divide_by_one_hundred_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					},
+					[2]={
+						[1]=0,
+						[2]=0
+					}
+				},
+				text="Consumes 10 Energy per {0} seconds of Base Skill Attack Time of Socketed Attacks to create a visage which uses that Attack"
+			},
+			[2]={
+				[1]={
+					k="divide_by_one_hundred_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					},
+					[2]={
+						[1]="!",
+						[2]=0
+					}
+				},
+				text="DNT-UNUSED Consumes 10 Energy per {0} seconds of Base Skill Attack Time of Socketed Attacks to create a Shade which performs that Attack"
+			}
+		},
+		stats={
+			[1]="skill_invocation_energy_cost_per_X_ms_of_base_attack_time",
+			[2]="is_dark_invocation"
+		}
+	},
+	[29]={
 		[1]={
 			[1]={
 				limit={
@@ -647,7 +834,81 @@ return {
 			[1]="curse_effect_+%"
 		}
 	},
-	[24]={
+	[30]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Socketed Skills have {0}% more Attack speed"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Socketed Skills have {0}% less Attack speed"
+			}
+		},
+		stats={
+			[1]="support_grenade_ballista_attack_speed_+%_final"
+		}
+	},
+	[31]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Socketed Skills deal {0}% more damage"
+			},
+			[2]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Socketed Skills deal {0}% less damage"
+			}
+		},
+		stats={
+			[1]="support_grenade_ballista_damage_+%_final"
+		}
+	},
+	[32]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Socketed Traps have {0}% Surpassing Chance to Rearm"
+			}
+		},
+		stats={
+			[1]="trap_rearm_surpassing_%_chance"
+		}
+	},
+	[33]={
 		[1]={
 			[1]={
 				limit={
@@ -676,7 +937,46 @@ return {
 			[1]="trigger_meta_gem_damage_+%_final"
 		}
 	},
-	[25]={
+	[34]={
+		[1]={
+			[1]={
+				["gem_quality"]=true,
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Socketed Spells deal {0}% increased Damage when triggered"
+			},
+			[2]={
+				limit={
+					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Supported Triggered Spells deal {0}% increased Damage"
+			},
+			[3]={
+				[1]={
+					k="negate",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]=-1
+					}
+				},
+				text="Supported Triggered Spells deal {0}% reduced Damage"
+			}
+		},
+		stats={
+			[1]="triggered_skill_damage_+%"
+		}
+	},
+	[35]={
 		[1]={
 			[1]={
 				limit={
@@ -705,7 +1005,7 @@ return {
 			[1]="warcry_buff_effect_+%"
 		}
 	},
-	[26]={
+	[36]={
 		[1]={
 			[1]={
 				limit={
@@ -739,7 +1039,7 @@ return {
 			[2]="skill_empower_limitation_specifier_for_stat_description"
 		}
 	},
-	[27]={
+	[37]={
 		[1]={
 			[1]={
 				limit={
@@ -755,34 +1055,45 @@ return {
 			[1]="warcry_grant_damage_+%_to_exerted_attacks"
 		}
 	},
-	["active_skill_base_area_of_effect_radius"]=8,
-	["base_cooldown_speed_+%"]=9,
-	["base_curse_duration_+%"]=10,
-	["base_skill_area_of_effect_+%"]=11,
-	["base_skill_cost_efficiency_+%"]=12,
-	["base_skill_ward_cost_as_%_of_life_and_mana_cost"]=13,
-	["cannot_consume_power_frenzy_endurance_charges"]=14,
-	["curse_effect_+%"]=23,
-	["damage_+%"]=16,
-	["disable_skill_if_melee_attack"]=7,
-	["display_bear_warcry"]=1,
-	["feral_invocation_energy_cost_per_X_ms_of_base_attack_time"]=17,
-	["generic_ongoing_trigger_1_maximum_energy_per_Xms_total_cast_time"]=18,
-	["generic_ongoing_trigger_triggers_at_maximum_energy"]=18,
-	["mantra_of_illusions_triggered_skill_attack_speed_+%_final"]=19,
-	["mantra_of_illusions_triggered_skill_damage_+%_final"]=20,
-	["mark_effect_+%"]=21,
-	parent="gem_stat_descriptions",
-	["quality_display_active_skill_base_area_of_effect_radius_is_gem"]=8,
-	["skill_effect_duration_+%"]=22,
-	["skill_empower_limitation_specifier_for_stat_description"]=26,
-	["skill_empowers_next_x_melee_attacks"]=26,
+	["active_skill_base_area_of_effect_radius"]=10,
+	["base_cooldown_speed_+%"]=11,
+	["base_curse_duration_+%"]=12,
+	["base_skill_area_of_effect_+%"]=13,
+	["base_skill_cost_efficiency_+%"]=14,
+	["base_skill_ward_cost_as_%_of_life_and_mana_cost"]=15,
+	["cannot_consume_power_frenzy_endurance_charges"]=16,
+	["curse_effect_+%"]=29,
+	["damage_+%"]=18,
+	["disable_skill_if_melee_attack"]=8,
+	["enduring_legacy_aura_effect_+%_final"]=19,
+	["enduring_legacy_banner_area_of_effect_+%_final"]=20,
+	["generic_ongoing_trigger_1_maximum_energy_per_Xms_total_cast_time"]=21,
+	["generic_ongoing_trigger_triggers_at_maximum_energy"]=21,
+	["is_dark_invocation"]=28,
+	["mantra_of_illusions_triggered_skill_attack_speed_+%_final"]=22,
+	["mantra_of_illusions_triggered_skill_damage_+%_final"]=23,
+	["mark_effect_+%"]=24,
+	["meta_totem_support_mana_cost_+%_final"]=25,
+	parent="stat_descriptions",
+	["quality_display_active_skill_base_area_of_effect_radius_is_gem"]=10,
+	["skill_base_cooldown_is_added_to_mortar_cannon"]=26,
+	["skill_effect_duration_+%"]=27,
+	["skill_empower_limitation_specifier_for_stat_description"]=36,
+	["skill_empowers_next_x_melee_attacks"]=36,
+	["skill_invocation_energy_cost_per_X_ms_of_base_attack_time"]=28,
+	["skill_triggered_by_bear_warcry"]=1,
+	["skill_triggered_by_cultural_banner_ezomyte"]=4,
 	["support_additional_totem_damage_+%_final"]=3,
-	["support_attack_totem_attack_speed_+%_final"]=6,
-	["support_blasphemy_curse_effect_+%_final"]=4,
-	["support_spell_totem_cast_speed_+%_final"]=5,
+	["support_attack_totem_attack_speed_+%_final"]=7,
+	["support_blasphemy_curse_effect_+%_final"]=5,
+	["support_grenade_ballista_attack_speed_+%_final"]=30,
+	["support_grenade_ballista_damage_+%_final"]=31,
+	["support_spell_totem_cast_speed_+%_final"]=6,
 	["support_totem_damage_+%_final"]=2,
-	["trigger_meta_gem_damage_+%_final"]=24,
-	["warcry_buff_effect_+%"]=25,
-	["warcry_grant_damage_+%_to_exerted_attacks"]=27
+	["totems_spells_cast_speed_+%_per_active_totem"]=9,
+	["trap_rearm_surpassing_%_chance"]=32,
+	["trigger_meta_gem_damage_+%_final"]=33,
+	["triggered_skill_damage_+%"]=34,
+	["warcry_buff_effect_+%"]=35,
+	["warcry_grant_damage_+%_to_exerted_attacks"]=37
 }

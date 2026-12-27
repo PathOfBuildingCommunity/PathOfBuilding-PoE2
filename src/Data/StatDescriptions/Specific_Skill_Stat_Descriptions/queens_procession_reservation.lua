@@ -5,22 +5,6 @@ return {
 	[1]={
 		[1]={
 			[1]={
-				limit={
-					[1]={
-						[1]="#",
-						[2]="#"
-					}
-				},
-				text="Swarm deals {0}% more Damage per Swarm's Advance"
-			}
-		},
-		stats={
-			[1]="locust_dash_damage_+%_final_per_stack"
-		}
-	},
-	[2]={
-		[1]={
-			[1]={
 				[1]={
 					k="divide_by_ten_1dp_if_required",
 					v=1
@@ -38,7 +22,7 @@ return {
 			[1]="active_skill_base_area_of_effect_radius"
 		}
 	},
-	[3]={
+	[2]={
 		[1]={
 			[1]={
 				[1]={
@@ -71,7 +55,7 @@ return {
 			[1]="base_cooldown_modifiable_repeat_interval_ms"
 		}
 	},
-	[4]={
+	[3]={
 		[1]={
 			[1]={
 				limit={
@@ -87,7 +71,7 @@ return {
 			[1]="cooldown_recovery_modifiers_also_apply_to_repeat_interval"
 		}
 	},
-	[5]={
+	[4]={
 		[1]={
 			[1]={
 				limit={
@@ -113,7 +97,7 @@ return {
 			[3]="maximum_locust_stacks"
 		}
 	},
-	[6]={
+	[5]={
 		[1]={
 			[1]={
 				limit={
@@ -129,6 +113,22 @@ return {
 			[1]="locust_dash_self_hit_stun_multiplier_+%_final"
 		}
 	},
+	[6]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Swarm deals {0}% more Damage per Swarm's Advance"
+			}
+		},
+		stats={
+			[1]="locust_dash_damage_+%_final_per_stack"
+		}
+	},
 	[7]={
 		[1]={
 			[1]={
@@ -142,7 +142,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Stun Buildup cannot empty while you have Swarm's Advance\nLose all Swarm's Advance {0} seconds after you finish sprinting"
+				text="Stun Buildup cannot empty while you have Swarm's Advance\nLose all Swarm's Advance {0} seconds after you finish Sprinting"
 			}
 		},
 		stats={
@@ -164,15 +164,15 @@ return {
 		}
 	},
 	["active_skill_area_of_effect_radius"]=8,
-	["active_skill_base_area_of_effect_radius"]=2,
+	["active_skill_base_area_of_effect_radius"]=1,
 	["active_skill_heavy_stun_decay_after_action_delay_ms"]=7,
-	["active_skill_maximum_physical_self_damage_to_take"]=5,
-	["active_skill_minimum_physical_self_damage_to_take"]=5,
-	["base_cooldown_modifiable_repeat_interval_ms"]=3,
-	["cooldown_recovery_modifiers_also_apply_to_repeat_interval"]=4,
-	["locust_dash_damage_+%_final_per_stack"]=1,
-	["locust_dash_self_hit_stun_multiplier_+%_final"]=6,
-	["maximum_locust_stacks"]=5,
+	["active_skill_maximum_physical_self_damage_to_take"]=4,
+	["active_skill_minimum_physical_self_damage_to_take"]=4,
+	["base_cooldown_modifiable_repeat_interval_ms"]=2,
+	["cooldown_recovery_modifiers_also_apply_to_repeat_interval"]=3,
+	["locust_dash_damage_+%_final_per_stack"]=6,
+	["locust_dash_self_hit_stun_multiplier_+%_final"]=5,
+	["maximum_locust_stacks"]=4,
 	parent="skill_stat_descriptions",
 	["virtual_cooldown_modifiable_repeat_interval_ms"]=9
 }

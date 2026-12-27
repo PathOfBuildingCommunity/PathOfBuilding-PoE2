@@ -5,6 +5,23 @@ return {
 	[1]={
 		[1]={
 			[1]={
+				["gem_quality"]=true,
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="{0}% more Cold Damage"
+			}
+		},
+		stats={
+			[1]="active_skill_cold_damage_+%_final"
+		}
+	},
+	[2]={
+		[1]={
+			[1]={
 				limit={
 					[1]={
 						[1]=1,
@@ -27,7 +44,7 @@ return {
 			[1]="base_number_of_frozen_locus_allowed"
 		}
 	},
-	[2]={
+	[3]={
 		[1]={
 			[1]={
 				[1]={
@@ -60,7 +77,7 @@ return {
 			[1]="base_skill_effect_duration"
 		}
 	},
-	[3]={
+	[4]={
 		[1]={
 			[1]={
 				limit={
@@ -94,25 +111,26 @@ return {
 			[2]="frozen_locus_crystal_display_stat"
 		}
 	},
-	[4]={
+	[5]={
 		[1]={
 		},
 		stats={
 			[1]="number_of_frozen_locus_allowed"
 		}
 	},
-	[5]={
+	[6]={
 		[1]={
 		},
 		stats={
 			[1]="skill_ground_effect_duration"
 		}
 	},
-	["base_number_of_frozen_locus_allowed"]=1,
-	["base_skill_effect_duration"]=2,
-	["frost_wall_maximum_life"]=3,
-	["frozen_locus_crystal_display_stat"]=3,
-	["number_of_frozen_locus_allowed"]=4,
+	["active_skill_cold_damage_+%_final"]=1,
+	["base_number_of_frozen_locus_allowed"]=2,
+	["base_skill_effect_duration"]=3,
+	["frost_wall_maximum_life"]=4,
+	["frozen_locus_crystal_display_stat"]=4,
+	["number_of_frozen_locus_allowed"]=5,
 	parent="skill_stat_descriptions",
-	["skill_ground_effect_duration"]=5
+	["skill_ground_effect_duration"]=6
 }

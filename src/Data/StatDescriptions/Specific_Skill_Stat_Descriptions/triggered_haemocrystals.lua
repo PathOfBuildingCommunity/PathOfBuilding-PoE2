@@ -22,7 +22,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Haemocrystal radius is {0} metre"
+				text="Explosion radius is {0} metre"
 			},
 			[2]={
 				[1]={
@@ -35,7 +35,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Haemocrystal radius is {0} metres"
+				text="Explosion radius is {0} metres"
 			}
 		},
 		stats={
@@ -117,7 +117,7 @@ return {
 						[2]=100
 					}
 				},
-				text="Haemocrystals deal Damage equal to the highest expected remaining Damage of the Consumed Bleeding"
+				text="Deals unscalable Physical Damage equal to the highest expected remaining Damage of Bleeding on target"
 			},
 			[2]={
 				limit={
@@ -126,7 +126,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Haemocrystals deal Damage equal to {0}% of the highest expected remaining Damage of the Consumed Bleeding"
+				text="Deals unscalable Physical Damage equal to {0}% of the highest expected remaining Damage of Bleeding on target"
 			}
 		},
 		stats={

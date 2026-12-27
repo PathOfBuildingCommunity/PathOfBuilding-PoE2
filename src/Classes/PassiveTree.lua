@@ -216,7 +216,8 @@ function PassiveTreeClass:PassiveTree(treeVersion)
 		node.o = node.orbit
 		node.oidx = node.orbitIndex
 		node.dn = node.name
-		node.sd = node.stats or {}
+		node.stats = node.stats or {}
+		node.sd = node.stats
 
 		node.__index = node
 		node.linkedId = { }
@@ -589,10 +590,10 @@ function PassiveTreeClass:ProcessNode(node)
 	self:ProcessStats(node)
 
 	-- if this node isSwitchable then parse also subnodes
-	if node.isSwitchable or node.isAttribute then
+	if node.isSwitchable or node.isAttribute or node.isMultipleChoiceVariant then
 		for class, switchNode in pairs(node.options) do
 			setmetatable(switchNode, { __index = node })
-			if node.isAttribute then
+			if node.isAttribute or node.isMultipleChoiceVariant then
 				switchNode.id = node.id
 			end
 			switchNode.dn = switchNode.name
@@ -609,6 +610,21 @@ function PassiveTreeClass:ProcessNode(node)
 			end
 
 			self:ProcessStats(switchNode)
+		end
+	end
+
+	-- Cache all choices for display and search without adding their effects to modList.
+	if node.isMultipleChoiceVariant then
+		node.sd = copyTable(node.stats)
+		for _, option in ipairs(node.options) do
+			t_insert(node.sd, option.dn)
+			t_insert(node.mods, { isVariantName = true })
+			for i, line in ipairs(option.sd) do
+				if not isValueInArray(node.stats, line) then
+					t_insert(node.sd, line)
+					t_insert(node.mods, option.mods[i])
+				end
+			end
 		end
 	end
 end
@@ -837,6 +853,12 @@ function PassiveTreeClass:GetNodeTargetSize(node)
 		return {
 			['overlay'] = { width = math.floor(100 * self.scaleImage), height = math.floor(100 * self.scaleImage) },
 			width = math.floor(54  * self.scaleImage), height = math.floor( 54  * self.scaleImage)
+		}
+	elseif node.isQuestReward then
+		return {
+			['overlay'] = { width = math.floor(80 * self.scaleImage), height = math.floor(80 * self.scaleImage) },
+			['number'] = { width = math.floor(46 * self.scaleImage), height = math.floor(46 * self.scaleImage) },
+			width = math.floor(72 * self.scaleImage), height = math.floor(72 * self.scaleImage)
 		}
 	elseif node.type == "Notable"then
 		return {

@@ -12,6 +12,22 @@ return {
 			[1]={
 				limit={
 					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Triggers a storm for 8 seconds when you use a Mana Flask\nUsing a Mana Flask while the storm is active refreshes its\nduration and grants it 10% increased Buff effect"
+			}
+		},
+		stats={
+			[1]="trigger_eternal_mana_tempest_chance_%"
+		}
+	},
+	[3]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
 						[1]=1,
 						[2]=1
 					}
@@ -32,7 +48,7 @@ return {
 			[1]="mana_costing_lightning_spells_number_of_additional_beam_chains"
 		}
 	},
-	[3]={
+	[4]={
 		[1]={
 			[1]={
 				limit={
@@ -57,7 +73,7 @@ return {
 			[1]="mana_costing_lightning_spells_number_of_additional_beam_splits"
 		}
 	},
-	[4]={
+	[5]={
 		[1]={
 			[1]={
 				limit={
@@ -73,7 +89,7 @@ return {
 			[1]="mana_costing_lightning_spells_projectiles_fork"
 		}
 	},
-	[5]={
+	[6]={
 		[1]={
 			[1]={
 				limit={
@@ -98,7 +114,7 @@ return {
 			[1]="mana_tempest_empowered_spells_split_to_X_additional_targets"
 		}
 	},
-	[6]={
+	[7]={
 		[1]={
 			[1]={
 				limit={
@@ -115,10 +131,11 @@ return {
 		}
 	},
 	["active_skill_base_area_of_effect_radius"]=1,
-	["mana_costing_lightning_spells_number_of_additional_beam_chains"]=2,
-	["mana_costing_lightning_spells_number_of_additional_beam_splits"]=3,
-	["mana_costing_lightning_spells_projectiles_fork"]=4,
-	["mana_tempest_empowered_spells_split_to_X_additional_targets"]=5,
-	["mana_tempest_mana_cost_%_to_add_to_cost_per_second"]=6,
-	parent="skill_stat_descriptions"
+	["mana_costing_lightning_spells_number_of_additional_beam_chains"]=3,
+	["mana_costing_lightning_spells_number_of_additional_beam_splits"]=4,
+	["mana_costing_lightning_spells_projectiles_fork"]=5,
+	["mana_tempest_empowered_spells_split_to_X_additional_targets"]=6,
+	["mana_tempest_mana_cost_%_to_add_to_cost_per_second"]=7,
+	parent="skill_stat_descriptions",
+	["trigger_eternal_mana_tempest_chance_%"]=2
 }

@@ -43,8 +43,16 @@ return {
 			[1]="charged_staff_buff_duration_per_stack_ms"
 		}
 	},
+	[3]={
+		[1]={
+		},
+		stats={
+			[1]="virtual_charged_staff_buff_duration_per_stack_ms"
+		}
+	},
 	["charged_staff_attack_maximum_added_lightning_damage_per_stack"]=1,
 	["charged_staff_attack_minimum_added_lightning_damage_per_stack"]=1,
 	["charged_staff_buff_duration_per_stack_ms"]=2,
-	parent="skill_stat_descriptions"
+	parent="skill_stat_descriptions",
+	["virtual_charged_staff_buff_duration_per_stack_ms"]=3
 }

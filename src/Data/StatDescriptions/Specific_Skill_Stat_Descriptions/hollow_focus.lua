@@ -150,6 +150,60 @@ return {
 			[1]={
 				limit={
 					[1]={
+						[1]=1,
+						[2]="#"
+					}
+				},
+				text="Bells are destroyed after {0} Hit"
+			},
+			[2]={
+				limit={
+					[1]={
+						[1]="#",
+						[2]=1
+					}
+				},
+				text="Bells are destroyed after {0} Hits"
+			}
+		},
+		stats={
+			[1]="bell_hit_limit"
+		}
+	},
+	[8]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
+						[1]=1000,
+						[2]=1000
+					}
+				},
+				text="Shockwave can be triggered once every second"
+			},
+			[2]={
+				[1]={
+					k="milliseconds_to_seconds_2dp_if_required",
+					v=1
+				},
+				limit={
+					[1]={
+						[1]="#",
+						[2]="#"
+					}
+				},
+				text="Shockwave can be triggered once every {0} seconds"
+			}
+		},
+		stats={
+			[1]="bell_shockwave_cooldown_ms"
+		}
+	},
+	[9]={
+		[1]={
+			[1]={
+				limit={
+					[1]={
 						[1]="#",
 						[2]="#"
 					}
@@ -161,14 +215,14 @@ return {
 			[1]="cooldown_recovery_modifiers_also_apply_to_repeat_interval"
 		}
 	},
-	[8]={
+	[10]={
 		[1]={
 		},
 		stats={
 			[1]="secondary_skill_effect_duration"
 		}
 	},
-	[9]={
+	[11]={
 		[1]={
 			[1]={
 				limit={
@@ -193,14 +247,14 @@ return {
 			[1]="spectral_bells_maximum_active_bells"
 		}
 	},
-	[10]={
+	[12]={
 		[1]={
 		},
 		stats={
 			[1]="virtual_cooldown_modifiable_repeat_interval_ms"
 		}
 	},
-	[11]={
+	[13]={
 		[1]={
 		},
 		stats={
@@ -213,10 +267,12 @@ return {
 	["active_skill_secondary_area_of_effect_radius"]=4,
 	["base_cooldown_modifiable_repeat_interval_ms"]=5,
 	["base_secondary_skill_effect_duration"]=6,
-	["cooldown_recovery_modifiers_also_apply_to_repeat_interval"]=7,
+	["bell_hit_limit"]=7,
+	["bell_shockwave_cooldown_ms"]=8,
+	["cooldown_recovery_modifiers_also_apply_to_repeat_interval"]=9,
 	parent="skill_stat_descriptions",
-	["secondary_skill_effect_duration"]=8,
-	["spectral_bells_maximum_active_bells"]=9,
-	["virtual_cooldown_modifiable_repeat_interval_ms"]=10,
-	["virtual_spectral_bells_maximum_active_bells"]=11
+	["secondary_skill_effect_duration"]=10,
+	["spectral_bells_maximum_active_bells"]=11,
+	["virtual_cooldown_modifiable_repeat_interval_ms"]=12,
+	["virtual_spectral_bells_maximum_active_bells"]=13
 }
