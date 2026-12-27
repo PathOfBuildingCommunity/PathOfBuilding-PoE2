@@ -113,6 +113,47 @@ Version: Current
 		assert.equals(2, #item.implicitModLines)
 	end)
 
+	it("keeps a versioned explicit even when it matches an inherited implicit", function()
+		local result = export([=[return {
+[[
+Matching Explicit Test
+Gold Ring
+Version: Current
+Implicits: 0
+{version:1}TestExplicit
+]],
+}]=], { req = { level = 1 }, implicit = "+10 to maximum Life" }, {
+			TestExplicit = { "+10 to maximum Life", modTags = { "life" }, statOrder = { 1 } },
+		})
+		local item = new("Item"):Item(assert(loadstring(result))()[1])
+		assert.equals(1, #item.implicitModLines)
+		assert.equals(1, #item.explicitModLines)
+		assert.equals(20, item.baseModList:Sum("BASE", nil, "Life"))
+	end)
+
+	it("preserves translated and literal implicits when base inheritance is disabled", function()
+		local result = export([=[return {
+[[
+Explicit Implicits Test
+Gold Ring
+Version: Current
+Base Implicits: false
+Implicits: 2
+{version:1}TestImplicit
+{version:1}+20 to maximum Mana
+TestExplicit
+]],
+}]=], { req = { level = 1 }, implicit = "+10 to maximum Life" }, {
+			TestImplicit = { "+10 to maximum Life", modTags = { "life" }, statOrder = { 1 } },
+			TestExplicit = { "+30 to Armour", modTags = { "defences" }, statOrder = { 2 } },
+		})
+		local item = new("Item"):Item(assert(loadstring(result))()[1])
+		assert.equals(2, #item.implicitModLines)
+		assert.equals(1, #item.explicitModLines)
+		assert.equals("+20 to maximum Mana", item.implicitModLines[2].line)
+		assert.equals("+30 to Armour", item.explicitModLines[1].line)
+	end)
+
 	it("preserves selection tags on granted skills", function()
 		local rawMod = { Level = 1 }
 		local result = export([=[return {

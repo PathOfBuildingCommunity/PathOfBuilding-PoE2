@@ -27,7 +27,8 @@ end
 function BuildSetServiceClass:DeleteLoadout(index, list, spec)
 	local nextLoadoutIndex = index == self.buildMode.activeLoadout and (index > 1 and index - 1 or index + 1) or
 		self.buildMode.activeLoadout or 1
-	local nextLoadout = list[nextLoadoutIndex]
+	-- Linked loadouts appear in the dropdown but have no row in Manage Loadouts.
+	local nextLoadout = list[nextLoadoutIndex] or self.buildMode.spec
 	self.buildMode:DeleteLoadout(spec.title or "Default", nextLoadout.title or "Default")
 end
 

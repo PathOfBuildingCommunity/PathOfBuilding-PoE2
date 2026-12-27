@@ -67,6 +67,14 @@ describe("TestSocketables", function()
 
 	it("'Shield' runes appear in Items tab", slotTypeTest("shield", "Vaal Tower Shield"))
 
+	it("'Targe' runes appear in Items tab", slotTypeTest("targe", "Vaal Tower Shield"))
+
+	it("'Buckler' runes appear in Items tab", slotTypeTest("buckler", "Iron Buckler"))
+
+	it("'Tower Shield` runes appear in Items tab", slotTypeTest("tower shield", "Splintered Tower Shield"))
+
+	it("'Crest Shield' runes appear in Items tab", slotTypeTest("crest shield", "Blazon Crest Shield"))
+
 	it("'Focus' runes appear in Items tab", slotTypeTest("focus", "Hallowed Focus"))
 
 	-- Weapons

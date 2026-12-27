@@ -359,8 +359,8 @@ function ImportTabClass:ImportTab(build)
 		local spec = self.build.treeTab and self.build.treeTab.specList[self.exportSpecIndex]
 		self.controls.poe2ExportPath:SetText(BuildExportPoE2.BuildPath(buildName, spec and spec.treeVersion, self.controls.poe2ExportPath.buf))
 	end
-	self.controls.sectionPoE2Export = new("SectionControl"):SectionControl({ "TOPLEFT", self.controls.sectionBuild, "BOTTOMLEFT", true }, { 0, 18, 650, 330 }, "Export to in-game build planner")
-	self.controls.poe2ExportDesc = new("LabelControl"):LabelControl({"TOPLEFT",self.controls.sectionPoE2Export,"TOPLEFT"}, {6, 14, 0, 16}, "^7Save this build as a .build file the in-game build planner can load.")
+	self.controls.sectionPoE2Export = new("SectionControl"):SectionControl({ "TOPLEFT", self.controls.sectionBuild, "BOTTOMLEFT", true }, { 0, 18, 650, 384 }, "In-game build planner")
+	self.controls.poe2ExportDesc = new("LabelControl"):LabelControl({"TOPLEFT",self.controls.sectionPoE2Export,"TOPLEFT"}, {6, 14, 0, 16}, "^7Save this build as a .build file the in-game build planner can load, or import a tree from one.")
 	self.controls.poe2ExportDesc2 = new("LabelControl"):LabelControl({ "TOPLEFT", self.controls.poe2ExportDesc, "BOTTOMLEFT" }, { 0, 2, 0, 14 }, "^8Each file holds one passive tree, one skill set and one item set.")
 
 	self.controls.buildPlannerBuildName = new("EditControl"):EditControl({ "TOPLEFT", self.controls.poe2ExportDesc2, "BOTTOMLEFT" }, { 0, 8, 200, 20 }, nil, "Build name", nil, nil, function()
@@ -408,7 +408,7 @@ function ImportTabClass:ImportTab(build)
 			main:OpenMessagePopup("Error", "Couldn't open the folder:\n" .. displayPath(directory) .. "\n\n" .. err)
 		end
 	end)
-	self.controls.poe2ExportOpenFolder.tooltipText = "^7Open the BuildPlanner export folder."
+	self.controls.poe2ExportOpenFolder.tooltipText = "^7Open the build planner save folder."
 	self.controls.poe2ExportShowPath = new("CheckBoxControl"):CheckBoxControl({ "LEFT", self.controls.poe2ExportOpenFolder, "RIGHT" }, { 120, 1, 18 }, "Show full path", nil, "^7Reveal the editable absolute save path.", false)
 	self.controls.poe2ExportSave = new("ButtonControl"):ButtonControl({ "TOPLEFT", self.controls.buildPlannerDescription, "BOTTOMLEFT" }, { 0, 64, 140, 20 }, "Export Selected Sets", function()
 		local path = self.controls.poe2ExportPath.buf
@@ -422,6 +422,7 @@ function ImportTabClass:ImportTab(build)
 				main:OpenMessagePopup("Error", "Couldn't save the build file to:\n" .. displayPath(path) .. "\n\n" .. err .. "\nMake sure the save folder exists and is writable.")
 			else
 				main:OpenMessagePopup("Success", string.format("Build file exported successfully to:\n%s", displayPath(path)))
+				self:RefreshBuildPlannerFiles()
 			end
 		end
 		-- Confirm overwrite if the file already exists.
@@ -451,6 +452,7 @@ function ImportTabClass:ImportTab(build)
 				msg = msg .. s_format("\n\n%d failed:\n%s", #errors, t_concat(errors, "\n"))
 			end
 			main:OpenMessagePopup("Loadout export", msg)
+			self:RefreshBuildPlannerFiles()
 		end
 		local existingFiles = {}
 		for _, loadout in ipairs(loadouts) do
@@ -475,6 +477,25 @@ function ImportTabClass:ImportTab(build)
 	end
 	self.controls.poe2ExportSaveAll.tooltipText = "^7Exports one file per loadout. The loadout name is appended to each filename."
 
+	self.controls.poe2ImportLabel = new("LabelControl"):LabelControl({ "TOPLEFT", self.controls.poe2ExportSave, "BOTTOMLEFT" }, { 0, 12, 0, 16 }, "^7Import a passive tree or skills from a .build file in the save folder:")
+	self.controls.poe2ImportFile = new("DropDownControl"):DropDownControl({ "TOPLEFT", self.controls.poe2ImportLabel, "BOTTOMLEFT" }, { 0, 4, 360, 20 }, {}, nil, "^7.build files in the save folder")
+	self.controls.poe2ImportRefresh = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.poe2ImportFile, "RIGHT" }, { 8, 0, 70, 20 }, "Refresh", function()
+		self:RefreshBuildPlannerFiles()
+	end)
+	self.controls.poe2ImportGo = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.poe2ImportRefresh, "RIGHT" }, { 8, 0, 80, 20 }, "Import Tree", function()
+		self:ImportBuildPlannerTree(self.controls.poe2ImportFile:GetSelValue().path)
+	end)
+	self.controls.poe2ImportGo.enabled = function()
+		return self.controls.poe2ImportFile:GetSelValue() ~= nil
+	end
+	self.controls.poe2ImportGo.tooltipText = "^7Adds the file's passive tree to this build as a new tree."
+	self.controls.poe2ImportSkills = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.poe2ImportGo, "RIGHT" }, { 8, 0, 90, 20 }, "Import Skills", function()
+		self:ImportBuildPlannerSkills(self.controls.poe2ImportFile:GetSelValue().path)
+	end)
+	self.controls.poe2ImportSkills.enabled = self.controls.poe2ImportGo.enabled
+	self.controls.poe2ImportSkills.tooltipText = "^7Adds the file's skills to this build as a new skill set."
+	self:RefreshBuildPlannerFiles()
+
 	-- validate the status of the api the first time
 	self:RefreshAuthStatus()
 	return self
@@ -488,6 +509,69 @@ function ImportTabClass:GetBuildPlannerMetadata()
 		description = self.controls.buildPlannerDescription.buf,
 		useGeneratedItemText = self.controls.buildPlannerUseGeneratedItemText.state,
 	}
+end
+
+function ImportTabClass:RefreshBuildPlannerFiles()
+	local BuildExportPoE2 = require("Modules.BuildExportPoE2")
+	local dir = self.controls.poe2ExportPath.buf:match("^(.*[/\\])") or BuildExportPoE2.DefaultDir()
+	self.controls.poe2ImportFile:SetList(BuildExportPoE2.ListBuildFiles(dir))
+	self.controls.poe2ImportFile.selIndex = nil
+	self.controls.poe2ImportFile:SetSel(1)
+end
+
+function ImportTabClass:ImportBuildPlannerTree(path)
+	local BuildExportPoE2 = require("Modules.BuildExportPoE2")
+	local buildTable, err = BuildExportPoE2.ReadFile(path)
+	if not buildTable then
+		main:OpenMessagePopup("Import Error", err)
+		return
+	end
+	local treeTab = self.build.treeTab
+	local spec = new("PassiveSpec"):PassiveSpec(self.build, latestTreeVersion)
+	spec.title = type(buildTable.name) == "string" and buildTable.name or nil
+	-- classes sharing a start node can't be told apart, so prefer the build's current class
+	spec:SelectClass(self.build.spec.curClassId)
+	local unknown, disconnected, foundAscendancy = BuildExportPoE2.ImportTree(spec, buildTable)
+	t_insert(treeTab.specList, spec)
+	treeTab:SetActiveSpec(#treeTab.specList)
+	treeTab.modFlag = true
+	spec:AddUndoState()
+	self:RefreshBuildPlannerSets()
+
+	local warnings = { }
+	if not buildTable.ascendancy then
+		t_insert(warnings, "The file has no ascendancy, so the class was guessed from the tree as " .. spec.curClassName .. ".")
+	elseif not foundAscendancy then
+		t_insert(warnings, s_format("Unknown ascendancy '%s', so the class was guessed from the tree as %s.", tostring(buildTable.ascendancy), spec.curClassName))
+	end
+	if #unknown > 0 then
+		t_insert(warnings, s_format("%d unknown passive(s) were skipped.", #unknown))
+	end
+	if disconnected > 0 then
+		t_insert(warnings, s_format("%d passive(s) aren't connected to the class start and were skipped.", disconnected))
+	end
+	if #warnings > 0 then
+		main:OpenMessagePopup("Tree Import", t_concat(warnings, "\n"))
+	end
+end
+
+function ImportTabClass:ImportBuildPlannerSkills(path)
+	local BuildExportPoE2 = require("Modules.BuildExportPoE2")
+	local buildTable, err = BuildExportPoE2.ReadFile(path)
+	if not buildTable then
+		main:OpenMessagePopup("Import Error", err)
+		return
+	end
+	local skillsTab = self.build.skillsTab
+	local skillSet = skillsTab:NewSkillSet(nil, type(buildTable.name) == "string" and buildTable.name or nil)
+	local unknown = BuildExportPoE2.ImportSkills(skillsTab, skillSet, buildTable)
+	skillsTab:SetActiveSkillSet(skillSet.id)
+	skillsTab:AddUndoState()
+	self:RefreshBuildPlannerSets()
+
+	if #unknown > 0 then
+		main:OpenMessagePopup("Skill Import", s_format("%d unknown gem(s) were skipped:\n%s", #unknown, t_concat(unknown, "\n")))
+	end
 end
 
 -- Rebuild the three set dropdowns
@@ -835,84 +919,12 @@ function ImportTabClass:ImportQuestRewardConfig(questStats)
 		return tradeHelpers.modLineTemplate(text), tradeHelpers.modLineValue(text) or 0
 	end
 
-	local statTotals = {}
 	local updated = false
 	for _, stat in ipairs(questStats) do
 		local key, value = statKey(stat)
-		if key == "# broken boss faces" then
-			if configTab.placeholder.configBossFaceBroken ~= value then
-				configTab.placeholder.configBossFaceBroken = value
-				updated = true
-			end
-		else
-			statTotals[key] = (statTotals[key] or 0) + value
-		end
-	end
-
-	-- Stats shared by 3+ quests can't be split greedily (two +30 Spirit quests make 40/70 ambiguous),
-	-- so resolve those by exact total then zero their totals.
-	local disambiguation = {
-		["+# to spirit"] = {
-			[30] = { "King In The Mists" },
-			[40] = { "Lythara" },
-			[60] = { "King In The Mists", "Ignagduk" },
-			[70] = { "King In The Mists", "Lythara" },
-			[100] = { "King In The Mists", "Ignagduk", "Lythara" },
-		},
-	}
-	local resolved = {}
-	for stat, byTotal in pairs(disambiguation) do
-		local taken = byTotal[statTotals[stat] or 0]
-		if taken then
-			for _, info in ipairs(taken) do resolved[info] = true end
-			statTotals[stat] = 0
-		end
-	end
-
-	local function splitLine(text)
-		local out = {}
-		for line in tostring(text):gmatch("[^\r\n]+") do
-			local key, value = statKey(line)
-			t_insert(out, { key = key, value = value })
-		end
-		return out
-	end
-
-	-- True if the totals still hold every line of the reward; consume them so a later quest can't reclaim it
-	local function matchQuest(requiredLines)
-		for _, line in ipairs(requiredLines) do
-			if (statTotals[line.key] or 0) < line.value then
-				return false
-			end
-		end
-		for _, line in ipairs(requiredLines) do
-			statTotals[line.key] = statTotals[line.key] - line.value
-		end
-		return true
-	end
-
-	for _, quest in ipairs(data.questRewards) do
-		if quest.useConfig == true then
-			local var = "quest" .. quest.Description .. quest.Area .. quest.Info
-			if quest.Stat then
-				local matches = resolved[quest.Info] or matchQuest(splitLine(quest.Stat))
-				if configTab.input[var] ~= matches then
-					configTab.input[var] = matches
-					updated = true
-				end
-			elseif quest.Options then
-				local selected = configTab.defaultState[var] or "None"
-				for _, option in ipairs(quest.Options) do
-					if matchQuest(splitLine(option)) then
-						selected = option
-						break
-					end
-				end
-				if configTab.input[var] ~= selected then
-					configTab.input[var] = selected
-					updated = true
-				end
-			end
+		if key == "# broken boss faces" and configTab.placeholder.configBossFaceBroken ~= value then
+			configTab.placeholder.configBossFaceBroken = value
+			updated = true
 		end
 	end
 
@@ -1002,16 +1014,7 @@ function ImportTabClass:ImportPassiveTreeAndJewels(charData)
 	self.build.configTab:UpdateLevel()
 	self.build.controls.characterLevel:SetText(charData.level)
 	self.build:EstimatePlayerProgress()
-	local resistancePenaltyIndex = 7
-	if self.build.Act then -- Estimate resistance penalty setting based on act progression estimate
-		if type(self.build.Act) == "string" and self.build.Act == "Endgame" then resistancePenaltyIndex = 7
-		elseif type(self.build.Act) == "number" then
-			if self.build.Act > 6 then resistancePenaltyIndex = 7
-			elseif self.build.Act < 1 then resistancePenaltyIndex = 1
-			else resistancePenaltyIndex = self.build.Act end
-		end
-	end
-	self.build.configTab.varControls["resistancePenalty"]:SetSel(resistancePenaltyIndex)
+	self.build.configTab.varControls["resistancePenalty"]:SetSel(self.build.Act or 1)
 	self.build.buildFlag = true
 	main:SetWindowTitleSubtext(string.format("%s (%s, %s, %s)", self.build.buildName, charData.name, charData.class, charData.league))
 end
@@ -1198,6 +1201,27 @@ function ImportTabClass:ImportItemsAndSkills(charData)
 		end
 	end
 
+	-- Item-triggered skills are excluded from gemForBaseName because their names can
+	-- overlap with normal gems. Resolve only unambiguous grants from equipped items.
+	local itemTriggeredSkills = { }
+	for _, slot in pairs(itemsTab.slots) do
+		local item = itemsTab.items[slot.selItemId]
+		for _, grant in ipairs(item and item.grantedSkills or { }) do
+			local effect = self.build.data.skills[grant.skillId]
+			local gemId = effect and self.build.data.gemForSkill[effect]
+			local gem = gemId and self.build.data.gems[gemId]
+			if effect and effect.fromItem and (not gem or gem.uniqueTriggered) then
+				local name = (gem or effect).name:lower()
+				local existing = itemTriggeredSkills[name]
+				if existing == nil then
+					itemTriggeredSkills[name] = grant
+				elseif existing and existing.skillId ~= grant.skillId then
+					itemTriggeredSkills[name] = false
+				end
+			end
+		end
+	end
+
 	local funcGetGemInstance = function(skillData)
 		local typeLine = sanitiseText(skillData.typeLine) .. (skillData.support and " Support" or "")
 		local gemId = self.build.data.gemForBaseName[typeLine:lower()]
@@ -1218,7 +1242,13 @@ function ImportTabClass:ImportItemsAndSkills(charData)
 			gemId = self.build.data.characterMeleeSkills["One Hand Mace"].Any[1].id
 		end
 
-		if gemId then
+		local grant
+		if not gemId and not skillData.support then
+			-- Some item skills (e.g. Crater) have a skill ID but no gem ID.
+			local support = self.build.data.gems[self.build.data.gemForBaseName[typeLine:lower() .. " support"]]
+			grant = itemTriggeredSkills[(support and support.secondaryEffectName or typeLine):lower()]
+		end
+		if gemId or grant then
 			local gemInstance = { level = 20, quality = 0, enabled = true, enableGlobal1 = true, enableGlobal2 = true, count = 1,  gemId = gemId }
 			gemInstance.support = skillData.support
 			gemInstance.corrupted = skillData.corrupted
@@ -1269,8 +1299,14 @@ function ImportTabClass:ImportItemsAndSkills(charData)
 				end
 			end
 
-			gemInstance.nameSpec = self.build.data.gems[gemId].name
-			for _, property in pairs(skillData.properties) do
+			if grant then
+				gemInstance.skillId = grant.skillId
+				gemInstance.nameSpec = self.build.data.skills[grant.skillId].name
+				gemInstance.level = grant.level
+			else
+				gemInstance.nameSpec = self.build.data.gems[gemId].name
+			end
+			for _, property in pairs(skillData.properties or { }) do
 				if property.name == "Level" then
 					if skillData.properties[_ + 1] and skillData.properties[_ + 1].values[1][1]:match("(%d+) Level[s]? from Gem") then
 						gemInstance.level = tonumber(skillData.properties[_ + 1].values[1][1]:match("(%d+) Level[s]? from Gem"))
@@ -1410,6 +1446,160 @@ local rarityMap = { [0] = "NORMAL", "MAGIC", "RARE", "UNIQUE", [9] = "RELIC", [1
 local slotMap = { ["Weapon"] = "Weapon 1", ["Offhand"] = "Weapon 2", ["Weapon2"] = "Weapon 1 Swap", ["Offhand2"] = "Weapon 2 Swap", ["Weapon3"] = "Weapon 1 Set 3", ["Offhand3"] = "Weapon 2 Set 3", ["Helm"] = "Helmet", ["BodyArmour"] = "Body Armour", ["Gloves"] = "Gloves", ["Boots"] = "Boots", ["Amulet"] = "Amulet", ["Ring"] = "Ring 1", ["Ring2"] = "Ring 2", ["Ring3"] = "Ring 3", ["Belt"] = "Belt", ["IncursionArmLeft"] = "Arm 2", ["IncursionArmRight"] = "Arm 1", ["IncursionLegLeft"] = "Leg 2", ["IncursionLegRight"] = "Leg 1", ["AssassinCoin1"] = "Prospero's Coin 1", ["AssassinCoin2"] = "Prospero's Coin 2", }
 local weaponSwapInventories = { ["Weapon2"] = true, ["Offhand2"] = true, ["Weapon3"] = true, ["Offhand3"] = true }
 
+-- Mod groups that are also mod line flags
+local modLineFlagGroups = { enchant = true, fractured = true, crafted = true, desecrated = true, mutated = true }
+-- Mod descriptions of each mod line list
+local modDescriptionKeys = { implicit = "implicitMods", explicit = "explicitMods", enchant = "enchantMods" }
+
+-- Returns the lines of mod descriptions such as itemData.explicitMods
+local function getModDescriptionLines(itemModDescriptions, enchant)
+	local modLines = { }
+	for _, itemMod in ipairs(itemModDescriptions or { }) do
+		local flags = type(itemMod) == "table" and itemMod.flags or { }
+		for line in (itemMod.description or itemMod):gmatch("[^\n]+") do
+			t_insert(modLines, { line = line, modTags = { }, enchant = enchant or nil,
+				fractured = flags.fractured, crafted = flags.crafted, mutated = flags.mutated, desecrated = flags.desecrated })
+		end
+	end
+	return modLines
+end
+-- Escapes all punctuation, so that the text is matched literally when used in a pattern
+local function escape(text)
+	return (text:gsub("%p", "%%%0"))
+end
+
+-- Writes the rolled values in front of the ranges of a mod line, like advanced copy does
+-- e.g. "+(5-8) to Strength" rolled as "+7 to Strength" becomes "+7(5-8) to Strength"
+-- Also returns where each value rolled within its range, from 0 to 1
+local function getAdvancedModLine(line, rolledLine)
+	-- Turn the mod line into a pattern for the rolled line, capturing a number in place of each range
+	-- e.g. "+(5-8) to Strength" becomes "^%+(%-?%d+%.?%d*) to Strength$"
+	local numberPattern, rangePattern = itemLib.numberPattern, itemLib.rangePattern
+	local pattern = "^"
+	local textStart = 1
+	for rangeStart, rangeEnd in line:gmatch("()" .. rangePattern .. "()") do
+		pattern = pattern .. escape(line:sub(textStart, rangeStart - 1)) .. "(" .. numberPattern .. ")"
+		textStart = rangeEnd
+	end
+	pattern = pattern .. escape(line:sub(textStart)) .. "$"
+	local values = { rolledLine:match(pattern) }
+	if not values[1] then
+		return
+	end
+	local rollRanges = { }
+	local rolledModLine = line:gsub(rangePattern, function(range)
+		local value = values[#rollRanges + 1]
+		local min, max = range:match("%((" .. numberPattern .. ")%-(" .. numberPattern .. ")%)")
+		t_insert(rollRanges, itemLib.getRollRange(value, min, max))
+		return value .. range
+	end)
+	return rolledModLine, rollRanges
+end
+
+-- Converts the non-advanced lines of a mod to advanced x(y-z) lines
+-- Also returns the range of each rolled value, or nil unless every line matches the mod's line with the same index
+local function getAdvancedModLines(mod, lines)
+	local rolledLines, ranges = { }, mod and #lines == #mod and { } or nil
+	for i, line in ipairs(lines) do
+		local rolledLine, lineRanges
+		if ranges then
+			rolledLine, lineRanges = getAdvancedModLine(mod[i], line)
+		end
+		rolledLines[i] = rolledLine or line
+		if rolledLine then
+			for _, range in ipairs(lineRanges) do
+				t_insert(ranges, range)
+			end
+		else
+			ranges = nil
+		end
+	end
+	return rolledLines, ranges
+end
+
+local function findItemMod(id)
+	for _, mods in pairs(data.itemMods) do
+		if mods[id] then
+			return mods[id]
+		end
+	end
+end
+
+-- Mod ids can only be used if every mod is known, as the lines would otherwise be missing or
+-- without tags. If we don't have them, we want to fall back to using the GGG given mod
+-- descriptions
+local function canBuildModLinesFromIds(itemData)
+	local lineCounts = { implicit = 0, explicit = 0, enchant = 0 }
+	for group, itemModList in pairs(itemData.mods or {}) do
+		local key = lineCounts[group] and group or "explicit"
+		for _, itemMod in ipairs(itemModList) do
+			local lines = data.describeStats(itemMod.stats, "stat_descriptions")
+			-- Lines of unknown mods have no tags, so they can only be kept if they have no values to scale,
+			-- such as granted passives. Stats that can't be described have no lines, which the line count catches
+			if not findItemMod(itemMod.id) and table.concat(lines):match("%d") then
+				return false
+			end
+			lineCounts[key] = lineCounts[key] + #lines
+		end
+	end
+	for key, descriptionKey in pairs(modDescriptionKeys) do
+		-- More descriptions than lines means that some are missing
+		if #(itemData[descriptionKey] or {}) > lineCounts[key] then
+			return false
+		end
+	end
+	return true
+end
+-- Rebuilds mod lines from the mod ids and rolled stats, so that they keep their mod tags
+-- When given the item's affix pool, also returns the prefixes and suffixes that can be selected when crafting
+function ImportTabClass:BuildModLinesFromIds(itemData, affixes)
+	local out = { implicit = {}, explicit = {}, enchant = {} }
+	local prefixes, suffixes = { }, { }
+	local affixLists = { Prefix = prefixes, Suffix = suffixes }
+	for group, itemModList in pairsSortByKey(itemData.mods or {}) do
+		local key = out[group] and group or "explicit"
+		local modLines = out[key]
+		local flag = modLineFlagGroups[group] and group
+		for _, itemMod in ipairs(itemModList) do
+			local mod = findItemMod(itemMod.id)
+			-- Describe the stats as non-advanced lines
+			local lines = data.describeStats(itemMod.stats, "stat_descriptions")
+			local radiusPrefix = mod and data.jewelRadiusNodeTypePrefixes[mod.nodeType]
+			if radiusPrefix then
+				for i, line in ipairs(lines) do
+					lines[i] = radiusPrefix .. line
+				end
+			end
+			local advancedLines, ranges = getAdvancedModLines(mod, lines)
+			local affixList = ranges and affixes and affixes[itemMod.id] and affixLists[mod.type]
+			for i, line in ipairs(advancedLines) do
+				local modLine = mod and itemLib.newModLine(mod, i, line) or { line = line, modTags = { } }
+				modLine.order = modLine.order or 0
+				modLine.index = #modLines
+				if flag then
+					modLine[flag] = true
+				end
+				-- Crafting only rebuilds the lines of the selected affixes, so other explicit lines need to be kept
+				if affixes and key == "explicit" and not affixList then
+					modLine.custom = true
+				end
+				t_insert(modLines, modLine)
+			end
+			if affixList then
+				-- Values that roll separately keep separate ranges
+				local affix = { modId = itemMod.id, range = ranges[2] and ranges or ranges[1] }
+				if flag then
+					affix[flag] = true
+				end
+				t_insert(affixList, affix)
+			end
+		end
+	end
+	for _, modLines in pairs(out) do
+		table.sort(modLines, function(a, b) return a.order < b.order or (a.order == b.order and a.index < b.index) end)
+	end
+	return out, prefixes, suffixes
+end
 function ImportTabClass:ImportItem(itemData, slotName)
 	if not slotName then
 		if itemData.inventoryId == "Chakra" then
@@ -1423,7 +1613,12 @@ function ImportTabClass:ImportItem(itemData, slotName)
 				return
 			end
 		elseif itemData.inventoryId == "PassiveJewels" then
-			slotName = "Jewel ".. self.build.latestTree.jewelSlots[itemData.x + 1]
+			local socketNodeId = itemData.x and self.build.latestTree.jewelSlots[itemData.x + 1]
+			if socketNodeId then
+				slotName = "Jewel " .. socketNodeId
+			else
+				ConPrintf("Unrecognised jewel socket index in imported item: %s", tostring(itemData.x))
+			end
 		elseif itemData.inventoryId == "Flask" then
 			if itemData.x > 1 then
 				slotName = "Charm " .. (itemData.x - 1)
@@ -1455,30 +1650,16 @@ function ImportTabClass:ImportItem(itemData, slotName)
 		end
 	else
 		item.name = sanitiseText(itemData.typeLine)
-		if item.name:match("Energy Blade") then
-			local oneHanded = false
-			for _, p in ipairs(itemData.properties) do
-				if self.build.data.weaponTypeInfo[p.name] and self.build.data.weaponTypeInfo[p.name].oneHand then
-					oneHanded = true
-					break
-				end
-			end
-			item.name = oneHanded and "Energy Blade One Handed" or "Energy Blade Two Handed"
-			item.rarity = "NORMAL"
-			itemData.implicitMods = { }
-			itemData.explicitMods = { }
-		end
-		for baseName, baseList in pairs(self.build.data.itemBasesByName) do
-			local s, e = item.name:find(baseName, 1, true)
-			if s and not self.build.data.renamedBases[baseName] then
-				item.baseName = baseName
-				item.namePrefix = item.name:sub(1, s - 1)
-				item.nameSuffix = item.name:sub(e + 1)
-				item.type = baseList[1].type
-				break
-			end
-		end
+		item.baseName = sanitiseText(itemData.baseType)
 		item.base = self.build.data.getItemBase(item.baseName)
+		if item.base then
+			local s, e = item.name:find(item.baseName, 1, true)
+			item.namePrefix = item.name:sub(1, s - 1)
+			item.nameSuffix = item.name:sub(e + 1)
+			item.type = item.base.type
+		else
+			ConPrintf("Unrecognised base in imported item: %s", item.name)
+		end
 	end
 	if not item.base or not item.rarity then
 		return
@@ -1497,6 +1678,8 @@ function ImportTabClass:ImportItem(itemData, slotName)
 			local propertyName = escapeGGGString(property.name)
 			if propertyName == "Quality" then
 				item.quality = tonumber(property.values[1][1]:match("%d+"))
+			elseif propertyName:match("Quality %(%a+ Modifiers%)") then
+				item:ParseCatalystQuality(propertyName, property.values[1][1])
 			elseif propertyName == "Radius" then
 				item.jewelRadiusLabel = property.values[1][1]
 			elseif propertyName == "Limited to" then
@@ -1554,19 +1737,28 @@ function ImportTabClass:ImportItem(itemData, slotName)
 		item.requirements = item.requirements or { }
 		item.requirements.level = dbItem.requirements.naturalLevel or dbItem.requirements.level
 	end
-	item.enchantModLines = { }
-	item.runeModLines = { }
-	item.classRequirementModLines = { }
-	item.implicitModLines = { }
-	item.explicitModLines = { }
-	if itemData.enchantMods then
-		for _, line in ipairs(itemData.enchantMods) do
-			for line in line:gmatch("[^\n]+") do
-				local modList, extra = modLib.parseMod(line)
-				t_insert(item.enchantModLines, { line = line, extra = extra, mods = modList or { }, enchant = true })
-			end
+	-- Magic and rare items keep their affixes, so that they can be recrafted
+	local base = (item.rarity == "MAGIC" or item.rarity == "RARE") and item.baseName and self.build.data.getItemBase(item.baseName)
+	local modLines = {}
+	-- Sometimes we don't have the mods exported, in which case we use the descriptions GGG gives us
+	if canBuildModLinesFromIds(itemData) then
+		local prefixes, suffixes
+		modLines, prefixes, suffixes = self:BuildModLinesFromIds(itemData, base and itemLib.getAffixPool(base))
+		if base then
+			item.crafted = true
+			item.prefixes = prefixes
+			item.suffixes = suffixes
+		end
+	else
+		for key, descriptionKey in pairs(modDescriptionKeys) do
+			modLines[key] = getModDescriptionLines(itemData[descriptionKey], key == "enchant")
 		end
 	end
+	item.enchantModLines = modLines.enchant
+	item.runeModLines = { }
+	item.classRequirementModLines = { }
+	item.implicitModLines = modLines.implicit
+	item.explicitModLines = modLines.explicit
 	if itemData.runeMods then
 		for _, line in ipairs(itemData.runeMods) do
 			for line in line:gmatch("[^\n]+") do
@@ -1575,31 +1767,6 @@ function ImportTabClass:ImportItem(itemData, slotName)
 			end
 		end
 	end
-	if itemData.implicitMods then
-		for _, itemMod in ipairs(itemData.implicitMods) do
-			local modLine = itemMod.description or itemMod
-			for line in modLine:gmatch("[^\n]+") do
-				local modList, extra = modLib.parseMod(line)
-				t_insert(item.implicitModLines, { line = line, extra = extra, mods = modList or { } })
-			end
-		end
-	end
-	if itemData.explicitMods then
-		for _, itemMod in ipairs(itemData.explicitMods) do
-			local modLine = itemMod.description or itemMod
-			local flags = itemMod.flags or itemMod
-			for line in modLine:gmatch("[^\n]+") do
-				local modList, extra = modLib.parseMod(line)
-				t_insert(item.explicitModLines, { line = line, extra = extra, mods = modList or { },
-					fractured = flags.fractured,
-					crafted = flags.crafted,
-					mutated = flags.mutated,
-					desecrated = flags.desecrated,
-				})
-			end
-		end
-	end
-
 	if itemData.grantedSkills then
 		for _, grantedSkillInfo in ipairs(itemData.grantedSkills) do
 			local level = grantedSkillInfo.values and #grantedSkillInfo.values > 0 and #grantedSkillInfo.values[1] > 0 and grantedSkillInfo.values[1][1] or "unknown"
@@ -1632,13 +1799,26 @@ function ImportTabClass:ImportItem(itemData, slotName)
 				-- If the line parses, then it should be included as an explicit mod
 				local modList, extra = modLib.parseMod(line)
 				if modList then
-					t_insert(item.explicitModLines, { line = line, extra = extra, mods = modList or { } })
+					t_insert(item.explicitModLines, { line = line, extra = extra, mods = modList or { }, custom = item.crafted })
 				end
 			end
 		end
 	end
 
 	-- Add and equip the new item
+	if item.crafted then
+		-- Bugged legacy items can have more affixes than the crafting controls support
+		-- A copy is parsed to find how many affixes the crafting controls keep
+		local limitItem = new("Item"):Item(item:BuildRaw())
+		if #item.prefixes > #limitItem.prefixes or #item.suffixes > #limitItem.suffixes then
+			item.crafted = nil
+			item.prefixes = { }
+			item.suffixes = { }
+			for _, modLine in ipairs(item.explicitModLines) do
+				modLine.custom = nil
+			end
+		end
+	end
 	-- Leave same-named bases to be resolved from the imported implicits instead of saving the default
 	item.base = nil
 	item:BuildAndParseRaw()
