@@ -106,6 +106,29 @@ local itemClassMap = {
 	["Unarmed"] = "None",
 }
 
+local function getUmbralWellBuff(monsterType)
+	-- The monster type and the buff share a role, even when the gem name differs (Sniper uses Archer).
+	local role = assert(monsterType:match("^Skeleton(%a+)PlayerSummoned$"), "Unknown Umbral Well skeleton: "..monsterType)
+	local id = "lich_skeletal_graft_"..role:gsub("(%l)(%u)", "%1_%2"):lower()
+	local buffs = dat("BuffDefinitions"):GetRowList("Id", id)
+	assert(#buffs == 1, "Expected one Umbral Well buff for "..id)
+	local buff = buffs[1]
+	assert(#buff.GrantedStats == 1 and not next(buff.GrantedFlags), "Expected one granted stat for "..id)
+	local stat = buff.GrantedStats[1].Id
+
+	-- Keep Impale local to Umbral Well until the general Impale calculation is supported.
+	if stat == "impale_magnitude_+%" then
+		return makeSkillMod("ImpaleEffect", "INC", 1)
+	end
+
+	-- The summoning skill supplies the magnitude at runtime. Only export a linear modifier per point.
+	local map = assert(skillStatMap[stat], "Unmapped Umbral Well stat: "..stat)
+	local mod = map[1]
+	assert(#map == 1 and (mod.type == "INC" or mod.type == "BASE") and #mod == 0
+		and not mod.value and not mod.scalar and not map.value and not map.base, "Unsupported Umbral Well stat: "..stat)
+	return makeSkillMod(mod.name, mod.type, (map.mult or 1) / (map.div or 1), mod.flags, mod.keywordFlags)
+end
+
 local directiveTable = { }
 
 -- #monster <MonsterId> [<Name>] [<ExtraSkills>]
@@ -160,6 +183,7 @@ directiveTable.emit = function(state, args, out)
 
 	local monsterVariety = dat("MonsterVarieties"):GetRow("Id", state.varietyId)
 	if not monsterVariety then
+		assert(state.limit ~= "ActiveSkeletonLimit", "Missing Umbral Well skeleton: "..state.varietyId)
 		print("Invalid Variety: "..state.varietyId)
 		return
 	end
@@ -315,6 +339,10 @@ directiveTable.emit = function(state, args, out)
 	end
 	if state.limit then
 		out:write('\tlimit = "', state.limit, '",\n')
+	end
+	if state.limit == "ActiveSkeletonLimit" then
+		local buff = getUmbralWellBuff(monsterVariety.Type.Id)
+		out:write('\tumbralWellBuff = mod("', buff.name, '", "', buff.type, '", ', buff.value, ', ', buff.flags, ', ', buff.keywordFlags, '),\n')
 	end
 	out:write('\tbaseMovementSpeed = ', monsterVariety.MovementSpeed, ',\n')
 	if monsterVariety.ExperienceMultiplier then

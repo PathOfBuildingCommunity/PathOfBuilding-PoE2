@@ -1537,14 +1537,10 @@ describe("TestSkills", function()
 		runCallback("OnFrame")
 
 		build.skillsTab:PasteSocketGroup("Fireball 20/0  1")
-		runCallback("OnFrame")
-		local baseFireball = build.calcsTab.mainOutput.TotalDPS
-
-		build.skillsTab:PasteSocketGroup("Skeletal Storm Mage 20/0  1")
+		build.skillsTab:PasteSocketGroup("Skeletal Frost Mage 20/0  1")
 		runCallback("OnFrame")
 
-		-- if one works they all do, surely
-		assert.True(build.calcsTab.mainOutput.TotalDPS > baseFireball)
+		assert.True(build.calcsTab.mainOutput.ColdMin > 0)
 	end)
 
 	it("Test Minion Pact damage requires a minion in your presence", function()

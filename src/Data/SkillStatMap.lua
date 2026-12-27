@@ -551,6 +551,9 @@ return function(mod, flag, skill)
 ["base_maximum_energy_shield"] = {
 	mod("EnergyShield", "BASE", nil),
 },
+["maximum_energy_shield_+%"] = {
+	mod("EnergyShield", "INC", nil),
+},
 ["base_fire_damage_resistance_%"] = {
 	mod("FireResist", "BASE", nil),
 },
@@ -592,6 +595,9 @@ return function(mod, flag, skill)
 ["base_mana_regeneration_rate_per_minute"] = {
 	mod("ManaRegen", "BASE", nil),
 	div = 60,
+},
+["mana_regeneration_rate_+%"] = {
+	mod("ManaRegen", "INC", nil),
 },
 ["base_skill_buff_energy_shield_recharge_rate_+%_to_apply"] = {
 	mod("EnergyShieldRecharge", "INC", nil),
@@ -640,6 +646,9 @@ return function(mod, flag, skill)
 },
 ["monster_base_block_%"] = {
 	mod("BlockChance", "BASE", nil),
+},
+["block_chance_+%"] = {
+	mod("BlockChance", "INC", nil),
 },
 ["base_spell_block_%"] = {
 	mod("SpellBlockChance", "BASE", nil),
