@@ -223,6 +223,124 @@ function BuildListClass:GetRowValue(column, index, build)
 	end
 end
 
+local function formatStat(value, fmt)
+	return (formatNumSep(s_format(fmt or "%.0f", value or 0)))
+end
+
+function BuildListClass:AddBuildTooltip(tooltip, build)
+	if not tooltip:CheckForUpdate(build) then return end
+	if build.folderName then return end
+
+	tooltip.minWidth = 400
+	tooltip.maxWidth = 320
+
+	local newSection = false
+	local function addLine(text, size)
+		if newSection then
+			tooltip:AddSeparator(10)
+			newSection = false
+		end
+		tooltip:AddLine(size or 14, text)
+	end
+
+	addLine("^7"..build.buildName, 18)
+	addLine(self:GetRowValue(2, nil, build), 16)
+
+	newSection = true
+	local stats = buildListHelpers.ReadBuildStats(build.fullFileName)
+	if not stats.Life then
+		addLine("^x808080No saved stats. Open and save the build to add them.")
+		return
+	end
+
+	local function addStat(label, stat, color)
+		if stats[stat] and stats[stat] ~= 0 then
+			addLine((color or "^7")..label..": ^7"..formatStat(stats[stat]))
+		end
+	end
+	local function addGroup(label, fmt, ...)
+		local values = { }
+		for _, entry in ipairs({ ... }) do
+			table.insert(values, entry[1]..formatStat(stats[entry[2]], fmt))
+		end
+		addLine("^7"..label..": "..table.concat(values, "^7 / "))
+	end
+
+	local mainDPS = math.max(stats.CombinedDPS or 0, stats.MinionDPS or 0)
+	local primaryDPS, primaryName = mainDPS, nil
+	for _, skill in ipairs(stats.fullDPSSkills) do
+		if skill.dps >= primaryDPS and not skill.name:match(" DPS$") then
+			primaryDPS, primaryName = skill.dps, skill.name
+		end
+	end
+	local mainSkill = primaryName or stats.activeSkills[math.min(stats.mainActiveSkill or 1, #stats.activeSkills)]
+	local skillName = mainSkill and mainSkill:gsub("^[%d%.]+x ", "") or ""
+	if mainSkill then
+		addLine("^7Main Skill: "..colorCodes.GEM..mainSkill, 16)
+	end
+	if primaryDPS > 0 then
+		addLine("^7DPS: "..formatStat(primaryDPS))
+	end
+	if primaryDPS == mainDPS then
+		addStat("Combined Total Damage", "CombinedAvg")
+	end
+	if #stats.fullDPSSkills > 1 then
+		addStat("Full DPS", "FullDPS", colorCodes.CURRENCY)
+		for _, skill in ipairs(stats.fullDPSSkills) do
+			addLine("^x808080  "..skill.name..": ^7"..formatStat(skill.dps))
+		end
+	end
+
+	local shown = { [skillName] = true }
+	local otherSkills = { }
+	for _, list in ipairs({ stats.activeSkills, stats.otherSkills }) do
+		for _, name in ipairs(list) do
+			if not shown[name] then
+				shown[name] = true
+				table.insert(otherSkills, name)
+			end
+		end
+	end
+	if otherSkills[1] then
+		addLine("^7Other Skills: ^x808080"..table.concat(otherSkills, ", "))
+	end
+
+	newSection = true
+	addStat("Effective Hit Pool", "TotalEHP")
+	addStat("Life", "Life", colorCodes.LIFE)
+	addStat("Energy Shield", "EnergyShield", colorCodes.ES)
+	addStat("Runic Ward", "Ward", colorCodes.WARD)
+	addStat("Mana", "Mana", colorCodes.MANA)
+	addStat("Spirit", "Spirit", colorCodes.SPIRIT)
+	addGroup("Resistances", "%.0f%%", { colorCodes.FIRE, "FireResist" }, { colorCodes.COLD, "ColdResist" }, { colorCodes.LIGHTNING, "LightningResist" }, { colorCodes.CHAOS, "ChaosResist" })
+	addStat("Armour", "Armour", colorCodes.ARMOUR)
+	addStat("Evasion", "Evasion", colorCodes.EVASION)
+	addStat("Deflection Rating", "DeflectionRating", colorCodes.EVASION)
+	addGroup("Max Hit", "%.0f", { colorCodes.PHYS, "PhysicalMaximumHitTaken" }, { colorCodes.FIRE, "FireMaximumHitTaken" }, { colorCodes.COLD, "ColdMaximumHitTaken" }, { colorCodes.LIGHTNING, "LightningMaximumHitTaken" }, { colorCodes.CHAOS, "ChaosMaximumHitTaken" })
+
+	newSection = true
+	addGroup("Attributes", "%.0f", { colorCodes.STRENGTH, "Str" }, { colorCodes.DEXTERITY, "Dex" }, { colorCodes.INTELLIGENCE, "Int" })
+	local moveSpeed = ((stats.EffectiveMovementSpeedMod or 1) - 1) * 100
+	if moveSpeed ~= 0 then
+		addLine("^7Movement Speed Modifier: "..formatStat(moveSpeed, "%+.1f%%"))
+	end
+end
+
+function BuildListClass:Draw(viewPort, noTooltip)
+	self.ListControl.Draw(self, viewPort, noTooltip)
+	if noTooltip or not self.hoverValue or main.popups[1] then return end
+
+	self:AddBuildTooltip(self.tooltip, self.hoverValue)
+	local x, y = self:GetPos()
+	local width = self:GetSize()
+	local ttWidth = self.tooltip:GetSize()
+	local rowY = y + 2 + (self.hoverIndex - 1) * self.rowHeight - self.controls.scrollBarV.offset
+	SetDrawLayer(nil, 100)
+	local tooltipArea = { x = viewPort.x, y = viewPort.y + 10, width = viewPort.width, height = viewPort.height - 20 }
+	self.tooltip:Draw(x, rowY, math.min(width, viewPort.x + viewPort.width - x - ttWidth - 10), self.rowHeight, tooltipArea)
+	SetDrawLayer(nil, 0)
+end
+
 function BuildListClass:GetDragValue(index, build)
 	return "Build", build
 end

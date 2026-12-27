@@ -50,6 +50,67 @@ local function ReadBuild(subPath, fileName, modified)
 	}
 end
 
+local function GetGroupSkillNames(group)
+	local names = { }
+	for _, gem in ipairs(group) do
+		local skill = gem.elem == "Gem" and data.skills[gem.attrib.skillId]
+		if skill and not skill.support and gem.attrib.enabled ~= "false" then
+			t_insert(names, gem.attrib.nameSpec)
+		end
+	end
+	return names
+end
+
+local function ReadBuildStats(fullFileName)
+	local stats = { fullDPSSkills = { }, activeSkills = { }, otherSkills = { } }
+	local fileHnd = io.open(fullFileName, "r")
+	if not fileHnd then return stats end
+	local text = fileHnd:read("*a")
+	fileHnd:close()
+
+	local xml = common.xml.ParseXML(text and text:match("<Build%s.-</Build>") or "")
+	for _, node in ipairs(xml and xml[1] or { }) do
+		local stat = node.attrib and node.attrib.stat
+		local value = stat and tonumber(node.attrib.value)
+		if value then
+			if node.elem == "PlayerStat" then
+				stats[stat] = value
+			elseif node.elem == "MinionStat" and stat == "CombinedDPS" then
+				stats.MinionDPS = value
+			elseif node.elem == "FullDPSSkill" then
+				t_insert(stats.fullDPSSkills, { name = stat, dps = value })
+			end
+		end
+	end
+
+	local skillsXML = common.xml.ParseXML(text and text:match("<Skills[%s>].-</Skills>") or "")
+	local skills = skillsXML and skillsXML[1]
+	if xml and xml[1] and skills then
+		local groups = skills
+		for _, set in ipairs(skills) do
+			if set.elem == "SkillSet" and set.attrib.id == skills.attrib.activeSkillSet then
+				groups = set
+			end
+		end
+		local mainSocketGroup = tonumber(xml[1].attrib.mainSocketGroup) or 1
+		for index, group in ipairs(groups) do
+			if group.elem == "Skill" then
+				local names = GetGroupSkillNames(group)
+				if index == mainSocketGroup then
+					stats.activeSkills = names
+					stats.mainActiveSkill = tonumber(group.attrib.mainActiveSkill)
+				elseif group.attrib.enabled ~= "false" and not group.attrib.source and not group.attrib.removed then
+					for _, name in ipairs(names) do
+						t_insert(stats.otherSkills, name)
+					end
+				end
+			end
+		end
+	end
+
+	return stats
+end
+
 local function MatchEntry(entry, terms)
 	for _, term in ipairs(terms) do
 		local termLower = term:lower()
@@ -224,6 +285,7 @@ return {
 	buildSortDropList = buildSortDropList,
 	CanMoveToSubPath = CanMoveToSubPath,
 	FilterList = FilterList,
+	ReadBuildStats = ReadBuildStats,
 	RefreshBuild = RefreshBuild,
 	ScanFolder = ScanFolder,
 	SortList = SortList,
