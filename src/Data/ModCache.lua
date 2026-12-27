@@ -8123,7 +8123,7 @@ c["Chain an additional time Chain from Terrain an additional time Cannot collide
 c["Chain from Terrain an additional time"]={nil,"Chain from Terrain an additional time "}
 c["Chain from Terrain an additional time Cannot collide with targets"]={nil,"Chain from Terrain an additional time Cannot collide with targets "}
 c["Chance is doubled against Undead and Demons"]={{},"Chance  against Undead and Demons "}
-c["Chance to Block Damage is Lucky"]={{[1]={flags=0,keywordFlags=0,name="BlockChanceIsLucky",type="FLAG",value=true}},nil}
+c["Chance to Block Damage is Lucky"]={{[1]={flags=0,keywordFlags=0,name="BlockChanceIsLucky",type="FLAG",value=true},[2]={flags=0,keywordFlags=0,name="ProjectileBlockChanceIsLucky",type="FLAG",value=true},[3]={flags=0,keywordFlags=0,name="SpellBlockChanceIsLucky",type="FLAG",value=true},[4]={flags=0,keywordFlags=0,name="SpellProjectileBlockChanceIsLucky",type="FLAG",value=true}},nil}
 c["Chance to Deflect Hits is Lucky if Stealth has broken Recently"]={nil,"Chance to Deflect Hits is Lucky if Stealth has broken Recently "}
 c["Chance to Deflect Hits is Lucky if Stealth has broken Recently Surprise enemies in your Presence when you break Stealth"]={nil,"Chance to Deflect Hits is Lucky if Stealth has broken Recently Surprise enemies in your Presence when you break Stealth "}
 c["Chance to Deflect is Lucky"]={{[1]={flags=0,keywordFlags=0,name="DeflectIsLucky",type="FLAG",value=true}},nil}
