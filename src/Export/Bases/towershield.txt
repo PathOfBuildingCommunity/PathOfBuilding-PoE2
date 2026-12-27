@@ -1,0 +1,13 @@
+-- Item data (c) Grinding Gear Games
+return function(itemBases)
+
+#type Tower Shield
+#socketLimit 3
+
+#subType Armour
+#baseMatch Metadata/Items/Armours/Shields/FourShieldStr%d+
+#baseMatch Metadata/Items/Armours/Shields/FourShieldStrUnique
+#baseMatch Metadata/Items/Armours/Shields/FourShieldStrVerisiumUnique
+#baseMatch Metadata/Items/Armours/Shields/FourShieldDemigod
+
+end

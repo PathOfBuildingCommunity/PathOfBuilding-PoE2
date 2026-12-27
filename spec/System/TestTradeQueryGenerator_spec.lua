@@ -123,6 +123,46 @@ describe("TradeQueryGenerator", function()
 		end)
 	end)
 
+	it("generates jewel searches for empty and occupied main-hand sockets", function()
+		newBuild()
+		local itemsTab = build.itemsTab
+		local weapon = new("Item"):Item("Rarity: RARE\nTest Weapon\nWooden Club\nSockets: J")
+		itemsTab:AddItem(weapon)
+		itemsTab:EquipItemInSet(weapon, itemsTab.activeItemSetId)
+		local shield = new("Item"):Item("Rarity: RARE\nTest Shield\nSplintered Tower Shield\n50% increased Damage")
+		itemsTab:AddItem(shield)
+		itemsTab:EquipItemInSet(shield, itemsTab.activeItemSetId)
+		runCallback("OnFrame")
+		local slot = itemsTab.slots["Weapon 1 Jewel Socket 1"]
+		assert.is_true(slot.shown())
+		local trade = new("TradeQuery"):TradeQuery(itemsTab)
+		local queryGen = new("TradeQueryGenerator"):TradeQueryGenerator(trade)
+		trade.tradeQueryGenerator = queryGen
+		local function checkQuery()
+			queryGen.calcContext = nil
+			queryGen:StartQuery(slot, { jewelType = "Base", statWeights = {} })
+			main:ClosePopup()
+			assert.are.equal("jewel", queryGen.calcContext.itemCategoryQueryStr)
+			assert.are.equal("BaseJewel", queryGen.calcContext.itemCategory)
+			return queryGen.calcContext
+		end
+		local context = checkQuery()
+		local raw = "Rarity: RARE\nTest Jewel\nRuby\n+10 to Strength"
+		trade.statSortSelectionList = { { stat = "Str", weightMult = 1 }, { stat = "TotalDPS", weightMult = 1 } }
+		trade.slotTables = { { slotName = slot.label, fullName = slot.slotName } }
+		trade.resultTbl = { { { item_string = raw } } }
+		local evaluation = trade:GetResultEvaluation(1, 1, context.calcFunc, context.baseOutput)
+		assert.is_true(evaluation[1].output.Str > context.baseOutput.Str)
+
+		local jewel = new("Item"):Item(raw)
+		itemsTab:AddItem(jewel)
+		slot:SetSelItemId(jewel.id)
+		runCallback("OnFrame")
+		assert.are.equal(jewel.id, slot.selItemId)
+		local equipped = checkQuery()
+		assert.are.equal(equipped.baseOutput.TotalDPS, evaluation[1].output.TotalDPS)
+	end)
+
 	describe("Filter prioritization", function()
 		it("counts socket constraints against MAX_FILTERS", function()
 			local queryGen = new("TradeQueryGenerator"):TradeQueryGenerator({ itemsTab = { items = {} } })

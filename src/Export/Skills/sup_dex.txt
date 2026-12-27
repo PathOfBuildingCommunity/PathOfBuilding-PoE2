@@ -350,6 +350,11 @@ statMap = {
 #mods
 #skillEnd
 
+#skill SupportDazedBreakPlayer
+#set SupportDazedBreakPlayer
+#mods
+#skillEnd
+
 #skill SupportDeadlyHeraldsPlayer
 #set SupportDeadlyHeraldsPlayer
 statMap = {

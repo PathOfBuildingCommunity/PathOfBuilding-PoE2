@@ -21,6 +21,7 @@ return {
 	["Runemastered Plated Raiment"] = "Runemastered Scholar's Raiment",
 	["Slayer Armour"] = "Overclad Armour",
 	["Torment Jacket"] = "Reckoner Jacket",
+	["Runemastered Torment Jacket"] = "Runemastered Reckoner Jacket",
 	-- Boots
 	["Runeforged Steeltoe Boots"] = "Runeforged Studded Boots",
 	["Runemastered Steeltoe Boots"] = "Runemastered Studded Boots",

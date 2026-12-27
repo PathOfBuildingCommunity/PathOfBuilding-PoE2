@@ -26,11 +26,15 @@ describe("TestPassiveWording", function()
 		return node
 	end
 
-	local function setMainSkill(socketGroupText, activeSkillIndex)
+	local function setMainSkill(socketGroupText, activeSkillIndex, statSet)
 		build.skillsTab:PasteSocketGroup(socketGroupText)
 		build.mainSocketGroup = #build.skillsTab.socketGroupList
+		local group = build.skillsTab.socketGroupList[build.mainSocketGroup]
 		if activeSkillIndex then
-			build.skillsTab.socketGroupList[build.mainSocketGroup].mainActiveSkill = activeSkillIndex
+			group.mainActiveSkill = activeSkillIndex
+		end
+		if statSet then
+			group.gemList[1].statSet = statSet
 		end
 		return recalc()
 	end
@@ -56,7 +60,7 @@ describe("TestPassiveWording", function()
 
 			equipItem("Weapon 1", "Rarity: Normal\nWooden Club")
 			build.configTab.input.enemyDistance = 20
-			local baseCloseOut = setMainSkill("Rolling Slam 20/0  1")
+			local baseCloseOut = setMainSkill("Rolling Slam 20/0  1", nil, { RollingSlamPlayer = 2 }) -- First Slam
 			local baseSkill = build.calcsTab.mainEnv.player.mainSkill
 			local baseDamageInc = baseSkill.skillModList:Sum("INC", baseSkill.skillCfg, "Damage")
 
