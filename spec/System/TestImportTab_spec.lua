@@ -245,6 +245,56 @@ describe("ImportTab", function()
 		assert.is_false(not not spec.nodes[52395].modList:Flag(nil, "BreachFlameOnlyPurple"))
 	end)
 
+	it("distinguishes equal-name quest choices and restores omitted rewards only for the same character", function()
+		local char = {
+			id = "first", name = "Quest Import Test", class = "Monk3", league = "Test", level = 90,
+			jewels = { },
+			passives = { hashes = { 64768, 34570 }, specialisations = { }, jewel_data = { } },
+		}
+		local choice = { name = "Goddess of Justice", stats = { "30% increased Mana Recovery from [Flask|Flasks]" } }
+		char.passives.skill_overrides = { ["64768"] = choice }
+		build.importTab:ImportPassiveTreeAndJewels(char)
+		assert.are.equals(57480, build.spec.hashOverrides[64768].variantEffectId)
+		loadBuildFromXML(build:SaveDB("test"))
+
+		char.passives.skill_overrides = nil
+		char.passives.hashes = { }
+		build.importTab:ImportPassiveTreeAndJewels(char)
+		assert.are.equals(57480, build.spec.hashOverrides[64768].variantEffectId)
+		assert.is_true(build.spec.nodes[34570].alloc)
+		assert.are.equals(0, (build.spec:CountAllocNodes()))
+
+		char.passives.hashes = { 64768 }
+		choice.stats = { "30% increased Life Recovery from Flasks" }
+		char.passives.skill_overrides = { ["64768"] = choice }
+		build.importTab:ImportPassiveTreeAndJewels(char)
+		assert.are.equals(37114, build.spec.hashOverrides[64768].variantEffectId)
+		assert.is_false(build.spec.nodes[34570].alloc)
+
+		char.id = "second"
+		char.passives.skill_overrides = nil
+		char.passives.hashes = { }
+		build.importTab:ImportPassiveTreeAndJewels(char)
+		assert.is_false(build.spec.nodes[64768].alloc)
+		assert.is_nil(build.spec.hashOverrides[64768])
+	end)
+
+	it("migrates old quest settings once without overwriting choices already on the tree", function()
+		build.configTab.input["questAct 1ClearfellBeira"] = false
+		build.configTab.input["questAct 2Valley of the TitansMedallion"] = "30% increased Charm Charges Gained\n\t+1 Charm Slot"
+		build.configTab.input["questAct 4Abandoned PrisonGoddess of Justice"] = "30% increased Mana Recovery from Flasks"
+		build.spec:ImportFromNodeList(nil, build.spec.curClassId, 0, 0, { 64768 }, { }, { [64768] = { variantEffectId = 37114 } }, { })
+		loadBuildFromXML(build:SaveDB("test"))
+		assert.is_false(build.spec.nodes[34570].alloc)
+		assert.is_true(build.spec.nodes[46213].alloc)
+		assert.are.equals(59392, build.spec.hashOverrides[22820].variantEffectId)
+		assert.are.equals(37114, build.spec.hashOverrides[64768].variantEffectId)
+
+		build.spec:DeallocNode(build.spec.nodes[22820])
+		loadBuildFromXML(build:SaveDB("test"))
+		assert.is_false(build.spec.nodes[22820].alloc)
+	end)
+
 	it("applies imported variants before pruning variant-dependent allocations", function()
 		local spec = build.spec
 		local ascendancy = spec.tree.internalAscendNameMap.Duelist1
