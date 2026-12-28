@@ -157,6 +157,7 @@ describe("TestAilments", function()
 		]])
 		build.itemsTab:AddItem(helmet)
 		build.itemsTab:EquipItemInSet(helmet, build.itemsTab.activeItemSetId)
+		build.configTab.input.enemyFlammability = 50
 		build.configTab.input.customMods = [[
 			10% reduced Light Radius
 			50% more Light Radius
@@ -187,6 +188,7 @@ describe("TestAilments", function()
 	end)
 
 	local function equipRadiantGrief()
+		build.configTab.input.enemyFlammability = 50
 		local helmet = new("Item"):Item([[
 			Rarity: UNIQUE
 			Radiant Grief

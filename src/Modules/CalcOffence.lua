@@ -5710,7 +5710,8 @@ function calcs.offence(env, actor, activeSkill)
 				return
 			end
 
-			if (output[ailment .. "ChanceOnHit"] + output[ailment .. "ChanceOnCrit"] + (output[ailmentDamageType .. ailment .. "Chance"] or 0)) <= 0 then
+			local pulsedIgnite = ailment == "Ignite" and ignitePulseTime ~= nil
+			if not (pulsedIgnite and skillFlags.insufficientFlammability) and (output[ailment .. "ChanceOnHit"] + output[ailment .. "ChanceOnCrit"] + (output[ailmentDamageType .. ailment .. "Chance"] or 0)) <= 0 then
 				return
 			end
 
@@ -5742,7 +5743,6 @@ function calcs.offence(env, actor, activeSkill)
 
 			-- We will be using a weighted average calculation
 			local maxStacks = 1
-			local pulsedIgnite = ailment == "Ignite" and ignitePulseTime ~= nil
 			local gasCloud = ailment == "Poison" and skillFlags.gasCloudPoison
 			local necrotic = ailment == "Poison" and skillFlags.necroticPoison
 			if gasCloud then
@@ -5770,6 +5770,17 @@ function calcs.offence(env, actor, activeSkill)
 				"Duration" or nil) * calcLib.mod(enemyDB, nil, "Self" .. ailment .. "Duration", "SelfAilmentDuration", "Self" .. ailmentTypeMod .. "AilmentDuration"), 0)
 			durationMod = m_max(durationMod, 0)
 			globalOutput[ailment .. "Duration"] = durationBase * durationMod / rateMod * debuffDurationMult
+
+			-- Keep Radiance's duration and Flammability breakdown visible when it cannot Ignite.
+			if pulsedIgnite and skillFlags.insufficientFlammability then
+				skillFlags.ignite = true
+				output.IgniteChance, output.IgniteDPS, output.IgniteDamage = 0, 0, 0
+				output.IgniteStackPotential, output.IgniteStackPotentialPercent = 0, 0
+				if globalBreakdown then
+					globalBreakdown.IgniteDPS = globalBreakdown.IgniteFlammabilityMin
+				end
+				return
+			end
 
 			-- The chance any given hit applies ailment
 			local ailmentChance = output[ailment .. "ChanceOnHit"] / 100 * (1 - output.CritChance / 100) + output[ailment .. "ChanceOnCrit"] / 100 * output.CritChance / 100
@@ -6198,30 +6209,40 @@ function calcs.offence(env, actor, activeSkill)
 			hitElementalAilmentChance = (hitElementalAilmentChance + base) * (1 + inc / 100) * more
 			local critElementalAilmentChance = critAvg / enemyThreshold * data.gameConstants[ailment .. "ChanceMultiplier"]
 			critElementalAilmentChance = (critElementalAilmentChance + base) * (1 + inc / 100) * more
-			if ailment == "Ignite" and ignitePulseTime then
+			if ailment == "Ignite" and ignitePulseTime and hitMax > 0 then
 				-- Non-hits check total Flammability instead of rolling a chance. Other sources can contribute.
 				local pulses = m_ceil(data.gameConstants.BaseFlammabilityDuration / ignitePulseTime)
 				local scale = data.gameConstants.IgniteChanceMultiplier * data.gameConstants.IgniteNonHitFlammabilityModifier * (1 + inc / 100) * more / enemyThreshold
 				globalOutput.IgniteFlammabilityMin = hitMin * scale * pulses
 				globalOutput.IgniteFlammabilityAvg = hitAvg * scale * pulses
 				globalOutput.IgniteFlammabilityMax = hitMax * scale * pulses
+				local threshold = data.gameConstants.NonHitFlammabilityPermyriadThresholdToIgnite / 100
+				local flammability = tonumber(env.configInput.enemyFlammability)
+				if flammability then
+					flammability = m_max(0, flammability)
+				end
+				skillFlags.insufficientFlammability = (flammability or globalOutput.IgniteFlammabilityMax) < threshold
+				hitElementalAilmentChance = skillFlags.insufficientFlammability and 0 or 100
+				critElementalAilmentChance = hitElementalAilmentChance
 				if globalBreakdown then
-					local threshold = data.gameConstants.NonHitFlammabilityPermyriadThresholdToIgnite / 100
+					globalOutput.DisplayIgniteFlammability = flammability or globalOutput.IgniteFlammabilityMin
 					globalBreakdown.IgniteFlammabilityMin = {
 						s_format("%.2f%% ^8(minimum Flammability per pulse)", hitMin * scale),
 						s_format("x %d ^8(pulses in %gs)", pulses, data.gameConstants.BaseFlammabilityDuration),
 						s_format("= %.2f%% ^8(minimum)", globalOutput.IgniteFlammabilityMin),
 						s_format("%.2f%% ^8(average)", globalOutput.IgniteFlammabilityAvg),
 						s_format("%.2f%% ^8(maximum)", globalOutput.IgniteFlammabilityMax),
-						s_format("^8DPS assumes at least %g%% total Flammability.", threshold),
+						s_format("^8Radiance needs at least %g%% total Flammability to Ignite.", threshold),
 					}
-					if globalOutput.IgniteFlammabilityMax < threshold then
-						t_insert(globalBreakdown.IgniteFlammabilityMin, s_format(colorCodes.NEGATIVE.."Radiance cannot reach %g%% Flammability without another source.", threshold))
-					elseif globalOutput.IgniteFlammabilityMin < threshold then
+					if flammability then
+						t_insert(globalBreakdown.IgniteFlammabilityMin, s_format("%.2f%% ^8(total overridden in Configuration)", flammability))
+					end
+					if skillFlags.insufficientFlammability then
+						t_insert(globalBreakdown.IgniteFlammabilityMin, colorCodes.NEGATIVE .. (flammability and "Configured Flammability is too low to Ignite." or "Radiance cannot Ignite without another source of Flammability."))
+					elseif not flammability and globalOutput.IgniteFlammabilityMin < threshold then
 						t_insert(globalBreakdown.IgniteFlammabilityMin, s_format(colorCodes.RARE.."Radiance alone may not consistently reach %g%% Flammability.", threshold))
 					end
 				end
-				hitElementalAilmentChance, critElementalAilmentChance = 100, 100
 			elseif ailment == "Ignite" then
 				-- Each hit inflicts Flammability of this magnitude, and the chance to Ignite is the total Flammability
 				-- on the target, including stacks from other hits in the last 8 seconds

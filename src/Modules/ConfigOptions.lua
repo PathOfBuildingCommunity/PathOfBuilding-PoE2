@@ -1802,6 +1802,14 @@ Huge sets the radius to 11.
 	{ var = "conditionEnemyIgnited", type = "check", label = "Is the enemy ^xB97123Ignited?", ifEnemyCond = "Ignited", implyCond = "Burning", tooltip = "This also implies that the enemy is ^xB97123Burning^7.\nRadiance ignores this setting when applying a new Ignite because its previous Ignite has expired.", apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("Condition:Ignited", "FLAG", true, "Config", { type = "Condition", var = "Effective" }, { type = "Condition", var = "RadianceApplication", neg = true })
 	end },
+	{ var = "enemyFlammability", type = "float", label = "Radiance ^xB97123Flammability^7 (%):", placeholderOutput = "IgniteFlammabilityMax", hideIfInvalid = true, tooltip = function(_, build)
+		local output = build.calcsTab.mainOutput
+		local text = s_format("Radiance needs at least %g%% Flammability to Ignite.\nLeave blank to use Radiance's maximum or enter the total from all sources.", data.gameConstants.NonHitFlammabilityPermyriadThresholdToIgnite / 100)
+		if output.IgniteFlammabilityMax then
+			text = text .. s_format("\nRadiance alone applies %.2f%% to %.2f%% Flammability.", output.IgniteFlammabilityMin, output.IgniteFlammabilityMax)
+		end
+		return text
+	end },
 	{ var = "multiplierIgniteOnEnemy", type = "count", label = "# of ^xB97123Ignites^7 on enemy (if not average):", ifFlag = "IgniteCanStack", implyCond = "Ignited", apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("Multiplier:IgniteStacks", "BASE", val, "Config", { type = "Condition", var = "Effective" })
 	end },
