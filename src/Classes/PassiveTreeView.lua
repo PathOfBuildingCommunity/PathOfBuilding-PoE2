@@ -1287,6 +1287,10 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			local size = 140 * scale / self.zoom ^ 0.2
 
 			if main.edgeSearchHighlight then
+				-- Keep off-screen indicators at least as large as they are at zoom level 12 of 20.
+				if node.x < vpMinX or node.x >= vpMaxX or node.y < vpMinY or node.y >= vpMaxY then
+					size = size * 1.2 ^ (m_max(0, 12 - self.zoomLevel) * 0.8)
+				end
 				-- Snap node matches to the edge of the viewPort
 				local peekaboo_ratio = 1.15
 				local scaled_down_ratio = 0.6667
