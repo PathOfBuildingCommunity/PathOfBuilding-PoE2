@@ -5829,7 +5829,6 @@ function calcs.offence(env, actor, activeSkill)
 			globalOutput[ailment .. "StackPotentialPercent"] = globalOutput[ailment .. "StackPotential"] * 100
 			if env.mode == "CALCS" and ailment == "Ignite" then
 				globalOutput.DisplayIgniteRate = pulsedIgnite and globalOutput.IgniteStackPotentialPercent or round(globalOutput.IgniteChancePerHit)
-				globalOutput.DisplayIgniteDuration = pulsedIgnite and "" or round(globalOutput.IgniteDuration, 4) .. "s"
 			end
 			if globalBreakdown and not gasCloud and not pulsedIgnite then
 				globalBreakdown[ailment .. "StackPotential"] = {
@@ -5867,7 +5866,9 @@ function calcs.offence(env, actor, activeSkill)
 			end
 			globalOutput[ailment .. "RollAverage"] = ailmentRollAverage
 
-			if globalBreakdown and not pulsedIgnite then
+			if globalBreakdown and pulsedIgnite then
+				globalBreakdown.IgniteRollAverage = { "Radiance cannot replace its own Ignite, so the average roll is the midpoint of the damage range." }
+			elseif globalBreakdown then
 				globalBreakdown[ailment .. "RollAverage"] = {
 					s_format(colorCodes.CUSTOM.."This is the average roll of an ailment affecting the enemy if you are constantly attacking"),
 					s_format(colorCodes.CUSTOM.."Uses a weighted average formula when stack potential is over 100%%"),
@@ -5887,14 +5888,14 @@ function calcs.offence(env, actor, activeSkill)
 			local hitMin, hitMax, critMin, critMax = calcMinMaxUnmitigatedAilmentSourceDamage(ailment, defaultDamageTypes)
 			local hitAvg = hitMin + ((hitMax - hitMin) * ailmentRollAverage / 100)
 			local critAvg = critMin + ((critMax - critMin) * ailmentRollAverage / 100)
-			if globalBreakdown and not pulsedIgnite then
+			if globalBreakdown then
 				globalBreakdown[ailment .. "DPS"] = {
 					s_format("Non-Crit Dmg Derivation:"),
 					s_format("%.0f + (%.0f - %.0f) * %.2f%%", hitMin, hitMax, hitMin, ailmentRollAverage),
 					s_format("^8min combined sources + (max combined sources - min combined sources) * average roll"),
 					s_format("= %.2f", hitAvg),
 				}
-				if hitAvg ~= critAvg or output.CritChance > 0 then
+				if not pulsedIgnite and (hitAvg ~= critAvg or output.CritChance > 0) then
 					t_insert(globalBreakdown[ailment .. "DPS"], "")
 					t_insert(globalBreakdown[ailment .. "DPS"], "Crit Dmg Derivation:")
 					t_insert(globalBreakdown[ailment .. "DPS"], s_format("%.0f + (%.0f - %.0f) * %.2f%%", critMin, critMax, critMin, ailmentRollAverage))
@@ -5910,8 +5911,9 @@ function calcs.offence(env, actor, activeSkill)
 			-- A single application, unlike baseVal which favours the strongest of overlapping ailments
 			local applicationVal = calcAilmentDamage(ailment, output.CritChance, (hitMin + hitMax) / 2, (critMin + critMax) / 2, true) * ailmentPercentBase
 			local baseMinVal = calcAilmentDamage(ailment, ailmentCritChance, hitMin, 0, true) * ailmentPercentBase
-			local baseMaxVal = calcAilmentDamage(ailment, 100, hitMax, critMax, true) * ailmentPercentBase
-			local baseVal = calcAilmentDamage(ailment, ailmentCritChance, hitAvg, critAvg, pulsedIgnite) * ailmentPercentBase
+			-- Radiance cannot crit, so its maximum comes from the highest non-critical roll.
+			local baseMaxVal = calcAilmentDamage(ailment, pulsedIgnite and 0 or 100, hitMax, critMax, true) * ailmentPercentBase
+			local baseVal = calcAilmentDamage(ailment, ailmentCritChance, hitAvg, critAvg) * ailmentPercentBase
 
 			-- Restore the enemy Ignited setting for the burn after Radiance's duration and magnitude are fixed.
 			if pulsedIgnite then
@@ -6014,27 +6016,12 @@ function calcs.offence(env, actor, activeSkill)
 					output["Total" .. ailment .. "DPS"] = output[ailment .. "DPS"]
 				end
 
-				if pulsedIgnite then
-					output.IgniteActiveDPS = ailmentDPSCapped
-					output.IgniteDPS = ailmentDPSCapped * ailmentStacks
-					if breakdown then
-						breakdown.IgniteDamage = {
-							s_format("%.1f ^8(DPS while Ignited)", output.IgniteActiveDPS),
-							s_format("x %.6fs ^8(Ignite duration)", output.IgniteDuration),
-							s_format("= %.1f ^8(damage per Ignite)", output.IgniteDamage),
-						}
-						breakdown.IgniteDPS = {
-							s_format("%.1f ^8(DPS while Ignited)", output.IgniteActiveDPS),
-							s_format("x %.2f%% ^8(Ignite uptime)", output.IgniteStackPotentialPercent),
-							s_format("= %.1f ^8(Ignite DPS)", output.IgniteDPS),
-						}
-					end
-				elseif breakdown then
+				if breakdown then
 					t_insert(breakdown[ailment .. "DPS"], s_format("x %.2f ^8(ailment deals %d%% per second)", data.misc[ailment .. "PercentBase"], data.misc[ailment .. "PercentBase"] * 100))
 					t_insert(breakdown[ailment .. "DPS"], s_format("x %.2f ^8(ailment magnitude effect)", globalOutput[ailment .. "MagnitudeEffect"]))
 					t_insert(breakdown[ailment .. "DPS"], s_format("= %.1f", baseVal, 1))
 					t_insert(breakdown[ailment .. "DPS"], "")
-					t_insert(breakdown[ailment .. "DPS"], "Average DPS for all " .. ailment .. "s:")
+					t_insert(breakdown[ailment .. "DPS"], pulsedIgnite and "DPS while Ignited:" or "Average DPS for all " .. ailment .. "s:")
 					if baseVal ~= ailmentDPSUncapped then
 						t_insert(breakdown[ailment .. "DPS"], s_format("%.1f ^8(base damage per second)", baseVal))
 					end
@@ -6074,8 +6061,6 @@ function calcs.offence(env, actor, activeSkill)
 					if maxAilmentDPSCapped ~= maxAilmentDPSUncapped or minAilmentDPSCapped ~= minAilmentDPSUncapped then
 						t_insert(breakdown[ailment .. "DPS"], s_format("%.0f to %.0f ^8(Capped ailment DPS Range)", minAilmentDPSCapped, maxAilmentDPSCapped))
 					end
-				end
-				if breakdown then
 					if skillFlags[ailment:lower() .. "CanStack"] then
 						breakdown[ailment .. "Damage"] = { }
 						if isAttack then
@@ -6099,6 +6084,22 @@ function calcs.offence(env, actor, activeSkill)
 							t_insert(globalBreakdown[ailment .. "Duration"], s_format("/ %.2f ^8(debuff expires slower/faster)", 1 / debuffDurationMult))
 						end
 						t_insert(globalBreakdown[ailment .. "Duration"], s_format(pulsedIgnite and "= %.6fs" or "= %.2fs", globalOutput[ailment .. "Duration"]))
+					end
+				end
+
+				if pulsedIgnite then
+					output.IgniteActiveDPS = ailmentDPSCapped
+					output.IgniteDPS = ailmentDPSCapped * ailmentStacks
+					if breakdown then
+						breakdown.IgniteDamage = {
+							s_format("%.1f ^8(DPS while Ignited)", output.IgniteActiveDPS),
+							s_format("x %.6fs ^8(Ignite duration)", output.IgniteDuration),
+							s_format("= %.1f ^8(damage per Ignite)", output.IgniteDamage),
+						}
+						t_insert(breakdown.IgniteDPS, "")
+						t_insert(breakdown.IgniteDPS, s_format("%.1f ^8(DPS while Ignited)", output.IgniteActiveDPS))
+						t_insert(breakdown.IgniteDPS, s_format("x %.2f%% ^8(Ignite uptime)", output.IgniteStackPotentialPercent))
+						t_insert(breakdown.IgniteDPS, s_format("= %.1f ^8(Ignite DPS)", output.IgniteDPS))
 					end
 				end
 			end

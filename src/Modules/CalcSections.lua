@@ -1171,13 +1171,13 @@ return {
 } }
 } },
 { 1, "Ignite", 1, colorCodes.OFFENCE, {{ defaultCollapsed = false, label = "Ignite", data = {
-	extra = "{2:output:DisplayIgniteRate}% {1:output:IgniteDPS} {output:DisplayIgniteDuration}",
+	extra = "{2:output:DisplayIgniteRate}% {1:output:IgniteDPS} {2:output:IgniteDuration}s",
 	flag = "ignite",
 	{ label = "Enemy Ail. Thresh.", { format = "{0:output:EnemyAilmentThreshold}", { modName = "EnemyAilmentThreshold" }, }, },
-	{ label = "Max Ignite Stacks", notSkillData = "ignitePulseTicks", { format = "{1:output:IgniteStacksMax}", { modName = "IgniteStacks" }, }, },
+	{ label = "Max Ignite Stacks", { format = "{1:output:IgniteStacksMax}", { modName = "IgniteStacks" }, }, },
 	{ label = "Stack Potential", notSkillData = "ignitePulseTicks", { format = "{2:output:IgniteStackPotentialPercent}%", { breakdown = "IgniteStackPotential" } }},
 	{ label = "Ignite Uptime", skillData = "ignitePulseTicks", { format = "{2:output:IgniteStackPotentialPercent}%", { breakdown = "IgniteStackPotential" } } },
-	{ label = "Average Ignite Roll", notSkillData = "ignitePulseTicks", { format = "{2:output:IgniteRollAverage}%", { breakdown = "IgniteRollAverage" } }},
+	{ label = "Average Ignite Roll", notFlag = "insufficientFlammability", { format = "{2:output:IgniteRollAverage}%", { breakdown = "IgniteRollAverage" } }},
 	{ label = "Min. Flammability", skillData = "ignitePulseTicks", { format = "{2:output:DisplayIgniteFlammability}%",
 		{ breakdown = "IgniteFlammabilityMin" },
 		{ label = "Player modifiers", modName = { "EnemyIgniteChance", "AilmentChance" }, cfg = "skill" },
