@@ -242,6 +242,28 @@ return function(mod, flag)
 #spectre Metadata/Monsters/Mutewind/MutewindWomanSpearShield
 #emit
 
+#spectre Metadata/Monsters/Mutewind/Runemarked/MutewindWomanSpearRunemarked
+#flags recommendedSpectre
+#emit
+
+#spectre Metadata/Monsters/Mutewind/MutewindMan2HSpearCorroded
+#emit
+
+#spectre Metadata/Monsters/Mutewind/MutewindWomanJavelinCorroded
+#emit
+
+#spectre Metadata/Monsters/Mutewind/MutewindGirlCorroded_
+#emit
+
+#spectre Metadata/Monsters/Mutewind/MutewindManDualSwordGrim
+#emit
+
+#spectre Metadata/Monsters/Mutewind/MutewindMan2HSpearGrim
+#emit
+
+#spectre Metadata/Monsters/Mutewind/MutewindWomanDualDaggerGrim
+#emit
+
 -- Filthy First-born
 #spectre Metadata/Monsters/Cenobite/CenobiteBloater/CenobiteBloater
 #flags recommendedSpectre
@@ -379,9 +401,58 @@ return function(mod, flag)
 #spectre Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderOfficer_
 #emit
 
+#spectre Metadata/Monsters/TwilightOrderStigmata/TwilightOrderStigmataAxe_
+#emit
+
+#spectre Metadata/Monsters/TwilightOrderStigmata/TwilightOrderStigmataMace_
+#emit
+
+#spectre Metadata/Monsters/TwilightOrderStigmata/TwilightOrderStigmataArcher_
+#emit
+
+#spectre Metadata/Monsters/TwilightOrderSorceror/TwilightOrderSorcerer
+#emit
+
+#spectre Metadata/Monsters/TwilightOrderCleric/TwilightOrderCleric
+#emit
+
+#spectre Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderTorchSoldierWET
+#emit
+
+#spectre Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderSoldierCrossbowSIEGE
+#emit
+
+#spectre Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderOfficerWET
+#emit
+
+#spectre Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderAssassin
+#emit
+
+#spectre Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderSoldierHarbourStationaryGuard
+#emit
+
+#spectre Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderOfficerCradlePatrol
+#emit
+
+#spectre Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderAssassinPatrol
+#emit
+
+#spectre Metadata/Monsters/TwilightOrderExcavationOverseer/TwilightOrderOverseer_
+#emit
+
+#spectre Metadata/Monsters/TwilightOrderExcavationOverseer/TwilightOrderOverseerDomes
+#emit
+
 -- Vaal Humanoid
+
 #spectre Metadata/Monsters/VaalMonsters/Living/VaalGuardMortarLiving
 #flags recommendedSpectre
+#emit
+
+#spectre Metadata/Monsters/VaalMonsters/Living/VaalGuardSpearLiving
+#emit
+
+#spectre Metadata/Monsters/VaalMonsters/Living/VaalGuardBowLiving
 #emit
 
 #spectre Metadata/Monsters/VaalMonsters/Living/BloodPriests/VaalBloodPriestMale
@@ -391,6 +462,15 @@ return function(mod, flag)
 #emit
 
 #spectre Metadata/Monsters/VaalMonsters/ViperLegionnaire/ViperLegionnaireBow_
+#emit
+
+#spectre Metadata/Monsters/VaalMonsters/ViperLegionnaire/ViperLegionnaireClaw_
+#emit
+
+#spectre Metadata/Monsters/VaalMonsters/ViperLegionnaire/ViperLegionnaireShield_
+#emit
+
+#spectre Metadata/Monsters/VaalMonsters/ViperLegionnaire/ViperLegionnaireShieldNapuatzi
 #emit
 
 -- Werewolves
@@ -531,6 +611,9 @@ return function(mod, flag)
 #spectre Metadata/Monsters/Wolves/FungalWolf1_
 #emit
 
+#spectre Metadata/Monsters/Skeletons/Basic/PrisonSkeletonUnarmed
+#emit
+
 #spectre Metadata/Monsters/Skeletons/Basic/GraveSkeletonUnarmed
 #emit
 
@@ -556,6 +639,18 @@ return function(mod, flag)
 #emit
 
 #spectre Metadata/Monsters/Skeletons/Basic/GraveSkeletonCasterColdHusbandWife
+#emit
+
+#spectre Metadata/Monsters/Skeletons/Basic/GraveSkeletonBow
+#emit
+
+#spectre Metadata/Monsters/Skeletons/Basic/GraveSkeletonCasterCold
+#emit
+
+#spectre Metadata/Monsters/Skeletons/Basic/GraveSkeletonCasterFire
+#emit
+
+#spectre Metadata/Monsters/Skeletons/Basic/GraveSkeletonCasterLightning
 #emit
 
 #spectre Metadata/Monsters/SnakeFlowerMan/BloomSerpent1
@@ -850,6 +945,13 @@ return function(mod, flag)
 #flags recommendedBeast recommendedSpectre
 #emit
 
+#spectre Metadata/Monsters/NettleAnt/NettleAnt__
+#emit
+
+#spectre Metadata/Monsters/NettleAnt/NettleAntMonster_
+#flags recommendedBeast recommendedSpectre
+#emit
+
 #spectre Metadata/Monsters/SnakeHulk/SnakeHulk
 #emit
 
@@ -875,6 +977,15 @@ return function(mod, flag)
 #emit
 
 #spectre Metadata/Monsters/CrazedCannibalPicts/PictMaleAxe
+#emit
+
+#spectre Metadata/Monsters/CrazedCannibalPicts/PictMaleAxeAxe
+#emit
+
+#spectre Metadata/Monsters/CrazedCannibalPicts/PictMaleAxeDagger
+#emit
+
+#spectre Metadata/Monsters/CrazedCannibalPicts/PictMaleAxeShield
 #emit
 
 #spectre Metadata/Monsters/CrazedCannibalPicts/PictBigMale
@@ -1061,6 +1172,18 @@ return function(mod, flag)
 #spectre Metadata/Monsters/RootedGuys/RootedGuy04/RaisedBranchMonster
 #emit
 
+#spectre Metadata/Monsters/RootedGuys/RootedGuy02/RootedGuy2_
+#emit
+
+#spectre Metadata/Monsters/RootedGuys/RootedGuy03/RootedGuy3
+#emit
+
+#spectre Metadata/Monsters/RootedGuys/RootedGuy04/RootedGuy4
+#emit
+
+#spectre Metadata/Monsters/RootedGuys/RootedGuy05/RootedGuy5
+#emit
+
 #spectre Metadata/Monsters/Baron/BaronWerewolfSummon
 #emit
 
@@ -1073,10 +1196,31 @@ return function(mod, flag)
 #spectre Metadata/Monsters/FallenGods/FallenGodsCrawlerFoundry_
 #emit
 
+#spectre Metadata/Monsters/FallenGods/FallenGodsBloater_
+#emit
+
+#spectre Metadata/Monsters/FallenGods/FallenGodsSplit
+#emit
+
+#spectre Metadata/Monsters/FallenGods/FallenGodsClubHand_
+#emit
+
+#spectre Metadata/Monsters/FallenGods/FallenGodsCrawler
+#emit
+
+#spectre Metadata/Monsters/FallenGods/FallenLunarisMonster
+#emit
+
+#spectre Metadata/Monsters/FallenGods/FallenSolarisMonster
+#emit
+
 #spectre Metadata/Monsters/FallenGods/FallenHooksFoundry
 #emit
 
 #spectre Metadata/Monsters/LeagueRitual/DryadFaction/DruidicFallenStag
+#emit
+
+#spectre Metadata/Monsters/FallenGods/FallenStag
 #emit
 
 #spectre Metadata/Monsters/SpinningWheelHag/SpinningWheelHag
@@ -1499,21 +1643,6 @@ return function(mod, flag)
 #spectre Metadata/Monsters/BloodFeverKarui/BloodFeverBloater
 #emit
 
-#spectre Metadata/Monsters/TwilightOrderStigmata/TwilightOrderStigmataAxe_
-#emit
-
-#spectre Metadata/Monsters/TwilightOrderStigmata/TwilightOrderStigmataMace_
-#emit
-
-#spectre Metadata/Monsters/TwilightOrderStigmata/TwilightOrderStigmataArcher_
-#emit
-
-#spectre Metadata/Monsters/TwilightOrderSorceror/TwilightOrderSorcerer
-#emit
-
-#spectre Metadata/Monsters/TwilightOrderCleric/TwilightOrderCleric
-#emit
-
 #spectre Metadata/Monsters/LeagueAncestral/StandaloneTawhoa/Boar/TawhoaBoarStandalone
 #emit
 
@@ -1755,6 +1884,45 @@ return function(mod, flag)
 #emit
 
 #spectre Metadata/Monsters/LeagueExpeditionNew/Expedition2/HumanoidFaction/VaalForgeManExpedition
+#emit
+
+#spectre Metadata/Monsters/TumourMonsters/TumourStatue1
+#emit
+
+#spectre Metadata/Monsters/TumourMonsters/TumourStatue2
+#emit
+
+#spectre Metadata/Monsters/TumourMonsters/TumourStatue3_
+#emit
+
+#spectre Metadata/Monsters/TumourMonsters/Statue06/TumourStatue6
+#emit
+
+#spectre Metadata/Monsters/TumourMonsters/Statue07/TumourStatue7Monster
+#emit
+
+#spectre Metadata/Monsters/TumourMonsters/Statue07/TumourStatue7_
+#emit
+
+#spectre Metadata/Monsters/TumourMonsters/Tentacles/TentacleSmall
+#emit
+
+#spectre Metadata/Monsters/TumourMonsters/Spiders/BabyTumourSpider
+#emit
+
+#spectre Metadata/Monsters/TumourMonsters/Spiders/BabyBabyTumourSpider
+#emit
+
+#spectre Metadata/Monsters/TumourMonsters/Spiders/TumourSpiderBabyNoStatue
+#emit
+
+#spectre Metadata/Monsters/TumourMonsters/Spiders/BabyTumourSpiderUndercroftRARE
+#emit
+
+#spectre Metadata/Monsters/TumourMonsters/Spiders/TumourSpider
+#emit
+
+#spectre Metadata/Monsters/TumourMonsters/StatueSnake/TumourSnakeStatue
 #emit
 
 -- Unique Bosses

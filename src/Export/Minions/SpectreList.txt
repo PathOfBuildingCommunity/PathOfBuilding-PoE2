@@ -976,20 +976,9 @@ Metadata/Monsters/Skeletons/Maraketh/MarakethSkeletonBow                        
 Metadata/Monsters/Skeletons/Maraketh/MarakethSkeletonCrossbow                             		----		Risen Maraketh
 Metadata/Monsters/SkeletonSoldier/Rusted/RustedSoldierCrossbow                            		----		Ancient Ezomyte
 Metadata/Monsters/BoneStalker/TombStalker1Tencent_                                        		----		Bone Stalker
-Metadata/Monsters/Skeletons/Basic/GraveSkeletonBow                                        		----		Risen Rattler
-Metadata/Monsters/Skeletons/Basic/GraveSkeletonCasterCold                                 		----		Risen Rattler
-Metadata/Monsters/Skeletons/Basic/GraveSkeletonCasterFire                                 		----		Risen Rattler
-Metadata/Monsters/Skeletons/Basic/GraveSkeletonCasterLightning                            		----		Risen Rattler
 Metadata/Monsters/Zombies/Farmer/FarmerZombieSkinny                                       		----		Risen Farmhand
 Metadata/Monsters/RisenArbalestSanctumTrial                                               		----		Risen Arbalest
 Metadata/Monsters/BoneCultists/BoneCultist_Zealots/LocustMaster/LocustMasterofLelagLengLANDMARK		----		Locustmaster of Lelag Leng
-Metadata/Monsters/Mutewind/Runemarked/MutewindWomanSpearRunemarked                        		----		Faridun Spearwoman
-Metadata/Monsters/Mutewind/MutewindMan2HSpearCorroded                                     		----		Faridun Spearman
-Metadata/Monsters/Mutewind/MutewindWomanJavelinCorroded                                   		----		Faridun Javelineer
-Metadata/Monsters/Mutewind/MutewindGirlCorroded_                                          		----		Faridun Fledgling
-Metadata/Monsters/Mutewind/MutewindManDualSwordGrim                                       		----		Faridun Swordsman
-Metadata/Monsters/Mutewind/MutewindMan2HSpearGrim                                         		----		Faridun Spearman
-Metadata/Monsters/Mutewind/MutewindWomanDualDaggerGrim                                    		----		Faridun Wind-slicer
 Metadata/Monsters/Daemon/Archnemesis/GhostCannonDaemonCannon                              		----		Ghost Cannon
 Metadata/Monsters/DemonSpiders/BlackStrider/Runemarked/BlackStriderRunemarked             		----		Black Strider
 Metadata/Monsters/DemonSpiders/MeleeSpiderRed                                             		----		Soot Weaver
@@ -1012,15 +1001,6 @@ Metadata/Monsters/BoneCultists/BoneCultists_Beast/Runemarked/BoneCultistBeastRun
 Metadata/Monsters/SerpentClanMonster/SerpentClanCasterSanctumTrial                        		----		Serpent Shaman
 Metadata/Monsters/CaveDweller/CaveDwellerUndercroft                                       		----		Tombshrieker
 Metadata/Monsters/PlagueNymph/PlagueNymphSewer                                            		----		Plague Nymph
-Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderTorchSoldierWET                      		----		Twilight Order Soldier
-Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderSoldierCrossbowSIEGE                 		----		Twilight Order Arbalest
-Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderOfficerWET                           		----		Twilight Order Officer
-Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderAssassin                             		----		Twilight Order Assassin
-Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderSoldierHarbourStationaryGuard        		----		Twilight Order Soldier
-Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderOfficerCradlePatrol                  		----		Twilight Order Officer
-Metadata/Monsters/TwilightOrderSoldiers/TwilightOrderAssassinPatrol                       		----		Twilight Order Assassin
-Metadata/Monsters/TwilightOrderExcavationOverseer/TwilightOrderOverseer_                  		----		Twilight Overseer
-Metadata/Monsters/TwilightOrderExcavationOverseer/TwilightOrderOverseerDomes              		----		Twilight Overseer
 Metadata/Monsters/WingedCreature/WingedCreatureUndercroft                                 		----		Winged Horror
 Metadata/Monsters/TwilightOrder/TwilightOrderNighthawkAssassin/NighthawkAssassinSIEGE     		----		Twilight Spellblade
 Metadata/Monsters/VaalSavage/CannibalTribeStalker                                         		----		Orok Stalker
@@ -1039,16 +1019,8 @@ Metadata/Monsters/Doryani/DoryaniGuardian/DoryaniGuardianDoryanisDream          
 Metadata/Monsters/ZombieTreasureHunters/IllFatedExplorer2                                 		----		Ill-fated Explorer
 Metadata/Monsters/ZombieTreasureHunters/IllFatedExplorerNoSpores1                         		----		Ill-fated Explorer
 Metadata/Monsters/Quadrilla/IcyQuadrillaBossMinion1                                       		----		The Abominable Yeti
-Metadata/Monsters/NettleAnt/NettleAnt__                                                   		----		Nettle Ant
-Metadata/Monsters/NettleAnt/NettleAntMonster_                                             		----		Serrated Vermin
-Metadata/Monsters/CrazedCannibalPicts/PictMaleAxeAxe                                      		----		Cultist Warrior
-Metadata/Monsters/CrazedCannibalPicts/PictMaleAxeDagger                                   		----		Cultist Warrior
-Metadata/Monsters/CrazedCannibalPicts/PictMaleAxeShield                                   		----		Cultist Warrior
 Metadata/Monsters/VaalConstructs/Skitterbot/VaalConstructSkitterbotAncient_               		----		Crawler Sentinel
 Metadata/Monsters/VaalMonsters/Machinarium/VaalGuards/UndeadGuardSpear                    		----		Undead Vaal Guard
-Metadata/Monsters/VaalMonsters/ViperLegionnaire/ViperLegionnaireClaw_                     		----		Viper Legionnaire
-Metadata/Monsters/VaalMonsters/ViperLegionnaire/ViperLegionnaireShield_                   		----		Viper Legionnaire
-Metadata/Monsters/VaalMonsters/ViperLegionnaire/ViperLegionnaireShieldNapuatzi            		----		Viper Legionnaire
 Metadata/Monsters/VaalMonsters/Zealots/VaalZealotKnifestickBlood                          		----		Blood Zealot
 Metadata/Monsters/VaalMonsters/Zealots/VaalZealotKnifestickChaos                          		----		Chaotic Zealot
 Metadata/Monsters/VaalMonsters/Zealots/VaalZealotKnifestickCold                           		----		Gelid Zealot
@@ -1058,8 +1030,6 @@ Metadata/Monsters/VaalMonsters/Zealots/VaalZealotSpearBlood                     
 Metadata/Monsters/VaalMonsters/Zealots/VaalZealotSpearChaos                               		----		Chaotic Zealot
 Metadata/Monsters/VaalMonsters/Zealots/VaalZealotSpearCold                                		----		Gelid Zealot
 Metadata/Monsters/VaalMonsters/Zealots/VaalZealotSpearFire                                		----		Fiery Zealot
-Metadata/Monsters/VaalMonsters/Living/VaalGuardSpearLiving                                		----		Vaal Guard
-Metadata/Monsters/VaalMonsters/Living/VaalGuardBowLiving                                  		----		Vaal Guard
 Metadata/Monsters/VaalMonsters/Living/VaalGoliathLivingCrystalThrower                     		----		Vaal Goliath
 Metadata/Monsters/GoldenOnes/GoldenOnesOneHandMace                                        		----		Gold-Melted Shambler
 Metadata/Monsters/BloodBathers/BloodBatherMace/BloodBatherMace                            		----		Bloodrite Guard
@@ -1070,7 +1040,6 @@ Metadata/Monsters/Pirates/CaptainRothBossCannon                                 
 Metadata/Monsters/VaalHumanoids/VaalHumanoidCannon/VaalHumanoidCannonLightningSkitterMine_		----		Skitter Mine
 Metadata/Monsters/RatMonster/RatMonsterPrisonMedium                                       		----		Eaten Rat
 Metadata/Monsters/RatMonster/RatMonsterPrisonSmall                                        		----		Eaten Rat
-Metadata/Monsters/Skeletons/Basic/PrisonSkeletonUnarmed                                   		----		Risen Rattler
 Metadata/Monsters/PaleWalker/PaleWalkerMirageClone                                        		----		Pale Brinesplitter
 Metadata/Monsters/Goblins/GoblinShaman/GoblinShamanConqEncounter                          		----		Gorbek, the Frail
 Metadata/Monsters/KaruiSoulCaster/KaruiSpiritSummon                                       		----		Ancestral Mask
@@ -1083,23 +1052,6 @@ Metadata/Monsters/SkeletonProwler/HairySlumsProwler                             
 Metadata/Monsters/RootedGuys/RootedGuy01/RootedGuy1____                                   		----		Blightstalker
 Metadata/Monsters/MundaneMagi/BagLady                                                     		----		Spiteful Porter
 Metadata/Monsters/BansheeRemake/Screecher                                                 		----		Wailing Widow
-Metadata/Monsters/RootedGuys/RootedGuy02/RootedGuy2_                                      		----		Ambling Rootlet
-Metadata/Monsters/RootedGuys/RootedGuy03/RootedGuy3                                       		----		Sporebearer
-Metadata/Monsters/RootedGuys/RootedGuy04/RootedGuy4                                       		----		Fungal Reaver
-Metadata/Monsters/RootedGuys/RootedGuy05/RootedGuy5                                       		----		Mycelium Crawler
-Metadata/Monsters/TumourMonsters/TumourStatue1                                            		----		Corrupted Mutilator
-Metadata/Monsters/TumourMonsters/TumourStatue2                                            		----		Thrashing Facsimile
-Metadata/Monsters/TumourMonsters/TumourStatue3_                                           		----		Distended Quarry
-Metadata/Monsters/TumourMonsters/Statue06/TumourStatue6                                   		----		Convulsing Marble
-Metadata/Monsters/TumourMonsters/Statue07/TumourStatue7Monster                            		----		Putrescence
-Metadata/Monsters/TumourMonsters/Statue07/TumourStatue7_                                  		----		Oozing Monument
-Metadata/Monsters/TumourMonsters/Tentacles/TentacleSmall                                  		----		Tentacle
-Metadata/Monsters/TumourMonsters/Spiders/BabyTumourSpider                                 		----		Slab-clotted Crawler
-Metadata/Monsters/TumourMonsters/Spiders/BabyBabyTumourSpider                             		----		Slab-clotted Crawler
-Metadata/Monsters/TumourMonsters/Spiders/TumourSpiderBabyNoStatue                         		----		Viscid Crawler
-Metadata/Monsters/TumourMonsters/Spiders/BabyTumourSpiderUndercroftRARE                   		----		Writhing Terror
-Metadata/Monsters/TumourMonsters/Spiders/TumourSpider                                     		----		Congealed Crawler
-Metadata/Monsters/TumourMonsters/StatueSnake/TumourSnakeStatue                            		----		Stone Lamia
 Metadata/Monsters/NavalZombieHarbourTeam                                                  		----		Restless Mariner
 Metadata/Monsters/TwilightOrderBellBearer/TwilightOrderBellBearer                         		----		Tortured Heretic
 Metadata/Monsters/IceHermitSpider/IceHermitSpider                                         		----		Skullbearer
@@ -1116,14 +1068,7 @@ Metadata/Monsters/PlantWormMonster/PlantWormMedium                              
 Metadata/Monsters/PlantWormMonster/PlantWormSmall                                         		----		Overgrown Grub
 Metadata/Monsters/TwilightOrderExecratus/ExecratusExecutioner                             		----		Execratus Executioner
 Metadata/Monsters/TwilightOrderExecratus/ExecratusAlchemist                               		----		Execratus Poisoner
-Metadata/Monsters/FallenGods/FallenGodsBloater_                                           		----		Forgotten Mauler
-Metadata/Monsters/FallenGods/FallenGodsSplit                                              		----		Forgotten Cloven
-Metadata/Monsters/FallenGods/FallenGodsClubHand_                                          		----		Forgotten Brutaliser
-Metadata/Monsters/FallenGods/FallenGodsCrawler                                            		----		Forgotten Crawler
-Metadata/Monsters/FallenGods/FallenLunarisMonster                                         		----		Forgotten Eviscerator
-Metadata/Monsters/FallenGods/FallenSolarisMonster                                         		----		Forgotten Medusine
 Metadata/Monsters/GorillaDemon/GorillaDemon                                               		----		Primitive Instinct
-Metadata/Monsters/FallenGods/FallenStag                                                   		----		Forgotten Stag
 Metadata/Monsters/MushroomFungus/MushroomFungus                                           		----		Parasitic Monstrosity
 Metadata/Monsters/GinsengBabies/GinsengBabyMedium                                         		----		Rootmaw Cutting
 Metadata/Monsters/GinsengBabies/GinsengBabySmall                                          		----		Rootmaw Bulb

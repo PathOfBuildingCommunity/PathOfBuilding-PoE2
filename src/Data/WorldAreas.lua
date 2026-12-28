@@ -3434,6 +3434,7 @@ worldAreas["G5_1"] = {
 		"Hungering Stalker",
 		"Rotting Cannoneer",
 		"Rotting Demolitionist",
+		"Twilight Order Assassin",
 		"Twilight Order Officer",
 		"Twilight Order Soldier",
 	},
@@ -3503,6 +3504,13 @@ worldAreas["G5_5"] = {
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
+		"Congealed Crawler",
+		"Corrupted Mutilator",
+		"Distended Quarry",
+		"Putrescence",
+		"Slab-clotted Crawler",
+		"Stone Lamia",
+		"Thrashing Facsimile",
 	},
 	bossVarieties = {
 		"The Profane Colossus",
@@ -3535,7 +3543,12 @@ worldAreas["G5_7"] = {
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
+		"Forgotten Brutaliser",
+		"Forgotten Cloven",
 		"Forgotten Crawler",
+		"Forgotten Eviscerator",
+		"Forgotten Mauler",
+		"Forgotten Medusine",
 		"Forgotten Satyr",
 		"Forgotten Stag",
 		"Forgotten Stalker",
@@ -3555,6 +3568,10 @@ worldAreas["G5_8_1"] = {
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
+		"Ambling Rootlet",
+		"Fungal Reaver",
+		"Mycelium Crawler",
+		"Sporebearer",
 	},
 	bossVarieties = {
 		"Caelus, Blighted Knight",
@@ -3571,6 +3588,7 @@ worldAreas["G5_8_2"] = {
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
+		"Ambling Rootlet",
 	},
 	bossVarieties = {
 		"Heart of the Blight",
@@ -3670,7 +3688,9 @@ worldAreas["G5_14"] = {
 	monsterVarieties = {
 		"Faithful Warrior",
 		"Righteous Axewielder",
+		"Twilight Order Assassin",
 		"Twilight Order Priest",
+		"Twilight Overseer",
 	},
 	bossVarieties = {
 		"Nero, Pontifex of Utopia",
@@ -3689,6 +3709,7 @@ worldAreas["G5_15"] = {
 	monsterVarieties = {
 		"Faithful Archer",
 		"Faithful Warrior",
+		"Twilight Order Assassin",
 	},
 	bossVarieties = {
 		"Magnus, Gavel of the Saviour",
@@ -3708,6 +3729,7 @@ worldAreas["G5_16"] = {
 		"Faithful Archer",
 		"Faithful Warrior",
 		"Righteous Axewielder",
+		"Twilight Order Assassin",
 		"Twilight Order Oathsworn",
 		"Twilight Order Officer",
 		"Twilight Order Soldier",
@@ -3832,6 +3854,7 @@ worldAreas["G6_6_2"] = {
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
+		"Serrated Vermin",
 	},
 	bossVarieties = {
 		"The Beast",
@@ -6131,6 +6154,7 @@ worldAreas["MapCloister"] = {
 	isMap = true,
 	isHideout = false,
 	monsterVarieties = {
+		"Forgotten Mauler",
 		"Forgotten Stalker",
 	},
 	bossVarieties = {
@@ -6214,6 +6238,8 @@ worldAreas["MapMausoleum"] = {
 	isMap = true,
 	isHideout = false,
 	monsterVarieties = {
+		"Ambling Rootlet",
+		"Fungal Reaver",
 	},
 	bossVarieties = {
 		"Ravaging Blightfiend",
@@ -6263,6 +6289,8 @@ worldAreas["MapPlaza"] = {
 	isMap = true,
 	isHideout = false,
 	monsterVarieties = {
+		"Stone Lamia",
+		"Thrashing Facsimile",
 	},
 	bossVarieties = {
 		"The Heinous Violation",
@@ -8802,6 +8830,7 @@ worldAreas["Conquerors_QuarryCamp_Endgame"] = {
 		"Righteous Axewielder",
 		"Twilight Order Officer",
 		"Twilight Order Soldier",
+		"Twilight Overseer",
 	},
 	bossVarieties = {
 		"Bodom, the Scorned Axe",
@@ -8849,6 +8878,7 @@ worldAreas["Conquerors_Docks"] = {
 	isHideout = false,
 	monsterVarieties = {
 		"Faithful Archer",
+		"Twilight Order Assassin",
 		"Twilight Order Officer",
 		"Twilight Order Soldier",
 	},
