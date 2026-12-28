@@ -1467,7 +1467,7 @@ function calcs.offence(env, actor, activeSkill)
 		output.TimeMaxSeals = output.SealCooldown * output.SealMax
 
 		if skillModList:Flag(nil, "DamageSeal") then
-			output.AverageBurstHits = output.SealMax
+			output.AverageBurstHits = output.SealMax + 1
 		end
 		if skillModList:Flag(nil, "DamageSeal") and not skillData.hitTimeOverride then
 			local skillName = getSkillNameFromFlag(skillModList, "DamageSeal") or "Support"
@@ -6756,8 +6756,8 @@ function calcs.offence(env, actor, activeSkill)
 			elseif skillFlags.totem then
 				useSpeed = (output.Cooldown and output.Cooldown > 0 and (output.TotemPlacementSpeed > 0 and output.TotemPlacementSpeed or 1 / output.Cooldown) or output.TotemPlacementSpeed) / repeats
 				timeType = "totem placement"
-			elseif skillModList:Flag(nil, "HasSeals") and skillModList:Flag(nil, "DamageSeal") and skillModList:Flag(nil, "UseMaxUnleash") then
-				useSpeed = env.player.mainSkill.skillData.hitTimeOverride / repeats
+			elseif (output.TimeMaxSeals or 0) > 0 and skillModList:Flag(nil, "DamageSeal") and skillModList:Flag(nil, "UseMaxUnleash") then
+				useSpeed = m_min(output.Speed / repeats, 1 / output.TimeMaxSeals)
 				timeType = "full unleash"
 			elseif output.EffectiveReloadTime then -- Crossbows: Account for mana cost only happening on reload (once all bolts are fired)
 				useSpeed = (not output.EffectiveBoltCount) and 0 or (1 / (output.TotalFiringTime + output.EffectiveReloadTime))
