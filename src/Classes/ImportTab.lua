@@ -11,6 +11,7 @@ local s_format = string.format
 local m_max = math.max
 local dkjson = require "dkjson"
 
+local questImport = LoadModule("Modules/QuestImport")
 local tradeHelpers = LoadModule("Classes/TradeHelpers")
 
 local realmList = {
@@ -920,7 +921,7 @@ function ImportTabClass:ImportQuestRewardConfig(questStats)
 	end
 
 	local updated = false
-	for _, stat in ipairs(questStats) do
+	for _, stat in ipairs(questStats or {}) do
 		local key, value = statKey(stat)
 		if key == "# broken boss faces" and configTab.placeholder.configBossFaceBroken ~= value then
 			configTab.placeholder.configBossFaceBroken = value
@@ -967,30 +968,26 @@ function ImportTabClass:ImportPassiveTreeAndJewels(charData)
 
 	local variantOverrides = {}
 	local tree = main:LoadTree(latestTreeVersion)
-	for skillId, nodeInfo in pairs(charPassiveData.skill_overrides) do
+	for skillId, nodeInfo in pairs(charPassiveData.skill_overrides or {}) do
 		local id = tonumber(skillId)
 		local node = id and tree.nodes[id]
 		if node and node.isMultipleChoiceVariant then
-			local matched = false
-			for _, option in ipairs(node.options) do
-				if option.dn == nodeInfo.name then
-					variantOverrides[id] = { variantEffectId = option.effectId }
-					matched = true
-					break
-				end
-			end
-			if not matched then
+			local effectId = questImport.choice(node, nodeInfo)
+			if effectId then
+				variantOverrides[id] = { variantEffectId = effectId }
+			else
 				ConPrintf("[ImportPassiveTreeAndJewels] Unknown variant '%s' for node %s", tostring(nodeInfo.name), tostring(skillId))
 			end
 		end
 	end
 
+	questImport.reimport(self.build.spec, charData, hashes, variantOverrides)
 	self.build.spec:ImportFromNodeList(charData.class, nil, nil, charPassiveData.alternate_ascendancy or 0, hashes, weaponSets, variantOverrides, charPassiveData.mastery_effects or {}, latestTreeVersion)
 
 	-- workaround to update the ui to last option
 	self.build.treeTab.controls.versionSelect.selIndex = #self.build.treeTab.treeVersions
 	-- attributes nodes
-	for skillId, nodeInfo in pairs(charPassiveData.skill_overrides) do
+	for skillId, nodeInfo in pairs(charPassiveData.skill_overrides or {}) do
 		local id = tonumber(skillId)
 		local changeAttributeIndex = self.build.spec:GetAttributeIndexForNodeId(id, nodeInfo.name)
 		

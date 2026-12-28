@@ -968,6 +968,7 @@ function ConfigTabClass:Load(xml, fileName)
 		else
 			local configSetId = tonumber(node.attrib.id)
 			self:CreateConfigSet(configSetId, node.attrib.title or "Default")
+			self.configSets[configSetId].legacyQuestCharacterHash = node.attrib.questCharacterHash
 			self.configSetOrderList[index] = configSetId
 			self.configSets[configSetId].customModsList = {}
 			for _, child in ipairs(node) do
@@ -1034,10 +1035,12 @@ function ConfigTabClass:Save(xml)
 	for _, configSetId in ipairs(self.configSetOrderList) do
 		local configSet = self.configSets[configSetId]
 		local child = { elem = "ConfigSet", attrib = { id = tostring(configSetId), title = configSet.title } }
+		child.attrib.questCharacterHash = configSet.legacyQuestCharacterHash
 		t_insert(xml, child)
 
 		for k, v in pairsSortByKey(configSet.input) do
-			if v ~= self:GetDefaultState(k, type(v)) then
+			-- Older trees may still need these default-true flags when converted.
+			if v ~= self:GetDefaultState(k, type(v)) or (v == false and k:match("^quest")) then
 				local node = { elem = "Input", attrib = { name = k } }
 				if type(v) == "number" then
 					node.attrib.number = tostring(v)

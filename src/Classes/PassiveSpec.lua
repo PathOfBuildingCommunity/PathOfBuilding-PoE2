@@ -22,6 +22,8 @@ local legacyClassIdMap = {
 	["0_3"] = { [0] = 2, [1] = 8, [2] = 6, [3] = 9, [4] = 1, [5] = 7, [6] = 10 },
 }
 
+local questImport = LoadModule("Modules/QuestImport")
+
 ---@class PassiveSpec: UndoHandler
 ---@field nodes table<integer, Node>
 ---@field allocNodes table<integer, Node>
@@ -116,6 +118,8 @@ end
 
 function PassiveSpecClass:Load(xml, dbFileName)
 	self.title = xml.attrib.title
+	self.questCharacterHash = xml.attrib.questCharacterHash
+	self.questRewardsMigrated = xml.attrib.questRewardsMigrated == "true"
 	local weaponSets = {}
 	local url
 	for _, node in pairs(xml) do
@@ -252,6 +256,7 @@ function PassiveSpecClass:Load(xml, dbFileName)
 				end
 			end
 		end
+		questImport.migrate(self, hashList, variantOverrides)
 		self:ImportFromNodeList(nil, classId, ascendClassId, tonumber(xml.attrib.secondaryAscendClassId or 0), hashList, weaponSets, variantOverrides, masteryEffects)
 		for _, node in pairs(xml) do
 			if type(node) == "table" then
@@ -336,6 +341,8 @@ function PassiveSpecClass:Save(xml)
 
 	xml.attrib = {
 		title = self.title,
+		questCharacterHash = self.questCharacterHash,
+		questRewardsMigrated = self.questRewardsMigrated and "true" or nil,
 		treeVersion = self.treeVersion,
 		-- TODO remove old class format
 		classId = tostring(self.curClassId),
@@ -2828,6 +2835,8 @@ function PassiveSpecClass:CreateUndoState()
 		ascendClassId = self.curAscendClassId,
 		secondaryAscendClassId = self.secondaryAscendClassId,
 		hashList = allocNodeIdList,
+		questCharacterHash = self.questCharacterHash,
+		questRewardsMigrated = self.questRewardsMigrated,
 		weaponSets = weaponSets,
 		hashOverrides = copyTable(self.hashOverrides, true),
 		masteryEffects = selections,
@@ -2837,9 +2846,12 @@ function PassiveSpecClass:CreateUndoState()
 end
 
 function PassiveSpecClass:RestoreUndoState(state, treeVersion)
+	self.questCharacterHash = state.questCharacterHash
+	self.questRewardsMigrated = state.questRewardsMigrated
 	local classId = state.classId
 	local ascendClassId = state.ascendClassId
 	if treeVersion ~= nil and treeVersion ~= state.treeVersion then
+		questImport.migrate(self, state.hashList, state.hashOverrides)
 		-- we are upgrading the tree view so in this case we use the classInternalId to find the correct classId
 		classId = self.tree.classIntegerIdMap[state.classInternalId]
 		ascendClassId = 0
