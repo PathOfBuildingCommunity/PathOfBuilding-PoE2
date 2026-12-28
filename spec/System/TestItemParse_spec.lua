@@ -1285,8 +1285,13 @@ describe("TestItemParse", function()
 		local boots = new("Item"):Item("Rarity: Rare\nName\nRough Greaves\n{tags:speed}30% increased Movement Speed")
 		build.itemsTab:AddItem(boots)
 		build.itemsTab:EquipItemInSet(boots, build.itemsTab.activeItemSetId)
+		-- Corruption enchants count as well
+		local belt = new("Item"):Item("Rarity: Rare\nName\nRawhide Belt\nImplicits: 1\n{enchant}{tags:defences,energy_shield}20% increased maximum Energy Shield\nCorrupted")
+		build.itemsTab:AddItem(belt)
+		build.itemsTab:EquipItemInSet(belt, build.itemsTab.activeItemSetId)
 		runCallback("OnFrame")
 		assert.are.equals(1, build.calcsTab.mainEnv.modDB:GetMultiplier("AffinityItemspeed"))
+		assert.are.equals(1, build.calcsTab.mainEnv.modDB:GetMultiplier("AffinityItemenergy_shield"))
 	end)
 
 	it("counts Kalandra's Touch as the ring it reflects", function()
