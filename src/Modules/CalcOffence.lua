@@ -5485,6 +5485,10 @@ function calcs.offence(env, actor, activeSkill)
 		output.SappedChance = 0
 		output.ChaosPoisonChance = 0
 
+		-- cfg is a non-critical hit from here on, critCfg is the same hit as a critical one
+		local critCfg = copyTable(cfg, true)
+		critCfg.skillCond = setmetatable({ ["CriticalStrike"] = true }, { __index = cfg.skillCond })
+
 		-- address Weapon1H interaction with Ailment for nodes like Coated Arms (PoE1: Sleight of Hand)
 		-- bit.and on cfg.flags confirms if the skill has the 1H flag
 		-- if so, bit.or on the targetCfg (e.g. dotCfg) to guarantee for calculations like Sum("INC") and breakdown
@@ -5497,22 +5501,23 @@ function calcs.offence(env, actor, activeSkill)
 		end
 
 		-- Check if the skill can inflict a given ailment
-		local function canDoAilment(ailmentType, damageType, defaultDamageTypes)
+		local function canDoAilment(ailmentType, damageType, defaultDamageTypes, hitCfg)
+			hitCfg = hitCfg or cfg
 			if not canDeal[damageType] or not allowsAilment(ailmentType) then
 				return false
 			end
 			-- Unbound expands the eligible hit damage types, subject to the same ailment restrictions.
 			local unbound = (ailmentType == "Shock" or ailmentType == "Ignite" or ailmentType == "Chill" or ailmentType == "Freeze")
-				and skillModList:Flag(cfg, "AllDamageContributesToElementalAilments")
+				and skillModList:Flag(hitCfg, "AllDamageContributesToElementalAilments")
 			if (unbound or (defaultDamageTypes and defaultDamageTypes[damageType])
 				or (ailmentData[ailmentType] and damageType == ailmentData[ailmentType].associatedType)) then
-				if skillModList:Flag(cfg, damageType.."Cannot"..ailmentType) or skillModList:Flag(cfg, "Cannot"..ailmentType) then
+				if skillModList:Flag(hitCfg, damageType.."Cannot"..ailmentType) or skillModList:Flag(hitCfg, "Cannot"..ailmentType) then
 					return false
 				end
 				return true
 			end
 			-- Process overrides eg. LightningCanFreeze
-			if skillModList:Flag(cfg, damageType.."Can"..ailmentType) or skillModList:Flag(cfg, "Can"..ailmentType) then
+			if skillModList:Flag(hitCfg, damageType.."Can"..ailmentType) or skillModList:Flag(hitCfg, "Can"..ailmentType) then
 				return true
 			end
 			return false
@@ -5568,13 +5573,11 @@ function calcs.offence(env, actor, activeSkill)
 		---Calculates damage to be used in poise related ailment calculations
 		---@param ailment string
 		---@param defaultDamageTypes table
-		---@return number, number, number, number min / max / avg hit, min / max/ avg crit damage
+		---@return number, number, number, number, number, number, number min / max / avg hit, min / max/ avg crit damage, portion of hits that count as crits
 		local function calcMinMaxPoiseSourceDamage(ailment, defaultDamageTypes)
 			local canCrit = not skillModList:Flag(cfg, "AilmentsAreNeverFromCrit")
 			local hitMin, hitMax, hitAvg = 0, 0, 0
 			local critMin, critMax , critAvg = 0, 0, 0
-			local poseDamageAvg = 0
-			local critChance = output.CritChance
 			for _, damageType in ipairs(dmgTypeList) do
 				if canDoAilment(ailment, damageType, defaultDamageTypes) then
 					local override = skillModList:Override(cfg, ailment .. damageType .. "HitDamage")
@@ -5589,20 +5592,17 @@ function calcs.offence(env, actor, activeSkill)
 					output[ailment .. damageType .. "Min"] = ailmentHitMin * more
 					output[ailment .. damageType .. "Max"] = ailmentHitMax * more
 					output[ailment .. damageType .. "Max"] = ailmentAverage * more
-					if canCrit then
-						override = skillModList:Override(cfg, ailment .. damageType .. "CritDamage")
-						critMin = critMin + (override or output[damageType.."StoredCritMin"] or 0) * more * effMulti
-						critMax = critMax + (override or output[damageType.."StoredCritMax"] or 0) * more * effMulti
-						critAvg = critAvg + (override or output[damageType.."CritAverage"] or 0) * more
-					end
+				end
+				if canCrit and canDoAilment(ailment, damageType, defaultDamageTypes, critCfg) then
+					local override = skillModList:Override(critCfg, ailment .. damageType .. "CritDamage")
+					local more = skillModList:More(critCfg, damageType .. ailment .. "Buildup")
+					local effMulti = output[damageType.."EffMult"] or 1
+					critMin = critMin + (override or output[damageType.."StoredCritMin"] or 0) * more * effMulti
+					critMax = critMax + (override or output[damageType.."StoredCritMax"] or 0) * more * effMulti
+					critAvg = critAvg + (override or output[damageType.."CritAverage"] or 0) * more
 				end
 			end
-			if canCrit then
-				poseDamageAvg = hitAvg * (1 - critChance / 100) + critAvg * critChance / 100
-			else
-				poseDamageAvg = hitAvg
-			end
-			return hitMin, hitMax, hitAvg, critMin, critMax, critAvg, poseDamageAvg
+			return hitMin, hitMax, hitAvg, critMin, critMax, critAvg, canCrit and output.CritChance / 100 or 0
 		end
 
 		---Calculate the inflict chance and base damage of a secondary effect (bleed/poison/ignite/shock/freeze)
@@ -6061,12 +6061,11 @@ function calcs.offence(env, actor, activeSkill)
 				skillFlags["inflict"..flatAilment] = false
 			else
 				for _, val in ipairs({"OnHit", "OnCrit"}) do
-					local critCfg = copyTable(cfg,true)
-					critCfg.skillCond.CriticalStrike = val == "OnCrit" -- force crit config to be true for "OnCrit" chance calculation
-					local base = skillModList:Sum("BASE", critCfg, flatAilment.."Chance", "AilmentChance") + enemyDB:Sum("BASE", nil, "Self"..flatAilment.."Chance")
-					local inc = skillModList:Sum("INC", critCfg, flatAilment.."Chance", "AilmentChance")
-					local more = skillModList:More(critCfg, flatAilment.."Chance", "AilmentChance")
-					local chance = m_min(100, skillModList:Override(critCfg, flatAilment .. "Chance") or (base * (1 + inc / 100) * more))
+					local hitCfg = val == "OnCrit" and critCfg or cfg
+					local base = skillModList:Sum("BASE", hitCfg, flatAilment.."Chance", "AilmentChance") + enemyDB:Sum("BASE", nil, "Self"..flatAilment.."Chance")
+					local inc = skillModList:Sum("INC", hitCfg, flatAilment.."Chance", "AilmentChance")
+					local more = skillModList:More(hitCfg, flatAilment.."Chance", "AilmentChance")
+					local chance = m_min(100, skillModList:Override(hitCfg, flatAilment .. "Chance") or (base * (1 + inc / 100) * more))
 					output[flatAilment.."Chance" .. val] = chance
 				end
 				skillFlags["inflict"..flatAilment] = true
@@ -6094,18 +6093,22 @@ function calcs.offence(env, actor, activeSkill)
 		-- Calculate poise-related debuffs
 		for _, ailment in ipairs({"Freeze", "Electrocute", "HeavyStun", "Pin"}) do
 			local enemyPoiseThreshold = m_floor(data.monsterPoiseThresholdTable[env.enemyLevel] * calcLib.mod(enemyDB, nil, "PoiseThreshold", ailment.."Threshold", ailment == "HeavyStun" and "EnemyStunThreshold", (ailment == "Freeze" or ailment == "Electrocute") and "EnemyAilmentThreshold"))
-			local hitMin, hitMax, hitAvg, critMin, critMax, critAvg, poiseAvg = calcMinMaxPoiseSourceDamage(ailment, data.buildupTypes[ailment].ScalesFrom)
+			local hitMin, hitMax, hitAvg, critMin, critMax, critAvg, critPortion = calcMinMaxPoiseSourceDamage(ailment, data.buildupTypes[ailment].ScalesFrom)
 			-- TODO: average for now, can do more complicated calculation later
-			local inc = skillModList:Sum("INC", cfg, not skillModList:Flag(cfg, "PinBuildupInsteadOf"..ailment.."Buildup") and "Enemy"..ailment.."Buildup", "EnemyImmobilisationBuildup")
-			local more = skillModList:More(cfg, "Enemy"..ailment.."Buildup", "EnemyImmobilisationBuildup") * calcLib.mod(enemyDB, nil, ailment.."Buildup", "ImmobilisationBuildup", ailment == "HeavyStun" and "StunBuildup")
-			local poiseBuildup = data.gameConstants[ailment .. "DamageScale"] / enemyPoiseThreshold * (1 + inc / 100) * more * 100
+			local function calcPoiseBuildup(hitCfg)
+				local inc = skillModList:Sum("INC", hitCfg, not skillModList:Flag(hitCfg, "PinBuildupInsteadOf"..ailment.."Buildup") and "Enemy"..ailment.."Buildup", "EnemyImmobilisationBuildup")
+				local more = skillModList:More(hitCfg, "Enemy"..ailment.."Buildup", "EnemyImmobilisationBuildup") * calcLib.mod(enemyDB, nil, ailment.."Buildup", "ImmobilisationBuildup", ailment == "HeavyStun" and "StunBuildup")
+				return data.gameConstants[ailment .. "DamageScale"] / enemyPoiseThreshold * (1 + inc / 100) * more * 100
+			end
+			local poiseBuildup = calcPoiseBuildup(cfg)
+			local critBuildup = calcPoiseBuildup(critCfg)
 			local minHit = hitMin * poiseBuildup
 			local maxHit = hitMax * poiseBuildup
 			local hitPoiseBuildup = hitAvg * poiseBuildup
-			local minCrit = critMin * poiseBuildup
-			local maxCrit = critMax * poiseBuildup
-			local critPoiseBuildup = critAvg * poiseBuildup
-			local totalAvgPoiseBuildup = poiseAvg * poiseBuildup
+			local minCrit = critMin * critBuildup
+			local maxCrit = critMax * critBuildup
+			local critPoiseBuildup = critAvg * critBuildup
+			local totalAvgPoiseBuildup = hitPoiseBuildup * (1 - critPortion) + critPoiseBuildup * critPortion
 
 			if skillFlags.hit and not skillFlags.fakeHit and not skillModList:Flag(cfg, "Cannot"..ailment) then
 				globalOutput[ailment .. "BuildupAvg"] = totalAvgPoiseBuildup
@@ -6264,7 +6267,16 @@ function calcs.offence(env, actor, activeSkill)
 					local incDur = skillModList:Sum("INC", cfg, "Enemy"..ailment.."Duration", "EnemyElementalAilmentDuration", "EnemyAilmentDuration") + enemyDB:Sum("INC", nil, "Self"..ailment.."Duration", "SelfElementalAilmentDuration", "SelfAilmentDuration")
 					local moreDur = skillModList:More(cfg, "Enemy"..ailment.."Duration", "EnemyElementalAilmentDuration", "EnemyAilmentDuration") * enemyDB:More(nil, "Self"..ailment.."Duration", "SelfElementalAilmentDuration", "SelfAilmentDuration")
 					output[ailment.."Duration"] = ailmentData[ailment].duration * (1 + incDur / 100) * moreDur * debuffDurationMult
-					output[ailment.."EffectMod"] = calcLib.mod(skillModList, cfg, "Enemy"..ailment.."Magnitude", "AilmentMagnitude") * calcLib.mod(enemyDB, cfg, "Self"..ailment.."Magnitude", "AilmentMagnitude")
+					local hitMagnitude = calcLib.mod(skillModList, cfg, "Enemy"..ailment.."Magnitude", "AilmentMagnitude")
+					local critMagnitude = calcLib.mod(skillModList, critCfg, "Enemy"..ailment.."Magnitude", "AilmentMagnitude")
+					-- Average over the ailments inflicted by non-crits and by crits
+					local averageMagnitude = calcAilmentDamage(ailment, output.CritChance, hitMagnitude, critMagnitude, true)
+					if globalBreakdown and hitMagnitude ~= critMagnitude then
+						t_insert(globalBreakdown[ailment.."EffectMod"], s_format("x %.2f ^8(magnitude from non-crits)", hitMagnitude))
+						t_insert(globalBreakdown[ailment.."EffectMod"], s_format("x %.2f ^8(magnitude from crits)", critMagnitude))
+						t_insert(globalBreakdown[ailment.."EffectMod"], s_format("= x %.2f ^8(average per %s inflicted)", averageMagnitude, ailment))
+					end
+					output[ailment.."EffectMod"] = averageMagnitude * calcLib.mod(enemyDB, cfg, "Self"..ailment.."Magnitude", "AilmentMagnitude")
 					if breakdown then
 						local maximum = globalOutput["Maximum"..ailment] or ailmentData[ailment].max
 						local current = m_max(m_min(globalOutput["Current"..ailment] or 0, maximum), 0)
