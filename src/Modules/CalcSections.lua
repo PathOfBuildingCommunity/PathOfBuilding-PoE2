@@ -2412,7 +2412,7 @@ return {
 		{ format = colorCodes.CHAOS.."Chaos:" },
 	},
 	{ label = "Prevented Life Loss", haveOutput = "preventedLifeLossTotal",
-		{ format = "{0:output:preventedLifeLossTotal}",
+		{ format = "{1:output:preventedLifeLossTotal}",
 			{ breakdown = "preventedLifeLossTotal" },
 			{ modName = { "LifeLossPrevented", "LifeLossBelowHalfPrevented" } },
 		},
