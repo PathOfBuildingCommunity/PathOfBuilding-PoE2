@@ -17,7 +17,7 @@ function ComparePowerReportListClass:ComparePowerReportListControl(anchor, rect)
 	self.impactColumn = { width = width * 0.22, label = "", sortable = true }
 	self.colList = {
 		{ width = width * 0.10, label = "Category", sortable = true },
-		{ width = width * 0.44, label = "Name" },
+		{ width = width * 0.44, label = "From imported build" },
 		self.impactColumn,
 		{ width = width * 0.06, label = "Points", sortable = true },
 		{ width = width * 0.14, label = "Per Point", sortable = true },
@@ -29,6 +29,7 @@ function ComparePowerReportListClass:ComparePowerReportListControl(anchor, rect)
 end
 
 function ComparePowerReportListClass:SetReport(stat, report)
+	self.tooltip.updateParams = nil
 	self.impactColumn.label = stat and stat.label or ""
 	self.reportData = report or {}
 
@@ -144,7 +145,12 @@ function ComparePowerReportListClass:AddValueTooltip(tooltip, index, entry)
 		end
 	elseif entry.category == "Item" and entry.itemObj then
 		if tooltip:CheckForUpdate(entry.itemObj, IsKeyDown("SHIFT"), launch.devModeAlt, build.outputRevision) then
-			build.itemsTab:AddItemTooltip(tooltip, entry.itemObj)
+			tooltip.center = true
+			tooltip.maxWidth = 520
+			tooltip:AddLine(15, colorCodes.WARNING .. "Imported build   ^7" .. entry.sourceSlot)
+			tooltip:AddLine(15, colorCodes.POSITIVE .. "My build   ^7" .. entry.slotName .. "   /   " .. entry.replacedName)
+			tooltip:AddSeparator(12)
+			build.itemsTab:AddItemTooltip(tooltip, entry.itemObj, build.itemsTab.slots[entry.slotName])
 		end
 	else
 		tooltip:Clear()
