@@ -88,4 +88,39 @@ describe("TestKnightMasterAtArmsWording", function()
 		assert.are.equals(baseMax + added, mainSkill.skillModList:Sum("BASE", mainSkill.skillCfg, "PhysicalMax"))
 		assert.is_true(build.calcsTab.mainOutput.MainHand.PhysicalMin > baseHit)
 	end)
+
+	it("prevents Life loss from Hits per Rage with Restraint", function()
+		local spec = build.spec
+		spec:SelectClass(spec.tree.classNameMap.Duelist)
+		spec:SelectAscendClass(spec.tree.ascendNameMap["Master at Arms"].ascendClassId)
+		local node = spec.nodes[spec.tree.ascendancyMap["defensive styles"].id]
+		build.treeTab:ModifyVariantPopup(node)
+		local controls = main.popups[1].controls
+		controls.variantSelect:SelByValue("Restraint")
+		controls.save:Click()
+		assert.are.equals("Restraint", node.dn)
+
+		local function outputAtRage(rage)
+			build.configTab.input.multiplierRage = rage
+			setConfig("Gain 1 Rage on Melee Hit\n+100 to Maximum Rage")
+			return build.calcsTab.mainOutput
+		end
+
+		local base = outputAtRage(0)
+		assert.are.equals(0, base.preventedLifeLossTotal)
+
+		-- Counts Rage itself, not the Rage effect that Restraint lowers
+		local output = outputAtRage(25)
+		assert.are.equals(17, output.RageEffect)
+		assert.are.equals(12.5, output.preventedLifeLossTotal)
+		assert.is_near(base.LifeHitPool / 0.875, output.LifeHitPool, 0.0001)
+		assert.is_true(output.LifeLossLostOverTime > 0)
+		assert.is_near(output.LifeLossLostOverTime / 4, output.LifeLossLostMax, 0.0001)
+
+		-- 60% before the limit
+		output = outputAtRage(120)
+		assert.are.equals(50, output.preventedLifeLossTotal)
+		assert.is_near(base.PhysicalMaximumHitTaken * 2, output.PhysicalMaximumHitTaken, 1)
+		assert.is_true(output.TotalEHP > base.TotalEHP)
+	end)
 end)
