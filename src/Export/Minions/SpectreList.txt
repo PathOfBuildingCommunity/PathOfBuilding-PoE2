@@ -1003,8 +1003,6 @@ Metadata/Monsters/CaveDweller/CaveDwellerUndercroft                             
 Metadata/Monsters/PlagueNymph/PlagueNymphSewer                                            		----		Plague Nymph
 Metadata/Monsters/WingedCreature/WingedCreatureUndercroft                                 		----		Winged Horror
 Metadata/Monsters/TwilightOrder/TwilightOrderNighthawkAssassin/NighthawkAssassinSIEGE     		----		Twilight Spellblade
-Metadata/Monsters/VaalSavage/CannibalTribeStalker                                         		----		Orok Stalker
-Metadata/Monsters/VaalSavage/CannibalTribeGiant                                           		----		Orok Mauler
 Metadata/Monsters/VaalSavage/VaalSavageShamanWaterways                                    		----		Azak Shaman
 Metadata/Monsters/BloodClan/BloodClanDagger                                               		----		Sea-tribe Daggerbearer
 Metadata/Monsters/Doryani/WingedVessel/WingedVesselDoryanisDream                          		----		Transcended Thaumaturge
@@ -1021,25 +1019,11 @@ Metadata/Monsters/ZombieTreasureHunters/IllFatedExplorerNoSpores1               
 Metadata/Monsters/Quadrilla/IcyQuadrillaBossMinion1                                       		----		The Abominable Yeti
 Metadata/Monsters/VaalConstructs/Skitterbot/VaalConstructSkitterbotAncient_               		----		Crawler Sentinel
 Metadata/Monsters/VaalMonsters/Machinarium/VaalGuards/UndeadGuardSpear                    		----		Undead Vaal Guard
-Metadata/Monsters/VaalMonsters/Zealots/VaalZealotKnifestickBlood                          		----		Blood Zealot
-Metadata/Monsters/VaalMonsters/Zealots/VaalZealotKnifestickChaos                          		----		Chaotic Zealot
-Metadata/Monsters/VaalMonsters/Zealots/VaalZealotKnifestickCold                           		----		Gelid Zealot
-Metadata/Monsters/VaalMonsters/Zealots/VaalZealotKnifestickFire                           		----		Fiery Zealot
-Metadata/Monsters/VaalMonsters/Zealots/VaalZealotKnifestickLightning__                    		----		Powered Zealot
-Metadata/Monsters/VaalMonsters/Zealots/VaalZealotSpearBlood                               		----		Blood Zealot
-Metadata/Monsters/VaalMonsters/Zealots/VaalZealotSpearChaos                               		----		Chaotic Zealot
-Metadata/Monsters/VaalMonsters/Zealots/VaalZealotSpearCold                                		----		Gelid Zealot
-Metadata/Monsters/VaalMonsters/Zealots/VaalZealotSpearFire                                		----		Fiery Zealot
 Metadata/Monsters/VaalMonsters/Living/VaalGoliathLivingCrystalThrower                     		----		Vaal Goliath
 Metadata/Monsters/GoldenOnes/GoldenOnesOneHandMace                                        		----		Gold-Melted Shambler
-Metadata/Monsters/BloodBathers/BloodBatherMace/BloodBatherMace                            		----		Bloodrite Guard
-Metadata/Monsters/BloodBathers/BloodBatherFlail/BloodBatherFlail                          		----		Bloodrite Guard
-Metadata/Monsters/BloodBathers/BloodBatherSpear/BloodBatherSpear                          		----		Bloodrite Guard
 Metadata/Monsters/QueenOfFilth/QueenofFilfthMonster                                       		----		Flesh-eating Slumlord
 Metadata/Monsters/Pirates/CaptainRothBossCannon                                           		----		Ghost Cannon
 Metadata/Monsters/VaalHumanoids/VaalHumanoidCannon/VaalHumanoidCannonLightningSkitterMine_		----		Skitter Mine
-Metadata/Monsters/RatMonster/RatMonsterPrisonMedium                                       		----		Eaten Rat
-Metadata/Monsters/RatMonster/RatMonsterPrisonSmall                                        		----		Eaten Rat
 Metadata/Monsters/PaleWalker/PaleWalkerMirageClone                                        		----		Pale Brinesplitter
 Metadata/Monsters/Goblins/GoblinShaman/GoblinShamanConqEncounter                          		----		Gorbek, the Frail
 Metadata/Monsters/KaruiSoulCaster/KaruiSpiritSummon                                       		----		Ancestral Mask

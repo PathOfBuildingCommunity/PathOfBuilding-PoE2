@@ -5214,6 +5214,7 @@ worldAreas["MapReservoir"] = {
 		"Azak Spearthrower",
 		"Azak Stalker",
 		"Azak Throatcutter",
+		"Orok Stalker",
 	},
 	bossVarieties = {
 		"Grudgelash, Vile Thorn",
@@ -8427,6 +8428,7 @@ worldAreas["Conquerors_Carver"] = {
 		"Azak Shaman",
 		"Azak Spearthrower",
 		"Azak Throatcutter",
+		"Orok Mauler",
 	},
 	bossVarieties = {
 		"Ixlitzi, the Blood Drinker",
@@ -8447,6 +8449,7 @@ worldAreas["Conquerors_Carver_Endgame"] = {
 		"Azak Shaman",
 		"Azak Spearthrower",
 		"Azak Throatcutter",
+		"Orok Mauler",
 	},
 	bossVarieties = {
 		"Amatili, the Blood Boiler",
@@ -8649,6 +8652,7 @@ worldAreas["Conquerors_LostMen_Ritual_Endgame"] = {
 	isHideout = false,
 	monsterVarieties = {
 		"Chaos Zealot",
+		"Orok Mauler",
 		"Skeletal Cobra",
 		"Walking Goliath",
 	},

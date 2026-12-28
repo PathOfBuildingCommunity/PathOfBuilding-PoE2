@@ -881,6 +881,12 @@ return function(mod, flag)
 #spectre Metadata/Monsters/VaalSavage/CannibalTribeShaman
 #emit
 
+#spectre Metadata/Monsters/VaalSavage/CannibalTribeStalker
+#emit
+
+#spectre Metadata/Monsters/VaalSavage/CannibalTribeGiant
+#emit
+
 #spectre Metadata/Monsters/VaalSavage/VaalSavageStalker
 #emit
 
@@ -1068,6 +1074,33 @@ return function(mod, flag)
 #spectre Metadata/Monsters/VaalMonsters/Zealots/VaalZealotDaggersBannerPatrolSpectre
 #emit
 
+#spectre Metadata/Monsters/VaalMonsters/Zealots/VaalZealotKnifestickBlood
+#emit
+
+#spectre Metadata/Monsters/VaalMonsters/Zealots/VaalZealotKnifestickChaos
+#emit
+
+#spectre Metadata/Monsters/VaalMonsters/Zealots/VaalZealotKnifestickCold
+#emit
+
+#spectre Metadata/Monsters/VaalMonsters/Zealots/VaalZealotKnifestickFire
+#emit
+
+#spectre Metadata/Monsters/VaalMonsters/Zealots/VaalZealotKnifestickLightning__
+#emit
+
+#spectre Metadata/Monsters/VaalMonsters/Zealots/VaalZealotSpearBlood
+#emit
+
+#spectre Metadata/Monsters/VaalMonsters/Zealots/VaalZealotSpearChaos
+#emit
+
+#spectre Metadata/Monsters/VaalMonsters/Zealots/VaalZealotSpearCold
+#emit
+
+#spectre Metadata/Monsters/VaalMonsters/Zealots/VaalZealotSpearFire
+#emit
+
 #spectre Metadata/Monsters/VaalMonsters/Living/VaalGuardClawsLiving
 #emit
 
@@ -1122,6 +1155,15 @@ return function(mod, flag)
 #emit
 
 #spectre Metadata/Monsters/BloodBathers/BloodBatherDualWield/BloodBatherDualWield
+#emit
+
+#spectre Metadata/Monsters/BloodBathers/BloodBatherMace/BloodBatherMace
+#emit
+
+#spectre Metadata/Monsters/BloodBathers/BloodBatherFlail/BloodBatherFlail
+#emit
+
+#spectre Metadata/Monsters/BloodBathers/BloodBatherSpear/BloodBatherSpear
 #emit
 
 #spectre Metadata/Monsters/BloodBathers/VaalApparition/SunVaalApparition
@@ -1449,6 +1491,12 @@ return function(mod, flag)
 #emit
 
 #spectre Metadata/Monsters/RatMonster/RatMonsterPrison
+#emit
+
+#spectre Metadata/Monsters/RatMonster/RatMonsterPrisonMedium
+#emit
+
+#spectre Metadata/Monsters/RatMonster/RatMonsterPrisonSmall
 #emit
 
 #spectre Metadata/Monsters/Zombies/UpperPrison/PrisonZombieUnarmed_
