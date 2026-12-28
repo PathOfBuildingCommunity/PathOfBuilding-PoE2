@@ -5869,14 +5869,19 @@ function calcs.offence(env, actor, activeSkill)
 
 			-- Over-stacking stacks increases the chance a critical is present
 			local ailmentCritChance = 100 * (1 - m_pow(1 - output.CritChance / 100, m_max(globalOutput[ailment .. "StackPotential"], 1)))
-			globalOutput[ailment .. "MagnitudeEffect"] = calcLib.mod(skillModList, dotCfg, "AilmentMagnitude")
-			local ailmentPercentBase = data.misc[ailment .. "PercentBase"] * globalOutput[ailment .. "MagnitudeEffect"]
+			local critMagnitude = calcLib.mod(skillModList, dotCfg, "AilmentMagnitude")
+			dotCfg.skillCond.CriticalStrike = false
+			local hitMagnitude = calcLib.mod(skillModList, dotCfg, "AilmentMagnitude")
+			dotCfg.skillCond.CriticalStrike = true
+			local ailmentPercentBase = data.misc[ailment .. "PercentBase"]
 			-- A single application, unlike baseVal which favours the strongest of overlapping ailments
-			local applicationVal = calcAilmentDamage(ailment, output.CritChance, (hitMin + hitMax) / 2, (critMin + critMax) / 2, true) * ailmentPercentBase
-			local baseMinVal = calcAilmentDamage(ailment, ailmentCritChance, hitMin, 0, true) * ailmentPercentBase
-			local baseMaxVal = calcAilmentDamage(ailment, 100, hitMax, critMax, true) * ailmentPercentBase
-			local baseVal = calcAilmentDamage(ailment, ailmentCritChance, hitAvg, critAvg) * ailmentPercentBase
-
+			local applicationVal = calcAilmentDamage(ailment, output.CritChance, (hitMin + hitMax) / 2 * hitMagnitude, (critMin + critMax) / 2 * critMagnitude, true) * ailmentPercentBase
+			local baseMinVal = calcAilmentDamage(ailment, ailmentCritChance, hitMin * hitMagnitude, 0, true) * ailmentPercentBase
+			local baseMaxVal = calcAilmentDamage(ailment, 100, hitMax * hitMagnitude, critMax * critMagnitude, true) * ailmentPercentBase
+			local baseVal = calcAilmentDamage(ailment, ailmentCritChance, hitAvg * hitMagnitude, critAvg * critMagnitude, true) * ailmentPercentBase
+			local sourceVal = calcAilmentDamage(ailment, ailmentCritChance, hitAvg, critAvg)
+			globalOutput[ailment .. "MagnitudeEffect"] = critMagnitude ~= hitMagnitude and sourceVal > 0 and baseVal / (sourceVal * ailmentPercentBase) or hitMagnitude
+			
 			if baseVal > 0 then
 				skillFlags[ailment:lower()] = true
 				local effMult = 1
