@@ -1513,15 +1513,22 @@ function CompareTabClass:GetItemJewelComparisonSlots(compareEntry)
 	return result
 end
 
+local function isIncompatibleOffHand(itemsTab, slotName, item)
+	local slot = itemsTab.slots[slotName]
+	return slot and slot.weaponSet and slot.slotNum == 2 and not slot.parentSlot and not itemsTab:IsItemValidForSlot(item, slotName)
+end
+
 -- Copy a compared build's item into the primary build
 function CompareTabClass:CopyCompareItemToPrimary(slotName, compareEntry, andUse)
 	local cSlot = compareEntry.itemsTab and compareEntry.itemsTab.slots and compareEntry.itemsTab.slots[slotName]
 	local cItem = cSlot and compareEntry.itemsTab.items and compareEntry.itemsTab.items[cSlot.selItemId]
 	if not cItem or not cItem.raw then return end
 
+	local pItemsTab = self.primaryBuild.itemsTab
+	if andUse and isIncompatibleOffHand(pItemsTab, slotName, cItem) then return end
+
 	local newItem = new("Item"):Item(cItem.raw)
 	newItem:NormaliseQuality()
-	local pItemsTab = self.primaryBuild.itemsTab
 	pItemsTab:AddItem(newItem, true) -- true = noAutoEquip
 
 	if andUse then
@@ -2796,7 +2803,8 @@ function CompareTabClass:ComparePowerBuilder(compareEntry, powerStat, categories
 			local cItem = cSlot and compareEntry.itemsTab.items[cSlot.selItemId]
 			local pSlot = self.primaryBuild.itemsTab and self.primaryBuild.itemsTab.slots[slotName]
 			local pItem = pSlot and self.primaryBuild.itemsTab.items[pSlot.selItemId]
-			if cItem and cItem.raw and not (pItem and pItem.name == cItem.name) then
+			if cItem and cItem.raw and not (pItem and pItem.name == cItem.name)
+				and not isIncompatibleOffHand(self.primaryBuild.itemsTab, slotName, cItem) then
 				local newItem = new("Item"):Item(cItem.raw)
 				newItem:NormaliseQuality()
 				local output = calcFunc({ repSlotName = slotName, repItem = newItem }, useFullDPS)
@@ -3836,6 +3844,10 @@ function CompareTabClass:DrawItems(vp, compareEntry, inputEvents)
 	-- Helper: draw a single slot entry (expanded or compact mode).
 	-- Closes over drawY, colWidth, cursorX/Y, vp, self, compareEntry, hoverItem/hoverX/Y/W/H/hoverItemsTab.
 	local function drawSlotEntry(label, pItem, cItem, copySlotName, equipSlotName, labelW, pWarn, cWarn, slotMissing)
+		local equipDisabledLabel = slotMissing and "Missing slot"
+		if cItem and isIncompatibleOffHand(self.primaryBuild.itemsTab, equipSlotName, cItem) then
+			equipDisabledLabel = "Can't equip"
+		end
 		if self.itemsExpandedMode then
 			-- === EXPANDED MODE ===
 			SetDrawColor(1, 1, 1)
@@ -3844,7 +3856,7 @@ function CompareTabClass:DrawItems(vp, compareEntry, inputEvents)
 			DrawString(scrollOffsetX + 10 + labelEndW + 8, drawY + 2, "LEFT", 14, "VAR", tradeHelpers.getSlotDiffLabel(pItem, cItem))
 
 			if cItem then
-				local b1Hover, b2Hover, b3Hover, b2X, b2Y, b2W, b2H = tradeHelpers.drawCopyButtons(cursorX, cursorY, scrollOffsetX + contentWidth - 214, drawY + 21, slotMissing, LAYOUT.itemsCopyBtnW, LAYOUT.itemsCopyBtnH, LAYOUT.itemsBuyBtnW, LAYOUT.itemsEquipBtnW)
+				local b1Hover, b2Hover, b3Hover, b2X, b2Y, b2W, b2H = tradeHelpers.drawCopyButtons(cursorX, cursorY, scrollOffsetX + contentWidth - 214, drawY + 21, equipDisabledLabel, LAYOUT.itemsCopyBtnW, LAYOUT.itemsCopyBtnH, LAYOUT.itemsBuyBtnW, LAYOUT.itemsEquipBtnW)
 				processSlotButtons(b1Hover, b2Hover, b3Hover, b2X, b2Y, b2W, b2H, cItem, copySlotName, equipSlotName)
 			end
 
@@ -3870,7 +3882,7 @@ function CompareTabClass:DrawItems(vp, compareEntry, inputEvents)
 				rowHoverItem, rowHoverItemsTab, rowHoverX, rowHoverY, rowHoverW, rowHoverH =
 				tradeHelpers.drawCompactSlotRow(drawY, label, pItem, cItem,
 					colWidth, cursorX, cursorY, labelW,
-					self.primaryBuild.itemsTab, compareEntry.itemsTab, pWarn, cWarn, slotMissing,
+					self.primaryBuild.itemsTab, compareEntry.itemsTab, pWarn, cWarn, equipDisabledLabel,
 					LAYOUT.itemsCopyBtnW, LAYOUT.itemsCopyBtnH, LAYOUT.itemsBuyBtnW, LAYOUT.itemsEquipBtnW, scrollOffsetX,
 					shouldUnderline)
 

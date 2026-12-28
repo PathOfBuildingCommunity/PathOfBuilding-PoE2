@@ -11,6 +11,10 @@ local m_floor = math.floor
 
 itemLib = { }
 
+function itemLib.canEquipWithSceptre(item)
+	return item.base.tags.shield or item.base.tags.focus or false
+end
+
 local function getCharacterMeleeSkillClass(item)
 	local base = item and item.base
 	if base and base.type == "Buckler" then

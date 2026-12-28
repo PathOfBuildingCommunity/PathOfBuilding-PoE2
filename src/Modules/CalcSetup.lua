@@ -1259,6 +1259,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 		local giantsBlood = weaponFlagState.giantsBlood
 		local instrumentsOfPower = weaponFlagState.instrumentsOfPower
 		local lordOfTheWilds = weaponFlagState.lordOfTheWilds
+		local overrideTwoHand = override.repItem and override.repItem.base.tags.twohand
 		local weaponSetCount = m_max(build.itemsTab:GetWeaponSetCount(env.modDB), build.itemsTab:GetWeaponSetCount(nodesModsList))
 		for _, slot in pairs(build.itemsTab.orderedSlots) do
 			local slotName = slot.slotName
@@ -1280,21 +1281,27 @@ function calcs.initEnv(build, mode, override, specEnv)
 			else
 				item = build.itemsTab.items[slot.selItemId]
 			end
-			-- Ignore a bow's incompatible wand in transient calculations and stale saved sets.
-			if item and item.type == "Wand" and slotName:match("^Weapon 2") and not weaponFlagState.arcaneArchery then
-				local mainSlotName = slotName:gsub("^Weapon 2", "Weapon 1")
+			-- Check the matching main hand for comparisons and stale saved sets.
+			if item and slot.weaponSet and slotName == defaultAttackSlots[slot.weaponSet][2] then
+				local mainSlotName = defaultAttackSlots[slot.weaponSet][1]
 				local mainItem
 				if override.repSlotName == mainSlotName then
 					mainItem = override.repItem
 				else
 					mainItem = build.itemsTab.items[build.itemsTab.slots[mainSlotName].selItemId]
 				end
-				if mainItem and mainItem.type == "Bow" then
+				if mainItem and mainItem.type == "Sceptre" then
+					-- Trade and crafting use non-weapon off-hand overrides to measure modifier effects.
+					local isWeapon = item.base.tags.onehand or item.base.tags.twohand
+					if (override.repSlotName ~= slotName or isWeapon) and not itemLib.canEquipWithSceptre(item) then
+						goto continue
+					end
+				end
+				if mainItem and mainItem.type == "Bow" and item.type == "Wand" and not weaponFlagState.arcaneArchery then
 					goto continue
 				end
 			end
 			-- if we are replacing the main hand weapon, we should unequip the off hand weapon if it's not allowed
-			local overrideTwoHand = override.repItem and override.repItem.base.type and not (env.data.weaponTypeInfo[override.repItem.base.type] or {}).oneHand
 			if overrideTwoHand and override.repSlotName == defaultAttackSlots[env.weaponSet][1] and slotName:match("^Weapon 2") then
 				local allowLordOfTheWilds = lordOfTheWilds and override.repItem.base.type == "Talisman" and item and item.base.type == "Sceptre" and item.rarity ~= "UNIQUE" and item.rarity ~= "RELIC"
 				local allowInstrumentsOfPower = instrumentsOfPower and override.repItem.base.type == "Staff" and item and item.base.type == "Focus"
