@@ -64,7 +64,13 @@ for skillGem in dat("SkillGems"):Rows() do
 		assetSheets.addToSheet(getSheet("gem-backgrounds"), hoverImage, "gem-backgrounds", commonMetadata(name))
 	end
 	local gemImage = skillGem.BaseItemType.ItemVisualIdentityKey.DDSFile
-	if not skillGem.IsSupport and gemImage:find("/Gems/New/") and not gemImage:find("BlankGem") then
+	local grantsSkill = not skillGem.IsSupport
+	for _, effect in ipairs(skillGem.GemEffects) do
+		for _, additional in ipairs(effect.AdditionalGrantedEffects) do
+			grantsSkill = grantsSkill or not additional.IsSupport
+		end
+	end
+	if grantsSkill and gemImage:find("/Gems/New/") and not gemImage:find("/Blank") then
 		assetSheets.addToSheet(sheets[3], string.lower(gemImage), "gem-items", commonMetadata(skillGem.BaseItemType.Id))
 	end
 end
@@ -72,9 +78,9 @@ end
 local skillAssets = {
 	ddsCoords = { },
 }
-assetSheets.extractSheetFiles(sheets, false, nil, main.skillAssetCacheExtract)
+assetSheets.extractSheetFiles(sheets, true, nil, main.skillAssetCacheExtract)
 for _, sheet in ipairs(sheets) do
-	assetSheets.calculateDDSPack(sheet, main.ggpk.oozPath, assetPath, false)
+	assetSheets.calculateDDSPack(sheet, main.ggpk.oozPath, assetPath, sheet.name == "gem-icons")
 	for file, fileInfo in pairs(sheet.ddsCoords) do
 		skillAssets.ddsCoords[file] = fileInfo
 	end

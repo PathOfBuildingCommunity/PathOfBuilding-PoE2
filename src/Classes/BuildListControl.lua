@@ -362,7 +362,8 @@ function BuildListClass:AddBuildTooltip(tooltip, build)
 	end
 	if mainSkill or damageText then
 		local icons = stats.skillIcons[skillName] or { }
-		local icon = getAsset(data.skillAssets, "Data/Skills/", icons.gem) or getAsset(data.skillAssets, "Data/Skills/", icons.skill)
+		local gemIcon = getAsset(data.skillAssets, "Data/Skills/", icons.gem)
+		local icon = gemIcon or getAsset(data.skillAssets, "Data/Skills/", icons.skill)
 		local attributesArt = getAsset(data.assets, "Assets/", "Attributes")
 		local attributes = {
 			{ value = stats.Str, x = 30.2, y = 67.2 },
@@ -383,7 +384,12 @@ function BuildListClass:AddBuildTooltip(tooltip, build)
 			local textX = x + 6
 			if icon then
 				SetDrawColor(1, 1, 1)
-				DrawImage(icon.handle, textX, y, SKILL_ICON_SIZE, SKILL_ICON_SIZE, unpack(icon))
+				if gemIcon then
+					DrawImage(icon.handle, textX, y, SKILL_ICON_SIZE, SKILL_ICON_SIZE, unpack(icon))
+				else
+					local radius = SKILL_ICON_SIZE / 2
+					drawImageCircle({ handle = icon.handle, 0, 0, 1, 1, icon[1] }, textX, y, SKILL_ICON_SIZE, SKILL_ICON_SIZE, radius, radius, radius)
+				end
 				textX = textX + SKILL_ICON_SIZE + 8
 			end
 			DrawString(textX, y + (damageText and 18 or 36), "LEFT", 16, font, colorCodes.GEM..(mainSkill or ""))
