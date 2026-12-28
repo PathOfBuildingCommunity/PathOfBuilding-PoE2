@@ -1302,6 +1302,7 @@ worldAreas["MapHideoutEstate_Claimable"] = {
 	isMap = true,
 	isHideout = false,
 	monsterVarieties = {
+		"Gemling Militant",
 	},
 }
 
@@ -3431,6 +3432,9 @@ worldAreas["G5_1"] = {
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
+		"Decrepit Corsair",
+		"Decrepit Harpooner",
+		"Decrepit Roustabout",
 		"Hungering Stalker",
 		"Rotting Cannoneer",
 		"Rotting Demolitionist",
@@ -3619,6 +3623,11 @@ worldAreas["G5_10"] = {
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
+		"Gemling Lieutenant",
+		"Gemling Militant",
+		"Gemling Pikeman",
+		"Gemling Shieldbearer",
+		"Gemling Sniper",
 	},
 }
 
@@ -3632,6 +3641,12 @@ worldAreas["G5_11"] = {
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
+		"Gemling Alchemist",
+		"Gemling Lieutenant",
+		"Gemling Militant",
+		"Gemling Pikeman",
+		"Gemling Shieldbearer",
+		"Gemling Sniper",
 	},
 	bossVarieties = {
 		"Siro, the Tortured Beast",
@@ -3651,6 +3666,7 @@ worldAreas["G5_12"] = {
 		"Black Strider",
 		"Cinder Spider",
 		"Mantis Rat",
+		"Soot Weaver",
 		"Tombshrieker",
 		"Winged Horror",
 	},
@@ -3668,8 +3684,10 @@ worldAreas["G5_13"] = {
 	monsterVarieties = {
 		"Faithful Warrior",
 		"Righteous Axewielder",
+		"Twilight Order Attendant",
 		"Twilight Order Oathsworn",
 		"Twilight Order Priest",
+		"Twilight Order Scholar",
 	},
 	bossVarieties = {
 		"Paulius, Protector of the Nine",
@@ -3775,6 +3793,8 @@ worldAreas["G6_2"] = {
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
+		"Maraketh Blade",
+		"Maraketh Marksman",
 	},
 	bossVarieties = {
 		"Asala, the Divine Sekhema",
@@ -3841,6 +3861,8 @@ worldAreas["G6_6_1"] = {
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
+		"Beastskin Crawler",
+		"Beastskin Skitterer",
 	},
 }
 
@@ -5865,6 +5887,7 @@ worldAreas["MapDocks"] = {
 	isMap = true,
 	isHideout = false,
 	monsterVarieties = {
+		"Decrepit Roustabout",
 	},
 	bossVarieties = {
 		"Ultor, Reckoning's Hammer",
@@ -5882,6 +5905,7 @@ worldAreas["MapMezzanine"] = {
 	isHideout = false,
 	monsterVarieties = {
 		"Faithful Warrior",
+		"Twilight Order Scholar",
 	},
 	bossVarieties = {
 		"Acheron, Priest of the Damned",
@@ -6223,6 +6247,8 @@ worldAreas["MapDomicile"] = {
 	isMap = true,
 	isHideout = false,
 	monsterVarieties = {
+		"Gemling Lieutenant",
+		"Gemling Shieldbearer",
 	},
 	bossVarieties = {
 		"Netor, the Gem-Crusted",
@@ -6257,6 +6283,7 @@ worldAreas["MapWharf"] = {
 	isMap = true,
 	isHideout = false,
 	monsterVarieties = {
+		"Decrepit Roustabout",
 	},
 	bossVarieties = {
 		"Raynor, the Subjugator",
@@ -7776,6 +7803,7 @@ worldAreas["MapMothersoul_Male"] = {
 	isHideout = false,
 	monsterVarieties = {
 		"Black Strider",
+		"Precursor Centipede",
 		"Precursor Driller",
 		"Precursor Fabricator",
 		"Precursor Refractor",
@@ -7798,6 +7826,7 @@ worldAreas["MapMothersoul_Female"] = {
 	isHideout = false,
 	monsterVarieties = {
 		"Black Strider",
+		"Precursor Centipede",
 		"Precursor Driller",
 		"Precursor Fabricator",
 		"Precursor Refractor",
@@ -7852,6 +7881,7 @@ worldAreas["MapUniqueReactor_01"] = {
 	isHideout = false,
 	monsterVarieties = {
 		"Black Strider",
+		"Precursor Centipede",
 		"Precursor Driller",
 		"Precursor Fabricator",
 		"Precursor Refractor",
@@ -7874,6 +7904,7 @@ worldAreas["MapUniqueReactor_02"] = {
 	isHideout = false,
 	monsterVarieties = {
 		"Black Strider",
+		"Precursor Centipede",
 		"Precursor Driller",
 		"Precursor Fabricator",
 		"Precursor Refractor",
@@ -7893,6 +7924,7 @@ worldAreas["MapUniqueReactor_03"] = {
 	isHideout = false,
 	monsterVarieties = {
 		"Black Strider",
+		"Precursor Centipede",
 		"Precursor Driller",
 		"Precursor Fabricator",
 		"Precursor Refractor",
@@ -8735,6 +8767,12 @@ worldAreas["Conquerors_EstateSiege"] = {
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
+		"Gemling Alchemist",
+		"Gemling Lieutenant",
+		"Gemling Militant",
+		"Gemling Pikeman",
+		"Gemling Shieldbearer",
+		"Gemling Sniper",
 	},
 }
 
@@ -8748,6 +8786,10 @@ worldAreas["Conquerors_EstateSiege_Endgame"] = {
 	isMap = true,
 	isHideout = false,
 	monsterVarieties = {
+		"Gemling Militant",
+		"Gemling Pikeman",
+		"Gemling Shieldbearer",
+		"Gemling Sniper",
 	},
 }
 
@@ -8850,6 +8892,12 @@ worldAreas["Conquerors_Temples"] = {
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
+		"Gemling Alchemist",
+		"Gemling Lieutenant",
+		"Gemling Militant",
+		"Gemling Pikeman",
+		"Gemling Shieldbearer",
+		"Gemling Sniper",
 	},
 	bossVarieties = {
 		"Kyros, the Ruptured",
@@ -8866,6 +8914,10 @@ worldAreas["Conquerors_Temples_Endgame"] = {
 	isMap = true,
 	isHideout = false,
 	monsterVarieties = {
+		"Gemling Alchemist",
+		"Gemling Lieutenant",
+		"Gemling Militant",
+		"Gemling Sniper",
 	},
 	bossVarieties = {
 		"Paron, the Suffering",

@@ -955,7 +955,6 @@ Metadata/Monsters/Wraith/WraithSpookyColdSanctumTrialTime                       
 Metadata/Monsters/Wraith/WraithSpookyFireLANDMARK                                         		----		Yseld, the Burning Sister
 Metadata/Monsters/MudBurrower/MudBurrowerHeadTrap                                         		----		The Devourer
 Metadata/Monsters/MudBurrower/MudBurrowerTailBoss_                                        		----		The Devourer
-Metadata/Monsters/FungusZombie/FungusZombieLarge                                          		----		Fungal Zombie
 Metadata/Monsters/MudGolem/SandGolemHidden__                                              		----		Living Sand
 Metadata/Monsters/BitterGuy/BitterGuyWifeGhost                                            		----		Isabel, Mourning Wife
 Metadata/Monsters/BitterGuy/BitterGuyWifeSurge                                            		----		Isabel, Mourning Wife
@@ -966,29 +965,16 @@ Metadata/Monsters/Skeletons/FungalSkeletonUnarmed                               
 Metadata/Monsters/Werewolves/Conquerors/WerewolfProwlerLANDMARK                           		----		Ulvang, the Frost Claw
 Metadata/Monsters/Werewolves/Conquerors/WerewolfProwlerLANDMARKMinion                     		----		Frost Werewolf
 Metadata/Monsters/Gargoyle/Runemarked/GargoyleGolemRunemarked                             		----		Gargoyle Demon
-Metadata/Monsters/Mercenary/Infected/InfectedMercenaryCrossbow                            		----		Decrepit Mercenary
-Metadata/Monsters/Mercenary/Infected/InfectedMercenaryCrossbowIncin                       		----		Decrepit Mercenary
-Metadata/Monsters/Mercenary/Infected/InfectedMercenarySwordTorchIncin                     		----		Decrepit Mercenary
-Metadata/Monsters/Mercenary/Infected/InfectedMercenaryCrossbowExecutionerMinion           		----		Decrepit Mercenary
-Metadata/Monsters/Mercenary/Infected/InfectedMercenaryAxeShieldExecutionerMinion          		----		Decrepit Mercenary
-Metadata/Monsters/Skeletons/Maraketh/MarakethSkeletonOneHandSwordShieldHeavyArmourSanctumTrial		----		Risen Maraketh
-Metadata/Monsters/Skeletons/Maraketh/MarakethSkeletonBow                                  		----		Risen Maraketh
-Metadata/Monsters/Skeletons/Maraketh/MarakethSkeletonCrossbow                             		----		Risen Maraketh
 Metadata/Monsters/SkeletonSoldier/Rusted/RustedSoldierCrossbow                            		----		Ancient Ezomyte
 Metadata/Monsters/BoneStalker/TombStalker1Tencent_                                        		----		Bone Stalker
 Metadata/Monsters/Zombies/Farmer/FarmerZombieSkinny                                       		----		Risen Farmhand
 Metadata/Monsters/RisenArbalestSanctumTrial                                               		----		Risen Arbalest
 Metadata/Monsters/BoneCultists/BoneCultist_Zealots/LocustMaster/LocustMasterofLelagLengLANDMARK		----		Locustmaster of Lelag Leng
 Metadata/Monsters/Daemon/Archnemesis/GhostCannonDaemonCannon                              		----		Ghost Cannon
-Metadata/Monsters/DemonSpiders/BlackStrider/Runemarked/BlackStriderRunemarked             		----		Black Strider
-Metadata/Monsters/DemonSpiders/MeleeSpiderRed                                             		----		Soot Weaver
 Metadata/Monsters/SerpentClanMonster/SerpentClan1SanctumTrial                             		----		Serpent Clan
 Metadata/Monsters/SaltGolem/SaltGolemNoEmerge_                                            		----		Quake Golem
 Metadata/Monsters/SaltGolem/SaltGolemNoEmergeSanctumTrial                                 		----		Quake Golem
 Metadata/Monsters/HyenaMonster/RathbreakerBossCampaignSTANDALONE                          		----		Rathbreaker
-Metadata/Monsters/SandGolemancer/SandGolemancerSanctumTrial                               		----		Desiccated Lich
-Metadata/Monsters/SandGolemancer/SandGolemancerTornado                                    		----		Desiccated Lich
-Metadata/Monsters/SandGolemancer/SandGolemancerTornadoWhiteSand                           		----		Desiccated Lich
 Metadata/Monsters/MarAcolyte/MarAcolyteSanctumTrial                                       		----		Mar Acolyte
 Metadata/Monsters/BoneCultists/BoneCultist_Zealots/BoneCultistZealotAbyssIntro            		----		Lost Men Zealot
 Metadata/Monsters/MarakethGuards/MarakethHeroGuard01___                                   		----		Emal
@@ -997,12 +983,10 @@ Metadata/Monsters/TerracottaGuardians/TerracottaGuardianSceptreStatue           
 Metadata/Monsters/TerracottaGuardians/TerracottaGuardianSceptreStatueBridge               		----		Terracotta Soldier
 Metadata/Monsters/BoneCultists/BoneCultists_Savage/BoneCultistSavageLANDMARK              		----		Rashida, the Beast Slaver
 Metadata/Monsters/BoneCultists/BoneCultists_Beast/BoneCultistBeastRashidaLM               		----		Rashida's Osseodon
-Metadata/Monsters/BoneCultists/BoneCultists_Beast/Runemarked/BoneCultistBeastRunemarked   		----		Drudge Osseodon
 Metadata/Monsters/SerpentClanMonster/SerpentClanCasterSanctumTrial                        		----		Serpent Shaman
 Metadata/Monsters/CaveDweller/CaveDwellerUndercroft                                       		----		Tombshrieker
 Metadata/Monsters/PlagueNymph/PlagueNymphSewer                                            		----		Plague Nymph
 Metadata/Monsters/WingedCreature/WingedCreatureUndercroft                                 		----		Winged Horror
-Metadata/Monsters/TwilightOrder/TwilightOrderNighthawkAssassin/NighthawkAssassinSIEGE     		----		Twilight Spellblade
 Metadata/Monsters/VaalSavage/VaalSavageShamanWaterways                                    		----		Azak Shaman
 Metadata/Monsters/BloodClan/BloodClanDagger                                               		----		Sea-tribe Daggerbearer
 Metadata/Monsters/Doryani/WingedVessel/WingedVesselDoryanisDream                          		----		Transcended Thaumaturge
@@ -1065,15 +1049,8 @@ Metadata/Monsters/CockroachMan/CockroachMan                                     
 Metadata/Monsters/CreepingHuman/CreepingHuman                                             		----		Bloated Maw
 Metadata/Monsters/SewerMonsterOpossum/SewerOpossum                                        		----		Giant Opossum
 Metadata/Monsters/RatMonster/RatMonsterCistern                                            		----		Sewer Rat
-Metadata/Monsters/TheScientist2/Scientist2_                                               		----		Gemling Militant
-Metadata/Monsters/TheScientists3/Scientist3_                                              		----		Gemling Pikeman
-Metadata/Monsters/TheScientist4/Scientist4_                                               		----		Gemling Sniper
-Metadata/Monsters/TheScientists5/Scientist5_                                              		----		Gemling Shieldbearer
-Metadata/Monsters/TheLieutenantBrute/LieutenantBrute_                                     		----		Gemling Lieutenant
-Metadata/Monsters/TheLieutenantBrute/LieutenantBruteIndoor_                               		----		Gemling Lieutenant
 Metadata/Monsters/SummonedPhantasm/HusbandWifeSpirits                                     		----		Captured Soul
 Metadata/Monsters/SummonedPhantasm/HusbandWifeSpiritsWild                                 		----		Captured Soul
-Metadata/Monsters/TheScientist1/Scientist1_LandmarkRare                                   		----		Gemling Alchemist
 Metadata/Monsters/SoulGemMonster/SoulGemlingSpirit                                        		----		Captive Spirit
 Metadata/Monsters/SoulGemMonster/SoulGemlingHost                                          		----		Gemling Host
 Metadata/Monsters/DemonFemaleRangeRemake/DemonicSpikeThrower                              		----		Bound Flayed
@@ -1094,17 +1071,8 @@ Metadata/Monsters/GladiatorsUndead/GladiatorUndead02/GladiatorBolos_            
 Metadata/Monsters/GladiatorsUndead/GladiatorUndead03/GladiatorSpear                       		----		Faceless Gladiator
 Metadata/Monsters/OrgeMinotaurBoss/GladiatorMinotaur                                      		----		Rageful Minotaur
 Metadata/Monsters/OrgeMinotaurBoss/GladiatorMinotaurRARE                                  		----		Barok, Champion of Blood
-Metadata/Monsters/TwilightOrderCultists/TwilightOrderRuneTracer                           		----		Twilight Order Attendant
-Metadata/Monsters/TwilightOrderCultists/TwilightOrderJudge_                               		----		Twilight Order Scholar
-Metadata/Monsters/TwilightOrderCleric/TwilightOrderClericSquareLandmark                   		----		Twilight Order Priest
-Metadata/Monsters/TwilightOrderCleric/TwilightOrderClericRainSquareLandmark               		----		Twilight Order Priest
 Metadata/Monsters/TwilightOrderExecratus/ExecratusSpearwoman/ExecratusSpear               		----		Execratus Poleaxe
-Metadata/Monsters/TwilightOrderExecratus/ExecratusBlackPrince/ExecratusBlackPrinceSIEGE   		----		Twilight Order Crusader
 Metadata/Monsters/TwilightOrder/TwilightOrderTenderizerTwin/TwilightOrderTenderizerTwinSIEGE		----		Execratus Twilight Thug
-Metadata/Monsters/MarakethWarriors/MarakethWarriorBow_                                    		----		Maraketh Marksman
-Metadata/Monsters/MarakethWarriors/MarakethWarriorClaws_                                  		----		Maraketh Assassin
-Metadata/Monsters/MarakethWarriors/MarakethWarriorSquare_LandmarkAlly                     		----		Maraketh Warrior
-Metadata/Monsters/MarakethWarriors/MarakethWarriorBlade                                   		----		Maraketh Blade
 Metadata/Monsters/DwarvenPipeCaster/DwarvenPipeBossSmokeClone                             		----		Hallucination
 Metadata/Monsters/DwarvenPipeCaster/SlaveRiderMinion                                      		----		The Receptacle
 Metadata/Monsters/DwarvenPipeCaster/DominatrixMinion                                      		----		Matron of Pain
@@ -1129,7 +1097,6 @@ Metadata/Monsters/Skeletons/Essence/EssenceSkeletonCasterFire                   
 Metadata/Monsters/Skeletons/Essence/EssenceSkeletonCasterCold                             		----		Risen Rattler
 Metadata/Monsters/Skeletons/Essence/EssenceSkeletonCasterLightning                        		----		Risen Rattler
 Metadata/Monsters/TormentedSpirits/Stag/SpiritStag                                        		----		Stag Spirit
-Metadata/Monsters/PrecursorDungeon/PrecursorCentipede                                     		----		Precursor Centipede
 Metadata/Monsters/Goblins/Beast/FireBeastBoss/FireBeastBossMinion1                        		----		Vornas, the Fell Flame
 Metadata/Monsters/GemlingPetMiniboss/GemlingBossMinion2                                   		----		Siro, the Tortured Beast
 Metadata/Monsters/GemlingPetMiniboss/GemlingBossMinion                                    		----		Netor, the Gem-Crusted
@@ -1173,8 +1140,6 @@ Metadata/Monsters/LeagueHellscape/DemonFaction/HellscapeDemonBoss_Beast         
 Metadata/Monsters/SpectacularDemonBeast                                                   		----		Aperture of Nightmare
 Metadata/Monsters/CreepingMouth                                                           		----		Tumourous Lasher
 Metadata/Monsters/LeagueAbyss/Soulwrest/PhantasmalEyeBeast                                		----		Fleshling Gazer
-Metadata/Monsters/EtchedBeetles/MediumEtchedBeetleBeast                                   		----		Beastskin Crawler
-Metadata/Monsters/EtchedBeetles/SmallEtchedBeetleBeast                                    		----		Beastskin Skitterer
 Metadata/Monsters/FleshEater                                                              		----		Gluttonous Worm
 Metadata/Monsters/ParasiteHostMiniBoss/ParasiteHostBeast                                  		----		Sentient Carapace
 Metadata/Monsters/BeastFlowerSpawner                                                      		----		Birthing Growth
@@ -1201,10 +1166,6 @@ Metadata/Monsters/LargeScorpionDemon/ScorpionDemon                              
 Metadata/Monsters/CockroachMan/CockroachManRare                                           		----		Ravenous Mimic
 Metadata/Monsters/BlackGuardCleric/SinWorshipper                                          		----		Severian, Cleric of Sin
 Metadata/Monsters/StatueSculptor/StatueSculptor                                           		----		Gnaeus, the Fell Sculptor
-Metadata/Monsters/BrinerotShifters/Oriath/OriathPirateGhoulSword_                         		----		Decrepit Corsair
-Metadata/Monsters/BrinerotShifters/Oriath/OriathPirateGhoulSpear_                         		----		Decrepit Corsair
-Metadata/Monsters/RamGiant/Oriath/OriathPirateBehemoth_                                   		----		Decrepit Roustabout
-Metadata/Monsters/BrinerotHumanCrossbow/Oriath/OriathPirateGhoulCrossbow                  		----		Decrepit Harpooner
 Metadata/Monsters/Conquerors/Vampire/CourtesanConquerorsNonTroopBeyond                    		----		Courtesan
 Metadata/Monsters/Conquerors/Vampire/WingedCreatureConquerorsNonTroopBeyond               		----		Winged Horror
 Metadata/Monsters/Conquerors/Vampire/ChimeraEliteConquerorsNonTroopBeyond                 		----		Sanguar Chimera
