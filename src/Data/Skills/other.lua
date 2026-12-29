@@ -17867,6 +17867,9 @@ skills["SpiritVesselPlayer"] = {
 	baseTypeName = "Spirit Vessel",
 	icon = "Art/2DArt/SkillIcons/TheAncientOrder.dds",
 	fromItem = true,
+	minionList = {
+		"SpiritVessel",
+	},
 	color = 4,
 	description = "Summons a Shapeshifting Spirit Vessel Companion that uses copies of socketed Bear, Werewolf, and Wyvern Skills.",
 	skillTypes = { [SkillType.Companion] = true, [SkillType.Minion] = true, [SkillType.CreatesMinion] = true, [SkillType.HasReservation] = true, [SkillType.Persistent] = true, [SkillType.CreatesCompanion] = true, [SkillType.AttackInPlace] = true, [SkillType.Meta] = true, [SkillType.Persistent] = true, },
@@ -17919,13 +17922,14 @@ skills["SpiritVesselPlayer"] = {
 		[39] = { levelRequirement = 90, },
 		[40] = { levelRequirement = 90, },
 	},
+	minionSkillSupport = "SpiritVesselSupport",
 	statSets = {
 		[1] = {
 			label = "Spirit Vessel",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
 			baseFlags = {
-				minion = true, -- Minion + CreatesMinion types without hit or offering
+				minion = true, -- has a #minionList, Minion + CreatesMinion types without hit or offering
 			},
 			constantStats = {
 				{ "damage_+%_final_per_skill_socketed_into_minion_gem", 20 },
@@ -29925,6 +29929,9 @@ skills["ChayulaClonePlayer"] = {
 	baseTypeName = "Keeper of the Flame",
 	icon = "Art/2DArt/SkillIcons/SummonKeeperoftheFlameMonk.dds",
 	fromTree = true, -- granted by AscendancyMonk3Notable1
+	minionList = {
+		"ChayulaClone",
+	},
 	color = 4,
 	description = "Summon a Reviving Companion to aid you in combat. The Keeper will use socketed Quarterstaff Skills.",
 	skillTypes = { [SkillType.Companion] = true, [SkillType.Minion] = true, [SkillType.CreatesMinion] = true, [SkillType.HasReservation] = true, [SkillType.Persistent] = true, [SkillType.CreatesCompanion] = true, [SkillType.AttackInPlace] = true, [SkillType.Meta] = true, },
@@ -29976,13 +29983,22 @@ skills["ChayulaClonePlayer"] = {
 		[39] = { levelRequirement = 90, },
 		[40] = { levelRequirement = 90, },
 	},
+	minionSkillSupport = "ChayulaCloneSupport",
+	minionUnarmedClass = "Warrior",
+	minionHollowPalm = true,
 	statSets = {
 		[1] = {
 			label = "Keeper of the Flame",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "skill_stat_descriptions",
+			statMap = {
+				["attacks_do_not_cost_mana"] = {
+					mod("MinionModifier", "LIST", { mod = mod("ManaCost", "MORE", nil, ModFlag.Attack) }),
+					value = -100,
+				},
+			},
 			baseFlags = {
-				minion = true, -- Minion + CreatesMinion types without hit or offering
+				minion = true, -- has a #minionList, Minion + CreatesMinion types without hit or offering
 			},
 			constantStats = {
 				{ "skill_desired_amount_override", 1 },
@@ -37131,6 +37147,9 @@ skills["DemonMagusPlayer"] = {
 	baseTypeName = "Summon Demon Magus",
 	icon = "Art/2DArt/SkillIcons/SpellcastingMinionSupport.dds",
 	fromTree = true, -- granted by AscendancyWitch1Notable7
+	minionList = {
+		"DemonMagus",
+	},
 	color = 4,
 	description = "Summon a Reviving Demon Magus which casts socketed Spells.",
 	skillTypes = { [SkillType.Minion] = true, [SkillType.CreatesMinion] = true, [SkillType.HasReservation] = true, [SkillType.Meta] = true, [SkillType.Persistent] = true, [SkillType.Singlular] = true, [SkillType.Companion] = true, [SkillType.CreatesCompanion] = true, [SkillType.CreatesDemonMinion] = true, [SkillType.AttackInPlace] = true, },
@@ -37183,13 +37202,22 @@ skills["DemonMagusPlayer"] = {
 		[39] = { levelRequirement = 90, },
 		[40] = { levelRequirement = 90, },
 	},
+	minionSkillSupport = "SupportDemonMagusPlayer",
 	statSets = {
 		[1] = {
 			label = "Summon Demon Magus",
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "summon_demon_magus",
+			statMap = {
+				["parent_pays_for_me"] = {
+					skill("playerPaysMinionCosts", true),
+				},
+				["active_skill_minion_mana_cost_+%_final"] = {
+					mod("MinionModifier", "LIST", { mod = mod("ManaCost", "MORE", nil) }),
+				},
+			},
 			baseFlags = {
-				minion = true, -- Minion + CreatesMinion types without hit or offering
+				minion = true, -- has a #minionList, Minion + CreatesMinion types without hit or offering
 			},
 			constantStats = {
 				{ "number_of_meta_demon_caster_allowed", 1 },
@@ -37486,6 +37514,9 @@ skills["SquireCompanionPlayer"] = {
 	baseTypeName = "Summon Squire",
 	icon = "Art/2DArt/SkillIcons/KnightSummonSquireSkill.dds",
 	fromTree = true, -- granted by AscendancyDuelist2Notable1
+	minionList = {
+		"Squire",
+	},
 	color = 4,
 	description = "Summon a Reviving Companion to aid you in combat. Your Squire can be given equipment in the Skills Panel and will use socketed Skills.",
 	skillTypes = { [SkillType.Companion] = true, [SkillType.Minion] = true, [SkillType.CreatesMinion] = true, [SkillType.HasReservation] = true, [SkillType.Persistent] = true, [SkillType.CreatesCompanion] = true, [SkillType.AttackInPlace] = true, [SkillType.Meta] = true, },
@@ -37537,13 +37568,47 @@ skills["SquireCompanionPlayer"] = {
 		[39] = { levelRequirement = 90, },
 		[40] = { levelRequirement = 90, },
 	},
+	minionSkillSupport = "SquireCompanionSupport",
+	minionUnarmedClass = "Duelist",
+	minionChecksWeapons = true,
+	minionHasItemSet = true,
+	minionUses = {
+		["Weapon 1"] = true,
+		["Weapon 2"] = true,
+		["Helmet"] = true,
+		["Body Armour"] = true,
+		["Gloves"] = true,
+		["Boots"] = true,
+	},
 	statSets = {
 		[1] = {
 			label = "Summon Squire",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "squire_companion",
+			statMap = {
+				["mercenary_companion_level_equals_player_level_minus_1"] = {
+					skill("minionPlayerLevelOffset", nil),
+					value = -1,
+				},
+				["additional_all_attributes"] = {
+					skill("squireAttributes", nil),
+				},
+				["mercenary_companion_attributes_per_socketed_gem_of_attribute"] = {
+					skill("squireAttributesPerGem", nil),
+				},
+				["dynamic_minion_skills_used_in_8_seconds_damage_+%_final"] = {
+					mod("MinionModifier", "LIST", { mod = mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "SquireSkillsUsed", actor = "parent" }) }),
+				},
+				["active_skill_minion_damage_taken_+%_final"] = {
+					mod("MinionModifier", "LIST", { mod = mod("DamageTaken", "MORE", nil) }),
+				},
+				["minion_elemental_resistance_30%"] = {
+					mod("MinionModifier", "LIST", { mod = mod("ElementalResist", "BASE", nil) }),
+					value = 30,
+				},
+			},
 			baseFlags = {
-				minion = true, -- Minion + CreatesMinion types without hit or offering
+				minion = true, -- has a #minionList, Minion + CreatesMinion types without hit or offering
 			},
 			constantStats = {
 				{ "skill_desired_amount_override", 1 },
@@ -42570,6 +42635,24 @@ skills["HolyflameLinkPlayer"] = {
 			label = "Holyflame Link",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "holyflame_link",
+			statMap = {
+				["link_skills_can_target_minions"] = {
+					flag("Condition:CanLinkToMinions"),
+				},
+				["flame_link_minimum_fire_attack_damage"] = {
+					mod("FireMin", "BASE", nil, ModFlag.Attack, 0, { type = "GlobalEffect", effectType = "Link" }),
+				},
+				["flame_link_maximum_fire_attack_damage"] = {
+					mod("FireMax", "BASE", nil, ModFlag.Attack, 0, { type = "GlobalEffect", effectType = "Link" }),
+				},
+				["flame_link_added_fire_attack_damage_from_life_%"] = {
+					mod("FireMin", "BASE", nil, ModFlag.Attack, 0, { type = "GlobalEffect", effectType = "Link" }, { type = "PercentStat", stat = "Life", percent = 1, actor = "parent" }),
+					mod("FireMax", "BASE", nil, ModFlag.Attack, 0, { type = "GlobalEffect", effectType = "Link" }, { type = "PercentStat", stat = "Life", percent = 1, actor = "parent" }),
+				},
+				["flame_link_minions_take_damage_+%_final"] = {
+					mod("DamageTaken", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Link" }, { type = "Condition", var = "LinkedMinion" }),
+				},
+			},
 			baseFlags = {
 				spell = true, -- Spell type
 			},

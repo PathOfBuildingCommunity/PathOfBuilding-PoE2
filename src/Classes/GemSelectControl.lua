@@ -277,9 +277,20 @@ function GemSelectClass:UpdateSortCache()
 
 	-- Determine supports that affect the active skill
 	if self.skillsTab.displayGroup.displaySkillList and self.skillsTab.displayGroup.displaySkillList[1] then
+		local skills = self.skillsTab.displayGroup.displaySkillList
+		local summon = skills[1]
+		-- Also add supports that are owned by a meta gem minion (e.g. Squire)
+		if summon.minionSkillGroup and summon.minion then
+			skills = copyTable(skills, true)
+			for _, skill in ipairs(summon.minion.activeSkillList) do
+				if skill.socketGroup then
+					t_insert(skills, skill)
+				end
+			end
+		end
 		for gemId, gemData in pairs(self.gems) do
 			if gemData.grantedEffect.support then
-				for _, activeSkill in ipairs(self.skillsTab.displayGroup.displaySkillList) do
+				for _, activeSkill in ipairs(skills) do
 					if calcLib.canGrantedEffectSupportActiveSkill(gemData.grantedEffect, activeSkill) then
 						sortCache.canSupport[gemId] = true
 						break

@@ -90,6 +90,11 @@ function calcs.doActorLifeManaSpirit(actor, skipBreakdown)
 		local total = modDB:Sum("BASE", nil, res .. "Total")
 		local inc = modDB:Sum("INC", nil, res)
 		local more = modDB:More(nil, res)
+		local toughnessPercent = res == "Life" and modDB:Sum("BASE", nil, "LifeIncAppliesToToughness") or 0
+		if toughnessPercent > 0 then
+			output.Toughness = inc * toughnessPercent / 100
+			inc = 0
+		end
 		local conv = m_min(modDB:Sum("BASE", nil, res .. "ConvertToEnergyShield", res .. "ConvertToArmour", res .. "ConvertToEvasion"), 100)
 		local override = modDB:Override(nil, res)
 		output[res.."HasOverride"] = override ~= nil
@@ -2513,9 +2518,21 @@ function calcs.buildDefenceEstimations(env, actor)
 
 	-- Damage taken multipliers/Degen calculations
 	output.AnyTakenReflect = false
+	-- Positive Toughness divides damage taken, while negative Toughness multiplies it
+	local toughness = output.Toughness or 0
+	local toughnessTakenMult = 1 - toughness / 100
+	if toughness > 0 then
+		toughnessTakenMult = 1 / (1 + toughness / 100)
+	end
+	if breakdown and toughness ~= 0 then
+		breakdown.Toughness = {
+			s_format("%d%% ^8(from increased/reduced maximum Life)", toughness),
+			s_format("= %.3f ^8(damage taken)", toughnessTakenMult),
+		}
+	end
 	for _, damageType in ipairs(dmgTypeList) do
 		local baseTakenInc = modDB:Sum("INC", nil, "DamageTaken", damageType.."DamageTaken")
-		local baseTakenMore = modDB:More(nil, "DamageTaken", damageType.."DamageTaken")
+		local baseTakenMore = modDB:More(nil, "DamageTaken", damageType.."DamageTaken") * toughnessTakenMult
 		if isElemental[damageType] then
 			baseTakenInc = baseTakenInc + modDB:Sum("INC", nil, "ElementalDamageTaken")
 			baseTakenMore = baseTakenMore * modDB:More(nil, "ElementalDamageTaken")

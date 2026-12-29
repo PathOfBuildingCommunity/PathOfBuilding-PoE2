@@ -4511,8 +4511,8 @@ function CompareTabClass:DrawCalcsSkillHeader(vp, compareEntry, headerHeight, pr
 	if drawLabel("Show Minion Stats", rightX, rightY, self.controls.cmpCalcsShowMinion) then rightY = rightY + rowH end
 
 	-- Minion
-	if drawLabel("Minion", leftX, leftY, self.controls.primCalcsMinion) then leftY = leftY + rowH end
-	if drawLabel("Minion", rightX, rightY, self.controls.cmpCalcsMinion) then rightY = rightY + rowH end
+	if drawLabel("Minion Set", leftX, leftY, self.controls.primCalcsMinion) then leftY = leftY + rowH end
+	if drawLabel("Minion Set", rightX, rightY, self.controls.cmpCalcsMinion) then rightY = rightY + rowH end
 
 	-- Minion Skill
 	if drawLabel("Minion Skill", leftX, leftY, self.controls.primCalcsMinionSkill) then leftY = leftY + rowH end

@@ -2769,6 +2769,9 @@ return function(mod, flag, skill)
 ["minion_maximum_life_+%"] = {
 	mod("MinionModifier", "LIST", { mod = mod("Life", "INC", nil) }),
 },
+["combined_life_+%_instead_applies_%_to_monster_difficulty_tankiness_+%"] = {
+	mod("MinionModifier", "LIST", { mod = mod("LifeIncAppliesToToughness", "BASE", nil) }),
+},
 ["minion_movement_speed_+%"] = {
 	mod("MinionModifier", "LIST", { mod = mod("MovementSpeed", "INC", nil) }),
 },
@@ -2899,6 +2902,9 @@ return function(mod, flag, skill)
 },
 ["active_skill_minion_physical_damage_+%_final"] = {
 	mod("MinionModifier", "LIST", { mod = mod("PhysicalDamage", "MORE", nil) }),
+},
+["damage_+%_final_per_skill_socketed_into_minion_gem"] = {
+	mod("MinionModifier", "LIST", { mod = mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "SocketedMinionSkills" }) }),
 },
 ["active_skill_minion_life_+%_final"] = {
 	mod("MinionModifier", "LIST", { mod = mod("Life", "MORE", nil) }),

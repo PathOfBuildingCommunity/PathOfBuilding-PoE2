@@ -11,6 +11,15 @@ local m_floor = math.floor
 
 itemLib = { }
 
+-- Squires can only equip shields and non-talisman melee weapons
+function itemLib.canEquipMinionWeapon(minionType, item)
+	if minionType ~= "Squire" or item.base.tags.shield then
+		return true
+	end
+	local info = data.weaponTypeInfo[item.type]
+	return item.base.weapon and info and info.melee and item.type ~= "Talisman"
+end
+
 local function getCharacterMeleeSkillClass(item)
 	local base = item and item.base
 	if base and base.type == "Buckler" then
