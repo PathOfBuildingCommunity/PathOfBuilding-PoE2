@@ -800,19 +800,78 @@ local function incomingDamageBreakdown(breakdownTable, poolsRemaining, output)
 	return breakdownTable
 end
 
-local function calcRecoup(output, breakdown, modDB, recoup, recoupType, damageType)
-	output[damageType .. recoupType .. "Recoup"] = recoup * output[recoupType .. "RecoveryRateMod"]
-	output["anyRecoup"] = output["anyRecoup"] + output[damageType .. recoupType .. "Recoup"]
+local function recoupBreakdown(output, resource, base, extra)
+	local duration = output[resource .. "RecoupTime"]
+	local recovery = output[resource .. "RecoveryRateMod"]
+	local speed = output.RecoupSpeedMod
+	local lines = { s_format("%g%% ^8(%s)", base, extra and "all damage" or "base") }
+	if extra and extra ~= 0 then
+		t_insert(lines, s_format("+ %g%% ^8(matching damage type)", extra))
+	end
+	if recovery ~= 1 then
+		t_insert(lines, s_format("x %g ^8(recovery rate modifier)", recovery))
+	end
+	if speed > 0 and speed ~= 1 then
+		t_insert(lines, s_format("%gs / %g = %.2fs ^8(recoup duration)", duration * speed, speed, duration))
+	end
+	local total = (base + (extra or 0)) * recovery
+	t_insert(lines, s_format("= %g%% over %.2fs", total, duration))
+	t_insert(lines, s_format("= %.2f%%/s ^8(of one hit)", round(total / duration, 2)))
+	return lines
+end
+
+local function calcRecoup(output, breakdown, recoup, resource, damageType)
+	local general = resource .. "Recoup"
+	local stat = damageType .. general
+	local recovery = output[resource .. "RecoveryRateMod"]
+	output[stat] = recoup * recovery
+	output.anyRecoup = output.anyRecoup + output[stat]
+	if breakdown and recoup ~= 0 then
+		breakdown[stat] = recoupBreakdown(output, resource, recoup)
+	end
+
+	-- Calcs keeps general and type-specific bonuses separate. For a single
+	-- hit of a given type, both apply once, over the same recoup duration.
+	if damageType == "" then return end
+	local total = output[general] + output[stat]
+	if total <= 0 then return end
+	local key = stat .. "PerSecond"
+	output[key] = total / output[resource .. "RecoupTime"]
 	if breakdown then
-		if output[recoupType .. "RecoveryRateMod"] ~= 1 then
-			breakdown[damageType .. recoupType .. "Recoup"] = {
-				s_format("%d%% ^8(base)", recoup),
-				s_format("* %.2f ^8(recovery rate modifier)", output[recoupType .. "RecoveryRateMod"]),
-				s_format("= %.1f%% over %d seconds", output[damageType .. recoupType .. "Recoup"], (modDB:Flag(nil, "4Second" .. recoupType .. "Recoup") or modDB:Flag(nil, "4SecondRecoup")) and 4 or 8)
-			}
-		else
-			breakdown[damageType .. recoupType .. "Recoup"] = { s_format("%d%% over %d seconds", output[damageType .. recoupType .. "Recoup"], (modDB:Flag(nil, "4Second" .. recoupType .. "Recoup") or modDB:Flag(nil, "4SecondRecoup")) and 4 or 8) }
+		local lines = recoupBreakdown(output, resource, output[general] / recovery, recoup)
+		lines.breakdownSource = general
+		lines.extraSources = recoup ~= 0 and stat or nil
+		breakdown[key] = lines
+	end
+end
+
+-- A single elemental modifier applies to each element, never three times
+-- to the same hit. Preserve the individual rates for single-element mods.
+local function groupElementalRecoup(output, breakdown, resource)
+	local suffix = resource .. "RecoupPerSecond"
+	local fire, cold, lightning = output["Fire"..suffix] or 0, output["Cold"..suffix] or 0, output["Lightning"..suffix] or 0
+	local low, high = m_min(fire, cold, lightning), m_max(fire, cold, lightning)
+	if high == 0 then return end
+	local key = "Elemental" .. suffix
+	if low == high then
+		output[key] = high
+		if breakdown then breakdown[key] = breakdown["Lightning"..suffix] end
+		return
+	end
+	output[key] = (fire + cold + lightning) / 3
+	output[key.."Min"], output[key.."Max"] = low, high
+	if breakdown then
+		local general = resource .. "Recoup"
+		local lines = {
+			breakdownSource = general,
+			extraSources = { "Fire"..general, "Cold"..general, "Lightning"..general },
+			s_format("%g%% ^8(all damage, after recovery modifiers)", output[general]),
+			s_format("%.2fs ^8(recoup duration, including speed)", output[general.."Time"]),
+		}
+		for _, element in ipairs({ "Fire", "Cold", "Lightning" }) do
+			t_insert(lines, s_format("%s: %g%% = %.2f%%/s", element, output[general] + output[element..general], round(output[element..suffix] or 0, 2)))
 		end
+		breakdown[key] = lines
 	end
 end
 -- Performs all ingame and related defensive calculations
@@ -1875,10 +1934,13 @@ function calcs.defence(env, actor)
 	do
 		-- base Life/Mana/Energy Shield Recoup calcs
 		output["anyRecoup"] = 0
+		output.RecoupSpeedMod = calcLib.mod(modDB, nil, "RecoupSpeed")
 		local recoupTypeList = {"Life", "Mana", "EnergyShield"}
 		for _, recoupType in ipairs(recoupTypeList) do
+			local baseTime = (modDB:Flag(nil, "4Second"..recoupType.."Recoup") or modDB:Flag(nil, "4SecondRecoup")) and 4 or 8
+			output[recoupType.."RecoupTime"] = output.RecoupSpeedMod > 0 and baseTime / output.RecoupSpeedMod or m_huge
 			local recoup = modDB:Sum("BASE", nil, recoupType.."Recoup")
-			calcRecoup(output, breakdown, modDB, recoup, recoupType, "")
+			calcRecoup(output, breakdown, recoup, recoupType, "")
 
 			if modDB:Flag(nil, "Add"..recoupType.."RecoupToEnergyShieldRecoup") then -- Sacrosanctum
 				local mod = modDB:Tabulate("FLAG", nil, "Add"..recoupType.."RecoupToEnergyShieldRecoup")[1].mod
@@ -1889,11 +1951,32 @@ function calcs.defence(env, actor)
 		for _, recoupType in ipairs(recoupTypeList) do
 			for _, damageType in ipairs(dmgTypeList) do
 				local recoup = modDB:Sum("BASE", nil, damageType..recoupType.."Recoup")
-				calcRecoup(output, breakdown, modDB, recoup, recoupType, damageType)
+				calcRecoup(output, breakdown, recoup, recoupType, damageType)
 
 				if modDB:Flag(nil, "Add"..recoupType.."RecoupToEnergyShieldRecoup") then -- Sacrosanctum
 					local mod = modDB:Tabulate("FLAG", nil, "Add"..recoupType.."RecoupToEnergyShieldRecoup")[1].mod
 					modDB:ReplaceMod(damageType.."EnergyShieldRecoup", "BASE", recoup, mod.source)
+				end
+			end
+			groupElementalRecoup(output, breakdown, recoupType)
+			-- Score a 40% physical, 40% elemental, 20% chaos hit for node power.
+			-- The elemental portion is split evenly between the three elements.
+			local stat = recoupType .. "RecoupPerSecond"
+			output[stat] = 0.4 * (output["Physical"..stat] or 0) + 0.4 * (output["Elemental"..stat] or 0) + 0.2 * (output["Chaos"..stat] or 0)
+			if output[stat] > 0 then
+				output["CannotGain"..recoupType] = modDB:Flag(nil, "CannotGain"..recoupType)
+			end
+		end
+		-- Node power skips EHP, where PoB normally calculates damage taken
+		-- from mana. Only credit mana recoup against hits it can help absorb.
+		if output.ManaRecoupPerSecond > 0 and not output.CannotGainMana then
+			local shared = modDB:Sum("BASE", nil, "DamageTakenFromManaBeforeLife")
+			output.DefensiveManaRecoup = 0
+			for _, damageType in ipairs(dmgTypeList) do
+				local portion = shared + modDB:Sum("BASE", nil, damageType.."DamageTakenFromManaBeforeLife")
+				if portion > 0 then
+					local weight = damageType == "Physical" and 0.4 or damageType == "Chaos" and 0.2 or 0.4 / 3
+					output.DefensiveManaRecoup = output.DefensiveManaRecoup + weight * (output[damageType.."ManaRecoupPerSecond"] or 0)
 				end
 			end
 		end
@@ -3535,7 +3618,7 @@ function calcs.buildDefenceEstimations(env, actor)
 		end
 		local recoupTypeList = {"Life", "Mana", "EnergyShield"}
 		for i, recoupType in ipairs(recoupTypeList) do
-			local recoupTime = (modDB:Flag(nil, "4Second"..recoupType.."Recoup") or modDB:Flag(nil, "4SecondRecoup")) and 4 or 8
+			local recoupTime = output[recoupType.."RecoupTime"]
 			output["Total"..recoupType.."RecoupRecovery"] = (output[recoupType.."Recoup"] or 0) / 100 * totalDamage
 			if (output["Elemental"..recoupType.."Recoup"] or 0) > 0 and totalElementalDamage > 0 then
 				output["Total"..recoupType.."RecoupRecovery"] = output["Total"..recoupType.."RecoupRecovery"] + output["Elemental"..recoupType.."Recoup"] / 100 * totalElementalDamage
@@ -3586,7 +3669,7 @@ function calcs.buildDefenceEstimations(env, actor)
 				end
 				t_insert(breakdown[recoupType.."RecoupRecoveryMax"], s_format("= %d ^8(total damage recoup amount)", output["Total"..recoupType.."RecoupRecovery"]))
 				breakdown[recoupType.."RecoupRecoveryAvg"] = copyTable(breakdown[recoupType.."RecoupRecoveryMax"])
-				t_insert(breakdown[recoupType.."RecoupRecoveryMax"], s_format("/ %.2f ^8(over %d seconds)", recoupTime, recoupTime))
+				t_insert(breakdown[recoupType.."RecoupRecoveryMax"], s_format("/ %.3f ^8(recoup duration in seconds)", recoupTime))
 				if output["Total"..recoupType.."PseudoRecoup"] > 0 then
 					t_insert(breakdown[recoupType.."RecoupRecoveryMax"], s_format("+ %.2f ^8(total damage mitigated pseudo recoup amount)", output["Total"..recoupType.."PseudoRecoup"]))
 					t_insert(breakdown[recoupType.."RecoupRecoveryMax"], s_format("/ %.2f ^8(over %d seconds)", PseudoRecoupDuration, PseudoRecoupDuration))
@@ -3596,7 +3679,7 @@ function calcs.buildDefenceEstimations(env, actor)
 					t_insert(breakdown[recoupType.."RecoupRecoveryMax"], s_format("/ %.2f ^8(over %d seconds)", extraPseudoRecoup[recoupType][2], extraPseudoRecoup[recoupType][2]))
 				end
 				t_insert(breakdown[recoupType.."RecoupRecoveryMax"], s_format("= %.2f per second ^8", output[recoupType.."RecoupRecoveryMax"]))
-				t_insert(breakdown[recoupType.."RecoupRecoveryAvg"], s_format("/ %.2f ^8(total time of the recoup (survival time + %d seconds))", (output["EHPSurvivalTime"] + recoupTime), recoupTime))
+				t_insert(breakdown[recoupType.."RecoupRecoveryAvg"], s_format("/ %.3f ^8(survival time + %.3fs recoup duration)", output["EHPSurvivalTime"] + recoupTime, recoupTime))
 				if output["Total"..recoupType.."PseudoRecoup"] > 0 then
 					t_insert(breakdown[recoupType.."RecoupRecoveryAvg"], s_format("+ %.2f ^8(total damage mitigated pseudo recoup amount)", output["Total"..recoupType.."PseudoRecoup"]))
 					t_insert(breakdown[recoupType.."RecoupRecoveryAvg"], s_format("/ %.2f ^8(total time of the recoup (survival time + %d seconds)", (output["EHPSurvivalTime"] + PseudoRecoupDuration), PseudoRecoupDuration))

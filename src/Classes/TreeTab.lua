@@ -20,6 +20,7 @@ local s_gsub = string.gsub
 local s_byte = string.byte
 local tradeHelpers = require("Classes.TradeHelpers")
 local dkjson = require "dkjson"
+local optimizeTree = LoadModule("Modules/OptimizeTree")
 
 -- Helper function to find toast index by content pattern
 -- TODO: remove this when when we can control toast notifications better
@@ -123,11 +124,6 @@ function TreeTabClass:TreeTab(build)
 		self.isComparing = state
 		self:SetCompareSpec(self.activeCompareSpec)
 		self.controls.compareSelect.shown = state
-		if state then
-			self.controls.reset:SetAnchor("LEFT", self.controls.compareSelect, "RIGHT", nil, nil, nil)
-		else
-			self.controls.reset:SetAnchor("LEFT", self.controls.compareCheck, "RIGHT", nil, nil, nil)
-		end
 	end)
 
 	-- Compare tree dropdown
@@ -169,7 +165,7 @@ function TreeTabClass:TreeTab(build)
 		}
 		t_insert(self.treeVersions, value)
 	end
-	self.controls.versionText = new("LabelControl"):LabelControl({ "LEFT", self.controls.reset, "RIGHT" }, { 8, 0, 0, 16 }, "Version:")
+	self.controls.versionText = new("LabelControl"):LabelControl({ "LEFT", self.controls.reset, "RIGHT" }, { 8, 0, 0, 16 }, "^7Version:")
 	self.controls.versionSelect = new("DropDownControl"):DropDownControl({ "LEFT", self.controls.versionText, "RIGHT" }, { 8, 0, 60, 20 }, self.treeVersions, function(index, selected)
 		if selected.value ~= self.build.spec.treeVersion then
 			self:OpenVersionConvertPopup(selected.value, true)
@@ -187,6 +183,57 @@ function TreeTabClass:TreeTab(build)
 	end, nil, nil, true)
 	self.controls.treeSearch.tooltipText = "Uses Lua pattern matching for complex searches.\nPrefix your search with \"oil:\" to search by anoint recipe.\nTo search for multiple terms: (increased.fire.damage|increased.area.of.effect|etc)"
 
+	local optimizerWidth = m_max(76, DrawStringWidth(16, "VAR", "Cancel 88%") + 12)
+	local searchTip = "Left-click to add a required node. Right-click to exclude an unallocated node.\nClick again to remove the mark. Required nodes take priority over stat gains."
+	local noGainTip = "No change found. Adjust required or excluded nodes, or click to close."
+	self.controls.optimizeLabel = new("LabelControl"):LabelControl({ "LEFT", self.controls.treeSearch, "RIGHT" }, { 8, 0, 0, 16 }, "^7Optimize:")
+	self.controls.optimizeTree = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.optimizeLabel, "RIGHT" }, { 6, 0, optimizerWidth, 20 }, function()
+		if not self.travel or self.travel.mode then return "Pathing" end
+		return self.travel.plan and "Apply" or self.travel.thread and "Cancel" or "No Gain"
+	end, function() self:OptimizeTree() end)
+	self.controls.optimizeTree.tooltipText = function()
+		if not self.travel or self.travel.mode then
+			return "Preview a shorter route between your allocated passives.\nSmall passives can move only to identical bonuses.\nRefunding travel nodes can cost attributes needed for items or gems.\n" .. searchTip
+		elseif not self.travel.plan then
+			return self.travel.thread and "Looking for shorter routes. Click to cancel." or noGainTip
+		end
+		local saved = self.travel.plan.saved
+		return s_format("Save %d passive point%s. Green adds nodes, red refunds them.\nYou may lose attributes. Press Esc to discard or Ctrl+Z after applying to undo.", saved, saved == 1 and "" or "s")
+	end
+
+	local function optimizationButton(anchor, mode, objective)
+		local button = new("ButtonControl"):ButtonControl({ "LEFT", anchor, "RIGHT" }, { 4, 0, optimizerWidth, 20 }, function()
+			if not self.travel or self.travel.mode ~= mode then return mode end
+			return self.travel.plan and "Apply" or self.travel.thread and s_format("Cancel %d%%", self.travel.progress) or "No Gain"
+		end, function() self:OptimizeTree(mode) end)
+		button.tooltipFunc = function(tooltip)
+			local search = self.travel
+			local active = search and search.mode == mode
+			local plan = active and search.plan
+			local running = active and search.thread ~= nil
+			if not tooltip:CheckForUpdate(mode, active, plan, running, self.build.outputRevision) then return end
+			if not active then
+				tooltip:AddLine(14, "Reallocate " .. mode:lower() .. " points to improve " .. objective .. ".")
+				tooltip:AddLine(14, "^8Keeps the same point count and all attribute travel nodes.")
+				tooltip:AddLine(14, "^8Mixed passives follow nearby allocated small passives, defaulting to Offense.")
+				tooltip:AddLine(14, colorCodes.TIP .. searchTip)
+			elseif not plan then
+				tooltip:AddLine(14, running and "Comparing allocations. Click to cancel." or noGainTip)
+			else
+				local calc, base = self.build.calcsTab:GetMiscCalculator()
+				local after = calc({ addNodes = plan.add, removeNodes = plan.remove })
+				local focus = mode == "Offense" and { stat = "CombinedDPS", label = "Combined DPS" }
+				tooltip:AddLine(14, "^7" .. self:OptimizationSummary(plan))
+				self.build:AddStatComparesToTooltip(tooltip, base, after, nil, plan.count, focus)
+				tooltip:AddSeparator(10)
+				tooltip:AddLine(14, colorCodes.TIP.."Esc discards the preview. Ctrl+Z undoes the entire swap.")
+			end
+		end
+		return button
+	end
+	self.controls.optimizeOffense = optimizationButton(self.controls.optimizeTree, "Offense", "Combined DPS")
+	self.controls.optimizeDefense = optimizationButton(self.controls.optimizeOffense, "Defense", "the Offence/Defence defensive score")
+
 	self.tradeLeaguesList = { }
 	-- Find Timeless Jewel Button
 	-- Add button back if/when we figure out how to search for them again
@@ -194,59 +241,53 @@ function TreeTabClass:TreeTab(build)
 		--self:FindTimelessJewel()
 	--end)
 
+	local function setNodePowerMaxDepth(value)
+		local depth = value == "" and 0 or tonumber(value)
+		if self.build.calcsTab.nodePowerMaxDepth ~= depth then
+			self.build.calcsTab.nodePowerMaxDepth = depth
+			self.build.calcsTab.powerBuildFlag = true
+		end
+	end
+
 	-- Show Node Power Checkbox
-	self.controls.treeHeatMap = new("CheckBoxControl"):CheckBoxControl({ "LEFT", self.controls.treeSearch, "RIGHT" }, { 130, 0, 20 }, "Show Node Power:", function(state)
+	self.controls.treeHeatMap = new("CheckBoxControl"):CheckBoxControl({ "LEFT", self.controls.optimizeDefense, "RIGHT" }, { 130, 0, 20 }, "Show Node Power:", function(state)
 		self.viewer.showHeatMap = state
 		self.controls.treeHeatMapStatSelect.shown = state
 
 		if state == false then
-			self.controls.powerReportList.shown = false 
+			self.build.calcsTab.best = nil
+			self.controls.powerReportList.shown = false
 		end
 	end)
 
+	self.controls.nodePowerPerPoint = new("CheckBoxControl"):CheckBoxControl({ "LEFT", self.controls.treeHeatMap, "RIGHT" }, { 0, 0, 20 }, "Per Point:", function(state)
+		self.build.calcsTab.nodePowerPerPoint = state
+		self:SetPowerCalc(self.build.calcsTab.powerStat)
+	end, "Colour each passive by the average gain per point spent,\nincluding all passives on the path to it.")
+	self.controls.nodePowerPerPoint.x = self.controls.nodePowerPerPoint.labelWidth + 8
+	self.controls.nodePowerPerPoint.enabled = function() return self.viewer.showHeatMap end
+
 	-- Control for setting max node depth to limit calculation time of the heat map
-	self.controls.nodePowerMaxDepthSelect = new("DropDownControl"):DropDownControl({ "LEFT", self.controls.treeHeatMap, "RIGHT" }, { 8, 0, 55, 20 }, { "All", 5, 10, 15, "Custom" }, function(index, value)
+	self.controls.nodePowerMaxDepthSelect = new("DropDownControl"):DropDownControl({ "LEFT", self.controls.nodePowerPerPoint, "RIGHT" }, { 8, 0, 55, 20 }, { "All", 5, 10, 15, "Custom" }, function(index, value)
 		-- Show custom value control and resize/move elements
 		self.isCustomMaxDepth = value == "Custom"
 		if self.isCustomMaxDepth then
 			self.controls.nodePowerMaxDepthSelect.width = 70
 			self.controls.nodePowerMaxDepthCustom.shown = true
-			self.controls.treeHeatMapStatSelect:SetAnchor("LEFT", self.controls.nodePowerMaxDepthCustom, "RIGHT", nil, nil, nil)
+			setNodePowerMaxDepth(self.controls.nodePowerMaxDepthCustom.buf)
 			return
 		end
 
 		self.controls.nodePowerMaxDepthSelect.width = 55
 		self.controls.nodePowerMaxDepthCustom.shown = false
-		self.controls.treeHeatMapStatSelect:SetAnchor("LEFT", self.controls.nodePowerMaxDepthSelect, "RIGHT", nil, nil, nil)
 
-		local oldMax = self.build.calcsTab.nodePowerMaxDepth
-
-		if type(value) == "number" then
-			self.build.calcsTab.nodePowerMaxDepth = value
-		else
-			self.build.calcsTab.nodePowerMaxDepth = nil
-		end
-
-		-- If the heat map is shown, tell it to recalculate
-		-- if the new value is larger than the old
-		if oldMax ~= value and self.viewer.showHeatMap then
-			if oldMax ~= nil and (self.build.calcsTab.nodePowerMaxDepth == nil or self.build.calcsTab.nodePowerMaxDepth > oldMax) then
-				self:SetPowerCalc(self.build.calcsTab.powerStat)
-			end
-		end
+		setNodePowerMaxDepth(value)
 	end)
 	self.controls.nodePowerMaxDepthSelect:SelByValue(5)
 	self.controls.nodePowerMaxDepthSelect.tooltipText = "Limit of Node distance to search (lower = faster)"
 
 	-- Control for setting max node depth by custom value
-	self.controls.nodePowerMaxDepthCustom = new("EditControl"):EditControl({ "LEFT", self.controls.nodePowerMaxDepthSelect, "RIGHT" }, { 8, 0, 70, 20 }, "0", nil, "%D", nil, function(value)
-		self.build.calcsTab.nodePowerMaxDepth = tonumber(value)
-
-		-- If the heat map is shown, recalculate it with new value
-		if self.viewer.showHeatMap then
-			self:SetPowerCalc(self.build.calcsTab.powerStat)
-		end
-	end)
+	self.controls.nodePowerMaxDepthCustom = new("EditControl"):EditControl({ "LEFT", self.controls.nodePowerMaxDepthSelect, "RIGHT" }, { 8, 0, 70, 20 }, "0", nil, "%D", nil, setNodePowerMaxDepth)
 	self.controls.nodePowerMaxDepthCustom.shown = false
 
 	-- Control for selecting the power stat to sort by (Defense, DPS, etc)
@@ -271,6 +312,102 @@ function TreeTabClass:TreeTab(build)
 		self.controls.powerReportList.shown = not self.controls.powerReportList.shown
 	end)
 
+	self.controls.showBest = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.powerReport, "RIGHT" }, { 8, 0, 104, 20 }, function()
+		local best = self.build.calcsTab.best
+		if not best then
+			return "Show Best"
+		elseif not best.nodes then
+			return best.progress and s_format("Cancel %d%%", best.progress) or "Cancel"
+		end
+		return best.count > 0 and "Hide Best" or "No Gain"
+	end, function()
+		local calcs = self.build.calcsTab
+		local previous = self.travel
+		self.travel = nil
+		calcs.best = not calcs.best and { excluded = previous and previous.excluded, required = previous and previous.required } or nil
+	end)
+	self.controls.showBest.enabled = function()
+		return self.build.calcsTab.best ~= nil or self.build.calcsTab:GetBestPointBudget() > 0
+	end
+	self.controls.showBest.tooltipText = function()
+		local calcs = self.build.calcsTab
+		local budget = calcs:GetBestPointBudget()
+		local best = calcs.best
+		if budget == 0 then
+			return "No passive points available in this range."
+		elseif best and not best.nodes then
+			return "Click to cancel the search. You can keep using the tree."
+		end
+		local target = calcs.powerStat and calcs.powerStat.stat and "Optimise " .. calcs.powerStat.label .. "."
+			or "Prioritise Combined DPS. Defence breaks ties."
+		local detail = best and s_format("%d of %d points highlighted in green.", best.count, budget)
+			or s_format("Preview up to %d points in green, including travel nodes.", budget)
+		return detail .. "\n" .. target .. "\nCompares promising combinations without allocating any passives."
+			.. "\n" .. searchTip
+			.. "\nMarks carry over to Optimize and clear when you close or apply the preview."
+	end
+
+	local function canAllocateBest(mode)
+		local calcs = self.build.calcsTab
+		local best = calcs.best
+		return not self.build.buildFlag and not calcs.powerBuildFlag and best ~= nil and best.nodes ~= nil
+			and best.count > 0 and best.count <= calcs:GetBestPointBudget()
+			and (mode == 0 or self.build.spec:CanAllocateAsWeaponSet(best.nodes))
+	end
+
+	local function allocateBest(mode)
+		if not canAllocateBest(mode) then return end
+		local spec, calcs = self.build.spec, self.build.calcsTab
+		local nodes = { }
+		for node in pairs(calcs.best.nodes) do
+			if spec.nodes[node.id] ~= node or node.alloc or not node.path or (calcs.best.excluded and calcs.best.excluded[node.id]) then
+				return
+			end
+			t_insert(nodes, node)
+		end
+		if not spec.undo[1] then
+			spec:ResetUndo()
+		end
+		-- The preview can use shared routes that differ from each node's default path.
+		spec:AllocNodes(nodes, nil, nil, mode)
+		spec:AddUndoState()
+		calcs.best = nil
+		self.build.buildFlag = true
+	end
+
+	local function allocationButton(anchor, label, mode)
+		local button = new("ButtonControl"):ButtonControl({ "LEFT", anchor, "RIGHT" }, { 8, 0, mode == 0 and 108 or 72, 20 }, label, function()
+			allocateBest(mode)
+		end)
+		button.enabled = function() return canAllocateBest(mode) end
+		button.tooltipFunc = function(tooltip)
+			local calcs = self.build.calcsTab
+			local best = calcs.best
+			local ready = canAllocateBest(mode)
+			if not tooltip:CheckForUpdate(ready, best and best.nodes, self.build.outputRevision, self.build.spec.attributeIndex, calcs.powerStat) then
+				return
+			end
+			if mode ~= 0 and best and best.nodes and not self.build.spec:CanAllocateAsWeaponSet(best.nodes) then
+				tooltip:AddLine(14, "Keystones and jewel sockets require normal points.\nRight-click them to exclude them from Show Best.")
+				return
+			end
+			local kind = mode == 0 and "normal passive" or "Weapon Set " .. mode
+			if ready then
+				local header = s_format("^7Changes for %d %s point%s", best.count, kind, best.count == 1 and "" or "s")
+				self:AddBestAllocationPreview(tooltip, best, mode, header)
+				tooltip:AddSeparator(10)
+			else
+				tooltip:AddLine(14, "Allocate the green Show Best nodes with " .. kind .. " points.")
+			end
+			tooltip:AddLine(14, "^8Attribute nodes use your last choice, or Strength by default.")
+			tooltip:AddLine(14, colorCodes.TIP.."Press Ctrl+Z to undo the whole allocation.")
+		end
+		return button
+	end
+	self.controls.allocateBest = allocationButton(self.controls.showBest, "Allocate Best", 0)
+	self.controls.allocateBestSet1 = allocationButton(self.controls.allocateBest, "As Set 1", 1)
+	self.controls.allocateBestSet2 = allocationButton(self.controls.allocateBestSet1, "As Set 2", 2)
+
 	-- Power Report List
 	local yPos = self.controls.treeHeatMap.y == 0 and self.controls.specSelect.height + 4 or self.controls.specSelect.height * 2 + 8
 	self.controls.powerReportList = new("PowerReportListControl"):PowerReportListControl({ "TOPLEFT", self.controls.specSelect, "BOTTOMLEFT" }, { 0, yPos, 700, 170 }, function(selectedNode)
@@ -286,41 +423,36 @@ function TreeTabClass:TreeTab(build)
 	self.lastProgressToastUpdate = 0
 	self.build.powerBuilderProgressCallback = function(percent, pathPower)
 		local now = GetTime()
-		if now - self.lastProgressToastUpdate < 100 then
+		if self.powerBuilderProgressPhase == pathPower and now - self.lastProgressToastUpdate < 100 then
 			return
 		end
 
-		local message = pathPower and "Building Report Paths" or "Building Power Report"
-		message = percent and string.format("%s... (%d%%)", message, percent) or message .. "..."
+		local message = string.format("Scoring report %s... (%d%%)", pathPower and "paths" or "nodes", percent)
 
 		self.controls.powerReportList.label = message
 		self.lastProgressToastUpdate = now
-		local toastIndex = findToastIndex("^Building .*Report")
+		self.powerBuilderProgressPhase = pathPower
+		local toastIndex = findToastIndex("^Scoring report ")
 		if toastIndex then
+			if not self.powerBuilderToastActive and toastIndex == 1 and main.toastMode == "HIDING" then
+				main.toastMode = "SHOWN"
+			end
 			main.toastMessages[toastIndex] = message
-		else
+		elseif not self.powerBuilderToastActive then
 			t_insert(main.toastMessages, message)
-			self.powerBuilderToastActive = true
 		end
+		self.powerBuilderToastActive = true
 	end
 	-- Completion callback from the CalcsTab power builder coroutine
-	self.build.powerBuilderCallback = function()
+	self.build.powerBuilderCallback = function(pathsPending)
 		local powerStat = self.build.calcsTab.powerStat or data.powerStatList[1]
 		local report = self:BuildPowerReportList(powerStat)
 		self.controls.powerReportList:SetReport(powerStat, report)
-		local toastIndex = findToastIndex("^Building .*Report")
-		if self.powerBuilderToastActive and toastIndex then
-			-- Remove the toast from the queue instead of triggering hide animation
-			-- This prevents issues when the toast is not currently displayed (queued behind another toast)
-			-- TODO: look into allowing toast notifications to stack and have UUID's we can control them better
-			if toastIndex == 1 then
-				main.toastMode = "HIDING"
-				main.toastStart = GetTime()
-			else
-				t_remove(main.toastMessages, toastIndex)
-			end
+		if pathsPending then
+			self.build.powerBuilderProgressCallback(0, true)
+			return
 		end
-		self.powerBuilderToastActive = false
+		self:ClearPowerReportProgress()
 	end
 
 	self.controls.specConvertText = new("LabelControl"):LabelControl({ "BOTTOMLEFT", self.controls.specSelect, "TOPLEFT" }, { 0, -14, 0, 16 }, "^7This is an older tree version, which may not be fully compatible with the current game version.")
@@ -345,13 +477,214 @@ function TreeTabClass:TreeTab(build)
 	return self
 end
 
+local combinedDPS = { stat = "CombinedDPS", label = "Combined DPS" }
+
+-- Use the same display units as the sidebar and Power Report.
+local function powerDisplayStat(build, statId, reportFmt)
+	for _, stat in ipairs(build.displayStats) do
+		if stat.stat == statId then return stat end
+	end
+	return { fmt = reportFmt or ".1f" }
+end
+
+local function bestGain(build, power, base, after)
+	local stat = power and power.stat and power or combinedDPS
+	local before = data.powerStatList.GetFromOutput(base, stat, true)
+	local value = data.powerStatList.GetFromOutput(after, stat, true)
+	if stat == combinedDPS and value == before then
+		local _, defence = build.calcsTab:CalculateCombinedOffDefStat(after, base)
+		return s_format("Defense score %+.2f", defence * 100)
+	end
+	local label = (stat.shortLabel or stat.label):gsub(" %%.*$", "")
+	local statId = stat.stat:match("^Minion(.+)") or stat.stat
+	local display = powerDisplayStat(build, statId, stat.reportFmt)
+	if display.compPercent and before ~= 0 then
+		return s_format("%s %+.2f%%", label, (value / before - 1) * 100)
+	end
+	-- Flat changes (including a gain from zero) keep the stat's own units.
+	local diff = (value - before) * ((display.pc or display.mod) and 100 or 1)
+	local fmt = display.fmt
+	if statId == "SkillEffectDurationInc" or statId:match("Chance$") then fmt = ".2f%%" end
+	return label .. " " .. formatNumSep(s_format("%+" .. fmt, diff))
+end
+
+-- Share the normal allocation with the tooltip. Recalculate once per plan
+-- or attribute choice, never once per frame while the banner is visible.
+function TreeTabClass:BestAllocationPreview(best)
+	local build = self.build
+	local calcs = build.calcsTab
+	local calc, base = calcs:GetMiscCalculator()
+	local preview = best.preview
+	if not preview or preview.base ~= base or preview.attribute ~= build.spec.attributeIndex or preview.power ~= calcs.powerStat then
+		local after = calc({ addNodes = build.spec:PreviewAllocNodes(best.nodes, 0) })
+		local gain = bestGain(build, calcs.powerStat, base, after)
+		best.preview = {
+			base = base, after = after, attribute = build.spec.attributeIndex, power = calcs.powerStat,
+			summary = s_format("Add %d point%s     %s", best.count, best.count == 1 and "" or "s", gain),
+		}
+	end
+	return best.preview
+end
+
+function TreeTabClass:AddBestAllocationPreview(tooltip, best, mode, header)
+	local build = self.build
+	local calcs = build.calcsTab
+	local calc, base = calcs:GetMiscCalculator()
+	local override = { }
+	-- Compare both sides with the same equipment. Switching sets must not
+	-- count as a gain from allocating the green nodes.
+	if mode ~= 0 and mode ~= calcs.mainEnv.weaponSet then
+		local group = build.skillsTab.socketGroupList[calcs.mainEnv.mainSocketGroup]
+		if group and group["set"..mode] == false then
+			tooltip:AddLine(14, header)
+			tooltip:AddLine(14, "^8The selected skill is disabled for this weapon set.")
+			return
+		end
+		override.weaponSet = mode
+		base = calc({ weaponSet = mode })
+	end
+	local after
+	if mode == 0 then
+		after = self:BestAllocationPreview(best).after
+	else
+		override.addNodes = build.spec:PreviewAllocNodes(best.nodes, mode)
+		after = calc(override)
+	end
+	local power = calcs.powerStat
+	if not (power and power.stat) then power = combinedDPS end
+	if build:AddStatComparesToTooltip(tooltip, base, after, header, best.count, power) == 0 then
+		tooltip:AddLine(14, header)
+		tooltip:AddLine(14, "^8No changes to displayed stats.")
+	end
+end
+
+-- Refuse stale previews, including changes made while the search was yielding.
+local function currentTravelSearch(build, search)
+	return search.spec == build.spec and search.revision == build.outputRevision
+		and search.undo == build.spec.undo[1] and not build.buildFlag
+end
+
+function TreeTabClass:OptimizationSummary(plan)
+	if not plan.mode then
+		return s_format("Save %d point%s", plan.saved, plan.saved == 1 and "" or "s")
+	end
+	local gain
+	if plan.mode == "Offense" then
+		local _, base = self.build.calcsTab:GetMiscCalculator()
+		local dps = base.CombinedDPS + (base.Minion and base.Minion.CombinedDPS or 0)
+		gain = dps == 0 and s_format("Combined DPS %+.2f", plan.gain) or s_format("Combined DPS %+.2f%%", plan.gain * 100)
+	else
+		gain = s_format("Defense score %+.2f", plan.gain * 100)
+	end
+	return s_format("Swap %d point%s     %s", plan.count, plan.count == 1 and "" or "s", gain)
+end
+
+-- Only the active preview owns these IDs. Restart from the live tree on
+-- every change so Apply can never use a plan with outdated constraints.
+function TreeTabClass:StartOptimization(mode, excluded, required)
+	local spec = self.build.spec
+	self.build.calcsTab.best = nil
+	self.travel = {
+		spec = spec, revision = self.build.outputRevision, undo = spec.undo[1],
+		thread = coroutine.create(optimizeTree), mode = mode, progress = 0, excluded = excluded, required = required,
+	}
+end
+
+function TreeTabClass:ToggleSearchMark(id, mark)
+	local search = self.travel or self.build.calcsTab.best
+	if not search then return end
+	local other = mark == "required" and "excluded" or "required"
+	local ids = search[mark] or { }
+	ids[id] = not ids[id] or nil
+	search[mark] = next(ids) and ids or nil
+	if search[other] then
+		search[other][id] = nil
+		if not next(search[other]) then search[other] = nil end
+	end
+	if self.travel then
+		self:StartOptimization(search.mode, search.excluded, search.required)
+	else
+		self.build.calcsTab.best = { excluded = search.excluded, required = search.required }
+	end
+end
+
+function TreeTabClass:ToggleSearchExclusion(id)
+	self:ToggleSearchMark(id, "excluded")
+end
+
+function TreeTabClass:OptimizeTree(mode)
+	local spec, search = self.build.spec, self.travel
+	self.travel = nil
+	if not search or search.mode ~= mode then
+		local previous = search or self.build.calcsTab.best
+		self:StartOptimization(mode, previous and previous.excluded, previous and previous.required)
+	elseif search.plan and currentTravelSearch(self.build, search) then
+		if spec:ApplyTravelPlan(search.plan) then
+			self.build.buildFlag = true
+		else
+			t_insert(main.toastMessages, "The route is no longer valid. Your tree was kept.")
+		end
+	end
+end
+
+function TreeTabClass:UpdateTravelSearch()
+	local search = self.travel
+	if not search then return end
+	if not currentTravelSearch(self.build, search) then
+		self.travel = nil
+	elseif search.thread then
+		local start = GetTime()
+		local ok, plan = coroutine.resume(search.thread, search.spec, self.build.calcsTab.mainEnv, function(progress)
+			-- A calculator-only checkpoint just yields. Keep the last estimate
+			-- across frames and never go backwards when refinement restarts.
+			if progress then
+				search.progress = m_max(search.progress, m_min(99, m_floor(progress * 100)))
+			end
+			if GetTime() - start >= 8 then
+				coroutine.yield()
+				start = GetTime()
+			end
+		end, search.mode, search.excluded, search.required)
+		-- Show Best's planner dispatches independent jobs on the main stack.
+		while ok and type(plan) == "function" do
+			if not coroutine.running() then pcall(plan) end
+			ok, plan = coroutine.resume(search.thread)
+		end
+		if not ok then
+			self.travel = nil
+			if launch.devMode then error(plan) end
+			t_insert(main.toastMessages, "Could not optimise this tree.")
+		elseif coroutine.status(search.thread) == "dead" then
+			-- A search with no improvement must still accept the first mark.
+			search.thread, search.plan = nil, plan
+		end
+	end
+end
+
+function TreeTabClass:RequiredNodeWarning(search)
+	if not search.required then return "" end
+	local plan = search.plan
+	local added = plan and plan.add or search.nodes
+	local missing = 0
+	for id in pairs(search.required) do
+		local node = self.build.spec.nodes[id]
+		if not (node and node.alloc or added and added[node]) then missing = missing + 1 end
+	end
+	if missing == 0 then return "" end
+	return s_format("     ^1%d required node%s unreachable", missing, missing == 1 and "" or "s")
+end
+
 function TreeTabClass:Draw(viewPort, inputEvents)
 	self.anchorControls.x = viewPort.x + 4
 	self.anchorControls.y = viewPort.y + viewPort.height - 24
 
 	for id, event in ipairs(inputEvents) do
 		if event.type == "KeyDown" then
-			if event.key == "z" and IsKeyDown("CTRL") then
+			if event.key == "ESCAPE" and (self.travel or self.build.calcsTab.best) then
+				self.travel = nil
+				self.build.calcsTab.best = nil
+				inputEvents[id] = nil
+			elseif event.key == "z" and IsKeyDown("CTRL") then
 				self.build.spec:Undo()
 				self.build.buildFlag = true
 				inputEvents[id] = nil
@@ -379,44 +712,79 @@ function TreeTabClass:Draw(viewPort, inputEvents)
 		end
 	end
 	self:ProcessControlsInput(inputEvents, viewPort)
+	self:UpdateTravelSearch()
 
-	-- Determine positions if one line of controls doesn't fit in the screen width
-	local linesHeight = 24
-	local rightMargin = 10
-	local widthFirstLineControls = self.controls.specSelect.width + 8
-								+ self.controls.compareCheck.width + self.controls.compareCheck.x
-								+ self.controls.reset.width + self.controls.reset.x
-								+ self.controls.versionText.width() + self.controls.versionText.x
-								+ self.controls.versionSelect.width + self.controls.versionSelect.x
-								+ (self.isComparing and (self.controls.compareSelect.width + self.controls.compareSelect.x) or 0)
-	
-	local widthSecondLineControls = self.controls.treeSearch.width + 8
-									--+ self.controls.findTimelessJewel.width + self.controls.findTimelessJewel.x
-									+ self.controls.treeHeatMap.width + 130
-									+ self.controls.nodePowerMaxDepthSelect.width + self.controls.nodePowerMaxDepthSelect.x
-									+ (self.isCustomMaxDepth and (self.controls.nodePowerMaxDepthCustom.width + self.controls.nodePowerMaxDepthCustom.x) or 0)
-									+ (self.viewer.showHeatMap and (self.controls.treeHeatMapStatSelect.width + self.controls.treeHeatMapStatSelect.x 
-																	+ self.controls.powerReport.width + self.controls.powerReport.x) or 0)
-	
-	-- Check first line
-	if viewPort.width >= widthFirstLineControls + widthSecondLineControls + rightMargin then
-		linesHeight = 0
-		self.controls.treeSearch:SetAnchor("LEFT", self.controls.versionSelect, "RIGHT", 8, 0)
-		self.controls.powerReportList:SetAnchor("TOPLEFT", self.controls.specSelect, "BOTTOMLEFT", 0, self.controls.specSelect.height + 6)
-	else
-		self.controls.treeSearch:SetAnchor("TOPLEFT", self.controls.specSelect, "BOTTOMLEFT", 0, 4)
-		self.controls.powerReportList:SetAnchor("TOPLEFT", self.controls.treeSearch, "BOTTOMLEFT", 0, self.controls.treeSearch.height + 6)
+	-- Wrap whole groups so the version stays with Reset Tree and the three
+	-- optimisers stay together after Search. Keep the existing visibility
+	-- chain when a control starts a new row.
+	local controls = self.controls
+	local gap, available = 8, viewPort.width - 8
+	local linesHeight = 0
+	local used = controls.specSelect.width + controls.compareCheck.x + controls.compareCheck.width
+	local function place(first, previous, width, keepWith, inset)
+		inset = inset or 0
+		local needed = width
+		if keepWith and width + gap + keepWith <= available then
+			needed = width + gap + keepWith
+		end
+		if used + gap + needed <= available then
+			first:SetAnchor("LEFT", previous, "RIGHT", gap + inset, 0)
+			used = used + gap + width
+		else
+			first:SetAnchor("LEFT", previous, "RIGHT", inset - used, 24)
+			used = width
+			linesHeight = linesHeight + 24
+		end
 	end
 
-	-- Check second line
-	-- Revert comments if we add back find Timeless Jewel function
-	if viewPort.width >= widthSecondLineControls + rightMargin then
-		self.controls.treeHeatMap:SetAnchor("LEFT", self.controls.treeSearch, "RIGHT", 130, 0)
-	else
-		linesHeight = linesHeight * 2
-		self.controls.treeHeatMap:SetAnchor("TOPLEFT", self.controls.treeSearch, "BOTTOMLEFT", 124, 4)
-		self.controls.powerReportList:SetAnchor("TOPLEFT", self.controls.treeHeatMap, "BOTTOMLEFT", -124, self.controls.treeHeatMap.height + 6)
+	local compare = controls.compareCheck
+	if self.isComparing then
+		place(controls.compareSelect, compare, controls.compareSelect.width)
+		compare = controls.compareSelect
 	end
+	place(controls.reset, compare, controls.reset.width
+		+ controls.versionText.x + controls.versionText:GetSize()
+		+ controls.versionSelect.x + controls.versionSelect.width)
+
+	local optimizerWidth = controls.optimizeLabel:GetSize()
+		+ controls.optimizeTree.x + controls.optimizeTree.width
+		+ controls.optimizeOffense.x + controls.optimizeOffense.width
+		+ controls.optimizeDefense.x + controls.optimizeDefense.width
+	local depth = self.isCustomMaxDepth and controls.nodePowerMaxDepthCustom or controls.nodePowerMaxDepthSelect
+	local powerInset = controls.treeHeatMap.labelWidth
+	local powerWidth = powerInset + controls.treeHeatMap.width
+		+ controls.nodePowerPerPoint.x + controls.nodePowerPerPoint.width
+		+ controls.nodePowerMaxDepthSelect.x + controls.nodePowerMaxDepthSelect.width
+		+ (self.isCustomMaxDepth and (depth.x + depth.width) or 0)
+	local statWidth = gap + controls.treeHeatMapStatSelect.width
+	local reportWidth = controls.powerReport.width + controls.showBest.x + controls.showBest.width
+	local allocateWidth = controls.allocateBest.width
+		+ controls.allocateBestSet1.x + controls.allocateBestSet1.width
+		+ controls.allocateBestSet2.x + controls.allocateBestSet2.width
+
+	-- Shrink Search before wrapping, but keep at least 100 pixels for typing.
+	local searchWidth = main.portraitMode and 200 or 300
+	local remaining = available - used - gap * 2 - optimizerWidth
+	local powerGroup = powerWidth + (self.viewer.showHeatMap and (statWidth + gap + reportWidth + gap + allocateWidth) or 0)
+	if remaining >= 100 + gap + powerGroup then
+		searchWidth = m_min(searchWidth, remaining - gap - powerGroup)
+	elseif remaining >= 100 then
+		searchWidth = m_min(searchWidth, remaining)
+	else
+		searchWidth = m_max(100, m_min(searchWidth, available - gap - optimizerWidth))
+	end
+	controls.treeSearch.width = searchWidth
+	place(controls.treeSearch, controls.versionSelect, searchWidth, optimizerWidth)
+	place(controls.optimizeLabel, controls.treeSearch, optimizerWidth)
+
+	place(controls.treeHeatMap, controls.optimizeDefense, powerWidth,
+		self.viewer.showHeatMap and controls.treeHeatMapStatSelect.width, powerInset)
+	if self.viewer.showHeatMap then
+		place(controls.treeHeatMapStatSelect, depth, controls.treeHeatMapStatSelect.width)
+		place(controls.powerReport, controls.treeHeatMapStatSelect, reportWidth, allocateWidth)
+		place(controls.allocateBest, controls.showBest, allocateWidth)
+	end
+	controls.powerReportList:SetAnchor("TOPLEFT", controls.specSelect, "BOTTOMLEFT", 0, linesHeight + 26)
 
 	-- determine positions for convert line of controls
 	local convertTwoLineHeight = 24
@@ -441,6 +809,12 @@ function TreeTabClass:Draw(viewPort, inputEvents)
 	self.viewer.compareSpec = self.isComparing and self.specList[self.activeCompareSpec] or nil
 	self.build.calcsTab.pathPowerWanted = self.controls.powerReportList.shown
 	self.viewer:Draw(self.build, treeViewPort, inputEvents)
+	-- The checkbox and the viewer's P shortcut both change showHeatMap.
+	if not self.viewer.showHeatMap and (self.build.calcsTab.powerBuilder or self.powerBuilderToastActive or self.controls.powerReportList.shown) then
+		self.build.calcsTab:CancelPowerReportWorker()
+		self:ClearPowerReportProgress()
+		self.controls.powerReportList.shown = false
+	end
 
 	local newSpecList = self:GetSpecList()
 	self.controls.compareSelect.selIndex = self.activeCompareSpec
@@ -477,7 +851,67 @@ function TreeTabClass:Draw(viewPort, inputEvents)
 	SetDrawColor(0.85, 0.85, 0.85)
 	DrawImage(nil, viewPort.x, viewPort.y + viewPort.height - (32 + bottomDrawerHeight + linesHeight), viewPort.width, 4)
 
+	local search = self.travel or self.build.calcsTab.best
+	if search then self:DrawSearchBanner(treeViewPort, search) end
 	self:DrawControls(viewPort)
+end
+
+local searchHints = {
+	{ "Left-click to add a required node", "Right-click to exclude a node" },
+	{ "Required node (left-click)", "Excluded node (right-click)" },
+}
+
+function TreeTabClass:DrawSearchBanner(viewPort, search)
+	local summary, legend = nil, ""
+	if self.travel and search.plan then
+		summary = self:OptimizationSummary(search.plan)
+		legend = "     ^2Green adds     ^1Red refunds"
+	elseif self.controls.allocateBest:IsEnabled() then
+		summary = self:BestAllocationPreview(search).summary
+		legend = "     ^2Green adds"
+	elseif self.travel and not search.thread or search.nodes then
+		summary = "No change found"
+	end
+
+	local status = summary and "^7" .. summary .. self:RequiredNodeWarning(search) or "^7Calculating..."
+	local cancel = "^7Esc to cancel"
+	local cancelWidth = DrawStringWidth(16, "VAR", cancel) + 20
+	local statusWidth = DrawStringWidth(16, "VAR", status .. legend)
+	local width = statusWidth + cancelWidth + 24
+	if width > viewPort.width then
+		legend = ""
+		statusWidth = DrawStringWidth(16, "VAR", status)
+		width = statusWidth + cancelWidth + 24
+	end
+
+	-- Leave room for the result and any unreachable-node warning first.
+	local markSpace = 40 -- gap, symbol and space before the text
+	local hints, leftWidth
+	if not search.plan then
+		for _, pair in ipairs(searchHints) do
+			leftWidth = DrawStringWidth(16, "VAR", pair[1])
+			local total = width + 2 * markSpace + leftWidth + DrawStringWidth(16, "VAR", pair[2])
+			if total <= viewPort.width then
+				hints, width = pair, total
+				break
+			end
+		end
+	end
+
+	local x, y = m_floor(viewPort.x + (viewPort.width - width) / 2), viewPort.y + viewPort.height - 32
+	SetDrawColor(0, 0, 0, 0.9)
+	DrawImage(nil, x, y, width, 26)
+	SetDrawColor(1, 1, 1)
+	DrawString(x + 12, y + 5, "LEFT", 16, "VAR", status .. legend)
+	if hints then
+		local start = x + 12 + statusWidth + markSpace
+		self.viewer:DrawSearchMark(start - 13, y + 13, 6, true)
+		DrawString(start, y + 5, "LEFT", 16, "VAR", "^7" .. hints[1])
+		start = start + leftWidth + markSpace
+		self.viewer:DrawSearchMark(start - 13, y + 13, 6, false)
+		DrawString(start, y + 5, "LEFT", 16, "VAR", "^7" .. hints[2])
+	end
+	DrawString(x + width - 12, y + 5, "RIGHT_X", 16, "VAR", cancel)
 end
 
 function TreeTabClass:GetSpecList()
@@ -540,6 +974,10 @@ function TreeTabClass:SetActiveSpec(specId, deferSync)
 	local prevSpec = self.build.spec
 	self.activeSpec = m_min(specId, #self.specList)
 	local curSpec = self.specList[self.activeSpec]
+	if prevSpec and prevSpec ~= curSpec and self.build.calcsTab then
+		self.build.calcsTab.best = nil
+		self.travel = nil
+	end
 	data.setJewelRadiiGlobally(curSpec.treeVersion)
 	self.build.spec = curSpec
 	self.build.buildFlag = true
@@ -976,9 +1414,35 @@ function TreeTabClass:OpenMasteryPopup(node, viewPort)
 	end
 end
 
+function TreeTabClass:ClearPowerReportProgress()
+	local toastIndex = self.powerBuilderToastActive and findToastIndex("^Scoring report ")
+	if toastIndex then
+		-- Remove the toast from the queue instead of triggering hide animation
+		-- This prevents issues when the toast is not currently displayed (queued behind another toast)
+		-- TODO: look into allowing toast notifications to stack and have UUID's we can control them better
+		if toastIndex == 1 then
+			main.toastMode = "HIDING"
+			main.toastStart = GetTime()
+		else
+			t_remove(main.toastMessages, toastIndex)
+		end
+	end
+	self.powerBuilderToastActive = false
+	self.powerBuilderProgressPhase = nil
+end
+
+function TreeTabClass:FailPowerReport(message)
+	self.viewer.showHeatMap = false
+	self:ClearPowerReportProgress()
+	self.controls.powerReportList.shown = false
+	self.controls.powerReportList:SetReport(self.build.calcsTab.powerStat, nil)
+	main:OpenMessagePopup("Power Report stopped", tostring(message) .. "\nEnable Show Node Power to retry.")
+end
+
 function TreeTabClass:SetPowerCalc(powerStat)
 	self.viewer.showHeatMap = true
-	self.build.buildFlag = true
+	-- A metric or depth change only invalidates the report. Leave pending
+	-- character edits to the normal build refresh.
 	self.build.calcsTab.powerBuildFlag = true
 	self.build.calcsTab.powerStat = powerStat
 	self.controls.powerReportList:SetReport(powerStat, nil)
@@ -995,27 +1459,7 @@ function TreeTabClass:BuildPowerReportList(currentStat)
 		return report
 	end
 
-	-- locate formatting information for the type of heat map being used.
-	-- maybe a better place to find this? At the moment, it is the only place
-	-- in the code that has this information in a tidy place.
-	local displayStat = nil
-
-	for index, ds in ipairs(self.build.displayStats) do
-		if ds.stat == currentStat.stat then
-			displayStat = ds
-			break
-		end
-	end
-
-	-- not every heat map has an associated "stat" in the displayStats table
-	-- this is due to not every stat being displayed in the sidebar, I believe.
-	-- But, we do want to use the formatting knowledge stored in that table rather than duplicating it here.
-	-- If no corresponding stat is found, just default to a generic stat display (>0=good, one digit of precision).
-	if not displayStat then
-		displayStat = {
-			fmt = ".1f"
-		}
-	end
+	local displayStat = powerDisplayStat(self.build, currentStat.stat, currentStat.reportFmt)
 
 	-- search all nodes, ignoring ascendancies, sockets, etc.
 	for nodeId, node in pairs(self.build.spec.nodes) do

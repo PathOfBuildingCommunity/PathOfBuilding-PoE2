@@ -977,6 +977,9 @@ function PassiveSpecClass:ResetNodes()
 	for id, node in pairs(self.nodes) do
 		if node.type ~= "ClassStart" and node.type ~= "AscendClassStart" then
 			node.alloc = false
+			-- Undo restores set assignments only for allocated nodes. A leftover
+			-- assignment would restrict a refunded node's preview to its old set.
+			node.allocMode = 0
 			self.allocNodes[id] = nil
 			if node.isMultipleChoiceVariant then
 				self.hashOverrides[id] = nil
@@ -1006,6 +1009,17 @@ end
 -- Keystones and jewel sockets are always global, so weapon set allocation cannot path through them
 local function isUnallocGlobalNode(node)
 	return not node.alloc and (node.type == "Keystone" or node.type == "Socket" or node.containJewelSocket)
+end
+
+-- A Show Best preview is a set of nodes, not a single path. Never spend
+-- normal points on part of a preview requested for one weapon set.
+function PassiveSpecClass:CanAllocateAsWeaponSet(nodes)
+	for node in pairs(nodes) do
+		if isUnallocGlobalNode(node) or node.ascendancyName then
+			return false
+		end
+	end
+	return true
 end
 
 local function pathHasUnallocGlobalNode(path)
@@ -1110,7 +1124,6 @@ function PassiveSpecClass:GetEffectiveAllocationPath(node, altPath)
 end
 
 function PassiveSpecClass:AllocNode(node, altPath)
-	self.build.treeTab.viewer.searchStrCached = ""
 	if not node.path then
 		-- Node cannot be connected to the tree as there is no possible path
 		return
@@ -1119,27 +1132,31 @@ function PassiveSpecClass:AllocNode(node, altPath)
 	if not path then
 		return
 	end
-
 	if node.isOnlyWeaponSet and self.allocMode == 0 then
-		-- Node can only be allocated to a weapon set, but we are not in weapon set allocation mode
 		return
 	end
+	self:AllocNodes(path, node)
+end
 
-	-- Allocate all nodes along the path
-	if #node.intuitiveLeapLikesAffecting > 0 then
+-- A clicked destination can change the allocation mode or skip its path.
+-- An explicit selection uses its requested mode without changing the tree's active mode.
+function PassiveSpecClass:AllocNodes(path, node, attributeChoices, selectionMode)
+	self.build.treeTab.viewer.searchStrCached = ""
+	local allocMode = selectionMode or (node and self.allocMode) or 0
+	if node and #node.intuitiveLeapLikesAffecting > 0 then
 		if node.isMultipleChoiceVariant and not self.hashOverrides[node.id] then
 			self:SwitchVariantNode(node.id, node.options[1].effectId)
 		end
 		node.alloc = true
-		node.allocMode = (node.ascendancyName or node.type == "Keystone" or node.type == "Socket" or node.containJewelSocket) and 0 or self.allocMode
+		node.allocMode = (node.ascendancyName or node.type == "Keystone" or node.type == "Socket" or node.containJewelSocket) and 0 or allocMode
 		self.allocNodes[node.id] = node
 	else
 		for _, pathNode in ipairs(path) do
 			pathNode.alloc = true
-			pathNode.allocMode = ((pathNode.ascendancyName and not pathNode.isOnlyWeaponSet) or pathNode.type == "Keystone" or pathNode.type == "Socket" or pathNode.containJewelSocket) and 0 or self.allocMode
-			-- set path attribute nodes to latest chosen attribute or default to Strength if allocating before choosing an attribute
+			pathNode.allocMode = ((pathNode.ascendancyName and not pathNode.isOnlyWeaponSet) or pathNode.type == "Keystone" or pathNode.type == "Socket" or pathNode.containJewelSocket) and 0 or allocMode
+			-- Carry over attributes on a reroute. Otherwise use the latest choice or Strength.
 			if pathNode.isAttribute then 
-				self:SwitchAttributeNode(pathNode.id, self.attributeIndex or 1)
+				self:SwitchAttributeNode(pathNode.id, attributeChoices and attributeChoices[pathNode] or self.attributeIndex or 1)
 			elseif pathNode.isMultipleChoiceVariant and not self.hashOverrides[pathNode.id] then
 				self:SwitchVariantNode(pathNode.id, pathNode.options[1].effectId)
 			end
@@ -1147,7 +1164,7 @@ function PassiveSpecClass:AllocNode(node, altPath)
 		end
 	end
 
-	if node.isMultipleChoiceOption then
+	if node and node.isMultipleChoiceOption then
 		-- For multiple choice passives, make sure no other choices are allocated
 		local parent = nil
 		for _, possibleParent in ipairs(node.linked) do
@@ -1164,7 +1181,7 @@ function PassiveSpecClass:AllocNode(node, altPath)
 		end
 	end
 
-	if node.isOnlyWeaponSet then
+	if node and node.isOnlyWeaponSet then
 		-- Check if the parent already have a weapon set allocated to dealloc
 		local parent = nil
 		for _, possibleParent in ipairs(node.linked) do
@@ -1186,6 +1203,68 @@ function PassiveSpecClass:AllocNode(node, altPath)
 
 	-- Rebuild all dependencies and paths for all allocated nodes
 	self:BuildAllDependsAndPaths()
+end
+
+-- Reuse the normal allocation rules and rebuild paths once for the whole swap.
+-- Carry the refunded attribute choices onto the new travel nodes where possible.
+function PassiveSpecClass:ApplyTravelPlan(plan)
+	local added, removed, expected, attributes = { }, { }, { }, { }
+	local addsRequired = false
+	local swap = plan.mode == "Offense" or plan.mode == "Defense"
+	for id, node in pairs(self.allocNodes) do expected[id] = node end
+	for node in pairs(plan.remove) do
+		if plan.required and plan.required[node.id] then return false end
+		if expected[node.id] ~= node or swap and (node.isAttribute or node.allocMode ~= 0) then return false end
+		expected[node.id] = nil
+		t_insert(removed, node)
+	end
+	for node in pairs(plan.add) do
+		if self.nodes[node.id] ~= node or node.alloc or swap and node.isAttribute then return false end
+		expected[node.id] = node
+		if plan.required and plan.required[node.id] then addsRequired = true end
+		t_insert(added, node)
+	end
+	if #removed - #added ~= plan.saved then return false end
+	if swap then
+		if #added == 0 or plan.saved ~= 0 or plan.gain <= 0 and not addsRequired then return false end
+	elseif plan.saved < 0 or plan.saved == 0 and not addsRequired then
+		return false
+	end
+	local function byId(a, b) return a.id < b.id end
+	table.sort(added, byId)
+	table.sort(removed, byId)
+	local previous = self:CreateUndoState()
+	for _, node in ipairs(removed) do
+		if node.isAttribute then
+			t_insert(attributes, node.dn)
+			self.hashOverrides[node.id] = nil
+		end
+		self:DeallocSingleNode(node)
+	end
+	local choices = { }
+	for _, node in ipairs(added) do
+		if node.isAttribute then
+			local index = self:GetAttributeIndexForNodeId(node.id, table.remove(attributes))
+			choices[node] = index > 0 and index or 1
+		end
+	end
+	self:AllocNodes(added, nil, choices)
+	-- A special allocation rule (e.g. a jewel) can invalidate an otherwise
+	-- connected path. Never accept a tree different from the one previewed.
+	for id, node in pairs(self.allocNodes) do
+		if expected[id] ~= node then
+			self:RestoreUndoState(previous)
+			return false
+		end
+		expected[id] = nil
+	end
+	if next(expected) then
+		self:RestoreUndoState(previous)
+		return false
+	end
+	if not self.undo[1] then self.undo[1] = previous end
+	self:AddUndoState()
+	return true
 end
 
 function PassiveSpecClass:DeallocSingleNode(node)
@@ -2955,7 +3034,7 @@ function PassiveSpecClass:NodeInKeystoneRadius(keystoneNames, nodeId, radiusInde
 	return false
 end
 
-function PassiveSpecClass:SwitchAttributeNode(nodeId, attributeIndex)
+function PassiveSpecClass:CreateAttributeNode(nodeId, attributeIndex)
 	if not self.tree.nodes[nodeId] then --Make sure node exists on current tree
 		return
 	end
@@ -2988,8 +3067,35 @@ function PassiveSpecClass:SwitchAttributeNode(nodeId, attributeIndex)
 
 	self:ReplaceNode(newNode, option)
 	self.tree:ProcessStats(newNode)
-	
-	self.hashOverrides[nodeId] = newNode
+	return newNode
+end
+
+function PassiveSpecClass:SwitchAttributeNode(nodeId, attributeIndex)
+	local newNode = self:CreateAttributeNode(nodeId, attributeIndex)
+	if newNode then
+		self.hashOverrides[nodeId] = newNode
+	end
+end
+
+-- Match the choices made by AllocNodes without editing the tree or its undo history.
+function PassiveSpecClass:PreviewAllocNodes(nodes, mode)
+	local added = { }
+	for node in pairs(nodes) do
+		local preview = setmetatable({ alloc = true, allocMode = mode }, { __index = node })
+		if node.isAttribute then
+			local choice = self:CreateAttributeNode(node.id, self.attributeIndex or 1)
+			if choice then self:ReplaceNode(preview, choice) end
+		elseif node.isMultipleChoiceVariant and not self.hashOverrides[node.id] then
+			self:ReplaceNode(preview, node.options[1])
+		end
+		-- CalcSetup adds weapon set conditions directly to the modifiers.
+		-- Keep the preview's conditions out of the live nodes.
+		local mods = new("ModList"):ModList()
+		mods:CopyList(preview.modList)
+		preview.modList = mods
+		added[preview] = true
+	end
+	return added
 end
 
 function PassiveSpecClass:GetAttributeIndexForNodeId(nodeId, attributeName)

@@ -37,6 +37,7 @@ dofile("Launch.lua")
 -- Prevents loading of ModCache
 -- Allows running mod parsing related tests without pushing ModCache
 -- The CI env var will be true when run from github workflows but should be false for other tools using the headless wrapper 
+__mainObject__.headless = true
 __mainObject__.continuousIntegrationMode = os.getenv("CI")
 
 runCallback("OnInit")

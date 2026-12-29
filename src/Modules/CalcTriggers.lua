@@ -63,12 +63,12 @@ end
 
 -- The meta gem driving the skill currently being calculated
 ---@param env Env
----@param actor Actor
+---@param mainSkill ActiveSkill
 ---@return ActiveSkill?
-local function findMetaGemSkill(env, actor)
-	local srcInstance = actor.mainSkill.triggeredBy.srcInstance
+local function findMetaGemSkill(env, mainSkill)
+	local srcInstance = mainSkill.triggeredBy.srcInstance
 	for _, skill in ipairs(env.player.activeSkillList) do
-		if skill.skillTypes[SkillType.Meta] and skill.socketGroup == actor.mainSkill.socketGroup and skill.activeEffect.srcInstance == srcInstance then
+		if skill.skillTypes[SkillType.Meta] and skill.socketGroup == mainSkill.socketGroup and skill.activeEffect.srcInstance == srcInstance then
 			return skill
 		end
 	end
@@ -148,6 +148,21 @@ end
 
 -- Energy gained from our own hits scales with the share of the enemy's Ailment Threshold
 -- the hit deals, so harder hits generate more
+-- Save only numbers. An accelerated refresh mutates the source skill and its modifiers.
+local function hitInputs(output, speed, skill, onCrit)
+	local rate = (speed or 0) * (output.DpsMultiplier or 1)
+	-- Critical Hit chance already accounts for missing
+	rate = rate * (onCrit and (output.CritChance or 0) or (output.HitChance or 100)) / 100
+	local damage = unmitigatedDamage(output, onCrit and "StoredCritAvg" or "StoredCombinedAvg", skill.skillData)
+	return damage, output.EnemyAilmentThreshold, rate
+end
+
+local function energyFromHit(env, metaData, config, maxAward, damage, threshold, rate)
+	local power = getMonsterPower(env)
+	-- Base Energy per hit is capped at Monster Power
+	return m_min(metaData[config.energyStat] * power * damage / threshold, power, maxAward or m_huge), rate
+end
+
 ---@param env Env
 ---@param cachedData CachedSkillData
 ---@param metaData table<string, any>
@@ -156,18 +171,7 @@ end
 ---@return number? energyPerHit
 ---@return number? hitRate
 local function calcHitEnergy(env, cachedData, metaData, config, maxAward)
-	local output = cachedData.Env.player.output
-	local rate = (cachedData.HitSpeed or cachedData.Speed or 0) * (output.DpsMultiplier or 1)
-	if config.onCrit then
-		-- Critical Hit chance already accounts for missing
-		rate = rate * (output.CritChance or 0) / 100
-	else
-		rate = rate * (output.HitChance or 100) / 100
-	end
-	local damage = unmitigatedDamage(output, config.onCrit and "StoredCritAvg" or "StoredCombinedAvg", cachedData.ActiveSkill.skillData)
-	local power = getMonsterPower(env)
-	-- Base Energy per hit is capped at Monster Power
-	return m_min(metaData[config.energyStat] * power * damage / output.EnemyAilmentThreshold, power, maxAward or m_huge), rate
+	return energyFromHit(env, metaData, config, maxAward, hitInputs(cachedData.Env.player.output, cachedData.HitSpeed or cachedData.Speed, cachedData.ActiveSkill, config.onCrit))
 end
 
 -- Sustained Freezes per second from evenly spaced hits. A Frozen target gains no buildup. Each Freeze resets
@@ -316,6 +320,16 @@ end
 local function roundEnergy(energy, mult)
 	return m_floor(energy * mult * 100 + 1e-9) / 100
 end
+---@param skill ActiveSkill
+local function isMeleeAttack(skill)
+	return skill.skillTypes[SkillType.Melee] and skill.skillTypes[SkillType.Attack]
+end
+
+local function usesHitInputs(config)
+	-- Ailments and other event types have separate Energy calculations.
+	return config and config.energyStat and not (config.sourceEnergy or config.energy)
+end
+
 -- Pick the skill whose hits trigger the meta gem most often.
 -- Energy beyond maximum is discarded, so sources are compared by trigger rate
 ---@type MetaGemEnergyFunc
@@ -323,12 +337,21 @@ local function hitEnergy(env, actor, metaData, energyMult, maxEnergy, config, ca
 	local source, bestEnergy, bestRate, bestTriggerRate, bestBreakdown, bestSourceMult = nil, 0, 0, 0, nil, 1
 	for _, skill in ipairs(env.player.activeSkillList) do
 		if isHitSource(env, skill, config.sourceCond, config.allowFakeHit) then
-			local cachedData = getSourceData(env, skill)
-			if cachedData then
-				local sourceSkill = cachedData.ActiveSkill
-				local sourceMult = sourceSkill.skillModList:More(sourceSkill.skillCfg, "EnergyGeneratedFromSkill")
+			local hit = env.triggerHitInputs and env.triggerHitInputs[skill]
+			if hit and (not usesHitInputs(config) or hit.onCrit ~= config.onCrit) then
+				hit = nil
+			end
+			local cachedData = not hit and getSourceData(env, skill)
+			if hit or cachedData then
+				local sourceSkill = cachedData and cachedData.ActiveSkill
+				local sourceMult = hit and hit.mult or sourceSkill.skillModList:More(sourceSkill.skillCfg, "EnergyGeneratedFromSkill")
 				local maxAward = capacity and sourceMult * energyMult > 0 and capacity / (sourceMult * energyMult) or nil
-				local energy, rate, energyBreakdown = (config.sourceEnergy or calcHitEnergy)(env, cachedData, metaData, config, maxAward)
+				local energy, rate, energyBreakdown
+				if hit then
+					energy, rate = energyFromHit(env, metaData, config, maxAward, hit.damage, hit.threshold, hit.rate)
+				else
+					energy, rate, energyBreakdown = (config.sourceEnergy or calcHitEnergy)(env, cachedData, metaData, config, maxAward)
+				end
 				local energyPerHit = energy and roundEnergy(energy, sourceMult * energyMult)
 				local triggerRate = energyPerHit and energyPerHit > 0 and rate / m_ceil(maxEnergy / energyPerHit - 1e-9) or 0
 				-- A source that never triggers, such as one that can't Critically Hit, still beats having none
@@ -373,11 +396,6 @@ local function blockEnergy(env, actor, metaData)
 		return metaData.energyOnBlock, 0
 	end
 	return metaData.energyOnBlock, blockChance / hitTypes / enemySkillTime
-end
-
----@param skill ActiveSkill
-local function isMeleeAttack(skill)
-	return skill.skillTypes[SkillType.Melee] and skill.skillTypes[SkillType.Attack]
 end
 
 -- Keyed by the hidden support each meta gem applies to its socketed skills.
@@ -1188,6 +1206,79 @@ function calcs.hasTriggerConfig(skill)
 	return configTable[skill.activeEffect.grantedEffect.id] ~= nil
 end
 
+-- Reuse an ordinary hit source within one passive override. Resolve the trigger
+-- first so a spell or ranged attack can supply critical hits, but cannot supply
+-- a melee-only trigger. Keep the same recursion guard as getSourceData.
+function calcs.prepareTriggerHits(env, refresh, capture)
+	local group = env.build.skillsTab.socketGroupList[env.mainSocketGroup]
+	if not group or not group.enabled or env.limitedSkills then
+		return
+	end
+	local consumer, trigger
+	for _, skill in ipairs(env.player.activeSkillList) do
+		local socket = skill.socketGroup
+		if socket and socket.includeInFullDPS then
+			if socket.usingSkillSet ~= env.weaponSet or calcs.hasTriggerConfig(skill) or calcs.isLivingLightningSkill(skill) then
+				return
+			end
+			if skill.triggeredBy and skill.skillData.energyPerCastTimeMs then
+				local config = metaGemConfigs[skill.triggeredBy.grantedEffect.id]
+				if not usesHitInputs(config) or (trigger and trigger ~= config) then
+					return
+				end
+				local _, enabled = calcs.getActiveSkillCount(skill)
+				if enabled and not getSkillFlags(env, skill).disable then
+					local meta = findMetaGemSkill(env, skill)
+					-- Stage calculations for second skill parts can read the recursion
+					-- guard in CalcPerform. Keep their source and direct passes separate.
+					if not meta or meta.skillTypes[SkillType.Invocation] or skill.skillPart == 2 or calcMaxEnergy(env, meta) <= 0 then
+						return
+					end
+					consumer = consumer or cacheSkillUUID(skill, env)
+					trigger = config
+				end
+			end
+		end
+	end
+	if not consumer then return end
+
+	-- An unrelated minion still gets its normal Full DPS pass. Only the
+	-- player's direct sources can be reused as trigger inputs.
+	local sources = { }
+	for _, skill in ipairs(env.player.activeSkillList) do
+		if isHitSource(env, skill, trigger.sourceCond) then
+			local socket = skill.socketGroup
+			if not socket or not socket.enabled or skill.triggeredBy or skill.minion or skill.skillPart == 2
+				or calcs.hasTriggerConfig(skill) or calcs.isLivingLightningSkill(skill) then
+				return
+			end
+			t_insert(sources, skill)
+		end
+	end
+	if not sources[1] then
+		return
+	end
+	local hits = { }
+	env.limitedSkills = { [consumer] = true }
+	for _, skill in ipairs(sources) do
+		-- A cached source must never point at an environment about to switch skills.
+		local uuid = cacheSkillUUID(skill, env)
+		local cache = GlobalCache.cachedData[env.mode]
+		local previous = cache[uuid]
+		env.player.mainSkill = skill
+		calcs.perform(env, true)
+		cache[uuid] = previous
+		local output = env.player.output
+		capture(skill, output)
+		local damage, threshold, rate = hitInputs(output, output.HitSpeed or output.Speed, skill, trigger.onCrit)
+		hits[skill] = { damage = damage, threshold = threshold, rate = rate, onCrit = trigger.onCrit,
+			mult = skill.skillModList:More(skill.skillCfg, "EnergyGeneratedFromSkill") }
+		refresh()
+	end
+	env.limitedSkills = nil
+	env.triggerHitInputs = hits
+end
+
 ---@param env Env
 ---@param actor Actor?
 function calcs.triggers(env, actor)
@@ -1206,7 +1297,7 @@ function calcs.triggers(env, actor)
 		return
 	end
 	local config = metaGemConfigs[triggeredBy.grantedEffect.id]
-	local metaSkill = findMetaGemSkill(env, actor)
+	local metaSkill = findMetaGemSkill(env, actor.mainSkill)
 	if config and metaSkill then
 		metaGemTriggerHandler(env, actor, metaSkill, config)
 	else

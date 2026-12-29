@@ -41,7 +41,7 @@ function PowerReportListClass:PowerReportListControl(anchor, rect, nodeSelectCal
 end
 
 function PowerReportListClass:SetReport(stat, report)
-	self.powerColumn.label = stat and stat.label or ""
+	self.powerColumn.label = stat and (stat.shortLabel or stat.label) or ""
 	self.originalList = report or {}
 
 	if stat and stat.stat then
