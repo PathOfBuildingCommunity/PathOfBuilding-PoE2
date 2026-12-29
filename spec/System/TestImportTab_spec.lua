@@ -145,7 +145,7 @@ describe("ImportTab", function()
 		assert.True(importedSpec.nodes[templarStartPassive.id].connectedToStart)
 	end)
 
-	it("keeps the tribute of conquered attribute nodes chosen on character import", function()
+	it("keeps the tribute of conquered attribute nodes and places desecrated notables on character import", function()
 		local slotIndex
 		for index, nodeId in ipairs(build.latestTree.jewelSlots) do
 			if nodeId == 61834 then
@@ -173,7 +173,12 @@ describe("ImportTab", function()
 				id = "timeless", name = "Undying Hate", typeLine = "Timeless Jewel", baseType = "Timeless Jewel",
 				frameType = 3, ilvl = 0, identified = true, inventoryId = "PassiveJewels", x = slotIndex, y = 0,
 				properties = { { name = "Radius", values = { { "Very Large", 0 } } } },
-				explicitMods = { "Glorifying the defilement of 8205 souls in tribute to Amanamu", "Passives in radius are Conquered by the Abyssals" },
+				explicitMods = {
+					"Glorifying the defilement of 8205 souls in tribute to Amanamu",
+					"Passives in radius are Conquered by the Abyssals",
+					{ description = "One Conquered Notable Passive Skill becomes Grand Tribute", flags = { desecrated = true } },
+					{ description = "One Conquered Notable Passive Skill becomes Ephemeral Contact", flags = { desecrated = true } },
+				},
 			} },
 			passives = {
 				hashes = hashes,
@@ -183,6 +188,10 @@ describe("ImportTab", function()
 				quest_stats = { },
 			},
 		})
+
+		-- Desecrated lines replace the conquests of the notables that they land on
+		assert.are.equal("Grand Tribute", build.spec.nodes[63659].dn)
+		assert.are.equal("Ephemeral Contact", build.spec.nodes[37688].dn)
 
 		local node = build.spec.nodes[attributeId]
 		assert.are.equal("Intelligence", node.dn)

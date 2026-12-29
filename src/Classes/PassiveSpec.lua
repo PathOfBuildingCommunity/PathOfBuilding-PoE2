@@ -1735,6 +1735,7 @@ function PassiveSpecClass:BuildAllDependsAndPaths()
 							if item.jewelData.conqueredBy then
 								node.conqueredBy = item.jewelData.conqueredBy
 								node.conqueredSocket = nodeId
+								node.conqueredOverrides = item.jewelData.conqueredNotableOverrides
 							end
 						end
 					end
@@ -1819,6 +1820,18 @@ function PassiveSpecClass:BuildAllDependsAndPaths()
 					jewelType = 6
 				end
 				local legionId = data.readLUT(conqueredBy.id, node.conqueredSocket, node.id, jewelType)
+				-- The "One Conquered Notable Passive Skill becomes X" lines of desecrated jewels replace the conquests they land on
+				local overrides = node.conqueredOverrides
+				if overrides then
+					local overrideIds = self.tree.legion.overrideIdsByName
+					local firstId, secondId = overrideIds[overrides[1]], overrideIds[overrides[2]]
+					local firstNode, secondNode = data.readOverrideLUT(conqueredBy.id, node.conqueredSocket, firstId, secondId, jewelType)
+					if node.id == firstNode then
+						legionId = firstId
+					elseif node.id == secondNode then
+						legionId = secondId
+					end
+				end
 				if legionId then
 					self:ReplaceNode(node, legionNodesById[legionId])
 				end

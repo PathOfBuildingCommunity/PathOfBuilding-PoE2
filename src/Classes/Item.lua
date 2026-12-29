@@ -2927,6 +2927,10 @@ function ItemClass:BuildModListForSlotNum(baseList, slotNum)
 		for _, value in ipairs(modList:List(nil, "JewelData")) do
 			jewelData[value.key] = value.value
 		end
+		for _, name in ipairs(modList:List(nil, "ConqueredNotableOverride")) do
+			jewelData.conqueredNotableOverrides = jewelData.conqueredNotableOverrides or { }
+			t_insert(jewelData.conqueredNotableOverrides, name)
+		end
 		for _, className in ipairs(modList:List(nil, "AlternateClassStart")) do
 			jewelData.alternateClassStart = className
 		end

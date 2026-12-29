@@ -6514,6 +6514,7 @@ local specialModList = {
 		mod("JewelData", "LIST", { key = "conqueredBy", value = { id = num, conqueror = conquerorList[name:lower()] } })
 	} end,
 	["passives in radius are conquered by the (%D+)"] = { },
+	["one conquered notable passive skill becomes (.+)"] = function(_, name) return { mod("ConqueredNotableOverride", "LIST", name) } end,
 	["historic"] = { },
 	-- Display-only modifiers
 	["extra gore"] = { },

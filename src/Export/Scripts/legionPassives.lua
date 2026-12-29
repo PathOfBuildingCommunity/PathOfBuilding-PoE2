@@ -215,6 +215,20 @@ for i=1, alternatePassiveAdditionsDat.rowCount do
 	data.additions[i] = legionPassiveAddition
 end
 
+-- Desecrated Undying Hate "One Conquered Notable Passive Skill becomes X" targets
+data.overrides = { }
+for passive in dat("PassiveSkills"):Rows() do
+	if passive.Id:match("^AbyssJewelHistoricOverrideNotable") then
+		local overrideNode = { id = passive.Id, hash = passive.PassiveSkillNodeId, dn = passive.Name, icon = passive.Icon, ["not"] = true, sd = { }, stats = { } }
+		local statRow = { StatsKeys = passive.Stats }
+		for idx = 1, #passive.Stats do
+			statRow["Stat"..idx] = { passive["Stat"..idx], passive["Stat"..idx] }
+		end
+		parseStats(statRow, overrideNode)
+		table.insert(data.overrides, overrideNode)
+	end
+end
+
 utils.saveTableToFile("../Data/TimelessJewelData/LegionPassives.lua", data)
 
 print("Legion passives exported.")

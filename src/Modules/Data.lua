@@ -796,7 +796,7 @@ data.timelessJewelSeedMax = {
 	[7] = 30977,
 }
 data.timelessJewelTradeIDs = LoadModule("Data/TimelessJewelData/LegionTradeIds")
-data.readLUT, data.readLUTPool = LoadModule("Modules/DataLegionLookUpTableHelper")
+data.readLUT, data.readLUTPool, data.readOverrideLUT = LoadModule("Modules/DataLegionLookUpTableHelper")
 
 data.essences = LoadModule("Data/Essence")
 data.affinities = LoadModule("Data/Affinities")
