@@ -7686,7 +7686,7 @@ c["Ambushing Hits with this Weapon inflict Corrupted Blood on Hit equal to 37% o
 c["Ambushing Hits with this weapon Break 1750 Armour"]={nil,"Ambushing Hits with this weapon Break 1750 Armour "}
 c["Ambushing Hits with this weapon Break 450 Armour"]={nil,"Ambushing Hits with this weapon Break 450 Armour "}
 c["Ambushing Hits with this weapon inflict Bleeding"]={nil,"Ambushing Hits with this weapon inflict Bleeding "}
-c["Ambushing Strikes are Lunaris Boosted"]={nil,"Ambushing Strikes are Lunaris Boosted "}
+c["Ambushing Strikes are Lunaris Boosted"]={{[1]={[1]={skillType=21,type="SkillType"},[2]={type="Condition",var="Ambushing"},flags=0,keywordFlags=0,name="Condition:LunarisBoosted",type="FLAG",value=true}},nil}
 c["Ammunition Skills load 125% increased number of Bolts"]={nil,"Ammunition Skills load 125% increased number of Bolts "}
 c["Ammunition Skills load 150% increased number of Bolts"]={nil,"Ammunition Skills load 150% increased number of Bolts "}
 c["Ammunition Skills load 150% increased number of Bolts +25 to Strength and Dexterity"]={nil,"Ammunition Skills load 150% increased number of Bolts +25 to Strength and Dexterity "}
