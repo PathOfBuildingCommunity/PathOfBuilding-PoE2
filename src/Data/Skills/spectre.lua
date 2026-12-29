@@ -1557,6 +1557,46 @@ skills["GASaltGolemMelee"] = {
 		},
 	}
 }
+skills["GATwilightStigmataArcherRainArrowExplode"] = {
+	name = "Rain of Arrows Explosion",
+	hidden = true,
+	icon = "",
+	skillTypes = { [SkillType.Triggerable] = true, [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.AttackInPlace] = true, },
+	castTime = 1,
+	qualityStats = {
+	},
+	altQualityStats = {
+	},
+	levels = {
+		[1] = { baseMultiplier = 1.4, levelRequirement = 0, },
+	},
+	statSets = {
+		[1] = {
+			label = "Rain of Arrows Explosion",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "skill_stat_descriptions",
+			-- Model one explosion per use of GTTwilightStigmataArcherRainArrow (12s cooldown, one stored use).
+			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+			},
+			baseMods = {
+				skill("cooldown", 12),
+			},
+			constantStats = {
+				{ "active_skill_base_physical_damage_%_to_convert_to_fire", 85 },
+			},
+			stats = {
+				"base_is_projectile",
+				"is_area_damage",
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+			},
+		},
+	}
+}
 skills["GATwilightSoldierStab"] = {
 	name = "Stab",
 	hidden = true,
@@ -5886,6 +5926,45 @@ skills["MPWKelpDregPuncture"] = {
 				"projectile_uses_contact_position",
 				"base_is_projectile",
 				"action_attack_or_cast_time_uses_animation_length",
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+			},
+		},
+	}
+}
+skills["MPWTwilightStigmataArcherBasicArrow"] = {
+	name = "Basic Arrow",
+	hidden = true,
+	icon = "",
+	skillTypes = { [SkillType.Attack] = true, [SkillType.Hit] = true, [SkillType.RangedAttack] = true, [SkillType.MirageArcherCanUse] = true, [SkillType.Projectile] = true, [SkillType.ProjectilesFromUser] = true, [SkillType.Triggerable] = true, [SkillType.AttackInPlace] = true, },
+	castTime = 1,
+	qualityStats = {
+	},
+	altQualityStats = {
+	},
+	levels = {
+		[1] = { baseMultiplier = 1.2, levelRequirement = 0, },
+	},
+	statSets = {
+		[1] = {
+			label = "Projectile",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "skill_stat_descriptions",
+			baseFlags = {
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+			},
+			constantStats = {
+				{ "active_skill_base_physical_damage_%_to_convert_to_fire", 30 },
+				{ "spell_maximum_action_distance_+%", -35 },
+				{ "active_skill_attack_speed_+%_final", -12 },
+			},
+			stats = {
+				"base_is_projectile",
+				"projectile_uses_contact_position",
+				"use_scaled_contact_offset",
+				"projectile_ballistic_angle_from_reference_event",
 			},
 			levels = {
 				[1] = { actorLevel = 1, },

@@ -271,6 +271,14 @@ statMap = {
 #mods
 #skillEnd
 
+#skill GATwilightStigmataArcherRainArrowExplode Rain of Arrows Explosion
+#set GATwilightStigmataArcherRainArrowExplode
+#flags auto
+-- Model one explosion per use of GTTwilightStigmataArcherRainArrow (12s cooldown, one stored use).
+#baseMod skill("cooldown", 12)
+#mods
+#skillEnd
+
 #skill GATwilightSoldierStab Stab
 #set GATwilightSoldierStab
 #flags auto
@@ -880,6 +888,12 @@ statMap = {
 
 #skill MPWKelpDregPuncture Puncture
 #set MPWKelpDregPuncture
+#flags auto
+#mods
+#skillEnd
+
+#skill MPWTwilightStigmataArcherBasicArrow Basic Arrow
+#set MPWTwilightStigmataArcherBasicArrow
 #flags auto
 #mods
 #skillEnd
