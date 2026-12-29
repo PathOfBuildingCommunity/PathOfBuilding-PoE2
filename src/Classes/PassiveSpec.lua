@@ -1699,10 +1699,13 @@ function PassiveSpecClass:BuildAllDependsAndPaths()
 
 	-- Check all nodes for other nodes which depend on them (i.e. are only connected to the tree through that node)
 	self.switchableNodes = { }
+	-- Conquered notables that desecrated timeless jewels replaced, which the tree draws differently
+	self.desecratedNodes = { }
 	for id, node in pairs(self.nodes) do
 		node.depends = wipeTable(node.depends)
 		node.intuitiveLeapLikesAffecting = wipeTable(node.intuitiveLeapLikesAffecting)
 		node.conqueredBy = nil
+		node.conquerorType = nil
 
 		-- ignore cluster jewel nodes that don't have an id in the tree
 		if self.tree.nodes[id] then
@@ -1808,9 +1811,15 @@ function PassiveSpecClass:BuildAllDependsAndPaths()
 			end
 		end
 
+		-- The conquering socket is drawn like the nodes it conquers
+		local socketJewel = node.type == "Socket" and self.allocNodes[node.id] and self.build.itemsTab.items[self.jewels[node.id]]
+		if socketJewel and socketJewel.jewelData and socketJewel.jewelData.conqueredBy then
+			node.conquerorType = socketJewel.jewelData.conqueredBy.conqueror.type
+		end
 		-- If node is conquered, replace it or add mods
 		if node.conqueredBy and node.type ~= "Socket" then
 			local conqueredBy = node.conqueredBy
+			node.conquerorType = conqueredBy.conqueror.type
 			local legionNodesById = self.tree.legion.nodesById
 
 			if node.type == "Notable" then
@@ -1828,8 +1837,10 @@ function PassiveSpecClass:BuildAllDependsAndPaths()
 					local firstNode, secondNode = data.readOverrideLUT(conqueredBy.id, node.conqueredSocket, firstId, secondId, jewelType)
 					if node.id == firstNode then
 						legionId = firstId
+						self.desecratedNodes[node.id] = node
 					elseif node.id == secondNode then
 						legionId = secondId
+						self.desecratedNodes[node.id] = node
 					end
 				end
 				if legionId then

@@ -176,8 +176,8 @@ describe("ImportTab", function()
 				explicitMods = {
 					"Glorifying the defilement of 8205 souls in tribute to Amanamu",
 					"Passives in radius are Conquered by the Abyssals",
-					{ description = "One Conquered Notable Passive Skill becomes Grand Tribute", flags = { desecrated = true } },
-					{ description = "One Conquered Notable Passive Skill becomes Ephemeral Contact", flags = { desecrated = true } },
+					{ description = "One Conquered Notable Passive Skill becomes [AbyssJewelHistoricOverrideNotable_T_T_11|Grand Tribute]", flags = { desecrated = true } },
+					{ description = "One Conquered Notable Passive Skill becomes [AbyssJewelHistoricOverrideNotable_T_T_1|Ephemeral Contact]", flags = { desecrated = true } },
 				},
 			} },
 			passives = {

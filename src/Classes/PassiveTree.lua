@@ -468,10 +468,6 @@ function PassiveTreeClass:PassiveTree(treeVersion)
 	self.legion.overrideIdsByName = { }
 	for _, node in ipairs(self.legion.overrides) do
 		node.type = "Notable"
-		-- The tree's sprite sheets lack the desecrated icons, so fall back to the plain Abyss ones
-		if not (self.ddsMap[node.icon] or self.spriteMap[node.icon]) then
-			node.icon = node.icon:gsub("Converted%.dds$", ".dds")
-		end
 		self:ProcessStats(node)
 		self.legion.nodesById[node.id] = node
 		self.legion.overrideIdsByName[node.dn:lower()] = node.id
