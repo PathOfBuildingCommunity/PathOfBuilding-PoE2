@@ -1290,10 +1290,8 @@ describe("TestItemParse", function()
 		build.itemsTab:AddItem(belt)
 		build.itemsTab:EquipItemInSet(belt, build.itemsTab.activeItemSetId)
 		runCallback("OnFrame")
-		-- spell-checker: disable
 		assert.are.equals(1, build.calcsTab.mainEnv.modDB:GetMultiplier("AffinityItemspeed"))
 		assert.are.equals(1, build.calcsTab.mainEnv.modDB:GetMultiplier("AffinityItemenergy_shield"))
-		-- spell-checker: enable
 	end)
 
 	it("counts Kalandra's Touch as the ring it reflects", function()
