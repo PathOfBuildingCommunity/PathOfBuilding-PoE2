@@ -120,7 +120,6 @@ return calcs
 ---@field uses table<string, boolean>?
 ---@field itemSet table?
 ---@field lifeTable number[]?
----@field hiddenDamageFixup number?
 ---@field appliedEnemyModifiers table?
 ---@field damageShiftTable table?
 ---@field damageOverTimeShiftTable table?
