@@ -2839,6 +2839,10 @@ local specialModList = {
 	["exerted attacks have (%d+)%% chance to deal double damage"] = function(num) return { mod("ExertDoubleDamageChance", "BASE", num, nil, ModFlag.Attack, 0) } end,
 	-- Empowered Attacks
 	["empowered attacks deal (%d+)%% increased damage"] = function(num) return { mod("EmpoweredIncrease", "INC", num, nil, ModFlag.Attack, 0, { type = "Condition", var = "Empowered"}) } end,
+	-- Lunaris Boosted
+	["ambushing strikes are lunaris boosted"] = {
+		flag("Condition:LunarisBoosted", { type = "SkillType", skillType = SkillType.Strike }, { type = "Condition", var = "Ambushing" }),
+	},
 	-- Ancestrally Boosted
 	["ancestrally boosted attacks deal (%d+)%% increased damage"] = function(num) return { mod("AncestralBoostDamage", "INC", num, nil, ModFlag.Attack, 0) } end,
 	["(%d+)%% increased area of effect of ancestrally boosted attacks"] = function(num) return { mod("AncestralBoostAreaOfEffect", "INC", num, nil, ModFlag.Attack, 0) } end,
