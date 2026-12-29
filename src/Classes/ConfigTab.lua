@@ -13,6 +13,79 @@ local s_upper = string.upper
 local varList = require("Modules.ConfigOptions")
 local configModBrowser = require("Modules.ConfigModBrowser")
 
+-- Options that minions have their own values for, which are stored next to the player's as "<config key>:<var>".
+-- Minions using socketed player skills (e.g. the Squire) use their type as the key, and all others share "Minions".
+-- Sections set the default for perActor, which options can override.
+local perActorOptions = {}
+local perActorVars = {}
+do
+	local sectionPerActor
+	for _, varData in ipairs(varList) do
+		if varData.section then
+			sectionPerActor = varData.perActor
+		else
+			local perActor = varData.perActor
+			if perActor == nil then
+				perActor = sectionPerActor
+			end
+			-- Options without an apply function are read directly by calc code, so they can't
+			-- differ between actors
+			if perActor and (varData.apply or not varData.var) then
+				perActorOptions[varData] = true
+				if varData.var then
+					perActorVars[varData.var] = varData
+				end
+			end
+		end
+	end
+end
+
+-- Former options about the player's minions, and the per-actor options that replaced them
+local legacyMinionOptions = {
+	minionsConditionFullLife = "conditionFullLife",
+	minionsConditionFullEnergyShield = "conditionFullEnergyShield",
+	minionsConditionLeechingEnergyShield = "conditionLeechingEnergyShield",
+	minionsUsePowerCharges = "usePowerCharges",
+	minionsUseFrenzyCharges = "useFrenzyCharges",
+	minionsUseEnduranceCharges = "useEnduranceCharges",
+	minionsOverridePowerCharges = "overridePowerCharges",
+	minionsOverrideFrenzyCharges = "overrideFrenzyCharges",
+	minionsOverrideEnduranceCharges = "overrideEnduranceCharges",
+	minionBuffOnslaught = "buffOnslaught",
+	minionbuffUnholyMight = "buffUnholyMight",
+	minionbuffChaoticMight = "buffChaoticMight",
+	multiplierMinionRage = "multiplierRage",
+}
+
+---@param input table<string, any>
+---@param placeholder table<string, any>
+---@param modList ModList
+---@param enemyModList ModList
+---@param build Build
+---@param filter? table<string, table> If given, only options with a var in this table are applied
+local function applyOptions(input, placeholder, modList, enemyModList, build, filter)
+	for _, varData in ipairs(varList) do
+		if varData.apply and (not filter or filter[varData.var]) then
+			local value = input[varData.var]
+			if varData.type == "check" then
+				if value then
+					varData.apply(true, modList, enemyModList, build)
+				end
+			elseif varData.type == "count" or varData.type == "integer" or varData.type == "countAllowZero" or varData.type == "float" then
+				local default = placeholder[varData.var]
+				if value and (value ~= 0 or varData.type ~= "count") then
+					varData.apply(value, modList, enemyModList, build)
+				elseif default and (default ~= 0 or varData.type ~= "count") then
+					varData.apply(default, modList, enemyModList, build)
+				end
+			elseif varData.type == "list" or varData.type == "text" then
+				if value then
+					varData.apply(value, modList, enemyModList, build)
+				end
+			end
+		end
+	end
+end
 ---@class CustomModBlockControl: ControlHost, Control
 local CustomModBlockClass = newClass("CustomModBlockControl", "ControlHost", "Control")
 
@@ -142,6 +215,9 @@ function ConfigTabClass:ConfigTab(build)
 	self.placeholder = { }
 	self.defaultState = { }
 
+	-- The actor whose options are shown: "PLAYER", or the config key of a minion
+	self.configActor = "PLAYER"
+	self.minionModLists = {}
 	-- Initialise config sets
 	self.configSets = { }
 	self.configSetOrderList = { 1 }
@@ -177,6 +253,17 @@ function ConfigTabClass:ConfigTab(build)
 		self:OpenConfigSetManagePopup()
 	end)
 
+	-- Actor selector
+	self.controls.actorSelect = new("DropDownControl"):DropDownControl({ "LEFT", self.controls.setManage, "RIGHT" }, { 48, 0, 150, 20 }, { { label = "Player and enemy", actor = "PLAYER" } }, function(index, value)
+		self:SetConfigActor(value.actor)
+	end)
+	self.controls.actorSelect.enableDroppedWidth = true
+	self.controls.actorSelect.tooltipText = "Minions have their own values for options that describe them or their skills.\nMinions that use socketed Skill Gems are configured separately from your other minions.\nAll other options are shared and can be changed under Player and enemy."
+	self.controls.actorSelect.shown = function()
+		return #self.controls.actorSelect.list > 1
+	end
+	self.controls.actorLabel = new("LabelControl"):LabelControl({ "RIGHT", self.controls.actorSelect, "LEFT" }, { -2, 0, 0, 16 }, "^7Actor:")
+	self.controls.actorLabel.shown = self.controls.actorSelect.shown
 	self.controls.search = new("EditControl"):EditControl({ "TOPLEFT", self.controls.sectionAnchor, "TOPLEFT" }, { 8, 15, 360, 20 }, "", "Search", "%c", 100, function()
 		self:UpdateControls()
 	end, nil, nil, true)
@@ -218,9 +305,13 @@ function ConfigTabClass:ConfigTab(build)
 		return true
 	end
 
+	-- The conditions, multipliers, stats, mods and skills used by the selected actor
+	local function used()
+		return self:GetActor().configUsed or self.build.calcsTab.mainEnv
+	end
 	local function implyCond(varData)
-		local mainEnv = self.build.calcsTab.mainEnv
-		if self.configSets[self.activeConfigSetId].input[varData.var] then
+		local mainEnv = used()
+		if self:GetInput(varData.var) then
 			if varData.implyCondList then
 				for _, implyCond in ipairs(varData.implyCondList) do
 					if (implyCond and mainEnv.conditionsUsed[implyCond]) then
@@ -229,8 +320,7 @@ function ConfigTabClass:ConfigTab(build)
 				end
 			end
 			if (varData.implyCond and mainEnv.conditionsUsed[varData.implyCond]) or
-			   (varData.implyMinionCond and mainEnv.minionConditionsUsed[varData.implyMinionCond]) or
-			   (varData.implyEnemyCond and mainEnv.enemyConditionsUsed[varData.implyEnemyCond]) then
+			   (varData.implyEnemyCond and self.build.calcsTab.mainEnv.enemyConditionsUsed[varData.implyEnemyCond]) then
 				return true
 			end
 		end
@@ -306,7 +396,7 @@ function ConfigTabClass:ConfigTab(build)
 			local control
 			if varData.type == "check" then
 				control = new("CheckBoxControl"):CheckBoxControl({ "TOPLEFT", lastSection, "TOPLEFT" }, { 234, 0, 18 }, varData.label, function(state)
-					self.configSets[self.activeConfigSetId].input[varData.var] = state
+					self.configSets[self.activeConfigSetId].input[self:InputKey(varData.var)] = state
 					self:AddUndoState()
 					self:BuildModList()
 					self.build.buildFlag = true
@@ -316,7 +406,7 @@ function ConfigTabClass:ConfigTab(build)
 					if placeholder then
 						self.configSets[self.activeConfigSetId].placeholder[varData.var] = tonumber(buf)
 					else
-						self.configSets[self.activeConfigSetId].input[varData.var] = tonumber(buf)
+						self.configSets[self.activeConfigSetId].input[self:InputKey(varData.var)] = tonumber(buf)
 						self:AddUndoState()
 						self:BuildModList()
 					end
@@ -324,7 +414,7 @@ function ConfigTabClass:ConfigTab(build)
 				end)
 			elseif varData.type == "list" then
 				control = new("DropDownControl"):DropDownControl({ "TOPLEFT", lastSection, "TOPLEFT" }, { 234, 0, 118, 16 }, varData.list, function(index, value)
-					self.configSets[self.activeConfigSetId].input[varData.var] = value.val
+					self.configSets[self.activeConfigSetId].input[self:InputKey(varData.var)] = value.val
 					self:AddUndoState()
 					self:BuildModList()
 					self.build.buildFlag = true
@@ -334,7 +424,7 @@ function ConfigTabClass:ConfigTab(build)
 					if placeholder then
 						self.configSets[self.activeConfigSetId].placeholder[varData.var] = tostring(buf)
 					else
-						self.configSets[self.activeConfigSetId].input[varData.var] = tostring(buf)
+						self.configSets[self.activeConfigSetId].input[self:InputKey(varData.var)] = tostring(buf)
 						self:AddUndoState()
 						self:BuildModList()
 					end
@@ -345,7 +435,7 @@ function ConfigTabClass:ConfigTab(build)
 					if placeholder then
 						self.configSets[self.activeConfigSetId].placeholder[varData.var] = tostring(buf)
 					else
-						self.configSets[self.activeConfigSetId].input[varData.var] = tostring(buf)
+						self.configSets[self.activeConfigSetId].input[self:InputKey(varData.var)] = tostring(buf)
 						self:AddUndoState()
 						self:BuildModList()
 					end
@@ -393,10 +483,11 @@ function ConfigTabClass:ConfigTab(build)
 			if varData.type == "check" and varData.apply then
 				local optionMods = { player = new("ModList"):ModList(), enemy = new("ModList"):ModList() }
 				varData.apply(true, optionMods.player, optionMods.enemy, self.build)
-				local sourcesRevision, sources
+				local sourcesRevision, sourcesActor, sources
 				conditionSources = function()
-					if sourcesRevision ~= self.build.outputRevision then
+					if sourcesRevision ~= self.build.outputRevision or sourcesActor ~= self.configActor then
 						sourcesRevision = self.build.outputRevision
+						sourcesActor = self.configActor
 						sources = self:GetConditionSources(optionMods)
 					end
 					return sources
@@ -423,7 +514,7 @@ function ConfigTabClass:ConfigTab(build)
 			end
 			if varData.ifOption then
 				t_insert(shownFuncs, listOrSingleIfOption(varData.ifOption, function(ifOption)
-					return self.configSets[self.activeConfigSetId].input[ifOption]
+					return self:GetInput(ifOption)
 				end))
 			end
 			if varData.ifCond then
@@ -431,36 +522,14 @@ function ConfigTabClass:ConfigTab(build)
 					if implyCond(varData) then
 						return true
 					end
-					return self.build.calcsTab.mainEnv.conditionsUsed[ifOption]
+					return used().conditionsUsed[ifOption]
 				end))
 				t_insert(tooltipFuncs, listOrSingleIfTooltip(varData.ifCond, function(ifOption)
 					if not launch.devModeAlt then
 						return
 					end
 					local out
-					local mods = self.build.calcsTab.mainEnv.conditionsUsed[ifOption]
-					if not mods then
-						return out
-					end
-					for _, mod in ipairs(mods) do
-						out = (out and out.."\n" or "") .. modLib.formatMod(mod) .. "|" .. mod.source
-					end
-					return out
-				end))
-			end
-			if varData.ifMinionCond then
-				t_insert(shownFuncs, listOrSingleIfOption(varData.ifMinionCond, function(ifOption)
-					if implyCond(varData) then
-						return true
-					end
-					return self.build.calcsTab.mainEnv.minionConditionsUsed[ifOption]
-				end))
-				t_insert(tooltipFuncs, listOrSingleIfTooltip(varData.ifMinionCond, function(ifOption)
-					if not launch.devModeAlt then
-						return
-					end
-					local out
-					local mods = self.build.calcsTab.mainEnv.minionConditionsUsed[ifOption]
+					local mods = used().conditionsUsed[ifOption]
 					if not mods then
 						return out
 					end
@@ -497,14 +566,14 @@ function ConfigTabClass:ConfigTab(build)
 					if implyCond(varData) then
 						return true
 					end
-					return self.build.calcsTab.mainEnv.multipliersUsed[ifOption]
+					return used().multipliersUsed[ifOption]
 				end))
 				t_insert(tooltipFuncs, listOrSingleIfTooltip(varData.ifMult, function(ifOption)
 					if not launch.devModeAlt then
 						return
 					end
 					local out
-					local mods = self.build.calcsTab.mainEnv.multipliersUsed[ifOption]
+					local mods = used().multipliersUsed[ifOption]
 					if not mods then
 						return out
 					end
@@ -541,14 +610,14 @@ function ConfigTabClass:ConfigTab(build)
 					if implyCond(varData) then
 						return true
 					end
-					return self.build.calcsTab.mainEnv.perStatsUsed[ifOption] or self.build.calcsTab.mainEnv.enemyMultipliersUsed[ifOption]
+					return used().perStatsUsed[ifOption] or self.build.calcsTab.mainEnv.enemyMultipliersUsed[ifOption]
 				end))
 				t_insert(tooltipFuncs, listOrSingleIfTooltip(varData.ifStat, function(ifOption)
 					if not launch.devModeAlt then
 						return
 					end
 					local out
-					local mods = self.build.calcsTab.mainEnv.perStatsUsed[ifOption]
+					local mods = used().perStatsUsed[ifOption]
 					if mods then
 						for _, mod in ipairs(mods) do
 							out = (out and out.."\n" or "") .. modLib.formatMod(mod) .. "|" .. mod.source
@@ -611,26 +680,23 @@ function ConfigTabClass:ConfigTab(build)
 			if ifFlag then
 				t_insert(shownFuncs, listOrSingleIfOption(ifFlag, function(ifOption)
 					local mainEnv = self.build.calcsTab.mainEnv
-					if varData.ifPlayerFlag and mainEnv.minion then
+					local actor = self:GetActor()
+					-- The flags of a skill that summons minions can be from supports that only affect those
+					if varData.ifPlayerFlag and mainEnv.minion and actor == mainEnv.player then
 						return false
 					end
-					local skillModList = mainEnv.player.mainSkill.skillModList
-					local skillFlags = mainEnv.player.mainSkill.activeEffect.statSet.skillFlags
+					local skillModList = actor.mainSkill.skillModList
+					local skillFlags = actor.mainSkill.activeEffect.statSet.skillFlags
 					-- Check both the skill mods for flags and flags that are set via calcPerform
 					if skillFlags[ifOption] or skillModList:Flag(nil, ifOption) then
 						return true
 					end
-					if mainEnv.minion then
+					-- Shared options are also relevant if only the minion has the flag
+					if mainEnv.minion and not perActorOptions[varData] then
 						skillModList = mainEnv.minion.mainSkill.skillModList
 						skillFlags = mainEnv.minion.mainSkill.activeEffect.statSet.skillFlags
 						return skillFlags[ifOption] or skillModList:Flag(nil, ifOption)
 					end
-				end))
-			end
-			if varData.ifMinionFlag then
-				t_insert(shownFuncs, listOrSingleIfOption(varData.ifMinionFlag, function(ifOption)
-					local minion = self.build.calcsTab.mainEnv.minion
-					return minion and minion.modDB and minion.modDB:Flag(nil, ifOption)
 				end))
 			end
 			if varData.ifMod then
@@ -638,14 +704,14 @@ function ConfigTabClass:ConfigTab(build)
 					if implyCond(varData) then
 						return true
 					end
-					return self.build.calcsTab.mainEnv.modsUsed[ifOption]
+					return used().modsUsed[ifOption]
 				end))
 				t_insert(tooltipFuncs, listOrSingleIfTooltip(varData.ifMod, function(ifOption)
 					if not launch.devModeAlt then
 						return
 					end
 					local out
-					local mods = self.build.calcsTab.mainEnv.modsUsed[ifOption]
+					local mods = used().modsUsed[ifOption]
 					if not mods then
 						return out
 					end
@@ -661,7 +727,7 @@ function ConfigTabClass:ConfigTab(build)
 						if not calcLib.getGameIdFromGemName(ifOption, true) then
 							return false
 						end
-						for skill,_ in pairs(self.build.calcsTab.mainEnv.skillsUsed) do
+						for skill, _ in pairs(used().skillsUsed) do
 							if calcLib.isGemIdSame(skill, ifOption, true) then
 								return true
 							end
@@ -670,13 +736,13 @@ function ConfigTabClass:ConfigTab(build)
 					end))
 				else
 					t_insert(shownFuncs, listOrSingleIfOption(varData.ifSkill, function(ifOption)
-						return self.build.calcsTab.mainEnv.skillsUsed[ifOption]
+						return used().skillsUsed[ifOption]
 					end))
 				end
 			end
 			if varData.ifSkillType then
 				t_insert(shownFuncs, listOrSingleIfOption(varData.ifSkillType, function(ifOption)
-					for _, activeSkill in ipairs(self.build.calcsTab.mainEnv.player.activeSkillList) do
+					for _, activeSkill in ipairs(self:GetActor().activeSkillList) do
 						-- only checking flags of skill in main env. rework may be required
 						if activeSkill.skillTypes[ifOption] then
 							return true
@@ -687,7 +753,7 @@ function ConfigTabClass:ConfigTab(build)
 			end
 			if varData.ifSkillFlag then
 				t_insert(shownFuncs, listOrSingleIfOption(varData.ifSkillFlag, function(ifOption)
-					for _, activeSkill in ipairs(self.build.calcsTab.mainEnv.player.activeSkillList) do
+					for _, activeSkill in ipairs(self:GetActor().activeSkillList) do
 						-- only checking flags of skill in main env. rework may be required
 						if activeSkill.activeEffect.statSet.skillFlags[ifOption] then
 							return true
@@ -698,7 +764,7 @@ function ConfigTabClass:ConfigTab(build)
 			end
 			if varData.ifSkillData then
 				t_insert(shownFuncs, listOrSingleIfOption(varData.ifSkillData, function(ifOption)
-					for _, activeSkill in ipairs(self.build.calcsTab.mainEnv.player.activeSkillList) do
+					for _, activeSkill in ipairs(self:GetActor().activeSkillList) do
 						if activeSkill.skillData[ifOption] then
 							return true
 						end
@@ -708,7 +774,7 @@ function ConfigTabClass:ConfigTab(build)
 			end
 			if varData.ifGemFamily then
 				t_insert(shownFuncs, listOrSingleIfOption(varData.ifGemFamily, function(ifOption)
-					for _, activeSkill in ipairs(self.build.calcsTab.mainEnv.player.activeSkillList) do
+					for _, activeSkill in ipairs(self:GetActor().activeSkillList) do
 						for _, support in ipairs(activeSkill.supportList) do
 							if support.gemData and support.gemData.gemFamily == ifOption then
 								return true
@@ -754,7 +820,7 @@ function ConfigTabClass:ConfigTab(build)
 			if not varData.doNotHighlight then
 				control.borderFunc = function()
 					local shown = type(innerShown) == "boolean" and innerShown or innerShown()
-					local cur = self.configSets[self.activeConfigSetId].input[varData.var]
+					local cur = self:GetInput(varData.var)
 					local def = self:GetDefaultState(varData.var, type(cur))
 					if cur ~= nil and cur ~= def then
 						if not shown then
@@ -772,14 +838,14 @@ function ConfigTabClass:ConfigTab(build)
 						return false
 					end
 					local shown = type(innerShown) == "boolean" and innerShown or innerShown()
-					local cur = self.configSets[self.activeConfigSetId].input[varData.var]
+					local cur = self:GetInput(varData.var)
 					local def = self:GetDefaultState(varData.var, type(cur))
 					return not shown and cur ~= nil and cur ~= def or shown
 				end
 				local innerLabel = labelControl.label
 				labelControl.label = function()
 					local shown = type(innerShown) == "boolean" and innerShown or innerShown()
-					local cur = self.configSets[self.activeConfigSetId].input[varData.var]
+					local cur = self:GetInput(varData.var)
 					local def = self:GetDefaultState(varData.var, type(cur))
 					if not shown and cur ~= nil and cur ~= def then
 						return colorCodes.NEGATIVE..StripEscapes(innerLabel)
@@ -803,7 +869,8 @@ function ConfigTabClass:ConfigTab(build)
 
 					local shown = type(innerShown) == "boolean" and innerShown or innerShown()
 					local inputs = self.configSets[self.activeConfigSetId].input
-					local cur = inputs[varData.var]
+					local inputKey = self:InputKey(varData.var)
+					local cur = self:GetInput(varData.var)
 					local def = self:GetDefaultState(varData.var, type(cur))
 					if not shown and cur ~= nil and cur ~= def then
 						tooltip:AddLine(14, colorCodes.NEGATIVE.."This config option is conditional with missing source and is invalid.")
@@ -829,14 +896,15 @@ function ConfigTabClass:ConfigTab(build)
 									outputCache = {}
 									outputCacheRevision = self.build.outputRevision
 								end
-								local key = string.format("%s:%s", tostring(valueMapped), tostring(cur))
+								local key = string.format("%s:%s:%s", inputKey, tostring(valueMapped), tostring(cur))
 								if not outputCache[key] then
-									inputs[varData.var] = valueMapped
+									local stored = inputs[inputKey]
+									inputs[inputKey] = valueMapped
 									self:BuildModList()
 
 									outputCache[key] = self.calcFunc()
 
-									inputs[varData.var] = cur
+									inputs[inputKey] = stored
 									self:BuildModList()
 								end
 								-- building the mod lists flags the build for a
@@ -867,7 +935,7 @@ function ConfigTabClass:ConfigTab(build)
 			local ownSection = lastSection
 			local eligibleShown = control.shown
 			control.shown = function()
-				if isCollapsed(ownSection) then
+				if isCollapsed(ownSection) or self.configActor ~= "PLAYER" and not perActorOptions[varData] then
 					return false
 				end
 				return type(eligibleShown) == "boolean" and eligibleShown or eligibleShown()
@@ -888,7 +956,7 @@ function ConfigTabClass:ConfigTab(build)
 			self.build.buildFlag = true
 		end)
 		self.controls.customModsAddBlock.shown = function()
-			return not isCollapsed(self.customSection)
+			return self.configActor == "PLAYER" and not isCollapsed(self.customSection)
 		end
 		self.customModsBlockControls = { }
 		self:UpdateCustomModsControls()
@@ -901,6 +969,69 @@ function ConfigTabClass:IsSectionCollapsed(section)
 	return section.collapsed and not self.controls.search.buf:match("%S")
 end
 
+-- The player or the minion that is selected
+---@return Actor
+function ConfigTabClass:GetActor()
+	local mainEnv = self.build.calcsTab.mainEnv
+	return mainEnv.configMinions[self.configActor] or mainEnv.player
+end
+
+-- The name under which the selected actor's value for an option is stored
+function ConfigTabClass:InputKey(var)
+	if self.configActor ~= "PLAYER" and perActorVars[var] then
+		return self.configActor .. ":" .. var
+	end
+	return var
+end
+
+-- The selected actor's value for an option. Only the player's defaults are stored in the config set
+function ConfigTabClass:GetInput(var)
+	if self:InputKey(var) ~= var then
+		return self:GetMinionInput(self.configActor, var)
+	end
+	return self.configSets[self.activeConfigSetId].input[var]
+end
+
+-- The value of a per-actor option for a minion
+---@param configKey string
+---@param var string
+function ConfigTabClass:GetMinionInput(configKey, var)
+	local value = self.configSets[self.activeConfigSetId].input[configKey .. ":" .. var]
+	if value == nil then
+		local varData = perActorVars[var]
+		return varData.defaultIndex and varData.list[varData.defaultIndex].val or varData.defaultState
+	end
+	return value
+end
+
+---@param actor string "PLAYER" or the config key of a minion
+function ConfigTabClass:SetConfigActor(actor)
+	if self.configActor ~= actor then
+		self.configActor = actor
+		self:UpdateControls()
+	end
+end
+
+---@param configKey string
+function ConfigTabClass:GetMinionLabel(configKey)
+	local minionData = data.minions[configKey]
+	return minionData and minionData.name:gsub("^%[DNT%] ", "") or "Player minions"
+end
+
+function ConfigTabClass:UpdateActorSelect()
+	local actors = { { label = "Player and enemy", actor = "PLAYER" } }
+	local selected = self.configActor == "PLAYER"
+	local mainEnv = self.build.calcsTab.mainEnv
+	for configKey in pairsSortByKey(mainEnv and mainEnv.configMinions or {}) do
+		t_insert(actors, { label = self:GetMinionLabel(configKey), actor = configKey })
+		selected = selected or configKey == self.configActor
+	end
+	self.controls.actorSelect:SetList(actors)
+	if not selected then
+		self:SetConfigActor("PLAYER")
+	end
+	self.controls.actorSelect:SelByValue(self.configActor, "actor")
+end
 function ConfigTabClass:Load(xml, fileName)
 	self.activeConfigSetId = 1
 	self.configSets = { }
@@ -999,6 +1130,13 @@ function ConfigTabClass:Load(xml, fileName)
 				configSet.input.reservedNightguard = configSet.input.reservedNightguard or configSet.input.reservedDarkness
 				configSet.input.reservedDarkness = nil
 			end
+			for legacyVar, var in pairs(legacyMinionOptions) do
+				local key = "Minions:" .. var
+				if configSet.input[key] == nil then
+					configSet.input[key] = configSet.input[legacyVar]
+				end
+				configSet.input[legacyVar] = nil
+			end
 			configSet.input.customMods = nil
 		end
 	end
@@ -1008,6 +1146,7 @@ function ConfigTabClass:Load(xml, fileName)
 end
 
 function ConfigTabClass:GetDefaultState(var, varType)
+	var = var and var:match(":(.+)$") or var -- Minions have the same defaults as the player
 	if self.configSets[self.activeConfigSetId].placeholder[var] ~= nil then
 		return self.configSets[self.activeConfigSetId].placeholder[var]
 	end
@@ -1077,14 +1216,14 @@ end
 function ConfigTabClass:UpdateControls()
 	for var, control in pairs(self.varControls) do
 		if control._className == "EditControl" or control._className == "ResizableEditControl" then
-			control:SetText(tostring(self.configSets[self.activeConfigSetId].input[var] or ""))
+			control:SetText(tostring(self:GetInput(var) or ""))
 			if self.configSets[self.activeConfigSetId].placeholder[var] then
 				control:SetPlaceholder(tostring(self.configSets[self.activeConfigSetId].placeholder[var]))
 			end
 		elseif control._className == "CheckBoxControl" then
-			control.state = self.configSets[self.activeConfigSetId].input[var]
+			control.state = self:GetInput(var)
 		elseif control._className == "DropDownControl" then
-			control:SelByValue(self.configSets[self.activeConfigSetId].input[var] or self:GetDefaultState(var), "val")
+			control:SelByValue(self:GetInput(var) or self:GetDefaultState(var), "val")
 		end
 	end
 	self:UpdateCustomModsControls()
@@ -1096,6 +1235,7 @@ function ConfigTabClass:Draw(viewPort, inputEvents)
 	self.width = viewPort.width
 	self.height = viewPort.height
 
+	self:UpdateActorSelect()
 	for _, event in ipairs(inputEvents) do
 		if event.type == "KeyDown" then
 			if event.key == "z" and IsKeyDown("CTRL") then
@@ -1203,7 +1343,8 @@ function ConfigTabClass:GetConditionSources(optionMods)
 		for _, optionMod in ipairs(mods) do
 			if optionMod.type == "FLAG" and optionMod.name:match("^Condition:") then
 				local granted = false
-				for _, row in ipairs(env[actor].modDB:Tabulate("FLAG", nil, optionMod.name)) do
+				local modDB = actor == "player" and self:GetActor().modDB or env[actor].modDB
+				for _, row in ipairs(modDB:Tabulate("FLAG", nil, optionMod.name)) do
 					local source = row.mod.source
 					if row.value and source and source ~= optionMod.source and source ~= "Base" then
 						granted = true
@@ -1234,29 +1375,8 @@ function ConfigTabClass:BuildModList()
 	local input = self.configSets[self.activeConfigSetId].input
 	local placeholder = self.configSets[self.activeConfigSetId].placeholder
 	self:UpdateLevel() -- enemy level handled here because it's needed to correctly set boss stats
-	for _, varData in ipairs(varList) do
-		if varData.apply then
-			if varData.type == "check" then
-				if input[varData.var] then
-					varData.apply(true, modList, enemyModList, self.build)
-				end
-			elseif varData.type == "count" or varData.type == "integer" or varData.type == "countAllowZero" or varData.type == "float" then
-				if input[varData.var] and (input[varData.var] ~= 0 or varData.type ~= "count") then
-					varData.apply(input[varData.var], modList, enemyModList, self.build)
-				elseif placeholder[varData.var] and (placeholder[varData.var] ~= 0 or varData.type ~= "count") then
-					varData.apply(placeholder[varData.var], modList, enemyModList, self.build)
-				end
-			elseif varData.type == "list" then
-				if input[varData.var] then
-					varData.apply(input[varData.var], modList, enemyModList, self.build)
-				end
-			elseif varData.type == "text" then
-				if input[varData.var] then
-					varData.apply(input[varData.var], modList, enemyModList, self.build)
-				end
-			end
-		end
-	end
+	self.minionModLists = {}
+	applyOptions(input, placeholder, modList, enemyModList, self.build)
 	-- Apply Custom Modifier groups
 	local customModsList = self.configSets[self.activeConfigSetId].customModsList
 	local hasBlockText = false
@@ -1300,6 +1420,23 @@ function ConfigTabClass:BuildModList()
 	end
 end
 
+-- Mods from the options set for a minion
+---@param configKey string
+---@return ModList modList
+---@return ModList enemyModList
+function ConfigTabClass:GetMinionModLists(configKey)
+	local lists = self.minionModLists[configKey]
+	if not lists then
+		local input = {}
+		for var in pairs(perActorVars) do
+			input[var] = self:GetMinionInput(configKey, var)
+		end
+		lists = { player = new("ModList"):ModList(), enemy = new("ModList"):ModList() }
+		applyOptions(input, self.configSets[self.activeConfigSetId].placeholder, lists.player, lists.enemy, self.build, perActorVars)
+		self.minionModLists[configKey] = lists
+	end
+	return lists.player, lists.enemy
+end
 function ConfigTabClass:ImportCalcSettings()
 	local input = self.configSets[self.activeConfigSetId].input
 	local calcsInput = self.build.calcsTab.input
@@ -1455,7 +1592,7 @@ function ConfigTabClass:UpdateCustomModsControls()
 	for index, block in ipairs(configSet.customModsList) do
 		local blockControl = new("CustomModBlockControl"):CustomModBlockControl({"TOPLEFT", self.customSection, "TOPLEFT"}, {8, 0, 344, 120}, self, index, block)
 		blockControl.shown = function()
-			return not self:IsSectionCollapsed(self.customSection)
+			return self.configActor == "PLAYER" and not self:IsSectionCollapsed(self.customSection)
 		end
 		t_insert(self.customModsBlockControls, blockControl)
 		self.controls["customModsBlock" .. index] = blockControl

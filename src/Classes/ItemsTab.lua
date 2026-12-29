@@ -2865,7 +2865,7 @@ function ItemsTabClass:IsItemValidForSlot(item, slotName, itemSet, flagState)
 		return true
 	elseif item.type == slotType then
 		return true
-	elseif item.type == "Jewel" and slotName:match("Jewel Socket") and not (item.rarity == "UNIQUE") then
+	elseif item.type == "Jewel" and slotName:match("Jewel Socket") and item.rarity ~= "UNIQUE" and item.rarity ~= "RELIC" then
 		local parentSlotName = slotName:gsub(" Jewel Socket %d", "") -- Ring 1 Jewel Socket 1 -> Ring 1
 		local slotItem = itemSet[parentSlotName] and self.items[itemSet[parentSlotName].selItemId]
 		-- Sekhema's Resolve restricts which base jewel can be socketed, other items (Tabula only for now) have no restriction
@@ -3934,6 +3934,47 @@ function ItemsTabClass:FormatItemSource(text)
 			   :gsub("prophecy{([^}]+)}",colorCodes.PROPHECY.."%1"..colorCodes.SOURCE)
 end
 
+-- Compares the item in the main skill minion's item set without changing the player's equipment
+function ItemsTabClass:AddMinionItemCompareToTooltip(tooltip, item, hoveredSlot, calcFunc, calcBase)
+	local minion = self.build.calcsTab.mainEnv.minion
+	local itemSet = minion and minion.itemSet
+	if not itemSet then
+		return
+	end
+	local hoveredSlotName = type(hoveredSlot) == "table" and hoveredSlot.slotName or hoveredSlot
+	local slotNames = { }
+	for slotName in pairsSortByKey(minion.uses) do
+		t_insert(slotNames, slotName)
+		local parentItem = minion.itemList[slotName]
+		for i = 1, parentItem and parentItem.jewelSocketCount or 0 do
+			t_insert(slotNames, slotName .. " Jewel Socket " .. i)
+		end
+	end
+	for _, slotName in ipairs(slotNames) do
+		local setSlotName = weaponSetSlotName(slotName, itemSet.weaponSet)
+		-- A slot being hovered belongs to the active item set
+		local affected = not main.slotOnlyTooltips or not hoveredSlot or itemSet.id == self.activeItemSetId and hoveredSlotName == setSlotName
+		local usable = item.type == "Jewel" or not self.slots[slotName].weaponSet or itemLib.canEquipMinionWeapon(minion.type, item)
+		if affected and usable and self:IsItemValidForSlot(item, setSlotName, itemSet, {}) then
+			local selItem = self.items[itemSet[setSlotName].selItemId]
+			local minionItems = { id = itemSet.id, [slotName] = item ~= selItem and item or false }
+			local tags = item.base.tags
+			-- An off-hand already held alongside a two-hander stays when swapping to another weapon that allows it
+			local keepsOffHand = selItem and selItem.base.tags.twohand and (tags.axe or tags.mace or tags.sword)
+			if slotName == "Weapon 1" and item ~= selItem and tags.twohand and not keepsOffHand then
+				minionItems["Weapon 2"] = false
+			end
+			local header
+			if item == selItem then
+				header = s_format("^7Removing this item from %s's %s will give you:", minion.minionData.name, slotName)
+			else
+				header = s_format("^7Equipping this item in %s's %s will give you:%s", minion.minionData.name, slotName,
+					selItem and "\n(replacing " .. colorCodes[selItem.rarity] .. selItem.name .. "^7)" or "")
+			end
+			self.build:AddStatComparesToTooltip(tooltip, calcBase, calcFunc({ minionItems = minionItems }), header)
+		end
+	end
+end
 function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 	local fontSizeSmall = main.showFlavourText and 16 or 14
 	local fontSizeBig = main.showFlavourText and 18 or 16
@@ -4711,6 +4752,7 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 		end
 
 		tooltip:AddLine(14, colorCodes.TIP .. "Tip: Press Ctrl+D"..itemTabHint.." to disable the display of stat differences.")
+		self:AddMinionItemCompareToTooltip(tooltip, item, slot, calcFunc, calcBase)
 
 		local function getReplacedItemAndOutput(compareSlot)
 			local selItem = self.items[compareSlot.selItemId]
@@ -4722,11 +4764,13 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 				selItem, output = getReplacedItemAndOutput(compareSlot)
 			end
 			local header
+			-- The label of a jewel socket doesn't say which item it is in
+			local slotLabel = compareSlot.parentSlot and baseWeaponSlotName(compareSlot.slotName) or compareSlot.label or compareSlot.slotName
 			if item == selItem then
-				header = "^7Removing this item from " .. compareSlot.label .. " will give you:"
+				header = "^7Removing this item from " .. slotLabel .. " will give you:"
 			else
 				header = string.format("^7Equipping this item in %s will give you:%s",
-					compareSlot.label or compareSlot.slotName,
+					slotLabel,
 					selItem and "\n(replacing " .. colorCodes[selItem.rarity] .. selItem.name .. "^7)" or "")
 			end
 			self.build:AddStatComparesToTooltip(tooltip, calcBase, output, header)
