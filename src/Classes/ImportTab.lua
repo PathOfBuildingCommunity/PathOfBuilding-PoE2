@@ -996,13 +996,10 @@ function ImportTabClass:ImportPassiveTreeAndJewels(charData)
 		
 		if changeAttributeIndex > 0 then
 			self.build.spec:SwitchAttributeNode(id, changeAttributeIndex)
-			local node = self.build.spec.nodes[id]
-
-			if node then
-				self.build.spec:ReplaceNode(node, self.build.spec.hashOverrides[id])
-			end
 		end
 	end
+	-- Applies the overrides before timeless jewel conquests add to them
+	self.build.spec:BuildAllDependsAndPaths()
 
 	self.build.spec:AddUndoState()
 	self:ImportQuestRewardConfig(charPassiveData.quest_stats)
