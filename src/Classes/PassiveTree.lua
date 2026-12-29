@@ -437,7 +437,9 @@ function PassiveTreeClass:PassiveTree(treeVersion)
 	end
 	
 	-- Build ModList for legion jewels
+	self.legion.nodesById = { }
 	for _, node in pairs(self.legion.nodes) do
+		self.legion.nodesById[node.id] = node
 		-- Determine node type
 		if node.m then
 			node.type = "Mastery"

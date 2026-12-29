@@ -1734,6 +1734,7 @@ function PassiveSpecClass:BuildAllDependsAndPaths()
 							end
 							if item.jewelData.conqueredBy then
 								node.conqueredBy = item.jewelData.conqueredBy
+								node.conqueredSocket = nodeId
 							end
 						end
 					end
@@ -1809,180 +1810,29 @@ function PassiveSpecClass:BuildAllDependsAndPaths()
 		-- If node is conquered, replace it or add mods
 		if node.conqueredBy and node.type ~= "Socket" then
 			local conqueredBy = node.conqueredBy
-			local legionNodes = self.tree.legion.nodes
-			local legionAdditions = self.tree.legion.additions
-
-			-- FIXME - continue implementing
-			local jewelType = 5
-			if conqueredBy.conqueror.type == "kalguur" then
-				jewelType = 1
-			elseif conqueredBy.conqueror.type == "abyss" then
-				jewelType = 2
-			end
-			local seed = conqueredBy.id
-			if jewelType == 5 then
-				seed = seed / 20
-			end
-
-			local replaceHelperFunc = function(statToFix, statKey, statMod, value)
-				if statMod.fmt == "g" then -- note the only one we actually care about is "Ritual of Flesh" life regen
-					if statKey:find("per_minute") then
-						value = round(value / 60, 1)
-					elseif statKey:find("permyriad") then
-						value = value / 100
-					elseif statKey:find("_ms") then
-						value = value / 1000
-					end
-				end
-				--if statMod.fmt == "d" then -- only ever d or g, and we want both past here
-				if statMod.min ~= statMod.max then
-					return statToFix:gsub("%(" .. statMod.min .. "%-" .. statMod.max .. "%)", value)
-				elseif statMod.min ~= value then -- only true for might/legacy of the vaal which can combine stats
-					return statToFix:gsub(statMod.min, value)
-				end
-				return statToFix -- if it doesn't need to be changed
-			end
+			local legionNodesById = self.tree.legion.nodesById
 
 			if node.type == "Notable" then
-				-- todo: update once we get seed data
-				--local jewelDataTbl = { }
-				--if seed ~= m_max(m_min(seed, data.timelessJewelSeedMax[jewelType]), data.timelessJewelSeedMin[jewelType]) then
-				--	ConPrintf("ERROR: Seed " .. seed .. " is outside of valid range [" .. data.timelessJewelSeedMin[jewelType] .. " - " .. data.timelessJewelSeedMax[jewelType] .. "] for jewel type: " .. data.timelessJewelTypes[jewelType])
-				--else
-				--	jewelDataTbl = data.readLUT(conqueredBy.id, node.id, jewelType)
-				--end
-				----print("Need to Update: " .. node.id .. " [" .. node.dn .. "]")
-				--if not next(jewelDataTbl) then
-				--	ConPrintf("Missing LUT: " .. data.timelessJewelTypes[jewelType])
-				--else
-				--	if jewelType == 1 then
-				--		local headerSize = #jewelDataTbl
-				--		-- FIXME: complete implementation of this. Need to set roll values for stats
-				--		--        based on their `fmt` specification
-				--		if headerSize == 2 or headerSize == 3 then
-				--			self:ReplaceNode(node, legionNodes[jewelDataTbl[1] + 1 - data.timelessJewelAdditions])
-				--
-				--			for i, repStat in ipairs(legionNodes[jewelDataTbl[1] + 1 - data.timelessJewelAdditions].sd) do
-				--				local statKey = legionNodes[jewelDataTbl[1] + 1 - data.timelessJewelAdditions].sortedStats[i]
-				--				local statMod = legionNodes[jewelDataTbl[1] + 1 - data.timelessJewelAdditions].stats[statKey]
-				--				repStat = replaceHelperFunc(repStat, statKey, statMod, jewelDataTbl[statMod.index + 1])
-				--				self:NodeAdditionOrReplacementFromString(node, repStat, i == 1) -- wipe mods on first run
-				--			end
-				--			-- should fix the stat values here (note headerSize == 3 has 2 values)
-				--		elseif headerSize == 6 or headerSize == 8 then
-				--			local bias = 0
-				--			for i,val in ipairs(jewelDataTbl) do
-				--				if i > (headerSize / 2) then
-				--					break
-				--				elseif val <= 21 then
-				--					bias = bias + 1
-				--				else
-				--					bias = bias - 1
-				--				end
-				--			end
-				--			if bias >= 0 then
-				--				self:ReplaceNode(node, legionNodes[77]) -- might of the vaal
-				--			else
-				--				self:ReplaceNode(node, legionNodes[78]) -- legacy of the vaal
-				--			end
-				--			local additions = {}
-				--			for i,val in ipairs(jewelDataTbl) do
-				--				if i <= (headerSize / 2) then
-				--					local roll = jewelDataTbl[i + headerSize / 2]
-				--					if not additions[val] then
-				--						additions[val] = roll
-				--					else
-				--						additions[val] = additions[val] + roll
-				--					end
-				--				else
-				--					break
-				--				end
-				--			end
-				--			for add, val in pairs(additions) do
-				--				local addition = legionAdditions[add + 1]
-				--				for _, addStat in ipairs(addition.sd) do
-				--					for k,statMod in pairs(addition.stats) do -- should only be 1 big, these didn't get changed so can't just grab index
-				--						addStat = replaceHelperFunc(addStat, k, statMod, val)
-				--					end
-				--					self:NodeAdditionOrReplacementFromString(node, addStat)
-				--				end
-				--			end
-				--		else
-				--			ConPrintf("Unhandled Glorious Vanity headerSize: " .. headerSize)
-				--		end
-				--	else
-				--		for _, jewelData in ipairs(jewelDataTbl) do
-				--			if jewelData >= data.timelessJewelAdditions then -- replace
-				--				jewelData = jewelData + 1 - data.timelessJewelAdditions
-				--				local legionNode = legionNodes[jewelData]
-				--				if legionNode then
-				--					self:ReplaceNode(node, legionNode)
-				--				else
-				--					ConPrintf("Unhandled 'replace' ID: " .. jewelData)
-				--				end
-				--			elseif jewelData then -- add
-				--				local addition = legionAdditions[jewelData + 1]
-				--				for _, addStat in ipairs(addition.sd) do
-				--					self:NodeAdditionOrReplacementFromString(node, " \n" .. addStat)
-				--				end
-				--			elseif next(jewelData) then
-				--				ConPrintf("Unhandled OP: " .. jewelData + 1)
-				--			end
-				--		end
-				--	end
-				--end
+				-- Timeless jewel LUTs are keyed by the jewel's alternate tree version
+				local jewelType = 7
+				if conqueredBy.conqueror.type == "kalguur" then
+					jewelType = 6
+				end
+				local legionId = data.readLUT(conqueredBy.id, node.conqueredSocket, node.id, jewelType)
+				if legionId then
+					self:ReplaceNode(node, legionNodesById[legionId])
+				end
 			elseif node.type == "Keystone" then
-				local matchStr = conqueredBy.conqueror.type .. "_keystone_" .. conqueredBy.conqueror.id
-				for _, legionNode in ipairs(legionNodes) do
-					if legionNode.id == matchStr then
-						self:ReplaceNode(node, legionNode)
-						break
-					end
+				local legionNode = legionNodesById[conqueredBy.conqueror.type .. "_keystone_" .. conqueredBy.conqueror.id]
+				if legionNode then
+					self:ReplaceNode(node, legionNode)
 				end
 			elseif node.type == "Normal" then
-			-- todo: update once we get seed data
-			--	if conqueredBy.conqueror.type == "vaal" then
-			--		local jewelDataTbl = { }
-			--		if seed ~= m_max(m_min(seed, data.timelessJewelSeedMax[jewelType]), data.timelessJewelSeedMin[jewelType]) then
-			--			ConPrintf("ERROR: Seed " .. seed .. " is outside of valid range [" .. data.timelessJewelSeedMin[jewelType] .. " - " .. data.timelessJewelSeedMax[jewelType] .. "] for jewel type: " .. data.timelessJewelTypes[jewelType])
-			--		else
-			--			jewelDataTbl = data.readLUT(conqueredBy.id, node.id, jewelType)
-			--		end
-			--		--print("Need to Update: " .. node.id .. " [" .. node.dn .. "]")
-			--		if not next(jewelDataTbl) then
-			--			ConPrintf("Missing LUT: " .. data.timelessJewelTypes[jewelType])
-			--		else
-			--			self:ReplaceNode(node, legionNodes[jewelDataTbl[1] + 1 - data.timelessJewelAdditions])
-			--			for i, repStat in ipairs(node.sd) do
-			--				local statKey = legionNodes[jewelDataTbl[1] + 1 - data.timelessJewelAdditions].sortedStats[i]
-			--				local statMod = legionNodes[jewelDataTbl[1] + 1 - data.timelessJewelAdditions].stats[statKey]
-			--				repStat = replaceHelperFunc(repStat, statKey, statMod, jewelDataTbl[2])
-			--				self:NodeAdditionOrReplacementFromString(node, repStat, true)
-			--			end
-			--		end
-			--	elseif conqueredBy.conqueror.type == "karui" then
-			--		local str = isValueInArray(attributes, node.dn) and "2" or "4"
-			--		self:NodeAdditionOrReplacementFromString(node, " \n+" .. str .. " to Strength")
-			--	elseif conqueredBy.conqueror.type == "maraketh" then
-			--		local dex = isValueInArray(attributes, node.dn) and "2" or "4"
-			--		self:NodeAdditionOrReplacementFromString(node, " \n+" .. dex .. " to Dexterity")
-			--	elseif conqueredBy.conqueror.type == "templar" then
-			--		if isValueInArray(attributes, node.dn) then
-			--			local legionNode = legionNodes[91] -- templar_devotion_node
-			--			self:ReplaceNode(node, legionNode)
-			--		else
-			--			self:NodeAdditionOrReplacementFromString(node, " \n+5 to Devotion")
-			--		end
-			--	elseif conqueredBy.conqueror.type == "eternal" then
-			--		local legionNode = legionNodes[110] -- eternal_small_blank
-			--		self:ReplaceNode(node, legionNode)
-			--	end
 				if conqueredBy.conqueror.type == "abyss" then
 					if isValueInArray(attributes, node.dn) then
 						self:NodeAdditionOrReplacementFromString(node, " \n+3 to Tribute")
 					else
-						local legionNode = legionNodes[201] -- abyss_small_tribute
-						self:ReplaceNode(node, legionNode)
+						self:ReplaceNode(node, legionNodesById["abyss_small_tribute"])
 					end
 				end
 			end
