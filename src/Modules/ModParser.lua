@@ -1471,6 +1471,7 @@ local preFlagList = {
 	["^scion: "] = { tag = { type = "Condition", var = "ConnectedToScionStart" } },
 	["^skills supported by spellslinger have "] = { tag = { type = "Condition", var = "SupportedBySpellslinger" } },
 	["^skills that have dealt a critical hit in the past 8 seconds deal "] = { tag = { type = "Condition", var = "CritInPast8Sec" } },
+	["^skills that have consumed an? (%a+) charge "] = function(charge) return { tag = { type = "Multiplier", var = "Removable" .. firstToUpper(charge) .. "Charge", limit = 1 } } end,
 	["^skills used while readied [hd][ae][va][el] "] = { tag = { type = "Condition", var = "Readied" } },
 	["^skills used while readied gain "] = { tag = { type = "Condition", var = "Readied" } },
 	["^opening blows [hd][ae][va][el] "] = { keywordFlags = KeywordFlag.Hit, tag = { type = "Condition", var = "OpeningBlow" } },
@@ -3132,6 +3133,7 @@ local specialModList = {
 	["exposure you inflict applies an extra (%-?%d+)%% to the affected resistance"] = function(num) return { mod("ExtraExposure", "BASE", -num) } end,
 	["exposure you inflict lowers the affected resistance by an additional (%-?%d+)%%"] = function(num) return { mod("ExtraExposure", "BASE", num) } end,
 	["exposure you inflict lowers resistances by an additional (%-?%d+)%%"] = function(num) return { mod("ExtraExposure", "BASE", num) } end,
+	["exposure you inflict does not expire on enemies affected by an elemental ailment"] = { }, -- Exposure has no duration in PoB
 	["cannot take reflected elemental damage"] = { mod("ElementalReflectedDamageTaken", "MORE", -100, { type = "GlobalEffect", effectType = "Global", unscalable = true }) },
 	["every %d+ seconds:"] = { },
 	["gain chilling conflux for %d seconds"] = {
