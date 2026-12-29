@@ -2867,6 +2867,15 @@ function calcs.perform(env, skipEHP)
 		if activeSkill.skillModList:Flag(nil, "ApplyCriticalWeakness") then
 			modDB:NewMod("ApplyCriticalWeakness", "FLAG", true)
 		end
+		if activeSkill.skillData.warcryGrantsArmourBreak then
+			-- Ferocious Roar triggers a socketed warcry instead of empowering attacks.
+			for _, support in ipairs(activeSkill.supportList) do
+				if support.srcInstance == activeSkill.activeEffect.srcInstance and not next(support.isSupporting) then
+					modDB:NewMod("Condition:CanArmourBreak", "FLAG", true, activeSkill.activeEffect.grantedEffect.modSource)
+					break
+				end
+			end
+		end
 		if activeSkill.skillData.sunderedArmourMagnitude or activeSkill.skillModList:Flag(nil, "CanSunderArmour") then
 			modDB:NewMod("Condition:CanSunderArmour", "FLAG", true)
 			if activeSkill.skillData.sunderedArmourMagnitude then

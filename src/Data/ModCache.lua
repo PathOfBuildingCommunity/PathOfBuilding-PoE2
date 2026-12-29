@@ -7956,18 +7956,15 @@ c["Break enemy Concentration on Hit equal to 100% of Damage Dealt"]={nil,"Break 
 c["Break enemy Concentration on Hit equal to 100% of Damage Dealt Enemies regain 10% of Concentration every second if they haven't lost Concentration in the past 5 seconds"]={nil,"Break enemy Concentration on Hit equal to 100% of Damage Dealt Enemies regain 10% of Concentration every second if they haven't lost Concentration in the past 5 seconds "}
 c["Break your Armour equal to 1% of Physical Damage you deal with Hits"]={nil,"Break your Armour equal to 1% of Physical Damage you deal with Hits "}
 c["Break your Armour equal to 1% of Physical Damage you deal with Hits Decimating Strike"]={nil,"Break your Armour equal to 1% of Physical Damage you deal with Hits Decimating Strike "}
-c["Breaks 125 Armour on Hit"]={nil,"Breaks 125 Armour on Hit "}
-c["Breaks 13 Armour on Hit"]={nil,"Breaks 13 Armour on Hit "}
-c["Breaks 150 Armour on Hit"]={nil,"Breaks 150 Armour on Hit "}
-c["Breaks 20 Armour on Hit"]={nil,"Breaks 20 Armour on Hit "}
-c["Breaks 200 Armour on Hit"]={nil,"Breaks 200 Armour on Hit "}
-c["Breaks 250 Armour on Hit"]={nil,"Breaks 250 Armour on Hit "}
-c["Breaks 250 Armour on Hit 172% increased Physical Damage"]={nil,"Breaks 250 Armour on Hit 172% increased Physical Damage "}
-c["Breaks 250 Armour on Hit Adds 53 to 86 Fire Damage"]={{[1]={flags=4,keywordFlags=0,name="FireMin",type="BASE",value=53},[2]={flags=4,keywordFlags=0,name="FireMax",type="BASE",value=86}},"Breaks 250    "}
-c["Breaks 40 Armour on Hit"]={nil,"Breaks 40 Armour on Hit "}
-c["Breaks 50 Armour on Hit"]={nil,"Breaks 50 Armour on Hit "}
-c["Breaks 50 Armour on Hit Inflicts Elemental Exposure when this Weapon Fully Breaks Armour"]={nil,"Breaks 50 Armour on Hit Inflicts Elemental Exposure when this Weapon Fully Breaks Armour "}
-c["Breaks 75 Armour on Hit"]={nil,"Breaks 75 Armour on Hit "}
+c["Breaks 125 Armour on Hit"]={{[1]={flags=0,keywordFlags=0,name="Condition:CanArmourBreak",type="FLAG",value=true}},nil}
+c["Breaks 13 Armour on Hit"]={{[1]={flags=0,keywordFlags=0,name="Condition:CanArmourBreak",type="FLAG",value=true}},nil}
+c["Breaks 150 Armour on Hit"]={{[1]={flags=0,keywordFlags=0,name="Condition:CanArmourBreak",type="FLAG",value=true}},nil}
+c["Breaks 20 Armour on Hit"]={{[1]={flags=0,keywordFlags=0,name="Condition:CanArmourBreak",type="FLAG",value=true}},nil}
+c["Breaks 200 Armour on Hit"]={{[1]={flags=0,keywordFlags=0,name="Condition:CanArmourBreak",type="FLAG",value=true}},nil}
+c["Breaks 250 Armour on Hit"]={{[1]={flags=0,keywordFlags=0,name="Condition:CanArmourBreak",type="FLAG",value=true}},nil}
+c["Breaks 40 Armour on Hit"]={{[1]={flags=0,keywordFlags=0,name="Condition:CanArmourBreak",type="FLAG",value=true}},nil}
+c["Breaks 50 Armour on Hit"]={{[1]={flags=0,keywordFlags=0,name="Condition:CanArmourBreak",type="FLAG",value=true}},nil}
+c["Breaks 75 Armour on Hit"]={{[1]={flags=0,keywordFlags=0,name="Condition:CanArmourBreak",type="FLAG",value=true}},nil}
 c["Breaks Armour equal to 40% of damage from Hits with this weapon"]={nil,"Breaks Armour equal to 40% of damage from Hits with this weapon "}
 c["Breaks Armour equal to 40% of damage from Hits with this weapon Fully Armour Broken enemies you kill with Hits Shatter"]={nil,"Breaks Armour equal to 40% of damage from Hits with this weapon Fully Armour Broken enemies you kill with Hits Shatter "}
 c["Brinerot Arc Chains an additional time"]={nil,"Brinerot Arc Chains an additional time "}
@@ -10003,10 +10000,10 @@ c["Hits Impale Frozen Enemies 5 times"]={nil,"Hits Impale Frozen Enemies 5 times
 c["Hits Inflict Corrupted Blood equal to 15% of Damage"]={nil,"Hits Inflict Corrupted Blood equal to 15% of Damage "}
 c["Hits Inflict Corrupted Blood equal to 25% of Damage"]={nil,"Hits Inflict Corrupted Blood equal to 25% of Damage "}
 c["Hits against you Break Armour equal to 50% of Physical Damage"]={nil,"Break Armour equal to 50% of Physical Damage "}
-end)();(function()
 c["Hits against you Break Armour equal to 60% of Physical Damage"]={nil,"Break Armour equal to 60% of Physical Damage "}
 c["Hits against you have 12% reduced Critical Damage Bonus"]={{[1]={flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={flags=4,keywordFlags=0,name="CritMultiplier",type="INC",value=-12}}}},nil}
 c["Hits against you have 15% reduced Critical Damage Bonus"]={{[1]={flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={flags=4,keywordFlags=0,name="CritMultiplier",type="INC",value=-15}}}},nil}
+end)();(function()
 c["Hits against you have 15% reduced Critical Damage Bonus per Socket filled"]={{[1]={flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={[1]={type="Multiplier",var="RunesSocketedIn{SlotName}"},flags=4,keywordFlags=0,name="CritMultiplier",type="INC",value=-15}}}},nil}
 c["Hits against you have 18% reduced Critical Damage Bonus per Socket filled"]={{[1]={flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={[1]={type="Multiplier",var="RunesSocketedIn{SlotName}"},flags=4,keywordFlags=0,name="CritMultiplier",type="INC",value=-18}}}},nil}
 c["Hits against you have 20% reduced Critical Damage Bonus"]={{[1]={flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={flags=4,keywordFlags=0,name="CritMultiplier",type="INC",value=-20}}}},nil}
