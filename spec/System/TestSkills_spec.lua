@@ -2654,6 +2654,38 @@ describe("TestSkills", function()
 		assert.are.equals(2, #restoredGroup.gemList)
 	end)
 
+	it("limits Cadigan's Forge modifiers to its granted skill", function()
+		local node = build.spec.nodes[15622]
+		assert.is_not_nil(node)
+		assert.is_true(build.spec:SwitchVariantNode(node.id, 51605))
+		node = build.spec.nodes[node.id]
+		node.alloc = true
+		build.spec.allocNodes[node.id] = node
+		build.skillsTab:PasteSocketGroup("Fireball 20/0  1")
+		recalculate()
+
+		local grantedGroup = findGrantedGroup("sourceNode", node)
+		assert.is_not_nil(grantedGroup)
+		local chosenSkill = selectActiveSkillById(grantedGroup, "MetaRemnantsOfKalguurPlayer")
+		local fireball
+		for _, group in ipairs(build.skillsTab.socketGroupList) do
+			fireball = selectActiveSkillById(group, "FireballPlayer")
+			if fireball then
+				break
+			end
+		end
+
+		assert.is_not_nil(chosenSkill)
+		assert.is_not_nil(fireball)
+		assert.are.equals("Tree:" .. node.id, chosenSkill.skillCfg.skillSource)
+		assert.is_nil(fireball.skillCfg.skillSource)
+		assert.is_true(chosenSkill.skillModList:Flag(chosenSkill.skillCfg, "NoBaseReservation"))
+		assert.is_not_true(fireball.skillModList:Flag(fireball.skillCfg, "NoBaseReservation"))
+		assert.is_true(chosenSkill.skillModList:Sum("INC", chosenSkill.skillCfg, "WardCostEfficiency") > 0)
+		assert.are.equals(0, fireball.skillModList:Sum("INC", fireball.skillCfg, "WardCostEfficiency"))
+		assert.are.equals(0, build.calcsTab.mainOutput.SpiritReserved)
+	end)
+
 	it("Test Subjugation exposure scales from player armour", function()
 		build.configTab.input.customMods = "+30000 to Armour"
 		build.configTab.input.bannerPlanted = true

@@ -79,6 +79,39 @@ describe("TestCombatStateConditions", function()
 		assert.are.equals(0, recalc().FireMin)
 	end)
 
+	it("requires a Blinded enemy to remain in Presence for Stolen Sight and scales it with Blind Effect", function()
+		const input = build.configTab.input
+		recalc("You have Stolen Sight while a Blinded enemy is in your presence")
+		const baseModDB = build.calcsTab.mainEnv.modDB
+		const baseAccuracy = baseModDB:More(nil, "Accuracy")
+		const baseEvasion = baseModDB:More(nil, "Evasion")
+		const baseCritChance = baseModDB:Sum("INC", nil, "CritChance")
+		assert.is_not_true(baseModDB:Flag(nil, "StolenSight"))
+
+		input.conditionEnemyBlinded = true
+		input.enemyMultiplierEnemyPresenceSeconds = 1
+		const activeOut = recalc()
+		const activeModDB = build.calcsTab.mainEnv.modDB
+		const activeAccuracy = activeModDB:More(nil, "Accuracy")
+		const activeEvasion = activeModDB:More(nil, "Evasion")
+		const activeCritChance = activeModDB:Sum("INC", nil, "CritChance")
+		assert.is_true(activeModDB:Flag(nil, "StolenSight"))
+		assert.is_true(activeAccuracy > baseAccuracy)
+		assert.is_true(activeEvasion > baseEvasion)
+		assert.is_true(activeCritChance > baseCritChance)
+
+		build.configTab.input.customMods ..= "\n20% increased Blind Effect"
+		const effectOut = recalc()
+		const effectModDB = build.calcsTab.mainEnv.modDB
+		const effectAccuracy = effectModDB:More(nil, "Accuracy")
+		const effectEvasion = effectModDB:More(nil, "Evasion")
+		const effectCritChance = effectModDB:Sum("INC", nil, "CritChance")
+		assert.is_true(effectModDB:Flag(nil, "StolenSight"))
+		assert.is_true(effectAccuracy > activeAccuracy)
+		assert.is_true(effectEvasion > activeEvasion)
+		assert.is_true(effectCritChance > activeCritChance)
+	end)
+
 	it("gates and toggles Ready Stance recently condition and implies UsedSkillRecently", function()
 		assertCleanParse("15% increased Damage if you have used a skill from Ready Stance Recently")
 
