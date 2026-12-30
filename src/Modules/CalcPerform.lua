@@ -2124,6 +2124,25 @@ function calcs.perform(env, skipEHP)
 		mergeKeystones(env)
 	end
 
+	do
+		local possession, possessionSource
+		for _, value in ipairs(modDB:Tabulate("LIST", nil, "SpiritPossession")) do
+			local candidate = data.spiritPossessions[value.value]
+			if not possession or candidate.priority < possession.priority then
+				possession = candidate
+				possessionSource = value.mod.source
+			end
+		end
+		for _, line in ipairs(possession or { }) do
+			local possessionMods, extra = modLib.parseMod(line)
+			if possessionMods and not extra then
+				for _, possessionMod in ipairs(possessionMods) do
+					modDB:AddMod(modLib.setSource(possessionMod, possessionSource))
+				end
+			end
+		end
+	end
+
 	-- Calculate attributes
 	doActorAttribsConditions(env, env.player)
 	if env.minion then

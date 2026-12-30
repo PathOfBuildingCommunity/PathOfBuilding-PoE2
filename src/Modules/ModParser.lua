@@ -6583,22 +6583,6 @@ local specialModList = {
 			return modList
 		end
 	end,
-	["possessed by spirit of the (%a+) for %d+ seconds on use"] = function(_, spirit)
-		local possession = data.spiritPossessions[spirit]
-		if possession then
-			local modList = { }
-			for _, possessionLine in ipairs(possession) do
-				local possessionMods, extra = modLib.parseMod(possessionLine)
-				if possessionMods and not extra then
-					for _, possessionMod in ipairs(possessionMods) do
-						t_insert(possessionMod, { type = "GlobalEffect", effectType = "Global", unscalable = true })
-						t_insert(modList, possessionMod)
-					end
-				end
-			end
-			return modList
-		end
-	end,
 	["grants wildwood empowerment bonuses based on your charms"] = {
 		flag("WildwoodEmpowermentsFromCharms")
 	},
@@ -6617,6 +6601,10 @@ local specialModList = {
 }
 for _, name in pairs(data.keystones) do
 	specialModList[name:lower()] = { mod("Keystone", "LIST", name), flag("Condition:Have"..firstToUpper(name):gsub(" %l", string.upper):gsub(" ", "")) }
+end
+for spirit in pairs(data.spiritPossessions) do
+	specialModList["possessed by spirit of the "..spirit] = { mod("SpiritPossession", "LIST", spirit) }
+	specialModList["possessed by spirit of the "..spirit.." for %d+ seconds on use"] = { mod("SpiritPossession", "LIST", spirit) }
 end
 --[[ -- Conditional Immunities
 -- NOTE: conditional mods with "Immune to ..." cannot be handled for PoE2 as they no longer start with "You are..." or similar prefixes that trigger a "FLAG" mod

@@ -243,6 +243,7 @@ for row in dat("TormentSpirits"):Rows() do
 	if row.CharmStat then
 		local lines = describeMod(row.PlayerPossessedMods[1])
 		lines.modTags = nil
+		lines.priority = row._rowIndex
 		spiritPossessions[row.CharmStat.Id:match("by_(%a+)_spirit")] = lines
 	end
 end
