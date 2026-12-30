@@ -240,9 +240,11 @@ local modNameList = {
 	["cost efficiency"] = "CostEfficiency",
 	["cost efficiency of skills"] = "CostEfficiency",
 	["cost efficiency of attacks"] = { "CostEfficiency", tag = { type = "SkillType", skillType = SkillType.Attack } },
+	["cost efficiency of spells"] = { "CostEfficiency", flags = ModFlag.Spell },
 	["mana cost efficiency"] = "ManaCostEfficiency",
 	["mana cost efficiency of skills"] = "ManaCostEfficiency",
 	["mana cost efficiency of attacks"] = { "ManaCostEfficiency", tag = { type = "SkillType", skillType = SkillType.Attack } },
+	["mana cost efficiency of spells"] = { "ManaCostEfficiency", flags = ModFlag.Spell },
 	["life cost efficiency"] = "LifeCostEfficiency",
 	["life cost efficiency of skills"] = "LifeCostEfficiency",
 	["spirit cost efficiency"] = "SpiritCostEfficiency",
@@ -957,6 +959,7 @@ local modNameList = {
 	["when you reload a crossbow to be immediate"] = "InstantReloadChance",
 	["to not expend ammunition"] = "ChanceToNotConsumeAmmo",
 	["second to base energy shield recharge delay"] = "EnergyShieldRechargeFaster",
+	["seconds to base energy shield recharge delay"] = "EnergyShieldRechargeFaster",
 	["culling strike threshold"] = "CullPercent",
 	-- Flask and Charm modifiers
 	["effect"] = "LocalEffect",
@@ -1668,7 +1671,7 @@ local modTagList = {
 	["per (%d+) maximum mana, up to a maximum of (%d+)%%"] = function(num, _, limit) return { tag = { type = "PerStat", stat = "Mana", div = num, limit = tonumber(limit), limitTotal = true } } end,
 	["equal to (%d+)%% of maximum life"] = function(num) return { tag = { type = "PercentStat", stat = "Life", percent = num } } end,
 	["equal to (%d+)%% of (y?o?u?r? ?) maximum mana"] = function(num) return { tag = { type = "PercentStat", stat = "Mana", percent = num } } end,
-	["equal to (%d+)%% of (i?t?e?m? ?)armour on equipped body armour"] = function(num) return { tag = { type = "PercentStat", stat = "ArmourOnBody Armour", percent = num } } end,
+	["equal to (%d+%.?%d*)%% of (i?t?e?m? ?)armour on equipped body armour"] = function(num) return { tag = { type = "PercentStat", stat = "ArmourOnBody Armour", percent = num } } end,
 	["per (%d+) spirit"] = function(num) return { tag = { type = "PerStat", stat = "Spirit", div = num } } end,
 	["per (%d+) spirit, up to a maximum of (%d+)%%"] = function(num, _, limit) return { tag = { type = "PerStat", stat = "Spirit", div = num, limit = tonumber(limit), limitTotal = true } } end,
 	["per (%d+) unreserved nightguard"] = function(num) return { tag = { type = "PerStat", stat = "UnreservedNightguard", div = num } } end,
@@ -2250,6 +2253,8 @@ local modTagList = {
 	["per poison affecting enemy, up to %+([%d%.]+)%%"] = function(num) return { tag = { type = "Multiplier", actor = "enemy", var = "PoisonStack", limit = num, limitTotal = true } } end,
 	["for each spider's web on the enemy"] = { tag = { type = "Multiplier", actor = "enemy", var = "Spider's WebStack" } },
 }
+
+modTagList["per (%d+) of your maximum life"] = modTagList["per (%d+) player maximum life"]
 
 ---@type CreateModFunction
 local mod = modLib.createMod
@@ -3353,7 +3358,7 @@ local specialModList = {
 	["no inherent mana regeneration"] = { flag("Condition:NoInherentManaRegen") },
 	["%+1 ring slot"] = { flag("AdditionalRingSlot") },
 	["you can equip up to 2 prospero's coins"] = { flag("EnableProsperosCoins") },
-	["regenerate (%D+) equal to (%d+)%% of maximum (%D+) per second"] = function(_, resource1, num, resource2) return { mod( combineToUpper(resource1) .. "Regen", "BASE", 1, { type = "PercentStat", stat = combineToUpper(resource2), percent = num } )} end,
+	["regenerate (%D+) equal to (%d+%.?%d*)%% of maximum (%D+) per second"] = function(_, resource1, num, resource2) return { mod( combineToUpper(resource1) .. "Regen", "BASE", 1, { type = "PercentStat", stat = combineToUpper(resource2), percent = num } )} end,
 	["can socket a non%-unique basic jewel into the phylactery"] = { },
 	["spells for which this sacrifice was fully made deal (%d+)%% more damage"] = function(num) return {
 		flag("EldritchEmpowerment"),
@@ -6617,6 +6622,7 @@ specialModList["no movement speed penalty from blocking skills"] = specialModLis
 specialModList["skills have (%d+)%% chance to not expend their cooldowns when used"] = specialModList["skills have (%d+)%% chance to not consume a cooldown when used"]
 specialModList["skills have (%d+)%% longer perfect timing window during effect"] = specialModList["skills have a (%d+)%% longer perfect timing window"]
 specialModList["recover (%d+)%% of maximum life on killing a poisoned enemy"] = specialModList["recover (%d+)%% of life on killing a poisoned enemy"]
+specialModList["recover (%d+)%% of maximum life on killing a chilled enemy"] = specialModList["recover (%d+)%% of life on killing a chilled enemy"]
 
 for _, name in pairs(data.keystones) do
 	specialModList[name:lower()] = { mod("Keystone", "LIST", name), flag("Condition:Have"..firstToUpper(name):gsub(" %l", string.upper):gsub(" ", "")) }
@@ -6688,7 +6694,9 @@ local suffixTypes = {
 	["as extra armour"] = "GainAsArmour",
 	["as physical damage"] = "AsPhysical",
 	["as lightning damage"] = "AsLightning",
+	["as lightning"] = "AsLightning",
 	["as cold damage"] = "AsCold",
+	["as cold"] = "AsCold",
 	["as fire damage"] = "AsFire",
 	["as fire"] = "AsFire",
 	["as chaos damage"] = "AsChaos",
