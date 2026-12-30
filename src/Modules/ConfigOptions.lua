@@ -1230,6 +1230,9 @@ Huge sets the radius to 11.
 	{ var = "conditionFrozenEnemyRecently", type = "check", label = "Have you ^x3F6DB3Frozen ^7an enemy Recently?", ifCond = "FrozenEnemyRecently", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:FrozenEnemyRecently", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
+	{ var = "multiplierEnemyFrozenPast8s", type = "count", label = "# of Enemies ^x3F6DB3Frozen ^7in past 8s:", ifMult = "EnemyFrozenPast8s", apply = function(val, modList, enemyModList)
+		modList:NewMod("Multiplier:EnemyFrozenPast8s", "BASE", val, "Config", { type = "Condition", var = "Combat" })
+	end },
 	{ var = "conditionChilledEnemyRecently", type = "check", label = "Have you ^x3F6DB3Chilled ^7an enemy Recently?", ifCond = "ChilledEnemyRecently", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:ChilledEnemyRecently", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
