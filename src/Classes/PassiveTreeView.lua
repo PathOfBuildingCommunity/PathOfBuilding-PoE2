@@ -844,10 +844,11 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 
 		-- Convert vertex coordinates to screen-space and add them to the coordinate array
 		local vert = connector.vert[state]
-		connector.c[1], connector.c[2] = treeToScreen(vert[1], vert[2])
-		connector.c[3], connector.c[4] = treeToScreen(vert[3], vert[4])
-		connector.c[5], connector.c[6] = treeToScreen(vert[5], vert[6])
-		connector.c[7], connector.c[8] = treeToScreen(vert[7], vert[8])
+		local offsetX, offsetY = spec:GetAscendancyOffset(connector.ascendancyName)
+		connector.c[1], connector.c[2] = treeToScreen(vert[1] + offsetX, vert[2] + offsetY)
+		connector.c[3], connector.c[4] = treeToScreen(vert[3] + offsetX, vert[4] + offsetY)
+		connector.c[5], connector.c[6] = treeToScreen(vert[5] + offsetX, vert[6] + offsetY)
+		connector.c[7], connector.c[8] = treeToScreen(vert[7] + offsetX, vert[8] + offsetY)
 		if hoverNode and hoverNode.id == 5571 and hoverDep and (hoverDep[node1] or hoverDep[node2]) and not hoverNode.alloc and not connector.ascendancyName then
 			--Used to display Unseen Path nodes green when unallocated and hovered over
 			connector.colour = brightGreen
@@ -879,9 +880,10 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 	local vpMinX, vpMinY = screenToTree(viewPort.x, viewPort.y)
 	for i = 1, #tree.connectors do
 		local connector = tree.connectors[i]
+		local offsetX, offsetY = spec:GetAscendancyOffset(connector.ascendancyName)
 		-- avoid rendering connectors that are out of view
-		if vpMinX <= connector.maxX and connector.minX <= vpMaxX
-			and vpMinY <= connector.maxY and connector.minY <= vpMaxY then
+		if vpMinX <= connector.maxX + offsetX and connector.minX + offsetX <= vpMaxX
+			and vpMinY <= connector.maxY + offsetY and connector.minY + offsetY <= vpMaxY then
 			local node1 = spec.nodes[connector.nodeId1]
 			local node2 = spec.nodes[connector.nodeId2]
 			if (node1.variantRequirement and not spec:IsNodeVariantVisible(node1)) or (node2.variantRequirement and not spec:IsNodeVariantVisible(node2)) then
