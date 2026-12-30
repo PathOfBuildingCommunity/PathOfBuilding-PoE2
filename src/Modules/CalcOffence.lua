@@ -6358,7 +6358,7 @@ function calcs.offence(env, actor, activeSkill)
 		else
 			output.EnemyStunThresholdMod = 1 - enemyStunThresholdRed / 100
 		end
-		local base = skillData.baseStunDuration or 0.35
+		local base = skillData.baseStunDuration or data.misc.EnemyStunBaseDuration
 		local incDur = skillModList:Sum("INC", cfg, "EnemyStunDuration")
 		local incDurCrit = skillModList:Sum("INC", cfg, "EnemyStunDurationOnCrit")
 		local moreDur = skillModList:More(cfg, "EnemyStunDuration")

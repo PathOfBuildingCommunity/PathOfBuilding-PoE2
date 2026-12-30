@@ -40,6 +40,7 @@ function calcs.initModDB(env, modDB)
 	modDB:NewMod("FrenzyChargesMax", "BASE", data.characterConstants["max_frenzy_charges"], "Base")
 	modDB:NewMod("EnduranceChargesMax", "BASE", data.characterConstants["max_endurance_charges"], "Base")
 	modDB:NewMod("MaximumRage", "BASE", data.gameConstants["BaseMaximumRage"], "Base")
+	modDB:NewMod("MaximumSatiated", "BASE", data.gameConstants["SatiationBaseMaximumStacks"], "Base")
 	modDB:NewMod("SiphoningChargesMax", "BASE", 0, "Base")
 	modDB:NewMod("ChallengerChargesMax", "BASE", 0, "Base")
 	modDB:NewMod("BlitzChargesMax", "BASE", 0, "Base")
@@ -76,6 +77,7 @@ function calcs.initModDB(env, modDB)
 	modDB:NewMod("DamageTaken", "INC", 10, "Base", ModFlag.Spell, { type = "Condition", var = "Unnerved"})
 	modDB:NewMod("DamageTaken", "INC", 10, "Base", ModFlag.Spell, { type = "Condition", var = "Unnerved", neg = true}, { type = "Condition", var = "Party:Unnerved"})
 	modDB:NewMod("Damage", "MORE", -10, "Base", { type = "Condition", var = "Debilitated"})
+	modDB:NewMod("SelfIgniteChance", "INC", data.gameConstants["CoveredInAshFlammabilityOnSelfToApply"], "Covered in Ash", { type = "Condition", var = "CoveredInAsh" })
 	modDB:NewMod("DamageGainAsRandom", "BASE", 2, "Faerie Fire", { type = "Multiplier", var = "FaerieFireStack", limit = 10, actor = "enemy" })
 	modDB:NewMod("Condition:Burning", "FLAG", true, "Base", { type = "IgnoreCond" }, { type = "Condition", var = "Ignited" })
 	modDB:NewMod("Condition:Poisoned", "FLAG", true, "Base", { type = "IgnoreCond" }, { type = "MultiplierThreshold", var = "PoisonStacks", threshold = 1 })
@@ -1012,12 +1014,13 @@ function calcs.initEnv(build, mode, override, specEnv)
 		modDB:NewMod("TotemChaosResist", "BASE", 20, "Base")
 		modDB:NewMod("MaximumFortification", "BASE", data.characterConstants["base_max_fortification"], "Base")
 		modDB:NewMod("MaximumValour", "BASE", 50, "Base")
-		modDB:NewMod("SoulEaterMax", "BASE", 45, "Base")
+		modDB:NewMod("SoulEaterMax", "BASE", 50, "Base")
 		modDB:NewMod("Multiplier:IntensityLimit", "BASE", 3, "Base")
 		modDB:NewMod("Multiplier:DemonFlameMaximum", "BASE", 10, "Base")
 		modDB:NewMod("Speed", "INC", 1, "Base", ModFlag.Attack, { type = "Multiplier", var = "SoulEater"})
 		modDB:NewMod("Speed", "INC", 1, "Base", ModFlag.Cast, { type = "Multiplier", var = "SoulEater" })
 		modDB:NewMod("WarcrySpeed", "INC", 1, "Base", 0, KeywordFlag.Warcry, { type = "Multiplier", var = "SoulEater" })
+		modDB:NewMod("TotemPlacementSpeed", "INC", 1, "Base", { type = "Multiplier", var = "SoulEater" })
 		modDB:NewMod("ActiveTrapLimit", "BASE", data.characterConstants["base_number_of_traps_allowed"] or data.characterConstants["TrapBaseLimit"] or 0, "Base")
 		modDB:NewMod("ActiveMineLimit", "BASE", data.characterConstants["base_number_of_remote_mines_allowed"] or 0, "Base")
 		modDB:NewMod("MineThrowCount", "BASE", 1, "Base")
@@ -1045,7 +1048,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 		modDB:NewMod("Speed", "INC", 2, "Base", ModFlag.Attack, { type = "Multiplier", var = "Tailwind", limit = 10 })
 		modDB:NewMod("Speed", "INC", 2, "Base", ModFlag.Cast, { type = "Multiplier", var = "Tailwind", limit = 10 })
 		modDB:NewMod("MovementSpeed", "INC", 1, "Base", { type = "Multiplier", var = "Tailwind", limit = 10 })
-		modDB:NewMod("DeflectEffect", "INC", 1, "Base", { type = "Multiplier", var = "Tailwind", limit = 10 })
+		modDB:NewMod("DeflectEffect", "BASE", 1, "Base", { type = "Multiplier", var = "Tailwind", limit = 10 })
 		modDB:NewMod("Evasion", "INC", 10, "Base", { type = "Multiplier", var = "Tailwind", limit = 10 })
 		modDB:NewMod("SkillSlots", "BASE", 9, "Base")
 		modDB:NewMod("MaxLineageCount", "BASE", 1, "Base")
@@ -1559,8 +1562,22 @@ function calcs.initEnv(build, mode, override, specEnv)
 
 			if item then
 				env.player.itemList[slotName] = item
+				-- Kalandra's Touch gets its modifiers and corruption from the ring it reflects, but is still counted as its own item
+				local effectiveItem = item
+				if item.name:match("Kalandra's Touch") then
+					local otherRing = items[(slotName == "Ring 1" and "Ring 2") or (slotName == "Ring 2" and "Ring 1")]
+					if otherRing and not otherRing.name:match("Kalandra's Touch") then
+						effectiveItem = otherRing
+					end
+				end
 				-- Merge mods for this item
-				local srcList = item:GetActiveModListForSlotNum(slot.slotNum, canUseBonded)
+				local srcList = effectiveItem:GetActiveModListForSlotNum(slot.slotNum, canUseBonded)
+				if effectiveItem ~= item then
+					srcList = copyTable(srcList)
+					for _, mod in ipairs(srcList) do
+						modLib.setSource(mod, item.modSource)
+					end
+				end
 				local corruptedJewelEffect = slot.nodeId and getCorruptedJewelEffect(env, item, node) or 0
 
 				-- Remove Spirit Base if CannotGainSpiritFromEquipment flag is true
@@ -1735,43 +1752,6 @@ function calcs.initEnv(build, mode, override, specEnv)
 						combinedList:MergeMod(mod, true)
 					end
 					env.itemModDB:AddList(combinedList)
-				elseif item.name:match("Kalandra's Touch") then
-					-- Reset mult counters since they don't work for kalandra
-					if item["corrupted"] then
-						env.itemModDB.multipliers["CorruptedItem"] = (env.itemModDB.multipliers["CorruptedItem"] or 0) - 1
-					else
-						env.itemModDB.multipliers["NonCorruptedItem"] = (env.itemModDB.multipliers["NonCorruptedItem"] or 0) + 1
-					end
-					local otherRing = items[(slotName == "Ring 1" and "Ring 2") or (slotName == "Ring 2" and "Ring 1")]
-					if otherRing and not otherRing.name:match("Kalandra's Touch") then
-						for _, mod in ipairs(otherRing.modList or otherRing.slotModList[slot.slotNum] or {}) do
-							-- Filter out SocketedIn type mods
-							for _, tag in ipairs(mod) do
-								if tag.type == "SocketedIn" then
-									goto skip_mod
-								end
-							end
-
-							local modCopy = copyTable(mod)
-							modLib.setSource(modCopy, item.modSource)
-							env.itemModDB:ScaleAddMod(modCopy, scale)
-
-							::skip_mod::
-						end
-						-- Adjust multipliers based on other ring
-						if item["corrupted"] then
-							env.itemModDB.multipliers["CorruptedItem"] = (env.itemModDB.multipliers["CorruptedItem"] or 0) + 1
-						else
-							env.itemModDB.multipliers["NonCorruptedItem"] = (env.itemModDB.multipliers["NonCorruptedItem"] or 0) - 1
-						end
-					end
-
-					-- Only ExtraSkill implicit mods work (none should but this is likely an in game bug)
-					for _, mod in ipairs(srcList) do
-						if mod.name == "ExtraSkill" then
-							env.itemModDB:ScaleAddMod(mod, scale)
-						end
-					end
 				elseif corruptedJewelEffect ~= 0 then
 					scale = scale + corruptedJewelEffect
 					local combinedList = new("ModList"):ModList()
@@ -1806,7 +1786,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 					end
 					env.itemModDB.multipliers[key] = (env.itemModDB.multipliers[key] or 0) + 1
 					env.itemModDB.conditions[key .. "In" .. slotName] = true
-					if item["corrupted"] then
+					if effectiveItem.corrupted then
 						env.itemModDB.multipliers["CorruptedItem"] = (env.itemModDB.multipliers["CorruptedItem"] or 0) + 1
 					else
 						env.itemModDB.multipliers["NonCorruptedItem"] = (env.itemModDB.multipliers["NonCorruptedItem"] or 0) + 1
@@ -1815,9 +1795,9 @@ function calcs.initEnv(build, mode, override, specEnv)
 					env.itemModDB.multipliers[item.type:gsub(" ", ""):gsub(".+Handed", "").."Item"] = (env.itemModDB.multipliers[item.type:gsub(" ", ""):gsub(".+Handed", "").."Item"] or 0) + 1
 					-- Affinities count each item once per tag
 					local itemTags = { }
-					for _, modLines in ipairs({ item.implicitModLines, item.explicitModLines }) do
+					for _, modLines in ipairs({ effectiveItem.enchantModLines, effectiveItem.implicitModLines, effectiveItem.explicitModLines }) do
 						for _, modLine in ipairs(modLines) do
-							if item:CheckModLineVariant(modLine) then
+							if effectiveItem:CheckModLineVariant(modLine) then
 								for _, tag in ipairs(modLine.modTags or { }) do
 									itemTags[tag] = true
 								end
@@ -1828,7 +1808,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 						env.itemModDB.multipliers["AffinityItem"..tag] = (env.itemModDB.multipliers["AffinityItem"..tag] or 0) + 1
 					end
 					for _, resist in ipairs({ "Fire", "Cold", "Lightning", "Chaos" }) do
-						if itemHasResistModifier(item, resist) then
+						if itemHasResistModifier(effectiveItem, resist) then
 							env.itemModDB.multipliers[resist .. "ResistModItem"] = (env.itemModDB.multipliers[resist .. "ResistModItem"] or 0) + 1
 						end
 					end
