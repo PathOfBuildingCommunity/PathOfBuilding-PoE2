@@ -818,6 +818,24 @@ Has +1 to maximum Runic Ward per 2 player levels
 		assert.are.equals(afterEnfeebleChaos, round(build.calcsTab.mainOutput.ChaosStoredCombinedAvg))
 	end)
 
+	it("recovers Life on killing a poisoned enemy with Heart of the Well", function()
+		build.configTab.input.customMods = "Recover 4% of maximum Life on Killing a Poisoned Enemy"
+		local function lifeOnKill()
+			build.configTab:BuildModList()
+			build.buildFlag = true
+			runCallback("OnFrame")
+			return build.calcsTab.mainOutput.LifeOnKill
+		end
+
+		assert.are.equal(0, lifeOnKill())
+		local recovery = math.ceil(build.calcsTab.mainOutput.Life * 0.04)
+		build.configTab.input.conditionEnemyPoisoned = true
+		assert.are.equal(recovery, lifeOnKill())
+		build.configTab.input.conditionEnemyPoisoned = false
+		build.configTab.input.multiplierPoisonOnEnemy = 3
+		assert.are.equal(recovery, lifeOnKill())
+	end)
+
 	it("twisted empyrean", function()
 		build.itemsTab:CreateDisplayItemFromRaw([[
 			Rarity: UNIQUE

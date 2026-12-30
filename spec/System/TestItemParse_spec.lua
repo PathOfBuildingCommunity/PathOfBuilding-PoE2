@@ -27,6 +27,27 @@ describe("TestItemParse", function()
 		assert.are.equals(5, item.grantedSkills[1].level)
 	end)
 
+	it("parses current unique and affinity wording like the existing modifiers", function()
+		local pairsToCheck = {
+			{ "Convert 100% of Fire Damage with Mace Skills to Cold Damage", "Convert 100% of Fire Damage of Mace Skills to Cold Damage" },
+			{ "Inflicts Bleeding on Hit", "Causes Bleeding on Hit" },
+			{ "Enemies in your Presence Gain 10% of their Physical Damage as Extra Fire Damage", "Enemies in your Presence Gain 10% of Physical Damage as Extra Fire Damage" },
+			{ "Allies in your Presence Regenerate 2.5% of their Maximum Life per second", "Allies in your Presence Regenerate 2.5% of Maximum Life per second" },
+			{ "Skills have 33% chance to not expend their Cooldowns when used", "Skills have 33% chance to not consume a Cooldown when used" },
+			{ "Skills have 100% longer Perfect Timing window during effect", "Skills have a 100% longer Perfect Timing window" },
+			{ "33% increased Magnitude of Damaging Ailments you inflict on targets which are on Low Life", "33% increased Magnitude of Damaging Ailments you inflict against Enemies on Low Life" },
+			{ "Minions Revive -25% slower", "Minions Revive 25% faster" },
+		}
+		for _, pair in ipairs(pairsToCheck) do
+			local mods, extra = modLib.parseMod(pair[1])
+			local expected, remainder = modLib.parseMod(pair[2])
+			assert.is_nil(remainder, pair[2])
+			assert.are.equal(1, #expected, pair[2])
+			assert.is_nil(extra, pair[1])
+			assert.are.same(expected, mods, pair[1])
+		end
+	end)
+
 	it("parses per-pierce projectile mods worded with 'they have Pierced'", function()
 		local lines = {
 			{ "Projectiles deal 50% increased Damage with Hits for each time they have Pierced", "Damage" },
