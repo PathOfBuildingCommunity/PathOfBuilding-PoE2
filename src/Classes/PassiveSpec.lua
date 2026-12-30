@@ -1008,6 +1008,18 @@ local function isUnallocGlobalNode(node)
 	return not node.alloc and (node.type == "Keystone" or node.type == "Socket" or node.containJewelSocket)
 end
 
+-- A node with an unlock constraint (e.g. Aspect of the Sisters) only connects other nodes once all of its constraint nodes are allocated
+local function isUnlockConstraintMet(spec, node)
+	if node.unlockConstraint then
+		for _, nodeId in ipairs(node.unlockConstraint.nodes) do
+			if not spec.nodes[nodeId]?.alloc then
+				return false
+			end
+		end
+	end
+	return true
+end
+
 local function pathHasUnallocGlobalNode(path)
 	for _, pathNode in ipairs(path) do
 		if isUnallocGlobalNode(pathNode) then
@@ -1264,7 +1276,7 @@ function PassiveSpecClass:FindStartFromNode(node, visited, noAscend, allocMode, 
 		--  - there is a path to a start node through the other node which didn't pass through any nodes which have already been visited
 		local startIndex = nodeAscendancy and #visited + 1
 		local otherAlloc = other.alloc or (alternateClassStartNodes and alternateClassStartNodes[other.id])
-		if otherAlloc and self:CanPathThroughAllocMode(allocMode, other) then
+		if otherAlloc and self:CanPathThroughAllocMode(allocMode, other) and isUnlockConstraintMet(self, other) then
 			local otherType = other.type
 			if
 				(otherType == "ClassStart" or otherType == "AscendClassStart" or
@@ -1781,13 +1793,35 @@ function PassiveSpecClass:BuildAllDependsAndPaths()
 		end
 	end
 
+	-- Nodes with unlockConstraints depend on their constraint nodes, but they can also connect those nodes to the tree,
+	-- so they are only added to the constraint nodes' depends after the path search below
+	local unlockDependents = { }
+	-- Removing a constraint node also removes the nodes it unlocks and every node that only they connect to the tree
+	local function addUnlockDependents(node)
+		local unlockedNodes = unlockDependents[node.id]
+		if not unlockedNodes then
+			return
+		end
+		unlockDependents[node.id] = nil
+		local seen = { }
+		for _, depNode in ipairs(node.depends) do
+			seen[depNode] = true
+		end
+		for _, unlockedNode in ipairs(unlockedNodes) do
+			for _, depNode in ipairs(unlockedNode.alloc and unlockedNode.depends or { unlockedNode }) do
+				if not seen[depNode] then
+					seen[depNode] = true
+					t_insert(node.depends, depNode)
+				end
+			end
+		end
+	end
 	for _, node in pairs(self.nodes) do
-		-- if the node have unlockConstraints, add this node as dependent to the constraint nodes
-		-- we are running here after wiping all depends above
 		if node.unlockConstraint then
 			for _, nodeId in ipairs(node.unlockConstraint.nodes) do
 				if self.nodes[nodeId] then
-					t_insert(self.nodes[nodeId].depends, node)
+					unlockDependents[nodeId] = unlockDependents[nodeId] or { }
+					t_insert(unlockDependents[nodeId], node)
 				end
 			end
 		end
@@ -2049,7 +2083,7 @@ function PassiveSpecClass:BuildAllDependsAndPaths()
 		end
 		for _, other in ipairs(node.linked) do
 			local otherAlloc = other.alloc or alternateClassStartNodes[other.id]
-			if otherAlloc and self:CanPathThroughAllocMode(node.allocMode or 0, other) and not isValueInArray(node.depends, other) then
+			if otherAlloc and self:CanPathThroughAllocMode(node.allocMode or 0, other) and isUnlockConstraintMet(self, other) and not isValueInArray(node.depends, other) then
 				-- The other node is allocated and isn't already dependent on this node, so try and find a path to a start node through it
 				if other.type == "ClassStart" or other.type == "AscendClassStart" then
 					-- Well that was easy!
@@ -2152,6 +2186,7 @@ function PassiveSpecClass:BuildAllDependsAndPaths()
 		if not anyStartFound then
 			-- No start nodes were found through ANY nodes
 			-- Therefore this node and all nodes depending on it are orphans and should be pruned
+			addUnlockDependents(node)
 			for _, depNode in ipairs(node.depends) do
 				local prune = true
 				for nodeId, itemId in pairs(self.jewels) do
@@ -2190,7 +2225,7 @@ function PassiveSpecClass:BuildAllDependsAndPaths()
 					if allocatable then
 						if intuitiveLeapMap.from == "Keystone" then
 							for keyName, keyNode in pairs(self.tree.keystoneMap) do
-								if keyNode.nodesInRadius and keyNode.nodesInRadius[intuitiveLeapMap.radiusIndex][depNode.id] then
+								if self.allocNodes[keyNode.id] and keyNode.nodesInRadius and keyNode.nodesInRadius[intuitiveLeapMap.radiusIndex][depNode.id] then
 									-- Hold off on the pruning; this node could be supported by Intuitive Leap-like jewel
 									prune = false
 									if not intuitiveLeaps[keyNode.id] then
@@ -2248,6 +2283,9 @@ function PassiveSpecClass:BuildAllDependsAndPaths()
 				end
 			end
 		end
+	end
+	for nodeId in pairs(unlockDependents) do
+		addUnlockDependents(self.nodes[nodeId])
 	end
 	
 	-- Reset and rebuild all node paths

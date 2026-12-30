@@ -821,6 +821,17 @@ local function doActorMisc(env, actor)
 			end
 			modDB.multipliers["BuffOnSelf"] = (modDB.multipliers["BuffOnSelf"] or 0) + 1
 		end
+		if modDB:Flag(nil, "Condition:CanGainSatiated") then
+			-- Satiated has max 10 stacks with nothing to change that for now.
+			local maxSatiatedStacks = modDB:Sum("BASE", skillCfg, "MaximumSatiated") * calcLib.mod(modDB, nil, "MaximumSatiated")
+			local satiatedMaxLifeGain = data.gameConstants.SatiationBaseMaximumLifePlusPercentPerStack
+			local satiatedPhysDamage = data.gameConstants.SatiationBasePercentDamageGainedAsPhysPerStack
+			modDB:NewMod("Life", "INC", satiatedMaxLifeGain, "Satiated", { type = "Multiplier", var = "SatiatedStack", limit = maxSatiatedStacks })
+			modDB:NewMod("GainAsPhysical", "BASE", satiatedPhysDamage, "Satiated", { type = "Multiplier", var = "SatiatedStack", limit = maxSatiatedStacks })
+			if modDB:Sum("BASE", nil, "Multiplier:SatiatedStack") >= maxSatiatedStacks then
+				modDB:NewMod("Condition:HaveMaximumSatiated", "FLAG", true, "")
+			end
+		end
 		if modDB:Flag(nil, "Onslaught") then
 			local effect
 			--Loop detects if a Silver flask is used to grant Onslaught. If statement adds flask effect to calculation if one is being used
