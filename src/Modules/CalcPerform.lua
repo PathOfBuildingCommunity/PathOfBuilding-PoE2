@@ -1045,10 +1045,6 @@ local function doActorMisc(env, actor)
 				modDB:NewMod("Multiplier:EffectiveManaBurnStacks", "BASE", manaBurnStacks, "Config")
 			end
 		end
-		if modDB:Sum("BASE", nil, "CoveredInAshEffect") > 0 then
-			local effect = modDB:Sum("BASE", nil, "CoveredInAshEffect")
-			enemyDB:NewMod("FireDamageTaken", "INC", m_min(effect, 20), "Covered in Ash")
-		end
 		if modDB:Sum("BASE", nil, "CoveredInFrostEffect") > 0 then
 			local effect = modDB:Sum("BASE", nil, "CoveredInFrostEffect")
 			enemyDB:NewMod("ColdDamageTaken", "INC", m_min(effect, 20), "Covered in Frost")
