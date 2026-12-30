@@ -1028,8 +1028,8 @@ local function doActorMisc(env, actor)
 			if stacks == maxStacks then
 				modDB:NewMod("Condition:HaveMaximumRage", "FLAG", true, "")
 			end
-			output.InherentRageLossDelay = 2 + modDB:Sum("BASE", nil, "InherentRageLossDelay")
-			output.InherentRageLoss = (not modDB:Flag(nil, "InherentRageLossIsPrevented")) and 10 * (1 + modDB:Sum("INC", nil, "InherentRageLoss") / 100) or 0
+			output.InherentRageLossDelay = data.gameConstants.BaseRageLossDelayMs / 1000 + modDB:Sum("BASE", nil, "InherentRageLossDelay")
+			output.InherentRageLoss = (not modDB:Flag(nil, "InherentRageLossIsPrevented")) and data.gameConstants.BaseRageLossPerMinute / 60 * (1 + modDB:Sum("INC", nil, "InherentRageLoss") / 100) or 0
 		end
 		if (env.configInput.multiplierManaBurnStacks or 0) > 0 then
 			local maxManaBurn = modDB:Sum("BASE", nil, "MaxManaBurnStacks")
@@ -1044,10 +1044,6 @@ local function doActorMisc(env, actor)
 			else
 				modDB:NewMod("Multiplier:EffectiveManaBurnStacks", "BASE", manaBurnStacks, "Config")
 			end
-		end
-		if modDB:Sum("BASE", nil, "CoveredInAshEffect") > 0 then
-			local effect = modDB:Sum("BASE", nil, "CoveredInAshEffect")
-			enemyDB:NewMod("FireDamageTaken", "INC", m_min(effect, 20), "Covered in Ash")
 		end
 		if modDB:Sum("BASE", nil, "CoveredInFrostEffect") > 0 then
 			local effect = modDB:Sum("BASE", nil, "CoveredInFrostEffect")

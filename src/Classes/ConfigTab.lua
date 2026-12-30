@@ -791,6 +791,7 @@ function ConfigTabClass:ConfigTab(build)
 				local innerTooltipFunc = control.tooltipFunc
 				control.tooltipFunc = function(tooltip, mode, index, value)
 					tooltip:Clear()
+					tooltip.maxWidth = 800
 
 					if innerTooltipFunc then
 						innerTooltipFunc(tooltip, mode, index, value)
