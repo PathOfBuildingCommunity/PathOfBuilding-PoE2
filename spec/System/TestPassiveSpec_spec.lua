@@ -750,6 +750,44 @@ Item Level: 80
 		assert.are.equals(1, spec.nodes[18548].allocMode)
 	end)
 
+	it("unlocked nodes connect their constraint nodes and are removed with them", function()
+		local spec = build.spec
+		local aspect = spec.nodes[48549] -- Aspect of the Sisters
+		local viridi, solaris, lunaris = spec.nodes[24344], spec.nodes[29530], spec.nodes[53835]
+		assert.are.same({ viridi.id, solaris.id, lunaris.id }, aspect.unlockConstraint.nodes)
+
+		-- Path to Lunaris' Despair only, then import the other three as the character API returns them
+		spec:AllocNode(lunaris)
+		local hashList = { aspect.id, viridi.id, solaris.id }
+		for id in pairs(spec.allocNodes) do
+			table.insert(hashList, id)
+		end
+		local function importNodes(hashes)
+			spec:ImportFromNodeList(nil, spec.curClassId, spec.curAscendClassId, 0, hashes, { }, { }, { })
+		end
+		importNodes(hashList)
+		assert.is_true(aspect.alloc)
+		assert.is_true(viridi.alloc)
+		assert.is_true(solaris.alloc)
+		assert.is_true(lunaris.alloc)
+
+		-- Removing a constraint node removes Aspect and the nodes that only Aspect connects
+		assert.is_truthy(isValueInArray(solaris.depends, aspect))
+		assert.is_truthy(isValueInArray(solaris.depends, viridi))
+		spec:DeallocNode(solaris)
+		assert.is_false(aspect.alloc)
+		assert.is_false(viridi.alloc)
+		assert.is_false(solaris.alloc)
+		assert.is_true(lunaris.alloc)
+
+		-- Without Viridi's Will, Aspect is locked and cannot connect Solaris' Wrath
+		table.remove(hashList, 2)
+		importNodes(hashList)
+		assert.is_false(aspect.alloc)
+		assert.is_false(solaris.alloc)
+		assert.is_true(lunaris.alloc)
+	end)
+
 	it("switching an attribute node's attribute leaves the tree every spec shares as it was", function()
 		local spec = build.spec
 		local attributeId
