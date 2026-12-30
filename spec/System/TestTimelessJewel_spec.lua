@@ -37,15 +37,17 @@ describe("TimelessJewel", function()
 			build.itemsTab:AddItem(item, true)
 			build.spec.jewels[socketId] = item.id
 			build.itemsTab.sockets[socketId]:SetSelItemId(item.id)
+			-- Bonded modifiers becoming usable rebuilds the mod list, which must not add more overrides
+			item:GetActiveModListForSlotNum(nil, true)
 			build.spec:BuildAllDependsAndPaths()
 
 			local replaced = { }
 			for nodeId, node in pairs(build.spec.desecratedNodes) do
-				replaced[node.dn] = build.spec.tree.nodes[nodeId].dn
+				replaced[build.spec.tree.nodes[nodeId].dn] = node.dn
 			end
 			local expected = { }
 			for i = 5, #case do
-				expected[case[i][1]] = case[i][2]
+				expected[case[i][2]] = case[i][1]
 			end
 			assert.are.same(expected, replaced)
 		end
