@@ -823,9 +823,12 @@ local function doActorMisc(env, actor)
 		end
 		if modDB:Flag(nil, "Condition:CanGainSatiated") then
 			-- Satiated has max 10 stacks with nothing to change that for now.
-			modDB:NewMod("Life", "INC", 1, "Satiated", { type = "Multiplier", var = "SatiatedStack", limit = 10 })
-			modDB:NewMod("GainAsPhysical", "BASE", 2, "Satiated", { type = "Multiplier", var = "SatiatedStack", limit = 10 })
-			if modDB:Sum("BASE", nil, "Multiplier:SatiatedStack") >= 10 then
+			local maxSatiatedStacks = modDB:Sum("BASE", skillCfg, "MaximumSatiated") * calcLib.mod(modDB, nil, "MaximumSatiated")
+			local satiatedMaxLifeGain = data.gameConstants.SatiationBaseMaximumLifePlusPercentPerStack
+			local satiatedPhysDamage = data.gameConstants.SatiationBasePercentDamageGainedAsPhysPerStack
+			modDB:NewMod("Life", "INC", satiatedMaxLifeGain, "Satiated", { type = "Multiplier", var = "SatiatedStack", limit = maxSatiatedStacks })
+			modDB:NewMod("GainAsPhysical", "BASE", satiatedPhysDamage, "Satiated", { type = "Multiplier", var = "SatiatedStack", limit = maxSatiatedStacks })
+			if modDB:Sum("BASE", nil, "Multiplier:SatiatedStack") >= maxSatiatedStacks then
 				modDB:NewMod("Condition:HaveMaximumSatiated", "FLAG", true, "")
 			end
 		end
