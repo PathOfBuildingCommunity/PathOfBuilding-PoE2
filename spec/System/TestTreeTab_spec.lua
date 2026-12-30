@@ -439,4 +439,38 @@ describe("TreeTab", function()
 			main:ClosePopup()
 		end
 	end)
+
+	it("generates timeless jewel fallback weights for stats that the build does and doesn't have", function()
+		build.timelessData.jewelType = { id = 6 }
+		build.timelessData.conquerorType = { id = 2 }
+		build.timelessData.jewelSocket = { id = 60735 }
+		build.treeTab:FindTimelessJewel()
+		local controls = main.popups[1].controls
+		local function generate(stat)
+			for index, entry in ipairs(controls.fallbackWeightsList.list) do
+				if entry.stat == stat then
+					controls.fallbackWeightsList.selIndex = index
+				end
+			end
+			assert.are.equal(stat, controls.fallbackWeightsList.list[controls.fallbackWeightsList.selIndex].stat)
+			controls.fallbackWeightsButton.onClick()
+			local weights = { }
+			for id, weight in controls.searchListFallback.buf:gmatch("([%w_]+), ([^,]+), [^\n]+") do
+				weights[id] = tonumber(weight)
+			end
+			return weights
+		end
+
+		-- The build has no minion
+		assert.are.same({ }, generate("MinionLife"))
+		-- Less damage taken is better, so its weights are positive too
+		for _, stat in ipairs({ "Life", "LightningTakenHit" }) do
+			local weights = generate(stat)
+			assert.is_not_nil(next(weights))
+			for _, weight in pairs(weights) do
+				assert.is_true(weight > 0)
+			end
+		end
+		main:ClosePopup()
+	end)
 end)

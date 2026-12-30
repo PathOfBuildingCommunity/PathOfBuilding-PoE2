@@ -1554,54 +1554,20 @@ function TreeTabClass:FindTimelessJewel()
 		end
 	end
 
-	local function generateFallbackWeights(nodes, selection)
-		local calcFunc, calcBase = self.build.calcsTab:GetMiscCalculator(self.build)
+	local function generateFallbackWeights(nodes, powerStat)
+		local calcFunc, calcBase = self.build.calcsTab:GetMiscCalculator()
 		local newList = { }
-		local baseOutput = calcFunc()
-		if baseOutput.Minion then
-			baseOutput = baseOutput.Minion
-		end
-		local baseValue = baseOutput[selection.stat] or 1
-		if selection.transform then
-			baseValue = selection.transform(baseValue)
-		end
+		local basePower = data.powerStatList.GetFromOutput(calcBase, powerStat)
 		for _, newNode in ipairs(nodes) do
-			local output = nil
-			if newNode.calcMultiple then
-				output = calcFunc({ addNodes = { [newNode.node[1]] = true } })
-			else
-				output = calcFunc({ addNodes = { [newNode] = true } })
+			local nodePower = data.powerStatList.GetFromOutput(calcFunc({ addNodes = { [newNode] = true } }), powerStat)
+			local weight = 0
+			-- avoid dividing by zero, and nan if both are infinite, which maximum hits can be
+			if basePower ~= 0 and nodePower ~= basePower then
+				weight = (nodePower - basePower) /
+					-- normalize with absolute base power so that the result isn't negative
+					math.abs(basePower)
 			end
-			if output.Minion then
-				output = output.Minion
-			end
-			local outputValue = output[selection.stat] or 0
-			if selection.transform then
-				outputValue = selection.transform(outputValue)
-			end
-			outputValue = outputValue / baseValue
-			if outputValue ~= outputValue then
-				outputValue = 1
-			end
-			t_insert(newList, {
-				id = newNode.id,
-				weight1 = (outputValue - 1) / (newNode.divisor or 1)
-			})
-			if newNode.calcMultiple then
-				output = calcFunc({ addNodes = { [newNode.node[2]] = true } })
-				if output.Minion then
-					output = output.Minion
-				end
-				outputValue = output[selection.stat] or 0
-				if selection.transform then
-					outputValue = selection.transform(outputValue)
-				end
-				outputValue = outputValue / baseValue
-				if outputValue ~= outputValue then
-					outputValue = 1
-				end
-				newList[#newList].weight2 = (outputValue - 1) / (newNode.divisor or 1)
-			end
+			t_insert(newList, { id = newNode.id, weight1 = weight })
 		end
 		return newList
 	end
