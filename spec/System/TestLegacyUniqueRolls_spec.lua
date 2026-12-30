@@ -28,6 +28,12 @@ describe("Historical unique rolls", function()
 			local oldExplicit = version <= 3 or version == 6
 			assert.same({ oldImplicit and "Bow Attacks fire an additional Arrow" or "Bow Attacks have +50% Surpassing chance to fire an additional Projectile" }, active(item, item.implicitModLines, "Bow Attacks"))
 			assert.equals(oldExplicit and 1 or 0, #active(item, item.explicitModLines, "fire 3 additional Arrows"))
+			local bow = { flags = bit.bor(ModFlag.Attack, ModFlag.Bow) }
+			local expected = oldImplicit and 0 or oldExplicit and 50 or 340
+			assert.equals(expected, item.baseModList:Sum("BASE", bow, "SurpassingProjectileChance"))
+			for _, flags in ipairs({ ModFlag.Attack, bit.bor(ModFlag.Bow, ModFlag.Spell) }) do
+				assert.equals(0, item.baseModList:Sum("BASE", { flags = flags }, "SurpassingProjectileChance"))
+			end
 		end
 	end)
 

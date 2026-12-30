@@ -310,6 +310,10 @@ describe("TestPassiveWording", function()
 			assert.are.equals(-25, blockSkill.skillModList:Sum("INC", blockSkill.skillCfg, "MovementSpeedPenalty"))
 			assert.is_true(math.abs(reducedBlockOut.MovementSpeedWhileUsingSkillPercent - 62.5) < 1e-6)
 
+			local fortress = "Rarity: Unique\nFeathered Fortress\nCrescent Targe\nNo Movement Speed Penalty from Blocking Skills"
+			equipItem("Weapon 2", fortress)
+			assert.are.equals(100, recalc().MovementSpeedWhileUsingSkillPercent)
+
 			-- Does not apply to non-ActiveBlock skills usable while moving
 			resetBuild()
 			local baseSpellOut = setMainSkill("Ice Nova 20/0  1")
@@ -318,6 +322,8 @@ describe("TestPassiveWording", function()
 			local spellSkill = build.calcsTab.mainEnv.player.mainSkill
 			assert.are.equals(0, spellSkill.skillModList:Sum("INC", spellSkill.skillCfg, "MovementSpeedPenalty"))
 			assert.are.equals(baseSpellOut.MovementSpeedWhileUsingSkillPercent, spellOut.MovementSpeedWhileUsingSkillPercent)
+			equipItem("Weapon 2", fortress)
+			assert.are.equals(baseSpellOut.MovementSpeedWhileUsingSkillPercent, recalc().MovementSpeedWhileUsingSkillPercent)
 		end)
 	end)
 end)

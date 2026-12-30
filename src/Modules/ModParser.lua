@@ -5104,6 +5104,7 @@ local specialModList = {
 	["adds an additional arrow"] = { mod("ProjectileCount", "BASE", 1, nil, ModFlag.Attack) },
 	["(%d+) additional arrows"] = function(num) return { mod("ProjectileCount", "BASE", num, nil, 0, KeywordFlag.Arrow) } end,
 	["bow attacks fire an additional arrow"] = { mod("ProjectileCount", "BASE", 1, nil, 0, KeywordFlag.Arrow) },
+	["bow attacks have %+(%d+)%% surpassing chance to fire an additional projectile"] = function(num) return { mod("SurpassingProjectileChance", "BASE", num, nil, bor(ModFlag.Attack, ModFlag.Bow)) } end,
 	["%+(%d+)%% surpassing chance to fire an additional arrow"] = function(num) return { mod("SurpassingProjectileChance", "BASE", num, nil, 0, KeywordFlag.Arrow) } end,
 	["%+(%d+)%% surpassing chance to fire an additional projectile"] = function(num) return { mod("SurpassingProjectileChance", "BASE", num) } end,
 	["bow attacks fire (%d+) additional arrows"] = function(num) return { mod("ProjectileCount", "BASE", num, nil, 0, KeywordFlag.Arrow) } end,
@@ -6609,6 +6610,7 @@ local specialModList = {
 -- Current unique wording shares the same effects as the older item text.
 specialModList["convert (%d+)%% of (fire) damage with (mace) skills to (cold) damage"] = specialModList["convert (%d+)%% of (%a+) damage of (%a+) skills to (%a+) damage"]
 specialModList["inflicts bleeding on hit"] = specialModList["causes bleeding on hit"]
+specialModList["no movement speed penalty from blocking skills"] = specialModList["no movement speed penalty while shield is raised"]
 specialModList["skills have (%d+)%% chance to not expend their cooldowns when used"] = specialModList["skills have (%d+)%% chance to not consume a cooldown when used"]
 specialModList["skills have (%d+)%% longer perfect timing window during effect"] = specialModList["skills have a (%d+)%% longer perfect timing window"]
 specialModList["recover (%d+)%% of maximum life on killing a poisoned enemy"] = specialModList["recover (%d+)%% of life on killing a poisoned enemy"]
