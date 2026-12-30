@@ -1213,9 +1213,32 @@ function TradeQueryGeneratorClass:FinishQuery()
 	main:ClosePopup()
 end
 
+-- The query options are only remembered while searching for the same item. The behaviours used
+-- on results are not reset here, as a previous search might still be waiting for its results
+function TradeQueryGeneratorClass:ResetLastOptions()
+	self.lastIncludeCorrupted = nil
+	self.lastIncludeMirrored = nil
+	self.lastAugmentBehaviourIdx = nil
+	self.lastAnointBehaviourIdx = nil
+	self.lastJewelType = nil
+	self.lastMaxPrice = nil
+	self.lastMaxPriceTypeIndex = nil
+	self.lastMaxLevel = nil
+	self.lastMinWard = nil
+	self.lastSockets = nil
+	self.lastRequiredMods = nil
+	self.lastBlockedMods = nil
+end
+
 function TradeQueryGeneratorClass:RequestQuery(slot, context, statWeights, callback)
 	self.requesterCallback = callback
 	self.requesterContext = context
+
+	local itemKey = s_format("%s:%s:%s", context.slotTbl.slotName, slot and slot.slotName or "", slot and slot.selItemId or "")
+	if self.lastItemKey ~= itemKey then
+		self.lastItemKey = itemKey
+		self:ResetLastOptions()
+	end
 
 	local controls = { }
 	local options = { }
@@ -1400,12 +1423,16 @@ Remove: anoints are completely ignored, and removed from items.]]
 			self.lastAugmentBehaviour = controls.augmentBehaviour:GetSelValue()
 			-- whether weights should be generated
 			options.includeRunes = controls.augmentBehaviour:GetSelValue() == "Keep"
+		else
+			self.lastAugmentBehaviour = nil
 		end
 		if controls.anointBehaviour then
 			-- remember setting
 			self.lastAnointBehaviourIdx = controls.anointBehaviour.selIndex
 			-- used by TradeQuery to change anoints accordingly
 			self.lastAnointBehaviour = controls.anointBehaviour:GetSelValue()
+		else
+			self.lastAnointBehaviour = nil
 		end
 		if controls.jewelType then
 			self.lastJewelType = controls.jewelType.selIndex
@@ -1439,6 +1466,8 @@ Remove: anoints are completely ignored, and removed from items.]]
 		if #notMods > 0 then
 			options.blockedMods = copyTable(notMods)
 		end
+		self.lastRequiredMods = copyTable(selectedMods)
+		self.lastBlockedMods = copyTable(notMods)
 		options.statWeights = statWeights
 
 		self:StartQuery(slot, options)
@@ -1525,10 +1554,13 @@ Remove: anoints are completely ignored, and removed from items.]]
 	-- stats fit in the weighted sum, and this means a static popup size is ok
 	local maxSelectors = 5
 	-- set mod selector dropdown labels, adjust width, and possibly change the mod list
-	local function setModSelectors(controls, modList, prefix, selectedList)
-		-- reset selections
+	local function setModSelectors(controls, modList, prefix, selectedList, lastSelectedList)
+		-- reset selections to the last used ones, if any
 		if modList then
 			wipeTable(selectedList)
+			for i, mod in ipairs(lastSelectedList or { }) do
+				selectedList[i] = copyTable(mod)
+			end
 		end
 		for i = 1, maxSelectors do
 			local mod = selectedList[i]
@@ -1549,8 +1581,10 @@ Remove: anoints are completely ignored, and removed from items.]]
 		end
 	end
 	function setAllModSelectors()
-		setModSelectors(controls, getModList("^7+ Add Required Stat"), "modSelector", selectedMods)
-		setModSelectors(controls, getModList("^7+ Add Blocked Stat"), "modNotSelector", notMods)
+		-- base and radius jewels have different mods
+		local canRestore = not controls.jewelType or controls.jewelType.selIndex == self.lastJewelType
+		setModSelectors(controls, getModList("^7+ Add Required Stat"), "modSelector", selectedMods, canRestore and self.lastRequiredMods)
+		setModSelectors(controls, getModList("^7+ Add Blocked Stat"), "modNotSelector", notMods, canRestore and self.lastBlockedMods)
 	end
 
 	local function createDropdownRow(selectedList, prefix, i)
