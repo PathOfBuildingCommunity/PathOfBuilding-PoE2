@@ -2490,6 +2490,7 @@ c["14% increased Critical Hit Chance with Swords"]={{[1]={flags=4194308,keywordF
 c["14% increased Critical Hit Chance with Traps"]={{[1]={flags=0,keywordFlags=4096,name="CritChance",type="INC",value=14}},nil}
 c["14% increased Critical Hit Chance with Wands"]={{[1]={flags=8388612,keywordFlags=0,name="CritChance",type="INC",value=14}},nil}
 c["14% increased Critical Spell Damage Bonus"]={{[1]={flags=2,keywordFlags=0,name="CritMultiplier",type="INC",value=14}},nil}
+c["14% increased Curse Magnitudes"]={{[1]={flags=0,keywordFlags=0,name="CurseEffect",type="INC",value=14}},nil}
 c["14% increased Damage with Hits against Burning Enemies"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="Burning"},flags=0,keywordFlags=262144,name="Damage",type="INC",value=14}},nil}
 c["14% increased Effect of Arcane Surge on you per ten percent missing Mana"]={{[1]={flags=0,keywordFlags=0,name="ArcaneSurgeEffect",type="INC",value=14}},"  per ten percent missing Mana "}
 c["14% increased Elemental Ailment Threshold"]={{[1]={flags=0,keywordFlags=0,name="AilmentThreshold",type="INC",value=14}},nil}
@@ -4999,6 +5000,7 @@ c["45% increased Archon Buff duration"]={{[1]={flags=0,keywordFlags=0,name="Dura
 c["45% increased Area Damage"]={{[1]={flags=512,keywordFlags=0,name="Damage",type="INC",value=45}},nil}
 c["45% increased Armour"]={{[1]={flags=0,keywordFlags=0,name="Armour",type="INC",value=45}},nil}
 c["45% increased Armour and Energy Shield"]={{[1]={flags=0,keywordFlags=0,name="ArmourAndEnergyShield",type="INC",value=45}},nil}
+end)();(function()
 c["45% increased Blind Effect"]={{[1]={flags=0,keywordFlags=0,name="EnemyModifier",type="LIST",value={mod={flags=0,keywordFlags=0,name="BlindEffect",type="INC",value=45}}}},nil}
 c["45% increased Critical Hit Chance against Marked Enemies"]={{[1]={[1]={actor="enemy",type="ActorCondition",var="Marked"},flags=0,keywordFlags=0,name="CritChance",type="INC",value=45}},nil}
 end)();(function()
@@ -5949,6 +5951,7 @@ c["8% increased Damage per Minion"]={{[1]={[1]={type="Multiplier",var="SummonedM
 c["8% increased Damage with Ambushing Skills"]={{[1]={flags=0,keywordFlags=0,name="Damage",type="INC",value=8}},"  with Ambushing Skills "}
 c["8% increased Damage with Ambushing Skills +2 to Maximum Darkness"]={{[1]={flags=0,keywordFlags=0,name="Damage",type="INC",value=8}},"  with Ambushing Skills +2 to Maximum Darkness "}
 c["8% increased Damage with Warcries"]={{[1]={flags=0,keywordFlags=4,name="Damage",type="INC",value=8}},nil}
+c["8% increased Deflection Rating"]={{[1]={flags=0,keywordFlags=0,name="DeflectionRating",type="INC",value=8}},nil}
 c["8% increased Dexterity"]={{[1]={flags=0,keywordFlags=0,name="Dex",type="INC",value=8}},nil}
 c["8% increased Duration of Damaging Ailments on Enemies"]={{[1]={flags=0,keywordFlags=0,name="EnemyIgniteDuration",type="INC",value=8},[2]={flags=0,keywordFlags=0,name="EnemyBleedDuration",type="INC",value=8},[3]={flags=0,keywordFlags=0,name="EnemyPoisonDuration",type="INC",value=8}},nil}
 c["8% increased Duration of Ignite, Shock and Chill on Enemies"]={{[1]={flags=0,keywordFlags=0,name="EnemyShockDuration",type="INC",value=8},[2]={flags=0,keywordFlags=0,name="EnemyChillDuration",type="INC",value=8},[3]={flags=0,keywordFlags=0,name="EnemyIgniteDuration",type="INC",value=8}},nil}
@@ -8791,6 +8794,7 @@ c["Exposure you inflict does not expire on Enemies affected by an Elemental Ailm
 c["Exposure you inflict lowers Resistances by an additional 5%"]={{[1]={flags=0,keywordFlags=0,name="ExtraExposure",type="BASE",value=5}},nil}
 c["Extra blood"]={nil,"Extra blood "}
 c["Extra gore"]={{},nil}
+c["Extract an additional Impale on Hit"]={nil,"Extract an additional Impale on Hit "}
 c["Extracting Impales causes you to recover 1% of Extracted damage as life over 4 seconds"]={nil,"Extracting Impales causes you to recover 1% of Extracted damage as life over 4 seconds "}
 c["Extracting Impales causes you to recover 1% of Extracted damage as life over 4 seconds Targets you have Extracted Impale from cannot ever recover life"]={nil,"Extracting Impales causes you to recover 1% of Extracted damage as life over 4 seconds Targets you have Extracted Impale from cannot ever recover life "}
 c["Extracts an additional Impale on Hit"]={nil,"Extracts an additional Impale on Hit "}
@@ -9998,10 +10002,10 @@ c["Heartstopper"]={{[1]={flags=0,keywordFlags=0,name="Keystone",type="LIST",valu
 c["Heavy Stuns targets with Opening Blows"]={nil,"Heavy Stuns targets with Opening Blows "}
 c["Heist Chests have 25% chance to contain nothing"]={nil,"Heist Chests have 25% chance to contain nothing "}
 c["Heist Chests have a 100% chance to Duplicate their contents"]={nil,"Heist Chests have a 100% chance to Duplicate their contents "}
+end)();(function()
 c["Herald Skills deal 100% increased Damage"]={{[1]={[1]={skillType=52,type="SkillType"},flags=0,keywordFlags=0,name="Damage",type="INC",value=100}},nil}
 c["Herald Skills deal 20% increased Damage"]={{[1]={[1]={skillType=52,type="SkillType"},flags=0,keywordFlags=0,name="Damage",type="INC",value=20}},nil}
 c["Herald Skills deal 30% increased Damage"]={{[1]={[1]={skillType=52,type="SkillType"},flags=0,keywordFlags=0,name="Damage",type="INC",value=30}},nil}
-end)();(function()
 c["Herald Skills deal 65% increased Damage"]={{[1]={[1]={skillType=52,type="SkillType"},flags=0,keywordFlags=0,name="Damage",type="INC",value=65}},nil}
 end)();(function()
 c["Herald Skills deal 75% increased Damage"]={{[1]={[1]={skillType=52,type="SkillType"},flags=0,keywordFlags=0,name="Damage",type="INC",value=75}},nil}
