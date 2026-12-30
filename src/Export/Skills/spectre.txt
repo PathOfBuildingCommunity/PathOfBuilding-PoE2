@@ -837,8 +837,20 @@ statMap = {
 #mods
 #skillEnd
 
+#skill MPSVaalStormcallerBouncingLightning Bouncing Lightning
+#set MPSVaalStormcallerBouncingLightning
+#flags auto
+#mods
+#skillEnd
+
 #skill MPSVaalSunApparitionBasicProj Basic Spell
 #set MPSVaalSunApparitionBasicProj
+#flags auto
+#mods
+#skillEnd
+
+#skill MPWAzmeriPictBowSnipe Snipe
+#set MPWAzmeriPictBowSnipe
 #flags auto
 #mods
 #skillEnd
@@ -1079,6 +1091,18 @@ statMap = {
 #skill VaalHumanoidShockRifle Shock Rifle
 #set VaalHumanoidShockRifle
 #flags auto
+#mods
+#skillEnd
+
+#skill VaalStormcallerBallLightning
+#set VaalStormcallerBallLightning
+#flags auto
+statMap = {
+	["ball_lightning_base_hit_frequency_ms"] = {
+		skill("hitTimeOverride", nil),
+		div = 1000,
+	},
+},
 #mods
 #skillEnd
 
