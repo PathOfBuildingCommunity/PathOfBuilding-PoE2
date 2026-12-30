@@ -477,6 +477,37 @@ describe("TestConfig", function()
 
 				assert.are.equals("test", newConfigSet.placeholder.testPlaceholder)
 			end)
+
+			it("Respects explicit zero for demonFormStacks and multiplierSacrificialFlame while keeping placeholder defaults", function()
+				local function evalConfig(varName, multName, value, setupFn)
+					newBuild()
+					if setupFn then
+						setupFn()
+					end
+					build.configTab.input[varName] = value
+					build.configTab:BuildModList()
+					runCallback("OnFrame")
+					return build.calcsTab.mainEnv.player.modDB:Sum("BASE", nil, multName)
+				end
+
+				-- Unset falls back to placeholder defaults (10 Demonflame Stacks, 3 Sacrificial Flames)
+				assert.are.equals(10, evalConfig("demonFormStacks", "Multiplier:DemonFlameStacks", nil, function()
+					build.configTab.input.inDemonForm = true
+				end))
+				assert.are.equals(3, evalConfig("multiplierSacrificialFlame", "Multiplier:SacrificialFlame", nil))
+
+				-- Explicit 0 must override the placeholder default instead of falling through to 10 / 3
+				assert.are.equals(0, evalConfig("demonFormStacks", "Multiplier:DemonFlameStacks", 0, function()
+					build.configTab.input.inDemonForm = true
+				end))
+				assert.are.equals(0, evalConfig("multiplierSacrificialFlame", "Multiplier:SacrificialFlame", 0))
+
+				-- Positive explicit values still apply
+				assert.are.equals(5, evalConfig("demonFormStacks", "Multiplier:DemonFlameStacks", 5, function()
+					build.configTab.input.inDemonForm = true
+				end))
+				assert.are.equals(2, evalConfig("multiplierSacrificialFlame", "Multiplier:SacrificialFlame", 2))
+			end)
 		end)
 	end)
 end)
