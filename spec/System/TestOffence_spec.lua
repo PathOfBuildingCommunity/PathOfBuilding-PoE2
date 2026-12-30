@@ -78,4 +78,32 @@ describe("TestOffence", function()
 		assert.is_true(negativeDPS > normalDPS)
 		assert.are.equal(normalDPS, calcFunc(normalOverride, true, options).FullDPS)
 	end)
+
+	it("caps Soul Eater at 50 stacks, scales TotemPlacementSpeed, and parses 1.0 Soul Eater wordings", function()
+		for _, line in ipairs({
+			"Eat a Soul when you Hit an enemy with an Open Weakness",
+			"Eat a Soul when you Hit a Unique Enemy, no more than once every 0.5 seconds",
+		}) do
+			local mods, extra = modLib.parseMod(line)
+			assert.is_nil(extra)
+			assert.are.equal(1, #mods)
+			assert.are.equal("Condition:CanHaveSoulEater", mods[1].name)
+			assert.are.equal("FLAG", mods[1].type)
+			assert.is_true(mods[1].value)
+		end
+
+		build.skillsTab:PasteSocketGroup("Shockwave Totem 20/0  1")
+		build.mainSocketGroup = 1
+		build.configTab.input.customMods = "Eat a Soul when you Hit an enemy with an Open Weakness"
+		build.configTab.input.multiplierSoulEater = 60
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+
+		local modDB = build.calcsTab.mainEnv.player.modDB
+		assert.is_true(modDB:Flag(nil, "Condition:CanHaveSoulEater"))
+		assert.are.equal(50, modDB:Sum("BASE", nil, "SoulEaterMax"))
+		assert.are.equal(50, modDB:Sum("INC", { flags = ModFlag.Attack }, "Speed"))
+		assert.are.equal(50, modDB:Sum("INC", { flags = ModFlag.Cast }, "Speed"))
+		assert.are.equal(50, modDB:Sum("INC", nil, "TotemPlacementSpeed"))
+	end)
 end)
