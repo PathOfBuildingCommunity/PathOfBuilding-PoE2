@@ -16,6 +16,8 @@ local b_rshift = bit.rshift
 local band = AND64 -- bit.band
 local bor = OR64 -- bit.bor
 
+local timelessJewel = LoadModule("Modules/TimelessJewel")
+
 local legacyClassIdMap = {
 	["0_1"] = { [0] = 2, [1] = 6, [2] = 9, [3] = 1, [4] = 7, [5] = 10 },
 	["0_2"] = { [0] = 2, [1] = 8, [2] = 6, [3] = 9, [4] = 1, [5] = 7, [6] = 10 },
@@ -1647,6 +1649,22 @@ function PassiveSpecClass:GetJewelRadiusIndex(item)
 	return radiusIndex
 end
 
+-- Places the "One Conquered Notable Passive Skill becomes X" lines of the timeless jewel in a socket
+---@return table<integer, table> @Legion notable for each node that one lands on
+function PassiveSpecClass:PlaceConqueredOverrides(socketId, jewelType)
+	local item = self.build.itemsTab.items[self.jewels[socketId]]
+	local slotIndex = self.tree.jewelSlotIndex[socketId]
+	local overrides = { }
+	for _, name in ipairs(item.jewelData.conqueredNotableOverrides or { }) do
+		t_insert(overrides, self.tree.legion.overridesByName[name])
+	end
+	if not overrides[1] or not slotIndex then
+		return { }
+	end
+	local breakValue = timelessJewel.BreakValue(item.jewelData.conqueredBy.id, jewelType, slotIndex)
+	return timelessJewel.PlaceOverrides(self.tree, self.tree.nodes[socketId], item.jewelRadiusIndex, overrides, breakValue, jewelType)
+end
+
 -- Rebuilds dependencies and paths for all nodes
 function PassiveSpecClass:BuildAllDependsAndPaths()
 	for _, node in pairs(self.allocNodes) do
@@ -1701,6 +1719,8 @@ function PassiveSpecClass:BuildAllDependsAndPaths()
 	self.switchableNodes = { }
 	-- Conquered notables that desecrated timeless jewels replaced, which the tree draws differently
 	self.desecratedNodes = { }
+	-- Desecrated notables placed by the timeless jewel in each socket
+	local placedOverrides = { }
 	for id, node in pairs(self.nodes) do
 		node.depends = wipeTable(node.depends)
 		node.intuitiveLeapLikesAffecting = wipeTable(node.intuitiveLeapLikesAffecting)
@@ -1738,7 +1758,6 @@ function PassiveSpecClass:BuildAllDependsAndPaths()
 							if item.jewelData.conqueredBy then
 								node.conqueredBy = item.jewelData.conqueredBy
 								node.conqueredSocket = nodeId
-								node.conqueredOverrides = item.jewelData.conqueredNotableOverrides
 							end
 						end
 					end
@@ -1828,23 +1847,16 @@ function PassiveSpecClass:BuildAllDependsAndPaths()
 				if conqueredBy.conqueror.type == "kalguur" then
 					jewelType = 6
 				end
-				local legionId = data.readLUT(conqueredBy.id, node.conqueredSocket, node.id, jewelType)
-				-- The "One Conquered Notable Passive Skill becomes X" lines of desecrated jewels replace the conquests they land on
-				local overrides = node.conqueredOverrides
-				if overrides then
-					local overrideIds = self.tree.legion.overrideIdsByName
-					local firstId, secondId = overrideIds[overrides[1]], overrideIds[overrides[2]]
-					local firstNode, secondNode = data.readOverrideLUT(conqueredBy.id, node.conqueredSocket, firstId, secondId, jewelType)
-					if node.id == firstNode then
-						legionId = firstId
-						self.desecratedNodes[node.id] = node
-					elseif node.id == secondNode then
-						legionId = secondId
-						self.desecratedNodes[node.id] = node
-					end
+				local socketId = node.conqueredSocket
+				placedOverrides[socketId] = placedOverrides[socketId] or self:PlaceConqueredOverrides(socketId, jewelType)
+				local legionNode = placedOverrides[socketId][node.id]
+				if legionNode then
+					self.desecratedNodes[node.id] = node
+				else
+					legionNode = legionNodesById[data.readLUT(conqueredBy.id, socketId, node.id, jewelType)]
 				end
-				if legionId then
-					self:ReplaceNode(node, legionNodesById[legionId])
+				if legionNode then
+					self:ReplaceNode(node, legionNode)
 				end
 			elseif node.type == "Keystone" then
 				local legionNode = legionNodesById[conqueredBy.conqueror.type .. "_keystone_" .. conqueredBy.conqueror.id]

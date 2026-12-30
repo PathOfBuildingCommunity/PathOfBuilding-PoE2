@@ -49,6 +49,7 @@ end
 ---@field groups PassiveTreeGroup[]
 ---@field nodes table<"root"|integer, Node>
 ---@field jewelSlots integer[]
+---@field jewelSlotIndex table<integer, integer> 0-based index in jewelSlots of each socket node
 ---@field min_x integer
 ---@field min_y integer
 ---@field max_x integer
@@ -465,12 +466,17 @@ function PassiveTreeClass:PassiveTree(treeVersion)
 		self:ProcessStats(node)
 	end
 	-- Notables that desecrated Undying Hates turn conquered notables into, by the name in their mod line
-	self.legion.overrideIdsByName = { }
+	self.legion.overridesByName = { }
 	for _, node in ipairs(self.legion.overrides) do
 		node.type = "Notable"
 		self:ProcessStats(node)
 		self.legion.nodesById[node.id] = node
-		self.legion.overrideIdsByName[node.dn:lower()] = node.id
+		self.legion.overridesByName[node.dn:lower()] = node
+	end
+	-- jewelSlots follows PassiveJewelSlots, whose 0-based row of a socket feeds timeless jewel rolls
+	self.jewelSlotIndex = { }
+	for index, nodeId in ipairs(self.jewelSlots or { }) do
+		self.jewelSlotIndex[nodeId] = index - 1
 	end
 	return self
 end
