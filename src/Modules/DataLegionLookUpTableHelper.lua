@@ -5,31 +5,16 @@
 --
 -- A timeless jewel LUT holds, for each socket of the tree and each notable in its radius, the legion
 -- notable that every seed of the jewel conquers it with. Exported with Export/Scripts/legionLookUpTables.lua
--- The file is zlib compressed. Its layout (little endian) is:
+-- The file is zlib compressed, and split into .part0, .part1 and so on if it is large. Its layout (little endian) is:
 --   "TJL2" | version u8 | seedMin u16 | seedMax u16
 --   poolSize u8, then per pool entry: idLength u8, legion node id as a string
 --   socketCount u8, then per socket: socketId u16, notableCount u8, notableCount x nodeId u16 (the notables in its radius)
 --   data: per socket and notable in header order, one byte per seed: the 1-based pool index of the legion notable
 --
+local loadJewelFile = require("Modules.DataJewelFileLoader")
 local s_byte = string.byte
 
 local luts = {}
-
--- Load legion jewel data
-local function loadJewelFile(jewelTypeName)
-	local path = "Data/TimelessJewelData/" .. jewelTypeName .. ".zip"
-	local file = io.open(path, "rb")
-	local jewelData
-	if file then
-		jewelData = Inflate(file:read("*a"))
-		file:close()
-	end
-	if not jewelData or jewelData == "" then
-		ConPrintf("Failed to load timeless jewel data: " .. path)
-		return
-	end
-	return jewelData
-end
 
 local function readU16(raw, pos)
 	local low, high = s_byte(raw, pos, pos + 1)
@@ -40,7 +25,9 @@ end
 local function loadTimelessJewel(jewelType)
 	local lut = { offsets = {}, seedMin = 0, seedMax = -1 }
 	luts[jewelType] = lut
-	local raw = loadJewelFile(data.timelessJewelTypes[jewelType]:gsub("%s+", ""))
+	-- The .bin cache is only used in the app. Headless runs can't compare file dates, and could leave a broken cache behind
+	local useCache = GetScriptPath() ~= ""
+	local raw = loadJewelFile(data.timelessJewelTypes[jewelType]:gsub("%s+", ""), useCache)
 	if not raw or raw:sub(1, 4) ~= "TJL2" or s_byte(raw, 5) ~= jewelType then
 		ConPrintf("Invalid timeless jewel data for " .. data.timelessJewelTypes[jewelType])
 		return lut

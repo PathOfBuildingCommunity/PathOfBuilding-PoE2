@@ -71,6 +71,25 @@ local function getPool(version)
 	return pool
 end
 
+-- Large files are split into parts just in case the updater would not be able to handle them
+local maxFileSize = 5 * 1024 * 1024
+local function writeSplitFile(path, contents)
+	-- Remove the previous export, which can have a different number of parts
+	os.remove(path)
+	local part = 0
+	while os.remove(path .. ".part" .. part) do
+		part = part + 1
+	end
+	for offset = 0, #contents - 1, maxFileSize do
+		local partPath = path
+		if #contents > maxFileSize then
+			partPath = path .. ".part" .. offset / maxFileSize
+		end
+		local file = assert(io.open(partPath, "wb"))
+		file:write(contents:sub(offset + 1, offset + maxFileSize))
+		file:close()
+	end
+end
 local function writeLUT(jewel, sockets)
 	local pool = getPool(jewel.version)
 	local seedCount = jewel.seedMax - jewel.seedMin + 1
@@ -98,10 +117,7 @@ local function writeLUT(jewel, sockets)
 			t_insert(out, table.concat(picks))
 		end
 	end
-	local compressed = assert(Deflate(table.concat(out)))
-	local file = assert(io.open("../Data/TimelessJewelData/" .. jewel.name .. ".zip", "wb"))
-	file:write(compressed)
-	file:close()
+	writeSplitFile("../Data/TimelessJewelData/" .. jewel.name .. ".zip", assert(Deflate(table.concat(out))))
 	printf("%s: %d sockets, %d seeds, %d legion notables", jewel.name, #sockets, seedCount, #pool)
 end
 
