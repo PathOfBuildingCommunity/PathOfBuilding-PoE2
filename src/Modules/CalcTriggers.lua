@@ -1059,7 +1059,7 @@ local function frogRate(env, actor, sourceData)
 	local curse = sourceData.ActiveSkill
 	local curseData = curse.skillData
 	local castRate = sourceData.Speed
-	local areas = (1 + 2 * (curseData.spellCascadesPerSide or 0)) * (sourceData.Env.player.output.Repeats or 1)
+	local areas = 1 + 2 * (curseData.spellCascadesPerSide or 0) -- the cast rate already includes Echoes
 	local limit = (curseData.curseZoneLimit or 1) + curse.skillModList:Sum("BASE", curse.skillCfg, "SkillLimit")
 	local activeAreas = m_min(castRate * areas * (sourceData.Env.player.output.Duration or 0), limit)
 	local interval = actor.mainSkill.skillModList:Sum("BASE", actor.mainSkill.skillCfg, "ToadSpawnInterval") / 1000

@@ -1479,7 +1479,7 @@ function calcs.offence(env, actor, activeSkill)
 				env.player.mainSkill.skillModList:NewMod("DPS", "MORE", (output.SealMax * calcLib.mod(skillModList, skillCfg, "SealRepeatPenalty")) * 100, skillName)
 				env.player.mainSkill.skillData.hitTimeOverride = m_max(output.TimeMaxSeals, totalCastSpeed * 1.1)
 			else
-				env.player.mainSkill.skillModList:NewMod("DPS", "MORE", round(1 / output.SealCooldown / (totalCastSpeed * 1.1) * calcLib.mod(skillModList, skillCfg, "SealRepeatPenalty") * 100, 2), skillName)
+				env.player.mainSkill.skillModList:NewMod("DPS", "MORE", round(1 / output.SealCooldown / (totalCastSpeed * 1.1) * calcLib.mod(skillModList, skillCfg, "SealRepeatPenalty") / output.Repeats * 100, 2), skillName) -- Unleashed repeats do not Echo
 			end
 		end
 		if skillModList:Flag(nil, "AreaSeal") then
@@ -3244,6 +3244,11 @@ function calcs.offence(env, actor, activeSkill)
 				output.Speed = output.Speed * totemActionSpeed
 				output.CastRate = output.Speed
 			end
+			local hasEchoes = output.Repeats > 1 and activeSkill.skillTypes[SkillType.Cascadable]
+			if hasEchoes then
+				-- Echoes affect the same location again without needing another cast
+				output.Speed = output.Speed * output.Repeats
+			end
 			if globalOutput.Cooldown then
 				output.Cooldown = globalOutput.Cooldown
 				if not skillModList:Flag(skillCfg, "CooldownDoesNotLimitSkillSpeed") then
@@ -3302,6 +3307,10 @@ function calcs.offence(env, actor, activeSkill)
 					{ "%.2f ^8(action speed modifier)", (skillFlags.totem and output.TotemActionSpeed) or (skillFlags.selfCast and globalOutput.ActionSpeedMod) or 1 },
 					total = s_format("= %.2f ^8casts per second", output.CastRate)
 				})
+				if hasEchoes then
+					t_insert(breakdown.Speed, s_format("x %d ^8(repeat count)", output.Repeats))
+					t_insert(breakdown.Speed, s_format("= %.2f ^8(casts per second, including Echoes)", output.CastRate * output.Repeats))
+				end
 				-- Crossbows: adjust breakdown to account for effect of reload time, bolt count, etc.
 				-- note: if we are ever allowed to dual wield crossbows, this will need to be adjusted
 				-- TODO: properly reflect effects of "SkillAttackTime" mods in the breakdown. (This is also not currently done in the standard breakdown.Speed calculation)
