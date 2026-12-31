@@ -275,7 +275,8 @@ end
 
 -- Opens the item pricing popup
 function TradeQueryClass:PriceItem()
-	self.tradeQueryGenerator = new("TradeQueryGenerator"):TradeQueryGenerator(self)
+	-- reuse the generator so that the last used query options are kept when reopening the popup
+	self.tradeQueryGenerator = self.tradeQueryGenerator or new("TradeQueryGenerator"):TradeQueryGenerator(self)
 	main.onFrameFuncs["TradeQueryGenerator"] = function()
 		self.tradeQueryGenerator:OnFrame()
 	end
