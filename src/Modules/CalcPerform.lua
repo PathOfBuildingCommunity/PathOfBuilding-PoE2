@@ -590,7 +590,7 @@ local function doActorAttribsConditions(env, actor)
 			if actor.mainSkill.skillTypes[SkillType.Vaal] then
 				condList["UsedVaalSkillRecently"] = true
 			end
-			if actor.mainSkill.skillTypes[SkillType.CanGainGlory] then
+			if actor.mainSkill.skillTypes[SkillType.CanGainGlory] and not actor.mainSkill.skillModList:GetCondition("EnduringLegacy", actor.mainSkill.skillCfg) then
 				condList["UsedGlorySkillInPast20Sec"] = true
 			end
 			if actor.mainSkill.skillTypes[SkillType.Channel] then
@@ -797,7 +797,7 @@ local function doActorMisc(env, actor)
 			modDB.multipliers["Cruelty"] = modDB:Override(nil, "Cruelty") or 40
 		end
 		-- Minimum Rage
-		if modDB:Sum("BASE", nil, "MinimumRage") > (modDB.multipliers["Rage"] or 0) then
+		if not condList["HaveValour"] and modDB:Sum("BASE", nil, "MinimumRage") > (modDB.multipliers["Rage"] or 0) then
 			modDB.multipliers["Rage"] = modDB:Sum("BASE", nil, "MinimumRage")
 		end
 		local alliedFortify = modDB:Flag(nil, "YourFortifyEqualToParent") and actor.parent.output.FortificationStacks or env.partyMembers and env.partyMembers.modDB:Flag(nil, "PartyMemberFortifyEqualToYours") and env.partyMembers.output.FortificationStacks or 0
@@ -1023,7 +1023,7 @@ local function doActorMisc(env, actor)
 		end
 		if modDB:Flag(nil, "Condition:CanGainRage") or modDB:Sum("BASE", nil, "RageRegen") > 0 then
 			local maxStacks = modDB:Sum("BASE", skillCfg, "MaximumRage") * calcLib.mod(modDB, nil, "MaximumRage")
-			local minStacks = m_min(modDB:Sum("BASE", nil, "MinimumRage"), maxStacks)
+			local minStacks = condList["HaveValour"] and 0 or m_min(modDB:Sum("BASE", nil, "MinimumRage"), maxStacks)
 			local rageConfig = modDB:Sum("BASE", nil, "Multiplier:RageStack")
 			local stacks = m_max(m_min(rageConfig, maxStacks), (minStacks > 0 and minStacks) or 0)
 			output.RageEffect = modDB:Override(nil, "RageEffect") or m_floor(stacks * calcLib.mod(modDB, nil, "RageEffect"))
@@ -1475,11 +1475,14 @@ function calcs.perform(env, skipEHP)
 
 	local hasGuaranteedBonechill = false
 
-	-- Banners
-	if modDB:Flag(nil,"Condition:BannerPlanted") then
-		local max = modDB:Sum("BASE", nil, "MaximumValour")
-		local stacks = modDB:Sum("BASE", nil, "Multiplier:ValourStacks")
-		modDB:NewMod("Multiplier:BannerValour", "BASE", m_min(stacks, max), "Base")
+	if modDB:Flag(nil, "Condition:CanGainValour") then
+		output.MaximumValour = m_max(0, modDB:Sum("BASE", nil, "MaximumValour") * calcLib.mod(modDB, nil, "MaximumValour"))
+		output.Valour = m_min(modDB:GetMultiplier("Valour"), output.MaximumValour)
+		if output.Valour > 0 then
+			modDB.conditions["HaveValour"] = true
+			modDB:NewMod("ArmourAndEvasion", "MORE", output.Valour * data.gameConstants["MoreArmourAndEvasionPerValour"], "Valour")
+			modDB:NewMod("RageRegen", "MORE", -100, "Valour")
+		end
 	end
 
 	if modDB:Flag(nil, "CryWolfMinimumPower") and modDB:Sum("BASE", nil, "WarcryPower") < 10 then
@@ -1520,6 +1523,13 @@ function calcs.perform(env, skipEHP)
 			skillFlags = activeSkill.activeEffect.statSetCalcs.skillFlags
 		else
 			skillFlags = activeSkill.activeEffect.statSet.skillFlags
+		end
+		if activeSkill.skillTypes[SkillType.Banner] and activeSkill.skillTypes[SkillType.CanGainGlory] and not skillFlags.disable then
+			-- Enduring Legacy supplies the aura without allowing the banner to be placed.
+			skillFlags.canPlaceBanner = not activeSkill.skillModList:GetCondition("EnduringLegacy", activeSkill.skillCfg)
+			if env.mode_combat and activeSkill.skillModList:GetCondition("BannerPlanted", activeSkill.skillCfg) then
+				modDB.conditions["UsedGlorySkillInPast20Sec"] = true
+			end
 		end
 		if not loyaltyRedirect and activeSkill.skillData.loyaltyRedirect and activeSkill.minion and not skillFlags.disable then
 			loyaltyRedirect = activeSkill.skillData.loyaltyRedirect

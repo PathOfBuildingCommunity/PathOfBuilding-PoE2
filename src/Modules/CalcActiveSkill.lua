@@ -1157,6 +1157,7 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 					stackLimitVar = effectTag.effectStackLimitVar,
 					applyNotPlayer = effectTag.applyNotPlayer,
 					applyMinions = effectTag.applyMinions,
+					applyAllies = effectTag.applyAllies,
 					remnantsAffectAllies = effectTag.remnant and skillModList:Flag(activeSkill.skillCfg, "RemnantsAffectAllies"),
 					modList = { },
 				}
@@ -1165,7 +1166,7 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 					buff.activeSkillBuff = true
 					buff.applyNotPlayer = buff.applyNotPlayer or activeSkill.skillData.buffNotPlayer
 					buff.applyMinions = buff.applyMinions or activeSkill.skillData.buffMinions
-					buff.applyAllies = activeSkill.skillData.buffAllies
+					buff.applyAllies = buff.applyAllies or activeSkill.skillData.buffAllies
 					buff.allowTotemBuff = activeSkill.skillData.allowTotemBuff
 				end
 				t_insert(activeSkill.buffList, buff)

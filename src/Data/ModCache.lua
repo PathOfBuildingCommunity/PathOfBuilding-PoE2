@@ -7862,7 +7862,7 @@ c["Banner Skills have 16% increased Aura Magnitudes"]={{[1]={[1]={skillType=89,t
 c["Banner Skills have 20% increased Aura Magnitudes"]={{[1]={[1]={skillType=89,type="SkillType"},flags=0,keywordFlags=0,name="AuraEffect",type="INC",value=20}},nil}
 c["Banner Skills have 20% increased Duration"]={{[1]={[1]={skillType=89,type="SkillType"},flags=0,keywordFlags=0,name="Duration",type="INC",value=20}},nil}
 c["Banner Skills have 25% increased Duration"]={{[1]={[1]={skillType=89,type="SkillType"},flags=0,keywordFlags=0,name="Duration",type="INC",value=25}},nil}
-c["Banners also grant +25% to all Elemental Resistances for affected targets"]={{[1]={[1]={type="Condition",var="BannerPlanted"},[2]={skillType=89,type="SkillType"},flags=0,keywordFlags=0,name="ExtraAuraEffect",type="LIST",value={mod={flags=0,keywordFlags=0,name="ElementalResist",type="BASE",value=25}}}},nil}
+c["Banners also grant +25% to all Elemental Resistances for affected targets"]={{[1]={[1]={skillType=89,type="SkillType"},flags=0,keywordFlags=0,name="ExtraAuraEffect",type="LIST",value={mod={flags=0,keywordFlags=0,name="ElementalResist",type="BASE",value=25}}}},nil}
 c["Banners always have maximum Valour"]={nil,"Banners always have maximum Valour "}
 c["Banners gain 4 Glory per second"]={nil,"Banners gain 4 Glory per second "}
 c["Banners gain 5 Glory per second"]={nil,"Banners gain 5 Glory per second "}
@@ -8946,8 +8946,7 @@ c["Gain 1 Tailwind after expending a total of 10 Combo"]={{[1]={flags=0,keywordF
 c["Gain 1 Tailwind when you enter Stealth"]={{[1]={flags=0,keywordFlags=0,name="Condition:CanHaveTailwind",type="BASE",value=1}},"  when you enter Stealth "}
 c["Gain 1 Tailwind when you enter Stealth 80% increased Evasion and Energy Shield"]={{[1]={flags=0,keywordFlags=0,name="Condition:CanHaveTailwind",type="BASE",value=1}},"  when you enter Stealth 80% increased Evasion and Energy Shield "}
 c["Gain 1 Time-Infused Sand per Wind Blade you cause to activate, up to a maximum of 30"]={{}," Time-Infused Sand per Wind Blade you cause to activate, up to a maximum of 30 "}
-c["Gain 1 Valour for every metre travelled"]={{}," Valour for every metre travelled "}
-c["Gain 1 Valour for every metre travelled Alternating every 5 seconds:"]={{}," Valour for every metre travelled Alternating every 5 seconds: "}
+c["Gain 1 Valour for every metre travelled"]={{[1]={flags=0,keywordFlags=0,name="Condition:CanGainValour",type="FLAG",value=true}},nil}
 c["Gain 1 Volatility when you kill an enemy affected by Abyssal Wasting"]={{}," Volatility  affected by Abyssal Wasting "}
 c["Gain 1% of Cold Damage as Extra Chaos Damage per Frenzy Charge"]={{[1]={[1]={type="Multiplier",var="FrenzyCharge"},flags=0,keywordFlags=0,name="ColdDamageGainAsChaos",type="BASE",value=1}},nil}
 c["Gain 1% of Cold damage as Extra Fire damage per 1% Chill Magnitude on enemy"]={{[1]={[1]={actor="enemy",div=1,type="Multiplier",var="ChillEffect"},flags=0,keywordFlags=0,name="ColdDamageGainAsFire",type="BASE",value=1}},nil}
@@ -9128,11 +9127,8 @@ c["Gain 39 Life per enemy killed"]={{[1]={flags=0,keywordFlags=0,name="LifeOnKil
 c["Gain 4 Life per Enemy Hit with Spells"]={{[1]={flags=4,keywordFlags=131072,name="LifeOnHit",type="BASE",value=4}},nil}
 c["Gain 4 Rage on Melee Hit"]={{[1]={flags=0,keywordFlags=0,name="Condition:CanGainRage",type="FLAG",value=true}},nil}
 c["Gain 4 Rage when Hit by an Enemy during effect"]={{}," Rage when Hit by an Enemy  "}
-c["Gain 4 Valour every 2 seconds while a Rare or Unique monster is in your Presence"]={{}," Valour every 2 seconds while a Rare or Unique monster is in your Presence "}
-c["Gain 4 Valour every 2 seconds while a Rare or Unique monster is in your Presence Gain 4 Valour per 10 Glory consumed"]={{}," Valour every 2 seconds while a Rare or Unique monster is in your Presence Gain 4 Valour per 10 Glory consumed "}
-c["Gain 4 Valour every 2 seconds while a Rare or Unique monster is in your Presence Gain 4 Valour per 10 Glory consumed Grants Skill: Honourbound Blade"]={{}," Valour every 2 seconds while a Rare or Unique monster is in your Presence Gain 4 Valour per 10 Glory consumed Grants Skill:Blade "}
-c["Gain 4 Valour per 10 Glory consumed"]={{}," Valour per 10 Glory consumed "}
-c["Gain 4 Valour per 10 Glory consumed Grants Skill: Honourbound Blade"]={{}," Valour per 10 Glory consumed Grants Skill:Blade "}
+c["Gain 4 Valour every 2 seconds while a Rare or Unique monster is in your Presence"]={{[1]={flags=0,keywordFlags=0,name="Condition:CanGainValour",type="FLAG",value=true}},nil}
+c["Gain 4 Valour per 10 Glory consumed"]={{[1]={flags=0,keywordFlags=0,name="Condition:CanGainValour",type="FLAG",value=true}},nil}
 c["Gain 4% of Damage as Extra Chaos Damage"]={{[1]={flags=0,keywordFlags=0,name="DamageGainAsChaos",type="BASE",value=4}},nil}
 c["Gain 4% of Damage as Extra Cold Damage"]={{[1]={flags=0,keywordFlags=0,name="DamageGainAsCold",type="BASE",value=4}},nil}
 c["Gain 4% of Damage as Extra Fire Damage for"]={{[1]={flags=0,keywordFlags=0,name="DamageGainAsFire",type="BASE",value=4}},"   for "}
@@ -10030,6 +10026,7 @@ c["Herald Skills have 25% increased Area of Effect"]={{[1]={[1]={skillType=52,ty
 c["Herald of Agony has 35% increased Mana Reservation Efficiency"]={nil,"Herald of Agony has 35% increased Mana Reservation Efficiency "}
 c["Herald of Agony has 50% increased Buff Effect"]={nil,"Herald of Agony has 50% increased Buff Effect "}
 c["Herald of Ash has 35% increased Mana Reservation Efficiency"]={{[1]={[1]={includeTransfigured=true,skillName="Herald of Ash",type="SkillName"},flags=0,keywordFlags=0,name="ManaReservationEfficiency",type="INC",value=35}},nil}
+end)();(function()
 c["Herald of Ash has 50% increased Buff Effect"]={{[1]={[1]={includeTransfigured=true,skillName="Herald of Ash",type="SkillName"},flags=0,keywordFlags=0,name="BuffEffect",type="INC",value=50}},nil}
 c["Herald of Ice has 35% increased Mana Reservation Efficiency"]={{[1]={[1]={includeTransfigured=true,skillName="Herald of Ice",type="SkillName"},flags=0,keywordFlags=0,name="ManaReservationEfficiency",type="INC",value=35}},nil}
 c["Herald of Ice has 50% increased Buff Effect"]={{[1]={[1]={includeTransfigured=true,skillName="Herald of Ice",type="SkillName"},flags=0,keywordFlags=0,name="BuffEffect",type="INC",value=50}},nil}
