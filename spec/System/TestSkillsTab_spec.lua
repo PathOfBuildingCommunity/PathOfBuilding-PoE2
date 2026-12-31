@@ -6,6 +6,135 @@ describe("TestSkillsTab", function()
 	end)
 
 	describe("SkillsTab", function()
+		describe("gem tooltips", function()
+			local originalIsKeyDown, originalGetCursorPos, originalDevModeAlt
+
+			before_each(function()
+				originalIsKeyDown, originalGetCursorPos, originalDevModeAlt = IsKeyDown, GetCursorPos, launch.devModeAlt
+				launch.devModeAlt = false
+			end)
+
+			after_each(function()
+				_G.IsKeyDown, _G.GetCursorPos, launch.devModeAlt = originalIsKeyDown, originalGetCursorPos, originalDevModeAlt
+			end)
+
+			local function text(tooltip)
+				local lines = { }
+				for _, line in ipairs(tooltip.lines) do
+					if line.text then
+						table.insert(lines, line.text)
+					end
+				end
+				return table.concat(lines, "\n")
+			end
+
+			local function render(id, options)
+				local tooltip = new("Tooltip"):Tooltip()
+				local gem = { gemData = data.gems["Metadata/Items/Gems/SkillGem"..id], level = 1, quality = 0 }
+				gemTooltip.AddGemTooltip(tooltip, build, gem, options)
+				return text(tooltip)
+			end
+
+			it("shows added seconds separately from the existing minimum use time", function()
+				local leap = render("LeapSlam")
+				assert.is_truthy(leap:find("Added Attack Time: ^7+0.65 sec", 1, true))
+				local escape = render("EscapeShot")
+				assert.is_truthy(escape:find("Added Attack Time: ^7+0.40 sec", 1, true))
+				assert.is_truthy(escape:find("Minimum Use Time is 0.5 seconds", 1, true))
+				assert.are.equal(1, select(2, escape:gsub("Minimum Use Time", "")))
+				assert.is_nil(render("Fireball"):find("Added Attack Time"))
+			end)
+
+			it("updates the hovered dropdown row on Alt press and release without developer mode", function()
+				build.skillsTab:PasteSocketGroup("Arctic Armour 1/0  1")
+				runCallback("OnFrame")
+				build.skillsTab.defaultGemLevel = "characterLevel"
+				build.skillsTab.defaultGemQuality = 0
+				local control = build.skillsTab.gemSlots[1].nameSpec
+				local x, y = control:GetPos()
+				local _, height = control:GetSize()
+				local alt = false
+				_G.IsKeyDown = function(key) return key == "ALT" and alt end
+				_G.GetCursorPos = function() return x + 1, y + height + 1 end
+				control:OnFocusGained()
+				control.dpsBuildFlag = false
+				control.list = { "Default:Metadata/Items/Gems/SkillGemArcticArmour" }
+				control.IsMouseOver = function() return true, "DROP" end
+				control.tooltip.Draw = function() end
+				local function hover()
+					control:Draw({ x = 0, y = 0, width = 1920, height = 1080 })
+					return text(control.tooltip)
+				end
+				hover()
+				hover()
+				local initial = hover()
+				assert.is_truthy(initial:find("Gains a Stage every 1.25 seconds, up to a maximum of 2 Stages", 1, true), initial)
+				assert.is_nil(initial:find("Additional Effects From Quality"))
+				alt = true
+				local preview = hover()
+				assert.is_truthy(preview:find("+(0-1) to maximum Stages", 1, true))
+				assert.is_nil(preview:find("maximum_number_of_arctic_armour_stationary_stacks"))
+				alt = false
+				assert.are.equal(initial, hover())
+			end)
+
+			it("keeps actual quality separate from the Alt preview and the quality field comparison", function()
+				build.skillsTab:PasteSocketGroup("Arctic Armour 1/20  1")
+				runCallback("OnFrame")
+				local slot = build.skillsTab.gemSlots[1]
+				local gem = build.skillsTab.displayGroup.gemList[1]
+				_G.IsKeyDown = function(key) return key == "ALT" end
+				slot.nameSpec:AddGemTooltip(gem, true)
+				local preview = text(slot.nameSpec.tooltip)
+				assert.is_truthy(preview:find("maximum of 3 Stages", 1, true))
+				assert.is_truthy(preview:find("+(0-1) to maximum Stages", 1, true))
+				local tooltip = new("Tooltip"):Tooltip()
+				slot.quality.tooltipFunc(tooltip)
+				assert.is_truthy(text(tooltip):find("+1 to maximum Stages", 1, true))
+				assert.is_nil(text(tooltip):find("every 0 seconds"))
+				assert.are.equal(20, gem.quality)
+			end)
+
+			it("identifies shared and secondary quality effects without duplicating a bonus", function()
+				local options = { includeQualityRange = true }
+				local palm = render("ShatteringPalm", options)
+				assert.is_truthy(palm:find("Shattering Palm, Freezing Explosion", 1, true))
+				assert.are.equal(1, select(2, palm:gsub("more Critical Hit Chance", "")))
+				assert.is_truthy(render("HonourboundBlade", options):find("Wave radius is (0-0.8) metres", 1, true))
+				assert.is_truthy(render("ExplosiveSpear", options):find("+(0-0.4) metres to Explosion radius", 1, true))
+				assert.is_nil(render("RapidAttacksSupport", options):find("Additional Effects From Quality"))
+			end)
+
+			it("shows distinct bonuses for each affected stat set only once", function()
+				local options = { includeQualityRange = true }
+				local gas = render("GasArrow", options)
+				assert.is_truthy(gas:find("+(0-0.4) metres to impact radius", 1, true))
+				assert.is_truthy(gas:find("+(0-0.4) metres to cloud radius", 1, true))
+				local snipe = render("Snipe", options)
+				assert.are.equal(1, select(2, snipe:gsub("Explosion radius is %(0%-0.4%)", "")))
+			end)
+
+			it("omits absent limits and durations from standalone quality bonuses", function()
+				local options = { includeQualityRange = true }
+				assert.is_truthy(render("PlagueBearer", options):find("Stores an additional (0-2)% of damage per second of Poisons", 1, true))
+				assert.is_truthy(render("StoneWard", options):find("Stores an additional (0-5)% of mitigated Physical damage", 1, true))
+				assert.is_truthy(render("LiguriumSelfSacrifice", options):find("Recovers an additional (0-30)% of sacrificed Life as Energy Shield", 1, true))
+			end)
+
+			it("ranges only quality values and respects Gemling Quality", function()
+				local options = { includeQualityRange = true, levelRange = true }
+				assert.is_truthy(render("Fireball", options):find("+(0-10)% chance to fire 2 additional Projectiles", 1, true))
+				assert.is_nil(render("LeapSlam", options):find("more Area of Effect"))
+				build.calcsTab.mainEnv.modDB:NewMod("GemlingQuality", "FLAG", true, "Test")
+				assert.is_truthy(render("LeapSlam", options):find(colorCodes.ENCHANTED.."(0-20)% more Area of Effect", 1, true))
+				local eclipse = render("Eclipse", options)
+				assert.is_truthy(eclipse:find("+(0-2) seconds to Darkness loss grace period", 1, true))
+				assert.is_truthy(eclipse:find("+(0-2) Darkness lost per second", 1, true))
+				assert.is_nil(eclipse:find("+(0-0)", 1, true))
+				assert.is_truthy(render("WitheringPresence", options):find("-(0-0.5) seconds", 1, true))
+			end)
+		end)
+
 		it("only shows the build-note shortcut when it is available", function()
 			local gemInstance = {
 				gemData = data.gems["Metadata/Items/Gems/SkillGemExplosiveGrenade"],
