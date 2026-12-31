@@ -575,7 +575,7 @@ function CalcsTabClass:PowerBuilder()
 	if useFullDPS and calcBase.FullDPS then
 		-- Only the Full DPS roll-up is read, so the main skill pass can be skipped
 		local miscCalcFunc = calcFunc
-		local fastCalcOptions = { fullDPSOnly = true }
+		local fastCalcOptions = { fullDPSOnly = true, reusePassives = true }
 		calcFunc = function(override) return miscCalcFunc(override, true, fastCalcOptions) end
 	else
 		-- Only the stats that read EHP pay for its estimations
