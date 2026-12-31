@@ -1,6 +1,7 @@
 describe("CompareTab calcs", function()
 	local originalGetCursorPos
-	local cursorX, cursorY = 0, 0
+	-- OnFrame reads the cursor before this test moves it over the Calcs tab.
+	local cursorX, cursorY = -100, -100
 
 	before_each(function()
 		newBuild()

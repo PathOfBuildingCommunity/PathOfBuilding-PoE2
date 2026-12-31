@@ -13,6 +13,8 @@ local dkjson = require "dkjson"
 local tradeHelpers = LoadModule("Classes/TradeHelpers")
 local buySimilar = LoadModule("Classes/CompareBuySimilar")
 local calcsHelpers = LoadModule("Classes/CompareCalcsHelpers")
+local compareConfig = LoadModule("Classes/CompareConfig")
+local snapshot = LoadModule("Classes/CompareSnapshot")
 local buildListHelpers = LoadModule("Modules/BuildListHelpers")
 local itemSlotHelper = LoadModule("Modules/ItemSlotHelper")
 
@@ -148,6 +150,7 @@ function CompareTabClass:CompareTab(primaryBuild)
 
 	-- Items expanded mode (false = compact names only, true = full item details inline)
 	self.itemsExpandedMode = false
+	self.itemSlotControls = {}
 
 	-- Tooltip for calcs hover breakdown
 	self.calcsTooltip = new("Tooltip"):Tooltip()
@@ -214,6 +217,34 @@ function CompareTabClass:InitControls()
 		end
 	end
 
+	-- Keep the same tools available from every comparison view.
+	self.compareTools = {}
+	local function addTool(key, label, width, help, action)
+		local control = new("ButtonControl"):ButtonControl(nil, { 0, 0, width, 20 }, label, function()
+			local entry = self:GetActiveCompare()
+			if entry then action(entry) end
+		end)
+		control.shown = function() return #self.compareEntries > 0 end
+		control.tooltipText = help
+		self.controls[key] = control
+		t_insert(self.compareTools, control)
+	end
+	addTool("simulate", function() return self.simulation and "^xFFCB78Revert simulation" or "Simulate" end, 148,
+		function()
+			return self.simulation and "Discard the temporary changes on both sides and return to the original builds."
+				or "Try changes on temporary copies of both builds. Party effects are excluded.\nThe sidebar and other tabs keep your original build."
+		end, function(entry) self:ToggleSimulation(entry) end)
+	addTool("damageGap", "Damage gap", 108, "Measure how each group of changes affects DPS.",
+		function(entry) LoadModule("Classes/CompareDamageGap").open(self, entry) end)
+	addTool("rankUpgrades", "Rank upgrades", 122, "Test changes one at a time and sort by DPS or effective hit pool.",
+		function(entry) LoadModule("Classes/CompareUpgrades").open(self, entry) end)
+	addTool("matchSkills", "Match skills", 105, "Review gem, support, level and quality changes.",
+		function(entry) LoadModule("Classes/CompareSkills").open(self, entry) end)
+	addTool("fairComparison", "Fair comparison", 136, "Review shared enemy and combat settings while keeping build-specific options.",
+		function(entry) LoadModule("Classes/CompareMechanics").fairConfig(self, entry) end)
+	addTool("missingMechanics", "Missing mechanics", 154, "Find target-only effects and review automatic skill and config fixes.",
+		function(entry) LoadModule("Classes/CompareMechanics").open(self, entry) end)
+
 	-- Build B selector dropdown
 	self.controls.compareBuildLabel = new("LabelControl"):LabelControl({ "TOPLEFT", self.controls.subTabAnchor, "TOPLEFT" }, { 0, -88, 0, 16 }, "^7Compare with:")
 	self.controls.compareBuildSelect = new("DropDownControl"):DropDownControl({ "LEFT", self.controls.compareBuildLabel, "RIGHT" }, { 4, 0, 250, 20 }, {}, function(index, value)
@@ -223,13 +254,14 @@ function CompareTabClass:InitControls()
 		end
 	end)
 	self.controls.compareBuildSelect.enabled = function()
-		return #self.compareEntries > 0
+		return not self.simulation and #self.compareEntries > 0
 	end
 
 	-- Import button (opens import popup)
 	self.controls.importBtn = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.compareBuildSelect, "RIGHT" }, { 8, 0, 100, 20 }, "Import...", function()
 		self:OpenImportPopup()
 	end)
+	self.controls.importBtn.enabled = function() return not self.simulation end
 
 	-- Re-import current build button
 	self.controls.reimportBtn = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.importBtn, "RIGHT" }, { 4, 0, 140, 20 }, "Re-import Current", function()
@@ -265,7 +297,7 @@ function CompareTabClass:InitControls()
 		end
 	end)
 	self.controls.removeBtn.enabled = function()
-		return #self.compareEntries > 0
+		return not self.simulation and #self.compareEntries > 0
 	end
 
 	-- ============================================================
@@ -828,6 +860,11 @@ function CompareTabClass:InitControls()
 	local itemsShown = function()
 		return self.compareViewMode == "ITEMS" and self:GetActiveCompare() ~= nil
 	end
+	self.controls.pasteItem = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.itemsExpandedCheck, "RIGHT" }, { 16, 0, 120, 20 }, "Paste item", function()
+		self:PastePrimaryItem()
+	end)
+	self.controls.pasteItem.shown = itemsShown
+	self.controls.pasteItem.tooltipText = "Ctrl+V adds an item to your build. Use the slot dropdown to equip it."
 	self.controls.primaryItemSetLabel = new("LabelControl"):LabelControl(nil, { 0, 0, 0, 16 }, "^7Item set:")
 	self.controls.primaryItemSetLabel.shown = itemsShown
 	self.controls.primaryItemSetSelect = new("DropDownControl"):DropDownControl(nil, { 0, 0, 216, 20 }, {}, function(index, value)
@@ -964,11 +1001,15 @@ function CompareTabClass:InitControls()
 	end, nil, nil, true)
 	self.controls.rightTreeSearch.shown = treeSideBySideShown
 
-	-- Config view: "Copy Config from Compare Build" button
-	self.controls.copyConfigBtn = new("ButtonControl"):ButtonControl(nil, { 0, 0, 240, 20 },
-		"Copy Config from Compare Build",
-		function() self:CopyCompareConfig() end)
-	self.controls.copyConfigBtn.shown = function()
+	self.controls.matchConfigBtn = new("ButtonControl"):ButtonControl(nil, { 0, 0, 240, 20 },
+		"Match config", function()
+			local entry = self:GetActiveCompare()
+			if entry then
+				compareConfig.open(self, entry)
+			end
+		end)
+	self.controls.matchConfigBtn.tooltipText = "Review all differences before applying the selected settings to your active config set."
+	self.controls.matchConfigBtn.shown = function()
 		return self.compareViewMode == "CONFIG" and self:GetActiveCompare() ~= nil
 	end
 
@@ -1165,13 +1206,15 @@ function CompareTabClass:FormatConfigValue(varData, val)
 	end
 end
 
--- Normalize config values so that functionally equivalent states compare equal
--- (nil/false for checks, nil/0 for counts/integers/floats)
+-- Only count treats zero as unset. Other numeric controls allow explicit zero.
 function CompareTabClass:NormalizeConfigVals(varData, pVal, cVal)
 	if varData.type == "check" then
 		return pVal or false, cVal or false
-	elseif varData.type == "count" or varData.type == "integer" or varData.type == "float" then
+	elseif varData.type == "count" then
 		return pVal or 0, cVal or 0
+	elseif varData.type == "list" and not varData.apply then
+		local default = varData.list[varData.defaultIndex or 1].val
+		return pVal or default, cVal or default
 	end
 	return pVal, cVal
 end
@@ -1239,6 +1282,7 @@ function CompareTabClass:RebuildConfigControls(compareEntry)
 	local pInput = self.primaryBuild.configTab.input or {}
 	local cInput = compareEntry.configTab.input or {}
 	local primaryBuild = self.primaryBuild
+	self.configPrimaryInput, self.configCompareInput = pInput, cInput
 
 	local currentSection = nil
 	for _, varData in ipairs(configOptions) do
@@ -1250,7 +1294,7 @@ function CompareTabClass:RebuildConfigControls(compareEntry)
 			else
 				currentSection = nil
 			end
-		elseif currentSection and varData.var and varData.type ~= "text" then
+		elseif currentSection and varData.var and varData.type ~= "text" and not self.configControls[varData.var] then
 			local pSource = self.primaryBuild.configTab.varControls and self.primaryBuild.configTab.varControls[varData.var]
 			local cSource = compareEntry.configTab.varControls and compareEntry.configTab.varControls[varData.var]
 			local pCtrl = makeConfigControl(varData, pInput, self.primaryBuild.configTab, primaryBuild, pSource)
@@ -1292,20 +1336,6 @@ function CompareTabClass:RebuildConfigControls(compareEntry)
 			end
 		end
 	end
-end
-
--- Copy all config settings from compare build to primary build
-function CompareTabClass:CopyCompareConfig()
-	local compareEntry = self:GetActiveCompare()
-	if not compareEntry then return end
-	local cInput = compareEntry.configTab.input
-	for k, v in pairs(cInput) do
-		self.primaryBuild.configTab.input[k] = v
-	end
-	self.primaryBuild.configTab:UpdateControls()
-	self.primaryBuild.configTab:BuildModList()
-	self.primaryBuild.buildFlag = true
-	self.configNeedsRebuild = true
 end
 
 -- Import a comparison build from XML text
@@ -1376,10 +1406,89 @@ end
 
 -- Get the active comparison entry
 function CompareTabClass:GetActiveCompare()
+	if self.simulation then return self.simulation.target end
 	if self.activeCompareIndex > 0 and self.activeCompareIndex <= #self.compareEntries then
 		return self.compareEntries[self.activeCompareIndex]
 	end
 	return nil
+end
+
+local function temporaryBuild(build, name)
+	wipeGlobalCache()
+	local xml, err = snapshot.xml(build)
+	local copy = new("CompareEntry"):CompareEntry(assert(xml, err), name)
+	assert(copy.calcsTab and copy.calcsTab.mainOutput, "Could not load temporary build")
+	-- CompareEntry usually switches Calcs to the main skill on import.
+	local skill = build.calcsTab.input.skill_number
+	if skill and skill ~= copy.calcsTab.input.skill_number then
+		copy.calcsTab.input.skill_number = skill
+		copy:Rebuild()
+	end
+	return copy
+end
+
+function CompareTabClass:ToggleSimulation(entry)
+	if self.simulation then
+		self.primaryBuild = self.simulation.original
+		self.simulation = nil
+	else
+		-- Never replace a reference until both independent copies are ready.
+		local ok, primary, target = snapshot.run(function()
+			return temporaryBuild(self.primaryBuild, "Simulation"), temporaryBuild(entry, entry.label)
+		end)
+		if not ok then
+			main:OpenMessagePopup("Simulation unavailable", tostring(primary))
+			return
+		end
+		self.simulation = { original = self.primaryBuild, target = target, baseline = primary.calcsTab.mainOutput }
+		self.primaryBuild = primary
+	end
+	if not self.simulation then
+		self.primaryBuild.spec:SetWindowTitleWithBuildClass()
+	end
+	self:RebuildConfigControls(nil)
+	self.configPrimaryInput, self.configCompareInput = nil, nil
+	self.configNeedsRebuild, self.treeSearchNeedsSync, self.comparePowerDirty = true, true, true
+	self.itemNoticeUntil, self.calcsPinnedColData = nil, nil
+	self.comparePowerResults, self.comparePowerCoroutine = nil, nil
+	self.scrollY = 0
+end
+
+function CompareTabClass:LayoutTools(vp)
+	if #self.compareEntries == 0 then return LAYOUT.controlBarHeight end
+	local left = vp.x + 4
+	local x, y = self.controls.subTabConfig:GetPos()
+	x = x + self.controls.subTabConfig.width + 16
+	-- Keep Simulate by the tabs and move the reports together on narrow screens.
+	local right = x
+	for _, control in ipairs(self.compareTools) do right = right + control.width + 5 end
+	local firstY = y
+	for i, control in ipairs(self.compareTools) do
+		if x + control.width > vp.x + vp.width - 4 or (i == 2 and y == firstY and right > vp.x + vp.width) then
+			x, y = left, y + 26
+		end
+		control.x, control.y = x, y
+		x = x + control.width + 5
+	end
+	if self.simulation then
+		local base, output = self.simulation.baseline, self.primaryBuild.calcsTab.mainOutput
+		local function delta(key, minion)
+			local a = (minion and base.Minion or base)[key] or 0
+			local b = (minion and output.Minion or output)[key] or 0
+			if a == b then return "0" end
+			return formatNumSep(s_format("%+.1f", b - a))
+		end
+		local dps = (base.FullDPS or 0) > 0 and "FullDPS" or "CombinedDPS"
+		local minion = dps == "CombinedDPS" and base.Minion and output.Minion
+		local label = dps == "FullDPS" and "Full DPS " or minion and "Minion DPS " or "Combined DPS "
+		y = y + 26
+		SetDrawColor(0.19, 0.13, 0.06)
+		DrawImage(nil, left, y, vp.width - 8, 21)
+		SetDrawColor(1, 1, 1)
+		DrawString(left + 8, y + 3, "LEFT", 14, "VAR", "^xFFCB78Simulation active   ^7Solo builds. Sidebar unchanged.     "
+			.. label .. delta(dps, minion) .. "     Effective hit pool " .. delta("TotalEHP") .. "   ^8vs start")
+	end
+	return y - vp.y + 30
 end
 
 -- Copy the compared build's currently selected tree spec into the primary build
@@ -1513,27 +1622,46 @@ function CompareTabClass:GetItemJewelComparisonSlots(compareEntry)
 	return result
 end
 
--- Copy a compared build's item into the primary build
-function CompareTabClass:CopyCompareItemToPrimary(slotName, compareEntry, andUse)
-	local cSlot = compareEntry.itemsTab and compareEntry.itemsTab.slots and compareEntry.itemsTab.slots[slotName]
-	local cItem = cSlot and compareEntry.itemsTab.items and compareEntry.itemsTab.items[cSlot.selItemId]
-	if not cItem or not cItem.raw then return end
-
-	local newItem = new("Item"):Item(cItem.raw)
-	newItem:NormaliseQuality()
+-- Add to the inventory without replacing any existing item or Items-tab preview.
+function CompareTabClass:AddPrimaryItem(newItem, equipSlot)
 	local pItemsTab = self.primaryBuild.itemsTab
 	pItemsTab:AddItem(newItem, true) -- true = noAutoEquip
 
-	if andUse then
-		local pSlot = pItemsTab.slots[slotName]
-		if pSlot then
-			pSlot:SetSelItemId(newItem.id)
-		end
+	local slot = equipSlot and pItemsTab.slots[equipSlot]
+	if slot and pItemsTab:IsItemValidForSlot(newItem, equipSlot) then
+		slot:SetSelItemId(newItem.id)
 	end
 
 	pItemsTab:PopulateSlots()
 	pItemsTab:AddUndoState()
 	self.primaryBuild.buildFlag = true
+	self.comparePowerDirty = true
+	if equipSlot and (not slot or slot.selItemId ~= newItem.id) then
+		self.itemNotice = "Added to inventory. Incompatible with " .. equipSlot .. " in this build."
+	else
+		self.itemNotice = (slot and "Equipped " or "Added ") .. newItem.name
+	end
+	self.itemNoticeUntil = GetTime() + 3500
+end
+
+function CompareTabClass:PastePrimaryItem()
+	local raw = Paste()
+	local item = raw and new("Item"):Item(raw)
+	if not item or not item.base then
+		main:OpenMessagePopup("Paste item", "Copy an item from the game or PoB first.")
+		return
+	end
+	self.primaryBuild.itemsTab:CopyAnointsAndAugments(item, main.migrateAugments, false)
+	item:NormaliseQuality()
+	self:AddPrimaryItem(item)
+end
+
+-- Copy a compared build's item into the primary build
+function CompareTabClass:CopyCompareItemToPrimary(slotName, compareEntry, andUse)
+	local cSlot = compareEntry.itemsTab and compareEntry.itemsTab.slots and compareEntry.itemsTab.slots[slotName]
+	local cItem = cSlot and compareEntry.itemsTab.items and compareEntry.itemsTab.items[cSlot.selItemId]
+	if not cItem or not cItem.raw then return end
+	self:AddPrimaryItem(new("Item"):Item(cItem:BuildRaw()), andUse and slotName)
 end
 
 -- Open the import popup for adding a comparison build
@@ -1725,13 +1853,28 @@ function CompareTabClass:Draw(viewPort, inputEvents)
 	-- Position top-bar controls
 	self.controls.subTabAnchor.x = viewPort.x + 4
 	self.controls.subTabAnchor.y = viewPort.y + 96
+	if self.simulation and (self.primaryBuild.buildFlag or self.simulation.target.buildFlag) then
+		local ok, err = snapshot.run(function()
+			for _, copy in ipairs({ self.primaryBuild, self.simulation.target }) do
+				if copy.buildFlag then
+					copy.skillsTab:UpdateGlobalGemCountAssignments()
+					copy:Rebuild()
+				end
+			end
+		end)
+		if not ok then
+			self:ToggleSimulation()
+			main:OpenMessagePopup("Simulation stopped", "The temporary build could not be calculated. Both originals are intact.\n" .. tostring(err))
+		end
+	end
+	local controlBarHeight = self:LayoutTools(viewPort)
 
 	-- Draw dividers between top-bar sections when a comparison is loaded
 	if #self.compareEntries > 0 then
 		SetDrawColor(0.25, 0.25, 0.25)
 		DrawImage(nil, viewPort.x + 4, viewPort.y + 32, viewPort.width - 8, 2)
 		DrawImage(nil, viewPort.x + 4, viewPort.y + 88, viewPort.width - 8, 2)
-		DrawImage(nil, viewPort.x + 4, viewPort.y + 122, viewPort.width - 8, 2)
+		DrawImage(nil, viewPort.x + 4, viewPort.y + controlBarHeight - 4, viewPort.width - 8, 2)
 	end
 
 	self.controls.compareBuildLabel.x = function()
@@ -1740,9 +1883,9 @@ function CompareTabClass:Draw(viewPort, inputEvents)
 
 	local contentVP = {
 		x = viewPort.x,
-		y = viewPort.y + LAYOUT.controlBarHeight,
+		y = viewPort.y + controlBarHeight,
 		width = viewPort.width,
-		height = viewPort.height - LAYOUT.controlBarHeight,
+		height = viewPort.height - controlBarHeight,
 	}
 
 	-- Get active comparison early (needed for footer positioning before ProcessControlsInput)
@@ -1765,6 +1908,9 @@ function CompareTabClass:Draw(viewPort, inputEvents)
 			if self.compareViewMode == "CONFIG" and compareEntry then
 				self:SelectControl(self.controls.configSearchEdit)
 			end
+		elseif event.type == "KeyDown" and event.key == "v" and IsKeyDown("CTRL")
+			and self.compareViewMode == "ITEMS" and compareEntry and not self.selControl then
+			self:PastePrimaryItem()
 		end
 	end
 	-- Layout and refresh calcs skill detail controls
@@ -1814,7 +1960,12 @@ function CompareTabClass:Draw(viewPort, inputEvents)
 	end
 
 	-- Process input events for our controls (including footer controls)
+	local previousBuild = self.primaryBuild
 	self:ProcessControlsInput(inputEvents, viewPort)
+	if self.primaryBuild ~= previousBuild then
+		-- Rebind the active view before drawing after a simulation toggle.
+		return self:Draw(viewPort, {})
+	end
 	self:HandleScrollInput(contentVP, inputEvents)
 	if self.controls.viewScrollBar:IsShown() then
 		self.scrollY = self.controls.viewScrollBar.offset
@@ -1865,6 +2016,10 @@ function CompareTabClass:Draw(viewPort, inputEvents)
 		if self.compareViewMode == "ITEMS" then
 			self.controls.itemsExpandedCheck.x = contentVP.x + 10 + self.controls.itemsExpandedCheck.labelWidth
 			self.controls.itemsExpandedCheck.y = contentVP.y + 8
+			if self.itemNoticeUntil and self.itemNoticeUntil > GetTime() then
+				local noticeX, noticeY = self.controls.pasteItem:GetPos()
+				DrawString(noticeX + self.controls.pasteItem.width + 10, noticeY + 3, "LEFT", 14, "VAR", colorCodes.TIP .. self.itemNotice)
+			end
 
 			local colWidth = self.itemsColWidth or m_floor(contentVP.width / 2)
 			local itemSetLabelW = DrawStringWidth(16, "VAR", "^7Item set:") + 4
@@ -1919,11 +2074,23 @@ function CompareTabClass:Draw(viewPort, inputEvents)
 		end
 	end
 
+	-- Drop controls for rows that scrolled off screen, or when changing views.
+	for key, control in pairs(self.itemSlotControls) do
+		if not control.inView then
+			if self.selControl == control then
+				self:SelectControl()
+			end
+			self.controls[key] = nil
+			self.itemSlotControls[key] = nil
+		else
+			control.inView = false
+		end
+	end
 	self:DrawControls(viewPort)
 	if self.compareViewMode == "CONFIG" and compareEntry then
 		self:DrawConfig(contentVP, compareEntry, true)
 		self:DrawControlList(viewPort, {
-			self.controls.copyConfigBtn,
+			self.controls.matchConfigBtn,
 			self.controls.configToggleBtn,
 			self.controls.configSearchEdit,
 			self.controls.configPrimarySetLabel,
@@ -2110,7 +2277,7 @@ local function syncControlValue(ctrl, varData, val)
 			ctrl:SetText(text)
 		end
 	elseif varData.type == "list" then
-		ctrl:SelByValue(val or (varData.list[1] and varData.list[1].val), "val")
+		ctrl:SelByValue(val or varData.list[varData.defaultIndex or 1].val, "val")
 	end
 end
 
@@ -2119,7 +2286,8 @@ function CompareTabClass:LayoutConfigView(contentVP, compareEntry)
 	if self.compareViewMode ~= "CONFIG" or not compareEntry then return end
 
 	-- Rebuild controls if compare entry changed or config was modified
-	if self.configCompareId ~= self.activeCompareIndex or self.configNeedsRebuild then
+	if self.configCompareId ~= self.activeCompareIndex or self.configNeedsRebuild
+		or self.configPrimaryInput ~= self.primaryBuild.configTab.input or self.configCompareInput ~= compareEntry.configTab.input then
 		self:RebuildConfigControls(compareEntry)
 		self.configCompareId = self.activeCompareIndex
 		self.configNeedsRebuild = false
@@ -2143,8 +2311,8 @@ function CompareTabClass:LayoutConfigView(contentVP, compareEntry)
 	local inputEndX = configSetSelectX + configSetSelectW
 	local actionX = inputEndX + 10
 
-	self.controls.copyConfigBtn.x = actionX
-	self.controls.copyConfigBtn.y = row1Y
+	self.controls.matchConfigBtn.x = actionX
+	self.controls.matchConfigBtn.y = row1Y
 	self.controls.configToggleBtn.x = actionX
 	self.controls.configToggleBtn.y = row2Y
 
@@ -2201,7 +2369,7 @@ function CompareTabClass:LayoutConfigView(contentVP, compareEntry)
 			if searchMatch(ctrlInfo.varData) then
 				local pVal, cVal = self:NormalizeConfigVals(ctrlInfo.varData,
 					pInput[ctrlInfo.varData.var], cInput[ctrlInfo.varData.var])
-				local isDiff = tostring(pVal) ~= tostring(cVal)
+				local isDiff = pVal ~= cVal
 				if isDiff then
 					t_insert(diffs, ctrlInfo)
 				elseif ctrlInfo.alwaysShow or (self.configToggle and ctrlInfo.showWithToggle) then
@@ -2612,6 +2780,21 @@ function CompareTabClass:ComparePowerBuilder(compareEntry, powerStat, categories
 	local processed = 0
 	local start = GetTime()
 
+	-- A skill may use different weapon sets on the two sides. Resolve the
+	-- source and destination independently, including the swap slots.
+	local itemSlots = {}
+	if categories.items then
+		local baseSlots = { "Weapon 1", "Weapon 2", "Helmet", "Body Armour", "Gloves", "Boots", "Amulet", "Ring 1", "Ring 2", "Belt", "Flask 1", "Flask 2", "Charm 1", "Charm 2", "Charm 3", "Charm 4", "Charm 5", "Charm 6" }
+		if self:ShouldShowRing3(compareEntry) then t_insert(baseSlots, 10, "Ring 3") end
+		for _, base in ipairs(baseSlots) do
+			local source = weaponSetSlotName(base, compareEntry.calcsTab.mainEnv.weaponSet)
+			local dest = weaponSetSlotName(base, self.primaryBuild.calcsTab.mainEnv.weaponSet)
+			local slot = compareEntry.itemsTab.slots[source]
+			local item = slot and compareEntry.itemsTab.items[slot.selItemId]
+			if item then t_insert(itemSlots, { source = source, dest = dest, item = item }) end
+		end
+	end
+
 	-- Count total work items for progress
 	if categories.treeNodes then
 		local compareNodes = compareEntry.spec and compareEntry.spec.allocNodes or {}
@@ -2626,17 +2809,7 @@ function CompareTabClass:ComparePowerBuilder(compareEntry, powerStat, categories
 		end
 	end
 	if categories.items then
-		local baseSlots = { "Weapon 1", "Weapon 2", "Helmet", "Body Armour", "Gloves", "Boots", "Amulet", "Ring 1", "Ring 2", "Belt", "Flask 1", "Flask 2", "Charm 1", "Charm 2", "Charm 3", "Charm 4", "Charm 5", "Charm 6" }
-		if self:ShouldShowRing3(compareEntry) then
-			t_insert(baseSlots, 10, "Ring 3")
-		end
-		for _, slotName in ipairs(baseSlots) do
-			local cSlot = compareEntry.itemsTab and compareEntry.itemsTab.slots[slotName]
-			local cItem = cSlot and compareEntry.itemsTab.items[cSlot.selItemId]
-			if cItem then
-				total = total + 1
-			end
-		end
+		total = total + #itemSlots
 		-- Count jewels for progress tracking
 		local jewelSlots = self:GetJewelComparisonSlots(compareEntry)
 		for _, jEntry in ipairs(jewelSlots) do
@@ -2787,18 +2960,12 @@ function CompareTabClass:ComparePowerBuilder(compareEntry, powerStat, categories
 	-- Items
 	-- ==========================================
 	if categories.items then
-		local baseSlots = { "Weapon 1", "Weapon 2", "Helmet", "Body Armour", "Gloves", "Boots", "Amulet", "Ring 1", "Ring 2", "Belt", "Flask 1", "Flask 2", "Charm 1", "Charm 2", "Charm 3", "Charm 4", "Charm 5", "Charm 6" }
-		if self:ShouldShowRing3(compareEntry) then
-			t_insert(baseSlots, 10, "Ring 3")
-		end
-		for _, slotName in ipairs(baseSlots) do
-			local cSlot = compareEntry.itemsTab and compareEntry.itemsTab.slots[slotName]
-			local cItem = cSlot and compareEntry.itemsTab.items[cSlot.selItemId]
+		for _, pair in ipairs(itemSlots) do
+			local slotName, cItem = pair.dest, pair.item
 			local pSlot = self.primaryBuild.itemsTab and self.primaryBuild.itemsTab.slots[slotName]
 			local pItem = pSlot and self.primaryBuild.itemsTab.items[pSlot.selItemId]
-			if cItem and cItem.raw and not (pItem and pItem.name == cItem.name) then
-				local newItem = new("Item"):Item(cItem.raw)
-				newItem:NormaliseQuality()
+			if cItem.raw and (not pItem or pItem.raw ~= cItem.raw) then
+				local newItem = new("Item"):Item(cItem:BuildRaw())
 				local output = calcFunc({ repSlotName = slotName, repItem = newItem }, useFullDPS)
 				local impact = self.primaryBuild.calcsTab:CalculatePowerStat(powerStat, output, calcBase)
 				local impactStr, impactVal, combinedImpactStr, impactPercent, impactIsZero = formatImpact(impact)
@@ -2811,7 +2978,9 @@ function CompareTabClass:ComparePowerBuilder(compareEntry, powerStat, categories
 						category = "Item",
 						categoryColor = rarityColor,
 						nameColor = rarityColor,
-						name = (cItem.name or "Unknown") .. ", " .. slotName,
+						name = (cItem.name or "Unknown") .. ", " .. pair.source,
+						sourceSlot = pair.source,
+						replacedName = pItem and pItem.name or "(empty)",
 						itemObj = newItem,
 						slotName = slotName,
 						impact = impactVal,
@@ -2858,12 +3027,12 @@ function CompareTabClass:ComparePowerBuilder(compareEntry, powerStat, categories
 
 		local jewelSlots = self:GetJewelComparisonSlots(compareEntry)
 		for _, jEntry in ipairs(jewelSlots) do
-			if jEntry.cItem and jEntry.cItem.raw and not (jEntry.pItem and jEntry.pItem.name == jEntry.cItem.name) then
-				local newItem = new("Item"):Item(jEntry.cItem.raw)
-				newItem:NormaliseQuality()
+			if jEntry.cItem and jEntry.cItem.raw and (not jEntry.pItem or jEntry.pItem.raw ~= jEntry.cItem.raw) then
+				local newItem = new("Item"):Item(jEntry.cItem:BuildRaw())
 
 				local bestImpactVal = nil
 				local bestSlotLabel = jEntry.label
+				local bestSlotName = jEntry.cSlotName
 
 				if jEntry.pNodeAllocated then
 					-- Socket is allocated in primary build, test directly in that socket
@@ -2883,6 +3052,7 @@ function CompareTabClass:ComparePowerBuilder(compareEntry, powerStat, categories
 						if bestImpactVal == nil or impact > bestImpactVal then
 							bestImpactVal = impact
 							bestSlotLabel = jEntry.label .. " (best socket)"
+							bestSlotName = socketInfo.slotName
 						end
 					end
 				end
@@ -2891,12 +3061,17 @@ function CompareTabClass:ComparePowerBuilder(compareEntry, powerStat, categories
 					local impactStr, impactVal, combinedImpactStr, impactPercent, impactIsZero = formatImpact(bestImpactVal)
 					if not impactIsZero then
 					local rarityColor = colorCodes[jEntry.cItem.rarity] or colorCodes.NORMAL
+					local slot = self.primaryBuild.itemsTab.slots[bestSlotName]
+					local replaced = slot and self.primaryBuild.itemsTab.items[slot.selItemId]
 
 					t_insert(results, {
 						category = "Item",
 						categoryColor = rarityColor,
 						nameColor = rarityColor,
 						name = (jEntry.cItem.name or "Unknown") .. ", " .. bestSlotLabel,
+						sourceSlot = jEntry.cSlotName,
+						slotName = bestSlotName,
+						replacedName = replaced and replaced.name or "(empty)",
 						itemObj = newItem,
 						impact = impactVal,
 						impactStr = impactStr,
@@ -3148,9 +3323,11 @@ end
 
 -- Drive the compare power report coroutine
 function CompareTabClass:RunComparePowerReport(compareEntry)
-	-- Invalidate if compare entry changed
-	if self.comparePowerCompareId ~= compareEntry then
+	if self.comparePowerCompareId ~= compareEntry or self.powerSourceRevision ~= compareEntry.outputRevision
+		or self.powerBaseRevision ~= self.primaryBuild.outputRevision then
 		self.comparePowerCompareId = compareEntry
+		self.powerSourceRevision = compareEntry.outputRevision
+		self.powerBaseRevision = self.primaryBuild.outputRevision
 		self.comparePowerDirty = true
 	end
 
@@ -3160,20 +3337,33 @@ function CompareTabClass:RunComparePowerReport(compareEntry)
 		self.comparePowerResults = nil
 		self.comparePowerProgress = 0
 		self.comparePowerListSynced = false
-		self.comparePowerCoroutine = coroutine.create(function()
-			self:ComparePowerBuilder(compareEntry, self.comparePowerStat, self.comparePowerCategories)
+		-- The builder temporarily edits gems and config and sets buildFlag.
+		-- Keep that work off both originals so it cannot invalidate itself.
+		local workerTab = setmetatable({}, { __index = self })
+		local cache = { MAIN = {}, CALCS = {}, CALCULATOR = {} }
+		local worker = coroutine.wrap(function()
+			workerTab.primaryBuild = temporaryBuild(self.primaryBuild, "Power report")
+			local target = temporaryBuild(compareEntry, compareEntry.label)
+			wipeGlobalCache()
+			workerTab:ComparePowerBuilder(target, self.comparePowerStat, self.comparePowerCategories)
+			return true
 		end)
+		self.comparePowerCoroutine = function()
+			local ok, done = snapshot.run(worker, cache)
+			self.comparePowerProgress = workerTab.comparePowerProgress
+			if not ok then
+				self.comparePowerResults = {}
+				main:OpenMessagePopup("Compare Power Report", "Could not test the selected changes.\n" .. tostring(done))
+			elseif done then
+				self.comparePowerResults = workerTab.comparePowerResults
+			end
+			return not ok or done
+		end
 	end
 
 	-- Resume coroutine
-	if self.comparePowerCoroutine then
-		local res, errMsg = coroutine.resume(self.comparePowerCoroutine)
-		if launch and launch.devMode and not res then
-			error(errMsg)
-		end
-		if coroutine.status(self.comparePowerCoroutine) == "dead" then
-			self.comparePowerCoroutine = nil
-		end
+	if self.comparePowerCoroutine and self.comparePowerCoroutine() then
+		self.comparePowerCoroutine = nil
 	end
 end
 
@@ -3251,6 +3441,7 @@ function CompareTabClass:DrawSummary(vp, compareEntry)
 	-- Header
 	SetDrawColor(1, 1, 1)
 	DrawString(LAYOUT.powerReportLeft, drawY, "LEFT", 20, "VAR", "^7Compare Power Report")
+	DrawString(LAYOUT.powerReportLeft + 220, drawY + 3, "LEFT", 14, "VAR", "^7Each row tests one change from the imported build on your build.")
 	drawY = drawY + 24
 
 	-- Run the coroutine driver (advances calculation each frame)
@@ -3294,7 +3485,7 @@ function CompareTabClass:DrawSummary(vp, compareEntry)
 	-- Update the list control with current data (only when changed)
 	local listControl = self.controls.comparePowerReportList
 	if self.comparePowerCoroutine then
-		listControl:SetProgress(self.comparePowerProgress)
+		listControl:SetProgress(m_min(self.comparePowerProgress, 99))
 		self.comparePowerListSynced = false
 	elseif self.comparePowerResults and not self.comparePowerListSynced then
 		listControl:SetReport(self.comparePowerStat, self.comparePowerResults)
@@ -3512,20 +3703,18 @@ end
 -- Draw a single item's full details at (x, startY) within colWidth.
 -- otherModMap: optional table from buildModMap() of the other item for diff highlighting.
 -- Returns the total height consumed.
-function CompareTabClass:DrawItemExpanded(item, x, startY, colWidth, otherModMap)
+function CompareTabClass:DrawItemExpanded(item, x, startY, colWidth, otherModMap, hasSelector)
 	local lineHeight = 16
 	local fontSize = 14
 	local drawY = startY
 
-	if not item then
-		DrawString(x, drawY, "LEFT", fontSize, "VAR", "^8(empty)")
-		return lineHeight
+	if not hasSelector then
+		local name = item and tradeHelpers.getRarityColor(item) .. item.name or "^8(empty)"
+		DrawString(x, drawY, "LEFT", 16, "VAR", name)
 	end
-
-	-- Item name
-	local rarityColor = tradeHelpers.getRarityColor(item)
-	DrawString(x, drawY, "LEFT", 16, "VAR", rarityColor .. item.name)
-	drawY = drawY + 18
+	-- Keep row heights stable as selectors move in and out of the viewport.
+	drawY = drawY + 22
+	if not item then return drawY - startY end
 
 	-- Base type label
 	local base = item.base
@@ -3695,6 +3884,41 @@ function CompareTabClass:ShouldShowProsperosCoins(compareEntry)
 	return primaryHas or compareHas
 end
 
+-- Share the Items tab's filtered list and equip handler, but keep dropdown
+-- position, focus and search separate from the actual Items tab controls.
+function CompareTabClass:PlaceItemSelector(side, slot, x, y)
+	local key = side .. "Slot:" .. slot.slotName
+	local control = self.itemSlotControls[key]
+	if not control or control.slot ~= slot then
+		control = new("DropDownControl"):DropDownControl(nil, { x, y, tradeHelpers.ITEM_BOX_W, 20 }, slot.list, function(index)
+			slot.selFunc(index)
+			self.comparePowerDirty = true
+		end)
+		control.slot = slot
+		control.tooltipFunc = function(tooltip, mode, index)
+			local item = slot.itemsTab.items[slot.items[index]]
+			if not item or mode == "OUT" or main.popups[1] then
+				tooltip:Clear(true)
+			elseif tooltip:CheckForUpdate(item, slot.itemsTab.build.outputRevision, IsKeyDown("SHIFT")) then
+				slot.itemsTab:AddItemTooltip(tooltip, item, slot)
+			end
+		end
+		-- A scroll over a closed menu should scroll the page, never equip an item.
+		local onKeyUp = control.OnKeyUp
+		control.OnKeyUp = function(ctrl, key)
+			if ctrl.dropped or (key ~= "WHEELUP" and key ~= "WHEELDOWN") then
+				return onKeyUp(ctrl, key)
+			end
+		end
+		self.itemSlotControls[key] = control
+		self.controls[key] = control
+	end
+	control.inView = true
+	control.x, control.y = x, y
+	control.selIndex = slot.selIndex
+	return true
+end
+
 function CompareTabClass:DrawItems(vp, compareEntry, inputEvents)
 	local baseSlots = { "Weapon 1", "Weapon 2", "Weapon 1 Swap", "Weapon 2 Swap", "Helmet", "Body Armour", "Gloves", "Boots", "Amulet", "Ring 1", "Ring 2", "Belt", "Flask 1", "Flask 2", "Charm 1", "Charm 2", "Charm 3" }
 	local primaryLimit = self.primaryBuild.calcsTab.mainOutput.CharmLimit
@@ -3722,6 +3946,7 @@ function CompareTabClass:DrawItems(vp, compareEntry, inputEvents)
 	end
 	local primaryEnv = self.primaryBuild.calcsTab and self.primaryBuild.calcsTab.mainEnv
 	local primaryHasRing3 = primaryEnv and primaryEnv.modDB:Flag(nil, "AdditionalRingSlot")
+	local compareEnv = compareEntry.calcsTab and compareEntry.calcsTab.mainEnv
 	local lineHeight = 20
 	local jewelSlots = self:GetJewelComparisonSlots(compareEntry)
 	local itemJewelSlots = self:GetItemJewelComparisonSlots(compareEntry)
@@ -3782,6 +4007,9 @@ function CompareTabClass:DrawItems(vp, compareEntry, inputEvents)
 	local cursorX, cursorY = GetCursorPos()
 	cursorX = cursorX - vp.x
 	cursorY = cursorY - (vp.y + checkboxOffset)
+	if cursorY < 0 or cursorY >= scrollViewH or self.selControl then
+		cursorX, cursorY = -math.huge, -math.huge
+	end
 	local hoverItem = nil
 	local hoverX, hoverY = 0, 0
 	local hoverW, hoverH = 0, 0
@@ -3833,9 +4061,30 @@ function CompareTabClass:DrawItems(vp, compareEntry, inputEvents)
 		end
 	end
 
+	-- The regular controls draw outside the scrolling viewport. Only place
+	-- selectors over fully visible boxes and leave clipped rows as text.
+	local function placeSelector(side, slot, x, y, env)
+		if not slot or #slot.items < 2 or y < 0 or y + 20 > scrollViewH
+			or x < 0 or x + tradeHelpers.ITEM_BOX_W > vp.width - 18
+			or slot.parentSlot and not slot.shown()
+			or slot.slotName == "Ring 3" and not (env and env.modDB:Flag(nil, "AdditionalRingSlot"))
+			or slot.slotName:match("^Prospero's Coin") and not (env and env.modDB:Flag(nil, "EnableProsperosCoins"))
+			or slot.weaponSet and slot.weaponSet > slot.itemsTab:GetWeaponSetCount() then
+			return false
+		end
+		return self:PlaceItemSelector(side, slot, vp.x + x, vp.y + checkboxOffset + y)
+	end
+
 	-- Helper: draw a single slot entry (expanded or compact mode).
 	-- Closes over drawY, colWidth, cursorX/Y, vp, self, compareEntry, hoverItem/hoverX/Y/W/H/hoverItemsTab.
 	local function drawSlotEntry(label, pItem, cItem, copySlotName, equipSlotName, labelW, pWarn, cWarn, slotMissing)
+		local itemY = drawY + (self.itemsExpandedMode and 20 or 0)
+		local leftX = scrollOffsetX + (self.itemsExpandedMode and 20 or labelW + 14)
+		local rightX = scrollOffsetX + colWidth + (self.itemsExpandedMode and 20 or 10)
+		local pSelector = not slotMissing and (not pWarn or pWarn == "")
+			and placeSelector("primary", pSlots[equipSlotName], leftX, itemY, primaryEnv)
+		local cSelector = (not cWarn or cWarn == "")
+			and placeSelector("compare", cSlots[copySlotName], rightX, itemY, compareEnv)
 		if self.itemsExpandedMode then
 			-- === EXPANDED MODE ===
 			SetDrawColor(1, 1, 1)
@@ -3844,7 +4093,7 @@ function CompareTabClass:DrawItems(vp, compareEntry, inputEvents)
 			DrawString(scrollOffsetX + 10 + labelEndW + 8, drawY + 2, "LEFT", 14, "VAR", tradeHelpers.getSlotDiffLabel(pItem, cItem))
 
 			if cItem then
-				local b1Hover, b2Hover, b3Hover, b2X, b2Y, b2W, b2H = tradeHelpers.drawCopyButtons(cursorX, cursorY, scrollOffsetX + contentWidth - 214, drawY + 21, slotMissing, LAYOUT.itemsCopyBtnW, LAYOUT.itemsCopyBtnH, LAYOUT.itemsBuyBtnW, LAYOUT.itemsEquipBtnW)
+				local b1Hover, b2Hover, b3Hover, b2X, b2Y, b2W, b2H = tradeHelpers.drawCopyButtons(cursorX, cursorY, rightX + tradeHelpers.ITEM_BOX_W + 6, drawY + 21, slotMissing, LAYOUT.itemsCopyBtnW, LAYOUT.itemsCopyBtnH, LAYOUT.itemsBuyBtnW, LAYOUT.itemsEquipBtnW)
 				processSlotButtons(b1Hover, b2Hover, b3Hover, b2X, b2Y, b2W, b2H, cItem, copySlotName, equipSlotName)
 			end
 
@@ -3853,8 +4102,8 @@ function CompareTabClass:DrawItems(vp, compareEntry, inputEvents)
 			local pModMap = tradeHelpers.buildModMap(pItem)
 			local cModMap = tradeHelpers.buildModMap(cItem)
 			local itemStartY = drawY
-			local leftHeight = self:DrawItemExpanded(pItem, scrollOffsetX + 20, drawY, colWidth - 30, cModMap)
-			local rightHeight = self:DrawItemExpanded(cItem, scrollOffsetX + colWidth + 20, drawY, colWidth - 30, pModMap)
+			local leftHeight = self:DrawItemExpanded(pItem, leftX, drawY, colWidth - 30, cModMap, pSelector)
+			local rightHeight = self:DrawItemExpanded(cItem, rightX, drawY, colWidth - 30, pModMap, cSelector)
 
 			SetDrawColor(0.25, 0.25, 0.25)
 			local maxH = m_max(leftHeight, rightHeight)
@@ -3890,7 +4139,7 @@ function CompareTabClass:DrawItems(vp, compareEntry, inputEvents)
 					SetViewport(vp.x, vp.y + checkboxOffset, vp.width, scrollViewH)
 				end
 			end
-			if rowHoverItem then
+			if rowHoverItem and not (pHover and pSelector or cHover and cSelector) then
 				hoverItem = rowHoverItem
 				hoverItemsTab = rowHoverItemsTab
 				hoverX, hoverY = rowHoverX, rowHoverY
@@ -3992,8 +4241,7 @@ function CompareTabClass:DrawItems(vp, compareEntry, inputEvents)
 		local calcFunc, calcBase = self.calcs.getMiscCalculator(self.primaryBuild)
 		if calcFunc then
 			-- Create a fresh item to evaluate
-			local newItem = new("Item"):Item(hoverEquipItem.raw)
-			newItem:NormaliseQuality()
+			local newItem = new("Item"):Item(hoverEquipItem:BuildRaw())
 
 			-- Determine what's currently in the target slot
 			local pSlot = self.primaryBuild.itemsTab.slots[hoverEquipSlotName]
@@ -4989,8 +5237,10 @@ function CompareTabClass:DrawConfig(vp, compareEntry, headerOnly)
 					-- Subtle highlight for diff rows
 					if row.isDiff then
 						SetDrawLayer(nil, -5)
-						SetDrawColor(0.18, 0.14, 0.08)
+						SetDrawColor(0.22, 0.16, 0.08)
 						DrawImage(nil, boxX + 3, rowY, sectionWidth - 6, rowHeight)
+						SetDrawColor(0.92, 0.61, 0.22)
+						DrawImage(nil, boxX + 3, rowY, 3, rowHeight - 1)
 						SetDrawLayer(nil, 0)
 					end
 					-- Label (reduce font size for long labels, matching ConfigTab behavior)
