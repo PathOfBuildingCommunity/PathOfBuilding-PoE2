@@ -827,7 +827,7 @@ local function doActorMisc(env, actor)
 			local satiatedMaxLifeGain = data.gameConstants.SatiationBaseMaximumLifePlusPercentPerStack
 			local satiatedPhysDamage = data.gameConstants.SatiationBasePercentDamageGainedAsPhysPerStack
 			modDB:NewMod("Life", "INC", satiatedMaxLifeGain, "Satiated", { type = "Multiplier", var = "SatiatedStack", limit = maxSatiatedStacks })
-			modDB:NewMod("GainAsPhysical", "BASE", satiatedPhysDamage, "Satiated", { type = "Multiplier", var = "SatiatedStack", limit = maxSatiatedStacks })
+			modDB:NewMod("DamageGainAsPhysical", "BASE", satiatedPhysDamage, "Satiated", { type = "Multiplier", var = "SatiatedStack", limit = maxSatiatedStacks })
 			if modDB:Sum("BASE", nil, "Multiplier:SatiatedStack") >= maxSatiatedStacks then
 				modDB:NewMod("Condition:HaveMaximumSatiated", "FLAG", true, "")
 			end
