@@ -242,4 +242,50 @@ describe("TestCombatStateConditions", function()
 		local activeOut = recalc()
 		assert.are.equals(baseDot, activeOut.TotalDot)
 	end)
+
+	it("gates and toggles Redblade Ferocity for Shield skills only", function()
+		assertCleanParse("Gain Redblade Ferocity for 8 seconds when your Warcry counts at least 20 Power")
+
+		local ferocityCtrl = build.configTab.varControls.buffRedbladeFerocity
+		assert.is_not_nil(ferocityCtrl)
+		assert.False(ferocityCtrl.shown())
+
+		build.itemsTab:CreateDisplayItemFromRaw("New Item\nMarauding Mace\nQuality: 0")
+		build.itemsTab:AddDisplayItem()
+		build.itemsTab:CreateDisplayItemFromRaw([[
+			Rarity: UNIQUE
+			Redblade Banner
+			Heraldric Tower Shield
+			Implicits: 1
+			Grants Skill: Raise Shield
+			20% increased Block chance
+			100% increased Armour
+			+25 to Strength
+			+125 to Stun Threshold
+			Enemies in your Presence have double Power
+			Gain Redblade Ferocity for 8 seconds when your Warcry counts at least 20 Power
+		]])
+		build.itemsTab:AddDisplayItem()
+
+		build.skillsTab:PasteSocketGroup("Resonating Shield 20/0  1")
+		build.skillsTab:PasteSocketGroup("Earthquake 20/0  1")
+		build.mainSocketGroup = 1
+
+		local baseShieldOut = recalc()
+		assert.True(ferocityCtrl.shown())
+		assert.is_true(baseShieldOut.CritChance < 100)
+
+		build.configTab.input.buffRedbladeFerocity = true
+		local activeShieldOut = recalc()
+		assert.are.equals(100, activeShieldOut.PreEffectiveCritChance)
+		assert.are.equals(100, activeShieldOut.CritChance)
+
+		build.mainSocketGroup = 2
+		local activeNonShieldOut = recalc()
+		assert.is_true(activeNonShieldOut.CritChance < 100)
+
+		build.mainSocketGroup = 1
+		local neverCritOut = recalc("Never deal Critical Hits")
+		assert.are.equals(0, neverCritOut.CritChance)
+	end)
 end)
