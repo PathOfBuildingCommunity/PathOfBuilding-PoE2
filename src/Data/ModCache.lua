@@ -9586,60 +9586,60 @@ c["Grants Moderate Vitae Affinity"]={{[1]={[1]={threshold=1,type="MultiplierThre
 c["Grants Moderate Welling Affinity"]={{[1]={[1]={threshold=1,type="MultiplierThreshold",var="AffinityItemmana"},flags=0,keywordFlags=0,name="FlaskManaRecovery",type="INC",value=20},[2]={[1]={threshold=2,type="MultiplierThreshold",var="AffinityItemmana"},flags=0,keywordFlags=0,name="Mana",type="INC",value=4},[3]={[1]={threshold=3,type="MultiplierThreshold",var="AffinityItemmana"},flags=0,keywordFlags=0,name="ManaFlaskChargesGained",type="INC",value=33},[4]={[1]={threshold=4,type="MultiplierThreshold",var="AffinityItemmana"},flags=0,keywordFlags=0,name="ManaRegen",type="INC",value=30},[5]={[1]={threshold=5,type="MultiplierThreshold",var="AffinityItemmana"},flags=0,keywordFlags=0,name="ManaFlaskChargesGenerated",type="BASE",value=1}},nil}
 c["Grants Onslaught during effect"]={nil,"Grants Onslaught during effect "}
 c["Grants Sands of Time"]={nil,"Grants Sands of Time "}
-c["Grants Skill: Acidic Concoction"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="AcidicConcoctionPlayer"}}},nil}
-c["Grants Skill: Align Fate"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="AlignFatePlayer"}}},nil}
-c["Grants Skill: Ancestral Spirits"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="AncestralSpiritsPlayer"}}},nil}
-c["Grants Skill: Apocalypse"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="ApocalypsePlayer"}}},nil}
-c["Grants Skill: Archon of Chayula"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="ArchonOfChayulaPlayer"}}},nil}
-c["Grants Skill: Assassin's Mark"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="AssassinsMarkPlayer"}}},nil}
-c["Grants Skill: Blades of the Blackguard"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="WeaponmasterTriggeredBladePillarPlayer"}}},nil}
-c["Grants Skill: Bleeding Concoction"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="BleedingConcoctionPlayer"}}},nil}
-c["Grants Skill: Blood Boil"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="BloodBoilPlayer"}}},nil}
-c["Grants Skill: Blood Reservoir"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="LeechBearerPlayer"}}},nil}
-c["Grants Skill: Blood of the Arena"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="WeaponmasterBloodLossReservationPlayer"}}},nil}
-c["Grants Skill: Bloodstalker"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="BloodstalkerPlayer"}}},nil}
-c["Grants Skill: Cadigan's Masterwork"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="CadigansMasterworkPlayer"}}},nil}
-c["Grants Skill: Called Shots"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="MetaDeadeyeMarksPlayer"}}},nil}
-c["Grants Skill: Conductive Runes"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="ConductiveRunesPlayer"}}},nil}
-c["Grants Skill: Conduit of the Stormy Seas"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="BrinerotConduitPlayer"}}},nil}
-c["Grants Skill: Covenant of Beidat"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="CovenantOfBeidatPlayer"}}},nil}
-c["Grants Skill: Covenant of Ghorr"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="CovenantOfGhorrPlayer"}}},nil}
-c["Grants Skill: Covenant of K'Tash"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="CovenantOfKtashPlayer"}}},nil}
-c["Grants Skill: Dart Traps"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="ReleaseDartsPlayer"}}},nil}
-c["Grants Skill: Decompose"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="CorpseCloudPlayer"}}},nil}
-c["Grants Skill: Demon Form"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="DemonFormPlayer"}}},nil}
-c["Grants Skill: Demon Magus"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="DemonMagusPlayer"}}},nil}
-c["Grants Skill: Dominate"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="DominatePlayer"}}},nil}
-c["Grants Skill: Dreamer's Path"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="ChayulaCloneBodySwapPlayer"}}},nil}
-c["Grants Skill: Elemental Expression"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="ElementalExpressionTriggeredPlayer"}}},nil}
-c["Grants Skill: Elemental Storm"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="ElementalStormPlayer"}}},nil}
-c["Grants Skill: Elemental Surge"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="AmazonTriggerElementalSurgePlayer"}}},nil}
-c["Grants Skill: Encase in Jade"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="EncaseInJadePlayer"}}},nil}
-c["Grants Skill: Explosive Concoction"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="ExplosiveConcoctionPlayer"}}},nil}
-c["Grants Skill: Exsanguinate"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="ExsanguinatePlayer"}}},nil}
-c["Grants Skill: Ezomyte Standard"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="CulturalBannerEzomytePlayer"}}},nil}
-c["Grants Skill: Fire Spell on Hit"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="MetaCastFireSpellOnHitPlayer"}}},nil}
-c["Grants Skill: Forge of the Molten One"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="RedbladeForgePlayer"}}},nil}
-c["Grants Skill: Fragments Of The Past"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="FragmentsOfThePastPlayer"}}},nil}
-c["Grants Skill: Fulminating Concoction"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="FulminatingConcoctionPlayer"}}},nil}
-c["Grants Skill: Heart of Ice"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="HeartOfIcePlayer"}}},nil}
-c["Grants Skill: Herald of Chayula"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="HeraldOfChayulaPlayer"}}},nil}
-c["Grants Skill: Hollow Focus"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="HollowFocusPlayer"}}},nil}
-c["Grants Skill: Hollow Form"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="MetaHollowFormPlayer"}}},nil}
-c["Grants Skill: Hollow Resonance"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="HollowResonancePlayer"}}},nil}
-c["Grants Skill: Honourbound Blade"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="HonourboundBladeEmpowermentPlayer"}}},nil}
-c["Grants Skill: Impurity"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="ImpurityPlayer"}}},nil}
-c["Grants Skill: Inevitable Agony"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="InevitableAgonyPlayer"}}},nil}
-c["Grants Skill: Into The Shadows"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="IntoTheShadowsPlayer"}}},nil}
-c["Grants Skill: Into the Breach"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="IntoTheBreachPlayer"}}},nil}
-c["Grants Skill: Izaro's Prototype"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="IzarosPrototypePlayer"}}},nil}
-c["Grants Skill: Kalguuran Standard"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="CulturalBannerKalguurPlayer"}}},nil}
-c["Grants Skill: Karui Standard"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="CulturalBannerKaruiPlayer"}}},nil}
-c["Grants Skill: Keeper of the Flame"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="ChayulaClonePlayer"}}},nil}
+c["Grants Skill: Acidic Concoction"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="AcidicConcoctionPlayer"}}},nil}
+c["Grants Skill: Align Fate"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="AlignFatePlayer"}}},nil}
+c["Grants Skill: Ancestral Spirits"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="AncestralSpiritsPlayer"}}},nil}
+c["Grants Skill: Apocalypse"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="ApocalypsePlayer"}}},nil}
+c["Grants Skill: Archon of Chayula"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="ArchonOfChayulaPlayer"}}},nil}
+c["Grants Skill: Assassin's Mark"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="AssassinsMarkPlayer"}}},nil}
+c["Grants Skill: Blades of the Blackguard"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="WeaponmasterTriggeredBladePillarPlayer"}}},nil}
+c["Grants Skill: Bleeding Concoction"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="BleedingConcoctionPlayer"}}},nil}
+c["Grants Skill: Blood Boil"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="BloodBoilPlayer"}}},nil}
+c["Grants Skill: Blood Reservoir"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="LeechBearerPlayer"}}},nil}
+c["Grants Skill: Blood of the Arena"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="WeaponmasterBloodLossReservationPlayer"}}},nil}
+c["Grants Skill: Bloodstalker"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="BloodstalkerPlayer"}}},nil}
+c["Grants Skill: Cadigan's Masterwork"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="CadigansMasterworkPlayer"}}},nil}
+c["Grants Skill: Called Shots"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="MetaDeadeyeMarksPlayer"}}},nil}
+c["Grants Skill: Conductive Runes"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="ConductiveRunesPlayer"}}},nil}
+c["Grants Skill: Conduit of the Stormy Seas"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="BrinerotConduitPlayer"}}},nil}
+c["Grants Skill: Covenant of Beidat"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="CovenantOfBeidatPlayer"}}},nil}
+c["Grants Skill: Covenant of Ghorr"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="CovenantOfGhorrPlayer"}}},nil}
+c["Grants Skill: Covenant of K'Tash"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="CovenantOfKtashPlayer"}}},nil}
+c["Grants Skill: Dart Traps"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="ReleaseDartsPlayer"}}},nil}
+c["Grants Skill: Decompose"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="CorpseCloudPlayer"}}},nil}
+c["Grants Skill: Demon Form"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="DemonFormPlayer"}}},nil}
+c["Grants Skill: Demon Magus"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="DemonMagusPlayer"}}},nil}
+c["Grants Skill: Dominate"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="DominatePlayer"}}},nil}
+c["Grants Skill: Dreamer's Path"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="ChayulaCloneBodySwapPlayer"}}},nil}
+c["Grants Skill: Elemental Expression"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="ElementalExpressionTriggeredPlayer"}}},nil}
+c["Grants Skill: Elemental Storm"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="ElementalStormPlayer"}}},nil}
+c["Grants Skill: Elemental Surge"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="AmazonTriggerElementalSurgePlayer"}}},nil}
+c["Grants Skill: Encase in Jade"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="EncaseInJadePlayer"}}},nil}
+c["Grants Skill: Explosive Concoction"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="ExplosiveConcoctionPlayer"}}},nil}
+c["Grants Skill: Exsanguinate"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="ExsanguinatePlayer"}}},nil}
+c["Grants Skill: Ezomyte Standard"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="CulturalBannerEzomytePlayer"}}},nil}
+c["Grants Skill: Fire Spell on Hit"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="MetaCastFireSpellOnHitPlayer"}}},nil}
+c["Grants Skill: Forge of the Molten One"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="RedbladeForgePlayer"}}},nil}
+c["Grants Skill: Fragments Of The Past"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="FragmentsOfThePastPlayer"}}},nil}
+c["Grants Skill: Fulminating Concoction"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="FulminatingConcoctionPlayer"}}},nil}
+c["Grants Skill: Heart of Ice"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="HeartOfIcePlayer"}}},nil}
+c["Grants Skill: Herald of Chayula"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="HeraldOfChayulaPlayer"}}},nil}
+c["Grants Skill: Hollow Focus"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="HollowFocusPlayer"}}},nil}
+c["Grants Skill: Hollow Form"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="MetaHollowFormPlayer"}}},nil}
+c["Grants Skill: Hollow Resonance"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="HollowResonancePlayer"}}},nil}
+c["Grants Skill: Honourbound Blade"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="HonourboundBladeEmpowermentPlayer"}}},nil}
+c["Grants Skill: Impurity"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="ImpurityPlayer"}}},nil}
+c["Grants Skill: Inevitable Agony"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="InevitableAgonyPlayer"}}},nil}
+c["Grants Skill: Into The Shadows"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="IntoTheShadowsPlayer"}}},nil}
+c["Grants Skill: Into the Breach"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="IntoTheBreachPlayer"}}},nil}
+c["Grants Skill: Izaro's Prototype"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="IzarosPrototypePlayer"}}},nil}
+c["Grants Skill: Kalguuran Standard"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="CulturalBannerKalguurPlayer"}}},nil}
+c["Grants Skill: Karui Standard"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="CulturalBannerKaruiPlayer"}}},nil}
+c["Grants Skill: Keeper of the Flame"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="ChayulaClonePlayer"}}},nil}
 c["Grants Skill: Kelari's Deception"]={nil,nil}
 c["Grants Skill: Kelari's Judgement"]={nil,nil}
-c["Grants Skill: Kelari's Malediction"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="CorpseBeetlesPlayer"}}},nil}
-c["Grants Skill: Kelari, the Tainted Sands"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="SummonSandDjinnPlayer"}}},nil}
+c["Grants Skill: Kelari's Malediction"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="CorpseBeetlesPlayer"}}},nil}
+c["Grants Skill: Kelari, the Tainted Sands"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="SummonSandDjinnPlayer"}}},nil}
 c["Grants Skill: Level 11 Abyssal Pact"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="AbyssalPactPlayer"}}},nil}
 c["Grants Skill: Level 11 Anchor Drop"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="AnchorDropPlayer"}}},nil}
 c["Grants Skill: Level 11 Archmage"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="ArchmagePlayer"}}},nil}
@@ -9907,56 +9907,56 @@ c["Grants Skill: Level 20 Warmth"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkil
 c["Grants Skill: Level 20 Werewolf Pack"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="WerewolfPackPlayer"}}},nil}
 c["Grants Skill: Level 20 Wildwood's Gifts"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="AncientGiftsPlayer"}}},nil}
 c["Grants Skill: Level 20 Withering Presence"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="WitheringPresencePlayer"}}},nil}
-c["Grants Skill: Leylines"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="LeylinesPlayer"}}},nil}
-c["Grants Skill: Liberator's Chariot"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="MountedChargePlayer"}}},nil}
-c["Grants Skill: Life Remnants"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="LifeRemnantsPlayer"}}},nil}
-c["Grants Skill: Manifest Weapon"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="ManifestWeaponPlayer"}}},nil}
-c["Grants Skill: Maraketh Standard"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="CulturalBannerMarakethPlayer"}}},nil}
-c["Grants Skill: Meditate"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="MeditatePlayer"}}},nil}
-c["Grants Skill: Mirage Deadeye"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="MetaMirageDeadeyePlayer"}}},nil}
-c["Grants Skill: Moment of Vulnerability"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="MomentOfVulnerabilityPlayer"}}},nil}
+c["Grants Skill: Leylines"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="LeylinesPlayer"}}},nil}
+c["Grants Skill: Liberator's Chariot"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="MountedChargePlayer"}}},nil}
+c["Grants Skill: Life Remnants"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="LifeRemnantsPlayer"}}},nil}
+c["Grants Skill: Manifest Weapon"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="ManifestWeaponPlayer"}}},nil}
+c["Grants Skill: Maraketh Standard"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="CulturalBannerMarakethPlayer"}}},nil}
+c["Grants Skill: Meditate"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="MeditatePlayer"}}},nil}
+c["Grants Skill: Mirage Deadeye"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="MetaMirageDeadeyePlayer"}}},nil}
+c["Grants Skill: Moment of Vulnerability"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="MomentOfVulnerabilityPlayer"}}},nil}
 c["Grants Skill: Navira's Fracturing"]={nil,nil}
 c["Grants Skill: Navira's Oasis"]={nil,nil}
 c["Grants Skill: Navira's Well"]={nil,nil}
-c["Grants Skill: Navira, the Last Mirage"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="SummonWaterDjinnPlayer"}}},nil}
-c["Grants Skill: Parry"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="ParrySwordTwoHandPlayer"}}},nil}
-c["Grants Skill: Pinnacle of Power"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="PinnacleOfPowerPlayer"}}},nil}
-c["Grants Skill: Primal Bounty"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="PrimalBountyPlayer"}}},nil}
-c["Grants Skill: Purity of Fire"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="PurityOfFirePlayer"}}},nil}
-c["Grants Skill: Purity of Ice"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="PurityOfIcePlayer"}}},nil}
-c["Grants Skill: Purity of Lightning"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="PurityOfLightningPlayer"}}},nil}
-c["Grants Skill: Pyromantic Pact"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="PyromanticPactPlayer"}}},nil}
-c["Grants Skill: Queen's Procession"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="QueensProcessionReservationPlayer"}}},nil}
-c["Grants Skill: Raise Shield"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="ShieldBlockPlayer"}}},nil}
-c["Grants Skill: Remnants of Kalguur"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="MetaRemnantsOfKalguurPlayer"}}},nil}
-c["Grants Skill: Ritual Sacrifice"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="RitualSacrificePlayer"}}},nil}
+c["Grants Skill: Navira, the Last Mirage"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="SummonWaterDjinnPlayer"}}},nil}
+c["Grants Skill: Parry"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="ParrySwordTwoHandPlayer"}}},nil}
+c["Grants Skill: Pinnacle of Power"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="PinnacleOfPowerPlayer"}}},nil}
+c["Grants Skill: Primal Bounty"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="PrimalBountyPlayer"}}},nil}
+c["Grants Skill: Purity of Fire"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="PurityOfFirePlayer"}}},nil}
+c["Grants Skill: Purity of Ice"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="PurityOfIcePlayer"}}},nil}
+c["Grants Skill: Purity of Lightning"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="PurityOfLightningPlayer"}}},nil}
+c["Grants Skill: Pyromantic Pact"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="PyromanticPactPlayer"}}},nil}
+c["Grants Skill: Queen's Procession"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="QueensProcessionReservationPlayer"}}},nil}
+c["Grants Skill: Raise Shield"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="ShieldBlockPlayer"}}},nil}
+c["Grants Skill: Remnants of Kalguur"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="MetaRemnantsOfKalguurPlayer"}}},nil}
+c["Grants Skill: Ritual Sacrifice"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="RitualSacrificePlayer"}}},nil}
 c["Grants Skill: Ruzhan's Fury"]={nil,nil}
 c["Grants Skill: Ruzhan's Gambit"]={nil,nil}
 c["Grants Skill: Ruzhan's Reckoning"]={nil,nil}
-c["Grants Skill: Ruzhan, the Blazing Sword"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="SummonFireDjinnPlayer"}}},nil}
-c["Grants Skill: Sand of the Dunes"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="SandDiskPlayer"}}},nil}
-c["Grants Skill: Scapegoat"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="ScapegoatPlayer"}}},nil}
-c["Grants Skill: Shattering Concoction"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="ShatteringConcoctionPlayer"}}},nil}
-c["Grants Skill: Sigil of Power"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="SigilOfPowerPlayer"}}},nil}
+c["Grants Skill: Ruzhan, the Blazing Sword"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="SummonFireDjinnPlayer"}}},nil}
+c["Grants Skill: Sand of the Dunes"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="SandDiskPlayer"}}},nil}
+c["Grants Skill: Scapegoat"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="ScapegoatPlayer"}}},nil}
+c["Grants Skill: Shattering Concoction"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="ShatteringConcoctionPlayer"}}},nil}
+c["Grants Skill: Sigil of Power"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="SigilOfPowerPlayer"}}},nil}
 c["Grants Skill: Sorcery Ward"]={{[1]={flags=0,keywordFlags=0,name="Condition:SorceryWard",type="FLAG",value=true},[2]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="SorceryWardPlayer"}}},nil}
 c["Grants Skill: Spear Throw"]={{},nil}
-c["Grants Skill: Spellslinger"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="MetaSpellslingerPlayer"}}},nil}
-c["Grants Skill: Summon Infernal Hound"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="SummonInfernalHoundPlayer"}}},nil}
-c["Grants Skill: Summon Squire"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="SquireCompanionPlayer"}}},nil}
-c["Grants Skill: Supporting Fire"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="SupportingFirePlayer"}}},nil}
-c["Grants Skill: Temper Weapon"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="TemperWeaponPlayer"}}},nil}
-c["Grants Skill: Tempest of the Snowy Peaks"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="MutewindTempestPlayer"}}},nil}
-c["Grants Skill: Temporal Rift"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="TemporalRiftPlayer"}}},nil}
-c["Grants Skill: Time Freeze"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="TimeFreezePlayer"}}},nil}
-c["Grants Skill: Time Snap"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="TimeSnapPlayer"}}},nil}
-c["Grants Skill: Unbound Avatar"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="UnboundAvatarPlayer"}}},nil}
-c["Grants Skill: Unleash"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="UnleashPlayer"}}},nil}
-c["Grants Skill: Vaal Standard"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="CulturalBannerVaalPlayer"}}},nil}
-c["Grants Skill: Virtuous Barrier"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="VirtuousBarrierPlayer"}}},nil}
-c["Grants Skill: Vivid Stampede"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="VividStampedePlayer"}}},nil}
-c["Grants Skill: Void Illusion"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="VoidIllusionPlayer"}}},nil}
-c["Grants Skill: Wild Protector"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="WildProtectorPlayer"}}},nil}
-c["Grants Skill: Withering Presence"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=1,skillId="WitheringPresencePlayer"}}},nil}
+c["Grants Skill: Spellslinger"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="MetaSpellslingerPlayer"}}},nil}
+c["Grants Skill: Summon Infernal Hound"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="SummonInfernalHoundPlayer"}}},nil}
+c["Grants Skill: Summon Squire"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="SquireCompanionPlayer"}}},nil}
+c["Grants Skill: Supporting Fire"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="SupportingFirePlayer"}}},nil}
+c["Grants Skill: Temper Weapon"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="TemperWeaponPlayer"}}},nil}
+c["Grants Skill: Tempest of the Snowy Peaks"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="MutewindTempestPlayer"}}},nil}
+c["Grants Skill: Temporal Rift"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="TemporalRiftPlayer"}}},nil}
+c["Grants Skill: Time Freeze"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="TimeFreezePlayer"}}},nil}
+c["Grants Skill: Time Snap"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="TimeSnapPlayer"}}},nil}
+c["Grants Skill: Unbound Avatar"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="UnboundAvatarPlayer"}}},nil}
+c["Grants Skill: Unleash"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="UnleashPlayer"}}},nil}
+c["Grants Skill: Vaal Standard"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="CulturalBannerVaalPlayer"}}},nil}
+c["Grants Skill: Virtuous Barrier"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="VirtuousBarrierPlayer"}}},nil}
+c["Grants Skill: Vivid Stampede"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="VividStampedePlayer"}}},nil}
+c["Grants Skill: Void Illusion"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="VoidIllusionPlayer"}}},nil}
+c["Grants Skill: Wild Protector"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="WildProtectorPlayer"}}},nil}
+c["Grants Skill: Withering Presence"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={defaultLevel=true,level=1,skillId="WitheringPresencePlayer"}}},nil}
 c["Grants Summon Greater Harbinger of Brutality Skill"]={nil,"Grants Summon Greater Harbinger of Brutality Skill "}
 c["Grants Summon Greater Harbinger of Directions Skill"]={nil,"Grants Summon Greater Harbinger of Directions Skill "}
 c["Grants Summon Greater Harbinger of Focus Skill"]={nil,"Grants Summon Greater Harbinger of Focus Skill "}

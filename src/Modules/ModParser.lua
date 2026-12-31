@@ -2300,7 +2300,7 @@ local function grantedExtraSkill(name, level, noSupports)
 	end
 	if skillId then
 		return {
-			mod("ExtraSkill", "LIST", { skillId = skillId, level = tonumber(level), noSupports = noSupports })
+			mod("ExtraSkill", "LIST", { skillId = skillId, level = tonumber(level) or 1, defaultLevel = not level or nil, noSupports = noSupports })
 		}
 	end
 end
@@ -3797,7 +3797,7 @@ local specialModList = {
 	["trigger (.+) on critical hit with spells"] = function(_, skill) return triggerExtraSkill(skill, nil, {onCrit = true}) end,
 	["trigger (.+) skill on .+"] = function(_, skill) return triggeredSkillVariant(skill) end,
 	["trigger (.+) every [%d%.]+ metres travelled"] = function(_, skill) return triggeredSkillVariant(skill) end,
-	["grants skill: (%D+)"] = function(_, skill) return grantedExtraSkill(skill, 1) end,
+	["grants skill: (%D+)"] = function(_, skill) return grantedExtraSkill(skill) end,
 	["grants skill: level (%d+) (.+)"] = function(num, _, skill) return grantedExtraSkill(skill, num) end,
 	["curse enemies with (%D+) on %a+"] = function(_, skill) return triggerExtraSkill(skill, 1, {noSupports = true, useDefaultCurseStats = true}) end,
 	["socketed [%a+]* ?gems a?r?e? ?supported by level (%d+) (.+)"] = function(num, _, support) return extraSupport(support, num) end,

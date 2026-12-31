@@ -3121,7 +3121,14 @@ function ItemClass:BuildModList()
 			skillVariants.ByrnabasTornadoColdPlayer = "ByrnabasTornadoLightningPlayer"
 		end
 	end
-	for _, skill in ipairs(baseList:List(nil, "ExtraSkill")) do
+	-- Imported items can list the same grant with and without a level.
+	local extraSkills = baseList:List(nil, "ExtraSkill")
+	for _, skill in ipairs(extraSkills) do
+		if skill.defaultLevel and isValueInArrayPred(extraSkills, function(other)
+			return other.skillId == skill.skillId and not other.defaultLevel and not other.triggered
+		end) then
+			continue
+		end
 		if skill.name ~= "Unknown" then
 			-- Preserve explicit levels while resolving ambiguous names such as Parry by item type.
 			local effect = displaySkills and data.skills[skill.skillId]
