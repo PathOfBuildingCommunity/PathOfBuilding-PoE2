@@ -118,12 +118,21 @@ function calcLib.canGrantedEffectSupportActiveSkill(grantedEffect, activeSkill)
 		return false
 	end
 	
-	local effectiveSkillTypes = activeSkill.summonSkill and activeSkill.summonSkill.skillTypes or activeSkill.skillTypes
+	local effectiveSkill = activeSkill.summonSkill or activeSkill
+	local effectiveSkillTypes = effectiveSkill.skillTypes
 	local effectiveMinionTypes = not grantedEffect.ignoreMinionTypes and (activeSkill.summonSkill and activeSkill.summonSkill.minionSkillTypes or activeSkill.minionSkillTypes)
 	
-	-- if the activeSkill is a Minion's skill like "Default Attack", use minion's skillTypes instead for exclusions
-	-- otherwise compare support to activeSkill directly
-	if grantedEffect.excludeSkillTypes[1] and calcLib.doesTypeExpressionMatch(grantedEffect.excludeSkillTypes, effectiveSkillTypes) then
+	local exclusionTypes = effectiveSkillTypes
+	if grantedEffect.id == "SupportBladeEruptionPlayer" then
+		-- The player must use the melee attack. A minion's melee hit doesn't qualify its summoning skill.
+		effectiveMinionTypes = nil
+		if effectiveSkill.buriedBladeSource == grantedEffect then
+			-- Other supports must still see the type added by Blade Eruption.
+			exclusionTypes = copyTable(effectiveSkillTypes, true)
+			exclusionTypes[SkillType.CreatesBuriedBlades] = nil
+		end
+	end
+	if grantedEffect.excludeSkillTypes[1] and calcLib.doesTypeExpressionMatch(grantedEffect.excludeSkillTypes, exclusionTypes) then
 		return false
 	end
 	if grantedEffect.isTrigger and activeSkill.actor.enemy.player ~= activeSkill.actor then
