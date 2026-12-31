@@ -22,6 +22,15 @@ local gemTooltip = LoadModule("Classes/GemTooltip")
 local JEWEL_RADIUS_TINT_NEUTRAL = { 1, 1, 1, 0.7 }
 local JEWEL_RADIUS_TINT_PRIMARY_ONLY = { 1, 0, 0, 0.7 }
 local JEWEL_RADIUS_TINT_COMPARE_ONLY = { 0, 1, 0, 0.7 }
+-- Tree art for nodes conquered by timeless jewels, by conqueror type
+local conquestArt = {
+	abyss = {
+		connectionArt = "AbyssAlternateTree",
+		framePrefix = "Abyss",
+		socketPattern = "art/textures/interface/2d/2dart/uiimages/ingame/abyss/abyssactivepatternkeystone.dds",
+		desecratedPattern = "art/textures/interface/2d/2dart/uiimages/ingame/abyss/abyssactivepatternnotable.dds",
+	},
+}
 
 local function newKeywordTooltip(anchor)
 	local popup = data.keywordPopups[anchor.id]
@@ -787,6 +796,27 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			renderGroup(group)
 		end
 	end
+	-- Desecrated notables get a pattern in place of their mastery art
+	for _, node in pairs(spec.desecratedNodes) do
+		local art = conquestArt[node.conquerorType]
+		if art then
+			local scrX, scrY = treeToScreen(node.x, node.y)
+			-- Unlike group art, the game draws these patterns at their pixel size
+			self:DrawAsset(tree:GetAssetByName(art.desecratedPattern), scrX, scrY, scale * tree.scaleImage * 0.5)
+		end
+	end
+	-- The game brightens the texture up slightly. It's not clear how exactly, but we can brighten
+	-- it up here a bit, at least. This doesn't seem to work on Rusty PoB.
+	SetDrawColor(1.5, 1.5, 1.5)
+	for nodeId in pairs(tree.sockets) do
+		local node = spec.nodes[nodeId]
+		local art = node and conquestArt[node.conquerorType]
+		if art then
+			local scrX, scrY = treeToScreen(node.x, node.y)
+			self:DrawAsset(tree:GetAssetByName(art.socketPattern), scrX, scrY, scale * tree.scaleImage * 0.65)
+		end
+	end
+	SetDrawColor(1, 1, 1)
 
 	local function nodeIsHoverPathEndpoint(node)
 		if node == hoverNode or hoverPath[node] then
@@ -882,6 +912,16 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			connector.colour = inactiveGray
 		end
 		local handleName = connector.assetNames[state]
+		-- Lines between nodes conquered by the same timeless jewel type use its art
+		local art = node1.conquerorType and node1.conquerorType == node2.conquerorType and conquestArt[node1.conquerorType]
+		if art and tree.assets[art.connectionArt .. "LineConnectorNormal"] then
+			connector.conquestAssetNames = connector.conquestAssetNames or { }
+			handleName = connector.conquestAssetNames[state]
+			if not handleName then
+				handleName = art.connectionArt .. connector.type .. state
+				connector.conquestAssetNames[state] = handleName
+			end
+		end
 		connector.state = state
 		local connectorHandleQueue = self.connectorQueue[handleName]
 		if not connectorHandleQueue then
@@ -1102,7 +1142,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			else
 				-- Normal node (includes keystones and notables)
 				-- draws image below notables which light up when allocated
-				if node.activeEffectImage then
+				if node.activeEffectImage and not spec.desecratedNodes[nodeId] then
 					if not node.unlockConstraint then
 						effect = tree:GetAssetByName(node.activeEffectImage)
 					elseif self:checkUnlockConstraints(build, node) then
@@ -1116,6 +1156,14 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 				elseif self:checkUnlockConstraints(build, node) then
 					base = tree:GetAssetByName(node.icon)
 					overlay = node.overlay[state]
+				end
+				-- Conquered nodes have their own frames
+				local art = conquestArt[node.conquerorType]
+				if overlay and art and art.framePrefix then
+					local conquestOverlay = art.framePrefix .. node.type .. "Frame" .. (state == "alloc" and "Allocated" or state == "path" and "CanAllocate" or "Unallocated")
+					if tree.ddsMap[conquestOverlay] then
+						overlay = conquestOverlay
+					end
 				end
 			end
 		end

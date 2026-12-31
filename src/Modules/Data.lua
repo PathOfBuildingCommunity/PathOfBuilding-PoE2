@@ -782,6 +782,22 @@ do
 	end
 end
 
+-- Timeless jewels, keyed by their alternate tree version
+data.timelessJewelTypes = {
+	[6] = "Heroic Tragedy",
+	[7] = "Undying Hate",
+}
+data.timelessJewelSeedMin = {
+	[6] = 100,
+	[7] = 79,
+}
+data.timelessJewelSeedMax = {
+	[6] = 8000,
+	[7] = 30977,
+}
+data.timelessJewelTradeIDs = LoadModule("Data/TimelessJewelData/LegionTradeIds")
+data.readLUT, data.readLUTPool = LoadModule("Modules/DataLegionLookUpTableHelper")
+
 data.essences = LoadModule("Data/Essence")
 data.affinities = LoadModule("Data/Affinities")
 data.emotions = LoadModule("Data/LiquidEmotions")
