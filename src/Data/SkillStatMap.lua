@@ -1808,6 +1808,9 @@ return function(mod, flag, skill)
 ["never_freeze"] = {
 	flag("CannotFreeze"),
 },
+["consume_freeze_on_hit_to_inflict_corrupted_blood_%_damage_dealt"] = {
+	mod("CorruptedBloodPercentOfHitDamage", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "Frozen" }),
+},
 ["never_freeze_or_chill"] = {
 	flag("CannotFreeze"),
 	flag("CannotChill"),
