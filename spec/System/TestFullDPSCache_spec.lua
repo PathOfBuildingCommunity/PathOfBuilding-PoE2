@@ -130,6 +130,37 @@ describe("TestFullDPSCache", function()
 		assert.is_true((counts["Fireball"] or 0) >= 1, "Fireball must be recalculated when a buff/aura is granted")
 	end)
 
+	it("tracks gems socketed in a Squire", function()
+		local mace = new("Item"):Item("Rarity: RARE\nTest\nWooden Club\nAdds 20 to 30 Physical Damage")
+		build.itemsTab:AddItem(mace, true)
+		local gear = build.itemsTab:NewItemSet(2, "Squire")
+		gear["Weapon 1"].selItemId = mace.id
+		local sparkGroup = buildTwoGroups()
+		build.skillsTab:PasteSocketGroup("skillId:SquireCompanionPlayer Summon Squire 19/0  1\nEarthquake 12/0  1")
+		local squireGroup = build.skillsTab.socketGroupList[3]
+		squireGroup.gemList[1].skillMinionItemSet = gear.id
+		squireGroup.includeInFullDPS = true
+		build.buildFlag = true
+		runCallback("OnFrame")
+		local baseDPS = runFullDPS(nil).combinedDPS
+
+		-- Supports for the Squire's attacks only affect the Squire
+		local cachedResult, counts, freshResult = evaluateGem(squireGroup, findGem("Heavy Swing"))
+		assert.is_true(freshResult.combinedDPS > baseDPS)
+		assertClose(freshResult.combinedDPS, cachedResult.combinedDPS, "Heavy Swing combinedDPS")
+		assert.is_nil(counts["Spark"])
+
+		-- The Squire's marks also affect the player's skills
+		cachedResult, counts, freshResult = evaluateGem(squireGroup, findGem("Sniper's Mark"))
+		assertClose(freshResult.combinedDPS, cachedResult.combinedDPS, "Sniper's Mark combinedDPS")
+		assert.is_true((counts["Spark"] or 0) >= 1)
+
+		-- Gems in other groups don't recalculate the Squire
+		cachedResult, counts, freshResult = evaluateGem(sparkGroup, findGem("Controlled Destruction"))
+		assertClose(freshResult.combinedDPS, cachedResult.combinedDPS, "Controlled Destruction combinedDPS")
+		assert.is_nil(counts["Summon Squire"])
+	end)
+
 	it("caches skills whose supports rebuild level-scaled mods each pass (Minion Mastery)", function()
 		local sparkGroup = buildTwoGroups()
 		build.skillsTab:PasteSocketGroup("Skeletal Sniper 20/0  1")

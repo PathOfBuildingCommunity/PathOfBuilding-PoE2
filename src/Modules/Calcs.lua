@@ -226,6 +226,54 @@ local function modListsEqual(refList, curList)
 	return true
 end
 
+local function addGemInputs(inputs, effect)
+	t_insert(inputs, effect.grantedEffect.id)
+	t_insert(inputs, effect.level)
+	t_insert(inputs, effect.quality)
+end
+
+-- Everything specific to one skill that decides its results. Gems socketed in a meta minion (e.g. Squire)
+-- only become minion skills in calcs.perform, so those are compared by gem instead of by modifiers
+local function captureSkillInputs(activeSkill)
+	local inputs = { }
+	for _, mod in ipairs(activeSkill.baseSkillModList) do
+		t_insert(inputs, mod)
+	end
+	local group = activeSkill.minionSkillGroup
+	if group then
+		t_insert(inputs, group.gemCounts)
+		for _, effect in ipairs(group.skills) do
+			addGemInputs(inputs, effect)
+		end
+		for _, effect in ipairs(activeSkill.supportList) do
+			addGemInputs(inputs, effect)
+		end
+	end
+	return inputs
+end
+
+-- Buffs and debuffs from skills socketed in a meta minion also reach other skills, so the gems
+-- providing them and the supports that could apply to those gems are part of the coupling surface
+local function addSocketedMinionSurface(inputs, activeSkill)
+	local globalSkills = { }
+	for _, effect in ipairs(activeSkill.minionSkillGroup.skills) do
+		if effect.grantedEffect.hasGlobalEffect then
+			t_insert(globalSkills, effect.grantedEffect)
+			addGemInputs(inputs, effect)
+		end
+	end
+	for _, effect in ipairs(activeSkill.supportList) do
+		local support = effect.grantedEffect
+		local relevant = support.hasGlobalEffect
+		for _, skill in ipairs(globalSkills) do
+			relevant = relevant or not support.requireSkillTypes[1] or calcLib.doesTypeExpressionMatch(support.requireSkillTypes, skill.skillTypes)
+		end
+		if relevant then
+			addGemInputs(inputs, effect)
+		end
+	end
+end
+
 -- Capture the coupling surface of an environment: the state through which one skill's gems
 -- can influence other skills' results - buffs/auras/curses each skill provides (buffList)
 -- and exposure it can inflict. While this surface is unchanged, a skill whose own mod list
@@ -250,6 +298,9 @@ local function captureCouplingSurface(env)
 					surface.meta[#surface.meta + 1] = "expo" .. element
 				end
 			end
+		end
+		if skill.minionSkillGroup then
+			addSocketedMinionSurface(surface.mods, skill)
 		end
 	end
 	surface.metaStr = table.concat(surface.meta, ";")
@@ -339,7 +390,7 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 			local cachedPasses
 			if canCacheSkill and surfaceSame and activeSkill.baseSkillModList then
 				local ref = cacheStore.refs[uuid]
-				if ref and cacheStore.snapshots[uuid] and modListsEqual(ref, activeSkill.baseSkillModList) then
+				if ref and cacheStore.snapshots[uuid] and modListsEqual(ref, captureSkillInputs(activeSkill)) then
 					cachedPasses = cacheStore.snapshots[uuid]
 				end
 			end
@@ -359,10 +410,7 @@ function calcs.calcFullDPS(build, mode, override, specEnv)
 				local ownRef
 				if canCacheSkill and cacheStore and fullDPSCache.capture and activeSkill.baseSkillModList then
 					-- Reference the skill's pre-perform mod list for later input diffing
-					ownRef = { }
-					for i, mod in ipairs(activeSkill.baseSkillModList) do
-						ownRef[i] = mod
-					end
+					ownRef = captureSkillInputs(activeSkill)
 				end
 				calcs.perform(skillEnv, true)
 				usedEnv = skillEnv
