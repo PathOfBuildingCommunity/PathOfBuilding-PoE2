@@ -685,6 +685,18 @@ function ConfigTabClass:ConfigTab(build)
 					return false
 				end))
 			end
+			if varData.placeholderOutput then
+				local lastValue
+				t_insert(shownFuncs, function()
+					local output = self.build.calcsTab.mainOutput
+					local value = (output.Minion or output)[varData.placeholderOutput]
+					if value ~= lastValue then
+						control:SetPlaceholder(value and round(value, 2) or "")
+						lastValue = value
+					end
+					return value ~= nil
+				end)
+			end
 			if varData.ifSkillFlag then
 				t_insert(shownFuncs, listOrSingleIfOption(varData.ifSkillFlag, function(ifOption)
 					for _, activeSkill in ipairs(self.build.calcsTab.mainEnv.player.activeSkillList) do
@@ -740,7 +752,8 @@ function ConfigTabClass:ConfigTab(build)
 				if varData.type == "check" then
 					self.defaultState[varData.var] = varData.defaultState or false
 				elseif varData.type == "count" or varData.type == "integer" or varData.type == "countAllowZero" or varData.type == "float" then
-					self.defaultState[varData.var] = varData.defaultState or 0
+					-- With a calculated placeholder, even an explicit zero is an override.
+					self.defaultState[varData.var] = varData.defaultState or (varData.placeholderOutput and "" or 0)
 				elseif varData.type == "list" then
 					self.defaultState[varData.var] = varData.list[varData.defaultIndex or 1].val
 				elseif varData.type == "text" then

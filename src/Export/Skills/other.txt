@@ -2342,7 +2342,7 @@ statMap = {
 	["base_skill_show_average_damage_instead_of_dps"] = {
 	},
 },
-#baseMod mod("EnemyIgniteChance", "BASE", 100)
+#baseMod skill("ignitePulseTicks", 16)
 #baseMod flag("NeverCrit")
 #mods
 #skillEnd
