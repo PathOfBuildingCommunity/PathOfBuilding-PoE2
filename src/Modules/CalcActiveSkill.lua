@@ -881,6 +881,10 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 			grantedEffectLevel[resource.."ReservationPercent"] = 0
 		end
 	end
+	if skillFlags.ignoreBaseCooldown then
+		grantedEffectLevel.cooldown = nil
+		grantedEffectLevel.storedUses = nil
+	end
 	activeEffect.grantedEffectLevel = grantedEffectLevel
 
 	-- Add extra modifiers from granted effect level

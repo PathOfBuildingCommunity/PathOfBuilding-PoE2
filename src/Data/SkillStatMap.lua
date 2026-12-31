@@ -173,6 +173,9 @@ return function(mod, flag, skill)
 ["cast_time_overrides_attack_duration"] = {
 	skill("castTimeOverridesAttackTime", true),
 },
+["attack_speed_cannot_be_modified"] = {
+	skill("attackSpeedCannotBeModified", true),
+},
 ["spell_cast_time_cannot_be_modified"] = {
 	skill("fixedCastTime", true),
 },
@@ -2313,6 +2316,9 @@ return function(mod, flag, skill)
 --
 -- Attack modifiers
 --
+["attack_speed_+%_applies_to_critical_bonus"] = {
+	skill("attackSpeedAppliesToCritMultiplier", true),
+},
 ["attack_speed_+%"] = {
 	mod("Speed", "INC", nil, ModFlag.Attack),
 },
