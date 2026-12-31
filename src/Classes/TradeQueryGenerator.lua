@@ -22,11 +22,11 @@ local tradeCategoryNames = {
 	["Gloves"] = { "Gloves: Armour", "Gloves: Armour/Energy Shield", "Gloves: Armour/Evasion", "Gloves: Armour/Evasion/Energy Shield", "Gloves: Energy Shield", "Gloves: Evasion", "Gloves: Evasion/Energy Shield" },
 	["Boots"] = { "Boots", "Boots: Armour", "Boots: Armour/Energy Shield", "Boots: Armour/Evasion", "Boots: Armour/Evasion/Energy Shield", "Boots: Energy Shield", "Boots: Evasion", "Boots: Evasion/Energy Shield" },
 	["Quiver"] = { "Quiver" },
-	["Shield"] = { "Targe", "Tower Shield", "Crest Shield", "Buckler" },
-	["Targe"] = { "Targe" },
-	["TowerShield"] = { "Tower Shield" },
-	["CrestShield"] = { "Crest Shield" },
-	["Buckler"] = { "Buckler" },
+	["Shield"] = { "Targe", "Targe: Armour/Evasion", "Tower Shield", "Tower Shield: Armour", "Crest Shield", "Crest Shield: Armour/Energy Shield", "Buckler", "Buckler: Evasion" },
+	["Targe"] = { "Targe", "Targe: Armour/Evasion" },
+	["TowerShield"] = { "Tower Shield", "Tower Shield: Armour" },
+	["CrestShield"] = { "Crest Shield", "Crest Shield: Armour/Energy Shield" },
+	["Buckler"] = { "Buckler", "Buckler: Evasion" },
 	["Focus"] = { "Focus" },
 	["1HWeapon"] = { "Wand", "Sceptre" },
 	["2HWeapon"] = { "Staff" },
@@ -39,7 +39,7 @@ local tradeCategoryNames = {
 	["Claw"] = { "Claw" },
 	["Talisman"] = { "Talisman" },
 	["Staff"] = { "Staff" },
-	["Quarterstaff"] = { "Staff: Warstaff" },
+	["Quarterstaff"] = { "Quarterstaff" },
 	["Bow"] = { "Bow" },
 	["Crossbow"] = { "Crossbow"},
 	["2HAxe"] = { "Two Hand Axe" },
@@ -636,7 +636,7 @@ function TradeQueryGeneratorClass:BuildModData(queryModFilePath)
 				if runeCategories[slotType] then
 					self:ProcessMod(mod, regularItemMask, runeCategories[slotType])
 				elseif slotType == "armour" then
-					self:ProcessMod(mod, regularItemMask, { ["Shield"] = true, ["Chest"] = true, ["Helmet"] = true, ["Gloves"] = true, ["Boots"] = true, ["Focus"] = true })
+					self:ProcessMod(mod, regularItemMask, { ["Shield"] = true, ["Targe"] = true, ["TowerShield"] = true, ["CrestShield"] = true, ["Buckler"] = true, ["Chest"] = true, ["Helmet"] = true, ["Gloves"] = true, ["Boots"] = true, ["Focus"] = true })
 				elseif slotType == "caster" then
 					self:ProcessMod(mod, regularItemMask, { ["Wand"] = true, ["Staff"] = true })
 				else
@@ -644,8 +644,7 @@ function TradeQueryGeneratorClass:BuildModData(queryModFilePath)
 					local matchedCategories = {}
 					for category, categoryOptions in pairs(tradeCategoryNames) do
 						for _, opt in ipairs(categoryOptions) do
-							-- warstaves have inconsistent naming and need special handling
-							if opt:lower() == slotType or ((opt == "Staff: Warstaff") and (slotType == "warstaff")) then
+							if opt:lower() == slotType then
 								matchedCategories[category] = true
 							end
 						end
@@ -1337,7 +1336,7 @@ Remove: anoints are completely ignored, and removed from items.]]
 	local existingItem = slot and self.itemsTab.items[slot.selItemId]
 	local category = slot and tradeHelpers.getTradeCategory(slotName, existingItem)
 	if slotName == "Helmet" or slotName == "Body Armour" or slotName == "Gloves" or slotName == "Boots"
-		or category == "armour.shield" or category == "armour.focus" then
+		or category == "armour.focus" or (existingItem and existingItem.base.tags.shield) then
 		controls.minWard = new("EditControl"):EditControl({ "TOPLEFT", lastItemAnchor, "BOTTOMLEFT" }, { 0, 5, 100, 18 }, nil, nil, "%D")
 		controls.minWard.buf = self.lastMinWard and tostring(self.lastMinWard) or ""
 		controls.minWard.tooltipText = "Minimum Runic Ward on the item, including local modifiers and maximum quality."
