@@ -351,7 +351,16 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 		self.tracePath = nil
 	end
 
+	local ascendClass = spec.curAscendClass
+	local centreAscendancy, centreX, centreY
+	if ascendClass.background then
+		centreAscendancy = ascendClass.replace or ascendClass.id
+		centreX = -ascendClass.background.x * tree.scaleImage
+		centreY = -ascendClass.background.y * tree.scaleImage
+	end
+
 	local hoverNode
+	local hoverCentre = false
 	local hoverCompareNode -- Track compare-only node hover separately
 	if mOver then
 		-- Cursor is over the tree, check if it is over a node
@@ -365,6 +374,15 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 				if vX * vX + vY * vY <= node.rsq then
 					hoverNode = node
 					break
+				end
+				if centreAscendancy and node.ascendancyName == centreAscendancy then
+					vX = vX - centreX
+					vY = vY - centreY
+					if vX * vX + vY * vY <= node.rsq then
+						hoverNode = node
+						hoverCentre = true
+						break
+					end
 				end
 			end
 		end
@@ -391,6 +409,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 		local inTooltip = tooltip and (depth > 0 or hoverNode ~= self.pinnedNode)
 		if inTooltip or not (hoverNode or hoverCompareNode) then
 			hoverNode = self.pinnedNode
+			hoverCentre = self.hoverCentre
 			hoverCompareNode = nil
 			treeClick = nil
 		end
@@ -404,6 +423,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 	self.tooltip.drawnBounds = nil
 	unseenPathHover = hoverNode and hoverNode.id == 5571 and not hoverNode.alloc or false
 	self.hoverNode = hoverNode
+	self.hoverCentre = hoverCentre
 	-- If hovering over a node, find the path to it (if unallocated) or the list of dependent nodes (if allocated)
 	local hoverPath, hoverDep
 	if self.traceMode then
@@ -844,11 +864,10 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 
 		-- Convert vertex coordinates to screen-space and add them to the coordinate array
 		local vert = connector.vert[state]
-		local offsetX, offsetY = spec:GetAscendancyOffset(connector.ascendancyName)
-		connector.c[1], connector.c[2] = treeToScreen(vert[1] + offsetX, vert[2] + offsetY)
-		connector.c[3], connector.c[4] = treeToScreen(vert[3] + offsetX, vert[4] + offsetY)
-		connector.c[5], connector.c[6] = treeToScreen(vert[5] + offsetX, vert[6] + offsetY)
-		connector.c[7], connector.c[8] = treeToScreen(vert[7] + offsetX, vert[8] + offsetY)
+		connector.c[1], connector.c[2] = treeToScreen(vert[1], vert[2])
+		connector.c[3], connector.c[4] = treeToScreen(vert[3], vert[4])
+		connector.c[5], connector.c[6] = treeToScreen(vert[5], vert[6])
+		connector.c[7], connector.c[8] = treeToScreen(vert[7], vert[8])
 		if hoverNode and hoverNode.id == 5571 and hoverDep and (hoverDep[node1] or hoverDep[node2]) and not hoverNode.alloc and not connector.ascendancyName then
 			--Used to display Unseen Path nodes green when unallocated and hovered over
 			connector.colour = brightGreen
@@ -880,10 +899,9 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 	local vpMinX, vpMinY = screenToTree(viewPort.x, viewPort.y)
 	for i = 1, #tree.connectors do
 		local connector = tree.connectors[i]
-		local offsetX, offsetY = spec:GetAscendancyOffset(connector.ascendancyName)
 		-- avoid rendering connectors that are out of view
-		if vpMinX <= connector.maxX + offsetX and connector.minX + offsetX <= vpMaxX
-			and vpMinY <= connector.maxY + offsetY and connector.minY + offsetY <= vpMaxY then
+		if (centreAscendancy and connector.ascendancyName == centreAscendancy) or (vpMinX <= connector.maxX and connector.minX <= vpMaxX
+			and vpMinY <= connector.maxY and connector.minY <= vpMaxY) then
 			local node1 = spec.nodes[connector.nodeId1]
 			local node2 = spec.nodes[connector.nodeId2]
 			if (node1.variantRequirement and not spec:IsNodeVariantVisible(node1)) or (node2.variantRequirement and not spec:IsNodeVariantVisible(node2)) then
@@ -917,6 +935,10 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 					currentColour = colour
 				end
 				DrawImageQuad(handle, c[1], c[2], c[3], c[4], c[5], c[6], c[7], c[8], c[9], c[10], c[11], c[12], c[13], c[14], c[15], c[16])
+				if centreAscendancy and connector.ascendancyName == centreAscendancy then
+					local x, y = centreX * scale, centreY * scale
+					DrawImageQuad(handle, c[1] + x, c[2] + y, c[3] + x, c[4] + y, c[5] + x, c[6] + y, c[7] + x, c[8] + y, c[9], c[10], c[11], c[12], c[13], c[14], c[15], c[16])
+				end
 			end
 		end
 	end
@@ -1026,7 +1048,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 
 	-- Draw the nodes
 	local halfGray = "^x808080"
-	for nodeId, node in pairs(spec.nodes) do
+	local function drawNode(nodeId, node, isCentre)
 		if node.variantRequirement and not spec:IsNodeVariantVisible(node) then
 			goto continueNode
 		end
@@ -1099,7 +1121,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 		end
 
 		-- Convert node position to screen-space
-		local scrX, scrY = treeToScreen(node.x, node.y)
+		local scrX, scrY = treeToScreen(node.x + (isCentre and centreX or 0), node.y + (isCentre and centreY or 0))
 
 		-- Determine color for the base artwork
 		if self.showHeatMap then
@@ -1308,7 +1330,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			end
 
 		end
-		if node == hoverNode and (not node.unlockConstraint or self:checkUnlockConstraints(build, node)) and (node.type ~= "Socket" or not IsKeyDown("SHIFT")) and not IsKeyDown("CTRL") and not main.popups[1] then
+		if node == hoverNode and isCentre == hoverCentre and (not node.unlockConstraint or self:checkUnlockConstraints(build, node)) and (node.type ~= "Socket" or not IsKeyDown("SHIFT")) and not IsKeyDown("CTRL") and not main.popups[1] then
 			-- Draw tooltip
 			SetDrawLayer(nil, 100)
 			local size = m_floor(node.size * scale)
@@ -1373,6 +1395,12 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			end
 		end
 		::continueNode::
+	end
+	for nodeId, node in pairs(spec.nodes) do
+		drawNode(nodeId, node, false)
+		if centreAscendancy and node.ascendancyName == centreAscendancy then
+			drawNode(nodeId, node, true)
+		end
 	end
 
 	-- Draw ring overlays for jewel sockets

@@ -815,14 +815,6 @@ function PassiveSpecClass:ResetAscendClass()
 	end
 end
 
-function PassiveSpecClass:GetAscendancyOffset(ascendancyName)
-	local ascendClass = self.curAscendClass
-	if ascendClass.background and ascendancyName == (ascendClass.replace or ascendClass.id) then
-		return -ascendClass.background.x, -ascendClass.background.y
-	end
-	return 0, 0
-end
-
 function PassiveSpecClass:SelectAscendClass(ascendClassId)
 	self:ResetAscendClass()
 
@@ -837,15 +829,6 @@ function PassiveSpecClass:SelectAscendClass(ascendClassId)
 		local startNode = self.nodes[ascendClass.startNodeId]
 		startNode.alloc = true
 		self.allocNodes[startNode.id] = startNode
-	end
-
-	for id, node in pairs(self.nodes) do
-		if node.ascendancyName then
-			local offsetX, offsetY = self:GetAscendancyOffset(node.ascendancyName)
-			local treeNode = self.tree.nodes[id]
-			node.x = treeNode.x + offsetX
-			node.y = treeNode.y + offsetY
-		end
 	end
 
 	-- Rebuild all the node paths and dependencies
