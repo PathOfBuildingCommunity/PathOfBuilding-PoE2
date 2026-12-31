@@ -1,15 +1,23 @@
+x-busted: &busted
+  #build: .
+  image: ghcr.io/pathofbuildingcommunity/pathofbuilding-tests:latest
+  environment:
+    HOME: /tmp
+  security_opt:
+    - no-new-privileges:true
+  working_dir: /workdir
+  volumes:
+    - ./:/workdir:ro
+
 services:
   busted-tests:
-    #build: .
-    image: ghcr.io/pathofbuildingcommunity/pathofbuilding-tests:latest
-    environment:
-      HOME: /tmp
+    <<: *busted
     container_name: pathofbuilding-tests
     command: busted --lua=luajit
-    security_opt:
-      - no-new-privileges:true
     ports:
       - "9966:9966"
-    working_dir: /workdir
-    volumes:
-      - ./:/workdir:ro
+
+  busted-tests-parallel:
+    <<: *busted
+    profiles: [parallel]
+    command: ["sh", "run-tests.sh"]
