@@ -63,6 +63,10 @@ local function mergeBuff(src, destTable, destKey)
 	end
 end
 
+local function isConstantLifeFlask(modDB, item)
+	return item.base.flask.life and item.rarity ~= "UNIQUE" and item.rarity ~= "RELIC" and modDB:Flag(nil, "NonUniqueLifeFlasksConstant")
+end
+
 local function canReceiveRemnantBuffs(minion)
 	return minion and not minion.hostile
 		and (not minion.modDB:Flag(nil, "HiddenMonster") or minion.modDB:Flag(nil, "CanReceiveRemnantBuffs"))
@@ -1833,14 +1837,14 @@ function calcs.perform(env, skipEHP)
 		local out = {}
 		local lType = type:lower()
 
-		if not item.flaskData[lType.."EffectNotRemoved"] and not modDB:Flag(nil, type.."FlaskEffectNotRemoved") then
+		if not item.flaskData[lType.."EffectNotRemoved"] and not modDB:Flag(nil, type.."FlaskEffectNotRemoved") and not isConstantLifeFlask(modDB, item) then
 			return out
 		end
 
 		local name = item.name
 		local base = item.flaskData[lType.."Base"]
 		local dur = item.flaskData.duration
-		local instPerc = item.flaskData.instantPerc
+		local instPerc = modDB:Flag(nil, type.."FlaskRecoveryCannotBeInstant") and 0 or item.flaskData.instantPerc
 		local flaskRecInc = modDB:Sum("INC", nil, "Flask"..type.."Recovery")
 		local flaskRecMore = modDB:More(nil, "Flask"..type.."Recovery")
 		local flaskRateInc = modDB:Sum("INC", nil, "Flask"..type.."RecoveryRate")
@@ -1944,8 +1948,11 @@ function calcs.perform(env, skipEHP)
 
 		local slotIndex = env.itemSlotIndex or { }
 		local orderedFlasks = { }
+		local cannotUseLifeFlasks = modDB:Flag(nil, "CannotUseLifeFlasks")
 		for item in pairs(flasks) do
-			t_insert(orderedFlasks, item)
+			if not (item.base.flask.life and cannotUseLifeFlasks) or isConstantLifeFlask(modDB, item) then
+				t_insert(orderedFlasks, item)
+			end
 		end
 		table.sort(orderedFlasks, function(a, b)
 			local posA = slotIndex[a] or 0

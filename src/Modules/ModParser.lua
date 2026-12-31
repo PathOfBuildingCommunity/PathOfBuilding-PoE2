@@ -968,6 +968,7 @@ local modNameList = {
 	["recovery"] = "FlaskLifeRecoveryLowLife",
 	["mana recovered"] = "FlaskRecovery",
 	["life recovery from flasks"] = "FlaskLifeRecovery",
+	["life flask recovery"] = "FlaskLifeRecovery",
 	["mana recovery from flasks"] = "FlaskManaRecovery",
 	["life and mana recovery from flasks"] = { "FlaskLifeRecovery", "FlaskManaRecovery" },
 	["recovery from flasks"] = { "FlaskLifeRecovery", "FlaskManaRecovery" },
@@ -5782,9 +5783,13 @@ local specialModList = {
 	["effect is not removed when unreserved mana is filled"] = {
 		flag("ManaFlaskEffectNotRemoved")
 	},
+	["this flask cannot be used but applies its effect constantly"] = { flag("ManaFlaskEffectNotRemoved") },
 	["life flask effects are not removed when unreserved life is filled"] = {
 		flag("LifeFlaskEffectNotRemoved")
 	},
+	["cannot use life flasks"] = { flag("CannotUseLifeFlasks") },
+	["non%-unique life flasks apply their effects constantly"] = { flag("NonUniqueLifeFlasksConstant") },
+	["recovery from life flasks cannot be instant"] = { flag("LifeFlaskRecoveryCannotBeInstant") },
 	["flasks gain (%d*%.?%d+) charges? per second"] = function(num) return {
 		mod("FlaskChargesGenerated", "BASE", num)
 	} end,
