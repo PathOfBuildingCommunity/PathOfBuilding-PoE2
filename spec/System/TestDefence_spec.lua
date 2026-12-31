@@ -1087,4 +1087,43 @@ describe("TestDefence", function()
 			assert.are.equals((baseAilment + 200) * 2, output.AilmentThreshold)
 		end)
 	end)
+
+	describe("Ghost Dance energy shield regeneration", function()
+		it("grants 2% of Evasion Rating as Energy Shield regeneration per second only when Ghost Dance is enabled and a Ghost Shroud was lost recently", function()
+			build.configTab.input.customMods = "+1000 to Evasion Rating\n+500 to maximum Energy Shield"
+			build.configTab:BuildModList()
+			build.skillsTab:PasteSocketGroup("Fireball 20/0  1")
+			build.mainSocketGroup = 1
+			runCallback("OnFrame")
+
+			assert.is_nil(build.calcsTab.mainEnv.conditionsUsed["LostGhostShroudRecently"])
+			assert.are.equals(0, build.calcsTab.mainOutput.EnergyShieldRegenRecovery)
+
+			build.skillsTab:PasteSocketGroup("Ghost Dance 20/0  1")
+			build.buildFlag = true
+			runCallback("OnFrame")
+
+			local evasion = build.calcsTab.mainOutput.Evasion
+			assert.is_true(evasion >= 1000)
+			assert.is_not_nil(build.calcsTab.mainEnv.conditionsUsed["LostGhostShroudRecently"])
+			assert.are.equals(0, build.calcsTab.mainOutput.EnergyShieldRegenRecovery)
+
+			build.configTab.input.conditionLostGhostShroudRecently = true
+			build.configTab:BuildModList()
+			build.buildFlag = true
+			runCallback("OnFrame")
+			assert.are.near(round(evasion * 0.02, 1), build.calcsTab.mainOutput.EnergyShieldRegenRecovery, 0.0001)
+
+			build.configTab.input.customMods = "+1000 to Evasion Rating\n+500 to maximum Energy Shield\n50% increased Energy Shield Regeneration Rate"
+			build.configTab:BuildModList()
+			build.buildFlag = true
+			runCallback("OnFrame")
+			assert.are.near(round(evasion * 0.02 * 1.5, 1), build.calcsTab.mainOutput.EnergyShieldRegenRecovery, 0.0001)
+
+			build.skillsTab.socketGroupList[2].enabled = false
+			build.buildFlag = true
+			runCallback("OnFrame")
+			assert.are.equals(0, build.calcsTab.mainOutput.EnergyShieldRegenRecovery)
+		end)
+	end)
 end)
