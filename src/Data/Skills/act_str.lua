@@ -7595,6 +7595,9 @@ skills["HeraldOfBloodPlayer"] = {
 				["herald_of_blood_global_physical_damage_granted_+%"] = {
 					mod("PhysicalDamage", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Herald of Blood" }),
 				},
+				["herald_of_blood_bleeding_effect_granted_+%"] = {
+					mod("AilmentMagnitude", "INC", nil, 0, KeywordFlag.Bleed, { type = "GlobalEffect", effectType = "Buff", effectName = "Herald of Blood" }),
+				},
 			},
 			baseFlags = {
 				nonWeaponAttack = true, -- Attack + NonWeaponAttack types
