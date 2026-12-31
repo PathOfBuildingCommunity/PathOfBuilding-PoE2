@@ -27,6 +27,35 @@ describe("TestItemParse", function()
 		assert.are.equals(5, item.grantedSkills[1].level)
 	end)
 
+	it("parses current unique and affinity wording like the existing modifiers", function()
+		local pairsToCheck = {
+			{ "Convert 100% of Fire Damage with Mace Skills to Cold Damage", "Convert 100% of Fire Damage of Mace Skills to Cold Damage" },
+			{ "Inflicts Bleeding on Hit", "Causes Bleeding on Hit" },
+			{ "Enemies in your Presence Gain 10% of their Physical Damage as Extra Fire Damage", "Enemies in your Presence Gain 10% of Physical Damage as Extra Fire Damage" },
+			{ "Allies in your Presence Regenerate 2.5% of their Maximum Life per second", "Allies in your Presence Regenerate 2.5% of Maximum Life per second" },
+			{ "Skills have 33% chance to not expend their Cooldowns when used", "Skills have 33% chance to not consume a Cooldown when used" },
+			{ "Skills have 100% longer Perfect Timing window during effect", "Skills have a 100% longer Perfect Timing window" },
+			{ "33% increased Magnitude of Damaging Ailments you inflict on targets which are on Low Life", "33% increased Magnitude of Damaging Ailments you inflict against Enemies on Low Life" },
+			{ "Minions Revive -25% slower", "Minions Revive 25% faster" },
+			{ "14% increased Mana Cost Efficiency of Spells", "14% increased Mana Cost Efficiency for Spells" },
+			{ "16% increased Cost Efficiency of Spells", "16% increased Cost Efficiency for Spells" },
+			{ "Minions deal 7% increased Damage per 100 of your maximum Life", "Minions deal 7% increased Damage per 100 player maximum Life" },
+			{ "Minions have 2% increased Critical Hit Chance per 100 of your maximum Life", "Minions have 2% increased Critical Hit Chance per 100 player maximum Life" },
+			{ "5% of Fire and Cold Damage taken as Lightning", "5% of Fire and Cold Damage taken as Lightning Damage", 2 },
+			{ "5% of Fire and Lightning Damage taken as Cold", "5% of Fire and Lightning Damage taken as Cold Damage", 2 },
+			{ "-0.3 seconds to base Energy Shield Recharge delay", "-0.3 second to base Energy Shield Recharge delay" },
+			{ "Recover 2% of maximum Life on Killing a Chilled Enemy", "Recover 2% of Life on Killing a Chilled Enemy" },
+		}
+		for _, pair in ipairs(pairsToCheck) do
+			local mods, extra = modLib.parseMod(pair[1])
+			local expected, remainder = modLib.parseMod(pair[2])
+			assert.is_nil(remainder, pair[2])
+			assert.are.equal(pair[3] or 1, #expected, pair[2])
+			assert.is_nil(extra, pair[1])
+			assert.are.same(expected, mods, pair[1])
+		end
+	end)
+
 	it("parses per-pierce projectile mods worded with 'they have Pierced'", function()
 		local lines = {
 			{ "Projectiles deal 50% increased Damage with Hits for each time they have Pierced", "Damage" },
