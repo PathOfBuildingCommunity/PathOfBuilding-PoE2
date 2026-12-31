@@ -2464,6 +2464,50 @@ describe("TestSkills", function()
 		assert.are.near(supportedDPS, build.calcsTab.mainOutput.TotalDPS, 0.001)
 	end)
 
+	it("grants Withering Presence from Cospri's Will without reserving Spirit", function()
+		build.configTab.input.customMods = "+100 to Spirit"
+		build.configTab:BuildModList()
+		local item = new("Item"):Item("Rarity: Unique\nCospri's Will\nAssassin Garb\nGrants Skill: Level 18 Withering Presence")
+		build.itemsTab:AddItem(item, true)
+		build.itemsTab.slots["Body Armour"]:SetSelItemId(item.id)
+		recalculate()
+		local group = findGrantedGroup("sourceItem", item)
+		local skill = selectActiveSkillById(group, "UniqueWitheringPresencePlayer")
+		assert.is_true(skill.skillModList:Flag(nil, "Condition:CanWither"))
+		assert.are.equal(0, build.calcsTab.mainOutput.SpiritReserved)
+	end)
+
+	it("migrates a saved Herald's supports and selected explosion to The Coming Calamity", function()
+		build.characterLevel = 70
+		build.characterLevelAutoMode = false
+		build.configTab.input.customMods = "+100 to Spirit"
+		build.configTab:BuildModList()
+		local item = new("Item"):Item("Rarity: Unique\nThe Coming Calamity\nHeroic Armour\nImplicits: 3\nGrants Skill: Level 20 Herald of Ash\nGrants Skill: Level 20 Herald of Ice\nGrants Skill: Level 20 Herald of Thunder")
+		build.itemsTab:AddItem(item, true)
+		build.itemsTab.slots["Body Armour"]:SetSelItemId(item.id)
+		recalculate()
+		local legacyXML = build:SaveDB("test"):gsub("<Skills.-</Skills>", [[
+<Skills activeSkillSet="1">
+	<SkillSet id="1">
+		<Skill enabled="true" slot="Body Armour" source="]] .. item.modSource .. [[">
+			<Gem skillId="HeraldOfIcePlayer" level="16" quality="0" enabled="true">
+				<StatSetIndex grantedEffect="HeraldOfIcePlayer" index="2"/>
+			</Gem>
+			<Gem nameSpec="Execute III" level="1" quality="0" enabled="true"/>
+		</Skill>
+	</SkillSet>
+</Skills>]])
+		loadBuildFromXML(legacyXML)
+		local group = findGrantedGroup("sourceItem", build.itemsTab.items[item.id])
+		local herald = group.gemList[1]
+		assert.are.equal("UniqueHeraldOfIcePlayer", herald.skillId)
+		assert.are.equal(16, herald.level)
+		assert.is_nil(herald.reqDex)
+		assert.are.equal(2, herald.statSet[herald.skillId])
+		assert.are.equal("Execute III", group.gemList[2].nameSpec)
+		assert.are.equal(0, build.calcsTab.mainOutput.SpiritReserved)
+	end)
+
 	it("preserves supports on item-granted skill groups when the item is re-equipped", function()
 		local item = new("Item"):Item("New Item\nRazor Quarterstaff\nGrants Skill: Level 1 Fireball\n+2 to Level of all Spell Skills")
 		build.itemsTab:AddItem(item, true)

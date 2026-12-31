@@ -7,6 +7,9 @@ describe("Unique variant export", function()
 			table = setmetatable({ containsId = true }, { __index = table }),
 			print = function() end,
 			LoadModule = function(path)
+				if path == "../Modules/Utils" then
+					return { saveTableToFile = function(path, data) outputs[path] = data end }
+				end
 				if path:find("/Bases/", 1, true) then
 					return function(bases)
 						base.name = "Gold Ring"
@@ -16,7 +19,7 @@ describe("Unique variant export", function()
 				return path:find("ModItemExclusive", 1, true) and mods or { }
 			end,
 			dat = function(name)
-				return tables and tables[name] or { GetRow = function() end }
+				return tables and tables[name] or { GetRow = function() end, Rows = function() return function() end end }
 			end,
 			io = {
 				open = function(path, mode)
@@ -36,7 +39,7 @@ describe("Unique variant export", function()
 			},
 		}, { __index = _G })
 		setfenv(assert(loadfile("Export/Scripts/uModsToText.lua")), env)()
-		return table.concat(outputs["../Data/Uniques/ring.lua"])
+		return table.concat(outputs["../Data/Uniques/ring.lua"]), outputs["../Data/ItemGrantedSkillVariants.lua"]
 	end
 
 	it("preserves versions and reusable groups on translated and literal modifiers", function()
@@ -156,7 +159,9 @@ TestExplicit
 
 	it("preserves selection tags on granted skills", function()
 		local rawMod = { Level = 1 }
-		local result = export([=[return {
+		local effect = { Id = "UniqueTestPlayer", ActiveSkill = { DisplayName = "Test Skill" } }
+		local effects = { { GrantedEffect = effect }, { GrantedEffect = { Id = "TestPlayer", ActiveSkill = effect.ActiveSkill } } }
+		local result, variants = export([=[return {
 [[
 Skill Test
 Gold Ring
@@ -166,13 +171,14 @@ Variant: Skill
 ]],
 }]=], { req = { level = 1 } }, { }, {
 			Mods = { GetRow = function(_, _, name) return name == "SkillMod" and rawMod or nil end },
-			ModGrantedSkills = { GetRow = function()
-				return { SkillGem = {
-					IsSupport = true,
-					GemEffects = { { GrantedEffect = { ActiveSkill = { DisplayName = "Test Skill" } } } },
-				} }
-			end },
+			GemEffects = { Rows = function() return function() return table.remove(effects) end end },
+			ModGrantedSkills = {
+				GetRow = function()
+					return { SkillGem = { IsSupport = true, GemEffects = { { GrantedEffect = effect } } } }
+				end,
+			},
 		})
 		assert.matches("Implicits: 1\n{version:1}{variant:1}{group:1}Grants Skill: Test Skill", result, 1, true)
+		assert.equals("UniqueTestPlayer", variants["Skill Test"]["Test Skill"])
 	end)
 end)

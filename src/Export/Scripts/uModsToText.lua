@@ -62,6 +62,10 @@ local function isGrantedSkillLine(line)
 	return stripLineTags(line):match("^Grants Skill")
 end
 
+local function getUniqueName(lines)
+	return lines[(isValueInArray(lines, "[[") or 0) + 1]
+end
+
 local function writeLines(out, lines)
 	for _, line in ipairs(lines) do
 		out:write(line, "\n")
@@ -84,6 +88,25 @@ for _, base in pairs(itemBasesById) do
 	end
 end
 
+-- The item text only contains a display name. Retain the source of grants
+-- that share that name with a different skill (e.g. the unique Heralds).
+local function addVariant(variants, key, id)
+	-- Multiple same-name variants on one unique still need their selector (Byrnabas).
+	if variants[key] == nil then
+		variants[key] = id
+	elseif variants[key] ~= id then
+		variants[key] = false
+	end
+end
+
+local effectByName = { }
+for gemEffect in dat("GemEffects"):Rows() do
+	local effect = gemEffect.GrantedEffect
+	if effect and effect.ActiveSkill then
+		addVariant(effectByName, effect.ActiveSkill.DisplayName, effect.Id)
+	end
+end
+local grantVariants = { }
 local uniqueMods = LoadModule("../Data/ModItemExclusive.lua")
 local modVeiled = LoadModule("../Data/ModVeiled.lua")
 
@@ -172,7 +195,13 @@ for _, name in ipairs(itemTypes) do
 			end
 			local grantedSkillLine
 			if grantedSkill then
-				local skillName = grantedSkill.SkillGem.GemEffects[1].GrantedEffect.ActiveSkill.DisplayName
+				local effect = grantedSkill.SkillGem.GemEffects[1].GrantedEffect
+				local skillName = effect.ActiveSkill.DisplayName
+				if effectByName[skillName] == false then
+					local title = getUniqueName(lines)
+					grantVariants[title] = grantVariants[title] or { }
+					addVariant(grantVariants[title], skillName, effect.Id)
+				end
 				local naturalMaxLevel = grantedSkill.SkillGem.IsSupport and 1 or #dat("ItemExperiencePerLevel"):GetRowList("ItemExperienceType", grantedSkill.SkillGem.GemLevelProgression)
 				naturalMaxLevel = naturalMaxLevel > 0 and naturalMaxLevel or 1
 				grantedSkillLine = "Grants Skill: "..(naturalMaxLevel == 1 and "" or "Level (1-"..naturalMaxLevel..") ")..skillName
@@ -251,7 +280,7 @@ for _, name in ipairs(itemTypes) do
 				modLines = modLines + 1
 				table.insert(grantedSkillLines, prefix..grantedSkillLine)
 			elseif rawMod then
-				local uniqueName = lines[(isValueInArray(lines, "[[") or 0) + 1]
+				local uniqueName = getUniqueName(lines)
 				print(("Warning: Uniques/%s.lua: %s: skipping %s (no exported stats or granted skill)"):format(name, uniqueName, modName))
 			else
 				if isSourceImplicit then
@@ -304,5 +333,8 @@ for _, name in ipairs(itemTypes) do
 	writeLines(out, lines)
 	out:close()
 end
+
+local utils = LoadModule("../Modules/Utils")
+utils.saveTableToFile("../Data/ItemGrantedSkillVariants.lua", grantVariants, "Unique item grants keyed by item title and skill name for skills with multiple effects.")
 
 print("Unique text updated.")

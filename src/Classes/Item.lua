@@ -3074,6 +3074,7 @@ function ItemClass:BuildModList()
 		processModLine(modLine)
 	end
 	local displaySkills = data.characterSkillDisplayMods[self.base.type]
+	local uniqueSkills = (self.rarity == "UNIQUE" or self.rarity == "RELIC") and data.itemGrantedSkillVariants[self.title]
 	local implicitSkill = displaySkills and itemLib.getImplicitDisplaySkill(self, displaySkills)
 	for _, modLine in ipairs(self.implicitModLines) do
 		if not implicitSkill or displaySkills[modLine.line:lower()] ~= implicitSkill then
@@ -3124,12 +3125,14 @@ function ItemClass:BuildModList()
 	for _, skill in ipairs(baseList:List(nil, "ExtraSkill")) do
 		if skill.name ~= "Unknown" then
 			-- Preserve explicit levels while resolving ambiguous names such as Parry by item type.
-			local effect = displaySkills and data.skills[skill.skillId]
-			local display = effect and displaySkills["grants skill: " .. effect.name:lower()]
-			local skillId = skillVariants[skill.skillId] or display and display.gem and display.gem.grantedEffectId or skill.skillId
+			local effect = data.skills[skill.skillId]
+			local display = displaySkills and effect and displaySkills["grants skill: " .. effect.name:lower()]
+			local variant = uniqueSkills and effect and uniqueSkills[effect.name]
+			local skillId = skillVariants[skill.skillId] or variant or display and display.gem and display.gem.grantedEffectId or skill.skillId
 			t_insert(self.grantedSkills, {
 				skillId = skillId,
-				legacySkillId = display and skillId ~= skill.skillId and skill.skillId or nil,
+				uniqueVariant = variant and true or nil,
+				legacySkillId = (display or variant) and skillId ~= skill.skillId and skill.skillId or nil,
 				level = skill.level,
 				noSupports = skill.noSupports,
 				noReservation = self.base and self.base.grantedSkillsHaveNoReservation or nil,

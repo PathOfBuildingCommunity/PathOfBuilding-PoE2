@@ -2051,6 +2051,51 @@ statMap =  {
 #mods
 #skillEnd
 
+#noGem
+#skill UniqueHeraldOfAshPlayer
+#set UniqueHeraldOfAshPlayer
+#flags auto
+statMap = {
+	["herald_of_ash_overkill_threshold_%"] = {
+		mod("HeraldOfAshBuff", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Herald of Ash" }),
+	},
+},
+#mods
+#set UniqueHeraldOfAshOnKillPlayer
+#flags auto
+#mods
+#skillEnd
+
+#noGem
+#skill UniqueHeraldOfIcePlayer
+#set UniqueHeraldOfIcePlayer
+#flags auto
+statMap = {
+	["display_herald_of_ice_behaviour"] = {
+		flag("Condition:EnemiesExplode", { type = "GlobalEffect", effectType = "Buff", effectName = "Herald of Ice" }),
+	},
+},
+#mods
+#set UniqueHeraldOfIceOnKillPlayer
+#flags auto
+#mods
+#skillEnd
+
+#noGem
+#skill UniqueHeraldOfThunderPlayer
+#set UniqueHeraldOfThunderPlayer
+#flags auto
+statMap = {
+	["herald_of_thunder_storm_max_hits"] = {
+		mod("HeraldOfThunderHits", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Herald of Thunder" }),
+	},
+},
+#mods
+#set UniqueHeraldOfThunderOnKillPlayer
+#flags auto
+#mods
+#skillEnd
+
 #skill HonourboundBladeEmpowermentPlayer
 #set HonourboundBladeEmpowermentPlayer
 #flags auto
@@ -2673,6 +2718,11 @@ infoMessage = "Maximum DPS against one enemy in the storm",
 #skill UniqueWitheringPresencePlayer
 #set UniqueWitheringPresencePlayer
 #flags auto
+statMap = {
+	["skill_withering_presence_frequency_ms"] = {
+		flag("Condition:CanWither"),
+	},
+},
 #mods
 #skillEnd
 

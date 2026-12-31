@@ -2097,6 +2097,18 @@ function calcs.initEnv(build, mode, override, specEnv)
 					skillId = grantedSkill.skillId,
 					nameSpec = grantedSkill.nameSpec,
 				}
+				-- A saved item grant may still refer to the ordinary gem's effect ID.
+				local legacyId = grantedSkill.legacySkillId
+				if grantedSkill.uniqueVariant and legacyId and activeGemInstance.skillId == legacyId then
+					activeGemInstance.reqLevel, activeGemInstance.reqStr, activeGemInstance.reqDex, activeGemInstance.reqInt = nil
+					for _, key in ipairs({ "statSet", "statSetCalcs" }) do
+						local selection = activeGemInstance[key]
+						if selection and selection[legacyId] then
+							selection[grantedSkill.skillId] = selection[legacyId]
+							selection[legacyId] = nil
+						end
+					end
+				end
 				activeGemInstance.fromItem = grantedSkill.sourceItem ~= nil or grantedSkill.source == "Default Attack"
 				activeGemInstance.fromTree = grantedSkill.sourceNode ~= nil
 				activeGemInstance.sourceLevel = grantedSkill.sourceItem and grantedSkill.level or nil
@@ -2124,6 +2136,10 @@ function calcs.initEnv(build, mode, override, specEnv)
 					migrateLegacySlotSupports(group, legacySupportGroups[supportSlot], migratedLegacyGroups)
 				end
 				build.skillsTab:ProcessSocketGroup(group)
+				-- A hidden variant has a granted effect but no gem with attribute requirements.
+				if grantedSkill.uniqueVariant and not activeGemInstance.gemData and activeGemInstance.grantedEffect then
+					activeGemInstance.level = getGrantedSkillLevel(activeGemInstance, grantedSkill.level, build.characterLevel)
+				end
 			end
 			if migratedLegacyGroups then
 				for legacyGroup in pairs(migratedLegacyGroups) do
