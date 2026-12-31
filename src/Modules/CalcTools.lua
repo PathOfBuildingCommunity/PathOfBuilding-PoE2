@@ -18,6 +18,17 @@ function calcLib.mod(modStore, cfg, ...)
 	return inc * more
 end
 
+-- For banners, aura magnitude and skill magnitude increases scale the same effect.
+function calcLib.auraMods(activeSkill, ...)
+	local modList, cfg = activeSkill.skillModList, activeSkill.skillCfg
+	local inc = modList:Sum("INC", cfg, ...)
+	local more = modList:More(cfg, ...)
+	if activeSkill.skillTypes[SkillType.Banner] then
+		return inc + modList:Sum("INC", cfg, "Magnitude"), more * modList:More(cfg, "Magnitude")
+	end
+	return inc, more * calcLib.mod(modList, cfg, "Magnitude")
+end
+
 ---Calculates additive and multiplicative modifiers for specified modifier names
 ---@param modStore table
 ---@param cfg table
