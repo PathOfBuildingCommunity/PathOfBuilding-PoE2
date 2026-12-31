@@ -1311,13 +1311,13 @@ function ItemClass:ParseRaw(raw, rarity, highQuality, forcedBaseId)
 					-- Try to combine it with the next line
 					local nextLine = self.rawLines[l+1]:gsub("%b{}", ""):gsub(" ?%(%l+%)","")
 					local combLine = line.." "..nextLine
-					rangedLine = itemLib.applyRange(combLine, 1, catalystScalar, modLine.corruptedRange)
-					modList, extra = modLib.parseMod(rangedLine, true)
-					if modList and not extra then
+					local combRangedLine = itemLib.applyRange(combLine, 1, catalystScalar, modLine.corruptedRange)
+					local combModList, combExtra = modLib.parseMod(combRangedLine, true)
+					if combModList and not combExtra then
 						line = line.."\n"..nextLine
+						rangedLine = combRangedLine
+						modList, extra = combModList, combExtra
 						l = l + 1
-					else
-						modList, extra = modLib.parseMod(rangedLine)
 					end
 				end
 

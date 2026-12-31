@@ -111,6 +111,54 @@ describe("TestItemParse", function()
 		assert.are.same({ "CorpsewadeCorpseCloudPlayer" }, grantedSkillIds(unique("boots", "Corpsewade")))
 	end)
 
+	it("keeps the original line when a two-line modifier join fails while keeping valid joins", function()
+		local function findUnique(list, name)
+			for _, rawUnique in ipairs(data.uniques[list]) do
+				if rawUnique:match("^" .. name .. "\n") then
+					return new("Item"):Item(rawUnique)
+				end
+			end
+		end
+
+		local cradle = findUnique("flask", "Cradle of Blood")
+		local gainLine = cradle.explicitModLines[2]
+		assert.are.equals("Gains (2-5) Charges when you use a skill per 1% of maximum Life in that Skill's Upfront Cost", gainLine.line)
+		assert.is_not_nil(gainLine.extra)
+		assert.is_nil(gainLine.extra:find("increased maximum Charges", 1, true))
+
+		local warden = findUnique("body", "Forgotten Warden")
+		local deflectionLine = warden.explicitModLines[4]
+		assert.are.equals("+(70-100) to Deflection Rating per 50 missing Energy Shield", deflectionLine.line)
+		assert.is_not_nil(deflectionLine.extra)
+		assert.is_nil(deflectionLine.extra:find("Companions have", 1, true))
+
+		local heart = new("Item"):Item([[
+			Rarity: Unique
+			Heart of the Well
+			Diamond
+			Implicits: 0
+			Recover 8% of maximum Mana when a Charm is used
+			Charms applied to you have 25% increased Effect
+		]])
+		assert.is_not_nil(heart.explicitModLines[1].extra)
+		assert.is_nil(heart.explicitModLines[1].extra:find("Charms applied to you", 1, true))
+		assert.are.same({ }, heart.explicitModLines[1].modList)
+		assert.is_nil(heart.explicitModLines[2].extra)
+
+		-- Valid two-line modifiers still join and parse as a single line
+		local radiant = findUnique("helmet", "Radiant Grief")
+		local joinedLine
+		for _, modLine in ipairs(radiant.explicitModLines) do
+			if modLine.line:find("Light Radius also", 1, true) then
+				joinedLine = modLine
+				break
+			end
+		end
+		assert.is_not_nil(joinedLine)
+		assert.is_nil(joinedLine.extra)
+		assert.are.equals("LightRadiusAppliesToIgniteMagnitude", joinedLine.modList[1].name)
+	end)
+
 	--it("Defence", function()
 	--	local item = new("Item"):Item(raw("Armour: 25"))
 	--	assert.are.equals(25, item.armourData.Armour)
