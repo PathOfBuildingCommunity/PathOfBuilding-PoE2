@@ -3302,6 +3302,10 @@ return function(mod, flag, skill)
 ["crushed_target_%_physical_damage_taken_as_armour_break"] = {
 	flag("Condition:CanArmourBreak", { type = "GlobalEffect", effectType = "Buff", effectName = "ArmourBreak" }, { type = "ActorCondition", actor = "enemy", var = "Crushed" }),
 },
+["support_demolisher_physical_damage_taken_+%_on_fully_armour_breaking_up_to_20%"] = {
+	flag("Condition:CanApplyUruksSmelting", { type = "GlobalEffect", effectType = "Buff", effectName = "Uruk's Smelting" }),
+	mod("PhysicalDamageTaken", "INC", nil, 0, 0, { type = "GlobalEffect", effectType = "Debuff", effectName = "Uruk's Smelting" }, { type = "Multiplier", var = "UruksSmeltingStacks", limit = 20, limitTotal = true }),
+},
 ["armour_break_fire_damage_%_dealt_as_armour_break"] = {
 	flag("Condition:CanArmourBreak", { type = "GlobalEffect", effectType = "Buff", effectName = "ArmourBreak" }),
 },
