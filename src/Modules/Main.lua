@@ -846,28 +846,30 @@ end
 function main:OpenPathPopup(invalidPath, errMsg, ignoreBuild)
 	local controls = { }
 	local defaultLabelPlacementX = 8
+	invalidPath = invalidPath or ""
 
 	controls.label = new("LabelControl"):LabelControl({ "TOPLEFT", nil, "TOPLEFT" }, { defaultLabelPlacementX, 20, 206, 16 }, function()
-		return "^7User settings path cannot be loaded: ".. errMsg ..
-		"\nCurrent Path: "..invalidPath:gsub("?", "^1?^7").."/Path of Building/"..
+		local currentPath = invalidPath ~= "" and invalidPath:gsub("?", "^1?^7").."/Path of Building (PoE2)/" or "Unavailable"
+		return "^7User settings path cannot be loaded: "..(errMsg or "No default location was found.")..
+		"\nCurrent Path: "..currentPath..
 		"\nIf this location is managed by OneDrive, navigate to that folder and manually try" ..
 		"\nto open Settings.xml in a text editor before re-opening Path of Building" ..
 		"\nOtherwise, specify a new location for your Settings.xml:"
 	end)
 	controls.userPath = new("EditControl"):EditControl({ "TOPLEFT", controls.label, "TOPLEFT" }, { 0, 60, 206, 20 }, invalidPath, nil, nil, nil, function(buf)
 		invalidPath = sanitiseText(buf)
-		if not invalidPath:match("?") then
-			controls.save.enabled = true
-		else
-			controls.save.enabled = false
-		end
+		controls.save.enabled = invalidPath:find("%S") ~= nil and not invalidPath:find("?", 1, true)
 	end)
 	controls.save = new("ButtonControl"):ButtonControl({ "TOPLEFT", controls.userPath, "TOPLEFT" }, { 0, 26, 206, 20 }, "Save", function()
-		local res, msg = MakeDir(controls.userPath.buf)
+		local userPath = controls.userPath.buf
+		local res, msg = MakeDir(userPath)
 		if not res and msg ~= "No error" then
-			self:OpenMessagePopup("Error", "Couldn't create '"..controls.userPath.buf.."' : "..msg)
+			self:OpenMessagePopup("Error", "Couldn't create '"..userPath.."' : "..msg)
 		else
-			self:ChangeUserPath(controls.userPath.buf, ignoreBuild)
+			if not userPath:match("[/\\]$") then
+				userPath = userPath.."/"
+			end
+			self:ChangeUserPath(userPath, ignoreBuild)
 			self:ClosePopup()
 		end
 	end)
