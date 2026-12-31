@@ -1004,6 +1004,11 @@ local function isProjectileAttack(skill)
 	return skill.skillTypes[SkillType.Projectile] and skill.skillTypes[SkillType.Attack]
 end
 
+---@param skill ActiveSkill
+local function isJumping(skill)
+	return skill.skillTypes[SkillType.Jumping]
+end
+
 -- Curses are removed when they expire, when they are replaced (e.g. Cursed Ground with limit), or when Hexblast detonates them
 ---@param env Env
 ---@param actor Actor
@@ -1151,6 +1156,8 @@ local configTable = {
 	["UniqueBreachLightningBoltPlayer"] = { comparer = critComparer, allowTriggered = true },
 	["UniqueDuskVigilTriggeredBlazingClusterPlayer"] = { sourceCond = isSpell, triggerOnUse = true, allowTriggered = true },
 	["UniqueEarthboundTriggeredSparkPlayer"] = { assumingEveryHitKills = true, chanceFromMods = true, allowTriggered = true },
+	-- Thunderstep. Triggers on landing, whether or not the leap Hits
+	["TriggeredThunderousImpactPlayer"] = { sourceCond = isJumping, triggerOnUse = true },
 	-- Support gems
 	["TriggeredManaFlarePlayer"] = { fromSupport = true, sourceCond = isSpell, comparer = critComparer },
 	["TriggeredManaFlareAttackPlayer"] = { fromSupport = true, sourceCond = isAttack, comparer = critComparer },

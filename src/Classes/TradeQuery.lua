@@ -1108,6 +1108,27 @@ function TradeQueryClass:FilterToSafeItems(itemEntries, slotName)
 	end
 	return itemsSafe
 end
+
+-- only keep items with attribute requirements that are met once they are equipped in the slot,
+-- which includes the attributes on the item and excludes those on the item it replaces
+---@param itemEntries table
+---@param slotName string
+function TradeQueryClass:FilterToUsableItems(itemEntries, slotName)
+	local calcFunc = self.itemsTab.build.calcsTab:GetMiscCalculator()
+	local usableItems = {}
+	for _, entry in ipairs(itemEntries) do
+		local output = calcFunc({ repSlotName = slotName, repItem = new("Item"):Item(entry.item_string) })
+		local usable = true
+		for _, attr in ipairs({ "Str", "Dex", "Int" }) do
+			usable = usable and (output[attr .. "RequirementsOn" .. slotName] or 0) <= output[attr]
+		end
+		if usable then
+			t_insert(usableItems, entry)
+		end
+	end
+	return usableItems
+end
+
 -- Method to generate pane elements for each item slot
 function TradeQueryClass:PriceItemRowDisplay(row_idx, top_pane_alignment_ref, row_vertical_padding, row_height)
 	local controls = self.controls
@@ -1198,8 +1219,16 @@ function TradeQueryClass:PriceItemRowDisplay(row_idx, top_pane_alignment_ref, ro
 						end
 					end
 
+					local foundItems = #itemsSafe
+					if context.onlyUsableItems then
+						itemsSafe = self:FilterToUsableItems(itemsSafe, selectedSlot.slotName)
+					end
+
 					self.resultTbl[context.row_idx] = itemsSafe
 					self:UpdateControlsWithItems(context.row_idx)
+					if foundItems > 0 and #itemsSafe == 0 then
+						self:SetNotice(context.controls.pbNotice, s_format("^4None of the %d items found can be used with your attributes.", foundItems))
+					end
 					context.controls["priceButton"..context.row_idx].label =  "Price Item"
 				end,
 				{
