@@ -1057,6 +1057,9 @@ return function(mod, flag, skill)
 ["active_skill_damage_+%_final"] = {
 	mod("Damage", "MORE", nil),
 },
+["active_skill_aftershock_damage_+%_final"] = {
+	mod("AftershockDamage", "MORE", nil),
+},
 ["support_culmination_damage_+%_final_per_combo_stack"] = {
 	mod("Damage", "MORE", nil, 0, 0, { type = "Multiplier", var = "ComboStacks", limitVar = "ComboStacksMax" }),
 },
