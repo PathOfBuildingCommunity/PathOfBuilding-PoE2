@@ -32,6 +32,78 @@ local function findToastIndex(pattern)
 	return nil
 end
 
+---@class TreeSearchControl: EditControl
+local TreeSearchClass = newClass("TreeSearchControl", "EditControl")
+
+function TreeSearchClass:TreeSearchControl(anchor, rect, viewer, changeFunc)
+	self:EditControl(anchor, rect, "", "Search", "%c", 100, changeFunc, nil, nil, true)
+	self.viewer = viewer
+	-- Keep the text area fixed for both the total and the current match.
+	local buttonSize = 16
+	local countWidth = m_max(DrawStringWidth(14, "VAR", "9999 found"), DrawStringWidth(14, "VAR", "9999/9999"))
+	self.textPaddingRight = 3 * buttonSize + 2 + 8 + countWidth
+	if main.portraitMode then
+		self.prompt = nil
+		self:SetPlaceholder("Search")
+	end
+
+	local function matchButton(right, step)
+		local button = new("ButtonControl"):ButtonControl({ "RIGHT", right, "LEFT" }, { -1, 0, buttonSize, buttonSize }, "", function()
+			viewer.searchStep = step
+		end)
+		button.enabled = function() return #viewer.searchMatches > 0 end
+		return button
+	end
+	self.controls.nextMatch = matchButton(self.controls.buttonClear, 1)
+	self.controls.prevMatch = matchButton(self.controls.nextMatch, -1)
+	self.controls.buttonClear.shown = function() return self.buf ~= "" end
+	return self
+end
+
+function TreeSearchClass:OnKeyDown(key, doubleClick)
+	if key == "RETURN" then
+		self.viewer.searchStep = IsKeyDown("SHIFT") and -1 or 1
+		return self
+	end
+	-- EditControl normally forwards all keys to the button under the pointer.
+	self.handlingKeyboard = key ~= "LEFTBUTTON" and key ~= "RIGHTBUTTON"
+	local newSel = self.EditControl.OnKeyDown(self, key, doubleClick)
+	self.handlingKeyboard = nil
+	return newSel
+end
+
+function TreeSearchClass:GetMouseOverControl()
+	if not self.handlingKeyboard and self.buf ~= "" then
+		return self.ControlHost:GetMouseOverControl()
+	end
+end
+
+local function drawMatchArrow(button, direction)
+	local x, y = button:GetPos()
+	local width, height = button:GetSize()
+	main:DrawArrow(x + width / 2, y + height / 2, width / 2, height / 2, direction)
+end
+
+function TreeSearchClass:Draw(viewPort, noTooltip)
+	local count = #self.viewer.searchMatches
+	local index = self.viewer.searchIndex
+	if self.matchCount ~= count or self.matchIndex ~= index then
+		self.matchCount, self.matchIndex = count, index
+		self.matchLabel = index and (index .. "/" .. count) or (count .. " found")
+	end
+
+	self.EditControl:Draw(viewPort, noTooltip)
+	if self.buf ~= "" then
+		local x, y = self.controls.prevMatch:GetPos()
+		SetDrawColor(0.8, 0.8, 0.8)
+		DrawString(x - 4, y + 1, "RIGHT_X", 14, "VAR", self.matchLabel)
+		local brightness = count > 0 and 1 or 0.33
+		SetDrawColor(brightness, brightness, brightness)
+		drawMatchArrow(self.controls.prevMatch, "UP")
+		drawMatchArrow(self.controls.nextMatch, "DOWN")
+	end
+end
+
 ---@class TreeTab: ControlHost
 local TreeTabClass = newClass("TreeTab", "ControlHost")
 
@@ -181,11 +253,11 @@ function TreeTabClass:TreeTab(build)
 	self.controls.versionSelect.selIndex = #self.treeVersions
 
 	-- Tree Search Textbox
-	self.controls.treeSearch = new("EditControl"):EditControl({ "LEFT", self.controls.versionSelect, "RIGHT" }, { 8, 0, main.portraitMode and 200 or 300, 20 }, "", "Search", "%c", 100, function(buf)
+	self.controls.treeSearch = new("TreeSearchControl"):TreeSearchControl({ "LEFT", self.controls.versionSelect, "RIGHT" }, { 8, 0, main.portraitMode and 200 or 300, 20 }, self.viewer, function(buf)
 		self.viewer.searchStr = buf
 		self.searchFlag = buf ~= self.viewer.searchStrSaved
-	end, nil, nil, true)
-	self.controls.treeSearch.tooltipText = "Uses Lua pattern matching for complex searches.\nPrefix your search with \"oil:\" to search by anoint recipe.\nTo search for multiple terms: (increased.fire.damage|increased.area.of.effect|etc)"
+	end)
+	self.controls.treeSearch.tooltipText = "Enter: next match. Shift+Enter: previous match.\nUses Lua pattern matching for complex searches.\nPrefix your search with \"oil:\" to search by anoint recipe.\nTo search for multiple terms: (increased.fire.damage|increased.area.of.effect|etc)"
 
 	self.tradeLeaguesList = { }
 	-- Find Timeless Jewel Button

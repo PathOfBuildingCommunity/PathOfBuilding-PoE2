@@ -80,6 +80,7 @@ function PassiveTreeViewClass:PassiveTreeView()
 	self.searchStrSaved = ""
 	self.searchStrCached = ""
 	self.searchStrResults = {}
+	self.searchMatches = {}
 	self.showStatDifferences = true
 	self.hoverNode = nil
 	self.connectorQueue = {}
@@ -236,6 +237,16 @@ function PassiveTreeViewClass:GetCompareNodeColor(node, compareNode, spec, build
 	return 1, 1, 1
 end
 
+-- Visit matches from top to bottom, then left to right.
+local function searchNodeOrder(a, b)
+	if a.y ~= b.y then
+		return a.y < b.y
+	elseif a.x ~= b.x then
+		return a.x < b.x
+	end
+	return a.id < b.id
+end
+
 ---@param build Build
 ---@param viewPort any
 ---@param inputEvents any
@@ -339,6 +350,20 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 
 	-- Create functions that will convert coordinates between the screen and tree coordinate spaces
 	local scale = m_min(viewPort.width, viewPort.height) / tree.size * self.zoom
+
+	-- A new query and Enter can arrive together. Wait for fresh matches before panning.
+	local searchChanged = self.searchStrCached ~= self.searchStr or self.searchNodes ~= spec.nodes
+	if self.searchStep and not searchChanged then
+		local count = #self.searchMatches
+		if count > 0 then
+			local index = self.searchIndex or (self.searchStep > 0 and 0 or 1)
+			self.searchIndex = (index + self.searchStep - 1) % count + 1
+			self.searchIndexQuery = self.searchStr
+			local node = self.searchMatches[self.searchIndex]
+			self.zoomX, self.zoomY = -node.x * scale, -node.y * scale
+		end
+		self.searchStep = nil
+	end
 
 	local offsetX = self.zoomX + viewPort.x + viewPort.width/2
 	local offsetY = self.zoomY + viewPort.y + viewPort.height/2
@@ -994,7 +1019,8 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 	end
 
 	-- Update cached node data
-	if self.searchStrCached ~= self.searchStr then
+	if searchChanged then
+		self.searchNodes = spec.nodes
 		self.searchStrCached = self.searchStr
 
 		local function prepSearch(search)
@@ -1013,9 +1039,17 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 		end
 		self.searchParams = prepSearch(self.searchStr)
 
+		-- Allocation can change the match order. Keep the selected node if it still matches.
+		local selectedNode = self.searchIndexQuery == self.searchStr and self.searchMatches[self.searchIndex] or nil
+		wipeTable(self.searchMatches)
 		for nodeId, node in pairs(spec.nodes) do
 			self.searchStrResults[nodeId] = #self.searchParams > 0 and self:DoesNodeMatchSearchParams(build, node)
+			if self.searchStrResults[nodeId] then
+				t_insert(self.searchMatches, node)
+			end
 		end
+		table.sort(self.searchMatches, searchNodeOrder)
+		self.searchIndex = selectedNode and isValueInArray(self.searchMatches, selectedNode)
 	end
 
 	if launch.devModeAlt and hoverNode then
@@ -1330,11 +1364,14 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 		if self.searchStrResults[nodeId] then
 			-- Node matches the search string, show the highlight circle
 			SetDrawLayer(nil, 30)
-			local rgbColor = rgbColor or {1, 0, 0}
-			SetDrawColor(rgbColor[1], rgbColor[2], rgbColor[3])
+			SetDrawColor(1, node == self.searchMatches[self.searchIndex] and 0.8 or 0, 0)
 			local size = 140 * scale / self.zoom ^ 0.2
 
 			if main.edgeSearchHighlight then
+				-- Keep off-screen indicators at least as large as they are at zoom level 14 of 20.
+				if node.x < vpMinX or node.x >= vpMaxX or node.y < vpMinY or node.y >= vpMaxY then
+					size = size * 1.2 ^ (m_max(0, 14 - self.zoomLevel) * 0.8)
+				end
 				-- Snap node matches to the edge of the viewPort
 				local peekaboo_ratio = 1.15
 				local scaled_down_ratio = 0.6667

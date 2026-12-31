@@ -37,6 +37,7 @@ local function newlineCount(str)
 end
 
 ---@class EditControl: ControlHost, Control, UndoHandler, TooltipHost
+---@field textPaddingRight? number Space reserved for controls inside a single-line edit.
 local EditClass = newClass("EditControl", "ControlHost", "Control", "UndoHandler", "TooltipHost")
 
 function EditClass:EditControl(anchor, rect, init, prompt, filter, limit, changeFunc, lineHeight, allowZoom, clearable)
@@ -215,7 +216,7 @@ function EditClass:UpdateScrollBars()
 		self.controls.scrollBarH:SetContentDimension(DrawStringWidth(textHeight, self.font, self.buf) + 2, width - 18)
 		self.controls.scrollBarV:SetContentDimension(newlineCount(self.buf.."\n") * textHeight, height - (self.controls.scrollBarH.enabled and 18 or 4))
 	else
-		self.controls.scrollBarH:SetContentDimension(DrawStringWidth(textHeight, self.font, self.buf) + 2, width - 4 - (self.prompt and DrawStringWidth(textHeight, self.font, self.prompt) + textHeight/2 or 0))
+		self.controls.scrollBarH:SetContentDimension(DrawStringWidth(textHeight, self.font, self.buf) + 2, width - 4 - (self.textPaddingRight or 0) - (self.prompt and DrawStringWidth(textHeight, self.font, self.prompt) + textHeight/2 or 0))
 	end
 end
 
@@ -290,7 +291,7 @@ function EditClass:Draw(viewPort, noTooltip)
 		self:UpdateScrollBars()
 	end
 	local marginL = textX - x - 2
-	local marginR = self.controls.scrollBarV:IsShown() and 14 or 0
+	local marginR = self.controls.scrollBarV:IsShown() and 14 or self.textPaddingRight or 0
 	local marginB = self.controls.scrollBarH:IsShown() and 14 or 0
 	SetViewport(textX, textY, width - 4 - marginL - marginR, height - 4 - marginB)
 	if not enabled or not self.hasFocus then
