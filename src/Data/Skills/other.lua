@@ -10315,8 +10315,8 @@ skills["LeylinesPlayer"] = {
 					mod("WardDegen", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" }, { type = "Condition", var = "OnLeyline" }),
 					div = 60,
 				},
-				["skill_leylines_spell_damage_+%_final"] = {
-					mod("Damage", "MORE", nil, ModFlag.Spell, 0, { type = "GlobalEffect", effectType = "Buff" }, { type = "Condition", var = "OnLeyline" }),
+				["skill_leylines_damage_+%_final"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" }, { type = "Condition", var = "OnLeyline" }),
 				},
 			},
 			baseFlags = {
@@ -26731,6 +26731,9 @@ skills["SupportEnduringLegacyReservationPlayer"] = {
 				},
 			},
 			baseFlags = {
+			},
+			baseMods = {
+				flag("Condition:BannerPlanted"),
 			},
 			stats = {
 				"enduring_legacy_banner_area_of_effect_+%_final",

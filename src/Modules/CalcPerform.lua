@@ -827,7 +827,7 @@ local function doActorMisc(env, actor)
 			local satiatedMaxLifeGain = data.gameConstants.SatiationBaseMaximumLifePlusPercentPerStack
 			local satiatedPhysDamage = data.gameConstants.SatiationBasePercentDamageGainedAsPhysPerStack
 			modDB:NewMod("Life", "INC", satiatedMaxLifeGain, "Satiated", { type = "Multiplier", var = "SatiatedStack", limit = maxSatiatedStacks })
-			modDB:NewMod("GainAsPhysical", "BASE", satiatedPhysDamage, "Satiated", { type = "Multiplier", var = "SatiatedStack", limit = maxSatiatedStacks })
+			modDB:NewMod("DamageGainAsPhysical", "BASE", satiatedPhysDamage, "Satiated", { type = "Multiplier", var = "SatiatedStack", limit = maxSatiatedStacks })
 			if modDB:Sum("BASE", nil, "Multiplier:SatiatedStack") >= maxSatiatedStacks then
 				modDB:NewMod("Condition:HaveMaximumSatiated", "FLAG", true, "")
 			end
@@ -2569,8 +2569,9 @@ function calcs.perform(env, skipEHP)
 			elseif buff.type == "Aura" then
 				if env.mode_buffs then
 					-- Check for extra modifiers to apply to aura skills
+					-- Uses the skill's list as conditions such as BannerPlanted can be local to the skill
 					local extraAuraModList = { }
-					for _, value in ipairs(modDB:List(skillCfg, "ExtraAuraEffect")) do
+					for _, value in ipairs(skillModList:List(skillCfg, "ExtraAuraEffect")) do
 						local add = true
 						for _, mod in ipairs(extraAuraModList) do
 							if modLib.compareModParams(mod, value.mod) then
