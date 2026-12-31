@@ -2173,19 +2173,26 @@ describe("TestSkills", function()
 		assert.are.equals("Minion Pact I", group.gemList[2].nameSpec)
 	end)
 
-	it("keeps both sets' default attacks and treats a quiver as unarmed", function()
+	it("keeps both sets' generated skills and treats a quiver as unarmed", function()
 		local bow = new("Item"):Item("New Item\nCrude Bow")
 		local quiver = new("Item"):Item("New Item\nBroadhead Quiver")
-		local quarterstaff = new("Item"):Item("New Item\nRazor Quarterstaff")
+		local quarterstaff = new("Item"):Item("New Item\nWrapped Quarterstaff\n4 to 10 Physical Thorns damage")
 		build.itemsTab:AddItem(bow, true)
 		build.itemsTab:AddItem(quiver, true)
 		build.itemsTab:AddItem(quarterstaff, true)
 		build.itemsTab.slots["Weapon 1"]:SetSelItemId(bow.id)
 		build.itemsTab.slots["Weapon 2"]:SetSelItemId(quiver.id)
 		build.itemsTab.slots["Weapon 1 Swap"]:SetSelItemId(quarterstaff.id)
+		local node = build.spec.nodes[36333] -- Explosive Empowerment
+		node.alloc, node.allocMode = true, 2
+		build.spec.allocNodes[node.id] = node
 		recalculate()
 
 		local defaultAttack = findGrantedGroup("slot", "Weapon 1")
+		local thorns = findGrantedGroup("source", "Thorns")
+		local explosion = findGrantedGroup("source", "Explode")
+		assert.is_not_nil(thorns)
+		assert.is_not_nil(explosion)
 		local mainGroup = build.skillsTab.socketGroupList[build.mainSocketGroup]
 		assert.are.equals("Bow Shot", defaultAttack.gemList[1].nameSpec)
 		assert.is_true(defaultAttack.set1)
@@ -2214,6 +2221,8 @@ describe("TestSkills", function()
 		build.itemsTab.activeItemSet.weaponSet = 1
 		build.itemsTab.slots["Weapon 1"]:SetSelItemId(bow.id)
 		recalculate()
+		assert.are.equals(thorns, findGrantedGroup("source", "Thorns"))
+		assert.are.equals(explosion, findGrantedGroup("source", "Explode"))
 		local restoredAttack = findGrantedGroup("slot", "Weapon 1")
 		assert.are.equals("Bow Shot", restoredAttack.gemList[1].nameSpec)
 		assert.are.equals("Minion Pact I", restoredAttack.gemList[2].nameSpec)
