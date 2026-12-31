@@ -69,6 +69,25 @@ describe("TestPassiveConditions", function()
 			assert.are.equals(12, modDB:Sum("INC", nil, "Speed"))
 		end)
 
+		it("applies Gain as Extra from skills that have consumed a Frenzy Charge only when Frenzy Charges are used", function()
+			recalc([[
+				Skills that have consumed a Frenzy Charge Gain 15% of Damage as Extra Cold Damage
+				Skills that have consumed a Frenzy Charge Gain 15% of Damage as Extra Fire Damage
+				Skills that have consumed a Frenzy Charge Gain 15% of Damage as Extra Lightning Damage
+			]])
+			local modDB = build.calcsTab.mainEnv.player.modDB
+			assert.are.equals(0, modDB:Sum("BASE", nil, "DamageGainAsCold"))
+			assert.are.equals(0, modDB:Sum("BASE", nil, "DamageGainAsFire"))
+			assert.are.equals(0, modDB:Sum("BASE", nil, "DamageGainAsLightning"))
+
+			build.configTab.input.useFrenzyCharges = true
+			recalc()
+			modDB = build.calcsTab.mainEnv.player.modDB
+			assert.are.equals(15, modDB:Sum("BASE", nil, "DamageGainAsCold"))
+			assert.are.equals(15, modDB:Sum("BASE", nil, "DamageGainAsFire"))
+			assert.are.equals(15, modDB:Sum("BASE", nil, "DamageGainAsLightning"))
+		end)
+
 		it("applies Power Charge bonuses when Power Charges are used", function()
 			recalc("20% increased Critical Damage Bonus if you've consumed a Power Charge in the past 8 seconds")
 			assert.are.equals(0, build.calcsTab.mainEnv.player.modDB:Sum("INC", nil, "CritMultiplier"))

@@ -443,6 +443,27 @@ describe("ImportTab", function()
 		assert.falsy(belt.explicitModLines[1].extra)
 	end)
 
+	it("keeps the mod tags of Transcendent Limbs", function()
+		build.importTab:ImportItem({
+			id = "limb-test",
+			frameType = 0,
+			name = "",
+			typeLine = "Decrepifying Arm",
+			baseType = "Decrepifying Arm",
+			inventoryId = "IncursionArmLeft",
+			ilvl = 80,
+			implicitMods = { "15% increased Curse Magnitudes" },
+			mods = {
+				implicit = {
+					{ id = "IncursionLimb", stats = { has_incursion_limb = 1 } },
+					{ id = "IncursionArm4", stats = { ["curse_effect_+%"] = 15 } },
+				},
+			},
+		})
+		local arm = build.itemsTab.items[build.itemsTab.slots["Arm 2"].selItemId]
+		assert.are.same({ "caster", "curse" }, arm.implicitModLines[1].modTags)
+	end)
+
 	it("uses only the mod descriptions for items with stats that PoB doesn't know yet", function()
 		build.importTab:ImportItem({
 			id = "new-stat-ring-test",
