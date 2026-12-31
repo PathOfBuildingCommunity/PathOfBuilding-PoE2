@@ -2891,6 +2891,9 @@ return function(mod, flag, skill)
 ["base_number_of_wardbound_minions_allowed"] = {
 	mod("WardboundLimit", "BASE", nil),
 },
+["active_skill_hidden_minion_damage_+%_final"] = {
+	mod("MinionModifier", "LIST", { mod = mod("Damage", "MORE", nil) }),
+},
 ["active_skill_minion_damage_+%_final"] = {
 	mod("MinionModifier", "LIST", { mod = mod("Damage", "MORE", nil) }),
 },
