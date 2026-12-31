@@ -3090,7 +3090,11 @@ function calcs.offence(env, actor, activeSkill)
 			output.Time = skillData.timeOverride
 			output.Speed = 1 / output.Time
 		elseif skillData.fixedCastTime then
-			output.Time = activeSkill.activeEffect.grantedEffect.castTime
+			output.BaseTime = activeSkill.activeEffect.grantedEffect.castTime
+			output.Time = output.BaseTime
+			if globalOutput.Cooldown and not skillModList:Flag(skillCfg, "CooldownDoesNotLimitSkillSpeed") then
+				output.Time = m_max(output.Time, globalOutput.Cooldown / (globalOutput.Repeats or 1))
+			end
 			output.Speed = 1 / output.Time
 		elseif skillData.triggerTime and skillData.triggered then
 			local activeSkillsLinked = skillModList:Sum("BASE", cfg, "ActiveSkillsLinkedToTrigger")
@@ -3127,6 +3131,7 @@ function calcs.offence(env, actor, activeSkill)
 			else
 				baseTime = (skillData.castTimeOverride or activeSkill.activeEffect.grantedEffect.castTime or 1) + skillModList:Sum("BASE", cfg, "Speed")
 			end
+			output.BaseTime = baseTime
 			local more = skillModList:More(cfg, "Speed")
 			output.Repeats = globalOutput.Repeats or 1
 

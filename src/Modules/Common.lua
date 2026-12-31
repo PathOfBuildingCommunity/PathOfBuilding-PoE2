@@ -941,6 +941,7 @@ end
 ---@class CachedSkillData
 ---@field Name string
 ---@field Speed number
+---@field BaseTime number?
 ---@field HitSpeed number?
 ---@field ManaCost number?
 ---@field LifeCost number?
@@ -960,6 +961,7 @@ function cacheData(uuid, env)
 	GlobalCache.cachedData[env.mode][uuid] = {
 		Name = env.player.mainSkill.activeEffect.grantedEffect.name,
 		Speed = env.player.output.Speed,
+		BaseTime = env.player.output.BaseTime,
 		HitSpeed = env.player.output.HitSpeed,
 		ManaCost = env.player.output.ManaCost,
 		LifeCost = env.player.output.LifeCost,
