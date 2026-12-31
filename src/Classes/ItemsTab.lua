@@ -4348,6 +4348,14 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 						end
 					end
 
+					local possession = data.spiritPossessions[modLine.line:lower():match("^possessed by spirit of the (%a+)")]
+					if possession then
+						for _, possessionLine in ipairs(possession) do
+							local _, extra = modLib.parseMod(possessionLine)
+							tooltip:AddLine(fontSizeSmall, (extra and colorCodes.UNSUPPORTED or colorCodes.MAGIC)..possessionLine, "FONTIN SC")
+						end
+					end
+
 					-- Show mods from granted passives
 					if modLine.modList[1] and modLine.modList[1].name == "GrantedPassive" then
 						for _, node in ipairs(self.build.spec:ResolveGrantedPassiveNodes(modLine.modList[1].value)) do

@@ -6606,6 +6606,10 @@ local specialModList = {
 for _, name in pairs(data.keystones) do
 	specialModList[name:lower()] = { mod("Keystone", "LIST", name), flag("Condition:Have"..firstToUpper(name):gsub(" %l", string.upper):gsub(" ", "")) }
 end
+for spirit in pairs(data.spiritPossessions) do
+	specialModList["possessed by spirit of the "..spirit] = { mod("SpiritPossession", "LIST", spirit) }
+	specialModList["possessed by spirit of the "..spirit.." for %d+ seconds on use"] = { mod("SpiritPossession", "LIST", spirit) }
+end
 --[[ -- Conditional Immunities
 -- NOTE: conditional mods with "Immune to ..." cannot be handled for PoE2 as they no longer start with "You are..." or similar prefixes that trigger a "FLAG" mod
 specialModList["immune to (.-) w?h?i[lf]e? (.*)"] = = function(_, debuff, cond)

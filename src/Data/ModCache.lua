@@ -10992,34 +10992,25 @@ c["Poison you inflict with Travel Skills is Reflected to you if you have fewer t
 c["Poisonous Hit"]={{[1]={[1]={type="Condition",var="{Hand}Attack"},flags=0,keywordFlags=0,name="PoisonChance",type="BASE",value=100}},nil}
 c["Poisons you inflict deal Damage 30% faster"]={{[1]={flags=0,keywordFlags=0,name="PoisonFaster",type="INC",value=30}},nil}
 c["Poisons you inflict deal Damage 5% faster"]={{[1]={flags=0,keywordFlags=0,name="PoisonFaster",type="INC",value=5}},nil}
-c["Possessed by Spirit Of The Bear for 15 seconds on use"]={nil,"Possessed by Spirit Of The Bear for 15 seconds on use "}
-c["Possessed by Spirit Of The Bear for 20 seconds on use"]={nil,"Possessed by Spirit Of The Bear for 20 seconds on use "}
-c["Possessed by Spirit Of The Bear for 20 seconds on use Possessed by Spirit Of The Boar for 20 seconds on use"]={nil,"Possessed by Spirit Of The Bear for 20 seconds on use Possessed by Spirit Of The Boar for 20 seconds on use "}
-c["Possessed by Spirit Of The Boar"]={nil,"Possessed by Spirit Of The Boar "}
-c["Possessed by Spirit Of The Boar 20 to 30 Physical Thorns damage"]={{[1]={flags=32,keywordFlags=0,name="PhysicalMin",type="BASE",value=20},[2]={flags=32,keywordFlags=0,name="PhysicalMax",type="BASE",value=30}},"Possessed by  Of The Boar  "}
-c["Possessed by Spirit Of The Boar for 15 seconds on use"]={nil,"Possessed by Spirit Of The Boar for 15 seconds on use "}
-c["Possessed by Spirit Of The Boar for 20 seconds on use"]={nil,"Possessed by Spirit Of The Boar for 20 seconds on use "}
-c["Possessed by Spirit Of The Boar for 20 seconds on use Possessed by Spirit Of The Cat for 20 seconds on use"]={nil,"Possessed by Spirit Of The Boar for 20 seconds on use Possessed by Spirit Of The Cat for 20 seconds on use "}
-c["Possessed by Spirit Of The Cat for 15 seconds on use"]={nil,"Possessed by Spirit Of The Cat for 15 seconds on use "}
-c["Possessed by Spirit Of The Cat for 20 seconds on use"]={nil,"Possessed by Spirit Of The Cat for 20 seconds on use "}
-c["Possessed by Spirit Of The Cat for 20 seconds on use Possessed by Spirit Of The Owl for 20 seconds on use"]={nil,"Possessed by Spirit Of The Cat for 20 seconds on use Possessed by Spirit Of The Owl for 20 seconds on use "}
-c["Possessed by Spirit Of The Owl for 15 seconds on use"]={nil,"Possessed by Spirit Of The Owl for 15 seconds on use "}
-c["Possessed by Spirit Of The Owl for 20 seconds on use"]={nil,"Possessed by Spirit Of The Owl for 20 seconds on use "}
-c["Possessed by Spirit Of The Owl for 20 seconds on use Possessed by Spirit Of The Ox for 20 seconds on use"]={nil,"Possessed by Spirit Of The Owl for 20 seconds on use Possessed by Spirit Of The Ox for 20 seconds on use "}
-c["Possessed by Spirit Of The Ox for 15 seconds on use"]={nil,"Possessed by Spirit Of The Ox for 15 seconds on use "}
-c["Possessed by Spirit Of The Ox for 20 seconds on use"]={nil,"Possessed by Spirit Of The Ox for 20 seconds on use "}
-c["Possessed by Spirit Of The Ox for 20 seconds on use Possessed by Spirit Of The Primate for 20 seconds on use"]={nil,"Possessed by Spirit Of The Ox for 20 seconds on use Possessed by Spirit Of The Primate for 20 seconds on use "}
-c["Possessed by Spirit Of The Primate for 15 seconds on use"]={nil,"Possessed by Spirit Of The Primate for 15 seconds on use "}
-c["Possessed by Spirit Of The Primate for 20 seconds on use"]={nil,"Possessed by Spirit Of The Primate for 20 seconds on use "}
-c["Possessed by Spirit Of The Primate for 20 seconds on use Possessed by Spirit Of The Serpent for 20 seconds on use"]={nil,"Possessed by Spirit Of The Primate for 20 seconds on use Possessed by Spirit Of The Serpent for 20 seconds on use "}
-c["Possessed by Spirit Of The Serpent for 15 seconds on use"]={nil,"Possessed by Spirit Of The Serpent for 15 seconds on use "}
-c["Possessed by Spirit Of The Serpent for 20 seconds on use"]={nil,"Possessed by Spirit Of The Serpent for 20 seconds on use "}
-c["Possessed by Spirit Of The Serpent for 20 seconds on use Possessed by Spirit Of The Stag for 20 seconds on use"]={nil,"Possessed by Spirit Of The Serpent for 20 seconds on use Possessed by Spirit Of The Stag for 20 seconds on use "}
-c["Possessed by Spirit Of The Stag for 15 seconds on use"]={nil,"Possessed by Spirit Of The Stag for 15 seconds on use "}
-c["Possessed by Spirit Of The Stag for 20 seconds on use"]={nil,"Possessed by Spirit Of The Stag for 20 seconds on use "}
-c["Possessed by Spirit Of The Stag for 20 seconds on use Possessed by Spirit Of The Wolf for 20 seconds on use"]={nil,"Possessed by Spirit Of The Stag for 20 seconds on use Possessed by Spirit Of The Wolf for 20 seconds on use "}
-c["Possessed by Spirit Of The Wolf for 15 seconds on use"]={nil,"Possessed by Spirit Of The Wolf for 15 seconds on use "}
-c["Possessed by Spirit Of The Wolf for 20 seconds on use"]={nil,"Possessed by Spirit Of The Wolf for 20 seconds on use "}
+c["Possessed by Spirit Of The Bear for 15 seconds on use"]={{[1]={flags=0,keywordFlags=0,name="SpiritPossession",type="LIST",value="bear"}},nil}
+c["Possessed by Spirit Of The Bear for 20 seconds on use"]={{[1]={flags=0,keywordFlags=0,name="SpiritPossession",type="LIST",value="bear"}},nil}
+c["Possessed by Spirit Of The Boar"]={{[1]={flags=0,keywordFlags=0,name="SpiritPossession",type="LIST",value="boar"}},nil}
+c["Possessed by Spirit Of The Boar for 15 seconds on use"]={{[1]={flags=0,keywordFlags=0,name="SpiritPossession",type="LIST",value="boar"}},nil}
+c["Possessed by Spirit Of The Boar for 20 seconds on use"]={{[1]={flags=0,keywordFlags=0,name="SpiritPossession",type="LIST",value="boar"}},nil}
+c["Possessed by Spirit Of The Cat for 15 seconds on use"]={{[1]={flags=0,keywordFlags=0,name="SpiritPossession",type="LIST",value="cat"}},nil}
+c["Possessed by Spirit Of The Cat for 20 seconds on use"]={{[1]={flags=0,keywordFlags=0,name="SpiritPossession",type="LIST",value="cat"}},nil}
+c["Possessed by Spirit Of The Owl for 15 seconds on use"]={{[1]={flags=0,keywordFlags=0,name="SpiritPossession",type="LIST",value="owl"}},nil}
+c["Possessed by Spirit Of The Owl for 20 seconds on use"]={{[1]={flags=0,keywordFlags=0,name="SpiritPossession",type="LIST",value="owl"}},nil}
+c["Possessed by Spirit Of The Ox for 15 seconds on use"]={{[1]={flags=0,keywordFlags=0,name="SpiritPossession",type="LIST",value="ox"}},nil}
+c["Possessed by Spirit Of The Ox for 20 seconds on use"]={{[1]={flags=0,keywordFlags=0,name="SpiritPossession",type="LIST",value="ox"}},nil}
+c["Possessed by Spirit Of The Primate for 15 seconds on use"]={{[1]={flags=0,keywordFlags=0,name="SpiritPossession",type="LIST",value="primate"}},nil}
+c["Possessed by Spirit Of The Primate for 20 seconds on use"]={{[1]={flags=0,keywordFlags=0,name="SpiritPossession",type="LIST",value="primate"}},nil}
+c["Possessed by Spirit Of The Serpent for 15 seconds on use"]={{[1]={flags=0,keywordFlags=0,name="SpiritPossession",type="LIST",value="serpent"}},nil}
+c["Possessed by Spirit Of The Serpent for 20 seconds on use"]={{[1]={flags=0,keywordFlags=0,name="SpiritPossession",type="LIST",value="serpent"}},nil}
+c["Possessed by Spirit Of The Stag for 15 seconds on use"]={{[1]={flags=0,keywordFlags=0,name="SpiritPossession",type="LIST",value="stag"}},nil}
+c["Possessed by Spirit Of The Stag for 20 seconds on use"]={{[1]={flags=0,keywordFlags=0,name="SpiritPossession",type="LIST",value="stag"}},nil}
+c["Possessed by Spirit Of The Wolf for 15 seconds on use"]={{[1]={flags=0,keywordFlags=0,name="SpiritPossession",type="LIST",value="wolf"}},nil}
+c["Possessed by Spirit Of The Wolf for 20 seconds on use"]={{[1]={flags=0,keywordFlags=0,name="SpiritPossession",type="LIST",value="wolf"}},nil}
 c["Possessed by a random Spirit for 20 seconds on use"]={nil,"Possessed by a random Spirit for 20 seconds on use "}
 c["Precision has 100% increased Mana Reservation Efficiency"]={nil,"Precision has 100% increased Mana Reservation Efficiency "}
 c["Presence Radius is doubled"]={{[1]={[1]={globalLimit=100,globalLimitKey="PresenceRadiusDoubledLimit",type="Multiplier",var="PresenceRadiusDoubled"},flags=0,keywordFlags=0,name="PresenceRadius",type="MORE",value=100},[2]={flags=0,keywordFlags=0,name="Multiplier:PresenceRadiusDoubled",type="OVERRIDE",value=1}},nil}
