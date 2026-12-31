@@ -37,6 +37,7 @@ local defaultMaxWidth = 1500
 local sheets = {
 	assetSheets.newSheet("gem-icons", defaultMaxWidth, 100),
 	assetSheets.newSheet("gem-backgrounds", defaultMaxWidth, 100),
+	assetSheets.newSheet("gem-items", defaultMaxWidth, 100),
 }
 local function getSheet(name)
 	return name == "gem-icons" and sheets[1] or sheets[2]
@@ -62,14 +63,24 @@ for skillGem in dat("SkillGems"):Rows() do
 		end
 		assetSheets.addToSheet(getSheet("gem-backgrounds"), hoverImage, "gem-backgrounds", commonMetadata(name))
 	end
+	local gemImage = skillGem.BaseItemType.ItemVisualIdentityKey.DDSFile
+	local grantsSkill = not skillGem.IsSupport
+	for _, effect in ipairs(skillGem.GemEffects) do
+		for _, additional in ipairs(effect.AdditionalGrantedEffects) do
+			grantsSkill = grantsSkill or not additional.IsSupport
+		end
+	end
+	if grantsSkill and gemImage:find("/Gems/New/") and not gemImage:find("/Blank") then
+		assetSheets.addToSheet(sheets[3], string.lower(gemImage), "gem-items", commonMetadata(skillGem.BaseItemType.Id))
+	end
 end
 
 local skillAssets = {
 	ddsCoords = { },
 }
-assetSheets.extractSheetFiles(sheets, false, nil, main.skillAssetCacheExtract)
+assetSheets.extractSheetFiles(sheets, true, nil, main.skillAssetCacheExtract)
 for _, sheet in ipairs(sheets) do
-	assetSheets.calculateDDSPack(sheet, main.ggpk.oozPath, assetPath, false)
+	assetSheets.calculateDDSPack(sheet, main.ggpk.oozPath, assetPath, sheet.name == "gem-icons")
 	for file, fileInfo in pairs(sheet.ddsCoords) do
 		skillAssets.ddsCoords[file] = fileInfo
 	end
@@ -92,11 +103,18 @@ for category in dat("MonsterCategories"):Rows() do
 	end
 end
 
-assetSheets.extractSheetFiles({ monsterCategorySheet }, false, nil, main.assetCacheExtract)
+local attributeSheet = assetSheets.newSheet("attributes", defaultMaxWidth, 100)
+local attributeBackground = uiImages["art/2dart/uiimages/ingame/characterpanelbackdrop"]
+assetSheets.addToSheet(attributeSheet, attributeBackground.path, "attributes", { alias = "Attributes", x = 640, y = 60, w = 298, h = 220 })
+
+local uiSheets = { monsterCategorySheet, attributeSheet }
+assetSheets.extractSheetFiles(uiSheets, false, nil, main.assetCacheExtract)
 MakeDir(GetWorkDir() .. "/../Assets/")
-assetSheets.calculateDDSPack(monsterCategorySheet, main.ggpk.oozPath, GetWorkDir() .. "/../Assets/", false)
-for file, fileInfo in pairs(monsterCategorySheet.ddsCoords) do
-	assets.ddsCoords[file] = fileInfo
+for _, sheet in ipairs(uiSheets) do
+	assetSheets.calculateDDSPack(sheet, main.ggpk.oozPath, GetWorkDir() .. "/../Assets/", false)
+	for file, fileInfo in pairs(sheet.ddsCoords) do
+		assets.ddsCoords[file] = fileInfo
+	end
 end
 
 out = io.open("../Data/Assets.lua", "w")
