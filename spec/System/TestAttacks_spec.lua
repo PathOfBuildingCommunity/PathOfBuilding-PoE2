@@ -20,6 +20,32 @@ describe("TestAttacks", function()
 		-- newBuild() takes care of resetting everything in setup()
 	end)
 
+	it("counts only the strikes that hit with both weapons in a sequence", function()
+		for _, case in ipairs({
+			{ "Perforate", "Broadsword", 5 / 3 },
+			{ "Shadow Assault", "Crescent Dagger", 5 / 3 },
+			{ "Haemorrhage", "Broadsword", 3 / 2 },
+		}) do
+			newBuild()
+			local skill, weapon, hits = unpack(case)
+			-- Full DPS reuses the calculation environment for the second group.
+			for i = 1, 2 do
+				build.skillsTab:PasteSocketGroup(skill .. " 20/0  1")
+				build.skillsTab.socketGroupList[i].includeInFullDPS = true
+			end
+			for hand = 1, 2 do
+				build.itemsTab:CreateDisplayItemFromRaw("New Item\n" .. weapon .. (hand == 2 and "\nAdds 50 to 100 Physical Damage" or ""))
+				build.itemsTab:AddDisplayItem()
+				runCallback("OnFrame")
+				local output = build.calcsTab.mainOutput
+				local expected = hand == 2 and hits or 1
+				assert.are.near(expected, output.AverageBurstHits, 0.0001)
+				assert.are.near(expected, output.DpsMultiplier, 0.0001)
+				assert.are.equal(output.SkillDPS[1].dps, output.SkillDPS[2].dps)
+			end
+		end
+	end)
+
 	it("uses both swords for Eviscerate's average burst damage", function()
 		for _, base in ipairs({ "Kopis", "Shortsword" }) do
 			build.itemsTab:CreateDisplayItemFromRaw("New Item\n" .. base)

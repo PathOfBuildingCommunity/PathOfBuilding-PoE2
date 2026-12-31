@@ -1573,6 +1573,7 @@ infoMessage = "DPS of a single disk",
 #skill HaemorrhagePlayer
 #set HaemorrhagePlayer
 #flags auto
+#baseMod skill("doubleHitFraction", 1 / 2)
 #mods
 #set HaemorrhageFinalStrikePlayer
 #flags auto
@@ -1619,6 +1620,7 @@ preDamageFunc = function(activeSkill, output, breakdown)
 end,
 #set PerforatePlayer
 #flags auto
+#baseMod skill("doubleHitFraction", 2 / 3)
 #mods
 #set PerforateFinalStrikeDrillPlayer
 #flags auto

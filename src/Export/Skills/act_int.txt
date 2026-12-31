@@ -1973,6 +1973,7 @@ statMap = {
 #skill ShadowAssaultPlayer
 #set ShadowAssaultPlayer
 #flags auto
+#baseMod skill("doubleHitFraction", 2 / 3)
 #mods
 #skillEnd
 

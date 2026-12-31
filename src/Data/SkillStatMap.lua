@@ -1571,6 +1571,9 @@ return function(mod, flag, skill)
 	mod("EnemyIgniteChance", "BASE", nil),
 	value = 100,
 },
+["skill_chill_magnitude_is_aura_magnitude"] = {
+	fakeHitAilment = "Chill",
+},
 ["display_fake_attack_hit_chill"] = {
 	fakeHitAilment = "Chill",
 },

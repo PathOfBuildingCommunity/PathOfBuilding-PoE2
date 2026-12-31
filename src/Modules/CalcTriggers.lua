@@ -907,9 +907,12 @@ local function defaultTriggerHandler(env, actor, config)
 			local chance = sourceData[stat] or 0
 			if chance ~= 100 then
 				-- Some skills hit with both weapons at the same time. Each weapon rolls accuracy and crit independently
-				if env.player.weaponData1.type and env.player.weaponData2.type and source.skillData.doubleHitsWhenDualWielding then
+				local sourceSkill = sourceData.Env.player.mainSkill
+				local doubleHitFraction = sourceSkill.skillData.doubleHitsWhenDualWielding and 1 or sourceSkill.skillData.doubleHitFraction
+				if doubleHitFraction and getSkillFlags(sourceData.Env, sourceSkill).bothWeaponAttack then
 					local sourceOutput = sourceData.Env.player.output
-					chance = 100 - (100 - sourceOutput.MainHand[stat]) * (100 - sourceOutput.OffHand[stat]) / 100
+					local bothChance = 100 - (100 - sourceOutput.MainHand[stat]) * (100 - sourceOutput.OffHand[stat]) / 100
+					chance = chance + (bothChance - chance) * doubleHitFraction
 					label = "effective " .. label .. " for skills that hit with both weapons"
 				end
 				triggerChance = triggerChance * chance / 100

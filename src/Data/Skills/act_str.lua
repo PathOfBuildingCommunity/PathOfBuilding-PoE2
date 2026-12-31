@@ -25584,6 +25584,9 @@ skills["HaemorrhagePlayer"] = {
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				melee = true, -- melee attack type or stat, and not a projectile
 			},
+			baseMods = {
+				skill("doubleHitFraction", 1 / 2),
+			},
 			constantStats = {
 				{ "apply_ruptured_bleeding_as_%_of_physical_damage_dealt", 200 },
 				{ "melee_conditional_step_distance", 10 },
@@ -26432,6 +26435,9 @@ skills["PerforatePlayer"] = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				melee = true, -- melee attack type or stat, and not a projectile
+			},
+			baseMods = {
+				skill("doubleHitFraction", 2 / 3),
 			},
 			constantStats = {
 				{ "statset_index_for_second_animation_combo_index", 1 },
