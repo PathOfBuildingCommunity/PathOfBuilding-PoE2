@@ -1136,7 +1136,8 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 			elseif env.theIronMass and minionType == "RaisedSkeleton" then
 				minion.weaponData1 = env.player.weaponData1
 			elseif activeGrantedEffect.minionUnarmedClass then
-				minion.weaponData1 = copyTable(env.data.unarmedWeaponData[env.spec.tree.classNameMap[activeGrantedEffect.minionUnarmedClass]])
+				local id = env.spec.tree.classNameMap[activeGrantedEffect.minionUnarmedClass]
+				minion.weaponData1 = copyTable(env.data.unarmedWeaponData[id or 1])
 			else
 				minion.weaponData1 = {
 					type = minion.minionData.weaponType1 or "None",
