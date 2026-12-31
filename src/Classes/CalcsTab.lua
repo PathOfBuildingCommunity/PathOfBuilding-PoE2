@@ -581,7 +581,8 @@ function CalcsTabClass:PowerBuilder()
 		-- Only the stats that read EHP pay for its estimations
 		local miscCalcFunc = calcFunc
 		local skipEHP = not (self.powerStat and self.powerStat.requiresEHP)
-		calcFunc = function(override) return miscCalcFunc(override, useFullDPS, nil, skipEHP) end
+		local options = { passiveSetup = { skillStats = { } } }
+		calcFunc = function(override) return miscCalcFunc(override, useFullDPS, options, skipEHP) end
 	end
 	local cache = { }
 	-- Whole path calculations are only shown in the power report list, so they are deferred to PathPowerBuilder

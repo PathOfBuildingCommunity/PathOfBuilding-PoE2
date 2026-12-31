@@ -512,6 +512,8 @@ function GemSelectClass:Draw(viewPort, noTooltip)
 		end
 		if coroutine.status(self.dpsBuilder) == "dead" then
 			self.dpsBuilder = nil
+		else
+			main.pendingSort = true
 		end
 	end
 

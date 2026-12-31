@@ -104,7 +104,13 @@ function calcs.getMiscCalculator(build)
 	end
 	local fastEnv
 	return function(override, useFullDPS, fastCalcOptions, skipEHP)
-		if fastCalcOptions then
+		local passiveSetup = fastCalcOptions and fastCalcOptions.passiveSetup
+		if passiveSetup then
+			-- Only the allocation changes during a node power pass. Reuse the
+			-- snapshots taken before passives, items and skills were applied.
+			passiveSetup.basePlayerDB = cachedPlayerDB
+			passiveSetup.baseEnemyDB = cachedEnemyDB
+		elseif fastCalcOptions then
 			if fastCalcOptions.fullDPSOnly and usedFullDPS and useFullDPS then
 				-- The caller only reads the FullDPS roll-up (e.g. sorting gems by Full DPS), and
 				-- calcFullDPS builds its own environments, so the main-skill pass can be skipped entirely.
@@ -131,7 +137,7 @@ function calcs.getMiscCalculator(build)
 			end
 			return fastEnv.player.output
 		end
-		local env, cachedPlayerDB, cachedEnemyDB, cachedMinionDB = calcs.initEnv(build, "CALCULATOR", override)
+		local env, cachedPlayerDB, cachedEnemyDB, cachedMinionDB = calcs.initEnv(build, "CALCULATOR", override, passiveSetup)
 		env.triggerSourceCache = {}
 		calcs.perform(env, skipEHP)
 		if useFullDPS ~= false and usedFullDPS then
@@ -492,7 +498,7 @@ end
 function calcs.buildActiveSkill(env, mode, skill, targetUUID, limitedProcessingFlags)
 	local socketGroup = skill.socketGroup
 	local skillOverride = socketGroup and getSocketGroupOverride(env.build, env.override, socketGroup) or env.override
-	local fullEnv, _, _, _ = calcs.initEnv(env.build, mode, skillOverride)
+	local fullEnv, _, _, _ = calcs.initEnv(env.build, mode, skillOverride, env.passiveSetup)
 	fullEnv.buildBreakdown = false
 
 	-- env.limitedSkills contains a map of uuids that should be limited in calculation

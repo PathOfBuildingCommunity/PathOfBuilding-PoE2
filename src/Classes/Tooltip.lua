@@ -653,6 +653,7 @@ function TooltipClass:Draw(x, y, w, h, viewPort)
 		local config = headerConfigs[rarity] or headerConfigs.NORMAL
 		-- Animate RELIC header color (light green → bright yellow → white)
 		if rarity == "RELIC" and main.showAnimations then
+			main.animating = true
 			local t = GetTime() * 0.003
 
 			-- Three phase-shifted sine waves

@@ -51,34 +51,78 @@ end
 
 -- allow Multiplier mods to be scaled by sources of the multipliedVariableEffect, e.g. var = RemovablePowerCharges, scalar = ConsumedPowerChargeEffect
 -- e.g. Pinnacle of Power, I had this scaling logic in ModStore prior as tag.scalar but it was not working with the Buff portion
-local function checkForScalarMultiplier(modOrGroup, modList)
-	local scale = 0
-	if modOrGroup.scalar then
-		scale = modList:Sum("BASE", nil, "Multiplier:"..modOrGroup.scalar)
-	else
+local function checkForScalarMultiplier(modOrGroup, modList, entry)
+	local scalar = modOrGroup.scalar
+	if not scalar then
 		for _, config in ipairs(modOrGroup) do
 			if config.scalar then
-				scale = modList:Sum("BASE", nil, "Multiplier:"..config.scalar)
+				scalar = config.scalar
 				break
 			end
 		end
 	end
-	return 1 + scale / 100
+	if not scalar then
+		return 1
+	end
+	-- Even a zero multiplier can change when a different passive is tested.
+	if entry then entry.dynamic = true end
+	return 1 + modList:Sum("BASE", nil, "Multiplier:"..scalar) / 100
 end
 
-local function isGlobalEffect(modOrGroup)
-	local modList = modOrGroup.name and { modOrGroup } or modOrGroup
-	for _, mod in ipairs(modList) do
-		for _, tag in ipairs(mod) do
-			if tag.type == "GlobalEffect" then
-				return true
-			end
+local function hasGlobalTag(mod)
+	for _, tag in ipairs(mod) do
+		if tag.type == "GlobalEffect" then
+			return true
 		end
 	end
 	return false
 end
+
+local function isGlobalEffect(modOrGroup)
+	if modOrGroup.name then
+		return hasGlobalTag(modOrGroup)
+	end
+	for _, mod in ipairs(modOrGroup) do
+		if hasGlobalTag(mod) then
+			return true
+		end
+	end
+	return false
+end
+
+-- Keep at most one result per stat set during this node power pass. A
+-- passive can change gem levels or quality, so check the inputs on each use.
+local function skillStatsFor(env, skill, effect, set, extraStats)
+	local cache = env.passiveSetup and env.passiveSetup.skillStats
+	local altQuality = env.useAltGemQualityStats
+	if not cache or (extraStats and extraStats[1]) then
+		-- mergeStatSet writes the extra stats into the result.
+		return calcLib.buildSkillInstanceStats(skill, effect, set, altQuality)
+	end
+	local defaults = (skill.srcInstance or skill).useDefaultCurseStats
+	local entry = cache[set]
+	if entry and entry.effect == effect and entry.level == skill.level and entry.quality == skill.quality
+		and entry.actorLevel == skill.actorLevel and entry.altQuality == altQuality and entry.defaults == defaults then
+		return entry.stats, entry
+	end
+	local stats = calcLib.buildSkillInstanceStats(skill, effect, set, altQuality)
+	cache[set] = {
+		effect = effect, level = skill.level, quality = skill.quality, actorLevel = skill.actorLevel,
+		altQuality = altQuality, defaults = defaults, stats = stats,
+	}
+	return stats, cache[set]
+end
+
 local function mergeStatSet(set, onlyGlobals, skillEffect, grantedEffect, env, extraStats, modList, selectedGlobalStats)
-		local stats = calcLib.buildSkillInstanceStats(skillEffect, grantedEffect, set, env.useAltGemQualityStats)
+		local stats, entry = skillStatsFor(env, skillEffect, grantedEffect, set, extraStats)
+		-- Multiple sets share global effects, so their order and the selected
+		-- set matter. Only reuse the modifier list of a self-contained set.
+		if entry and #grantedEffect.statSets > 1 then entry = nil end
+		if entry and entry.mods then
+			modList:AddList(entry.mods)
+			return
+		end
+		local first = #modList + 1
 		if extraStats and extraStats[1] then
 			for _, stat in pairs(extraStats) do
 				stats[stat.key] = (stats[stat.key] or 0) + stat.value
@@ -90,18 +134,18 @@ local function mergeStatSet(set, onlyGlobals, skillEffect, grantedEffect, env, e
 				-- Some mods need different scalars for different stats, but the same value.  Putting them in a group allows this
 				for _, modOrGroup in ipairs(map) do
 					local isGlobal = isGlobalEffect(modOrGroup)
-					if isGlobal and not onlyGlobals then
+					if selectedGlobalStats and isGlobal and not onlyGlobals then
 						selectedGlobalStats[stat] = true
 					end
 					if (not onlyGlobals or isGlobal) and not (onlyGlobals and selectedGlobalStats[stat]) then
-						local scalar = checkForScalarMultiplier(modOrGroup, modList)
+						local scalar = checkForScalarMultiplier(modOrGroup, modList, entry)
 						-- Found a mod, since all mods have names
 						if modOrGroup.name then
 							modOrGroup.source = string.format("Skill:%s", grantedEffect.id)
 							mergeLevelMod(modList, modOrGroup, map.value or statValue * (map.mult or 1) * scalar / (map.div or 1) + (map.base or 0))
 						else
 							for _, mod in ipairs(modOrGroup) do
-								local scalar = checkForScalarMultiplier(mod, modList)
+								local scalar = checkForScalarMultiplier(mod, modList, entry)
 								mod.source = string.format("Skill:%s", grantedEffect.id)
 								mergeLevelMod(modList, mod, modOrGroup.value or statValue * (modOrGroup.mult or 1) * scalar / (modOrGroup.div or 1) + (modOrGroup.base or 0))
 							end
@@ -110,7 +154,16 @@ local function mergeStatSet(set, onlyGlobals, skillEffect, grantedEffect, env, e
 				end
 			end
 		end
+		if entry and not entry.dynamic then
+			-- Keep the same modifier objects as mergeLevelMod, never the
+			-- mutable destination list or its parent actor.
+			entry.mods = { }
+			for i = first, #modList do
+				t_insert(entry.mods, modList[i])
+			end
+		end
 	end
+
 -- Merge skill effect modifiers with given mod list
 -- If a stat set is provided, merge it and global effects from the other stat sets
 function calcs.mergeSkillInstanceMods(env, modList, skillEffect, statSet, extraStats)
@@ -119,8 +172,14 @@ function calcs.mergeSkillInstanceMods(env, modList, skillEffect, statSet, extraS
 	if statSet and not isValueInArray(skillEffect.grantedEffect.statSets, statSet) then
 		return
 	end
-	local selectedGlobalStats = {}
 	local grantedEffect = skillEffect.grantedEffect
+	if #grantedEffect.statSets == 1 then
+		local set = grantedEffect.statSets[1]
+		mergeStatSet(set, nil, skillEffect, grantedEffect, env, extraStats, modList)
+		modList:AddList(set.baseMods)
+		return
+	end
+	local selectedGlobalStats = {}
 	for _, set in ipairs(statSet and {statSet} or grantedEffect.statSets) do
 		mergeStatSet(set, nil, skillEffect, grantedEffect, env, extraStats, modList, selectedGlobalStats)
 		modList:AddList(set.baseMods)
@@ -530,7 +589,7 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 		activeSkill.disableReason = "This skill requires a Shield"
 	end
 
-	local skillStats = calcLib.buildSkillInstanceStats(activeEffect, activeGrantedEffect, activeStatSet, env.useAltGemQualityStats)
+	local skillStats = skillStatsFor(env, activeEffect, activeGrantedEffect, activeStatSet)
 
 	-- initialize weapon flags
 	activeSkill.weapon1Flags = 0

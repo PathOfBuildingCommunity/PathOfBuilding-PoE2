@@ -313,6 +313,8 @@ function ItemDBClass:Draw(viewPort)
 		end
 		if coroutine.status(self.listBuilder) == "dead" then
 			self.listBuilder = nil
+		else
+			main.pendingSort = true
 		end
 	end
 	if self.db.loading then

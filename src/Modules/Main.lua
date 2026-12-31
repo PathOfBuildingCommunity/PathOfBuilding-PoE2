@@ -372,8 +372,107 @@ function main:Shutdown()
 	self:SaveSettings()
 end
 
+-- SimpleGraphic still runs Lua to build the draw list for an unchanged frame.
+-- Wait for input without pumping messages here. The runtime owns event dispatch.
+local waitForInput
+-- HeadlessWrapper supplies its own callback table and has no window to wake.
+if jit and jit.os == "Windows" and GetAsyncCount and not rawget(_G, "__callbackTable__") then
+	local ok, wait = pcall(function()
+		local ffi = require("ffi")
+		ffi.cdef[[
+			unsigned long __stdcall MsgWaitForMultipleObjectsEx(unsigned long, const void *, unsigned long, unsigned long, unsigned long);
+		]]
+		local user32 = ffi.load("user32")
+		local allInput, inputAvailable, infinite, waitTimeout = 0x04FF, 0x04, 0xFFFFFFFF, 0x102
+		return function(timeout)
+			return user32.MsgWaitForMultipleObjectsEx(0, nil, timeout or infinite, allInput, inputAvailable) == waitTimeout
+		end
+	end)
+	if ok then waitForInput = wait end
+end
+
+local idleTabs = {
+	TREE = "treeTab",
+	ITEMS = "itemsTab",
+	SKILLS = "skillsTab",
+	CONFIG = "configTab",
+	CALCS = "calcsTab",
+}
+
+local function treeNeedsFrame(tree, calcs)
+	return tree.viewer.dragging or tree.jumpToNode
+		or (tree.selControl and tree.selControl ~= tree.controls.treeSearch)
+		or tree.viewer.searchStr ~= tree.viewer.searchStrCached
+		or (tree.viewer.showHeatMap and (calcs.powerBuildFlag or calcs.powerBuilder
+			or (calcs.pathPowerQueue and tree.controls.powerReportList.shown)))
+end
+
+local function waitOnIdleTab(self, width, height)
+	-- Only consecutive timer ticks can reuse the static part of the tree.
+	-- Any input, window message or pending work invalidates the draw list.
+	local previousDraw = self.treeDrawCache
+	self.treeDrawCache = nil
+	local build = self.mode == "BUILD" and self.modes.BUILD
+	-- Draw the new tab and finish a frame after queued work drains. Images can
+	-- finish loading between frames, and controls can update after being drawn.
+	local previousTab = self.idleTab
+	self.idleTab = nil
+	local tabName = build and idleTabs[build.viewMode]
+	local tab = tabName and build[tabName]
+	if not tab or self.newMode then
+		return
+	end
+	local isTree = tab == build.treeTab
+	local selected = tab.selControl
+	if self.inputEvents[1] or IsKeyDown("LEFTBUTTON") or self.pendingSort
+		or self.selControl or build.selControl or self.popups[1]
+		or (selected and (selected.dropped or selected.selDragActive))
+		or (self.toastMessages[1] and self.toastMode ~= "SHOWN")
+		or launch.promptMsg or launch.doRestart or launch.updateErrMsg
+		or (launch.updateAvailable and not self.updateAvailableShown)
+		or next(self.onFrameFuncs) or next(launch.subScripts) or GetAsyncCount() > 0
+		or build.buildFlag or (isTree and treeNeedsFrame(tab, build.calcsTab)) then
+		return
+	end
+
+	local x, y = GetCursorPos()
+	local moved = x ~= self.idleX or y ~= self.idleY
+	self.idleX, self.idleY = x, y
+	-- A hover or resize can change a control that was drawn earlier in the frame.
+	if moved or width ~= self.screenW or height ~= self.screenH then
+		return
+	end
+	self.idleTab = tab
+	if previousTab ~= tab then
+		return
+	end
+
+	-- Windows input interrupts the wait. Only schedule a frame if something
+	-- changes with time, such as a visible jewel ring or an edit caret.
+	local timeout = launch:TimeUntilUpdate()
+	if self.animating then
+		timeout = math.min(timeout or 50, 50)
+	end
+	local blinkStart = selected and selected.blinkStart
+	if blinkStart then
+		local nextBlink = 500 - (GetTime() - blinkStart) % 500
+		timeout = math.min(timeout or nextBlink, nextBlink)
+	end
+	if waitForInput(timeout) and isTree and (self.animating or blinkStart) then
+		local newX, newY = GetCursorPos()
+		if newX == x and newY == y then
+			self.treeDrawCache = previousDraw or { }
+		end
+	end
+end
+
 function main:OnFrame()
-	self.screenW, self.screenH = GetVirtualScreenSize()
+	local width, height = GetVirtualScreenSize()
+	if waitForInput then waitOnIdleTab(self, width, height) end
+	-- Visible item and gem controls request another frame when their sort yields.
+	self.pendingSort = false
+	self.animating = false
+	self.screenW, self.screenH = width, height
 
 	if self.screenH > self.screenW then
 		self.portraitMode = true
