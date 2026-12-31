@@ -4,7 +4,7 @@ end
 local statDescriptions = getStatDescriptors("stat_descriptions.csd")
 loadStatFile("stat_descriptions.csd")
 
--- not comprehensive. see mod domains table in export tool and enums.lua
+-- Not comprehensive. The game has no table for this
 local Domains = {
 	GenericMod = 1,
 	FlaskCharm = 2,
@@ -12,8 +12,7 @@ local Domains = {
 	UniqueJewel = 22,
 	Veiled = 28,
 	Bloodmarked = 30,
-	-- not actually present on the table, but still referenced by mods
-	IncursionLimb = 37,
+	IncursionLimb = 39,
 	AssassinCoin = 40,
 }
 

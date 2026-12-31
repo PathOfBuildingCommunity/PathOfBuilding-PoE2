@@ -750,6 +750,44 @@ Item Level: 80
 		assert.are.equals(1, spec.nodes[18548].allocMode)
 	end)
 
+	it("unlocked nodes connect their constraint nodes and are removed with them", function()
+		local spec = build.spec
+		local aspect = spec.nodes[48549] -- Aspect of the Sisters
+		local viridi, solaris, lunaris = spec.nodes[24344], spec.nodes[29530], spec.nodes[53835]
+		assert.are.same({ viridi.id, solaris.id, lunaris.id }, aspect.unlockConstraint.nodes)
+
+		-- Path to Lunaris' Despair only, then import the other three as the character API returns them
+		spec:AllocNode(lunaris)
+		local hashList = { aspect.id, viridi.id, solaris.id }
+		for id in pairs(spec.allocNodes) do
+			table.insert(hashList, id)
+		end
+		local function importNodes(hashes)
+			spec:ImportFromNodeList(nil, spec.curClassId, spec.curAscendClassId, 0, hashes, { }, { }, { })
+		end
+		importNodes(hashList)
+		assert.is_true(aspect.alloc)
+		assert.is_true(viridi.alloc)
+		assert.is_true(solaris.alloc)
+		assert.is_true(lunaris.alloc)
+
+		-- Removing a constraint node removes Aspect and the nodes that only Aspect connects
+		assert.is_truthy(isValueInArray(solaris.depends, aspect))
+		assert.is_truthy(isValueInArray(solaris.depends, viridi))
+		spec:DeallocNode(solaris)
+		assert.is_false(aspect.alloc)
+		assert.is_false(viridi.alloc)
+		assert.is_false(solaris.alloc)
+		assert.is_true(lunaris.alloc)
+
+		-- Without Viridi's Will, Aspect is locked and cannot connect Solaris' Wrath
+		table.remove(hashList, 2)
+		importNodes(hashList)
+		assert.is_false(aspect.alloc)
+		assert.is_false(solaris.alloc)
+		assert.is_true(lunaris.alloc)
+	end)
+
 	it("switching an attribute node's attribute leaves the tree every spec shares as it was", function()
 		local spec = build.spec
 		local attributeId
@@ -883,5 +921,96 @@ Item Level: 80
 		spec:RestoreUndoState(state)
 		assert.is_true(spec.nodes[warriorId].alloc)
 		assert.is_true(spec.nodes[warriorNode.id].alloc)
+	end)
+
+	it("prunes orphan nodes near unallocated Keystones while preserving nodes near allocated Keystones", function()
+		local spec = build.spec
+
+		-- Find an ascendancy node that grants AllocateFromNodeRadius from Keystones (e.g. Entwined Realities)
+		local keystoneRadiusNode, radiusMap
+		for _, node in pairs(spec.nodes) do
+			if node.ascendancyName and node.modList and node.modList:HasMod("LIST", nil, "AllocateFromNodeRadius") then
+				for _, entry in ipairs(node.modList:List(nil, "AllocateFromNodeRadius")) do
+					if entry.from == "Keystone" then
+						keystoneRadiusNode = node
+						radiusMap = entry
+						break
+					end
+				end
+			end
+			if keystoneRadiusNode then
+				break
+			end
+		end
+		assert.is_not_nil(keystoneRadiusNode)
+
+		-- Select the class and ascendancy owning that node and allocate the ascendancy path to it
+		local classId, ascendClassId
+		for cId, classData in pairs(spec.tree.classes) do
+			for aId, ascData in pairs(classData.ascendancies) do
+				if ascData.name == keystoneRadiusNode.ascendancyName then
+					classId, ascendClassId = cId, aId
+					break
+				end
+			end
+			if classId then
+				break
+			end
+		end
+		assert.is_not_nil(classId)
+		spec:SelectClass(classId)
+		spec:SelectAscendClass(ascendClassId)
+		spec:AllocNode(keystoneRadiusNode)
+		assert.is_true(keystoneRadiusNode.alloc)
+
+		-- Find a Keystone with an allocatable node inside its radius that is not on the path to the Keystone
+		local targetKeystone, orphanNode
+		for _, keyNode in pairs(spec.tree.keystoneMap) do
+			if not spec.allocNodes[keyNode.id] and keyNode.nodesInRadius and keyNode.nodesInRadius[radiusMap.radiusIndex] then
+				local liveKeystone = spec.nodes[keyNode.id]
+				if liveKeystone and liveKeystone.path then
+					local onPath = { }
+					for _, pathNode in ipairs(liveKeystone.path) do
+						onPath[pathNode.id] = true
+					end
+					for nodeId in pairs(keyNode.nodesInRadius[radiusMap.radiusIndex]) do
+						local candidate = spec.nodes[nodeId]
+						if candidate and not candidate.alloc and not onPath[candidate.id] and isValueInArray(radiusMap.to, candidate.type) then
+							targetKeystone = liveKeystone
+							orphanNode = candidate
+							break
+						end
+					end
+				end
+			end
+			if orphanNode then
+				break
+			end
+		end
+		assert.is_not_nil(targetKeystone)
+		assert.is_not_nil(orphanNode)
+
+		-- Negative control: an orphan node near an unallocated Keystone must be pruned
+		assert.is_falsy(orphanNode.alloc)
+		spec.allocNodes[orphanNode.id] = orphanNode
+		orphanNode.alloc = true
+		spec:BuildAllDependsAndPaths()
+		assert.is_nil(spec.allocNodes[orphanNode.id])
+		assert.is_falsy(orphanNode.alloc)
+
+		-- Positive control: once targetKeystone is allocated, orphanNode inside its radius stays allocated
+		spec:AllocNode(targetKeystone)
+		assert.is_true(targetKeystone.alloc)
+		spec.allocNodes[orphanNode.id] = orphanNode
+		orphanNode.alloc = true
+		spec:BuildAllDependsAndPaths()
+		assert.is_not_nil(spec.allocNodes[orphanNode.id])
+		assert.is_true(orphanNode.alloc)
+
+		-- Deallocating targetKeystone must prune orphanNode again
+		spec:DeallocNode(targetKeystone)
+		assert.is_falsy(targetKeystone.alloc)
+		assert.is_nil(spec.allocNodes[orphanNode.id])
+		assert.is_falsy(orphanNode.alloc)
 	end)
 end)
