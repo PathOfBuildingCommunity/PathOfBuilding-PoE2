@@ -418,7 +418,7 @@ end
 -- btnStartX is the left edge where the first button (Buy) should appear.
 -- copyBtnW, copyBtnH, buyBtnW are button dimensions (passed from LAYOUT by caller).
 -- Returns copyHovered, equipHovered, buyHovered booleans.
-function M.drawCopyButtons(cursorX, cursorY, btnStartX, btnY, slotMissing, copyBtnW, copyBtnH, buyBtnW, equipBtnW)
+function M.drawCopyButtons(cursorX, cursorY, btnStartX, btnY, equipDisabledLabel, copyBtnW, copyBtnH, buyBtnW, equipBtnW)
 	local btnW     = copyBtnW
 	local btnH     = copyBtnH
 	local buyW     = buyBtnW
@@ -461,10 +461,9 @@ function M.drawCopyButtons(cursorX, cursorY, btnStartX, btnY, slotMissing, copyB
 	drawBtn(btn1X, btnW, b1Hover, "^7Copy")
 
 	local b2Hover
-	if slotMissing then
-		-- Show "Missing slot" label instead of Equip button
+	if equipDisabledLabel then
 		SetDrawColor(1, 1, 1)
-		DrawString(btn2X + equipW / 2, btnY + 1, "CENTER_X", 14, "VAR", "^xBBBBBBMissing slot")
+		DrawString(btn2X + equipW / 2, btnY + 1, "CENTER_X", 14, "VAR", "^xBBBBBB" .. equipDisabledLabel)
 		b2Hover = false
 	else
 		-- "Equip" button
@@ -502,7 +501,7 @@ M.ITEM_BOX_W = ITEM_BOX_W
 local ITEM_BOX_H = 20
 
 function M.drawCompactSlotRow(drawY, slotLabel, pItem, cItem,
-	colWidth, cursorX, cursorY, maxLabelW, primaryItemsTab, compareItemsTab, pWarn, cWarn, slotMissing,
+	colWidth, cursorX, cursorY, maxLabelW, primaryItemsTab, compareItemsTab, pWarn, cWarn, equipDisabledLabel,
 	copyBtnW, copyBtnH, buyBtnW, equipBtnW, xOffset, shouldUnderlineLabel)
 
 	xOffset = xOffset or 0
@@ -567,7 +566,7 @@ function M.drawCompactSlotRow(drawY, slotLabel, pItem, cItem,
 	if cItem then
 		local btnStartX = cBoxX + cBoxW + 6
 		b1Hover, b2Hover, b3Hover, b2X, b2Y, b2W, b2H =
-			M.drawCopyButtons(cursorX, cursorY, btnStartX, drawY + 1, slotMissing, copyBtnW, copyBtnH, buyBtnW, equipBtnW)
+			M.drawCopyButtons(cursorX, cursorY, btnStartX, drawY + 1, equipDisabledLabel, copyBtnW, copyBtnH, buyBtnW, equipBtnW)
 	end
 
 	-- Determine hovered item and tooltip anchor position
