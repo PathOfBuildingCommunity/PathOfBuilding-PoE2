@@ -113,7 +113,7 @@ function ControlHostClass:GetTooltipBlocker()
 end
 
 function ControlHostClass:DrawControls(viewPort, selControl)
-	local blocker = getTooltipBlocker(self.selControl)
+	local blocker = self.pinnedControl or getTooltipBlocker(self.selControl)
 	local outerBlocker = getTooltipBlocker(selControl)
 	for _, control in pairs(self.controls) do
 		if control:IsShown() and control.Draw then

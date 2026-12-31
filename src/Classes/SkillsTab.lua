@@ -585,6 +585,34 @@ function SkillsTabClass:Save(xml)
 	end
 end
 
+function SkillsTabClass:UpdatePinnedGem(inputEvents)
+	local openList = self.selControl and self.selControl.dropped and self.selControl
+	local pinned = IsKeyDown("ALT") and self.pinnedControl
+	if pinned and (not pinned:IsShown() or openList and openList ~= pinned) then
+		pinned = nil
+	end
+	if IsKeyDown("ALT") and not pinned then
+		local hovered = openList or self:GetMouseOverControl()
+		if hovered and hovered._className == "GemSelectControl" and hovered:IsMouseOver() and hovered.tooltip.tabRects then
+			pinned = hovered
+		end
+	end
+	self.pinnedControl = pinned or nil
+	if not pinned then
+		return false
+	end
+	local inTooltip = pinned.tooltip.drawnBounds and isMouseInRegion(pinned.tooltip.drawnBounds)
+	pinned.tooltip.drawnBounds = nil
+	if inTooltip then
+		for _, event in ipairs(inputEvents) do
+			if event.type == "KeyDown" and event.key == "LEFTBUTTON" then
+				pinned.tooltip:ClickTab()
+			end
+		end
+	end
+	return inTooltip
+end
+
 function SkillsTabClass:Draw(viewPort, inputEvents)
 	local validity = self.weaponSetValidityCache and self.weaponSetValidityCache[self.displayGroup]
 	local needsReconcile = self.weaponSetValidityRevision ~= self.build.outputRevision
@@ -622,7 +650,9 @@ function SkillsTabClass:Draw(viewPort, inputEvents)
 			end
 		end
 	end
-	self:ProcessControlsInput(inputEvents, viewPort)
+	if not self:UpdatePinnedGem(inputEvents) then
+		self:ProcessControlsInput(inputEvents, viewPort)
+	end
 	for _, event in ipairs(inputEvents) do
 		if event.type == "KeyUp" then
 			if self.controls.scrollBarH:IsScrollDownKey(event.key) then

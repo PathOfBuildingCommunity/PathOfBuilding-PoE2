@@ -4440,7 +4440,7 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 		tooltip:AddLine(14,
 			colorCodes.TIP ..
 			"Tip: Hold Shift to display a tooltip for the granted skill" ..
-			(#item.grantedSkills > 1 and "s" or "") .. ".")
+			(#item.grantedSkills > 1 and "s" or "") .. ", or Alt to also keep it open.")
 		for i, itemSkill in ipairs(item.grantedSkills) do
 			if not tooltip.childTooltips[i] then
 				tooltip.childTooltips[i] = new("Tooltip"):Tooltip()
@@ -4448,7 +4448,7 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 			end
 			-- find gem since the item data only contains the skill id
 			local skill = data.skills[itemSkill.skillId]
-			if skill and skill.id and IsKeyDown("SHIFT") then
+			if skill and skill.id then
 				local gemId = data.gemForSkill[skill] or ""
 				local gem = data.gems[gemId]
 				if gem then
@@ -4459,6 +4459,7 @@ function ItemsTabClass:AddItemTooltip(tooltip, item, slot, dbMode, maxWidth)
 						grantedEffect = skill
 					}
 					gemTooltip.AddGemTooltip(tooltip.childTooltips[i], self.build, gemInst, {
+						showTabs = true,
 						includeQualityRange = true,
 					})
 				end

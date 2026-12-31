@@ -135,6 +135,9 @@ function TooltipClass:Clear(clearUpdateParams)
 	self.isUniqueGem = nil
 	self.runicItem = nil
 	self.titleYOffset = 0
+	self.tab = nil
+	self.subTab = nil
+	self.tabRects = nil
 	self.recipe = nil
 	self.gemIcon = nil
 	self.gemBackground = nil
@@ -223,11 +226,11 @@ function TooltipClass:AddLine(size, text, font, background, modLine)
 						end
 					end
 					if activeColour then wrappedLine = wrappedLine .. "^7" end
-					t_insert(self.lines, { size = size, text = wrappedLine, block = #self.blocks, font = fontToUse, center = self.center, background = background, modLine = modLine, keywords = self:FindKeywords(line, rowStart, rowLength) })
+					t_insert(self.lines, { size = size, text = wrappedLine, block = #self.blocks, font = fontToUse, center = self.center, background = background, modLine = modLine, keywords = self:FindKeywords(line, rowStart, rowLength), tab = self.tab, subTab = self.subTab })
 					rowStart = rowStart + rowLength + 1
 				end
 			else
-				t_insert(self.lines, { size = size, text = line, block = #self.blocks, font = fontToUse, center = self.center, background = background, modLine = modLine, keywords = self:FindKeywords(line) })
+				t_insert(self.lines, { size = size, text = line, block = #self.blocks, font = fontToUse, center = self.center, background = background, modLine = modLine, keywords = self:FindKeywords(line), tab = self.tab, subTab = self.subTab })
 			end
 		end
 	end
@@ -322,7 +325,7 @@ function TooltipClass:AddSeparator(size)
 	size = size or 10
 
 	local lastLine = self.lines[#self.lines]
-	if lastLine and lastLine.separatorImage then
+	if lastLine and lastLine.separatorImage and lastLine.tab == self.tab and lastLine.subTab == self.subTab then
 		-- Prevent back-to-back separator lines
 		return
 	end
@@ -339,7 +342,101 @@ function TooltipClass:AddSeparator(size)
 		separatorImage = separatorImage,
 		size = size,
 		block = lastBlock,
+		tab = self.tab,
+		subTab = self.subTab,
 	})
+end
+
+function TooltipClass:AddTabs(labels, owner)
+	if self.tabOwner ~= owner then
+		self.tabOwner = owner
+		self.selTab = 1
+		self.selSubTab = 1
+	end
+	self.tabRects = self.tabRects or { }
+	local font = main.showFlavourText and "FONTIN SC" or "VAR"
+	local prev = #self.lines
+	while self.lines[prev].tab and self.lines[prev].tab ~= self.tab do
+		prev -= 1
+	end
+	local hasTopLine = not self.lines[prev].tabs
+	if hasTopLine then
+		self:AddLine(4, "")
+	end
+	local row
+	for index, label in ipairs(labels) do
+		local width = DrawStringWidth(16, font, label) + 20
+		if not row or row.width + width > self.minWidth - H_PAD then
+			row = { width = 0, isSubRow = self.tab ~= nil, hasTopLine = hasTopLine and not row }
+			t_insert(self.lines, { size = 18, text = "", block = #self.blocks, font = font, center = true, tabs = row, tab = self.tab })
+			self.blocks[#self.blocks].height += 20
+		end
+		t_insert(row, { index = index, label = label, width = width })
+		row.width += width
+	end
+	row.hasBottomLine = true
+end
+
+function TooltipClass:ClickTab()
+	for _, rect in ipairs(self.tabRects or { }) do
+		if isMouseInRegion(rect) then
+			if rect.isSubTab then
+				self.selSubTab = rect.index
+			elseif rect.index ~= self.selTab then
+				self.selTab = rect.index
+				self.selSubTab = 1
+			end
+			return
+		end
+	end
+end
+
+function TooltipClass:GetTabLines()
+	local lines, tabHeights, subTabHeights = { }, { }, { }
+	local height, tallest = 0, 0
+	for _, line in ipairs(self.lines) do
+		local tab, subTab = line.tab, line.subTab
+		self.minWidth = m_max(self.minWidth, line.text and DrawStringWidth(line.size, line.font, line.text) or 0)
+		if not tab then
+			height += line.size + 2
+		elseif not subTab then
+			tabHeights[tab] = (tabHeights[tab] or 0) + line.size + 2
+		else
+			subTabHeights[tab] = subTabHeights[tab] or { }
+			subTabHeights[tab][subTab] = (subTabHeights[tab][subTab] or 0) + line.size + 2
+		end
+		if not tab or tab == self.selTab and (not subTab or subTab == self.selSubTab) then
+			t_insert(lines, line)
+		end
+	end
+	for tab, tabHeight in pairs(tabHeights) do
+		local tallestSubTab = 0
+		for _, subTabHeight in pairs(subTabHeights[tab] or { }) do
+			tallestSubTab = m_max(tallestSubTab, subTabHeight)
+		end
+		tallest = m_max(tallest, tabHeight + tallestSubTab)
+	end
+	return lines, height + tallest + V_PAD
+end
+
+function TooltipClass:DrawTabs(line)
+	local x = m_floor(line[1] - line.tabs.width / 2)
+	local divider = getCachedImage(tooltipAssetCache.separator, "TABS", "Assets/gemhoverdividergreenbig.png")
+	SetDrawColor(1, 1, 1)
+	if line.tabs.hasTopLine then
+		DrawImage(divider, line[1] - self.minWidth / 2, line[2] - 5, self.minWidth, 3)
+	end
+	if line.tabs.hasBottomLine then
+		DrawImage(divider, line[1] - self.minWidth / 2, line[2] + 15, self.minWidth, 3)
+	end
+	for _, tab in ipairs(line.tabs) do
+		local rect = { x = x, y = line[2], width = tab.width, height = line[4], index = tab.index, isSubTab = line.tabs.isSubRow }
+		local selected = tab.index == (rect.isSubTab and self.selSubTab or self.selTab)
+		DrawString(rect.x + rect.width / 2, rect.y, "CENTER_X", 16, line[5], ((selected or isMouseInRegion(rect)) and colorCodes.GEMINFO or "^x486463") .. tab.label)
+		t_insert(self.tabRects, rect)
+		x += tab.width
+	end
+	SetDrawColor(1, 1, 1)
 end
 
 function TooltipClass:GetSize()
@@ -379,6 +476,11 @@ function TooltipClass:GetSize()
 end
 
 function TooltipClass:GetDynamicSize(viewPort)
+	local allLines = self.lines
+	local tallestTabH = 0
+	if self.tabRects then
+		self.lines, tallestTabH = self:GetTabLines()
+	end
 	local staticttW, staticttH = self:GetSize()
 	if self.tooltipHeader and main.showFlavourText and self.lines[1] and self.lines[1].text then
 		local rarity = tostring(self.tooltipHeader):upper()
@@ -392,7 +494,8 @@ function TooltipClass:GetDynamicSize(viewPort)
 	extraColumnWidth = (columns > 1 and extraColumnWidth > 0) and extraColumnWidth or staticttW
 	local ttW = staticttW + (m_max(columns - 1, 0) * extraColumnWidth)
 
-	return ttW + H_PAD, ttH + V_PAD
+	self.lines = allLines
+	return ttW + H_PAD, m_max(ttH, tallestTabH) + V_PAD
 end
 
 --- Calculates the column breaks, layout heights, and individual rendering instructions for tooltip lines.
@@ -497,6 +600,7 @@ function TooltipClass:CalculateColumns(ttY, ttX, ttH, ttW, viewPort)
 				stackEntry.strikethrough = data.modLine.disabled
 			end
 			stackEntry.keywords = data.keywords
+			stackEntry.tabs = data.tabs
 			t_insert(drawStack, stackEntry)
 			y = y + data.size + 2
 
@@ -575,8 +679,17 @@ end
 ---@param viewPort table A table `{x, y, width, height}` contains active screen boundaries
 function TooltipClass:Draw(x, y, w, h, viewPort)
 	self.keywordRects = { }
-	if #self.lines == 0 then
+	if #self.lines == 0 or main.pinnedTooltip and w and h then
 		return
+	end
+	local allLines = self.lines
+	if self.tabRects then
+		self.tabRects = { }
+		local tallestTabH
+		self.lines, tallestTabH = self:GetTabLines()
+		if h and y + tallestTabH > viewPort.y + viewPort.height then
+			y = m_max(viewPort.y, y + h - tallestTabH)
+		end
 	end
 	local ttW, ttH = self:GetSize()
 
@@ -803,6 +916,9 @@ function TooltipClass:Draw(x, y, w, h, viewPort)
 
 			-- Draw text line
 			DrawString(unpack(line))
+			if line.tabs then
+				self:DrawTabs(line)
+			end
 			if line.strikethrough then
 				local prevR, prevG, prevB, prevA = GetDrawColor()
 				local textW = DrawStringWidth(line[4], line[5], line[6])
@@ -844,29 +960,77 @@ function TooltipClass:Draw(x, y, w, h, viewPort)
 	DrawImage(nil, ttX, ttY, totalDrawWidth, BORDER_WIDTH) -- top
 	DrawImage(nil, ttX, ttY + maxColumnHeight - BORDER_WIDTH, totalDrawWidth, BORDER_WIDTH) -- bottom
 
-	-- draw child tooltips for item skills. these are placed directly to the right of the main
-	-- tooltip, growing downwards, unless they would go outside the viewport, in which case they
-	-- will draw over the main tooltip
-	if self.childTooltips then
-		local totalH = 0
-		-- we will move the tooltips up as a group, so get the total height
-		for _, tt in ipairs(self.childTooltips) do
+	self.lines = allLines
+	if self:ShouldDrawChildTooltips(isHoverToolTip) then
+		self:DrawChildTooltips(viewPort)
+		if IsKeyDown("ALT") and not main.pinnedTooltip then
+			main.pinnedTooltip = self:CopyForPin(viewPort)
+		end
+	end
+	return ttW, ttH
+end
+
+function TooltipClass:ShouldDrawChildTooltips(isHoverToolTip)
+	if self == main.pinnedTooltip then
+		return true
+	end
+	if main.pinnedTooltip or not (IsKeyDown("SHIFT") or IsKeyDown("ALT")) then
+		return false
+	end
+	local hasChild = false
+	for _, tt in ipairs(self.childTooltips or { }) do
+		hasChild = hasChild or tt.lines[1] ~= nil
+	end
+	return hasChild and (isHoverToolTip or not main.popups[1] and isMouseInRegion(self.drawnBounds))
+end
+
+-- draw child tooltips for item skills. these are placed directly to the right of the main
+-- tooltip, growing downwards, or to the left if they would go outside the viewport. if neither
+-- side fits, they will draw over the main tooltip
+function TooltipClass:DrawChildTooltips(viewPort)
+	local bounds = self.drawnBounds
+	local rightEdge = viewPort.x + viewPort.width
+	local totalH = 0
+	for _, tt in ipairs(self.childTooltips) do
+		if tt.lines[1] then
 			local _, childH = tt:GetDynamicSize(viewPort)
 			totalH = totalH + childH
 		end
-		-- if the whole group would go over the bottom edge, we apply a negative offset to keep them
-		-- in
-		local yOffset = math.min(0, viewPort.height - totalH - ttY)
-		-- movement to the left happens individually. i.e. the right edges are aligned
-		local yPos = math.max(ttY + yOffset, viewPort.y)
-		for _, tt in ipairs(self.childTooltips) do
-			local childW, childH = tt:GetSize(viewPort)
-			local furthestAllowedX = viewPort.width - childW / 2
-			tt:Draw(math.min(ttX + ttW, furthestAllowedX), yPos, nil, nil,
-				viewPort)
+	end
+	-- if the whole group would go over the bottom edge, we move them up to keep them in
+	local yPos = m_max(math.min(bounds.y, viewPort.y + viewPort.height - totalH), viewPort.y)
+	for _, tt in ipairs(self.childTooltips) do
+		if tt.lines[1] then
+			local childW, childH = tt:GetDynamicSize(viewPort)
+			childW = childW - H_PAD
+			local childX = bounds.x + bounds.width
+			if childX + childW > rightEdge then
+				childX = bounds.x - childW
+				if childX < viewPort.x then
+					childX = m_max(viewPort.x, rightEdge - childW)
+				end
+			end
+			tt:Draw(childX, yPos, nil, nil, viewPort)
 			-- next tooltip goes below this one
 			yPos = yPos + childH
 		end
 	end
-	return ttW, ttH
+end
+
+function TooltipClass:CopyForPin(viewPort)
+	local function copyTooltip(tooltip)
+		local copy = copyTableSafe(tooltip, true, true)
+		copy.lines = copyTable(tooltip.lines, true)
+		copy.blocks = copyTable(tooltip.blocks, true)
+		return copy
+	end
+	local pinned = copyTooltip(self)
+	pinned.childTooltips = { }
+	for _, tt in ipairs(self.childTooltips) do
+		if tt.lines[1] then
+			t_insert(pinned.childTooltips, copyTooltip(tt))
+		end
+	end
+	pinned.pinViewPort = copyTable(viewPort, true)
+	return pinned
 end
