@@ -1978,6 +1978,7 @@ statMap =  {
 		mod("AuraEffect", "MORE", nil),
 	},
 },
+#baseMod flag("Condition:BannerPlanted")
 #mods
 #skillEnd
 
