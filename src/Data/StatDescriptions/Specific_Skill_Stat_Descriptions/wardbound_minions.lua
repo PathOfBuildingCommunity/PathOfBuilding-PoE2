@@ -12,7 +12,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} to Wardbound Minion Limit"
+				text="{0:+d} to Wardbound [Minion] [Limit]"
 			},
 			[2]={
 				limit={
@@ -21,7 +21,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Summoned Wardbound Minion"
+				text="[Limit] {0} Summoned Wardbound [Minion]"
 			},
 			[3]={
 				limit={
@@ -30,7 +30,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Summoned Wardbound Minions"
+				text="[Limit] {0} Summoned Wardbound [Minion|Minions]"
 			}
 		},
 		stats={
@@ -51,7 +51,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d}s to Minion duration"
+				text="{0:+d}s to [Minion] duration"
 			},
 			[2]={
 				[1]={
@@ -64,7 +64,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Minion duration is {0} second"
+				text="[Minion] duration is {0} second"
 			},
 			[3]={
 				[1]={
@@ -77,7 +77,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minion duration is {0} seconds"
+				text="[Minion] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -101,7 +101,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} Spell casts before dispersing"
+				text="{0:+d} [Spell|Spell] casts before dispersing"
 			},
 			[2]={
 				limit={
@@ -110,7 +110,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Minions disperse after casting {0} Spells"
+				text="[Minion|Minions] disperse after casting {0} [Spell|Spells]"
 			},
 			[3]={
 				limit={
@@ -119,7 +119,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minions disperse after casting {0} Spells"
+				text="[Minion|Minions] disperse after casting {0} [Spell|Spells]"
 			}
 		},
 		stats={
@@ -135,7 +135,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Summon one Wardbound Minion on Skill use and an additional Minion for each additional {0} Runic Ward spent"
+				text="Summon one Wardbound [Minion] on Skill use and an additional [Minion] for each additional {0} [Ward|Runic Ward] spent"
 			}
 		},
 		stats={

@@ -130,7 +130,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff grants {0}% more Armour, Evasion and Energy Shield per Stage"
+				text="[Buff] grants {0}% more [Armour], [Evasion] and [EnergyShield|Energy Shield] per Stage"
 			},
 			[2]={
 				[1]={
@@ -143,7 +143,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Buff grants {0}% less Armour, Evasion and Energy Shield per Stage"
+				text="[Buff] grants {0}% less [Armour], [Evasion] and [EnergyShield|Energy Shield] per Stage"
 			}
 		},
 		stats={
@@ -163,7 +163,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff grants {0} Life Regenerated per second per Stage"
+				text="[Buff] grants {0} Life Regenerated per second per Stage"
 			},
 			[2]={
 				[1]={
@@ -180,7 +180,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Buff grants {0} Life Lost per second per Stage"
+				text="[Buff] grants {0} Life Lost per second per Stage"
 			}
 		},
 		stats={
@@ -210,7 +210,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Rite of Restoration"
+				text="[Limit] {0} Rite of Restoration"
 			},
 			[2]={
 				limit={
@@ -219,7 +219,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Rites of Restoration"
+				text="[Limit] {0} Rites of Restoration"
 			}
 		},
 		stats={

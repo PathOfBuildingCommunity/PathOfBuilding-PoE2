@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Cannot inflict Shock"
+				text="Cannot inflict [Shock|Shock]"
 			}
 		},
 		stats={
@@ -27,7 +27,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hits up to 8 enemies"
+				text="[Hit|Hits] up to 8 enemies"
 			}
 		},
 		stats={
@@ -44,7 +44,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Additional Hits deal {0}% more damage"
+				text="Additional [Hit|Hits] deal {0}% more damage"
 			},
 			[2]={
 				[1]={
@@ -57,7 +57,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Additional Hits deal {0}% less damage\nAdditional Hits convert 100% of Physical and\nElemental damage to Lightning"
+				text="Additional [Hit|Hits] deal {0}% less damage\nAdditional [Hit|Hits] convert 100% of [Physical] and\n[ElementalDamage|Elemental] damage to [Lightning]"
 			}
 		},
 		stats={

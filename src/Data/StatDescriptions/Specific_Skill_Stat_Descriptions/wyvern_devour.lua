@@ -51,7 +51,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% chance to gain Flask and Charm charges as though killing the enemy on Corpse consumption"
+				text="{0}% chance to gain [Flask] and [Charm] charges as though killing the enemy on [Corpse] consumption"
 			}
 		},
 		stats={
@@ -67,7 +67,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Regenerates {0} life per enemy or\nCorpse consumed over 1 second"
+				text="Regenerates {0} life per enemy or\n[Corpse] consumed over 1 second"
 			}
 		},
 		stats={
@@ -83,7 +83,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Consumes up to {0} additional Corpse near the target"
+				text="Consumes up to {0} additional [Corpse] near the target"
 			},
 			[2]={
 				limit={
@@ -92,7 +92,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Consumes up to {0} additional Corpses near the target"
+				text="Consumes up to {0} additional [Corpse|Corpses] near the target"
 			}
 		},
 		stats={

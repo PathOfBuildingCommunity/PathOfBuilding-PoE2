@@ -124,7 +124,7 @@ return {
 						[2]=1
 					}
 				},
-				text="{0} Raven departs when Commanded"
+				text="{0} Raven departs when [Command|Commanded]"
 			},
 			[2]={
 				limit={
@@ -133,7 +133,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0} Ravens depart when Commanded"
+				text="{0} Ravens depart when [Command|Commanded]"
 			}
 		},
 		stats={
@@ -160,7 +160,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Flock Hits every second"
+				text="Flock [Hit|Hits] every second"
 			},
 			[2]={
 				[1]={
@@ -173,7 +173,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Flock Hits every {0} seconds"
+				text="Flock [Hit|Hits] every {0} seconds"
 			}
 		},
 		stats={

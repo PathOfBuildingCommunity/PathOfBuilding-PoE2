@@ -65,7 +65,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Modifiers to Shade damage apply to explosion damage"
+				text="Modifiers to [Shade] damage apply to explosion damage"
 			}
 		},
 		stats={
@@ -85,7 +85,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Shade duration is {0} second"
+				text="[Shade] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -98,7 +98,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Shade duration is {0} seconds"
+				text="[Shade] duration is {0} seconds"
 			}
 		},
 		stats={

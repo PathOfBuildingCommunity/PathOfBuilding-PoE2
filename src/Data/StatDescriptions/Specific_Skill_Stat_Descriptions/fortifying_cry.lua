@@ -55,7 +55,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Guard duration is {0} second"
+				text="[Guard] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -68,7 +68,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Guard duration is {0} seconds"
+				text="[Guard] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -95,7 +95,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Can Trigger Shield Wave once per enemy Power in\nrange, counting up to {1} Power"
+				text="Can [Trigger] Shield Wave once per enemy [Power] in\nrange, counting up to {1} [Power]"
 			},
 			[2]={
 				limit={
@@ -108,7 +108,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Can Trigger Shield Wave once per {0} enemy Power in\nrange, counting up to {1} Power"
+				text="Can [Trigger] Shield Wave once per {0} enemy [Power] in\nrange, counting up to {1} [Power]"
 			}
 		},
 		stats={
@@ -129,7 +129,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Grants {0} Guard for every 5 enemy Power in\nrange, counting up to {1} Power"
+				text="Grants {0} [Guard] for every 5 enemy [Power] in\nrange, counting up to {1} [Power]"
 			}
 		},
 		stats={

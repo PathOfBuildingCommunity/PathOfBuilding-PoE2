@@ -15,7 +15,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Maximum Buff duration is {0} second"
+				text="Maximum [Buff] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -28,7 +28,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Maximum Buff duration is {0} seconds"
+				text="Maximum [Buff] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -44,7 +44,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Empowered Attacks Convert #% of Physical damage to Cold damage"
+				text="[Empowered] [Attack|Attacks] Convert #% of [Physical] damage to [Cold] damage"
 			}
 		},
 		stats={
@@ -61,7 +61,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Empowers +{0} Attacks"
+				text="[Empowered|Empowers] +{0} [Attack|Attacks]"
 			},
 			[2]={
 				limit={
@@ -70,7 +70,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Empowers {0} Attacks"
+				text="[Empowered|Empowers] {0} [Attack|Attacks]"
 			}
 		},
 		stats={

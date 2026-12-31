@@ -11,7 +11,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Does not Hit, but Impales targets as though Hitting"
+				text="Does not [Hit], but [Impale|Impales] targets as though [Hit|Hitting]"
 			},
 			[2]={
 				limit={
@@ -20,7 +20,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Does not Hit, but Impales targets {0} times as though Hitting"
+				text="Does not [Hit], but [Impale|Impales] targets {0} times as though [Hit|Hitting]"
 			}
 		},
 		stats={

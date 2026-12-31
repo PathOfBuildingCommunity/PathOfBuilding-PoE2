@@ -20,7 +20,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Buff duration is up to {0} second, or until your next Attack"
+				text="[Buff] duration is up to {0} second, or until your next [Attack]"
 			},
 			[2]={
 				[1]={
@@ -33,7 +33,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff duration is up to {0} seconds, or until your next Attack"
+				text="[Buff] duration is up to {0} seconds, or until your next [Attack]"
 			}
 		},
 		stats={
@@ -68,7 +68,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Purple Flames of Chayula Duration is +{0} seconds"
+				text="[PurpleFlamesOfChayula|Purple Flames of Chayula] Duration is +{0} seconds"
 			},
 			[2]={
 				[1]={
@@ -81,7 +81,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Purple Flames of Chayula Duration is {0} second"
+				text="[PurpleFlamesOfChayula|Purple Flames of Chayula] Duration is {0} second"
 			},
 			[3]={
 				[1]={
@@ -94,7 +94,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Purple Flames of Chayula Duration is {0} seconds"
+				text="[PurpleFlamesOfChayula|Purple Flames of Chayula] Duration is {0} seconds"
 			}
 		},
 		stats={

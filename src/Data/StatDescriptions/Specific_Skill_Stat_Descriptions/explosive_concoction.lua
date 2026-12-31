@@ -51,7 +51,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Throw additional Projectiles at up to {0} Ignited Enemies"
+				text="Throw additional [Projectile|Projectiles] at up to {0} [Ignite|Ignited] Enemies"
 			}
 		},
 		stats={
@@ -67,7 +67,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Cannot Ignite"
+				text="Cannot [Ignite]"
 			}
 		},
 		stats={

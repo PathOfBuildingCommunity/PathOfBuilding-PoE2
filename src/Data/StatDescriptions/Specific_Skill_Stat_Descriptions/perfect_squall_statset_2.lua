@@ -140,7 +140,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Consumes Whirlwinds to create an additional squall and deal {0}% more damage per Whirlwind stage"
+				text="Consumes [Whirlwind|Whirlwinds] to create an additional squall and deal {0}% more damage per [Whirlwind] stage"
 			}
 		},
 		stats={
@@ -156,7 +156,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Elemental Squalls Gain {0}% of damage as damage of the corresponding Type"
+				text="Elemental Squalls [Gain] {0}% of damage as damage of the corresponding [ElementalDamage|Type]"
 			}
 		},
 		stats={
@@ -176,7 +176,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Squalls fired at the same time can Hit the same\ntarget no more than once per second"
+				text="Squalls fired at the same time can [Hit] the same\ntarget no more than once per second"
 			},
 			[2]={
 				[1]={
@@ -189,7 +189,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Squalls fired at the same time can Hit the same\ntarget no more than once every {0} seconds"
+				text="Squalls fired at the same time can [Hit] the same\ntarget no more than once every {0} seconds"
 			}
 		},
 		stats={

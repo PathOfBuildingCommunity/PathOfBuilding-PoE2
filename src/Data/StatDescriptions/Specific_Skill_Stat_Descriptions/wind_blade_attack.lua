@@ -51,7 +51,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Hits which inflict Wind Blades inflict {0:+d} Wind Blade"
+				text="[Hit|Hits] which inflict [WindBlades|Wind Blades] inflict {0:+d} [WindBlades|Wind Blade]"
 			},
 			[2]={
 				limit={
@@ -60,7 +60,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hits which inflict Wind Blades inflict {0:+d} Wind Blades"
+				text="[Hit|Hits] which inflict [WindBlades|Wind Blades] inflict {0:+d} [WindBlades|Wind Blades]"
 			}
 		},
 		stats={

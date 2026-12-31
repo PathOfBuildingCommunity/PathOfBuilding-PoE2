@@ -31,7 +31,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Lose {0} Runic Ward per second while on a Leyline\nCannot Recover Runic Ward while on a Leyline"
+				text="Lose {0} [Ward|Runic Ward] per second while on a Leyline\nCannot Recover [Ward|Runic Ward] while on a Leyline"
 			}
 		},
 		stats={

@@ -219,7 +219,7 @@ directiveTable.skill = function(state, args, out)
 			skill.displayName = sanitiseText(skill.displayName)
 			out:write('\tname = "', skill.displayName, '",\n')
 			if #gemEffect.Description > 0 then
-				out:write('\tdescription = "', escapeGGGString(gemEffect.Description:gsub('"','\\"'):gsub('\r',''):gsub('\n','\\n')), '",\n')
+				out:write('\tdescription = "', gemEffect.Description:gsub('"', '\\"'):gsub('\r', ''):gsub('\n', '\\n'), '",\n')
 			end
 			gemLevels = 1
 		else
@@ -232,8 +232,10 @@ directiveTable.skill = function(state, args, out)
 		if displayName == args and not granted.IsSupport then
 			displayName = gemEffect and trueGemNames[gemEffect.Id] or granted.ActiveSkill.DisplayName
 		end
-		skill.displayName = sanitiseText(displayName)
-		out:write('\tname = "', displayName, '",\n')
+		-- GGG only uses the Matching keyword on a single gem's labels (at least in 1.0.1). The rest use <<>> icon tags,
+		-- which sanitiseText removes. Data.lua reads the support context from the (A) or (S) in the name
+		skill.displayName = sanitiseText(displayName:gsub("<<support_context_attack>>", "[Matching|A]"):gsub("<<support_context_spell>>", "[Matching|S]"))
+		out:write('\tname = "', escapeGGGString(skill.displayName), '",\n')
 		out:write('\thidden = true,\n')
 	end
 	if granted.ActiveSkill and granted.ActiveSkill.Icon then
@@ -440,7 +442,7 @@ directiveTable.skill = function(state, args, out)
 		end
 	else
 		if #granted.ActiveSkill.Description > 0 then
-			out:write('\tdescription = "', escapeGGGString(granted.ActiveSkill.Description:gsub('"','\\"'):gsub('\r',''):gsub('\n','\\n')), '",\n')
+			out:write('\tdescription = "', granted.ActiveSkill.Description:gsub('"', '\\"'):gsub('\r', ''):gsub('\n', '\\n'), '",\n')
 		end
 		out:write('\tskillTypes = { ')
 		for _, type in ipairs(granted.ActiveSkill.SkillTypes) do
@@ -542,7 +544,8 @@ directiveTable.set = function(state, args, out)
 	local grantedEffectStatSet = copyTableSafe(originalGrantedEffectStatSet, false, true)
 	local statsPerLevel = copyTableSafe(dat("GrantedEffectStatSetsPerLevel"):GetRowList("GrantedEffectStatSets", originalGrantedEffectStatSet), false, true)
 	local label = grantedEffectStatSet.LabelType and grantedEffectStatSet.LabelType.Label or state.skill.displayName
-	label = sanitiseText(label)
+	local taggedLabel = sanitiseText(label)
+	label = escapeGGGString(taggedLabel)
 	local set = { }
 	local skill = state.skill
 	state.indent = 3
@@ -840,6 +843,7 @@ directiveTable.set = function(state, args, out)
 	-- Emitting statSet data
 	out:write('\t\t['..skill.setIndex..'] = {\n')
 	out:write('\t\t\tlabel = "'..label..'",\n')
+	out:write('\t\t\ttaggedLabel = "' .. taggedLabel .. '",\n')
 	if grantedEffectStatSet.BaseEffectiveness ~= 1 then
 		out:write('\t\t\tbaseEffectiveness = ', grantedEffectStatSet.BaseEffectiveness, ',\n')
 	end
@@ -1243,7 +1247,6 @@ for skillGem in dat("SkillGems"):Rows() do
 			for i, tag in ipairs(gemEffect.Tags) do
 				out:write('\t\t\t', tag.Id, ' = true,\n')
 				if #tag.Name > 0 then
-					tag.Name = escapeGGGString(tag.Name) --Remove the words in brackets e.g. [DurationSkill|Duration] -> Duration
 					if not gemType then
 						gemType = tag.Name
 					else
@@ -1255,11 +1258,11 @@ for skillGem in dat("SkillGems"):Rows() do
 			local weaponRequirement = { }
 			if gemEffect.GrantedEffect.ActiveSkill and gemEffect.GrantedEffect.ActiveSkill.WeaponRestrictions then
 				if gemEffect.GrantedEffect.ActiveSkill.WeaponRestrictions.String then
-					table.insert(weaponRequirement, escapeGGGString(gemEffect.GrantedEffect.ActiveSkill.WeaponRestrictions.String.Text))
+					table.insert(weaponRequirement, gemEffect.GrantedEffect.ActiveSkill.WeaponRestrictions.String.Text)
 				else
 					for _, class in ipairs(gemEffect.GrantedEffect.ActiveSkill.WeaponRestrictions.WeaponClass) do
 						if weaponClassMap[class.ItemClass.Id] then
-							table.insert(weaponRequirement, escapeGGGString(class.ItemClass.ItemClassCategory.Name))
+							table.insert(weaponRequirement, class.ItemClass.ItemClassCategory.Name)
 						end
 					end
 				end

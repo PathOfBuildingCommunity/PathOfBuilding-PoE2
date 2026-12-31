@@ -84,7 +84,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="You take {0}% more Damage from Hits while you have Runic Plates"
+				text="You take {0}% more Damage from [Hit|Hits] while you have Runic Plates"
 			},
 			[2]={
 				[1]={
@@ -97,7 +97,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="You take {0}% less Damage from Hits while you have Runic Plates"
+				text="You take {0}% less Damage from [Hit|Hits] while you have Runic Plates"
 			}
 		},
 		stats={

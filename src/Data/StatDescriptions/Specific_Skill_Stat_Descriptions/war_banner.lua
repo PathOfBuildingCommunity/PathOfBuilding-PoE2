@@ -22,7 +22,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Banner Aura radius is {0} metre"
+				text="Banner [Aura] radius is {0} metre"
 			},
 			[2]={
 				[1]={
@@ -35,7 +35,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Banner Aura radius is {0} metres"
+				text="Banner [Aura] radius is {0} metres"
 			}
 		},
 		stats={
@@ -51,7 +51,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Aura grants {0}% more Attack damage"
+				text="Aura grants {0}% more [Attack] damage"
 			},
 			[2]={
 				[1]={
@@ -64,7 +64,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Aura grants {0}% less Attack damage"
+				text="Aura grants {0}% less [Attack] damage"
 			}
 		},
 		stats={
@@ -80,7 +80,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Aura grants {0}% increased Accuracy Rating"
+				text="Aura grants {0}% increased [Accuracy|Accuracy Rating]"
 			},
 			[2]={
 				[1]={
@@ -93,7 +93,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Aura grants {0}% reduced Accuracy Rating"
+				text="Aura grants {0}% reduced [Accuracy|Accuracy Rating]"
 			}
 		},
 		stats={
@@ -109,7 +109,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Aura grants {0}% increased Attack Speed"
+				text="Aura grants {0}% increased [Attack] Speed"
 			},
 			[2]={
 				[1]={
@@ -122,7 +122,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Aura grants {0}% reduced Attack Speed"
+				text="Aura grants {0}% reduced [Attack] Speed"
 			}
 		},
 		stats={

@@ -105,7 +105,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} active Blade"
+				text="[Limit] {0} active Blade"
 			},
 			[2]={
 				limit={
@@ -114,7 +114,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} active Blades"
+				text="[Limit] {0} active Blades"
 			}
 		},
 		stats={
@@ -134,7 +134,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Blades charge for {0} second when Hit by Lightning beams"
+				text="Blades charge for {0} second when [Hit] by [Lightning] beams"
 			},
 			[2]={
 				[1]={
@@ -147,7 +147,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Blades charge for {0} seconds when Hit by Lightning beams"
+				text="Blades charge for {0} seconds when [Hit] by [Lightning] beams"
 			}
 		},
 		stats={

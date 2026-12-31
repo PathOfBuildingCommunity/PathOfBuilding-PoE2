@@ -91,7 +91,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} to Level of Supported Chaos Skills"
+				text="{0:+d} to Level of Supported [Chaos] Skills"
 			}
 		},
 		stats={
@@ -107,7 +107,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} to Level of Supported Cold Skills"
+				text="{0:+d} to Level of Supported [Cold] Skills"
 			}
 		},
 		stats={
@@ -123,7 +123,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} to Level of Supported Curse Skill Gems"
+				text="{0:+d} to Level of Supported [Curse] Skill Gems"
 			}
 		},
 		stats={
@@ -155,7 +155,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} to Level of Supported Fire Skills"
+				text="{0:+d} to Level of Supported [Fire] Skills"
 			}
 		},
 		stats={
@@ -171,7 +171,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} to Level of Supported Lightning Skills"
+				text="{0:+d} to Level of Supported [Lightning] Skills"
 			}
 		},
 		stats={
@@ -187,7 +187,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} to Level of Supported Minion Skills"
+				text="{0:+d} to Level of Supported [Minion] Skills"
 			}
 		},
 		stats={
@@ -203,7 +203,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} to Level of Supported Physical Skills"
+				text="{0:+d} to Level of Supported [Physical] Skills"
 			}
 		},
 		stats={
@@ -235,7 +235,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills require {0} Glory to use"
+				text="Supported Skills require {0} [Glory] to use"
 			}
 		},
 		stats={
@@ -251,7 +251,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported skills generate {0}% of Monster Power as Glory when you Hit with an Attack"
+				text="Supported skills generate {0}% of [Power|Monster Power] as [Glory] when you [Hit] with an [Attack]"
 			}
 		},
 		stats={
@@ -267,7 +267,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills can only have one active Totem"
+				text="Supported Skills can only have one active [Totem]"
 			}
 		},
 		stats={
@@ -283,7 +283,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Melee Physical Damage"
+				text="Supported Skills deal {0}% more [Melee] [Physical] Damage"
 			},
 			[2]={
 				[1]={
@@ -296,7 +296,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Melee Physical Damage"
+				text="Supported Skills deal {0}% less [Melee] [Physical] Damage"
 			}
 		},
 		stats={
@@ -312,7 +312,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Storm Skills have +{0} to Limit"
+				text="Supported [Storm] Skills have +{0} to [Limit]"
 			}
 		},
 		stats={
@@ -332,7 +332,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Supported Skills gain a Seal every {0} second"
+				text="Supported Skills gain a [Seal] every {0} second"
 			},
 			[2]={
 				[1]={
@@ -345,7 +345,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills gain a Seal every {0} seconds"
+				text="Supported Skills gain a [Seal] every {0} seconds"
 			}
 		},
 		stats={
@@ -361,7 +361,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Supported Skills gain a Seal every time you Block"
+				text="Supported Skills gain a [Seal] every time you [Block]"
 			},
 			[2]={
 				limit={
@@ -370,7 +370,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills gain a Seal every {0} times you Block"
+				text="Supported Skills gain a [Seal] every {0} times you [Block]"
 			}
 		},
 		stats={
@@ -386,7 +386,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Spells gain a Seal every {0}% of cast time"
+				text="Supported Spells gain a [Seal] every {0}% of cast time"
 			}
 		},
 		stats={
@@ -402,7 +402,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased Seal gain frequency"
+				text="Supported Skills have {0}% increased [Seal] gain frequency"
 			},
 			[2]={
 				[1]={
@@ -415,7 +415,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced Seal gain frequency"
+				text="Supported Skills have {0}% reduced [Seal] gain frequency"
 			}
 		},
 		stats={
@@ -431,7 +431,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Supported Skills have a maximum of {0} Seal"
+				text="Supported Skills have a maximum of {0} [Seal]"
 			},
 			[2]={
 				limit={
@@ -440,7 +440,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have a maximum of {0} Seals"
+				text="Supported Skills have a maximum of {0} [Seal|Seals]"
 			}
 		},
 		stats={
@@ -456,7 +456,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Supported Skills fire {0} additional Projectile per Seal broken"
+				text="Supported Skills fire {0} additional [Projectile] per [Seal] broken"
 			},
 			[2]={
 				limit={
@@ -465,7 +465,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills fire {0} additional Projectiles per Seal broken"
+				text="Supported Skills fire {0} additional [Projectile|Projectiles] per [Seal] broken"
 			}
 		},
 		stats={
@@ -481,7 +481,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills get {0}% increased area of effect per Seal broken"
+				text="Supported Skills get {0}% increased area of effect per [Seal] broken"
 			},
 			[2]={
 				[1]={
@@ -494,7 +494,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills get {0}% reduced area of effect per Seal broken"
+				text="Supported Skills get {0}% reduced area of effect per [Seal] broken"
 			}
 		},
 		stats={
@@ -510,7 +510,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Supported Spells Echo {0} time per Seal broken"
+				text="Supported Spells [Cascadable|Echo] {0} time per [Seal] broken"
 			},
 			[2]={
 				limit={
@@ -519,7 +519,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Spells Echo {0} times per Seal broken"
+				text="Supported Spells [Cascadable|Echo] {0} times per [Seal] broken"
 			}
 		},
 		stats={
@@ -535,7 +535,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Repeat {0} time per Seal broken"
+				text="Supported Skills [Repeat] {0} time per [Seal] broken"
 			}
 		},
 		stats={
@@ -638,7 +638,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Attack Skills deal {0}% more Damage while on Full Life"
+				text="Supported [Attack] Skills deal {0}% more Damage while on Full Life"
 			},
 			[2]={
 				[1]={
@@ -651,7 +651,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Attack Skills deal {0}% less Damage while on Full Life"
+				text="Supported [Attack] Skills deal {0}% less Damage while on Full Life"
 			}
 		},
 		stats={
@@ -667,7 +667,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Elemental Attack damage"
+				text="Supported Skills deal {0}% more [ElementalDamage|Elemental] [Attack] damage"
 			},
 			[2]={
 				[1]={
@@ -680,7 +680,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Elemental Attack damage"
+				text="Supported Skills deal {0}% less [ElementalDamage|Elemental] [Attack] damage"
 			}
 		},
 		stats={
@@ -696,7 +696,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Weapon Elemental Damage"
+				text="Supported Skills deal {0}% more Weapon [ElementalDamage|Elemental Damage]"
 			},
 			[2]={
 				[1]={
@@ -709,7 +709,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Weapon Elemental Damage"
+				text="Supported Skills deal {0}% less Weapon [ElementalDamage|Elemental Damage]"
 			}
 		},
 		stats={
@@ -812,7 +812,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Projectile Damage"
+				text="Supported Skills deal {0}% more [Projectile|Projectile] Damage"
 			},
 			[2]={
 				[1]={
@@ -825,7 +825,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Projectile Damage"
+				text="Supported Skills deal {0}% less [Projectile|Projectile] Damage"
 			}
 		},
 		stats={
@@ -870,7 +870,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Supported Skills Trigger Haemocrystals when they Hit a Bleeding target"
+				text="Supported Skills [Trigger] Haemocrystals when they [Hit] a [Bleeding] target"
 			},
 			[2]={
 				limit={
@@ -879,7 +879,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Trigger Haemocrystals when they Hit a Bleeding target"
+				text="Supported Skills [Trigger] Haemocrystals when they [Hit] a [Bleeding] target"
 			}
 		},
 		stats={
@@ -895,7 +895,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Haemocrystals fires {0:+d} Projectiles if Bleeding on target is Aggravated"
+				text="Haemocrystals fires {0:+d} [Projectile|Projectiles] if [Bleeding] on target is [Aggravate|Aggravated]"
 			}
 		},
 		stats={
@@ -1371,7 +1371,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased Aura Magnitudes"
+				text="Supported Skills have {0}% increased [Aura] [BuffMagnitude|Magnitudes]"
 			},
 			[2]={
 				[1]={
@@ -1384,7 +1384,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced Aura Magnitudes"
+				text="Supported Skills have {0}% reduced [Aura] [BuffMagnitude|Magnitudes]"
 			}
 		},
 		stats={
@@ -1400,7 +1400,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Critical Hit Chance"
+				text="Supported Skills have {0}% more [Critical|Critical Hit] Chance"
 			},
 			[2]={
 				[1]={
@@ -1413,7 +1413,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Critical Hit Chance"
+				text="Supported Skills have {0}% less [Critical|Critical Hit] Chance"
 			}
 		},
 		stats={
@@ -1429,7 +1429,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Mana Cost of Supported Skills Converted to Life Cost"
+				text="Mana Cost of Supported Skills [StatConversion|Converted] to Life Cost"
 			}
 		},
 		stats={
@@ -1493,7 +1493,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain {0} Life Flask, Mana Flask and Charm Charges when you kill an enemy with Supported Skills"
+				text="Gain {0} Life [Flask], Mana [Flask] and Charm Charges when you kill an enemy with Supported Skills"
 			}
 		},
 		stats={
@@ -1513,7 +1513,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Ignites inflicted by Supported Skills Spread to other\nenemies that stay within {0} metre for 0.5 seconds"
+				text="[Ignite|Ignites] inflicted by Supported Skills [AilmentSpread|Spread] to other\nenemies that stay within {0} metre for 0.5 seconds"
 			},
 			[2]={
 				[1]={
@@ -1526,7 +1526,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ignites inflicted by Supported Skills Spread to other\nenemies that stay within {0} metres for 0.5 seconds"
+				text="[Ignite|Ignites] inflicted by Supported Skills [AilmentSpread|Spread] to other\nenemies that stay within {0} metres for 0.5 seconds"
 			}
 		},
 		stats={
@@ -1558,7 +1558,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Kill enemies that have 10% Life or lower when Hit by Supported Skills"
+				text="Kill enemies that have 10% Life or lower when [Hit] by Supported Skills"
 			}
 		},
 		stats={
@@ -1574,7 +1574,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills' Projectile Attack Hits deal up to 30% more Damage to targets at the start of their movement, dealing less Damage to targets as the projectile travels farther"
+				text="Supported Skills' Projectile [Attack] Hits deal up to 30% more Damage to targets at the start of their movement, dealing less Damage to targets as the projectile travels farther"
 			}
 		},
 		stats={
@@ -1611,7 +1611,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="{0:+d} second to Totem duration"
+				text="{0:+d} second to [Totem] duration"
 			},
 			[2]={
 				[1]={
@@ -1625,7 +1625,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} seconds to Totem duration"
+				text="{0:+d} seconds to [Totem] duration"
 			},
 			[3]={
 				[1]={
@@ -1638,7 +1638,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Totem duration is {0} second"
+				text="[Totem] duration is {0} second"
 			},
 			[4]={
 				[1]={
@@ -1651,7 +1651,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Totem duration is {0} seconds"
+				text="[Totem] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -1667,7 +1667,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Projectiles from Supported Skills Pierce {0} additional Target"
+				text="[Projectile|Projectiles] from Supported Skills [Pierce|Pierce] {0} additional Target"
 			},
 			[2]={
 				limit={
@@ -1676,7 +1676,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Projectiles from Supported Skills Pierce {0} additional Targets"
+				text="[Projectile|Projectiles] from Supported Skills [Pierce|Pierce] {0} additional Targets"
 			}
 		},
 		stats={
@@ -1712,7 +1712,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain {0} Life Flask, Mana Flask and Charm Charges 4 seconds after you kill an enemy with Supported Skills"
+				text="Gain {0} Life [Flask], Mana [Flask] and Charm Charges 4 seconds after you kill an enemy with Supported Skills"
 			}
 		},
 		stats={
@@ -1748,7 +1748,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0:+d} to Ballista Totem Limit"
+				text="Supported Skills have {0:+d} to [Ballista] [Totem|Totem] Limit"
 			}
 		},
 		stats={
@@ -1764,7 +1764,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0:+d} to Totem Limit"
+				text="Supported Skills have {0:+d} to [Totem] Limit"
 			}
 		},
 		stats={
@@ -1825,7 +1825,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Supported Skills have {0}% chance to Blind Enemies on Hit"
+				text="Supported Skills have {0}% chance to [Blind] Enemies on [Hit]"
 			},
 			[2]={
 				limit={
@@ -1834,7 +1834,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Blind Enemies on Hit"
+				text="Supported Skills [Blind] Enemies on [Hit]"
 			}
 		},
 		stats={
@@ -1850,7 +1850,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased Blinding duration"
+				text="Supported Skills have {0}% increased [Blind|Blinding] duration"
 			},
 			[2]={
 				[1]={
@@ -1863,7 +1863,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced Blinding duration"
+				text="Supported Skills have {0}% reduced [Blind|Blinding] duration"
 			}
 		},
 		stats={
@@ -1879,7 +1879,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased Critical Hit Chance"
+				text="Supported Skills have {0}% increased [Critical|Critical Hit] Chance"
 			},
 			[2]={
 				[1]={
@@ -1892,7 +1892,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced Critical Hit Chance"
+				text="Supported Skills have {0}% reduced [Critical|Critical Hit] Chance"
 			}
 		},
 		stats={
@@ -1908,7 +1908,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Critical Hit Chance"
+				text="Supported Skills have {0}% more [Critical|Critical Hit] Chance"
 			},
 			[2]={
 				[1]={
@@ -1921,7 +1921,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Critical Hit Chance"
+				text="Supported Skills have {0}% less [Critical|Critical Hit] Chance"
 			}
 		},
 		stats={
@@ -1937,7 +1937,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased Critical Damage Bonus"
+				text="Supported Skills have {0}% increased [CriticalDamageBonus|Critical Damage Bonus]"
 			},
 			[2]={
 				[1]={
@@ -1950,7 +1950,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced Critical Damage Bonus"
+				text="Supported Skills have {0}% reduced [CriticalDamageBonus|Critical Damage Bonus]"
 			}
 		},
 		stats={
@@ -1966,7 +1966,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Penetrate {0}% Fire Resistance"
+				text="Supported Skills [Penetration|Penetrate] {0}% [Resistances|Fire Resistance]"
 			}
 		},
 		stats={
@@ -1982,7 +1982,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Penetrate {0}% Cold Resistance"
+				text="Supported Skills [Penetration|Penetrate] {0}% [Resistances|Cold Resistance]"
 			}
 		},
 		stats={
@@ -1998,7 +1998,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Penetrate {0}% Elemental Resistances"
+				text="Supported Skills [Penetration|Penetrate] {0}% [ElementalDamage|Elemental] [Resistances]"
 			}
 		},
 		stats={
@@ -2014,7 +2014,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Penetrate {0}% of Enemy Elemental Resistances"
+				text="Supported Skills [Penetration|Penetrate] {0}% of Enemy [ElementalDamage|Elemental] [Resistances]"
 			}
 		},
 		stats={
@@ -2030,7 +2030,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Penetrate {0}% Lightning Resistance"
+				text="Supported Skills [Penetration|Penetrate] {0}% [Resistances|Lightning Resistance]"
 			}
 		},
 		stats={
@@ -2046,7 +2046,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Chain {0:+d} times"
+				text="Supported Skills [Chain] {0:+d} times"
 			}
 		},
 		stats={
@@ -2062,7 +2062,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Chain {0}% more times"
+				text="Supported Skills [Chain|Chain] {0}% more times"
 			}
 		},
 		stats={
@@ -2078,7 +2078,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Projectiles from Supported Skills Split towards {0} targets"
+				text="Projectiles from Supported Skills [Split] towards {0} targets"
 			}
 		},
 		stats={
@@ -2094,7 +2094,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Projectiles from Supported Skills Fork"
+				text="[Projectile|Projectiles] from Supported Skills [Fork]"
 			}
 		},
 		stats={
@@ -2159,7 +2159,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Projectiles from Supported Skills have {1}% chance to Return to you"
+				text="[Projectile|Projectiles] from Supported Skills have {1}% chance to [Return] to you"
 			},
 			[2]={
 				limit={
@@ -2172,7 +2172,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Projectiles from Supported Skills Return to you"
+				text="[Projectile|Projectiles] from Supported Skills [Return] to you"
 			},
 			[3]={
 				limit={
@@ -2185,7 +2185,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Projectiles from Supported Skills Return to you"
+				text="[Projectile|Projectiles] from Supported Skills [Return] to you"
 			}
 		},
 		stats={
@@ -2202,7 +2202,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Hit damage after Chaining"
+				text="Supported Skills deal {0}% more [Hit] damage after [Chain|Chaining]"
 			},
 			[2]={
 				[1]={
@@ -2215,7 +2215,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Hit damage after Chaining"
+				text="Supported Skills deal {0}% less [Hit] damage after [Chain|Chaining]"
 			}
 		},
 		stats={
@@ -2231,7 +2231,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Damage with Hits"
+				text="Supported Skills deal {0}% more Damage with [Hit|Hits]"
 			},
 			[2]={
 				[1]={
@@ -2244,7 +2244,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Damage with Hits"
+				text="Supported Skills deal {0}% less Damage with [Hit|Hits]"
 			}
 		},
 		stats={
@@ -2351,7 +2351,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Damage with Hits for each Poison on the Enemy, up to {1}%"
+				text="Supported Skills deal {0}% more Damage with [Hit|Hits] for each [Poison] on the Enemy, up to {1}%"
 			},
 			[2]={
 				[1]={
@@ -2368,7 +2368,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% less Damage with Hits for each Poison on the Enemy, up to {1}%"
+				text="Supported Skills deal {0}% less Damage with [Hit|Hits] for each [Poison] on the Enemy, up to {1}%"
 			}
 		},
 		stats={
@@ -2414,7 +2414,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Projectiles from Supported Skills deal\n{0}% more Damage after Forking"
+				text="[Projectile|Projectiles] from Supported Skills deal\n{0}% more Damage after [Fork|Forking]"
 			},
 			[2]={
 				[1]={
@@ -2427,7 +2427,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Projectiles from Supported Skills deal\n{0}% less Damage after Forking"
+				text="[Projectile|Projectiles] from Supported Skills deal\n{0}% less Damage after [Fork|Forking]"
 			}
 		},
 		stats={
@@ -2443,7 +2443,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Magnitude of Poison inflicted with Supported Skills"
+				text="{0}% more [BuffMagnitude|Magnitude] of [Poison] inflicted with Supported Skills"
 			},
 			[2]={
 				[1]={
@@ -2456,7 +2456,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Magnitude of Poison inflicted with Supported Skills"
+				text="{0}% less [BuffMagnitude|Magnitude] of [Poison] inflicted with Supported Skills"
 			}
 		},
 		stats={
@@ -2530,7 +2530,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Spells deal {0}% more Hit Damage"
+				text="Supported [Spell|Spells] deal {0}% more [Hit] Damage"
 			},
 			[2]={
 				[1]={
@@ -2543,7 +2543,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Spells deal {0}% less Hit Damage"
+				text="Supported [Spell|Spells] deal {0}% less [Hit] Damage"
 			}
 		},
 		stats={
@@ -2588,7 +2588,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more non-Ailment Damage over Time"
+				text="Supported Skills deal {0}% more non-[Ailments|Ailment] Damage over Time"
 			},
 			[2]={
 				[1]={
@@ -2601,7 +2601,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less non-Ailment Damage over Time"
+				text="Supported Skills deal {0}% less non-[Ailments|Ailment] Damage over Time"
 			}
 		},
 		stats={
@@ -2617,7 +2617,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Magnitude of Damaging Ailments inflicted with Supported Skills"
+				text="{0}% more [BuffMagnitude|Magnitude] of [DamagingAilments|Damaging Ailments] inflicted with Supported Skills"
 			},
 			[2]={
 				[1]={
@@ -2630,7 +2630,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Magnitude of Damaging Ailments inflicted with Supported Skills"
+				text="{0}% less [BuffMagnitude|Magnitude] of [DamagingAilments|Damaging Ailments] inflicted with Supported Skills"
 			}
 		},
 		stats={
@@ -2704,7 +2704,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Magnitude of Damaging Ailments inflicted with Supported Skills"
+				text="{0}% more [BuffMagnitude|Magnitude] of [DamagingAilments|Damaging Ailments] inflicted with Supported Skills"
 			},
 			[2]={
 				[1]={
@@ -2717,7 +2717,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Magnitude of Damaging Ailments inflicted with Supported Skills"
+				text="{0}% less [BuffMagnitude|Magnitude] of [DamagingAilments|Damaging Ailments] inflicted with Supported Skills"
 			}
 		},
 		stats={
@@ -2762,7 +2762,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Physical Damage"
+				text="Supported Skills deal {0}% more [Physical] Damage"
 			},
 			[2]={
 				[1]={
@@ -2775,7 +2775,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Physical Damage"
+				text="Supported Skills deal {0}% less [Physical] Damage"
 			}
 		},
 		stats={
@@ -2849,7 +2849,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Elemental Damage"
+				text="Supported Skills deal {0}% more [ElementalDamage|Elemental Damage]"
 			},
 			[2]={
 				[1]={
@@ -2878,7 +2878,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Magnitude of Ignite inflicted with Supported Skills"
+				text="{0}% more [BuffMagnitude|Magnitude] of [Ignite] inflicted with Supported Skills"
 			},
 			[2]={
 				[1]={
@@ -2891,7 +2891,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Magnitude of Ignite inflicted with Supported Skills"
+				text="{0}% less [BuffMagnitude|Magnitude] of [Ignite] inflicted with Supported Skills"
 			}
 		},
 		stats={
@@ -2965,7 +2965,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal up to {0}% more Melee Damage to Enemies, based on proximity"
+				text="Supported Skills deal up to {0}% more [Melee] Damage to Enemies, based on proximity"
 			}
 		},
 		stats={
@@ -2981,7 +2981,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0} Life gained per Enemy Hit with Supported Attacks"
+				text="{0} Life gained per Enemy Hit with Supported [Attack|Attacks]"
 			},
 			[2]={
 				[1]={
@@ -2994,7 +2994,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0} Life lost per Enemy Hit with Supported Attacks"
+				text="{0} Life lost per Enemy Hit with Supported [Attack|Attacks]"
 			}
 		},
 		stats={
@@ -3010,7 +3010,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0} Mana gained per Enemy Hit with Supported Attacks"
+				text="{0} Mana gained per Enemy Hit with Supported [Attack|Attacks]"
 			},
 			[2]={
 				[1]={
@@ -3023,7 +3023,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0} Mana lost per Enemy Hit with Supported Attacks"
+				text="{0} Mana lost per Enemy Hit with Supported [Attack|Attacks]"
 			}
 		},
 		stats={
@@ -3139,7 +3139,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Supported Spells Echo {0} time"
+				text="Supported [Spell|Spells] [Cascadable|Echo] {0} time"
 			},
 			[2]={
 				limit={
@@ -3148,7 +3148,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Spells Echo {0} times"
+				text="Supported [Spell|Spells] [Cascadable|Echo] {0} times"
 			}
 		},
 		stats={
@@ -3193,7 +3193,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Melee Attack Speed"
+				text="Supported Skills have {0}% more [Melee] [Attack] Speed"
 			},
 			[2]={
 				[1]={
@@ -3206,7 +3206,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Melee Attack Speed"
+				text="Supported Skills have {0}% less [Melee] [Attack] Speed"
 			}
 		},
 		stats={
@@ -3222,7 +3222,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Attack Damage"
+				text="Supported Skills deal {0}% more [Attack] Damage"
 			},
 			[2]={
 				[1]={
@@ -3235,7 +3235,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Attack Damage"
+				text="Supported Skills deal {0}% less [Attack] Damage"
 			}
 		},
 		stats={
@@ -3415,7 +3415,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Supported Skills have a {0}% chance to apply Supported Curses on Hit"
+				text="Supported Skills have a {0}% chance to apply Supported [Curse|Curses] on Hit"
 			},
 			[2]={
 				limit={
@@ -3424,7 +3424,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills apply supported Curses on Hit"
+				text="Supported Skills apply supported [Curse|Curses] on Hit"
 			}
 		},
 		stats={
@@ -3440,7 +3440,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="You cannot Cast Supported Curse Spells"
+				text="You cannot Cast Supported [Curse] Spells"
 			}
 		},
 		stats={
@@ -3456,7 +3456,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Supported Attacks have a {0}% chance to Trigger a Supported Spell when you Crit an Enemy"
+				text="Supported [Attack|Attacks] have a {0}% chance to Trigger a Supported Spell when you Crit an Enemy"
 			},
 			[2]={
 				limit={
@@ -3465,7 +3465,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Attacks will Trigger a Supported Spell when you Crit an Enemy"
+				text="Supported [Attack|Attacks] will Trigger a Supported Spell when you Crit an Enemy"
 			}
 		},
 		stats={
@@ -3481,7 +3481,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Supported Melee Attacks have a {0}% chance to Trigger a Supported Spell on kill"
+				text="Supported [Melee] [Attack|Attacks] have a {0}% chance to [Trigger] a Supported [Spell] on kill"
 			},
 			[2]={
 				limit={
@@ -3490,7 +3490,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Melee Attacks will Trigger a Supported Spell on kill"
+				text="Supported [Melee] [Attack|Attacks] will [Trigger] a Supported [Spell] on kill"
 			}
 		},
 		stats={
@@ -3506,7 +3506,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Trigger Doom Blast when Curses from Supported Skills are removed"
+				text="Trigger Doom Blast when [Curse|Curses] from Supported Skills are removed"
 			}
 		},
 		stats={
@@ -3522,7 +3522,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Trigger Doom Blast when targets Cursed by Supported Skills are killed"
+				text="Trigger Doom Blast when targets [Curse|Cursed] by Supported Skills are killed"
 			}
 		},
 		stats={
@@ -3571,7 +3571,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Spells Trigger Fragment Self"
+				text="Supported [Spell|Spells] [Trigger] Fragment Self"
 			}
 		},
 		stats={
@@ -3640,7 +3640,7 @@ return {
 						[2]=99
 					}
 				},
-				text="{0}% chance to Trigger Supported Spells when you fire Projectiles from a Non-Triggered Wand Attack"
+				text="{0}% chance to Trigger Supported Spells when you fire Projectiles from a Non-Triggered Wand [Attack]"
 			},
 			[2]={
 				limit={
@@ -3649,7 +3649,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Trigger Supported Spells when you fire Projectiles from a Non-Triggered Wand Attack"
+				text="Trigger Supported Spells when you fire Projectiles from a Non-Triggered Wand [Attack]"
 			}
 		},
 		stats={
@@ -3728,7 +3728,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Curses have {0}% increased Magnitudes"
+				text="Supported [Curse|Curses] have {0}% increased [BuffMagnitude|Magnitudes]"
 			},
 			[2]={
 				[1]={
@@ -3741,7 +3741,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Curses have {0}% reduced Magnitudes"
+				text="Supported [Curse|Curses] have {0}% reduced [BuffMagnitude|Magnitudes]"
 			}
 		},
 		stats={
@@ -3757,7 +3757,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Effect of Supported Curses"
+				text="{0}% more Effect of Supported [Curse|Curses]"
 			},
 			[2]={
 				[1]={
@@ -3770,7 +3770,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Effect of Supported Curses"
+				text="{0}% less Effect of Supported [Curse|Curses]"
 			}
 		},
 		stats={
@@ -3786,7 +3786,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Curses have {0}% more Magnitudes"
+				text="Supported [Curse|Curses] have {0}% more [BuffMagnitude|Magnitudes]"
 			},
 			[2]={
 				[1]={
@@ -3799,7 +3799,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Curses have {0}% less Magnitudes"
+				text="Supported [Curse|Curses] have {0}% less [BuffMagnitude|Magnitudes]"
 			}
 		},
 		stats={
@@ -3815,7 +3815,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Curses have {0}% more Magnitudes"
+				text="Supported [Curse|Curses] have {0}% more [BuffMagnitude|Magnitudes]"
 			},
 			[2]={
 				[1]={
@@ -3828,7 +3828,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Curses have {0}% less Magnitudes"
+				text="Supported [Curse|Curses] have {0}% less [BuffMagnitude|Magnitudes]"
 			}
 		},
 		stats={
@@ -3873,7 +3873,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Attack Speed"
+				text="Supported Skills have {0}% more [Attack] Speed"
 			},
 			[2]={
 				[1]={
@@ -3886,7 +3886,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Attack Speed"
+				text="Supported Skills have {0}% less [Attack] Speed"
 			}
 		},
 		stats={
@@ -3906,7 +3906,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Inflicts Bleeding on Hit for {0} seconds"
+				text="Inflicts [Bleeding|Bleeding] on [Hit] for {0} seconds"
 			}
 		},
 		stats={
@@ -3938,7 +3938,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Melee Physical Damage against Bleeding enemies"
+				text="Supported Skills deal {0}% more [Melee] [Physical] Damage against [Bleeding] enemies"
 			},
 			[2]={
 				[1]={
@@ -3951,7 +3951,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Melee Physical Damage against Bleeding enemies"
+				text="Supported Skills deal {0}% less [Melee] [Physical] Damage against [Bleeding] enemies"
 			}
 		},
 		stats={
@@ -3967,7 +3967,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Projectile Speed"
+				text="Supported Skills have {0}% more [Projectile|Projectile] Speed"
 			},
 			[2]={
 				[1]={
@@ -3980,7 +3980,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Projectile Speed"
+				text="Supported Skills have {0}% less [Projectile|Projectile] Speed"
 			}
 		},
 		stats={
@@ -4138,7 +4138,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Supported Skills have a {0}% chance to grant Elusive on Critical Hit"
+				text="Supported Skills have a {0}% chance to grant Elusive on [Critical|Critical Hit]"
 			},
 			[2]={
 				limit={
@@ -4147,7 +4147,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills grant Elusive on Critical Hit"
+				text="Supported Skills grant Elusive on [Critical|Critical Hit]"
 			}
 		},
 		stats={
@@ -4163,7 +4163,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Poison Enemies on Hit"
+				text="Supported Skills [Poison] Enemies on [Hit]"
 			}
 		},
 		stats={
@@ -4179,7 +4179,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% chance to Poison on Hit"
+				text="Supported Skills have {0}% chance to [Poison|Poison] on [Hit]"
 			}
 		},
 		stats={
@@ -4195,7 +4195,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Supported Skills have {0}% chance to inflict Withered on Hit"
+				text="Supported Skills have {0}% chance to inflict [Withered|Withered] on [Hit]"
 			},
 			[2]={
 				limit={
@@ -4204,7 +4204,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills always inflict Withered on Hit"
+				text="Supported Skills always inflict [Withered|Withered] on [Hit]"
 			}
 		},
 		stats={
@@ -4220,7 +4220,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills cannot inflict Elemental Ailments"
+				text="Supported Skills cannot inflict [ElementalAilments|Elemental Ailments]"
 			}
 		},
 		stats={
@@ -4236,7 +4236,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0:+d}% to Critical Damage Bonus while Elusive"
+				text="Supported Skills have {0:+d}% to [CriticalDamageBonus|Critical Damage Bonus] while Elusive"
 			}
 		},
 		stats={
@@ -4260,7 +4260,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Gain Arcane Surge for {1} second after Spending a total of {0}% of your Maximum Mana on Supported Skills"
+				text="Gain [ArcaneSurge|Arcane Surge] for {1} second after Spending a total of {0}% of your Maximum Mana on Supported Skills"
 			},
 			[2]={
 				[1]={
@@ -4277,7 +4277,7 @@ return {
 						[2]=8000
 					}
 				},
-				text="Gain Arcane Surge after Spending a total of {0}% of your Maximum Mana on Supported Skills"
+				text="Gain [ArcaneSurge|Arcane Surge] after Spending a total of {0}% of your Maximum Mana on Supported Skills"
 			},
 			[3]={
 				[1]={
@@ -4294,7 +4294,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain Arcane Surge for {1} seconds after Spending a total of {0}% of your Maximum Mana on Supported Skills"
+				text="Gain [ArcaneSurge|Arcane Surge] for {1} seconds after Spending a total of {0}% of your Maximum Mana on Supported Skills"
 			}
 		},
 		stats={
@@ -4377,7 +4377,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Withered lasts {0} second"
+				text="[Withered] lasts {0} second"
 			},
 			[2]={
 				[1]={
@@ -4390,7 +4390,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Withered lasts {0} seconds"
+				text="[Withered] lasts {0} seconds"
 			}
 		},
 		stats={
@@ -4410,7 +4410,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Withered lasts {0} second"
+				text="[Withered] lasts {0} second"
 			},
 			[2]={
 				[1]={
@@ -4423,7 +4423,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Withered lasts {0} seconds"
+				text="[Withered] lasts {0} seconds"
 			}
 		},
 		stats={
@@ -4443,7 +4443,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Every second use of Supported Attacks causes {1}% more Stun Buildup"
+				text="Every second use of Supported [Attack|Attacks] causes {1}% more [Stun|Stun Buildup]"
 			},
 			[2]={
 				limit={
@@ -4456,7 +4456,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Every third use of Supported Attacks causes {1}% more Stun Buildup"
+				text="Every third use of Supported [Attack|Attacks] causes {1}% more [Stun|Stun Buildup]"
 			},
 			[3]={
 				limit={
@@ -4469,7 +4469,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Every fourth use of Supported Attacks causes {1}% more Stun Buildup"
+				text="Every fourth use of Supported [Attack|Attacks] causes {1}% more [Stun|Stun Buildup]"
 			},
 			[4]={
 				limit={
@@ -4482,7 +4482,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Every fifth use of Supported Attacks causes {1}% more Stun Buildup"
+				text="Every fifth use of Supported [Attack|Attacks] causes {1}% more [Stun|Stun Buildup]"
 			},
 			[5]={
 				limit={
@@ -4495,7 +4495,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Every sixth use of Supported Attacks causes {1}% more Stun Buildup"
+				text="Every sixth use of Supported [Attack|Attacks] causes {1}% more [Stun|Stun Buildup]"
 			},
 			[6]={
 				limit={
@@ -4508,7 +4508,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Every seventh use of Supported Attacks causes {1}% more Stun Buildup"
+				text="Every seventh use of Supported [Attack|Attacks] causes {1}% more [Stun|Stun Buildup]"
 			}
 		},
 		stats={
@@ -4525,7 +4525,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Enemies affected by Curses from Supported Skills are Pacified for the final {0}% of Supported Curse's duration"
+				text="Enemies affected by [Curse|Curses] from Supported Skills are [Pacify|Pacified] for the final {0}% of Supported [Curse|Curse's] duration"
 			}
 		},
 		stats={
@@ -4541,7 +4541,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Supported Skills Consume Ignite on Enemies they Hit, creating a Flame Pillar"
+				text="Supported Skills [Consume] [Ignite] on Enemies they [Hit], creating a Flame Pillar"
 			},
 			[2]={
 				limit={
@@ -4550,7 +4550,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Consume Ignite on Enemies they Hit, creating {0} Flame Pillars"
+				text="Supported Skills [Consume] [Ignite] on Enemies they [Hit], creating {0} Flame Pillars"
 			}
 		},
 		stats={
@@ -4566,7 +4566,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Totems created by Supported\nSkills have {0}% more maximum Life"
+				text="[Totem|Totems] created by Supported\nSkills have {0}% more maximum Life"
 			},
 			[2]={
 				[1]={
@@ -4579,7 +4579,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Totems created by Supported\nSkills have {0}% less maximum Life"
+				text="[Totem|Totems] created by Supported\nSkills have {0}% less maximum Life"
 			}
 		},
 		stats={
@@ -4620,7 +4620,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Magnitude of Chill inflicted with Supported Skills"
+				text="{0}% more [BuffMagnitude|Magnitude] of [Chill] inflicted with Supported Skills"
 			},
 			[2]={
 				[1]={
@@ -4633,7 +4633,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Magnitude of Chill inflicted with Supported Skills"
+				text="{0}% less [BuffMagnitude|Magnitude] of [Chill] inflicted with Supported Skills"
 			}
 		},
 		stats={
@@ -4649,7 +4649,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased Chill Duration on Enemies"
+				text="Supported Skills have {0}% increased [Chill|Chill] Duration on Enemies"
 			},
 			[2]={
 				[1]={
@@ -4662,7 +4662,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced Chill Duration on Enemies"
+				text="Supported Skills have {0}% reduced [Chill|Chill] Duration on Enemies"
 			}
 		},
 		stats={
@@ -4678,7 +4678,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minions from Supported Skills have {0:+d}% to all Elemental Resistances"
+				text="[Minion|Minions] from Supported Skills have {0:+d}% to all Elemental [Resistances]"
 			}
 		},
 		stats={
@@ -4694,7 +4694,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minions from Supported Skills have {0:+d}% to all Maximum Elemental Resistances"
+				text="[Minion|Minions] from Supported Skills have {0:+d}% to all [MaximumResistances|Maximum Elemental Resistances]"
 			}
 		},
 		stats={
@@ -4710,7 +4710,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Totems summoned by Supported Skills have {0:+d}% to all Maximum Elemental Resistances"
+				text="[Totem|Totems] summoned by Supported Skills have {0:+d}% to all [MaximumResistances|Maximum Elemental Resistances]"
 			}
 		},
 		stats={
@@ -4726,7 +4726,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased Attack Speed if\nused in Weapon Set I"
+				text="Supported Skills have {0}% increased [Attack] Speed if\nused in [WeaponSets|Weapon Set] I"
 			},
 			[2]={
 				[1]={
@@ -4739,7 +4739,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced Attack Speed if\nused in Seapon Set I"
+				text="Supported Skills have {0}% reduced [Attack] Speed if\nused in [WeaponSets|Seapon Set] I"
 			}
 		},
 		stats={
@@ -4755,7 +4755,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Damage if\nused in Weapon Set I"
+				text="Supported Skills deal {0}% more Damage if\nused in [WeaponSets|Weapon Set] I"
 			},
 			[2]={
 				[1]={
@@ -4768,7 +4768,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Damage if\nused in Weapon Set I"
+				text="Supported Skills deal {0}% less Damage if\nused in [WeaponSets|Weapon Set] I"
 			}
 		},
 		stats={
@@ -4784,7 +4784,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased Attack Speed if\nused in Weapon Set II"
+				text="Supported Skills have {0}% increased [Attack] Speed if\nused in [WeaponSets|Weapon Set] II"
 			},
 			[2]={
 				[1]={
@@ -4797,7 +4797,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced Attack Speed if\nused in Weapon Set II"
+				text="Supported Skills have {0}% reduced [Attack] Speed if\nused in [WeaponSets|Weapon Set] II"
 			}
 		},
 		stats={
@@ -4813,7 +4813,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Damage if\nused in Weapon Set II"
+				text="Supported Skills deal {0}% more Damage if\nused in [WeaponSets|Weapon Set] II"
 			},
 			[2]={
 				[1]={
@@ -4826,7 +4826,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Damage if\nused in Weapon Set II"
+				text="Supported Skills deal {0}% less Damage if\nused in [WeaponSets|Weapon Set] II"
 			}
 		},
 		stats={
@@ -4846,7 +4846,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minions from Supported Skills take {0}% of their maximum Life as Fire Damage per second"
+				text="[Minion|Minions] from Supported Skills take {0}% of their maximum Life as [Fire] Damage per second"
 			}
 		},
 		stats={
@@ -4895,7 +4895,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minions from Supported Skills deal {0}% of their maximum Life as Fire Damage per second to nearby Enemies"
+				text="[Minion|Minions] from Supported Skills deal {0}% of their maximum Life as [Fire] Damage per second to nearby Enemies"
 			}
 		},
 		stats={
@@ -4931,7 +4931,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Supported Skills are Ancestrally Boosted\nonce every {0} second"
+				text="Supported Skills are [AncestralBoost|Ancestrally Boosted]\nonce every {0} second"
 			},
 			[2]={
 				[1]={
@@ -4944,7 +4944,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills are Ancestrally Boosted\nonce every {0} seconds"
+				text="Supported Skills are [AncestralBoost|Ancestrally Boosted]\nonce every {0} seconds"
 			}
 		},
 		stats={
@@ -4964,7 +4964,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Attacks with Supported Skill are Ancestrally Boosted, no more than once every {0} seconds"
+				text="[Attack|Attacks] with Supported Skill are [AncestralBoost|Ancestrally Boosted], no more than once every {0} seconds"
 			}
 		},
 		stats={
@@ -4980,7 +4980,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Final Strike of Supported Skill is Ancestrally Boosted"
+				text="[FinalStrike|Final Strike] of Supported Skill is [AncestralBoost|Ancestrally Boosted]"
 			}
 		},
 		stats={
@@ -5000,7 +5000,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Supported Fire Spells consume an Endurance Charge to become Ancestrally Boosted"
+				text="Supported [Fire] [Spell|Spells] consume an [Charges|Endurance Charge] to become [AncestralBoost|Ancestrally Boosted]"
 			},
 			[2]={
 				[1]={
@@ -5013,7 +5013,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Fire Spells consume {0} Endurance Charges to become Ancestrally Boosted"
+				text="Supported [Fire] [Spell|Spells] consume {0} [Charges|Endurance Charges] to become [AncestralBoost|Ancestrally Boosted]"
 			}
 		},
 		stats={
@@ -5029,7 +5029,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Strikes are Ancestrally Boosted"
+				text="Supported [Strike|Strikes] are [AncestralBoost|Ancestrally Boosted]"
 			}
 		},
 		stats={
@@ -5049,7 +5049,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Fire Spells are Ancestrally Boosted, no more than once every {0} seconds"
+				text="Supported [Fire] [Spell|Spells] are [AncestralBoost|Ancestrally Boosted], no more than once every {0} seconds"
 			}
 		},
 		stats={
@@ -5069,7 +5069,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Supported Skills are Lunaris Boosted\nonce every {0} second"
+				text="Supported Skills are [LunarisBoost|Lunaris Boosted]\nonce every {0} second"
 			},
 			[2]={
 				[1]={
@@ -5082,7 +5082,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills are Lunaris Boosted\nonce every {0} seconds"
+				text="Supported Skills are [LunarisBoost|Lunaris Boosted]\nonce every {0} seconds"
 			}
 		},
 		stats={
@@ -5102,7 +5102,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Supported Skills are Vampirically Boosted\nonce every {0} second"
+				text="Supported Skills are [VampiricBoost|Vampirically Boosted]\nonce every {0} second"
 			},
 			[2]={
 				[1]={
@@ -5115,7 +5115,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills are Vampirically Boosted\nonce every {0} seconds"
+				text="Supported Skills are [VampiricBoost|Vampirically Boosted]\nonce every {0} seconds"
 			}
 		},
 		stats={
@@ -5131,7 +5131,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills are Vampirically Boosted"
+				text="Supported Skills are [VampiricBoost|Vampirically Boosted]"
 			}
 		},
 		stats={
@@ -5205,7 +5205,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hits with Supported Skills for which the highest Damage Type is Elemental cause you to gain 25 Affinity of other Elements per second for 2 seconds\nLose 5 Affinity per second of each Element you are not gaining"
+				text="Hits with Supported Skills for which the highest Damage Type is Elemental cause you to gain 25 [Affinity] of other Elements per second for 2 seconds\nLose 5 [Affinity] per second of each Element you are not gaining"
 			}
 		},
 		stats={
@@ -5221,7 +5221,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Elemental Damage per 5 of lowest Affinity"
+				text="Supported Skills deal {0}% more Elemental Damage per 5 of lowest [Affinity]"
 			},
 			[2]={
 				[1]={
@@ -5234,7 +5234,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Elemental Damage per 5 of lowest Affinity"
+				text="Supported Skills deal {0}% less Elemental Damage per 5 of lowest [Affinity]"
 			}
 		},
 		stats={
@@ -5250,7 +5250,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills penetrate {0}% Elemental Resistances while each Affinity is at least 25"
+				text="Supported Skills penetrate {0}% Elemental Resistances while each [Affinity] is at least 25"
 			}
 		},
 		stats={
@@ -5266,7 +5266,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased Attack and Cast Speed while each Affinity is at least 25"
+				text="Supported Skills have {0}% increased [Attack] and Cast Speed while each [Affinity] is at least 25"
 			},
 			[2]={
 				[1]={
@@ -5279,7 +5279,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced Attack and Cast Speed while each Affinity is at least 25"
+				text="Supported Skills have {0}% reduced [Attack] and Cast Speed while each [Affinity] is at least 25"
 			}
 		},
 		stats={
@@ -5410,7 +5410,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills cost an additional {0}% of\nmaximum Runic Ward"
+				text="Supported Skills cost an additional {0}% of\nmaximum [Ward|Runic Ward]"
 			}
 		},
 		stats={
@@ -5426,7 +5426,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills cannot deal Critical Hits"
+				text="Supported Skills cannot deal [Critical|Critical Hits]"
 			}
 		},
 		stats={
@@ -5442,7 +5442,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Projectiles from Supported Skills Pierce all Targets"
+				text="[Projectile|Projectiles] from Supported Skills [Pierce] all Targets"
 			}
 		},
 		stats={
@@ -5458,7 +5458,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills can gain up to {0} Combo\nSupported Skills expend all Combo on use"
+				text="Supported Skills can gain up to {0} [Combo]\nSupported Skills expend all [Combo] on use"
 			}
 		},
 		stats={
@@ -5474,7 +5474,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills can gain Combo\nSupported Skills expend all Combo on use"
+				text="Supported Skills can gain [Combo]\nSupported Skills expend all [Combo] on use"
 			}
 		},
 		stats={
@@ -5490,7 +5490,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills indicate one of four directions\nIndicated direction changes when an Attack with Supported Skill matches indicated direction"
+				text="Supported Skills indicate one of four directions\nIndicated direction changes when an [Attack] with Supported Skill matches indicated direction"
 			}
 		},
 		stats={
@@ -5506,7 +5506,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills cannot Ignite"
+				text="Supported Skills cannot [Ignite]"
 			}
 		},
 		stats={
@@ -5522,7 +5522,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Cannot inflict Shock"
+				text="Supported Skills Cannot inflict [Shock|Shock]"
 			}
 		},
 		stats={
@@ -5538,7 +5538,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Cannot Contribute to Electrocution Buildup"
+				text="Supported Skills Cannot [Contributes|Contribute] to [Electrocute|Electrocution] Buildup"
 			}
 		},
 		stats={
@@ -5554,7 +5554,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Spells Cast by Totems created by Supported Skills have {0}% increased Cast Speed"
+				text="[Spell|Spells] Cast by [Totem|Totems] created by Supported Skills have {0}% increased Cast Speed"
 			}
 		},
 		stats={
@@ -5570,7 +5570,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Attacks used by Totems created by Supported Skills have {0}% increased Attack Speed"
+				text="[Attack|Attacks] used by [Totem|Totems] created by Supported Skills have {0}% increased [Attack] Speed"
 			}
 		},
 		stats={
@@ -5615,7 +5615,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Chaos Damage from Hits with Supported Skills also Contributes to Shock Chance"
+				text="[Chaos] Damage from [Hit|Hits] with Supported Skills also [Contributes|Contributes] to [Shock] Chance"
 			}
 		},
 		stats={
@@ -5635,7 +5635,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Supported Skills grant Overflowing Chalice for {0} second per 1 second of their cooldown"
+				text="Supported Skills grant [OverflowingChalice|Overflowing Chalice] for {0} second per 1 second of their cooldown"
 			},
 			[2]={
 				[1]={
@@ -5648,7 +5648,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills grant Overflowing Chalice for {0} seconds per 1 second of their cooldown"
+				text="Supported Skills grant [OverflowingChalice|Overflowing Chalice] for {0} seconds per 1 second of their cooldown"
 			}
 		},
 		stats={
@@ -5664,7 +5664,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more damage if you've\nused a Life Flask in the past 8 seconds"
+				text="Supported Skills deal {0}% more damage if you've\nused a Life [Flask] in the past 8 seconds"
 			},
 			[2]={
 				[1]={
@@ -5677,7 +5677,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less damage if you've\nused a Life Flask in the past 8 seconds"
+				text="Supported Skills deal {0}% less damage if you've\nused a Life [Flask] in the past 8 seconds"
 			}
 		},
 		stats={
@@ -5693,7 +5693,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased Mana\nCost Efficiency during effect of any Mana Flask"
+				text="Supported Skills have {0}% increased Mana\nCost [Efficiency] during effect of any Mana [Flask]"
 			}
 		},
 		stats={
@@ -5709,7 +5709,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills gain Medved's Felling if able to pay the cost of {0}% of maximum Life per 5 Rage"
+				text="Supported Skills gain [MedvedsFelling|Medved's Felling] if able to pay the cost of {0}% of maximum Life per 5 [Rage]"
 			}
 		},
 		stats={
@@ -5726,7 +5726,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% chance to Crush Enemies for 4 seconds on Hit"
+				text="{0}% chance to [Crushed|Crush] Enemies for 4 seconds on Hit"
 			},
 			[2]={
 				limit={
@@ -5764,7 +5764,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Gain {0} Guard on using Supported Skill, no more than once every second"
+				text="Gain {0} [Guard] on using Supported Skill, no more than once every second"
 			},
 			[2]={
 				[1]={
@@ -5781,7 +5781,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain {0} Guard on using Supported Skill, no more than once every {1} seconds"
+				text="Gain {0} [Guard] on using Supported Skill, no more than once every {1} seconds"
 			}
 		},
 		stats={
@@ -5802,7 +5802,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Crush targets they Hit for {0} seconds"
+				text="Supported Skills [Crushed|Crush] targets they [Hit] for {0} seconds"
 			}
 		},
 		stats={
@@ -5822,7 +5822,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Guard duration is {1} second"
+				text="[Guard] duration is {1} second"
 			},
 			[2]={
 				[1]={
@@ -5835,7 +5835,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Guard duration is {1} seconds"
+				text="[Guard] duration is {1} seconds"
 			}
 		},
 		stats={
@@ -5851,7 +5851,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hits against targets Crushed by Supported Skills Break Armour equal to {0}% of Physical damage dealt"
+				text="[Hit|Hits] against targets [Crushed|Crushed] by Supported Skills [ArmourBreak|Break Armour] equal to {0}% of [Physical] damage dealt"
 			}
 		},
 		stats={
@@ -5867,7 +5867,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Attacks with Supported Skills create a Spectral Projectile"
+				text="[Attack|Attacks] with Supported Skills create a Spectral Projectile"
 			}
 		},
 		stats={
@@ -5949,7 +5949,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Gain Honed Edge for {0} second when a Supported Skill Dismembers a target"
+				text="Gain Honed Edge for {0} second when a Supported Skill [Dismember|Dismembers] a target"
 			},
 			[2]={
 				[1]={
@@ -5962,7 +5962,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain Honed Edge for {0} seconds when a Supported Skill Dismembers a target"
+				text="Gain Honed Edge for {0} seconds when a Supported Skill [Dismember|Dismembers] a target"
 			}
 		},
 		stats={
@@ -5978,7 +5978,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Honed Edge grants {0}% of damage Gained as Physical damage"
+				text="Honed Edge grants {0}% of damage [Gain|Gained] as [Physical] damage"
 			}
 		},
 		stats={
@@ -6010,7 +6010,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Traps thrown by Supported Skills land in front of you and run at enemies, Triggering once in range"
+				text="[Trap|Traps] thrown by Supported Skills land in front of you and run at enemies, [Trigger|Triggering] once in range"
 			}
 		},
 		stats={
@@ -6030,7 +6030,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Consume a Frenzy Charge if able to cause Buried Blades they Trigger to create Chilled Ground"
+				text="Supported Skills [Consume] a [Charges|Frenzy Charge] if able to cause [BuriedBlade|Buried Blades] they [Trigger] to create [ChilledGround|Chilled Ground]"
 			}
 		},
 		stats={
@@ -6046,7 +6046,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Hits from Supported Skills inflict {0} Wind Blade"
+				text="[Hit|Hits] from Supported Skills inflict {0} [WindBlades|Wind Blade]"
 			},
 			[2]={
 				limit={
@@ -6055,7 +6055,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hits from Supported Skills inflict {0} Wind Blades"
+				text="[Hit|Hits] from Supported Skills inflict {0} [WindBlades|Wind Blades]"
 			}
 		},
 		stats={
@@ -6116,7 +6116,7 @@ return {
 						[2]=100
 					}
 				},
-				text="Increases and Reductions to Spell Damage also apply to Attack Damage from this Skill"
+				text="Increases and Reductions to Spell Damage also apply to [Attack] Damage from this Skill"
 			},
 			[2]={
 				limit={
@@ -6125,7 +6125,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Increases and Reductions to Spell Damage also apply to Attack Damage from this Skill at {0}% of their value"
+				text="Increases and Reductions to Spell Damage also apply to [Attack] Damage from this Skill at {0}% of their value"
 			}
 		},
 		stats={
@@ -6141,7 +6141,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gains {0}% of Physical damage as Fire damage"
+				text="[Gain|Gains] {0}% of [Physical] damage as [Fire] damage"
 			}
 		},
 		stats={
@@ -6157,7 +6157,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Electrocute Primed enemies on Hit"
+				text="Supported Skills [Electrocute] [PrimedElectrocution|Primed] enemies on [Hit]"
 			}
 		},
 		stats={
@@ -6173,7 +6173,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Crossbow Ammunition Skills cannot Reload"
+				text="Supported [Crossbow] [Ammunition] Skills cannot [Reload]"
 			}
 		},
 		stats={
@@ -6189,7 +6189,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Electrocution Duration"
+				text="Supported Skills have {0}% more [Electrocute|Electrocution] Duration"
 			},
 			[2]={
 				[1]={
@@ -6202,7 +6202,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Electrocution Duration"
+				text="Supported Skills have {0}% less [Electrocute|Electrocution] Duration"
 			}
 		},
 		stats={
@@ -6218,7 +6218,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills gain Glory equal to {0}% of\n Life spent on other Skills"
+				text="Supported Skills gain [Glory] equal to {0}% of\n Life spent on other Skills"
 			}
 		},
 		stats={
@@ -6251,7 +6251,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Cannot inflict Freeze, Shock or Ignite"
+				text="Supported Skills Cannot inflict [Freeze], [Shock] or [Ignite]"
 			}
 		},
 		stats={
@@ -6267,7 +6267,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Supported Skills have {0}% chance to gain a Power Charge on Critical Hit"
+				text="Supported Skills have {0}% chance to gain a Power Charge on [Critical|Critical Hit]"
 			},
 			[2]={
 				limit={
@@ -6276,7 +6276,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills gain a Power Charge on Critical Hit"
+				text="Supported Skills gain a Power Charge on [Critical|Critical Hit]"
 			}
 		},
 		stats={
@@ -6292,7 +6292,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% chance to gain a Power Charge on kill"
+				text="Supported Skills have {0}% chance to gain a [Charges|Power Charge] on kill"
 			}
 		},
 		stats={
@@ -6308,7 +6308,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal added Cold damage equal\nto {0}% of Runic Ward cost"
+				text="Supported Skills deal added [Cold] damage equal\nto {0}% of [Ward|Runic Ward] cost"
 			}
 		},
 		stats={
@@ -6378,7 +6378,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal added Physical damage equal\nto {0}% of Runic Ward cost"
+				text="Supported Skills deal added [Physical] damage equal\nto {0}% of [Ward|Runic Ward] cost"
 			}
 		},
 		stats={
@@ -6398,7 +6398,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="{0:+d} second to Supported Skills' base Combo loss timer"
+				text="{0:+d} second to Supported Skills' base [Combo] loss timer"
 			},
 			[2]={
 				[1]={
@@ -6411,7 +6411,7 @@ return {
 						[2]=-1000
 					}
 				},
-				text="{0:+d} second to Supported Skills' base Combo loss timer"
+				text="{0:+d} second to Supported Skills' base [Combo] loss timer"
 			},
 			[3]={
 				[1]={
@@ -6424,7 +6424,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} seconds to Supported Skills' base Combo loss timer"
+				text="{0:+d} seconds to Supported Skills' base [Combo] loss timer"
 			}
 		},
 		stats={
@@ -6444,7 +6444,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0:+d}% to Critical Hit Chance"
+				text="Supported Skills have {0:+d}% to [Critical|Critical Hit] Chance"
 			}
 		},
 		stats={
@@ -6460,7 +6460,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills  have {0:+d}% more Freeze buildup against Chilled Enemies"
+				text="Supported Skills  have {0:+d}% more [Freeze] buildup against [Chill|Chilled Enemies]"
 			}
 		},
 		stats={
@@ -6476,7 +6476,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Supported Strike Skills have a {0}% chance to build an additional Combo on Hit"
+				text="Supported [Strike] Skills have a {0}% chance to build an additional [Combo] on [Hit]"
 			},
 			[2]={
 				limit={
@@ -6485,7 +6485,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Strike Skills build an additional Combo on Hit"
+				text="Supported [Strike] Skills build an additional [Combo] on [Hit]"
 			}
 		},
 		stats={
@@ -6505,7 +6505,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {:+d}% to Critical Hit Chance while Dead"
+				text="Supported Skills have {:+d}% to [Critical|Critical Hit] Chance while Dead"
 			}
 		},
 		stats={
@@ -6525,7 +6525,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0:+d}% to Critical Hit Chance while Elusive"
+				text="Supported Skills have {0:+d}% to [Critical|Critical Hit] Chance while [Elusive|Elusive]"
 			}
 		},
 		stats={
@@ -6588,7 +6588,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Aftershock area of effect"
+				text="Supported Skills have {0}% more [Aftershock] area of effect"
 			},
 			[2]={
 				[1]={
@@ -6601,7 +6601,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Aftershock area of effect"
+				text="Supported Skills have {0}% less [Aftershock] area of effect"
 			}
 		},
 		stats={
@@ -6617,7 +6617,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Aftershock Area of Effect"
+				text="Supported Skills have {0}% more [Aftershock] Area of Effect"
 			},
 			[2]={
 				[1]={
@@ -6630,7 +6630,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Aftershock Area of Effect"
+				text="Supported Skills have {0}% less [Aftershock] Area of Effect"
 			}
 		},
 		stats={
@@ -6646,7 +6646,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more damage with Aftershocks"
+				text="Supported Skills deal {0}% more damage with [Aftershock|Aftershocks]"
 			},
 			[2]={
 				[1]={
@@ -6659,7 +6659,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less damage with Aftershocks"
+				text="Supported Skills deal {0}% less damage with [Aftershock|Aftershocks]"
 			}
 		},
 		stats={
@@ -6675,7 +6675,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Aftershocks caused by Supported Skills create Jagged Ground"
+				text="[Aftershock|Aftershocks] caused by Supported Skills create [JaggedGround|Jagged Ground]"
 			}
 		},
 		stats={
@@ -6691,7 +6691,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Supported Skills have {0}% chance to Aggravate Bleeding on Enemies when Pinning them"
+				text="Supported Skills have {0}% chance to [Aggravate] [Bleeding] on Enemies when [Pinned|Pinning] them"
 			},
 			[2]={
 				limit={
@@ -6700,7 +6700,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Aggravate Bleeding on Enemies when Pinning them"
+				text="Supported Skills [Aggravate] [Bleeding] on Enemies when [Pinned|Pinning] them"
 			}
 		},
 		stats={
@@ -6716,7 +6716,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ailments inflicted by Supported Skills have {0}% more Magnitude if you are afflicted with that Ailment when inflicting it"
+				text="[Ailments] inflicted by Supported Skills have {0}% more [BuffMagnitude|Magnitude] if you are afflicted with that [Ailments|Ailment] when inflicting it"
 			},
 			[2]={
 				[1]={
@@ -6729,7 +6729,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Ailments inflicted by Supported Skills have {0}% less Magnitude if you are afflicted with that Ailment when inflicting it"
+				text="[Ailments] inflicted by Supported Skills have {0}% less [BuffMagnitude|Magnitude] if you are afflicted with that [Ailments|Ailment] when inflicting it"
 			}
 		},
 		stats={
@@ -6745,7 +6745,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ailments inflicted by Supported Skills have {0}% increased Magnitude if you are afflicted with that Ailment when inflicting it"
+				text="[Ailments] inflicted by Supported Skills have {0}% increased [BuffMagnitude|Magnitude] if you are afflicted with that [Ailments|Ailment] when inflicting it"
 			},
 			[2]={
 				[1]={
@@ -6758,7 +6758,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Ailments inflicted by Supported Skills have {0}% reduced Magnitude if you are afflicted with that Ailment when inflicting it"
+				text="[Ailments] inflicted by Supported Skills have {0}% reduced [BuffMagnitude|Magnitude] if you are afflicted with that [Ailments|Ailment] when inflicting it"
 			}
 		},
 		stats={
@@ -6774,7 +6774,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="You have {0}% increased Ailment Threshold while Channelling Supported Skills"
+				text="You have {0}% increased [AilmentThreshold|Ailment Threshold] while [Channelling] Supported Skills"
 			},
 			[2]={
 				[1]={
@@ -6787,7 +6787,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="You have {0}% reduced Ailment Threshold while Channelling Supported Skills"
+				text="You have {0}% reduced [AilmentThreshold|Ailment Threshold] while [Channelling] Supported Skills"
 			}
 		},
 		stats={
@@ -6803,7 +6803,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="If Supported Skills would gain extra Damage of any Type other than Cold, they gain extra Cold Damage instead"
+				text="If Supported Skills would [Gain|gain extra] [Hit|Damage] of any [DamageTypes|Type] other than [Cold], they [Gain|gain extra] [Cold|Cold Damage] instead"
 			}
 		},
 		stats={
@@ -6823,7 +6823,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Supported Skills apply Exposure on Hit for {0} second"
+				text="Supported Skills apply [Exposure] on [Hit] for {0} second"
 			},
 			[2]={
 				[1]={
@@ -6836,7 +6836,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills apply Exposure on Hit for {0} seconds"
+				text="Supported Skills apply [Exposure] on [Hit] for {0} seconds"
 			}
 		},
 		stats={
@@ -6860,7 +6860,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Totems created by Supported Skills create an Anger Font with a radius of {1} metres\nAllies in Anger Fonts Gain {0}% of Damage as extra Fire Damage with Attacks"
+				text="[Totem|Totems] created by Supported Skills create an Anger Font with a radius of {1} metres\n[Allies] in Anger Fonts [Gain] {0}% of Damage as extra [Fire|Fire] Damage with [Attack|Attacks]"
 			}
 		},
 		stats={
@@ -6885,7 +6885,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Totems created by Supported Skills create a Blood Font with a radius of {1} metres\nAllies in Blood Fonts Leech Life equal to {0}% of Physical Damage dealt by Supported Totem"
+				text="[Totem|Totems] created by Supported Skills create a Blood Font with a radius of {1} metres\n[Allies] in Blood Fonts [LifeLeech|Leech Life] equal to {0}% of [Physical] Damage dealt by Supported [Totem]"
 			}
 		},
 		stats={
@@ -6910,7 +6910,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Totems created by Supported Skills create a Mana Font with a radius of {1} metres\nAllies in Mana Fonts Leech Mana equal to {0}% of Physical Damage dealt by Supported Totem"
+				text="[Totem|Totems] created by Supported Skills create a Mana Font with a radius of {1} metres\n[Allies] in Mana Fonts [ManaLeech|Leech Mana] equal to {0}% of [Physical] Damage dealt by Supported [Totem]"
 			}
 		},
 		stats={
@@ -6927,7 +6927,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hits from Supported Skills always Shock Drenched targets"
+				text="[Hit|Hits] from Supported Skills always [Shock] [Drenched] targets"
 			}
 		},
 		stats={
@@ -6972,7 +6972,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Area of Effect with Melee Skills while Totem is Active"
+				text="{0}% increased Area of Effect with [Melee] Skills while Totem is Active"
 			},
 			[2]={
 				[1]={
@@ -6985,7 +6985,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% increased Area of Effect with Melee Skills while Totem is Active"
+				text="{0}% increased Area of Effect with [Melee] Skills while Totem is Active"
 			}
 		},
 		stats={
@@ -7005,7 +7005,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Consuming Parried with a Supported Skill causes your next Strike or Slam to be Ancestrally Boosted, no more than once per second"
+				text="[Consume|Consuming] [ParriedDebuff|Parried] with a Supported Skill causes your next [Strike] or [Slam] to be [AncestralBoost|Ancestrally Boosted], no more than once per second"
 			},
 			[2]={
 				limit={
@@ -7018,7 +7018,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Consuming Parried with a Supported Skill causes your next {0} Strikes or Slams to be Ancestrally Boosted, no more than once per second"
+				text="[Consume|Consuming] [ParriedDebuff|Parried] with a Supported Skill causes your next {0} [Strike|Strikes] or [Slam|Slams] to be [AncestralBoost|Ancestrally Boosted], no more than once per second"
 			},
 			[3]={
 				[1]={
@@ -7035,7 +7035,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Consuming Parried with a Supported Skill causes your next Strike or Slam to be Ancestrally Boosted, no more than once every {1} seconds"
+				text="[Consume|Consuming] [ParriedDebuff|Parried] with a Supported Skill causes your next [Strike] or [Slam] to be [AncestralBoost|Ancestrally Boosted], no more than once every {1} seconds"
 			},
 			[4]={
 				[1]={
@@ -7052,7 +7052,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Consuming Parried with a Supported Skill causes your next {0} Strikes or Slams to be Ancestrally Boosted, no more than once every {1} seconds"
+				text="[Consume|Consuming] [ParriedDebuff|Parried] with a Supported Skill causes your next {0} [Strike|Strikes] or [Slam|Slams] to be [AncestralBoost|Ancestrally Boosted], no more than once every {1} seconds"
 			}
 		},
 		stats={
@@ -7069,7 +7069,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills cannot be used until you have Blocked {0} Hits"
+				text="Supported Skills cannot be used until you have [Block|Blocked] {0} [Hit|Hits]"
 			}
 		},
 		stats={
@@ -7085,7 +7085,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ancestrally Boosted Slams have {}% reduced Enemy Stun Threshold"
+				text="Ancestrally Boosted [Slam|Slams] have {}% reduced [EnemyStunThreshold|Enemy Stun Threshold]"
 			},
 			[2]={
 				[1]={
@@ -7098,7 +7098,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Ancestrally Boosted Slams have {}% increased Enemy Stun Threshold"
+				text="Ancestrally Boosted [Slam|Slams] have {}% increased [EnemyStunThreshold|Enemy Stun Threshold]"
 			}
 		},
 		stats={
@@ -7114,7 +7114,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills inflict Cold Exposure when they Chill, lowering Total Cold Resistance by {0}%"
+				text="Supported Skills inflict [Cold] [Exposure] when they [Chill], lowering Total Cold Resistance by {0}%"
 			}
 		},
 		stats={
@@ -7130,7 +7130,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills inflict Cold Exposure when they Freeze, lowering Total Cold Resistance by {0}%"
+				text="Supported Skills inflict [Cold] [Exposure] when they [Freeze], lowering Total [Cold] [Resistances|Resistance] by {0}%"
 			}
 		},
 		stats={
@@ -7146,7 +7146,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Hits from Supported Skills inflict Incision"
+				text="[Hit|Hits] from Supported Skills inflict [Incision]"
 			},
 			[2]={
 				limit={
@@ -7155,7 +7155,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hits from Supported Skills inflict {0} Incision"
+				text="[Hit|Hits] from Supported Skills inflict {0} [Incision]"
 			}
 		},
 		stats={
@@ -7171,7 +7171,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Supported Skill inflicts Critical Weakness on Hit against Enemies on Full Life"
+				text="Supported Skill inflicts [CriticalWeakness|Critical Weakness] on [Hit] against Enemies on Full Life"
 			},
 			[2]={
 				limit={
@@ -7180,7 +7180,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skill inflicts {0} Critical Weakness on Hit against Enemies on Full Life"
+				text="Supported Skill inflicts {0} [CriticalWeakness|Critical Weakness] on [Hit] against Enemies on Full Life"
 			}
 		},
 		stats={
@@ -7196,7 +7196,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills apply Easy Target on Knockback\nEasy Target applied this way has a magnitude of {0}%"
+				text="Supported Skills apply [EasyTargetDebuff|Easy Target] on [Knockback]\n[EasyTargetDebuff|Easy Target] applied this way has a magnitude of {0}%"
 			}
 		},
 		stats={
@@ -7212,7 +7212,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills apply Easy Target on Knockback\nEasy Target applied this way has a magnitude of {0}% per metre of Expected Knockback Distance"
+				text="Supported Skills apply [EasyTargetDebuff|Easy Target] on [Knockback]\n[EasyTargetDebuff|Easy Target] applied this way has a magnitude of {0}% per metre of [ExpectedKnockback|Expected Knockback Distance]"
 			}
 		},
 		stats={
@@ -7228,7 +7228,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills grant Blood-Soaked when their Hits kill Bleeding targets"
+				text="Supported Skills grant [BloodSoaked|Blood-Soaked] when their [Hit|Hits] kill [Bleeding] targets"
 			}
 		},
 		stats={
@@ -7244,7 +7244,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills grant Sand-Ingrained when their Hits kill Blinded targets"
+				text="Supported Skills grant [SandIngrained|Sand-Ingrained] when their [Hit|Hits] kill [Blind|Blinded] targets"
 			}
 		},
 		stats={
@@ -7264,7 +7264,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Enemies Pacified this way cannot be Pacified again for {0} second"
+				text="Enemies [Pacify|Pacified] this way cannot be [Pacify|Pacified] again for {0} second"
 			},
 			[2]={
 				[1]={
@@ -7277,7 +7277,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Enemies Pacified this way cannot be Pacified again for {0} seconds"
+				text="Enemies [Pacify|Pacified] this way cannot be [Pacify|Pacified] again for {0} seconds"
 			}
 		},
 		stats={
@@ -7322,7 +7322,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased area\nof effect per Combo expended"
+				text="Supported Skills have {0}% increased area\nof effect per [Combo] expended"
 			},
 			[2]={
 				[1]={
@@ -7335,7 +7335,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced area of effect per Combo expended"
+				text="Supported Skills have {0}% reduced area of effect per [Combo] expended"
 			}
 		},
 		stats={
@@ -7351,7 +7351,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Totems created by Supported Skills have {0}% increased area of effect per allied Totem in effect radius"
+				text="[Totem|Totems] created by Supported Skills have {0}% increased area of effect per allied [Totem] in effect radius"
 			},
 			[2]={
 				[1]={
@@ -7364,7 +7364,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Totems created by Supported Skills have {0}% reduced area of effect per allied Totem in effect radius"
+				text="[Totem|Totems] created by Supported Skills have {0}% reduced area of effect per allied [Totem] in effect radius"
 			}
 		},
 		stats={
@@ -7380,7 +7380,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Poison applied by supported Skills also\nBreaks Armour equal to {0}% of Poison damage"
+				text="[Poison|Poison] applied by supported Skills also\n[ArmourBreak|Breaks] [Armour|Armour] equal to {0}% of [Poison|Poison] damage"
 			}
 		},
 		stats={
@@ -7396,7 +7396,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Break Armour equal to {0}% of Physical Damage dealt by Supported Skill"
+				text="[ArmourBreak|Break Armour] equal to {0}% of [Physical|Physical Damage] dealt by Supported Skill"
 			}
 		},
 		stats={
@@ -7412,7 +7412,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Break Armour on Hit against Parried Enemies equal to {0}% Physical Damage dealt"
+				text="Supported Skills [ArmourBreak|Break Armour] on [Hit] against [ParriedDebuff|Parried Enemies] equal to {0}% [Physical|Physical Damage] dealt"
 			}
 		},
 		stats={
@@ -7428,7 +7428,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Armour while using Supported Skills per quarter second of Attack time of Supported Skill"
+				text="{0}% increased [Armour] while using Supported Skills per quarter second of [Attack] time of Supported Skill"
 			}
 		},
 		stats={
@@ -7448,7 +7448,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Deals {0}% to {1}% of your Strength as Physical Damage"
+				text="Deals {0}% to {1}% of your [Strength] as [Physical] Damage"
 			}
 		},
 		stats={
@@ -7465,7 +7465,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased Attack and Cast Speed"
+				text="Supported Skills have {0}% increased [Attack] and Cast Speed"
 			},
 			[2]={
 				[1]={
@@ -7478,7 +7478,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced Attack and Cast Speed"
+				text="Supported Skills have {0}% reduced [Attack] and Cast Speed"
 			}
 		},
 		stats={
@@ -7494,7 +7494,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased Attack and Cast Speed during Onslaught"
+				text="Supported Skills have {0}% increased [Attack] and Cast Speed during Onslaught"
 			},
 			[2]={
 				[1]={
@@ -7507,7 +7507,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced Attack and Cast Speed during Onslaught"
+				text="Supported Skills have {0}% reduced [Attack] and Cast Speed during Onslaught"
 			}
 		},
 		stats={
@@ -7523,7 +7523,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased Attack Critical Hit Chance"
+				text="Supported Skills have {0}% increased [Attack] [Critical|Critical Hit] Chance"
 			},
 			[2]={
 				[1]={
@@ -7536,7 +7536,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced Attack Critical Hit Chance"
+				text="Supported Skills have {0}% reduced [Attack] [Critical|Critical Hit] Chance"
 			}
 		},
 		stats={
@@ -7552,7 +7552,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Deals 1% increased damage per {0} Armour you have"
+				text="Deals 1% increased damage per {0} [Armour] you have"
 			}
 		},
 		stats={
@@ -7568,7 +7568,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Attack Damage with Hits with Supported Skills is Lucky while you are Surrounded"
+				text="[Attack] Damage with [Hit|Hits] with Supported Skills is [Lucky] while you are [Surrounded]"
 			}
 		},
 		stats={
@@ -7584,7 +7584,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% increased Attack Damage"
+				text="Supported Skills deal {0}% increased [Attack] Damage"
 			},
 			[2]={
 				[1]={
@@ -7597,7 +7597,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% reduced Attack Damage"
+				text="Supported Skills deal {0}% reduced [Attack] Damage"
 			}
 		},
 		stats={
@@ -7613,7 +7613,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {}% increased Attack damage per 1000 Accuracy Rating"
+				text="Supported Skills deal {}% increased [Attack] damage per 1000 Accuracy Rating"
 			},
 			[2]={
 				[1]={
@@ -7626,7 +7626,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {}% reduced Attack damage per 1000 Accuracy Rating"
+				text="Supported Skills deal {}% reduced [Attack] damage per 1000 Accuracy Rating"
 			}
 		},
 		stats={
@@ -7646,7 +7646,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Attacks deal {0} to {1} added Physical Damage with Weapons per 10 Rage"
+				text="Supported [Attack|Attacks] deal {0} to {1} added Physical Damage with Weapons per 10 Rage"
 			}
 		},
 		stats={
@@ -7667,7 +7667,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Attacks deal {0} to {1} added Physical Damage with Weapons while you have at least 10 Rage"
+				text="Supported [Attack|Attacks] deal {0} to {1} added Physical Damage with Weapons while you have at least 10 Rage"
 			}
 		},
 		stats={
@@ -7688,7 +7688,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Attacks deal {0} to {1} added Physical Damage with Weapons"
+				text="Supported [Attack|Attacks] deal {0} to {1} added Physical Damage with Weapons"
 			}
 		},
 		stats={
@@ -7705,7 +7705,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased Attack Speed"
+				text="Supported Skills have {0}% increased [Attack] Speed"
 			},
 			[2]={
 				[1]={
@@ -7718,7 +7718,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced Attack Speed"
+				text="Supported Skills have {0}% reduced [Attack] Speed"
 			}
 		},
 		stats={
@@ -7734,7 +7734,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased Attack Speed when on Low Life"
+				text="Supported Skills have {0}% increased [Attack] Speed when on [LowLife|Low Life]"
 			},
 			[2]={
 				[1]={
@@ -7747,7 +7747,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced Attack Speed when on Low Life"
+				text="Supported Skills have {0}% reduced [Attack] Speed when on [LowLife|Low Life]"
 			}
 		},
 		stats={
@@ -7763,7 +7763,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased Attack Speed while you have at least 20 Rage"
+				text="Supported Skills have {0}% increased [Attack] Speed while you have at least 20 Rage"
 			},
 			[2]={
 				[1]={
@@ -7776,7 +7776,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced Attack Speed while you have at least 20 Rage"
+				text="Supported Skills have {0}% reduced [Attack] Speed while you have at least 20 Rage"
 			}
 		},
 		stats={
@@ -7792,7 +7792,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Attack Critical Hit Chance with Supported Skills Bifurcates"
+				text="[Critical|Attack Critical Hit Chance] with Supported Skills [ForksCrit|Bifurcates]"
 			}
 		},
 		stats={
@@ -7887,7 +7887,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased duration of Ailments on enemies"
+				text="Supported Skills have {0}% increased duration of [Ailments|Ailments] on enemies"
 			},
 			[2]={
 				[1]={
@@ -7900,7 +7900,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced duration of Ailments on enemies"
+				text="Supported Skills have {0}% reduced duration of [Ailments|Ailments] on enemies"
 			}
 		},
 		stats={
@@ -7916,7 +7916,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Chance to inflict Bleeding with Supported Skills is calculated from their base chance to Poison instead"
+				text="Chance to inflict [Bleeding] with Supported Skills is calculated from their base chance to [Poison] instead"
 			}
 		},
 		stats={
@@ -7932,7 +7932,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Attacks have {0}% increased Bleeding Duration"
+				text="Supported [Attack|Attacks] have {0}% increased Bleeding Duration"
 			},
 			[2]={
 				[1]={
@@ -7945,7 +7945,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Attacks have {0}% reduced Bleeding Duration"
+				text="Supported [Attack|Attacks] have {0}% reduced Bleeding Duration"
 			}
 		},
 		stats={
@@ -7961,7 +7961,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills cannot apply Parried"
+				text="Supported Skills cannot apply [ParriedDebuff|Parried]"
 			}
 		},
 		stats={
@@ -8069,7 +8069,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {}% chance to inflict Bleeding"
+				text="Supported Skills have {}% chance to inflict [Bleeding]"
 			}
 		},
 		stats={
@@ -8085,7 +8085,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Projectiles from Supported Skills have {0:+d}% Surpassing chance to Pierce a target"
+				text="[Projectile|Projectiles] from Supported Skills have {0:+d}% [Surpassing] chance to [Pierce] a target"
 			}
 		},
 		stats={
@@ -8126,7 +8126,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Chaos Damage from Hits with Supported Skills also Contributes to Flammability and Ignite Magnitudes"
+				text="[Chaos] Damage from [Hit|Hits] with Supported Skills also [Contributes|Contributes] to [Flammability] and [Ignite] [BuffMagnitude|Magnitudes]"
 			}
 		},
 		stats={
@@ -8142,7 +8142,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Consume Freeze on Hit"
+				text="Supported Skills [Consume] [Freeze] on [Hit]"
 			}
 		},
 		stats={
@@ -8158,7 +8158,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Consume Shock on Hit"
+				text="Supported Skills [Consume] [Shock] on [Hit]"
 			}
 		},
 		stats={
@@ -8194,7 +8194,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased Cooldown Recovery Rate"
+				text="Supported Skills have {0}% increased [CooldownRecovery|Cooldown Recovery Rate]"
 			},
 			[2]={
 				[1]={
@@ -8207,7 +8207,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced Cooldown Recovery Rate"
+				text="Supported Skills have {0}% reduced [CooldownRecovery|Cooldown Recovery Rate]"
 			}
 		},
 		stats={
@@ -8223,7 +8223,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Cooldown Recovery Rate"
+				text="Supported Skills have {0}% more [CooldownRecovery|Cooldown Recovery Rate]"
 			},
 			[2]={
 				[1]={
@@ -8236,7 +8236,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Cooldown Recovery Rate"
+				text="Supported Skills have {0}% less [CooldownRecovery|Cooldown Recovery Rate]"
 			}
 		},
 		stats={
@@ -8252,7 +8252,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Curse zones from Supported\nSkills erupt after {0}% increased delay"
+				text="[Curse] zones from Supported\nSkills erupt after {0}% increased delay"
 			},
 			[2]={
 				[1]={
@@ -8265,7 +8265,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Curse zones from Supported\nSkills erupt after {0}% reduced delay"
+				text="[Curse] zones from Supported\nSkills erupt after {0}% reduced delay"
 			}
 		},
 		stats={
@@ -8281,7 +8281,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased Curse Duration"
+				text="Supported Skills have {0}% increased [Curse] Duration"
 			},
 			[2]={
 				[1]={
@@ -8294,7 +8294,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced Curse Duration"
+				text="Supported Skills have {0}% reduced [Curse] Duration"
 			}
 		},
 		stats={
@@ -8339,7 +8339,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal no Chaos Damage"
+				text="Supported Skills deal no [Chaos] Damage"
 			}
 		},
 		stats={
@@ -8355,7 +8355,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Debuffs inflicted with Supported Skills have {0}% increased Slow Magnitude"
+				text="[Debuff|Debuffs] inflicted with Supported Skills have {0}% increased [SlowMagnitudeModifier|Slow Magnitude]"
 			},
 			[2]={
 				[1]={
@@ -8368,7 +8368,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Debuffs inflicted with Supported Skills have {0}% reduced Slow Magnitude"
+				text="[Debuff|Debuffs] inflicted with Supported Skills have {0}% reduced [SlowMagnitudeModifier|Slow Magnitude]"
 			}
 		},
 		stats={
@@ -8384,7 +8384,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills cost an additional {0}%\n of maximum Energy Shield"
+				text="Supported Skills cost an additional {0}%\n of maximum [EnergyShield|Energy Shield]"
 			}
 		},
 		stats={
@@ -8400,7 +8400,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% chance to Knock Enemies Back on hit"
+				text="Supported Skills have {0}% chance to [Knockback|Knock Enemies Back] on hit"
 			}
 		},
 		stats={
@@ -8416,7 +8416,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have a Grenade Limit of {0}"
+				text="Supported Skills have a [Grenade] [Limit] of {0}"
 			}
 		},
 		stats={
@@ -8432,7 +8432,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Supported Skills have {0}% chance to inflict Cold Exposure on Hit"
+				text="Supported Skills have {0}% chance to inflict Cold [Exposure] on Hit"
 			},
 			[2]={
 				limit={
@@ -8441,7 +8441,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills inflict Cold Exposure on Hit"
+				text="Supported Skills inflict Cold [Exposure] on Hit"
 			}
 		},
 		stats={
@@ -8457,7 +8457,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Supported Skills have {0}% chance to inflict Fire Exposure on Hit"
+				text="Supported Skills have {0}% chance to inflict [Fire] [Exposure] on [Hit]"
 			},
 			[2]={
 				limit={
@@ -8466,7 +8466,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Inflict Fire Exposure on Hit"
+				text="Supported Skills Inflict [Fire] [Exposure] on [Hit]"
 			}
 		},
 		stats={
@@ -8482,7 +8482,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Supported Skills have {0}% chance to inflict Exposure on Hit"
+				text="Supported Skills have {0}% chance to inflict [Exposure] on [Hit]"
 			},
 			[2]={
 				limit={
@@ -8491,7 +8491,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Inflict Exposure on Hit"
+				text="Supported Skills Inflict [Exposure] on [Hit]"
 			}
 		},
 		stats={
@@ -8585,7 +8585,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Leech {0}% of Physical Attack Damage from Supported Skills as Life"
+				text="[LifeLeech|Leech] {0}% of Physical [Attack] Damage from Supported Skills as Life"
 			}
 		},
 		stats={
@@ -8659,7 +8659,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Lightning Damage from Supported Skills Contributes to Electrocution Buildup"
+				text="[Lightning] Damage from Supported Skills [Contributes] to [Electrocute|Electrocution] Buildup"
 			}
 		},
 		stats={
@@ -8675,7 +8675,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have +{0} to Limit"
+				text="Supported Skills have +{0} to [Limit]"
 			}
 		},
 		stats={
@@ -8707,7 +8707,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased Mana Cost Efficiency"
+				text="Supported Skills have {0}% increased Mana Cost [Efficiency]"
 			},
 			[2]={
 				[1]={
@@ -8720,7 +8720,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced Mana Cost Efficiency"
+				text="Supported Skills have {0}% reduced Mana Cost [Efficiency]"
 			}
 		},
 		stats={
@@ -8736,7 +8736,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased Mana Cost Efficiency if\nyou've used a Mana Flask in the past 8 seconds"
+				text="Supported Skills have {0}% increased Mana Cost [Efficiency] if\nyou've used a Mana [Flask] in the past 8 seconds"
 			}
 		},
 		stats={
@@ -8756,7 +8756,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Leech {0}% of Physical Attack Damage from Supported Skills as Mana"
+				text="[ManaLeech|Leech] {0}% of Physical [Attack] Damage from Supported Skills as Mana"
 			}
 		},
 		stats={
@@ -8826,7 +8826,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Supported Skills throw an additional Trap"
+				text="Supported Skills throw an additional [Trap]"
 			},
 			[2]={
 				limit={
@@ -8835,7 +8835,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills throw {0} additional Traps"
+				text="Supported Skills throw {0} additional [Trap|Traps]"
 			}
 		},
 		stats={
@@ -8851,7 +8851,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} active rune"
+				text="[Limit] {0} active rune"
 			},
 			[2]={
 				limit={
@@ -8860,7 +8860,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} active runes"
+				text="[Limit] {0} active runes"
 			}
 		},
 		stats={
@@ -8934,7 +8934,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Chance to Poison with Supported Skills is calculated from their base chance to inflict Bleeding instead"
+				text="Chance to [Poison] with Supported Skills is calculated from their base chance to inflict [Bleeding] instead"
 			}
 		},
 		stats={
@@ -8950,7 +8950,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased Poison Duration"
+				text="Supported Skills have {0}% increased [Poison] Duration"
 			},
 			[2]={
 				[1]={
@@ -8963,7 +8963,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced Poison Duration"
+				text="Supported Skills have {0}% reduced [Poison] Duration"
 			}
 		},
 		stats={
@@ -8979,7 +8979,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased Projectile Speed"
+				text="Supported Skills have {0}% increased [Projectile|Projectile] Speed"
 			},
 			[2]={
 				[1]={
@@ -8992,7 +8992,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced Projectile Speed"
+				text="Supported Skills have {0}% reduced [Projectile|Projectile] Speed"
 			}
 		},
 		stats={
@@ -9012,7 +9012,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Remnants created by Supported Skills last for {0} second"
+				text="[Remnant|Remnants] created by Supported Skills last for {0} second"
 			},
 			[2]={
 				[1]={
@@ -9025,7 +9025,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Remnants created by Supported Skills last for {0} seconds"
+				text="[Remnant|Remnants] created by Supported Skills last for {0} seconds"
 			}
 		},
 		stats={
@@ -9041,7 +9041,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased Reservation Efficiency"
+				text="Supported Skills have {0}% increased [Reservation] [Efficiency]"
 			},
 			[2]={
 				[1]={
@@ -9054,7 +9054,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced Reservation Efficiency"
+				text="Supported Skills have {0}% reduced [Reservation] [Efficiency]"
 			}
 		},
 		stats={
@@ -9099,7 +9099,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Supported Skills have {0}% of Mana Costs Converted to Life Costs"
+				text="Supported Skills have {0}% of Mana Costs [StatConversion|Converted] to Life Costs"
 			},
 			[2]={
 				limit={
@@ -9108,7 +9108,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have Mana Costs Converted to Life Costs"
+				text="Supported Skills have Mana Costs [StatConversion|Converted] to Life Costs"
 			}
 		},
 		stats={
@@ -9124,7 +9124,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Gain {0}% of Mana Cost as Extra Energy Shield Cost"
+				text="Supported Skills [StatGain|Gain] {0}% of Mana Cost as [StatGain|Extra] [EnergyShield|Energy Shield] Cost"
 			}
 		},
 		stats={
@@ -9156,7 +9156,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Gain {0}% of Life and Mana Cost as Extra Runic Ward Cost"
+				text="Supported Skills [StatGain|Gain] {0}% of Life and Mana Cost as [StatGain|Extra] [Ward|Runic Ward] Cost"
 			}
 		},
 		stats={
@@ -9172,7 +9172,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Spells have {0}% increased Cooldown Recovery Rate"
+				text="Supported Spells have {0}% increased [CooldownRecovery|Cooldown Recovery Rate]"
 			},
 			[2]={
 				[1]={
@@ -9185,7 +9185,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Spells have {0}% reduced Cooldown Recovery Rate"
+				text="Supported Spells have {0}% reduced [CooldownRecovery|Cooldown Recovery Rate]"
 			}
 		},
 		stats={
@@ -9202,7 +9202,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Spirit Reservation Efficiency"
+				text="{0}% increased [Spirit] [Reservation] [Efficiency]"
 			},
 			[2]={
 				limit={
@@ -9211,7 +9211,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Spirit Reservation Efficiency"
+				text="{0}% increased [Spirit] [Reservation] [Efficiency]"
 			},
 			[3]={
 				[1]={
@@ -9224,7 +9224,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Spirit Reservation Efficiency"
+				text="{0}% reduced [Spirit] [Reservation] [Efficiency]"
 			}
 		},
 		stats={
@@ -9269,7 +9269,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% reduced Enemy Stun Threshold"
+				text="Supported Skills have {0}% reduced [EnemyStunThreshold|Enemy Stun Threshold]"
 			},
 			[2]={
 				[1]={
@@ -9282,7 +9282,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% increased Enemy Stun Threshold"
+				text="Supported Skills have {0}% increased [EnemyStunThreshold|Enemy Stun Threshold]"
 			}
 		},
 		stats={
@@ -9298,7 +9298,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills cost an additional {0}% of your maximum Runic Ward"
+				text="Supported Skills cost an additional {0}% of your maximum [Ward|Runic Ward]"
 			}
 		},
 		stats={
@@ -9314,7 +9314,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Cost {0:+d} Runic Ward"
+				text="Supported Skills Cost {0:+d} [Ward|Runic Ward]"
 			}
 		},
 		stats={
@@ -9330,7 +9330,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% chance to inflict Bleeding against Enemies on full Life"
+				text="Supported Skills have {0}% chance to inflict [Bleeding] against Enemies on full Life"
 			}
 		},
 		stats={
@@ -9346,7 +9346,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased chance to inflict Bleeding against Enemies on full Life"
+				text="Supported Skills have {0}% increased chance to inflict [Bleeding] against Enemies on full Life"
 			},
 			[2]={
 				[1]={
@@ -9359,7 +9359,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced chance to inflict Bleeding against Enemies on full Life"
+				text="Supported Skills have {0}% reduced chance to inflict [Bleeding] against Enemies on full Life"
 			}
 		},
 		stats={
@@ -9383,7 +9383,7 @@ return {
 						[2]=0
 					}
 				},
-				text="Supported Skills cannot inflict Bleeding"
+				text="Supported Skills cannot inflict [Bleeding|Bleeding]"
 			},
 			[2]={
 				limit={
@@ -9400,7 +9400,7 @@ return {
 						[2]=0
 					}
 				},
-				text="Supported Skills inflict Bleeding"
+				text="Supported Skills inflict [Bleeding|Bleeding]"
 			},
 			[3]={
 				limit={
@@ -9417,7 +9417,7 @@ return {
 						[2]=0
 					}
 				},
-				text="Supported Skills inflict Bleeding"
+				text="Supported Skills inflict [Bleeding|Bleeding]"
 			},
 			[4]={
 				limit={
@@ -9434,7 +9434,7 @@ return {
 						[2]=0
 					}
 				},
-				text="Supported Skills have {0}% chance to inflict Bleeding"
+				text="Supported Skills have {0}% chance to inflict [Bleeding|Bleeding]"
 			}
 		},
 		stats={
@@ -9452,7 +9452,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Enemies you inflict Bleeding on with Supported Skills have {0}% increased Attack Speed"
+				text="Enemies you inflict [Bleeding] on with Supported Skills have {0}% increased [Attack] Speed"
 			},
 			[2]={
 				[1]={
@@ -9465,7 +9465,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Enemies you inflict Bleeding on with Supported Skills have {0}% reduced Attack Speed"
+				text="Enemies you inflict [Bleeding] on with Supported Skills have {0}% reduced [Attack] Speed"
 			}
 		},
 		stats={
@@ -9481,7 +9481,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Enemies you inflict Bleeding on with Supported Skills have {0}% increased Movement Speed"
+				text="Enemies you inflict [Bleeding] on with Supported Skills have {0}% increased Movement Speed"
 			},
 			[2]={
 				[1]={
@@ -9494,7 +9494,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Enemies you inflict Bleeding on with Supported Skills have {0}% reduced Movement Speed"
+				text="Enemies you inflict [Bleeding] on with Supported Skills have {0}% reduced Movement Speed"
 			}
 		},
 		stats={
@@ -9510,7 +9510,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Blind inflicted with Supported Skills has {0}% increased Effect"
+				text="[Blind] inflicted with Supported Skills has {0}% increased Effect"
 			},
 			[2]={
 				[1]={
@@ -9523,7 +9523,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Blind inflicted with Supported Skills has {0}% reduced Effect"
+				text="[Blind] inflicted with Supported Skills has {0}% reduced Effect"
 			}
 		},
 		stats={
@@ -9539,7 +9539,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Blind full life Enemies on Hit"
+				text="Supported Skills [Blind] full life Enemies on [Hit]"
 			}
 		},
 		stats={
@@ -9584,7 +9584,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Attacks deal Added Physical Damage with Weapons equal\nto {0}% of Maximum Life while on Low Life"
+				text="Supported [Attack|Attacks] deal Added Physical Damage with Weapons equal\nto {0}% of Maximum Life while on [LowLife|Low Life]"
 			}
 		},
 		stats={
@@ -9600,7 +9600,7 @@ return {
 						[2]=100
 					}
 				},
-				text="Supported Skills Break Armour equal to your Dexterity against Parried Enemies"
+				text="Supported Skills [ArmourBreak|Break Armour] equal to your [Dexterity] against [ParriedDebuff|Parried] Enemies"
 			},
 			[2]={
 				limit={
@@ -9609,7 +9609,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Break Armour equal to {0}% of your Dexterity against Parried Enemies"
+				text="Supported Skills [ArmourBreak|Break Armour] equal to {0}% of your [Dexterity] against [ParriedDebuff|Parried] Enemies"
 			}
 		},
 		stats={
@@ -9654,7 +9654,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills can only Damage Low Life Enemies"
+				text="Supported Skills can only Damage [LowLife|Low Life] Enemies"
 			}
 		},
 		stats={
@@ -9670,7 +9670,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills cannot Break Armour"
+				text="Supported Skills cannot [ArmourBreak|Break Armour]"
 			}
 		},
 		stats={
@@ -9686,7 +9686,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Stun buildup caused by Supported Skills cannot reach 100%"
+				text="[Stun] buildup caused by Supported Skills cannot reach 100%"
 			}
 		},
 		stats={
@@ -9702,7 +9702,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills cannot consume Cold Infusions"
+				text="Supported Skills cannot consume [Cold] [ElementalInfusion|Infusions]"
 			}
 		},
 		stats={
@@ -9718,7 +9718,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills cannot consume Fire Infusions"
+				text="Supported Skills cannot consume [Fire] [ElementalInfusion|Infusions]"
 			}
 		},
 		stats={
@@ -9734,7 +9734,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills cannot consume Infusions"
+				text="Supported Skills cannot consume [ElementalInfusion|Infusions]"
 			}
 		},
 		stats={
@@ -9750,7 +9750,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills cannot consume Lightning Infusions"
+				text="Supported Skills cannot consume [Lightning] [ElementalInfusion|Infusions]"
 			}
 		},
 		stats={
@@ -9766,7 +9766,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills cannot consume Charges"
+				text="Supported Skills cannot consume [Charges]"
 			}
 		},
 		stats={
@@ -9782,7 +9782,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills cannot inflict Daze"
+				text="Supported Skills cannot inflict [Daze]"
 			}
 		},
 		stats={
@@ -9802,7 +9802,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills cannot Extract Impale"
+				text="Supported Skills cannot Extract [Impale]"
 			}
 		},
 		stats={
@@ -9819,7 +9819,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills cannot inflict Blind"
+				text="Supported Skills cannot inflict [Blind]"
 			}
 		},
 		stats={
@@ -9835,7 +9835,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills cannot inflict Maim"
+				text="Supported Skills cannot inflict [Maim]"
 			}
 		},
 		stats={
@@ -9851,7 +9851,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills cannot kill Enemies with Hits"
+				text="Supported Skills cannot kill Enemies with [Hit|Hits]"
 			}
 		},
 		stats={
@@ -9867,7 +9867,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Always Hit Enemies on full Life"
+				text="Supported Skills [Accuracy|Always Hit] Enemies on full Life"
 			}
 		},
 		stats={
@@ -9883,7 +9883,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills cannot cause Pin buildup"
+				text="Supported Skills cannot cause [Pinned|Pin] buildup"
 			}
 		},
 		stats={
@@ -9903,7 +9903,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Spells you cast which affect an area around you or a targeted location also affect an area around Supported Offerings\nSpells deal {1}% more damage when affecting areas around Offerings this way"
+				text="[Spell|Spells] you cast which affect an area around you or a targeted location also affect an area around Supported [Offering|Offerings]\n[Spell|Spells] deal {1}% more damage when affecting areas around [Offering|Offerings] this way"
 			},
 			[2]={
 				[1]={
@@ -9920,7 +9920,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Spells you cast which affect an area around you or a targeted location also affect an area around Supported Offerings\nSpells deal {1}% less damage when affecting areas around Offerings this way"
+				text="[Spell|Spells] you cast which affect an area around you or a targeted location also affect an area around Supported [Offering|Offerings]\n[Spell|Spells] deal {1}% less damage when affecting areas around [Offering|Offerings] this way"
 			}
 		},
 		stats={
@@ -9937,7 +9937,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased Cast Speed for each different Non-Instant Spell you've Cast Recently"
+				text="Supported Skills have {0}% increased Cast Speed for each different Non-Instant [Spell] you've Cast [Recently]"
 			},
 			[2]={
 				[1]={
@@ -9950,7 +9950,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced Cast Speed for each different Non-Instant Spell you've Cast Recently"
+				text="Supported Skills have {0}% reduced Cast Speed for each different Non-Instant [Spell] you've Cast [Recently]"
 			}
 		},
 		stats={
@@ -9966,7 +9966,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% of increases and reductions to Cast speed also apply to Projectile Speed for Supported Skills"
+				text="{0}% of increases and reductions to Cast speed also apply to [Projectile] Speed for Supported Skills"
 			}
 		},
 		stats={
@@ -10040,7 +10040,7 @@ return {
 						[2]=99
 					}
 				},
-				text="{0}% chance to gain a Power Charge when expending Combo with Supported Skills per Combo expended"
+				text="{0}% chance to gain a [Charges|Power Charge] when expending [Combo] with Supported Skills per [Combo] expended"
 			},
 			[2]={
 				limit={
@@ -10049,7 +10049,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain a Power Charge when expending Combo with\nSupported Skills"
+				text="Gain a [Charges|Power Charge] when expending [Combo] with\nSupported Skills"
 			}
 		},
 		stats={
@@ -10081,7 +10081,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% chance to not count Attacks they Empower"
+				text="Supported Skills have {0}% chance to not count [Attack|Attacks] they [Empowered|Empower]"
 			}
 		},
 		stats={
@@ -10122,7 +10122,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% chance for Supported Skills to create an additional Remnant"
+				text="{0}% chance for Supported Skills to create an additional [Remnant]"
 			}
 		},
 		stats={
@@ -10138,7 +10138,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Benefits from consuming Charges for Supported Skill have {0}% chance to be doubled"
+				text="Benefits from consuming [Charges] for Supported Skill have {0}% chance to be doubled"
 			},
 			[2]={
 				limit={
@@ -10147,7 +10147,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Benefits from consuming Charges for Supported Skill Skill are doubled"
+				text="Benefits from consuming [Charges] for Supported Skill Skill are doubled"
 			}
 		},
 		stats={
@@ -10163,7 +10163,7 @@ return {
 						[2]=99
 					}
 				},
-				text="{0}% chance to gain an Abyssal Monster Modifier for 20 seconds when Supported Skills Cull an Enemy\nMaximum 1 Abyssal Monster Modifiers gained this way"
+				text="{0}% chance to gain an Abyssal Monster Modifier for 20 seconds when Supported Skills [CullingStrike|Cull] an Enemy\nMaximum 1 Abyssal Monster Modifiers gained this way"
 			},
 			[2]={
 				limit={
@@ -10172,7 +10172,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain an Abyssal Monster Modifier for 20 seconds when Supported Skills Cull an Enemy\nMaximum 1 Abyssal Monster Modifiers gained this way"
+				text="Gain an Abyssal Monster Modifier for 20 seconds when Supported Skills [CullingStrike|Cull] an Enemy\nMaximum 1 Abyssal Monster Modifiers gained this way"
 			}
 		},
 		stats={
@@ -10188,7 +10188,7 @@ return {
 						[2]=99
 					}
 				},
-				text="{0}% chance to gain an Abyssal Monster Modifier for 20 seconds when a Minion from Supported Skills dies\nMaximum 3 Abyssal Monster Modifiers gained this way"
+				text="{0}% chance to gain an Abyssal Monster Modifier for 20 seconds when a [Minion] from Supported Skills dies\nMaximum 3 Abyssal Monster Modifiers gained this way"
 			},
 			[2]={
 				limit={
@@ -10197,7 +10197,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain an Abyssal Monster Modifier for 20 Seconds when a Minion from Supported Skills dies\nMaximum 3 Abyssal Monster Modifiers gained this way"
+				text="Gain an Abyssal Monster Modifier for 20 Seconds when a [Minion] from Supported Skills dies\nMaximum 3 Abyssal Monster Modifiers gained this way"
 			}
 		},
 		stats={
@@ -10213,7 +10213,7 @@ return {
 						[2]=99
 					}
 				},
-				text="{0}% chance to gain Flame Archon on Igniting an Enemy with Supported Skills"
+				text="{0}% chance to gain [FlameArchon|Flame Archon] on [Ignite|Igniting] an Enemy with Supported Skills"
 			},
 			[2]={
 				limit={
@@ -10222,7 +10222,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain Flame Archon on Igniting an Enemy with Supported Skills"
+				text="Gain [FlameArchon|Flame Archon] on [Ignite|Igniting] an Enemy with Supported Skills"
 			}
 		},
 		stats={
@@ -10238,7 +10238,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased chance to cause Aftershocks for every quarter second of Attack time"
+				text="Supported Skills have {0}% increased chance to cause [Aftershock|Aftershocks] for every quarter second of [Attack] time"
 			},
 			[2]={
 				[1]={
@@ -10251,7 +10251,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced chance to cause Aftershocks for every quarter second of Attack time"
+				text="Supported Skills have {0}% reduced chance to cause [Aftershock|Aftershocks] for every quarter second of [Attack] time"
 			}
 		},
 		stats={
@@ -10267,7 +10267,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hits from Supported Skills have {0}% chance to inflict 1 Wind Blade"
+				text="[Hit|Hits] from Supported Skills have {0}% chance to inflict 1 [WindBlades|Wind Blade]"
 			}
 		},
 		stats={
@@ -10299,7 +10299,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% chance to Chain from each Shocked target"
+				text="Supported Skills have {0}% chance to [Chain] from each [Shock|Shocked] target"
 			}
 		},
 		stats={
@@ -10331,7 +10331,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Projectiles from Supported Skills have {0}% chance for an additional Projectile when Forking"
+				text="Projectiles from Supported Skills have {0}% chance for an additional Projectile when [Fork|Forking]"
 			}
 		},
 		stats={
@@ -10347,7 +10347,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Supported Skills have {0}% chance to Fork when hitting Frozen Enemies"
+				text="Supported Skills have {0}% chance to [Fork] when hitting [Frozen] Enemies"
 			},
 			[2]={
 				limit={
@@ -10356,7 +10356,7 @@ return {
 						[2]=100
 					}
 				},
-				text="Supported Skills Fork when hitting Frozen Enemies"
+				text="Supported Skills [Fork] when hitting [Frozen] Enemies"
 			}
 		},
 		stats={
@@ -10372,7 +10372,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Melee Hits from Supported Skills Fortify"
+				text="[Melee] Hits from Supported Skills Fortify"
 			},
 			[2]={
 				limit={
@@ -10381,7 +10381,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Melee Hits from Supported Skills have {0}% chance to Fortify"
+				text="[Melee] Hits from Supported Skills have {0}% chance to Fortify"
 			}
 		},
 		stats={
@@ -10397,7 +10397,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Supported Skills have {0}% chance to\ngrant an additional Charge"
+				text="Supported Skills have {0}% chance to\ngrant an additional [Charges|Charge]"
 			},
 			[2]={
 				limit={
@@ -10406,7 +10406,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills grant an additional Charge"
+				text="Supported Skills grant an additional [Charges|Charge]"
 			}
 		},
 		stats={
@@ -10422,7 +10422,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Supported Skills have {0}% chance to\ngrant an additional random Charge"
+				text="Supported Skills have {0}% chance to\ngrant an additional random [Charges|Charge]"
 			},
 			[2]={
 				limit={
@@ -10431,7 +10431,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills grant an additional random Charge"
+				text="Supported Skills grant an additional random [Charges|Charge]"
 			}
 		},
 		stats={
@@ -10447,7 +10447,7 @@ return {
 						[2]=99
 					}
 				},
-				text="{0}% chance to gain an Endurance Charge when Supported Skills Fully Break Armour"
+				text="{0}% chance to gain an [Charges|Endurance Charge] when Supported Skills [ArmourBreak|Fully Break] [Armour]"
 			},
 			[2]={
 				limit={
@@ -10456,7 +10456,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain an Endurance Charge when Supported Skills Fully Break Armour"
+				text="Gain an [Charges|Endurance Charge] when Supported Skills [ArmourBreak|Fully Break] [Armour]"
 			}
 		},
 		stats={
@@ -10472,7 +10472,7 @@ return {
 						[2]=99
 					}
 				},
-				text="{0}% chance to gain an Endurance Charge when Heavy Stunning a non-Unique Enemy with Supported Skills"
+				text="{0}% chance to gain an [Charges|Endurance Charge] when [HeavyStun|Heavy Stunning] a non-Unique Enemy with Supported Skills"
 			},
 			[2]={
 				limit={
@@ -10481,7 +10481,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain an Endurance Charge when Heavy Stunning a non-Unique Enemy with Supported Skills"
+				text="Gain an [Charges|Endurance Charge] when [HeavyStun|Heavy Stunning] a non-Unique Enemy with Supported Skills"
 			}
 		},
 		stats={
@@ -10497,7 +10497,7 @@ return {
 						[2]=99
 					}
 				},
-				text="{0}% chance to gain an Endurance Charge when hitting an Enemy with Supported Skill when Perfectly Timed"
+				text="{0}% chance to gain an [Charges|Endurance Charge] when hitting an Enemy with Supported Skill when [PerfectTiming|Perfectly Timed]"
 			},
 			[2]={
 				limit={
@@ -10506,7 +10506,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain an Endurance Charge when hitting an Enemy with Supported Skill when Perfectly Timed"
+				text="Gain an [Charges|Endurance Charge] when hitting an Enemy with Supported Skill when [PerfectTiming|Perfectly Timed]"
 			}
 		},
 		stats={
@@ -10522,7 +10522,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Supported Skills have {0}% chance to gain a Frenzy Charge on killing a Frozen enemy"
+				text="Supported Skills have {0}% chance to gain a [Charges|Frenzy Charge] on killing a [Freeze|Frozen] enemy"
 			},
 			[2]={
 				limit={
@@ -10531,7 +10531,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills gain a Frenzy Charge on killing a Frozen enemy"
+				text="Supported Skills gain a [Charges|Frenzy Charge] on killing a [Freeze|Frozen] enemy"
 			}
 		},
 		stats={
@@ -10547,7 +10547,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hexes applied by Supported Curse Skills have {0}% chance to affect Hexproof Enemies"
+				text="Hexes applied by Supported [Curse] Skills have {0}% chance to affect Hexproof Enemies"
 			}
 		},
 		stats={
@@ -10588,7 +10588,7 @@ return {
 						[2]=99
 					}
 				},
-				text="{0}% chance to load a bolt into all Crossbow skills on dealing a Killing Blow with Supported Skill"
+				text="{0}% chance to load a bolt into all [Crossbow] skills on dealing a [KillingBlow|Killing Blow] with Supported Skill"
 			},
 			[2]={
 				limit={
@@ -10597,7 +10597,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Load a bolt into all Crossbow skills on dealing a Killing Blow with Supported Skill"
+				text="Load a bolt into all [Crossbow] skills on dealing a [KillingBlow|Killing Blow] with Supported Skill"
 			}
 		},
 		stats={
@@ -10613,7 +10613,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Corpses consumed by Supported Skills have {0}% chance to not be destroyed"
+				text="[Corpse|Corpses] consumed by Supported Skills have {0}% chance to not be destroyed"
 			},
 			[2]={
 				limit={
@@ -10622,7 +10622,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Corpses consumed by Supported Skills are not destroyed"
+				text="[Corpse|Corpses] consumed by Supported Skills are not destroyed"
 			}
 		},
 		stats={
@@ -10638,7 +10638,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% chance to not consume Glory"
+				text="{0}% chance to not consume [Glory]"
 			}
 		},
 		stats={
@@ -10654,7 +10654,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Projectiles from Supported Skills have {0}% chance to Pierce Ignited Enemies"
+				text="[Projectile|Projectiles] from Supported Skills have {0}% chance to [Pierce] [Ignite|Ignited] Enemies"
 			},
 			[2]={
 				limit={
@@ -10663,7 +10663,7 @@ return {
 						[2]=100
 					}
 				},
-				text="Projectiles from Supported Skills Pierce Ignited Enemies"
+				text="[Projectile|Projectiles] from Supported Skills [Pierce] [Ignite|Ignited] Enemies"
 			}
 		},
 		stats={
@@ -10704,7 +10704,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Enemies Ignited by Supported Skills have {0}% chance to\nexplode on death"
+				text="Enemies [Ignite|Ignited] by Supported Skills have {0}% chance to\nexplode on death"
 			},
 			[2]={
 				limit={
@@ -10713,7 +10713,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Enemies Ignited by Supported Skills explode on death"
+				text="Enemies [Ignite|Ignited] by Supported Skills explode on death"
 			}
 		},
 		stats={
@@ -10783,7 +10783,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Break Armour equal to {0}% of Chaos Damage dealt by Supported Skills"
+				text="[ArmourBreak|Break Armour] equal to {0}% of [Chaos] Damage dealt by Supported Skills"
 			}
 		},
 		stats={
@@ -10799,7 +10799,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Chaos Damage from Hits with Supported Skills also Contributes to Freeze Buildup"
+				text="[Chaos] Damage from [Hit|Hits] with Supported Skills also [Contributes|Contributes] to [Freeze] Buildup"
 			}
 		},
 		stats={
@@ -10844,7 +10844,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% chance to not remove Charges but still count as consuming them"
+				text="Supported Skills have {0}% chance to not remove [Charges|Charges] but still count as consuming them"
 			}
 		},
 		stats={
@@ -10860,7 +10860,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hits against Enemies in Chilled Ground created by Supported Skills build up Freeze as though dealing {0}% less Damage"
+				text="[Hit|Hits] against Enemies in [ChilledGround|Chilled Ground] created by Supported Skills build up [Freeze] as though dealing {0}% less Damage"
 			},
 			[2]={
 				[1]={
@@ -10873,7 +10873,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Hits against Enemies in Chilled Ground created by Supported Skills build up Freeze as though dealing {0}% more Damage"
+				text="[Hit|Hits] against Enemies in [ChilledGround|Chilled Ground] created by Supported Skills build up [Freeze] as though dealing {0}% more Damage"
 			}
 		},
 		stats={
@@ -10893,7 +10893,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills create Chilled Ground for {0} seconds when they Freeze an Enemy"
+				text="Supported Skills create [ChilledGround|Chilled Ground] for {0} seconds when they [Freeze|Freeze] an Enemy"
 			}
 		},
 		stats={
@@ -10909,7 +10909,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Magnitude of Cold Ailments inflicted with Supported Skills"
+				text="{0}% more [BuffMagnitude|Magnitude] of Cold Ailments inflicted with Supported Skills"
 			},
 			[2]={
 				[1]={
@@ -10922,7 +10922,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Magnitude of Cold Ailments inflicted with Supported Skills"
+				text="{0}% less [BuffMagnitude|Magnitude] of Cold Ailments inflicted with Supported Skills"
 			}
 		},
 		stats={
@@ -10938,7 +10938,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills determine Impale Magnitude from Cold damage as well as Physical damage"
+				text="Supported Skills determine [Impale] [BuffMagnitude|Magnitude] from [Cold] damage as well as [Physical] damage"
 			}
 		},
 		stats={
@@ -11012,7 +11012,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills lose Combo {0}% faster"
+				text="Supported Skills lose [Combo] {0}% faster"
 			},
 			[2]={
 				[1]={
@@ -11025,7 +11025,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills lose Combo {0}% slower"
+				text="Supported Skills lose [Combo] {0}% slower"
 			}
 		},
 		stats={
@@ -11041,7 +11041,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Companions from Supported Skills are Gigantic"
+				text="[Companion|Companions] from Supported Skills are [Gigantic]"
 			}
 		},
 		stats={
@@ -11057,7 +11057,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Companions from Supported Skills have {0:+d} to Evasion Rating per 10 Evasion Rating you have"
+				text="[Companion|Companions] from Supported Skills have {0:+d} to [Evasion|Evasion Rating] per 10 [Evasion|Evasion Rating] you have"
 			}
 		},
 		stats={
@@ -11073,7 +11073,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Companions from Supported Skills have {0:+d} to Deflection Rating per 10 Deflection Rating you have"
+				text="[Companion|Companions] from Supported Skills have {0:+d} to [Deflect|Deflection Rating] per 10 [Deflect|Deflection Rating] you have"
 			}
 		},
 		stats={
@@ -11097,7 +11097,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Supported Conditional Skills can be used an additional time within {1} second of using them after meeting their requirements"
+				text="Supported [Conditional] Skills can be used an additional time within {1} second of using them after meeting their requirements"
 			},
 			[2]={
 				[1]={
@@ -11114,7 +11114,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Conditional Skills can be used an additional time within {1} seconds of using them after meeting their requirements"
+				text="Supported [Conditional] Skills can be used an additional time within {1} seconds of using them after meeting their requirements"
 			},
 			[3]={
 				[1]={
@@ -11131,7 +11131,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Supported Conditional Skills can be used {0} additional times within {1} second of using them after meeting their requirements"
+				text="Supported [Conditional] Skills can be used {0} additional times within {1} second of using them after meeting their requirements"
 			},
 			[4]={
 				[1]={
@@ -11148,7 +11148,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Conditional Skills can be used {0} additional times within {1} seconds of using them after meeting their requirements"
+				text="Supported [Conditional] Skills can be used {0} additional times within {1} seconds of using them after meeting their requirements"
 			}
 		},
 		stats={
@@ -11165,7 +11165,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Consume all remaining consumptions of Freeze from enemies they Ignite"
+				text="Supported Skills [Consume|Consume] all remaining consumptions of [Freeze|Freeze] from enemies they [Ignite|Ignite]"
 			}
 		},
 		stats={
@@ -11181,7 +11181,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Consume Fully Broken Armour on Enemies within range to Trigger Battershout"
+				text="Supported Skills [Consume] [ArmourBreak|Fully Broken Armour] on Enemies within range to [Trigger] Battershout"
 			}
 		},
 		stats={
@@ -11197,7 +11197,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Consume all Endurance Charges on use\nSupported Skills restore {0}% of your maximum Life on use per Endurance Charge Consumed this way"
+				text="Supported Skills [Consume] all [Charges|Endurance Charges] on use\nSupported Skills restore {0}% of your maximum Life on use per [Charges|Endurance Charge] [Consume|Consumed] this way"
 			}
 		},
 		stats={
@@ -11213,7 +11213,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Dazed Enemies cannot Evade Hits from Supported Skills\nSupported Skills Consume Daze on Hit"
+				text="[Daze|Dazed] Enemies cannot [Evasion|Evade] [Hit|Hits] from Supported Skills\nSupported Skills [Consume] [Daze] on [Hit]"
 			}
 		},
 		stats={
@@ -11229,7 +11229,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Consume Enemy Freeze to Guarantee a Critical Hit"
+				text="Supported Skills [Consume|Consume] Enemy [Freeze|Freeze] to Guarantee a [Critical|Critical Hit]"
 			}
 		},
 		stats={
@@ -11245,7 +11245,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills trigger Nature's Exchange when Consuming Freeze"
+				text="Supported Skills trigger Nature's Exchange when [Consume|Consuming] [Freeze]"
 			}
 		},
 		stats={
@@ -11261,7 +11261,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Consume Fully Broken Armour on Hit to Trigger Implosion"
+				text="Supported Skills [Consume] [ArmourBreak|Fully Broken Armour] on [Hit] to [Trigger] Implosion"
 			}
 		},
 		stats={
@@ -11277,7 +11277,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Consume Freeze on enemies to inflict Corrupted Blood equal to {0}% of Damage dealt"
+				text="Supported Skills [Consume|Consume] [Freeze] on enemies to inflict [CorruptedBlood|Corrupted Blood] equal to {0}% of Damage dealt"
 			}
 		},
 		stats={
@@ -11293,7 +11293,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Consume Freeze, Shock and Ignite on hit to trigger Elemental Discharge"
+				text="Supported Skills [Consume] [Freeze], [Shock] and [Ignite] on hit to trigger Elemental Discharge"
 			}
 		},
 		stats={
@@ -11309,7 +11309,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Consume Ignite on Hit"
+				text="Supported Skills [Consume] [Ignite] on [Hit]"
 			}
 		},
 		stats={
@@ -11325,7 +11325,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Supported Skills Consume Maim on Hit to Break {0}% of the Maimed target's Armour"
+				text="Supported Skills [Consume] [Maim] on [Hit] to [ArmourBreak|Break] {0}% of the [Maim|Maimed] target's [Armour]"
 			},
 			[2]={
 				limit={
@@ -11334,7 +11334,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Consume Maim on Hit to Fully Break the Maimed target's Armour"
+				text="Supported Skills [Consume] [Maim] on [Hit] to [ArmourBreak|Fully Break] the [Maim|Maimed] target's [Armour]"
 			}
 		},
 		stats={
@@ -11350,7 +11350,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Supported Skills Consume Parried Debuff on Hit to grant a Frenzy Charge"
+				text="Supported Skills [Consume] [ParriedDebuff|Parried] Debuff on [Hit] to grant a [Charges|Frenzy Charge]"
 			},
 			[2]={
 				limit={
@@ -11359,7 +11359,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Consume Parried Debuff on Hit to grant {0} Frenzy Charges"
+				text="Supported Skills [Consume] [ParriedDebuff|Parried] Debuff on [Hit] to grant {0} [Charges|Frenzy Charges]"
 			}
 		},
 		stats={
@@ -11383,7 +11383,7 @@ return {
 						[2]=1
 					}
 				},
-				text="On Hitting an enemy where there is at least {1}\nShocked or Electrocuted enemy within {0} metre that are not already in a Shocking Rift, Supported Skills Consume Shock of all enemies within {0} metre to Trigger the Matching Shocking Rift skill"
+				text="On [Hit|Hitting] an enemy where there is at least {1}\n[Shock|Shocked] or [Electrocute|Electrocuted] enemy within {0} metre that are not already in a Shocking Rift, Supported Skills [Consume] [Shock] of all enemies within {0} metre to [Trigger] the [Matching] Shocking Rift skill"
 			},
 			[2]={
 				[1]={
@@ -11400,7 +11400,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="On Hitting an enemy where there is at least {1}\nShocked or Electrocuted enemies within {0} metre that are not already in a Shocking Rift, Supported Skills Consume Shock of all enemies within {0} metre to Trigger the Matching Shocking Rift skill"
+				text="On [Hit|Hitting] an enemy where there is at least {1}\n[Shock|Shocked] or [Electrocute|Electrocuted] enemies within {0} metre that are not already in a Shocking Rift, Supported Skills [Consume] [Shock] of all enemies within {0} metre to [Trigger] the [Matching] Shocking Rift skill"
 			},
 			[3]={
 				[1]={
@@ -11417,7 +11417,7 @@ return {
 						[2]=1
 					}
 				},
-				text="On Hitting an enemy where there is at least {1}\nShocked or Electrocuted enemy within {0} metres that are not already in a Shocking Rift, Supported Skills Consume Shock of all enemies within {0} metres to Trigger the Matching Shocking Rift skill"
+				text="On [Hit|Hitting] an enemy where there is at least {1}\n[Shock|Shocked] or [Electrocute|Electrocuted] enemy within {0} metres that are not already in a Shocking Rift, Supported Skills [Consume] [Shock] of all enemies within {0} metres to [Trigger] the [Matching] Shocking Rift skill"
 			},
 			[4]={
 				[1]={
@@ -11434,7 +11434,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="On Hitting an enemy where there are at least {1}\nShocked or Electrocuted enemies within {0} metres that are not already in a Shocking Rift, Supported Skills Consume Shock of all enemies within {0} metres to Trigger the Matching Shocking Rift skill"
+				text="On [Hit|Hitting] an enemy where there are at least {1}\n[Shock|Shocked] or [Electrocute|Electrocuted] enemies within {0} metres that are not already in a Shocking Rift, Supported Skills [Consume] [Shock] of all enemies within {0} metres to [Trigger] the [Matching] Shocking Rift skill"
 			}
 		},
 		stats={
@@ -11451,7 +11451,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Cooldown Recovery Rate if used while a Unique Enemy is in your Presence"
+				text="{0}% increased Cooldown Recovery Rate if used while a [Rarity|Unique] Enemy is in your [Presence]"
 			},
 			[2]={
 				limit={
@@ -11460,7 +11460,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Cooldown Recovery Rate if used while a Unique Enemy is in your Presence"
+				text="{0}% reduced Cooldown Recovery Rate if used while a [Rarity|Unique] Enemy is in your [Presence]"
 			}
 		},
 		stats={
@@ -11513,7 +11513,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% chance to create a Blood Remnant when dealing a killing blow to a Bleeding Enemy\nRemnants created this way increase Life regeneration rate by {1}% for {2} seconds when collected, up to a maximum of 100%"
+				text="Supported Skills have {0}% chance to create a Blood [Remnant] when dealing a killing blow to a [Bleeding] Enemy\n[Remnant|Remnants] created this way increase Life regeneration rate by {1}% for {2} seconds when collected, up to a maximum of 100%"
 			},
 			[2]={
 				[1]={
@@ -11534,7 +11534,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills create a Blood Remnant when dealing a killing blow to a Bleeding Enemy\nRemnants created this way increase Life regeneration rate by {1}% for {2} seconds when collected, up to a maximum of 100%"
+				text="Supported Skills create a Blood [Remnant] when dealing a killing blow to a [Bleeding] Enemy\n[Remnant|Remnants] created this way increase Life regeneration rate by {1}% for {2} seconds when collected, up to a maximum of 100%"
 			}
 		},
 		stats={
@@ -11552,7 +11552,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="DNT-UNUSED Supported Skills create a Bell for every {0} Combo expended when expending Combo"
+				text="[DNT-UNUSED] Supported Skills create a Bell for every {0} [Combo] expended when expending [Combo]"
 			}
 		},
 		stats={
@@ -11568,7 +11568,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Supported Skills have {0}% chance create a Verisium Infusion Remnant on kill"
+				text="Supported Skills have {0}% chance create a [VerisiumInfusion|Verisium Infusion] [Remnant] on kill"
 			},
 			[2]={
 				limit={
@@ -11577,7 +11577,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills create a Verisium Infusion Remnant on kill"
+				text="Supported Skills create a [VerisiumInfusion|Verisium Infusion] [Remnant] on kill"
 			}
 		},
 		stats={
@@ -11593,7 +11593,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Magnitude of Damaging Ailments from Critical Hits with Supported Skills"
+				text="{0}% increased [BuffMagnitude|Magnitude] of [DamagingAilments|Damaging Ailments] from [Critical|Critical Hits] with Supported Skills"
 			},
 			[2]={
 				[1]={
@@ -11606,7 +11606,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Magnitude of Damaging Ailments from Critical Hits with Supported Skills"
+				text="{0}% reduced [BuffMagnitude|Magnitude] of [DamagingAilments|Damaging Ailments] from [Critical|Critical Hits] with Supported Skills"
 			}
 		},
 		stats={
@@ -11622,7 +11622,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills get {0}% increased Critical Hit chance per 5 Rage"
+				text="Supported Skills get {0}% increased [Critical|Critical Hit] chance per 5 [Rage]"
 			}
 		},
 		stats={
@@ -11638,7 +11638,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased Critical Hit Chance against Blinded Enemies"
+				text="Supported Skills have {0}% increased [Critical|Critical Hit] Chance against Blinded Enemies"
 			},
 			[2]={
 				[1]={
@@ -11651,7 +11651,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced Critical Hit Chance against Blinded Enemies"
+				text="Supported Skills have {0}% reduced [Critical|Critical Hit] Chance against Blinded Enemies"
 			}
 		},
 		stats={
@@ -11667,7 +11667,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased Critical Hit Chance against Immobilised Enemies"
+				text="Supported Skills have {0}% increased [Critical|Critical Hit] Chance against [Immobilised] Enemies"
 			},
 			[2]={
 				[1]={
@@ -11680,7 +11680,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced Critical Hit Chance against Immobilised Enemies"
+				text="Supported Skills have {0}% reduced [Critical|Critical Hit] Chance against [Immobilised] Enemies"
 			}
 		},
 		stats={
@@ -11696,7 +11696,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Bolts fired by Supported Crossbow Attacks have {0}% chance to not expend Ammunition"
+				text="Bolts fired by Supported [Crossbow|Crossbow] [Attack|Attacks] have {0}% chance to not expend [Ammunition]"
 			}
 		},
 		stats={
@@ -11737,7 +11737,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Reload automatically when Heavy Stunning an enemy with them"
+				text="Supported Skills [Reload] automatically when [HeavyStun|Heavy Stunning] an enemy with them"
 			}
 		},
 		stats={
@@ -11807,7 +11807,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hits from Supported Skills are considered Crushing Blows against Ignited and Fully Armour Broken Enemies"
+				text="[Hit|Hits] from Supported Skills are considered [CrushingBlow|Crushing Blows] against [Ignite|Ignited] and [ArmourBreak|Fully Armour Broken] Enemies"
 			}
 		},
 		stats={
@@ -11823,7 +11823,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills gain Culling Strike against Frozen Enemies"
+				text="Supported Skills gain [CullingStrike|Culling Strike] against [Frozen] Enemies"
 			}
 		},
 		stats={
@@ -11839,7 +11839,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have Culling Strike against Rare or Unique Enemies"
+				text="Supported Skills have [CullingStrike|Culling Strike] against [Rarity|Rare or Unique] Enemies"
 			}
 		},
 		stats={
@@ -11855,7 +11855,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills create Cursed Ground\nEnemies on the Cursed Ground from a Supported Skill are Cursed while within it"
+				text="Supported Skills create [Curse|Cursed] Ground\nEnemies on the [Curse|Cursed] Ground from a Supported Skill are [Curse|Cursed] while within it"
 			}
 		},
 		stats={
@@ -11900,7 +11900,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Curses inflicted by Supported Skills ignore Curse limit"
+				text="[Curse|Curses] inflicted by Supported Skills ignore [Curse] limit"
 			}
 		},
 		stats={
@@ -11948,7 +11948,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Cursed Ground created by Supported Skills counts as a Hazard"
+				text="[Curse|Cursed] Ground created by Supported Skills counts as a [Hazard]"
 			}
 		},
 		stats={
@@ -11964,7 +11964,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Curses inflicted by Supported Skills are reflected back to you"
+				text="[Curse|Curses] inflicted by Supported Skills are reflected back to you"
 			}
 		},
 		stats={
@@ -11980,7 +11980,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Totems created by Supported Skills deal {0}% more damage per allied Totem in effect radius"
+				text="[Totem|Totems] created by Supported Skills deal {0}% more damage per allied [Totem] in effect radius"
 			},
 			[2]={
 				[1]={
@@ -11993,7 +11993,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Totems created by Supported Skills deal {0}% less damage per allied Totem in effect radius"
+				text="[Totem|Totems] created by Supported Skills deal {0}% less damage per allied [Totem] in effect radius"
 			}
 		},
 		stats={
@@ -12125,7 +12125,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased Damage for each 200 Mana you have Spent Recently"
+				text="Supported Skills have {0}% increased Damage for each 200 Mana you have Spent [Recently]"
 			},
 			[2]={
 				[1]={
@@ -12138,7 +12138,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced Damage for each 200 Mana you have Spent Recently"
+				text="Supported Skills have {0}% reduced Damage for each 200 Mana you have Spent [Recently]"
 			}
 		},
 		stats={
@@ -12212,7 +12212,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% increased Damage per Power Charge"
+				text="Supported Skills deal {0}% increased Damage per [Charges|Power Charge]"
 			},
 			[2]={
 				[1]={
@@ -12225,7 +12225,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% reduced Damage per Power Charge"
+				text="Supported Skills deal {0}% reduced Damage per [Charges|Power Charge]"
 			}
 		},
 		stats={
@@ -12241,7 +12241,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% increased Damage with Hits against Enemies that are on Full Life"
+				text="Supported Skills deal {0}% increased Damage with [Hit|Hits] against Enemies that are on Full Life"
 			},
 			[2]={
 				[1]={
@@ -12254,7 +12254,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% reduced Damage with Hits against Enemies that are on Full Life"
+				text="Supported Skills deal {0}% reduced Damage with [Hit|Hits] against Enemies that are on Full Life"
 			}
 		},
 		stats={
@@ -12299,7 +12299,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% increased Damage with Hits against Frozen Enemies"
+				text="Supported Skills deal {0}% increased Damage with Hits against [Frozen] Enemies"
 			},
 			[2]={
 				[1]={
@@ -12312,7 +12312,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% reduced Damage with Hits against Frozen Enemies"
+				text="Supported Skills deal {0}% reduced Damage with Hits against [Frozen] Enemies"
 			}
 		},
 		stats={
@@ -12328,7 +12328,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% increased Damage while on Full Energy Shield"
+				text="Supported Skills deal {0}% increased Damage while on Full [EnergyShield|Energy Shield]"
 			},
 			[2]={
 				[1]={
@@ -12341,7 +12341,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% reduced Damage while on Full Energy Shield"
+				text="Supported Skills deal {0}% reduced Damage while on Full [EnergyShield|Energy Shield]"
 			}
 		},
 		stats={
@@ -12386,7 +12386,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Deal {0}% increased Damage while on Low Life"
+				text="Supported Skills Deal {0}% increased Damage while on [LowLife|Low Life]"
 			},
 			[2]={
 				[1]={
@@ -12399,7 +12399,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills Deal {0}% reduced Damage while on Low Life"
+				text="Supported Skills Deal {0}% reduced Damage while on [LowLife|Low Life]"
 			}
 		},
 		stats={
@@ -12502,7 +12502,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% of Damage taken while using Supported Skills is Recouped as Life per quarter second of Attack time of Supported Skill"
+				text="{0}% of Damage taken while using Supported Skills is [Recoup|Recouped] as Life per quarter second of [Attack] time of Supported Skill"
 			}
 		},
 		stats={
@@ -12518,7 +12518,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% of Damage taken while using Supported Skills is Recouped as Mana per quarter second of Cast time of Supported Skill"
+				text="{0}% of Damage taken while using Supported Skills is [Recoup|Recouped] as Mana per quarter second of Cast time of Supported Skill"
 			}
 		},
 		stats={
@@ -12534,7 +12534,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% increased Damage with Hits per Curse on Enemy"
+				text="Supported Skills deal {0}% increased Damage with Hits per [Curse] on Enemy"
 			},
 			[2]={
 				[1]={
@@ -12547,7 +12547,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% reduced Damage with Hits per Curse on Enemy"
+				text="Supported Skills deal {0}% reduced Damage with Hits per [Curse] on Enemy"
 			}
 		},
 		stats={
@@ -12563,7 +12563,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% increased Damage with Hits against Enemies that are on Low Life"
+				text="Supported Skills deal {0}% increased Damage with [Hit|Hits] against Enemies that are on [LowLife|Low Life]"
 			}
 		},
 		stats={
@@ -12579,7 +12579,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Damaging Ailments inflicted with Supported Skills deal damage {0}% faster"
+				text="[DamagingAilments|Damaging Ailments] inflicted with Supported Skills deal damage {0}% faster"
 			}
 		},
 		stats={
@@ -12595,7 +12595,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="1% more damage per {0} of your Armour, up to 200%"
+				text="1% more damage per {0} of your [Armour], up to 200%"
 			}
 		},
 		stats={
@@ -12615,7 +12615,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Can Trigger Deadly Resolve once every second"
+				text="Can [Trigger] Deadly Resolve once every second"
 			},
 			[2]={
 				[1]={
@@ -12628,7 +12628,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Can Trigger Deadly Resolve once every {0} seconds"
+				text="Can [Trigger] Deadly Resolve once every {0} seconds"
 			}
 		},
 		stats={
@@ -12677,7 +12677,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Daze when Hitting enemies that are on full life"
+				text="Supported Skills [Daze] when [Hit|Hitting] enemies that are on full life"
 			}
 		},
 		stats={
@@ -12697,7 +12697,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="You are Dazed for {0} second on Critically Striking with Supported Skill"
+				text="You are [Daze|Dazed] for {0} second on [Critical|Critically Striking] with Supported Skill"
 			},
 			[2]={
 				[1]={
@@ -12710,7 +12710,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="You are Dazed for {0} seconds on Critically Striking with Supported Skill"
+				text="You are [Daze|Dazed] for {0} seconds on [Critical|Critically Striking] with Supported Skill"
 			}
 		},
 		stats={
@@ -12742,7 +12742,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal no Elemental Damage"
+				text="Supported Skills deal no [ElementalDamage|Elemental] Damage"
 			}
 		},
 		stats={
@@ -12758,7 +12758,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Deal your Thorns damage to the next enemy Hit by Supported Skills after you Retaliate with Thorns"
+				text="Deal your [Thorns] damage to the next enemy [Hit] by Supported Skills after you [ThornsRetaliation|Retaliate with Thorns]"
 			},
 			[2]={
 				limit={
@@ -12767,7 +12767,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Deal your Thorns damage to the next {0} enemies Hit by Supported Skills after you Retaliate with Thorns"
+				text="Deal your [Thorns] damage to the next {0} enemies [Hit] by Supported Skills after you [ThornsRetaliation|Retaliate with Thorns]"
 			}
 		},
 		stats={
@@ -12783,7 +12783,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Deal your Thorns damage twice to the next enemy Hit by Supported Skills after you Retaliate with Thorns"
+				text="Deal your [Thorns] damage twice to the next enemy [Hit] by Supported Skills after you [ThornsRetaliation|Retaliate with Thorns]"
 			},
 			[2]={
 				limit={
@@ -12792,7 +12792,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Deal your Thorns damage twice to the next {0} enemies Hit by Supported Skills after you Retaliate with Thorns"
+				text="Deal your [Thorns] damage twice to the next {0} enemies [Hit] by Supported Skills after you [ThornsRetaliation|Retaliate with Thorns]"
 			}
 		},
 		stats={
@@ -12837,7 +12837,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Conditional requirements of Supported Skills are {0}% harder to meet"
+				text="[Conditional] requirements of Supported Skills are {0}% harder to meet"
 			},
 			[2]={
 				[1]={
@@ -12850,7 +12850,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Conditional requirements of Supported Skills are {0}% easier to meet"
+				text="[Conditional] requirements of Supported Skills are {0}% easier to meet"
 			}
 		},
 		stats={
@@ -12886,7 +12886,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased penalty to Accuracy Rating at range"
+				text="Supported Skills have {0}% increased penalty to [Accuracy] Rating at range"
 			},
 			[2]={
 				[1]={
@@ -12899,7 +12899,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced penalty to Accuracy Rating at range"
+				text="Supported Skills have {0}% reduced penalty to [Accuracy] Rating at range"
 			},
 			[3]={
 				limit={
@@ -12908,7 +12908,7 @@ return {
 						[2]=-100
 					}
 				},
-				text="Supported Skills have no penalty to Accuracy Rating at range"
+				text="Supported Skills have no penalty to [Accuracy] Rating at range"
 			}
 		},
 		stats={
@@ -12932,7 +12932,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Each Cursed Ground area from Supported Skills spawns a Witchtoad every {0} second, up to a Limit of {1}"
+				text="Each [Curse|Cursed] Ground area from Supported Skills spawns a Witchtoad every {0} second, up to a [Limit] of {1}"
 			},
 			[2]={
 				[1]={
@@ -12949,7 +12949,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Each Cursed Ground area from Supported Skills spawns a Witchtoad every {0} seconds, up to a Limit of {1}"
+				text="Each [Curse|Cursed] Ground area from Supported Skills spawns a Witchtoad every {0} seconds, up to a [Limit] of {1}"
 			}
 		},
 		stats={
@@ -12982,7 +12982,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ancestral Boost has double effect on Supported Skills"
+				text="[AncestralBoost|Ancestral Boost] has double effect on Supported Skills"
 			}
 		},
 		stats={
@@ -12998,7 +12998,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Echoes from Supported Spells have {0}% increased Area of Effect"
+				text="Echoes from Supported [Spell|Spells] have {0}% increased Area of Effect"
 			},
 			[2]={
 				[1]={
@@ -13011,7 +13011,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Echoes from Supported Spells have {0}% reduced Area of Effect"
+				text="Echoes from Supported [Spell|Spells] have {0}% reduced Area of Effect"
 			}
 		},
 		stats={
@@ -13101,7 +13101,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Hits with Supported Skills have {0}% chance to treat Enemy Monster Elemental Resistance values as inverted if Empowered"
+				text="[Hit|Hits] with Supported Skills have {0}% chance to treat Enemy Monster [ElementalDamage|Elemental] [Resistances|Resistance] values as inverted if [Empowered]"
 			},
 			[2]={
 				limit={
@@ -13110,7 +13110,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hits with Supported Skills treat Enemy Monster Elemental Resistance values as inverted if Empowered"
+				text="[Hit|Hits] with Supported Skills treat Enemy Monster [ElementalDamage|Elemental] [Resistances|Resistance] values as inverted if [Empowered]"
 			}
 		},
 		stats={
@@ -13130,7 +13130,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Projectiles fired by Supported Skills cannot collide with targets until they have travelled at least {0} metre"
+				text="[Projectile|Projectiles] fired by Supported Skills cannot collide with targets until they have travelled at least {0} metre"
 			},
 			[2]={
 				[1]={
@@ -13143,7 +13143,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Projectiles fired by Supported Skills cannot collide with targets until they have travelled at least {0} metres"
+				text="[Projectile|Projectiles] fired by Supported Skills cannot collide with targets until they have travelled at least {0} metres"
 			}
 		},
 		stats={
@@ -13221,7 +13221,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Enemy Hits have {0}% chance to treat all your Resistances as being 90% while a Supported Skill is active"
+				text="Enemy [Hit|Hits] have {0}% chance to treat all your [Resistances] as being 90% while a Supported Skill is active"
 			}
 		},
 		stats={
@@ -13237,7 +13237,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Overwhelm {0}% Physical Damage Reduction"
+				text="Supported Skills [Overwhelm|Overwhelm] {0}% [Physical|Physical] Damage Reduction"
 			}
 		},
 		stats={
@@ -13253,7 +13253,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills gain {0}% increased Energy"
+				text="Supported Skills gain {0}% increased [Energy]"
 			},
 			[2]={
 				[1]={
@@ -13266,7 +13266,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills gain {0}% reduced Energy"
+				text="Supported Skills gain {0}% reduced [Energy]"
 			}
 		},
 		stats={
@@ -13286,7 +13286,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Guard duration is {0} second"
+				text="[Guard] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -13299,7 +13299,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Guard duration is {0} seconds"
+				text="[Guard] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -13315,7 +13315,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Evasion Rating while using Supported Skills per quarter second of Attack time of Supported Skill"
+				text="{0}% increased [Evasion|Evasion Rating] while using Supported Skills per quarter second of [Attack] time of Supported Skill"
 			}
 		},
 		stats={
@@ -13331,7 +13331,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minions from Supported Skills explode when reduced to Low Life, dealing {0}% of their maximum Life as Fire Damage to surrounding Enemies"
+				text="[Minion|Minions] from Supported Skills explode when reduced to [LowLife|Low Life], dealing {0}% of their maximum Life as [Fire] Damage to surrounding Enemies"
 			}
 		},
 		stats={
@@ -13348,7 +13348,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Exposure applied has {0}% increased effect"
+				text="[Exposure] applied has {0}% increased effect"
 			},
 			[2]={
 				limit={
@@ -13357,7 +13357,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Exposure applied by Supported Skills has {0}% increased effect"
+				text="[Exposure] applied by Supported Skills has {0}% increased effect"
 			},
 			[3]={
 				[1]={
@@ -13370,7 +13370,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Exposure applied by Supported Skills has {0}% reduced effect"
+				text="[Exposure] applied by Supported Skills has {0}% reduced effect"
 			}
 		},
 		stats={
@@ -13386,7 +13386,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills extract {0} additional Impale on Hit"
+				text="Supported Skills extract {0} additional [Impale] on [Hit]"
 			},
 			[2]={
 				limit={
@@ -13395,7 +13395,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Supported Skills extract {0} additional Impales on Hit"
+				text="Supported Skills extract {0} additional [Impale|Impales] on [Hit]"
 			}
 		},
 		stats={
@@ -13427,7 +13427,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ignites from Supported Skills deal Damage {0}% faster"
+				text="[Ignite|Ignites] from Supported Skills deal Damage {0}% faster"
 			},
 			[2]={
 				[1]={
@@ -13440,7 +13440,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Ignites from Supported Skills deal Damage {0}% slower"
+				text="[Ignite|Ignites] from Supported Skills deal Damage {0}% slower"
 			}
 		},
 		stats={
@@ -13472,7 +13472,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Poisons from Supported Skills deal Damage {0}% faster per Rage"
+				text="[Poison|Poisons] from Supported Skills deal Damage {0}% faster per [Rage]"
 			}
 		},
 		stats={
@@ -13488,7 +13488,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minions from Supported Skills deal {0}% more Damage"
+				text="[Minion|Minions] from Supported Skills deal {0}% more Damage"
 			},
 			[2]={
 				[1]={
@@ -13501,7 +13501,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Minions from Supported Skills deal {0}% less Damage"
+				text="[Minion|Minions] from Supported Skills deal {0}% less Damage"
 			}
 		},
 		stats={
@@ -13517,7 +13517,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minions from Supported Skills take {0}% more Damage"
+				text="[Minion|Minions] from Supported Skills take {0}% more Damage"
 			},
 			[2]={
 				[1]={
@@ -13530,7 +13530,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Minions from Supported Skills take {0}% less Damage"
+				text="[Minion|Minions] from Supported Skills take {0}% less Damage"
 			}
 		},
 		stats={
@@ -13546,7 +13546,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Final Strikes of Supported Skills Break {0} Armour on Hit"
+				text="[FinalStrike|Final Strikes] of Supported Skills [ArmourBreak|Break] {0} [Armour|Armour] on [Hit]"
 			}
 		},
 		stats={
@@ -13562,7 +13562,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Final Strikes of Supported Skills Break Armour equal to {0}% of Attack Damage dealt"
+				text="[FinalStrike|Final Strikes] of Supported Skills [ArmourBreak|Break Armour] equal to {0}% of [Attack] Damage dealt"
 			}
 		},
 		stats={
@@ -13663,7 +13663,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Projectiles from Supported Skills deal {0} to {1} added Fire Damage if they Pierce an Ignited enemy"
+				text="[Projectile|Projectiles] from Supported Skills deal {0} to {1} added [Fire] Damage if they [Pierce] an [Ignite|Ignited] enemy"
 			}
 		},
 		stats={
@@ -13680,7 +13680,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Projectiles from Supported Skills Pierce Ignited enemies an additional time"
+				text="[Projectile|Projectiles] from Supported Skills [Pierce] [Ignite|Ignited] enemies an additional time"
 			}
 		},
 		stats={
@@ -13725,7 +13725,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hits against targets Frozen by Supported Skills Break Armour equal to {0}% of Physical damage dealt"
+				text="[Hit|Hits] against targets [Freeze|Frozen] by Supported Skills [ArmourBreak|Break Armour] equal to {0}% of [Physical] damage dealt"
 			}
 		},
 		stats={
@@ -13757,7 +13757,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Freezes inflicted by Supported Skills last an additional 1 second"
+				text="[Freeze|Freezes] inflicted by Supported Skills last an additional 1 second"
 			},
 			[2]={
 				[1]={
@@ -13770,7 +13770,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Freezes inflicted by Supported Skills last an additional {0} seconds"
+				text="[Freeze|Freezes] inflicted by Supported Skills last an additional {0} seconds"
 			}
 		},
 		stats={
@@ -13786,7 +13786,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased Freeze Duration on Enemies"
+				text="Supported Skills have {0}% increased [Freeze] Duration on Enemies"
 			},
 			[2]={
 				[1]={
@@ -13799,7 +13799,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced Freeze Duration on Enemies"
+				text="Supported Skills have {0}% reduced [Freeze] Duration on Enemies"
 			}
 		},
 		stats={
@@ -13815,7 +13815,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Projectiles from Supported Skills Fork after hitting a Frozen enemy"
+				text="[Projectile|Projectiles] from Supported Skills [Fork] after hitting a [Freeze|Frozen] enemy"
 			}
 		},
 		stats={
@@ -13835,7 +13835,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Projectiles from Supported Skills deal {0} to {1} added Cold Damage after Forking"
+				text="[Projectile|Projectiles] from Supported Skills deal {0} to {1} added [Cold] Damage after [Fork|Forking]"
 			}
 		},
 		stats={
@@ -13856,7 +13856,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Chill Enemies in {0} metre radius when Freezing an Enemy"
+				text="Supported Skills [Chill] Enemies in {0} metre radius when [Freeze|Freezing] an Enemy"
 			}
 		},
 		stats={
@@ -13917,7 +13917,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Fully Break Armour when inflicting a Heavy Stun"
+				text="Supported Skills Fully Break [Armour] when inflicting a [HeavyStun|Heavy Stun]"
 			}
 		},
 		stats={
@@ -13937,7 +13937,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Fully Broken Armour lasts {0:+d} seconds"
+				text="Fully Broken [Armour] lasts {0:+d} seconds"
 			}
 		},
 		stats={
@@ -13953,7 +13953,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Fully Broken Armour you inflict with Supported Skill also increases Cold Damage Taken from Hits"
+				text="[ArmourBreak|Fully Broken Armour] you inflict with Supported Skill also increases [Cold] Damage Taken from [Hit|Hits]"
 			}
 		},
 		stats={
@@ -13973,7 +13973,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hits from Supported Skills remove {0} seconds from Duration of Fully Broken Armour on Enemy"
+				text="Hits from Supported Skills remove {0} seconds from Duration of Fully Broken [Armour] on Enemy"
 			}
 		},
 		stats={
@@ -14021,7 +14021,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills generate {0} Glory when you kill an enemy"
+				text="Supported Skills generate {0} [Glory] when you kill an enemy"
 			}
 		},
 		stats={
@@ -14041,7 +14041,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="When you enter Ready Stance with Supported Skills, gain Guard equal to {1}% of maximum Life plus {0}"
+				text="When you enter [ReadyStance|Ready Stance] with Supported Skills, gain [Guard] equal to {1}% of maximum Life plus {0}"
 			}
 		},
 		stats={
@@ -14062,7 +14062,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain {1} Guard when you Stun an Enemy\nGain an additional {0} Guard if Heavy Stunning\n"
+				text="Gain {1} [Guard] when you [Stun] an Enemy\nGain an additional {0} [Guard] if [HeavyStun|Heavy Stunning]\n"
 			}
 		},
 		stats={
@@ -14083,7 +14083,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain {1} Guard per ten Strength when you Stun an Enemy\nGain an additional {0} Guard per ten Strength if Heavy Stunning"
+				text="Gain {1} [Guard] per ten [Strength] when you [Stun] an Enemy\nGain an additional {0} [Guard] per ten [Strength] if [HeavyStun|Heavy Stunning]"
 			}
 		},
 		stats={
@@ -14100,7 +14100,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills grant {0} Life Flask Charges for each Corpse Consumed"
+				text="Supported Skills grant {0} Life [Flask] Charges for each [Corpse] Consumed"
 			}
 		},
 		stats={
@@ -14116,7 +14116,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills grant {0} Mana Flask Charges for each Corpse Consumed"
+				text="Supported Skills grant {0} Mana [Flask] Charges for each [Corpse] Consumed"
 			}
 		},
 		stats={
@@ -14132,7 +14132,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Successfully executing Perfect Timing with Supported Skills grants Perfection\nAll Perfection is lost on failing to execute any Perfect Timing"
+				text="Successfully executing [PerfectTiming|Perfect Timing] with Supported Skills grants [PerfectionBuff|Perfection]\nAll [PerfectionBuff|Perfection] is lost on failing to execute any [PerfectTiming|Perfect Timing]"
 			}
 		},
 		stats={
@@ -14148,7 +14148,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Successfully executing Perfect Timing with Supported Skills grants a stack of Tasalio's Rhythm\nAll Tasalio's Rhythm is lost on failing to execute any Perfect Timing\n Supported Skills deal 15% more Damage for each stack of Tasalio's Rhythm\n Supported Skills have a 50% shorter Perfect Timing window for each stack of Tasalio's Rhythm\n Tasalio's Rhythm stacks up to 3 times"
+				text="Successfully executing [PerfectTiming|Perfect Timing] with Supported Skills grants a stack of Tasalio's Rhythm\nAll Tasalio's Rhythm is lost on failing to execute any [PerfectTiming|Perfect Timing]\n Supported Skills deal 15% more Damage for each stack of Tasalio's Rhythm\n Supported Skills have a 50% shorter [PerfectTiming|Perfect Timing] window for each stack of Tasalio's Rhythm\n Tasalio's Rhythm stacks up to 3 times"
 			}
 		},
 		stats={
@@ -14164,7 +14164,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain {0} Volatility on using Supported Skills while they are Empowered"
+				text="Gain {0} [Volatility] on using Supported Skills while they are [Empowered]"
 			}
 		},
 		stats={
@@ -14180,7 +14180,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Gain {0} Wildshard on casting Supported Spells"
+				text="Gain {0} Wildshard on casting Supported [Spell|Spells]"
 			},
 			[2]={
 				limit={
@@ -14189,7 +14189,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain {0} Wildshards on casting Supported Spells"
+				text="Gain {0} Wildshards on casting Supported [Spell|Spells]"
 			}
 		},
 		stats={
@@ -14205,7 +14205,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain Corrupted Blood equal to {0}% of your maximum Life on Hit with Supported Skills"
+				text="Gain [CorruptedBlood|Corrupted Blood] equal to {0}% of your maximum Life on [Hit] with Supported Skills"
 			}
 		},
 		stats={
@@ -14258,7 +14258,7 @@ return {
 						[2]=99
 					}
 				},
-				text="{1}% chance to gain an Endurance Charge when you Stun an Enemy with a Melee Hit from Supported Skills"
+				text="{1}% chance to gain an Endurance Charge when you Stun an Enemy with a [Melee] Hit from Supported Skills"
 			},
 			[2]={
 				limit={
@@ -14271,7 +14271,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain an Endurance Charge when you Stun an Enemy with a Melee Hit from Supported Skills"
+				text="Gain an Endurance Charge when you Stun an Enemy with a [Melee] Hit from Supported Skills"
 			},
 			[3]={
 				limit={
@@ -14284,7 +14284,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain an Endurance Charge when you Stun an Enemy with a Melee Hit from Supported Skills"
+				text="Gain an Endurance Charge when you Stun an Enemy with a [Melee] Hit from Supported Skills"
 			}
 		},
 		stats={
@@ -14301,7 +14301,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills gain an Energy Shield cost\nequal to your Intelligence"
+				text="Supported Skills gain an [EnergyShield|Energy Shield] cost\nequal to your [Intelligence]"
 			}
 		},
 		stats={
@@ -14353,7 +14353,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills consume {1}% of your maximum Mana Flask charges on use\nSupported Skills Gain {0}% of Damage as extra Lightning Damage per Mana Flask charge consumed"
+				text="Supported Skills consume {1}% of your maximum Mana [Flask] charges on use\nSupported Skills [Gain] {0}% of Damage as extra [Lightning] Damage per Mana [Flask] charge consumed"
 			}
 		},
 		stats={
@@ -14370,7 +14370,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Gain {0}% of Damage as extra Physical Damage per 20 Life cost, up to 40%"
+				text="Supported Skills [Gain] {0}% of Damage as extra [Physical] Damage per 20 Life cost, up to 40%"
 			}
 		},
 		stats={
@@ -14386,7 +14386,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Releasing Supported Skills with Perfect Timing grants Deflection Rating equal to {0}% of Evasion Rating for 8 seconds"
+				text="Releasing Supported Skills with [PerfectTiming|Perfect Timing] grants [Deflect|Deflection Rating] equal to {0}% of [Evasion|Evasion Rating] for 8 seconds"
 			}
 		},
 		stats={
@@ -14402,7 +14402,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% chance to gain a Power Charge on Killing Blow"
+				text="Supported Skills have {0}% chance to gain a [Charges|Power Charge] on [KillingBlow|Killing Blow]"
 			}
 		},
 		stats={
@@ -14447,7 +14447,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Gain Unholy Might for {0} second on Commanding Minions from Supported Skills"
+				text="Gain [UnholyMight|Unholy Might] for {0} second on [Command|Commanding] [Minion|Minions] from Supported Skills"
 			},
 			[2]={
 				[1]={
@@ -14460,7 +14460,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain Unholy Might for {0} seconds on Commanding Minions from Supported Skills"
+				text="Gain [UnholyMight|Unholy Might] for {0} seconds on [Command|Commanding] [Minion|Minions] from Supported Skills"
 			}
 		},
 		stats={
@@ -14496,7 +14496,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Gain {0} Endurance Charge on Heavy Stunning a Unique Enemy with Supported Skill"
+				text="Gain {0} [Charges|Endurance Charge] on [HeavyStun|Heavy Stunning] a Unique Enemy with Supported Skill"
 			},
 			[2]={
 				limit={
@@ -14505,7 +14505,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain {0} Endurance Charges on Heavy Stunning a Unique Enemy with Supported Skill"
+				text="Gain {0} [Charges|Endurance Charges] on [HeavyStun|Heavy Stunning] a Unique Enemy with Supported Skill"
 			}
 		},
 		stats={
@@ -14521,7 +14521,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills grant {0} Rage on Hitting a Bleeding enemy"
+				text="Supported Skills grant {0} [Rage] on [Hit|Hitting] a [Bleeding] enemy"
 			}
 		},
 		stats={
@@ -14537,7 +14537,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills grant {0} Rage on Melee Hit"
+				text="Supported Skills grant {0} [Rage|Rage] on [Melee] [Hit]"
 			}
 		},
 		stats={
@@ -14585,7 +14585,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Knock Enemies Back on Hit"
+				text="Supported Skills [Knockback|Knock Enemies Back] on [Hit]"
 			}
 		},
 		stats={
@@ -14626,7 +14626,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0} to {1} added Cold Damage"
+				text="Supported Skills have {0} to {1} added [Cold|Cold] Damage"
 			}
 		},
 		stats={
@@ -14735,7 +14735,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Grenades from Supported Skills can be Detonated by Detonator Skills, but cannot otherwise explode"
+				text="[Grenade|Grenades] from Supported Skills can be [Detonator|Detonated] by [Detonator] Skills, but cannot otherwise explode"
 			}
 		},
 		stats={
@@ -14751,7 +14751,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Grenades fired by Supported Skills have {0}% chance to activate a second time"
+				text="[Grenade|Grenades] fired by Supported Skills have {0}% chance to activate a second time"
 			},
 			[2]={
 				limit={
@@ -14760,7 +14760,7 @@ return {
 						[2]=100
 					}
 				},
-				text="Grenades fired by Supported Skills activate a second time"
+				text="[Grenade|Grenades] fired by Supported Skills activate a second time"
 			}
 		},
 		stats={
@@ -14776,7 +14776,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Grenade Skills have {0}% increased Cooldown Recovery Rate"
+				text="Supported [Grenade] Skills have {0}% increased [CooldownRecovery|Cooldown Recovery Rate]"
 			},
 			[2]={
 				[1]={
@@ -14789,7 +14789,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Grenade Skills have {0}% reduced Cooldown Recovery Rate"
+				text="Supported [Grenade] Skills have {0}% reduced [CooldownRecovery|Cooldown Recovery Rate]"
 			}
 		},
 		stats={
@@ -14805,7 +14805,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Grenade Skills stop where they initially land"
+				text="Supported [Grenade] Skills stop where they initially land"
 			}
 		},
 		stats={
@@ -14825,7 +14825,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Grenades fired by Supported Skills deal {0}% more Damage for each Second they've been stationary, up to a maximum of {1}%"
+				text="[Grenade|Grenades] fired by Supported Skills deal {0}% more Damage for each Second they've been stationary, up to a maximum of {1}%"
 			},
 			[2]={
 				[1]={
@@ -14842,7 +14842,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Grenades fired by Supported Skills deal {0}% less Damage for each Second they've been stationary, up to a maximum of {1}%"
+				text="[Grenade|Grenades] fired by Supported Skills deal {0}% less Damage for each Second they've been stationary, up to a maximum of {1}%"
 			}
 		},
 		stats={
@@ -14859,7 +14859,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="DNT-UNUSED grenades_can_be_detonated_by_detonators"
+				text="[DNT-UNUSED] grenades_can_be_detonated_by_detonators"
 			}
 		},
 		stats={
@@ -14875,7 +14875,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Grenades from Supported Skills cannot explode unless Detonated by a Detonator"
+				text="[Grenade|Grenades] from Supported Skills cannot explode unless [Detonator|Detonated] by a [Detonator]"
 			}
 		},
 		stats={
@@ -14891,7 +14891,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ground Surfaces from Supported Skills apply Suppressive Ground\nSuppressive Ground grants {0}% more Cooldown Recovery Rate"
+				text="Ground Surfaces from Supported Skills apply Suppressive Ground\nSuppressive Ground grants {0}% more [CooldownRecovery|Cooldown Recovery Rate]"
 			},
 			[2]={
 				[1]={
@@ -14904,7 +14904,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Ground Surfaces from Supported Skills apply Suppressive Ground\nSuppressive Ground inflicts {0}% less Cooldown Recovery Rate"
+				text="Ground Surfaces from Supported Skills apply Suppressive Ground\nSuppressive Ground inflicts {0}% less [CooldownRecovery|Cooldown Recovery Rate]"
 			}
 		},
 		stats={
@@ -14936,7 +14936,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills apply Grounding Rod when Electrocuting an enemy"
+				text="Supported Skills apply Grounding Rod when [Electrocute|Electrocuting] an enemy"
 			}
 		},
 		stats={
@@ -14952,7 +14952,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Supported Skills have {0}% chance to Trigger the Matching Static Shocks skill on Shocking or Electrocuting an enemy"
+				text="Supported Skills have {0}% chance to [Trigger] the [Matching] Static Shocks skill on [Shock|Shocking] or [Electrocute|Electrocuting] an enemy"
 			},
 			[2]={
 				limit={
@@ -14961,7 +14961,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Trigger the Matching Static Shocks skill when Shocking or Electrocuting an enemy"
+				text="Supported Skills [Trigger] the [Matching] Static Shocks skill when [Shock|Shocking] or [Electrocute|Electrocuting] an enemy"
 			}
 		},
 		stats={
@@ -14981,7 +14981,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Guard duration is {0} second"
+				text="[Guard] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -14994,7 +14994,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Guard duration is {0} seconds"
+				text="[Guard] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -15010,7 +15010,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hazards created by Supported Skills have {0}% Surpassing Chance to Rearm"
+				text="[Hazard|Hazards] created by Supported Skills have {0}% [Surpassing|Surpassing Chance] to [Rearm]"
 			}
 		},
 		stats={
@@ -15026,7 +15026,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hazards created by Supported Skills cannot be triggered by enemies unless triggered immediately on creation\nHazards created by Supported Skills trigger at\nthe end of their duration"
+				text="[Hazard|Hazards] created by Supported Skills cannot be triggered by enemies unless triggered immediately on creation\n[Hazard|Hazards] created by Supported Skills trigger at\nthe end of their duration"
 			}
 		},
 		stats={
@@ -15042,7 +15042,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased effect of Buffs from supported Herald Skills on you"
+				text="{0}% increased [BuffEffect|effect] of Buffs from supported [Herald] Skills on you"
 			},
 			[2]={
 				[1]={
@@ -15055,7 +15055,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced effect of Buffs from supported Herald Skills on you"
+				text="{0}% reduced [BuffEffect|effect] of Buffs from supported [Herald] Skills on you"
 			}
 		},
 		stats={
@@ -15129,7 +15129,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hit Damage from Supported Skills does not\nremove Corrupted Blood"
+				text="[Hit] Damage from Supported Skills does not\nremove [CorruptedBlood|Corrupted Blood]"
 			}
 		},
 		stats={
@@ -15145,7 +15145,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hits from Supported Skills ignore enemy Fire Resistance"
+				text="[Hit|Hits] from Supported Skills ignore enemy [Fire|Fire Resistance]"
 			}
 		},
 		stats={
@@ -15161,7 +15161,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hits with Supported Skills have {0}% chance to ignore Enemy Physical Damage reduction"
+				text="[Hit|Hits] with Supported Skills have {0}% chance to ignore Enemy [Physical] Damage reduction"
 			}
 		},
 		stats={
@@ -15177,7 +15177,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ice Crystals created by Supported Skills can Impale with Cold Damage as though it was Physical"
+				text="[IceCrystals|Ice Crystals] created by Supported Skills can [Impale] with [Cold] [Hit|Damage] as though it was [Physical]"
 			}
 		},
 		stats={
@@ -15193,7 +15193,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Ice Crystals created by Supported Skills Impale on Hit"
+				text="[IceCrystals|Ice Crystals] created by Supported Skills [Impale] on [Hit]"
 			},
 			[2]={
 				limit={
@@ -15202,7 +15202,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ice Crystals created by Supported Skills Impale {0} times on Hit"
+				text="[IceCrystals|Ice Crystals] created by Supported Skills [Impale] {0} times on [Hit]"
 			}
 		},
 		stats={
@@ -15218,7 +15218,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased Ignite Duration on Enemies"
+				text="Supported Skills have {0}% increased [Ignite] Duration on Enemies"
 			},
 			[2]={
 				[1]={
@@ -15231,7 +15231,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced Ignite Duration on Enemies"
+				text="Supported Skills have {0}% reduced [Ignite] Duration on Enemies"
 			}
 		},
 		stats={
@@ -15247,7 +15247,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Magnitude of Ignite inflicted on Frozen targets with Supported Skills"
+				text="{0}% more [BuffMagnitude|Magnitude] of [Ignite|Ignite] inflicted on [Frozen|Frozen] targets with Supported Skills"
 			},
 			[2]={
 				[1]={
@@ -15260,7 +15260,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Magnitude of Ignite inflicted on Frozen targets with Supported Skills"
+				text="{0}% less [BuffMagnitude|Magnitude] of [Ignite|Ignite] inflicted on [Frozen|Frozen] targets with Supported Skills"
 			}
 		},
 		stats={
@@ -15276,7 +15276,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Enemies Ignited by Supported Skills have {0:+d}% to Fire Resistance"
+				text="Enemies [Ignite|Ignited] by Supported Skills have {0:+d}% to Fire [Resistances|Resistance]"
 			}
 		},
 		stats={
@@ -15292,7 +15292,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Attacks have {0}% increased Impale Magnitude"
+				text="Supported [Attack|Attacks] have {0}% increased [Impale] [BuffMagnitude|Magnitude]"
 			},
 			[2]={
 				[1]={
@@ -15305,7 +15305,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Attacks have {0}% reduced Impale Magnitude"
+				text="Supported [Attack|Attacks] have {0}% reduced [Impale] [BuffMagnitude|Magnitude]"
 			}
 		},
 		stats={
@@ -15370,7 +15370,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Supported Skills inflict Exposure for {0} second on Critical Hit with Cold Damage"
+				text="Supported Skills inflict [Exposure] for {0} second on [Critical|Critical Hit] with [Cold|Cold Damage]"
 			},
 			[2]={
 				[1]={
@@ -15383,7 +15383,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills inflict Exposure for {0} seconds on Critical Hit with Cold Damage"
+				text="Supported Skills inflict [Exposure] for {0} seconds on [Critical|Critical Hit] with [Cold|Cold Damage]"
 			}
 		},
 		stats={
@@ -15403,7 +15403,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Supported Skills inflict Exposure for {0} second on Igniting a target"
+				text="Supported Skills inflict [Exposure] for {0} second on [Ignite|Igniting] a target"
 			},
 			[2]={
 				[1]={
@@ -15416,7 +15416,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills inflict Exposure for {0} seconds on Igniting a target"
+				text="Supported Skills inflict [Exposure] for {0} seconds on [Ignite|Igniting] a target"
 			}
 		},
 		stats={
@@ -15436,7 +15436,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Supported Skills inflict Exposure for {0} second on Shocking a target"
+				text="Supported Skills inflict [Exposure] for {0} second on [Shock|Shocking] a target"
 			},
 			[2]={
 				[1]={
@@ -15449,7 +15449,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills inflict Exposure for {0} seconds on Shocking a target"
+				text="Supported Skills inflict [Exposure] for {0} seconds on [Shock|Shocking] a target"
 			}
 		},
 		stats={
@@ -15465,7 +15465,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Supported Skills Impale on Hit"
+				text="Supported Skills [Impale] on [Hit]"
 			},
 			[2]={
 				limit={
@@ -15474,7 +15474,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Impale {0} times on Hit"
+				text="Supported Skills [Impale] {0} times on [Hit]"
 			}
 		},
 		stats={
@@ -15519,7 +15519,7 @@ return {
 						[2]=100
 					}
 				},
-				text="Supported Skills grant Volatility on Critical Hit"
+				text="Supported Skills grant [Volatility] on [Critical|Critical Hit]"
 			},
 			[2]={
 				limit={
@@ -15528,7 +15528,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% chance to grant Volatility on Critical Hit"
+				text="Supported Skills have {0}% chance to grant [Volatility] on [Critical|Critical Hit]"
 			}
 		},
 		stats={
@@ -15544,7 +15544,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Infusion granted by Supported Skills grants {0}% of Damage Gained as Extra of the matching Elemental Damage Type when Consumed"
+				text="[Infusion] granted by Supported Skills grants {0}% of Damage [Gain|Gained as Extra] of the matching [ElementalDamage|Elemental Damage Type] when [Consume|Consumed]"
 			}
 		},
 		stats={
@@ -15589,7 +15589,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Heavy Stunning Enemies which are Ignited and Fully Armour Broken with Supported Skills will permanently Intimidate them"
+				text="[HeavyStun|Heavy Stunning] Enemies which are [Ignite|Ignited] and [ArmourBreak|Fully Armour Broken] with Supported Skills will permanently [Intimidate] them"
 			}
 		},
 		stats={
@@ -15605,7 +15605,7 @@ return {
 						[2]=99
 					}
 				},
-				text="DNT-UNUSED Modifiers to Melee damage apply to Projectile Attack damage for the supported skill at {0}% effectiveness"
+				text="[DNT-UNUSED] Modifiers to [Melee] damage apply to [Projectile] [Attack] damage for the supported skill at {0}% effectiveness"
 			},
 			[2]={
 				limit={
@@ -15614,7 +15614,7 @@ return {
 						[2]=100
 					}
 				},
-				text="DNT-UNUSED Modifiers to Melee damage also apply to Projectile Attack damage for the supported skill"
+				text="[DNT-UNUSED] Modifiers to [Melee] damage also apply to [Projectile] [Attack] damage for the supported skill"
 			}
 		},
 		stats={
@@ -15630,7 +15630,7 @@ return {
 						[2]=99
 					}
 				},
-				text="DNT-UNUSED Modifiers to Melee damage apply to Spell damage for the supported skill at {0}% effectiveness"
+				text="[DNT-UNUSED] Modifiers to [Melee] damage apply to [Spell] damage for the supported skill at {0}% effectiveness"
 			},
 			[2]={
 				limit={
@@ -15639,7 +15639,7 @@ return {
 						[2]=100
 					}
 				},
-				text="DNT-UNUSED Modifiers to Melee damage also apply to Spell damage for the supported skill"
+				text="[DNT-UNUSED] Modifiers to [Melee] damage also apply to [Spell] damage for the supported skill"
 			}
 		},
 		stats={
@@ -15655,7 +15655,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Attacks with Supported Skills count as Exerted"
+				text="[Attack|Attacks] with Supported Skills count as Exerted"
 			}
 		},
 		stats={
@@ -15671,7 +15671,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Enemies in Jagged Ground created by Supported Skills take {0}% increased Damage"
+				text="Enemies in [JaggedGround|Jagged Ground] created by Supported Skills take {0}% increased Damage"
 			},
 			[2]={
 				[1]={
@@ -15684,7 +15684,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Enemies in Jagged Ground created by Supported Skills take {0}% reduced Damage"
+				text="Enemies in [JaggedGround|Jagged Ground] created by Supported Skills take {0}% reduced Damage"
 			}
 		},
 		stats={
@@ -15700,7 +15700,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Non-Blocking Melee Skills deal {0}% more Damage if you've Blocked a Hit with Supported Skills Recently"
+				text="Non-[ActiveBlocking|Blocking] [Melee] Skills deal {0}% more Damage if you've [Block|Blocked] a [Hit] with Supported Skills [Recently]"
 			}
 		},
 		stats={
@@ -15716,7 +15716,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% chance to Knock Enemies Back with Hits on targets within 2 metres"
+				text="Supported Skills have {0}% chance to [Knockback|Knock Enemies Back] with [Hit|Hits] on targets within 2 metres"
 			}
 		},
 		stats={
@@ -15732,7 +15732,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased Knockback Distance"
+				text="Supported Skills have {0}% increased [Knockback] Distance"
 			},
 			[2]={
 				[1]={
@@ -15745,7 +15745,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced Knockback Distance"
+				text="Supported Skills have {0}% reduced [Knockback] Distance"
 			}
 		},
 		stats={
@@ -15761,7 +15761,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Life Leeched by Supported Skills is not removed at full Life"
+				text="[LifeLeech|Life Leeched] by Supported Skills is not removed at full Life"
 			}
 		},
 		stats={
@@ -15777,7 +15777,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Magnitude of Lightning Ailments inflicted with Supported Skills"
+				text="{0}% increased [BuffMagnitude|Magnitude] of Lightning Ailments inflicted with Supported Skills"
 			},
 			[2]={
 				[1]={
@@ -15790,7 +15790,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Magnitude of Lightning Ailments inflicted with Supported Skills"
+				text="{0}% reduced [BuffMagnitude|Magnitude] of Lightning Ailments inflicted with Supported Skills"
 			}
 		},
 		stats={
@@ -15835,7 +15835,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills only roll the minimum or maximum Damage value for Lightning Damage"
+				text="Supported Skills [BooleanDamageRoll|only roll the minimum or maximum Damage value] for [Lightning] Damage"
 			}
 		},
 		stats={
@@ -15851,7 +15851,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Dexterity Requirement"
+				text="{0}% increased [Dexterity] Requirement"
 			},
 			[2]={
 				[1]={
@@ -15864,7 +15864,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Dexterity Requirement"
+				text="{0}% reduced [Dexterity] Requirement"
 			}
 		},
 		stats={
@@ -15880,7 +15880,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Intelligence Requirement"
+				text="{0}% increased [Intelligence] Requirement"
 			},
 			[2]={
 				[1]={
@@ -15893,7 +15893,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Intelligence Requirement"
+				text="{0}% reduced [Intelligence] Requirement"
 			}
 		},
 		stats={
@@ -15909,7 +15909,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Strength Requirement"
+				text="{0}% increased [Strength] Requirement"
 			},
 			[2]={
 				[1]={
@@ -15922,7 +15922,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Strength Requirement"
+				text="{0}% reduced [Strength] Requirement"
 			}
 		},
 		stats={
@@ -15938,7 +15938,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Lose {0}% of maximum Life, Mana, and Energy Shield when you use Supported Skills"
+				text="Lose {0}% of maximum Life, Mana, and [EnergyShield|Energy Shield] when you use Supported Skills"
 			}
 		},
 		stats={
@@ -15963,7 +15963,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Lose all Rage when you deal a Critical Hit with Supported Skills"
+				text="Lose all [Rage] when you deal a Critical Hit with Supported Skills"
 			}
 		},
 		stats={
@@ -16008,7 +16008,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Supported Attacks have {0}% chance to Maim on Hit"
+				text="Supported [Attack|Attacks] have {0}% chance to [Maim|Maim] on [Hit]"
 			},
 			[2]={
 				limit={
@@ -16017,7 +16017,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Attacks always Maim on Hit"
+				text="Supported [Attack|Attacks] always [Maim|Maim] on [Hit]"
 			}
 		},
 		stats={
@@ -16033,7 +16033,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Mana Leech from Supported Skills recovers based on Elemental Damage Types instead of Physical Damage"
+				text="[ManaLeech|Mana Leech] from Supported Skills recovers based on [ElementalDamage|Elemental Damage Types] instead of [Physical] Damage"
 			}
 		},
 		stats={
@@ -16087,7 +16087,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills gain Added Cold Damage equal to {0}% of Mana Cost, if Mana Cost is not higher than the maximum you could spend"
+				text="Supported Skills gain Added [Cold|Cold] Damage equal to {0}% of Mana Cost, if Mana Cost is not higher than the maximum you could spend"
 			}
 		},
 		stats={
@@ -16107,7 +16107,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Enemies Marked by Supported Skills cause you to Leech Mana equal to {0}% of Physical Attack Damage they take from your Hits"
+				text="Enemies [Mark|Marked] by Supported Skills cause you to [ManaLeech|Leech Mana] equal to {0}% of [Physical] [Attack] [Hit|Damage] they take from your Hits"
 			}
 		},
 		stats={
@@ -16123,7 +16123,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Targets Marked by Supported Skills take {0}% increased Armour Break"
+				text="Targets [Mark|Marked] by Supported Skills take {0}% increased [ArmourBreak|Armour Break]"
 			},
 			[2]={
 				[1]={
@@ -16136,7 +16136,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Targets Marked by Supported Skills take {0}% reduced Armour Break"
+				text="Targets [Mark|Marked] by Supported Skills take {0}% reduced [ArmourBreak|Armour Break]"
 			}
 		},
 		stats={
@@ -16156,7 +16156,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Enemies Marked by Supported Skills cause you to Leech Life equal to {0}% of Physical Attack Damage they take from your Hits"
+				text="Enemies [Mark|Marked] by Supported Skills cause you to [LifeLeech|Leech Life] equal to {0}% of [Physical] [Attack] [Hit|Damage] they take from your Hits"
 			}
 		},
 		stats={
@@ -16172,7 +16172,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hits against targets Marked by Supported Skills Break Armour equal to {0}% of Physical damage dealt"
+				text="[Hit|Hits] against targets [Mark|Marked] by Supported Skills [ArmourBreak|Break Armour] equal to {0}% of [Physical] damage dealt"
 			}
 		},
 		stats={
@@ -16188,7 +16188,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Marks from Supported Skills are not Consumed the\nfirst time they Activate"
+				text="[Mark|Marks] from Supported Skills are not [Consume|Consumed] the\nfirst time they [MarkActivate|Activate]"
 			}
 		},
 		stats={
@@ -16204,7 +16204,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Melee Physical Damage"
+				text="Supported Skills deal {0}% more [Melee] [Physical] Damage"
 			},
 			[2]={
 				[1]={
@@ -16217,7 +16217,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Melee Physical Damage"
+				text="Supported Skills deal {0}% less [Melee] [Physical] Damage"
 			}
 		},
 		stats={
@@ -16233,7 +16233,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} area of Cursed Ground"
+				text="[Limit] {0} area of [Curse|Cursed] Ground"
 			},
 			[2]={
 				limit={
@@ -16242,7 +16242,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} areas of Cursed Ground"
+				text="[Limit] {0} areas of [Curse|Cursed] Ground"
 			}
 		},
 		stats={
@@ -16290,7 +16290,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% increased Melee Damage"
+				text="Supported Skills deal {0}% increased [Melee] Damage"
 			},
 			[2]={
 				[1]={
@@ -16303,7 +16303,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% reduced Melee Damage"
+				text="Supported Skills deal {0}% reduced [Melee] Damage"
 			}
 		},
 		stats={
@@ -16319,7 +16319,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% increased Melee Damage against Bleeding Enemies"
+				text="Supported Skills deal {0}% increased [Melee] Damage against Bleeding Enemies"
 			},
 			[2]={
 				[1]={
@@ -16332,7 +16332,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% reduced Melee Damage against Bleeding Enemies"
+				text="Supported Skills deal {0}% reduced [Melee] Damage against Bleeding Enemies"
 			}
 		},
 		stats={
@@ -16348,7 +16348,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% increased Melee Physical Damage"
+				text="Supported Skills deal {0}% increased [Melee] Physical Damage"
 			},
 			[2]={
 				[1]={
@@ -16361,7 +16361,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% reduced Melee Physical Damage"
+				text="Supported Skills deal {0}% reduced [Melee] Physical Damage"
 			}
 		},
 		stats={
@@ -16381,7 +16381,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0:+d} metres to Melee Strike Range"
+				text="Supported Skills have {0:+d} metres to [Melee] [Strike] Range"
 			}
 		},
 		stats={
@@ -16434,7 +16434,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minions from Supported Skills have {0}% increased size"
+				text="[Minion|Minions] from Supported Skills have {0}% increased size"
 			},
 			[2]={
 				[1]={
@@ -16447,7 +16447,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Minions from Supported Skills have {0}% reduced size"
+				text="[Minion|Minions] from Supported Skills have {0}% reduced size"
 			}
 		},
 		stats={
@@ -16463,7 +16463,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minions from Supported Skills have {0}% additional Physical Damage Reduction"
+				text="[Minion|Minions] from Supported Skills have {0}% additional [Physical] Damage Reduction"
 			}
 		},
 		stats={
@@ -16479,7 +16479,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased Minion Attack Speed"
+				text="Supported Skills have {0}% increased Minion [Attack] Speed"
 			},
 			[2]={
 				[1]={
@@ -16492,7 +16492,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced Minion Attack Speed"
+				text="Supported Skills have {0}% reduced Minion [Attack] Speed"
 			}
 		},
 		stats={
@@ -16508,7 +16508,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minions from Supported Skills have {0:+d}% Chance to Block Attack Damage"
+				text="Minions from Supported Skills have {0:+d}% Chance to Block [Attack] Damage"
 			}
 		},
 		stats={
@@ -16586,7 +16586,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minions from Supported Skills Blind Enemies within a {0} metre radius"
+				text="Minions from Supported Skills [Blind] Enemies within a {0} metre radius"
 			}
 		},
 		stats={
@@ -16602,7 +16602,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minions from Supported Skills have {0}% chance to deal Double Damage"
+				text="[Minion|Minions] from Supported Skills have {0}% chance to deal Double Damage"
 			}
 		},
 		stats={
@@ -16618,7 +16618,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minions from Supported Skills have {0}% chance to Taunt on Hit"
+				text="[Minion|Minions] from Supported Skills have {0}% chance to [Taunt] on Hit"
 			}
 		},
 		stats={
@@ -16634,7 +16634,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Minions have {0}% increased Cooldown Recovery Rate for Command Skills"
+				text="Supported [Minion|Minions] have {0}% increased [CooldownRecovery|Cooldown Recovery Rate] for Command Skills"
 			},
 			[2]={
 				[1]={
@@ -16647,7 +16647,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Minions have {0}% reduced Cooldown Recovery Rate for Command Skills"
+				text="Supported [Minion|Minions] have {0}% reduced [CooldownRecovery|Cooldown Recovery Rate] for Command Skills"
 			}
 		},
 		stats={
@@ -16696,7 +16696,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Companions from Supported Skills have {0}% increased \nCritical Hit Chance for each time you've Critically Struck Recently with an Attack, up to {1}%"
+				text="Companions from Supported Skills have {0}% increased \n[Critical|Critical Hit] Chance for each time you've Critically Struck [Recently] with an Attack, up to {1}%"
 			},
 			[2]={
 				[1]={
@@ -16713,7 +16713,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Companions from Supported Skills have {0}% reduced \nCritical Hit Chance for each time you've Critically Struck \nRecently with an Attack, up to {1}%"
+				text="Companions from Supported Skills have {0}% reduced \n[Critical|Critical Hit] Chance for each time you've Critically Struck \n[Recently] with an Attack, up to {1}%"
 			}
 		},
 		stats={
@@ -16734,7 +16734,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Companions from Supported Skills have {0}% increased \nCritical Bonus for each time you've Critically Struck \nRecently with an Attack, up to {1}%"
+				text="Companions from Supported Skills have {0}% increased \n[CriticalDamageBonus|Critical Bonus] for each time you've Critically Struck \n[Recently] with an Attack, up to {1}%"
 			},
 			[2]={
 				[1]={
@@ -16751,7 +16751,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Companions from Supported Skills have {0}% reduced \nCritical Bonus for each time you've Critically Struck \nRecently with an Attack, up to {1}%"
+				text="Companions from Supported Skills have {0}% reduced \n[CriticalDamageBonus|Critical Bonus] for each time you've Critically Struck \n[Recently] with an Attack, up to {1}%"
 			}
 		},
 		stats={
@@ -16830,7 +16830,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Minions from Supported Skills gain Unholy Might for {0} second when Commanded"
+				text="[Minion|Minions] from Supported Skills gain [UnholyMight|Unholy Might] for {0} second when [Command|Commanded]"
 			},
 			[2]={
 				[1]={
@@ -16843,7 +16843,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minions from Supported Skills gain Unholy Might for {0} seconds when Commanded"
+				text="[Minion|Minions] from Supported Skills gain [UnholyMight|Unholy Might] for {0} seconds when [Command|Commanded]"
 			}
 		},
 		stats={
@@ -16888,7 +16888,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Minions' Strikes have Melee Splash"
+				text="Supported [Minion|Minions]' [Strike|Strikes] have [MeleeSplash|Melee Splash]"
 			}
 		},
 		stats={
@@ -16904,7 +16904,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased Minion Movement Speed"
+				text="Supported Skills have {0}% increased [Minion] Movement Speed"
 			},
 			[2]={
 				[1]={
@@ -16917,7 +16917,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced Minion Movement Speed"
+				text="Supported Skills have {0}% reduced [Minion] Movement Speed"
 			}
 		},
 		stats={
@@ -16941,7 +16941,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minions from Supported Skills heal Allied Minions within {1} metres for {0}% of Supported Minions' life on death, as well as removing all Ailments from those Minions"
+				text="[Minion|Minions] from Supported Skills heal [Allies|Allied] [Minion|Minions] within {1} metres for {0}% of Supported [Minion|Minions'] life on death, as well as removing all [Ailments] from those [Minion|Minions]"
 			}
 		},
 		stats={
@@ -16958,7 +16958,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minions from Supported Skills have {0}% increased Projectile Speed"
+				text="[Minion|Minions] from Supported Skills have {0}% increased [Projectile|Projectile] Speed"
 			},
 			[2]={
 				[1]={
@@ -16971,7 +16971,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Minions from Supported Skills have {0}% reduced Projectile Speed"
+				text="[Minion|Minions] from Supported Skills have {0}% reduced [Projectile|Projectile] Speed"
 			}
 		},
 		stats={
@@ -17003,7 +17003,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minions from Supported Skills are Gigantic"
+				text="[Minion|Minions] from Supported Skills are [Gigantic]"
 			}
 		},
 		stats={
@@ -17076,7 +17076,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Mirage Archer fires {0} additional Projectiles with Supported Skills"
+				text="Mirage Archer fires {0} additional [Projectile|Projectiles] with Supported Skills"
 			}
 		},
 		stats={
@@ -17092,7 +17092,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Magnitude of Bleeding inflicted by Supported Skills against Poisoned Enemies"
+				text="{0}% more [BuffMagnitude|Magnitude] of [Bleeding] inflicted by Supported Skills against [Poison|Poisoned] Enemies"
 			},
 			[2]={
 				[1]={
@@ -17105,7 +17105,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Magnitude of Bleeding inflicted by Supported Skills against Poisoned Enemies"
+				text="{0}% less [BuffMagnitude|Magnitude] of [Bleeding] inflicted by Supported Skills against [Poison|Poisoned] Enemies"
 			}
 		},
 		stats={
@@ -17121,7 +17121,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Magnitude of Poison inflicted by Supported Skills against Bleeding Enemies"
+				text="{0}% more [BuffMagnitude|Magnitude] of [Poison] inflicted by Supported Skills against [Bleeding] Enemies"
 			},
 			[2]={
 				[1]={
@@ -17134,7 +17134,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Magnitude of Poison inflicted by Supported Skills against Bleeding Enemies"
+				text="{0}% less [BuffMagnitude|Magnitude] of [Poison] inflicted by Supported Skills against [Bleeding] Enemies"
 			}
 		},
 		stats={
@@ -17150,7 +17150,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Modifiers to number of Projectiles instead apply to the number times Projectiles from Supported Skills Chain from terrain"
+				text="Modifiers to number of [Projectile|Projectiles] instead apply to the number times [Projectile|Projectiles] from Supported Skills [Chain] from terrain"
 			}
 		},
 		stats={
@@ -17224,7 +17224,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills cannot cause Freeze buildup"
+				text="Supported Skills cannot cause [Freeze] buildup"
 			}
 		},
 		stats={
@@ -17240,7 +17240,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Elusive from Supported Skills also grants {0:+d}% to Critical Damage Bonus for\nSkills Supported by Nightblade"
+				text="Elusive from Supported Skills also grants {0:+d}% to [CriticalDamageBonus|Critical Damage Bonus] for\nSkills Supported by Nightblade"
 			}
 		},
 		stats={
@@ -17301,7 +17301,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased Magnitude of Non-Damaging Ailments inflicted with Supported Skills"
+				text="Supported Skills have {0}% increased [BuffMagnitude|Magnitude] of [NonDamagingAilments|Non-Damaging Ailments] inflicted with Supported Skills"
 			},
 			[2]={
 				[1]={
@@ -17314,7 +17314,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced Magnitude of Non-Damaging Ailments inflicted with Supported Skills"
+				text="Supported Skills have {0}% reduced [BuffMagnitude|Magnitude] of [NonDamagingAilments|Non-Damaging Ailments] inflicted with Supported Skills"
 			}
 		},
 		stats={
@@ -17330,7 +17330,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Gain {0}% of Damage as extra Chaos Damage"
+				text="Supported Skills [Gain] {0}% of Damage as extra [Chaos] Damage"
 			}
 		},
 		stats={
@@ -17346,7 +17346,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Attacks Gain {0}% of Damage as extra Chaos Damage"
+				text="Supported [Attack|Attacks] [Gain] {0}% of Damage as extra [Chaos|Chaos] Damage"
 			}
 		},
 		stats={
@@ -17362,7 +17362,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Gain {0}% of Damage as Extra Cold Damage"
+				text="Supported Skills [Gain] {0}% of Damage as Extra [Cold] Damage"
 			}
 		},
 		stats={
@@ -17378,7 +17378,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Attacks Gain {0}% of Damage as extra Cold Damage"
+				text="Supported [Attack|Attacks] [Gain] {0}% of Damage as extra [Cold|Cold] Damage"
 			}
 		},
 		stats={
@@ -17394,7 +17394,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Gain {0}% of Damage as Extra Fire Damage"
+				text="Supported Skills [Gain] {0}% of Damage as Extra [Fire] Damage"
 			}
 		},
 		stats={
@@ -17410,7 +17410,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Attacks Gain {0}% of Damage as extra Fire Damage"
+				text="Supported [Attack|Attacks] [Gain] {0}% of Damage as extra [Fire|Fire] Damage"
 			}
 		},
 		stats={
@@ -17426,7 +17426,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Attacks Gain {0}% of Damage as extra Fire Damage against Ignited enemies"
+				text="Supported [Attack|Attacks] [Gain] {0}% of Damage as extra [Fire|Fire] Damage against [Ignite|Ignited] enemies"
 			}
 		},
 		stats={
@@ -17442,7 +17442,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Gain {0}% of Damage as Extra Lightning Damage"
+				text="Supported Skills [Gain] {0}% of Damage as Extra [Lightning] Damage"
 			}
 		},
 		stats={
@@ -17458,7 +17458,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Attacks Gain {0}% of Damage as extra Lightning Damage"
+				text="Supported [Attack|Attacks] [Gain] {0}% of Damage as extra [Lightning|Lightning] Damage"
 			}
 		},
 		stats={
@@ -17474,7 +17474,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Gain {0}% of Damage as Extra Physical Damage"
+				text="Supported Skills [Gain] {0}% of Damage as Extra [Physical] Damage"
 			}
 		},
 		stats={
@@ -17490,7 +17490,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Convert {0}% of Cold Damage to Fire Damage"
+				text="Supported Skills [Conversion|Convert] {0}% of [Cold] Damage to [Fire] Damage"
 			}
 		},
 		stats={
@@ -17506,7 +17506,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Gain {0}% of Cold Damage as Extra Chaos Damage"
+				text="Supported Skills [Gain] {0}% of [Cold] Damage as Extra [Chaos] Damage"
 			}
 		},
 		stats={
@@ -17522,7 +17522,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Gain {0}% of Cold Damage as Extra Fire Damage"
+				text="Supported Skills [Gain] {0}% of [Cold] Damage as Extra [Fire] Damage"
 			}
 		},
 		stats={
@@ -17538,7 +17538,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Gain {0}% of Fire Damage as Extra Chaos Damage"
+				text="Supported Skills [Gain] {0}% of [Fire] Damage as Extra [Chaos] Damage"
 			}
 		},
 		stats={
@@ -17554,7 +17554,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Gain {0}% of Lightning Damage as Extra Chaos Damage"
+				text="Supported Skills [Gain] {0}% of [Lightning] Damage as Extra [Chaos] Damage"
 			}
 		},
 		stats={
@@ -17570,7 +17570,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Convert {0}% of Physical Damage to Chaos Damage"
+				text="Supported Skills [Conversion|Convert] {0}% of [Physical|Physical] Damage to [Chaos|Chaos] Damage"
 			}
 		},
 		stats={
@@ -17586,7 +17586,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Convert {0}% of Physical Damage to Cold Damage"
+				text="Supported Skills [Conversion|Convert] {0}% of [Physical] Damage to [Cold] Damage"
 			}
 		},
 		stats={
@@ -17602,7 +17602,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Convert {0}% of Physical Damage to Fire Damage"
+				text="Supported Skills [Conversion|Convert] {0}% of [Physical|Physical] Damage to [Fire|Fire] Damage"
 			}
 		},
 		stats={
@@ -17618,7 +17618,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Convert {0}% of Physical Damage to Lightning Damage"
+				text="Supported Skills [Conversion|Convert] {0}% of [Physical] Damage to [Lightning] Damage"
 			}
 		},
 		stats={
@@ -17634,7 +17634,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Convert {0}% of Physical Damage to a random Element"
+				text="Supported Skills [Conversion|Convert] {0}% of [Physical] Damage to a random [ElementalDamage|Element]"
 			}
 		},
 		stats={
@@ -17650,7 +17650,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Gain {0}% of Physical Damage as Extra Chaos Damage"
+				text="Supported Skills [Gain] {0}% of [Physical] Damage as Extra [Chaos] Damage"
 			}
 		},
 		stats={
@@ -17666,7 +17666,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Gain {0}% of Physical Damage as Extra Fire Damage"
+				text="Supported Skills [Gain] {0}% of [Physical] Damage as Extra [Fire] Damage"
 			}
 		},
 		stats={
@@ -17682,7 +17682,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Gain {0}% of Physical Damage as Extra Lightning Damage"
+				text="Supported Skills [Gain] {0}% of [Physical] Damage as Extra [Lightning] Damage"
 			}
 		},
 		stats={
@@ -17714,7 +17714,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Supported Skills can apply an additional Curse"
+				text="Supported Skills can apply an additional [Curse]"
 			},
 			[2]={
 				limit={
@@ -17723,7 +17723,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills can apply {0} additional Curses"
+				text="Supported Skills can apply {0} additional [Curse|Curses]"
 			}
 		},
 		stats={
@@ -17739,7 +17739,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Targets can be affected by {0:+d} Poisons from Supported Skills at the same time"
+				text="Targets can be affected by {0:+d} [Poison|Poisons] from Supported Skills at the same time"
 			}
 		},
 		stats={
@@ -17759,7 +17759,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Supported Skills fire an additional Projectile"
+				text="Supported Skills fire an additional [Projectile|Projectile]"
 			},
 			[2]={
 				limit={
@@ -17772,7 +17772,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills fire {1} additional Projectiles"
+				text="Supported Skills fire {1} additional [Projectile|Projectiles]"
 			}
 		},
 		stats={
@@ -17814,7 +17814,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Supported Skills cause {0} additional Aftershock ahead and to each side of the initial area"
+				text="Supported Skills cause {0} additional [Aftershock] ahead and to each side of the initial area"
 			},
 			[2]={
 				limit={
@@ -17823,7 +17823,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills cause {0} additional Aftershocks ahead and to each side of the initial area"
+				text="Supported Skills cause {0} additional [Aftershock|Aftershocks] ahead and to each side of the initial area"
 			}
 		},
 		stats={
@@ -17839,7 +17839,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Offering Skills have {0}% increased Buff effect"
+				text="Supported [Offering] Skills have {0}% increased [Buff] effect"
 			},
 			[2]={
 				[1]={
@@ -17852,7 +17852,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Offering Skills have {0}% reduced Buff effect"
+				text="Supported [Offering] Skills have {0}% reduced [Buff] effect"
 			}
 		},
 		stats={
@@ -17868,7 +17868,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Offering Skills have {0}% increased Buff effect"
+				text="Supported [Offering] Skills have {0}% increased [Buff] effect"
 			},
 			[2]={
 				[1]={
@@ -17881,7 +17881,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Offering Skills have {0}% reduced Buff effect"
+				text="Supported [Offering] Skills have {0}% reduced [Buff] effect"
 			}
 		},
 		stats={
@@ -17897,7 +17897,7 @@ return {
 						[2]=100
 					}
 				},
-				text="On-Kill Effects caused by killing blows on Bleeding Enemies with Supported Skills occur twice"
+				text="On-Kill Effects caused by killing blows on [Bleeding] Enemies with Supported Skills occur twice"
 			},
 			[2]={
 				limit={
@@ -17906,7 +17906,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% Chance for On-Kill Effects caused by killing blows on Bleeding Enemies with Supported Skills to occur twice"
+				text="{0}% Chance for On-Kill Effects caused by killing blows on [Bleeding] Enemies with Supported Skills to occur twice"
 			}
 		},
 		stats={
@@ -17926,7 +17926,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills gain Onslaught for {0} seconds on killing a Shocked enemy"
+				text="Supported Skills gain [Onslaught] for {0} seconds on killing a [Shock|Shocked] enemy"
 			}
 		},
 		stats={
@@ -18013,7 +18013,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% longer Perfect Timing window"
+				text="{0}% longer [PerfectTiming|Perfect Timing] window"
 			},
 			[2]={
 				limit={
@@ -18022,7 +18022,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have a {0}% longer Perfect Timing window"
+				text="Supported Skills have a {0}% longer [PerfectTiming|Perfect Timing] window"
 			},
 			[3]={
 				[1]={
@@ -18035,7 +18035,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have a {0}% shorter Perfect Timing window"
+				text="Supported Skills have a {0}% shorter [PerfectTiming|Perfect Timing] window"
 			}
 		},
 		stats={
@@ -18051,7 +18051,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% increased Physical Damage"
+				text="Supported Skills deal {0}% increased [Physical] Damage"
 			},
 			[2]={
 				[1]={
@@ -18064,7 +18064,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% reduced Physical Damage"
+				text="Supported Skills deal {0}% reduced [Physical] Damage"
 			}
 		},
 		stats={
@@ -18080,7 +18080,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Supported Skills create {0} additional Flame Pillar when Consuming Aggravated Ignite"
+				text="Supported Skills create {0} additional Flame Pillar when [Consume|Consuming] [Aggravate|Aggravated Ignite]"
 			},
 			[2]={
 				limit={
@@ -18089,7 +18089,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills create {0} additional Flame Pillars when Consuming Aggravated Ignite"
+				text="Supported Skills create {0} additional Flame Pillars when [Consume|Consuming] [Aggravate|Aggravated Ignite]"
 			}
 		},
 		stats={
@@ -18105,7 +18105,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Pin Enemies which are Primed for Pinning"
+				text="Supported Skills [Pinned|Pin] Enemies which are [PrimedPin|Primed for Pinning]"
 			}
 		},
 		stats={
@@ -18121,7 +18121,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hits against Enemies Pinned by Supported Skills have {0}% increased Critical Hit Chance"
+				text="[Hit|Hits] against Enemies [Pinned] by Supported Skills have {0}% increased [Critical|Critical Hit] Chance"
 			}
 		},
 		stats={
@@ -18137,7 +18137,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Enemies Pinned by Supported Skills take {0}% increased Physical damage while Pinned"
+				text="Enemies [Pinned] by Supported Skills take {0}% increased [Physical] damage while [Pinned]"
 			}
 		},
 		stats={
@@ -18153,7 +18153,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Pinned inflicted by Supported Skills also causes Hits against enemies to Break {0} Armour"
+				text="[Pinned] inflicted by Supported Skills also causes [Hit|Hits] against enemies to [ArmourBreak|Break] {0} [Armour]"
 			}
 		},
 		stats={
@@ -18198,7 +18198,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more damage when Overgrown"
+				text="{0}% more damage when [Plant|Overgrown]"
 			}
 		},
 		stats={
@@ -18214,7 +18214,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skill Triggers Cloud of Vipers on creating a gas cloud"
+				text="Supported Skill [Trigger|Triggers] Cloud of Vipers on creating a gas cloud"
 			}
 		},
 		stats={
@@ -18231,7 +18231,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Magnitude of Poison on targets that are not Poisoned"
+				text="{0}% increased [BuffMagnitude|Magnitude] of [Poison] on targets that are not Poisoned"
 			},
 			[2]={
 				limit={
@@ -18240,7 +18240,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Magnitude of Poison on targets that are not Poisoned"
+				text="{0}% increased [BuffMagnitude|Magnitude] of [Poison] on targets that are not Poisoned"
 			},
 			[3]={
 				[1]={
@@ -18253,7 +18253,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Magnitude of Poison on targets that are not Poisoned"
+				text="{0}% reduced [BuffMagnitude|Magnitude] of [Poison] on targets that are not Poisoned"
 			}
 		},
 		stats={
@@ -18269,7 +18269,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Projectiles from Supported Skills have {0}% chance to Chain an additional time from terrain"
+				text="[Projectile|Projectiles] from Supported Skills have {0}% chance to [Chain] an additional time from terrain"
 			}
 		},
 		stats={
@@ -18368,7 +18368,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Projectiles fired by Supported Skills Fork, Chain an additional time, or Pierce an additional time at random"
+				text="[Projectile|Projectiles] fired by Supported Skills [Fork], [Chain] an additional time, or [Pierce] an additional time at random"
 			}
 		},
 		stats={
@@ -18384,7 +18384,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Increases and reductions to Projectile speed also apply to Projectile Damage with Supported Skills"
+				text="Increases and reductions to [Projectile] speed also apply to [Projectile] Damage with Supported Skills"
 			}
 		},
 		stats={
@@ -18429,7 +18429,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills fire Projectiles in a circle"
+				text="Supported Skills fire [Projectile|Projectiles] in a circle"
 			}
 		},
 		stats={
@@ -18445,7 +18445,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Projectiles from Supported Skills Pierce all Targets within {0} units"
+				text="[Projectile|Projectiles] from Supported Skills [Pierce|Pierce] all Targets within {0} units"
 			}
 		},
 		stats={
@@ -18461,7 +18461,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="DNT-UNUSED Supported Skills fire Projectiles in a spiral"
+				text="[DNT-UNUSED] Supported Skills fire [Projectile|Projectiles] in a spiral"
 			}
 		},
 		stats={
@@ -18477,7 +18477,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Supported Skills have {0}% chance to gain the benefits of this Support without spending additional Rage"
+				text="Supported Skills have {0}% chance to gain the benefits of this Support without spending additional [Rage]"
 			},
 			[2]={
 				limit={
@@ -18486,7 +18486,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills gain benefits of this Support without spending additional Rage"
+				text="Supported Skills gain benefits of this Support without spending additional [Rage]"
 			}
 		},
 		stats={
@@ -18502,7 +18502,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Projectiles from Supported Skills are\nfired in random directions"
+				text="[Projectile|Projectiles] from Supported Skills are\nfired in random directions"
 			}
 		},
 		stats={
@@ -18518,7 +18518,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="A random Curse is inflicted on you when you use Supported Skills, ignoring Curse limit"
+				text="A random [Curse] is inflicted on you when you use Supported Skills, ignoring [Curse] limit"
 			}
 		},
 		stats={
@@ -18534,7 +18534,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Recoup {0}% of your maximum Mana when a Persistent Reviving Minion created by Supported Skill dies"
+				text="[Recoup] {0}% of your maximum Mana when a [Persistent] [Reviving] [Minion] created by Supported Skill dies"
 			}
 		},
 		stats={
@@ -18550,7 +18550,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% of Supported Skills' Mana cost is Recouped as Mana"
+				text="{0}% of Supported Skills' Mana cost is [Recoup|Recouped] as Mana"
 			}
 		},
 		stats={
@@ -18570,7 +18570,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="When an Offering from Supported Skills dies, Regenerate {0}% of your Life and Mana per second, for as long as that Offering was alive"
+				text="When an [Offering] from Supported Skills dies, Regenerate {0}% of your Life and Mana per second, for as long as that [Offering] was alive"
 			}
 		},
 		stats={
@@ -18586,7 +18586,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Recover {0}% of your maximum Mana when a Persistent Reviving Minion created by Supported Skill dies"
+				text="Recover {0}% of your maximum Mana when a [Persistent] [Reviving] [Minion] created by Supported Skill dies"
 			}
 		},
 		stats={
@@ -18623,7 +18623,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Recover {0}% of maximum Life over four seconds on Culling an Enemy"
+				text="Recover {0}% of maximum Life [NonStackingEffect|over four seconds] on [CullingStrike|Culling] an Enemy"
 			},
 			[2]={
 				limit={
@@ -18632,7 +18632,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Recover {0}% of maximum Life over four seconds when Supported Skills Cull an Enemy"
+				text="Recover {0}% of maximum Life [NonStackingEffect|over four seconds] when Supported Skills [CullingStrike|Cull] an Enemy"
 			}
 		},
 		stats={
@@ -18648,7 +18648,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Recover {}% of maximum Mana over four seconds when Supported Skills Cull an Enemy"
+				text="Recover {}% of maximum Mana [NonStackingEffect|over four seconds] when Supported Skills [CullingStrike|Cull] an Enemy"
 			}
 		},
 		stats={
@@ -18725,7 +18725,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Supported Skills have {0}% chance to refresh Ignite duration on Critical Hit"
+				text="Supported Skills have {0}% chance to refresh [Ignite] duration on [Critical|Critical Hit]"
 			},
 			[2]={
 				limit={
@@ -18734,7 +18734,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills refresh Ignite duration on Critical Hit"
+				text="Supported Skills refresh [Ignite] duration on [Critical|Critical Hit]"
 			}
 		},
 		stats={
@@ -18766,7 +18766,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased Crossbow Reload speed"
+				text="Supported Skills have {0}% increased [Crossbow|Crossbow] [Reload] speed"
 			},
 			[2]={
 				[1]={
@@ -18779,7 +18779,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced Crossbow Reload speed"
+				text="Supported Skills have {0}% reduced [Crossbow|Crossbow] [Reload] speed"
 			}
 		},
 		stats={
@@ -18799,7 +18799,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Effects of Remnants generated by Supported Skills occur {0} second after being collected"
+				text="Effects of [Remnant|Remnants] generated by Supported Skills occur {0} second after being collected"
 			},
 			[2]={
 				[1]={
@@ -18812,7 +18812,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Effects of Remnants generated by Supported Skills occur {0} seconds after being collected"
+				text="Effects of [Remnant|Remnants] generated by Supported Skills occur {0} seconds after being collected"
 			}
 		},
 		stats={
@@ -18828,7 +18828,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Remnants from Supported Skills have\n{0}% increased effect"
+				text="[Remnant|Remnants] from Supported Skills have\n{0}% increased effect"
 			},
 			[2]={
 				[1]={
@@ -18841,7 +18841,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Remnants from Supported Skills have {0}% reduced effect"
+				text="[Remnant|Remnants] from Supported Skills have {0}% reduced effect"
 			}
 		},
 		stats={
@@ -18857,7 +18857,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Remnants created by Supported Skills can be collected from {0}% further away"
+				text="[Remnant|Remnants] created by Supported Skills can be collected from {0}% further away"
 			},
 			[2]={
 				[1]={
@@ -18870,7 +18870,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Remnants created by Supported Skills must be collected from {0}% closer"
+				text="[Remnant|Remnants] created by Supported Skills must be collected from {0}% closer"
 			}
 		},
 		stats={
@@ -18886,7 +18886,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Remnants from Supported Skills affect Allies in your Presence instead of you when collected"
+				text="[Remnant|Remnants] from Supported Skills affect [Allies] in your [Presence] instead of you when collected"
 			}
 		},
 		stats={
@@ -18906,7 +18906,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Remnants created by Supported Skills vanish after {0} second"
+				text="[Remnant|Remnants] created by Supported Skills vanish after {0} second"
 			},
 			[2]={
 				[1]={
@@ -18919,7 +18919,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Remnants created by Supported Skills vanish after {0} seconds"
+				text="[Remnant|Remnants] created by Supported Skills vanish after {0} seconds"
 			}
 		},
 		stats={
@@ -18935,7 +18935,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="When inflicting an Ailment with Supported Skill, remove that Ailment from yourself"
+				text="When inflicting an [Ailments|Ailment] with Supported Skill, remove that [Ailments|Ailment] from yourself"
 			}
 		},
 		stats={
@@ -18951,7 +18951,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Final Strike of Supported Skills can\nbe performed twice in succession"
+				text="[FinalStrike|Final Strike] of Supported Skills can\nbe performed twice in succession"
 			}
 		},
 		stats={
@@ -18983,7 +18983,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain {0}% of your maximum Mana as Lightning Thorns Damage while Channelling Supported Skills"
+				text="Gain {0}% of your maximum Mana as [Lightning] [Thorns] Damage while [Channelling] Supported Skills"
 			}
 		},
 		stats={
@@ -19003,7 +19003,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Remnants are created within a {0} metre radius of the slain Enemy"
+				text="[Remnant|Remnants] are created within a {0} metre radius of the slain Enemy"
 			}
 		},
 		stats={
@@ -19019,7 +19019,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Runically Boosted Skills Gain {0}% of\nDamage as Extra Physical Damage"
+				text="Runically Boosted Skills [Gain] {0}% of\nDamage as Extra [Physical] Damage"
 			}
 		},
 		stats={
@@ -19035,7 +19035,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Sacrifice {0}% of Life on use"
+				text="Supported Skills [Sacrifice] {0}% of Life on use"
 			}
 		},
 		stats={
@@ -19051,7 +19051,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minions created by Supported Skills are always considered to be Detonatable"
+				text="[Minion|Minions] created by Supported Skills are always considered to be Detonatable"
 			}
 		},
 		stats={
@@ -19067,7 +19067,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Sand Disks created by Supported Skills Gain {0}% of damage as extra Lightning damage"
+				text="Sand Disks created by Supported Skills [Gain] {0}% of damage as extra [Lightning] damage"
 			}
 		},
 		stats={
@@ -19087,7 +19087,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Sand Disks created by Supported Skills deal {0}%\nless Physical damage"
+				text="Sand Disks created by Supported Skills deal {0}%\nless [Physical] damage"
 			},
 			[2]={
 				limit={
@@ -19096,7 +19096,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Sand Disks created by Supported Skills deal {0}%\nmore Physical damage"
+				text="Sand Disks created by Supported Skills deal {0}%\nmore [Physical] damage"
 			}
 		},
 		stats={
@@ -19112,7 +19112,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Shades from Supported Skills have {0}% more maximum Life"
+				text="[Shade|Shades] from Supported Skills have {0}% more maximum Life"
 			},
 			[2]={
 				[1]={
@@ -19125,7 +19125,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Shades from Supported Skills have {0}% less maximum Life"
+				text="[Shade|Shades] from Supported Skills have {0}% less maximum Life"
 			}
 		},
 		stats={
@@ -19141,7 +19141,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% Surpassing chance for Shapeshift Slam Skills you use yourself to cause an Aftershock"
+				text="{0}% [Surpassing] chance for [Shapeshift] [Slam] Skills you use yourself to cause an [Aftershock]"
 			}
 		},
 		stats={
@@ -19157,7 +19157,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased chance to Shock"
+				text="Supported Skills have {0}% increased chance to [Shock]"
 			},
 			[2]={
 				[1]={
@@ -19170,7 +19170,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced chance to Shock"
+				text="Supported Skills have {0}% reduced chance to [Shock]"
 			}
 		},
 		stats={
@@ -19186,7 +19186,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased Shock Duration"
+				text="Supported Skills have {0}% increased [Shock] Duration"
 			},
 			[2]={
 				[1]={
@@ -19199,7 +19199,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced Shock Duration"
+				text="Supported Skills have {0}% reduced [Shock] Duration"
 			}
 		},
 		stats={
@@ -19215,7 +19215,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Magnitude of Shocks inflicted with Supported Skills"
+				text="{0}% increased [BuffMagnitude|Magnitude] of [Shock|Shocks] inflicted with Supported Skills"
 			},
 			[2]={
 				[1]={
@@ -19228,7 +19228,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Magnitude of Shocks inflicted with Supported Skills"
+				text="{0}% reduced [BuffMagnitude|Magnitude] of [Shock|Shocks] inflicted with Supported Skills"
 			}
 		},
 		stats={
@@ -19244,7 +19244,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Shocks caused by Supported Skills are reflected back to you"
+				text="[Shock|Shocks] caused by Supported Skills are reflected back to you"
 			}
 		},
 		stats={
@@ -19305,7 +19305,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased Area of Effect when used while Readied"
+				text="Supported Skills have {0}% increased Area of Effect when used while [ReadyStance|Readied]"
 			},
 			[2]={
 				[1]={
@@ -19318,7 +19318,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced Area of Effect when used while Readied"
+				text="Supported Skills have {0}% reduced Area of Effect when used while [ReadyStance|Readied]"
 			}
 		},
 		stats={
@@ -19338,7 +19338,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Storm Skills gain {0}% increased area of effect per second, up to {1}%"
+				text="Supported [Storm] Skills gain {0}% increased area of effect per second, up to {1}%"
 			}
 		},
 		stats={
@@ -19449,7 +19449,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills cannot generate Endurance Charges"
+				text="Supported Skills cannot generate [Charges|Endurance Charges]"
 			}
 		},
 		stats={
@@ -19465,7 +19465,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills cannot generate Frenzy Charges"
+				text="Supported Skills cannot generate [Charges|Frenzy Charges]"
 			}
 		},
 		stats={
@@ -19481,7 +19481,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills cannot generate Power Charges"
+				text="Supported Skills cannot generate [Charges|Power Charges]"
 			}
 		},
 		stats={
@@ -19497,7 +19497,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skill requires {0} Volatility on you to use"
+				text="Supported Skill requires {0} [Volatility] on you to use"
 			}
 		},
 		stats={
@@ -19521,7 +19521,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Supported Skills consume a Corpse within {0} metres\non use, if possible"
+				text="Supported Skills consume a [Corpse] within {0} metres\non use, if possible"
 			},
 			[2]={
 				[1]={
@@ -19538,7 +19538,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills consume up to {1} Corpses within {0} metres\non use, if possible"
+				text="Supported Skills consume up to {1} [Corpse|Corpses] within {0} metres\non use, if possible"
 			}
 		},
 		stats={
@@ -19555,7 +19555,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Consume a Frenzy Charge on use to Break Armour equal to {0}% of Physical Damage dealt"
+				text="Supported Skills [Consume] a [Charges|Frenzy Charge] on use to [ArmourBreak|Break Armour] equal to {0}% of [Physical|Physical Damage] dealt"
 			}
 		},
 		stats={
@@ -19571,7 +19571,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills will consume a Frenzy Charge on use if possible\nSupported Skills have {0}% more Skill Speed when consuming Frenzy Charges"
+				text="Supported Skills will consume a [Charges|Frenzy Charge] on use if possible\nSupported Skills have {0}% more [SkillSpeed|Skill Speed] when consuming [Charges|Frenzy Charges]"
 			},
 			[2]={
 				[1]={
@@ -19584,7 +19584,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills will consume a Frenzy Charge on use if possible\nSupported Skills have {0}% less Skill Speed when consuming Frenzy Charges"
+				text="Supported Skills will consume a [Charges|Frenzy Charge] on use if possible\nSupported Skills have {0}% less [SkillSpeed|Skill Speed] when consuming [Charges|Frenzy Charges]"
 			}
 		},
 		stats={
@@ -19600,7 +19600,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills will consume a Power Charge on use if possible\nSupported Skills have {0}% more chance to Critically Hit when consuming Power Charges"
+				text="Supported Skills will consume a [Charges|Power Charge] on use if possible\nSupported Skills have {0}% more chance to [Critical|Critically Hit] when consuming [Charges|Power Charges]"
 			},
 			[2]={
 				[1]={
@@ -19613,7 +19613,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills will consume a Power Charge on use if possible\nSupported Skills have {0}% less chance to Critically Hit when consuming Power Charges"
+				text="Supported Skills will consume a [Charges|Power Charge] on use if possible\nSupported Skills have {0}% less chance to [Critical|Critically Hit] when consuming [Charges|Power Charges]"
 			}
 		},
 		stats={
@@ -19633,7 +19633,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Supported Skills have {0}% less effect of Darkness"
+				text="Supported Skills have {0}% less effect of [Darkness]"
 			},
 			[2]={
 				[1]={
@@ -19646,7 +19646,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more effect of Darkness"
+				text="Supported Skills have {0}% more effect of [Darkness]"
 			}
 		},
 		stats={
@@ -19662,7 +19662,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Using Supported Skills will explode a random amount of Volatility on you"
+				text="Using Supported Skills will explode a random amount of [Volatility] on you"
 			}
 		},
 		stats={
@@ -19679,7 +19679,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Detonation Time"
+				text="{0}% increased [DetonationTime|Detonation Time]"
 			},
 			[2]={
 				[1]={
@@ -19693,7 +19693,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Detonation Time"
+				text="{0}% reduced [DetonationTime|Detonation Time]"
 			},
 			[3]={
 				limit={
@@ -19702,7 +19702,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased Detonation Time"
+				text="Supported Skills have {0}% increased [DetonationTime|Detonation Time]"
 			},
 			[4]={
 				[1]={
@@ -19715,7 +19715,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced Detonation Time"
+				text="Supported Skills have {0}% reduced [DetonationTime|Detonation Time]"
 			}
 		},
 		stats={
@@ -19818,7 +19818,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Enemies affected by non-Ailment Damage over time from Supported Skills have {0}% increased Life regeneration rate"
+				text="Enemies affected by non-[DamagingAilments|Ailment] Damage over time from Supported Skills have {0}% increased Life regeneration rate"
 			},
 			[2]={
 				[1]={
@@ -19831,7 +19831,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Enemies affected by non-Ailment Damage over time from Supported Skills have {0}% reduced Life regeneration rate"
+				text="Enemies affected by non-[DamagingAilments|Ailment] Damage over time from Supported Skills have {0}% reduced Life regeneration rate"
 			}
 		},
 		stats={
@@ -19847,7 +19847,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Grenades from Supported Skills cannot explode before the end of their Detonation Time"
+				text="[Grenade|Grenades] from Supported Skills cannot explode before the end of their [DetonationTime|Detonation Time]"
 			}
 		},
 		stats={
@@ -19863,7 +19863,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limits of Supported Skills are doubled"
+				text="[Limit|Limits] of Supported Skills are doubled"
 			}
 		},
 		stats={
@@ -19895,7 +19895,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Meta Gems have {0}% increased Maximum Energy"
+				text="Supported [Meta] Gems have {0}% increased Maximum [Energy]"
 			},
 			[2]={
 				[1]={
@@ -19908,7 +19908,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Meta Gems have {0}% reduced Maximum Energy"
+				text="Supported [Meta] Gems have {0}% reduced Maximum [Energy]"
 			}
 		},
 		stats={
@@ -19924,7 +19924,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased effect of Mysticism while a Supported Skill is active"
+				text="{0}% increased effect of [Mysticism] while a Supported Skill is active"
 			},
 			[2]={
 				[1]={
@@ -19937,7 +19937,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced effect of Mysticism while a Supported Skill is active"
+				text="{0}% reduced effect of [Mysticism] while a Supported Skill is active"
 			}
 		},
 		stats={
@@ -19953,7 +19953,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Offering Skills target an additional skeletal Minion\nSupport Effects are only applied if an additional skeletal Minion is targeted"
+				text="Supported [Offering] Skills target an additional skeletal [Minion]\nSupport Effects are only applied if an additional skeletal [Minion] is targeted"
 			}
 		},
 		stats={
@@ -19969,7 +19969,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Reserve a percentage of your maximum\nLife equal to {0}% of base Spirit Reservation"
+				text="Supported Skills [Reservation|Reserve] a percentage of your maximum\nLife equal to {0}% of base [Spirit] [Reservation]"
 			}
 		},
 		stats={
@@ -20005,7 +20005,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Spells deal {0}% more Damage when\ncast by Fractured Mimics"
+				text="Supported [Spell|Spells] deal {0}% more Damage when\ncast by Fractured Mimics"
 			},
 			[2]={
 				[1]={
@@ -20018,7 +20018,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Spells deal {0}% less Damage when\ncast by Fractured Mimics"
+				text="Supported [Spell|Spells] deal {0}% less Damage when\ncast by Fractured Mimics"
 			}
 		},
 		stats={
@@ -20066,7 +20066,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Insufficient Mana doesn't prevent the use of Supported Skills while Surrounded"
+				text="Insufficient Mana doesn't prevent the use of Supported Skills while [Surrounded]"
 			}
 		},
 		stats={
@@ -20082,7 +20082,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported skills have {0}% Surpassing chance to cause an Aftershock"
+				text="Supported skills have {0}% [Surpassing] chance to cause an [Aftershock]"
 			}
 		},
 		stats={
@@ -20156,7 +20156,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased Spell Critical Hit Chance"
+				text="Supported Skills have {0}% increased Spell [Critical|Critical Hit] Chance"
 			},
 			[2]={
 				[1]={
@@ -20169,7 +20169,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced Spell Critical Hit Chance"
+				text="Supported Skills have {0}% reduced Spell [Critical|Critical Hit] Chance"
 			}
 		},
 		stats={
@@ -20214,7 +20214,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Daze on Critically Hitting enemies with Physical damage"
+				text="Supported Skills [Daze] on [Critical|Critically Hitting] enemies with [Physical] damage"
 			}
 		},
 		stats={
@@ -20230,7 +20230,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have a {0}% chance to fire 8 additional Projectiles in a circle"
+				text="Supported Skills have a {0}% chance to fire 8 additional [Projectile|Projectiles] in a circle"
 			}
 		},
 		stats={
@@ -20246,7 +20246,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have a {0}% chance to fire 8 additional Projectiles in a circle per Wildshard\nAll Wildshards are lost when Supported Skills fire Projectiles in a circle"
+				text="Supported Skills have a {0}% chance to fire 8 additional [Projectile|Projectiles] in a circle per Wildshard\nAll Wildshards are lost when Supported Skills fire [Projectile|Projectiles] in a circle"
 			}
 		},
 		stats={
@@ -20347,7 +20347,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Shocks from Supported Skills do not expire on Ignited enemies"
+				text="[Shock|Shocks] from Supported Skills do not expire on [Ignite|Ignited] enemies"
 			}
 		},
 		stats={
@@ -20379,7 +20379,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased Totem Placement speed"
+				text="Supported Skills have {0}% increased [Totem|Totem] Placement speed"
 			},
 			[2]={
 				[1]={
@@ -20392,7 +20392,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced Totem Placement speed"
+				text="Supported Skills have {0}% reduced [Totem|Totem] Placement speed"
 			}
 		},
 		stats={
@@ -20420,7 +20420,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Shocking Hits from supported Skills have a {0}% chance to also Shock enemies in a {2} metre radius"
+				text="[Shock|Shocking] [Hit|Hits] from supported Skills have a {0}% chance to also [Shock] enemies in a {2} metre radius"
 			}
 		},
 		stats={
@@ -20438,7 +20438,7 @@ return {
 						[2]=99
 					}
 				},
-				text="{0}% chance to Trigger the Matching Coursing Current skill when a Hit from Supported Skills Shocks or Electrocutes"
+				text="{0}% chance to [Trigger] the [Matching] Coursing Current skill when a [Hit] from Supported Skills [Shock|Shocks] or [Electrocute|Electrocutes]"
 			},
 			[2]={
 				limit={
@@ -20447,7 +20447,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Trigger the Matching Coursing Current skill when a Hit from Supported Skills Shocks or Electrocutes"
+				text="[Trigger] the [Matching] Coursing Current skill when a [Hit] from Supported Skills [Shock|Shocks] or [Electrocute|Electrocutes]"
 			}
 		},
 		stats={
@@ -20463,7 +20463,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Supported Skills have {0}% chance to Trigger\nFlesh Chunks when they inflict Bleeding"
+				text="Supported Skills have {0}% chance to [Trigger]\nFlesh Chunks when they inflict [Bleeding]"
 			},
 			[2]={
 				limit={
@@ -20472,7 +20472,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Trigger Flesh Chunks when\nthey inflict Bleeding"
+				text="Supported Skills [Trigger] Flesh Chunks when\nthey inflict [Bleeding]"
 			}
 		},
 		stats={
@@ -20488,7 +20488,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Supported Skills have {0}% chance to Trigger\nFlesh Chunks when they Dismember a target"
+				text="Supported Skills have {0}% chance to [Trigger]\nFlesh Chunks when they [Dismember] a target"
 			},
 			[2]={
 				limit={
@@ -20497,7 +20497,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Trigger Flesh Chunks when\nthey Dismember a target"
+				text="Supported Skills [Trigger] Flesh Chunks when\nthey [Dismember] a target"
 			}
 		},
 		stats={
@@ -20513,7 +20513,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Supported Skills have {0}% chance to Trigger\nFlesh Chunks when a Wind Blade it creates is activated"
+				text="Supported Skills have {0}% chance to [Trigger]\nFlesh Chunks when a [WindBlades|Wind Blade] it creates is activated"
 			},
 			[2]={
 				limit={
@@ -20522,7 +20522,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Trigger Flesh Chunks when\nwhen a Wind Blade it creates is activated"
+				text="Supported Skills [Trigger] Flesh Chunks when\nwhen a [WindBlades|Wind Blade] it creates is activated"
 			}
 		},
 		stats={
@@ -20538,7 +20538,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Offering Skills deal {0}% more Damage"
+				text="Supported [Offering] Skills deal {0}% more Damage"
 			},
 			[2]={
 				[1]={
@@ -20551,7 +20551,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Offering Skills deal {0}% less Damage"
+				text="Supported [Offering] Skills deal {0}% less Damage"
 			}
 		},
 		stats={
@@ -20567,7 +20567,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more non-Ailment Damage over Time"
+				text="Supported Skills deal {0}% more non-[Ailments|Ailment] Damage over Time"
 			},
 			[2]={
 				[1]={
@@ -20580,7 +20580,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less non-Ailment Damage over Time"
+				text="Supported Skills deal {0}% less non-[Ailments|Ailment] Damage over Time"
 			}
 		},
 		stats={
@@ -20596,7 +20596,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Accuracy Rating"
+				text="Supported Skills have {0}% more [Accuracy|Accuracy Rating]"
 			},
 			[2]={
 				[1]={
@@ -20609,7 +20609,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Accuracy Rating"
+				text="Supported Skills have {0}% less [Accuracy|Accuracy Rating]"
 			}
 		},
 		stats={
@@ -20654,7 +20654,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Skill Speed"
+				text="Supported Skills have {0}% more [SkillSpeed|Skill Speed]"
 			},
 			[2]={
 				[1]={
@@ -20667,7 +20667,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Skill Speed"
+				text="Supported Skills have {0}% less [SkillSpeed|Skill Speed]"
 			}
 		},
 		stats={
@@ -20699,7 +20699,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Melee Damage if you have Damaged an Enemy with a Projectile Attack Hit Recently"
+				text="Supported Skills deal {0}% more [Melee] Damage if you have Damaged an Enemy with a [Projectile] [Attack] [Hit] [Recently]"
 			},
 			[2]={
 				[1]={
@@ -20712,7 +20712,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Melee Damage if you have Damaged an Enemy with a Projectile Attack Hit Recently"
+				text="Supported Skills deal {0}% less [Melee] Damage if you have Damaged an Enemy with a [Projectile] [Attack] [Hit] [Recently]"
 			}
 		},
 		stats={
@@ -20728,7 +20728,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Melee Damage if you have Damaged an Enemy with a Projectile Attack Hit in the past 8 seconds"
+				text="Supported Skills deal {0}% more [Melee] Damage if you have Damaged an Enemy with a [Projectile] [Attack] [Hit] in the past 8 seconds"
 			},
 			[2]={
 				[1]={
@@ -20741,7 +20741,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Melee Damage if you have Damaged an Enemy with a Projectile Attack Hit in the past 8 seconds"
+				text="Supported Skills deal {0}% less [Melee] Damage if you have Damaged an Enemy with a [Projectile] [Attack] [Hit] in the past 8 seconds"
 			}
 		},
 		stats={
@@ -20757,7 +20757,7 @@ return {
 						[2]=-100
 					}
 				},
-				text="Supported Skills deal no Projectile damage"
+				text="Supported Skills deal no [Projectile] damage"
 			},
 			[2]={
 				limit={
@@ -20766,7 +20766,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Projectile Damage"
+				text="Supported Skills deal {0}% more [Projectile] Damage"
 			},
 			[3]={
 				[1]={
@@ -20779,7 +20779,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Projectile Damage"
+				text="Supported Skills deal {0}% less [Projectile] Damage"
 			}
 		},
 		stats={
@@ -20795,7 +20795,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more chance to inflict Ailments"
+				text="Supported Skills have {0}% more chance to inflict [Ailments]"
 			},
 			[2]={
 				[1]={
@@ -20808,7 +20808,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less chance to inflict Ailments"
+				text="Supported Skills have {0}% less chance to inflict [Ailments]"
 			}
 		},
 		stats={
@@ -20824,7 +20824,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ailments inflicted by Supported Skills have {0}% more Magnitude if you are afflicted with that Ailment when inflicting it"
+				text="[Ailments] inflicted by Supported Skills have {0}% more [BuffMagnitude|Magnitude] if you are afflicted with that [Ailments|Ailment] when inflicting it"
 			},
 			[2]={
 				[1]={
@@ -20837,7 +20837,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Ailments inflicted by Supported Skills have {0}% less Magnitude if you are afflicted with that Ailment when inflicting it"
+				text="[Ailments] inflicted by Supported Skills have {0}% less [BuffMagnitude|Magnitude] if you are afflicted with that [Ailments|Ailment] when inflicting it"
 			}
 		},
 		stats={
@@ -20853,7 +20853,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skill has {0}% more Critical Hit Chance against Enemies that are on Full Life"
+				text="Supported Skill has {0}% more [Critical|Critical Hit] Chance against Enemies that are on Full Life"
 			},
 			[2]={
 				[1]={
@@ -20866,7 +20866,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skill has {0}% less Critical Hit Chance against Enemies that are on Full Life"
+				text="Supported Skill has {0}% less [Critical|Critical Hit] Chance against Enemies that are on Full Life"
 			}
 		},
 		stats={
@@ -20882,7 +20882,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Reload speed"
+				text="Supported Skills have {0}% more [Reload] speed"
 			},
 			[2]={
 				[1]={
@@ -20895,7 +20895,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Reload speed"
+				text="Supported Skills have {0}% less [Reload] speed"
 			}
 		},
 		stats={
@@ -20940,7 +20940,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Totem Attack Speed"
+				text="{0}% more [Totem] [Attack] Speed"
 			},
 			[2]={
 				[1]={
@@ -20953,7 +20953,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Totem Attack Speed"
+				text="{0}% less [Totem] [Attack] Speed"
 			}
 		},
 		stats={
@@ -20998,7 +20998,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills apply Daze when fully Breaking Armour"
+				text="Supported Skills apply [Daze|Daze] when fully [ArmourBreak|Breaking Armour]"
 			}
 		},
 		stats={
@@ -21014,7 +21014,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Daze Enemies"
+				text="Supported Skills [Daze|Daze] Enemies"
 			}
 		},
 		stats={
@@ -21034,7 +21034,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Supported Skills inflict Exposure for {0} second on inflicting Freeze"
+				text="Supported Skills inflict [Exposure] for {0} second on inflicting [Freeze]"
 			},
 			[2]={
 				[1]={
@@ -21047,7 +21047,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills inflict Exposure for {0} seconds on inflicting Freeze"
+				text="Supported Skills inflict [Exposure] for {0} seconds on inflicting [Freeze]"
 			}
 		},
 		stats={
@@ -21063,7 +21063,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="DNT-UNUSED Supported Skills deal {0}% more Damage"
+				text="[DNT-UNUSED] Supported Skills deal {0}% more Damage"
 			},
 			[2]={
 				[1]={
@@ -21076,7 +21076,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="DNT-UNUSED Supported Skills deal {0}% less Damage"
+				text="[DNT-UNUSED] Supported Skills deal {0}% less Damage"
 			}
 		},
 		stats={
@@ -21092,7 +21092,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Spell Damage while you have Arcane Surge"
+				text="Supported Skills deal {0}% more Spell Damage while you have [ArcaneSurge|Arcane Surge]"
 			},
 			[2]={
 				[1]={
@@ -21105,7 +21105,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Spell Damage while you have Arcane Surge"
+				text="Supported Skills deal {0}% less Spell Damage while you have [ArcaneSurge|Arcane Surge]"
 			}
 		},
 		stats={
@@ -21150,7 +21150,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Attack Speed"
+				text="Supported Skills have {0}% more [Attack] Speed"
 			},
 			[2]={
 				[1]={
@@ -21163,7 +21163,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Attack Speed"
+				text="Supported Skills have {0}% less [Attack] Speed"
 			}
 		},
 		stats={
@@ -21179,7 +21179,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills trigger an Explosion when they Fully Break an enemy's Armour"
+				text="Supported Skills trigger an Explosion when they [ArmourBreak|Fully Break] an enemy's [Armour]"
 			}
 		},
 		stats={
@@ -21195,7 +21195,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Knockback Distance"
+				text="Supported Skills have {0}% more [Knockback|Knockback Distance]"
 			},
 			[2]={
 				[1]={
@@ -21208,7 +21208,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Knockback Distance"
+				text="Supported Skills have {0}% less [Knockback|Knockback Distance]"
 			}
 		},
 		stats={
@@ -21253,7 +21253,7 @@ return {
 						[2]=4000
 					}
 				},
-				text="Insufficient Mana doesn't prevent casting or Triggering Spells if you reached Low Mana Recently while a Supported Skill is active"
+				text="Insufficient Mana doesn't prevent casting or [Trigger|Triggering] [Spell|Spells] if you reached [LowMana|Low Mana] [Recently] while a Supported Skill is active"
 			},
 			[2]={
 				[1]={
@@ -21266,7 +21266,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Insufficient Mana doesn't prevent casting or Triggering Spells if you reached Low Mana in the past {0} second while a Supported Skill is active"
+				text="Insufficient Mana doesn't prevent casting or [Trigger|Triggering] [Spell|Spells] if you reached [LowMana|Low Mana] in the past {0} second while a Supported Skill is active"
 			},
 			[3]={
 				[1]={
@@ -21279,7 +21279,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Insufficient Mana doesn't prevent casting or Triggering Spells if you reached Low Mana in the past {0} seconds while a Supported Skill is active"
+				text="Insufficient Mana doesn't prevent casting or [Trigger|Triggering] [Spell|Spells] if you reached [LowMana|Low Mana] in the past {0} seconds while a Supported Skill is active"
 			}
 		},
 		stats={
@@ -21295,7 +21295,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Deal {0}% increased Attack Damage while on Low Life while a Supported Skill is active"
+				text="Deal {0}% increased [Attack] Damage while on [LowLife|Low Life] while a Supported Skill is active"
 			},
 			[2]={
 				[1]={
@@ -21308,7 +21308,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Deal {0}% reduced Attack Damage while on Low Life while a Supported Skill is active"
+				text="Deal {0}% reduced [Attack] Damage while on [LowLife|Low Life] while a Supported Skill is active"
 			}
 		},
 		stats={
@@ -21324,7 +21324,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Curse Effect"
+				text="Supported Skills have {0}% more [Curse|Curse Effect]"
 			},
 			[2]={
 				[1]={
@@ -21337,7 +21337,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Curse Effect"
+				text="Supported Skills have {0}% less [Curse|Curse Effect]"
 			}
 		},
 		stats={
@@ -21353,7 +21353,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Attack speed"
+				text="Supported Skills have {0}% more [Attack] speed"
 			},
 			[2]={
 				[1]={
@@ -21366,7 +21366,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Attack speed"
+				text="Supported Skills have {0}% less [Attack] speed"
 			}
 		},
 		stats={
@@ -21411,7 +21411,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills fire {0}% more Projectiles"
+				text="Supported Skills fire {0}% more [Projectile|Projectiles]"
 			},
 			[2]={
 				[1]={
@@ -21424,7 +21424,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills fire {0}% less Projectiles"
+				text="Supported Skills fire {0}% less [Projectile|Projectiles]"
 			}
 		},
 		stats={
@@ -21440,7 +21440,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Reload speed"
+				text="Supported Skills have {0}% more [Reload] speed"
 			},
 			[2]={
 				[1]={
@@ -21453,7 +21453,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Reload speed"
+				text="Supported Skills have {0}% less [Reload] speed"
 			}
 		},
 		stats={
@@ -21469,7 +21469,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Attack Time per Projectile"
+				text="Supported Skills have {0}% more [Attack] Time per Projectile"
 			},
 			[2]={
 				[1]={
@@ -21482,7 +21482,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Attack Time per Projectile"
+				text="Supported Skills have {0}% less [Attack] Time per Projectile"
 			}
 		},
 		stats={
@@ -21498,7 +21498,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more damage to Frozen Unique enemies"
+				text="Supported Skills deal {0}% more damage to [Frozen|Frozen] [Rarity|Unique] enemies"
 			},
 			[2]={
 				[1]={
@@ -21511,7 +21511,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less damage to Frozen Unique enemies"
+				text="Supported Skills deal {0}% less damage to [Frozen|Frozen] [Rarity|Unique] enemies"
 			}
 		},
 		stats={
@@ -21535,7 +21535,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Attacks Gain {0}% of Damage as Fire Damage for {1} second on Critically Hitting with Supported Skills"
+				text="[Attack|Attacks] [Gain] {0}% of Damage as [Fire] Damage for {1} second on [Critical|Critically Hitting] with Supported Skills"
 			},
 			[2]={
 				[1]={
@@ -21552,7 +21552,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Attacks Gain {0}% of Damage as Fire Damage for {1} seconds on Critically Hitting with Supported Skills"
+				text="[Attack|Attacks] [Gain] {0}% of Damage as [Fire] Damage for {1} seconds on [Critical|Critically Hitting] with Supported Skills"
 			}
 		},
 		stats={
@@ -21573,7 +21573,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Fonts of Blood from Supported Skills grant {0}% Life Regeneration per second to You and Your Allies"
+				text="Fonts of Blood from Supported Skills grant {0}% Life Regeneration per second to You and Your [Allies]"
 			}
 		},
 		stats={
@@ -21589,7 +21589,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Attacks deal {0}% more Damage"
+				text="Supported [Attack|Attacks] deal {0}% more Damage"
 			},
 			[2]={
 				[1]={
@@ -21602,7 +21602,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Attacks deal {0}% less Damage"
+				text="Supported [Attack|Attacks] deal {0}% less Damage"
 			}
 		},
 		stats={
@@ -21618,7 +21618,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Supported Skills have a {0}% chance to Trigger Shockwave on Melee Hit"
+				text="Supported Skills have a {0}% chance to Trigger Shockwave on [Melee] Hit"
 			},
 			[2]={
 				limit={
@@ -21627,7 +21627,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills will Trigger Shockwave on Melee Hit"
+				text="Supported Skills will Trigger Shockwave on [Melee] Hit"
 			}
 		},
 		stats={
@@ -21643,7 +21643,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Trigger Bone Spire on hitting Pinned enemies"
+				text="Supported Skills [Trigger] Bone Spire on hitting [Pinned] enemies"
 			}
 		},
 		stats={
@@ -21717,7 +21717,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Break {0}% of Armour when Freezing or Electrocuting targets"
+				text="Supported Skills [ArmourBreak|Break {0}% of Armour] when [Freeze|Freezing] or [Electrocute|Electrocuting] targets"
 			}
 		},
 		stats={
@@ -21733,7 +21733,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Damage to Heavy Stunned Enemies"
+				text="Supported Skills deal {0}% more Damage to [HeavyStun|Heavy Stunned] Enemies"
 			},
 			[2]={
 				[1]={
@@ -21746,7 +21746,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Damage to Heavy Stunned Enemies"
+				text="Supported Skills deal {0}% less Damage to [HeavyStun|Heavy Stunned] Enemies"
 			}
 		},
 		stats={
@@ -21762,7 +21762,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hits with Supported Skills cause {0}% more Stun buildup"
+				text="[Hit|Hits] with Supported Skills cause {0}% more [Stun] buildup"
 			},
 			[2]={
 				[1]={
@@ -21775,7 +21775,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Hits with Supported Skills cause {0}% less Stun buildup"
+				text="[Hit|Hits] with Supported Skills cause {0}% less [Stun] buildup"
 			}
 		},
 		stats={
@@ -21791,7 +21791,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Gain {0}% of Damage as Extra Cold Damage if a Frenzy Charge was Consumed"
+				text="Supported Skills [Gain] {0}% of Damage as Extra [Cold] Damage if a [Charges|Frenzy Charge] was [Consume|Consumed]"
 			}
 		},
 		stats={
@@ -21815,7 +21815,7 @@ return {
 						[2]=10
 					}
 				},
-				text="You and Allies deal {0}% more Melee damage with Melee Weapons per Supported Buried Blade within {1} metre, up to a maximum of 5 Blades"
+				text="You and [Allies] deal {0}% more [Melee] damage with [Melee] [MartialWeapon|Weapons] per Supported [BuriedBlade|Buried Blade] within {1} metre, up to a maximum of 5 Blades"
 			},
 			[2]={
 				[1]={
@@ -21832,7 +21832,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="You and Allies deal {0}% more Melee damage with Melee Weapons per Supported Buried Blade within {1} metres, up to a maximum of 5 Blades"
+				text="You and [Allies] deal {0}% more [Melee] damage with [Melee] [MartialWeapon|Weapons] per Supported [BuriedBlade|Buried Blade] within {1} metres, up to a maximum of 5 Blades"
 			}
 		},
 		stats={
@@ -21878,7 +21878,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Create Ignited Ground, Igniting enemies as though dealing Fire Damage equal to {0}% of your Maximum Mana"
+				text="Create [IgnitedGround|Ignited Ground], Igniting enemies as though dealing [Fire|Fire Damage] equal to {0}% of your Maximum Mana"
 			}
 		},
 		stats={
@@ -21898,7 +21898,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Poison from Supported Skills also adds {0}% of Damage per Second to Enemy as Plague, up to a maximum of {1}% of Enemy's maximum Life"
+				text="[Poison|Poison] from Supported Skills also adds {0}% of Damage per Second to Enemy as Plague, up to a maximum of {1}% of Enemy's maximum Life"
 			}
 		},
 		stats={
@@ -21915,7 +21915,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills fire {0} additional Projectiles when Attacking in indicated direction"
+				text="Supported Skills fire {0} additional [Projectile|Projectiles] when [Attack|Attacking] in indicated direction"
 			}
 		},
 		stats={
@@ -21931,7 +21931,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Projectile Damage when Attacking in indicated direction"
+				text="Supported Skills deal {0}% more [Projectile] Damage when [Attack|Attacking] in indicated direction"
 			},
 			[2]={
 				[1]={
@@ -21944,7 +21944,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Projectile Damage when Attacking in indicated direction"
+				text="Supported Skills deal {0}% less [Projectile] Damage when [Attack|Attacking] in indicated direction"
 			}
 		},
 		stats={
@@ -21976,7 +21976,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Attack Damage"
+				text="Supported Skills deal {0}% more [Attack] Damage"
 			},
 			[2]={
 				[1]={
@@ -21989,7 +21989,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Attack Damage"
+				text="Supported Skills deal {0}% less [Attack] Damage"
 			}
 		},
 		stats={
@@ -22005,7 +22005,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased Cast Speed for each different Spell you've Cast in the last eight seconds"
+				text="Supported Skills have {0}% increased Cast Speed for each different [Spell] you've Cast in the last eight seconds"
 			},
 			[2]={
 				[1]={
@@ -22018,7 +22018,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced Cast Speed for each different Spell you've Cast in the last eight seconds"
+				text="Supported Skills have {0}% reduced Cast Speed for each different [Spell] you've Cast in the last eight seconds"
 			}
 		},
 		stats={
@@ -22063,7 +22063,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Trigger the Matching Catalysing Discharge skill when boosted by an Elemental Ground Surface"
+				text="Supported Skills [Trigger] the [Matching] Catalysing Discharge skill when boosted by an [ElementalGround|Elemental Ground Surface]"
 			}
 		},
 		stats={
@@ -22108,7 +22108,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Damage for each previous Trap Triggered when leaving Stealth"
+				text="Supported Skills deal {0}% more Damage for each previous [Trap] [Trigger|Triggered] when leaving [Stealth]"
 			},
 			[2]={
 				[1]={
@@ -22121,7 +22121,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Damage for each previous Trap Triggered when leaving Stealth"
+				text="Supported Skills deal {0}% less Damage for each previous [Trap] [Trigger|Triggered] when leaving [Stealth]"
 			}
 		},
 		stats={
@@ -22137,7 +22137,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Magnitude of Bleeding inflicted with Supported Attacks"
+				text="{0}% more [BuffMagnitude|Magnitude] of [Bleeding] inflicted with Supported [Attack|Attacks]"
 			},
 			[2]={
 				[1]={
@@ -22150,7 +22150,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Magnitude of Bleeding inflicted with Supported Attacks"
+				text="{0}% less [BuffMagnitude|Magnitude] of [Bleeding] inflicted with Supported [Attack|Attacks]"
 			}
 		},
 		stats={
@@ -22170,7 +22170,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Damage per second spent Channelling, up to {1}%"
+				text="Supported Skills deal {0}% more Damage per second spent [Channelling], up to {1}%"
 			},
 			[2]={
 				[1]={
@@ -22191,7 +22191,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Damage per second spent Channelling, up to {1}%"
+				text="Supported Skills deal {0}% less Damage per second spent [Channelling], up to {1}%"
 			}
 		},
 		stats={
@@ -22237,7 +22237,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more\nChaos Damage if consuming a Corpse"
+				text="Supported Skills deal {0}% more\n[Chaos] Damage if consuming a [Corpse]"
 			},
 			[2]={
 				[1]={
@@ -22250,7 +22250,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less\nChaos Damage if consuming a Corpse"
+				text="Supported Skills deal {0}% less\n[Chaos] Damage if consuming a [Corpse]"
 			}
 		},
 		stats={
@@ -22266,7 +22266,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more\nChaos Damage for each Corpse consumed this way"
+				text="Supported Skills deal {0}% more\n[Chaos] Damage for each [Corpse] consumed this way"
 			},
 			[2]={
 				[1]={
@@ -22279,7 +22279,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less\nChaos Damage for each Corpse consumed this way"
+				text="Supported Skills deal {0}% less\n[Chaos] Damage for each [Corpse] consumed this way"
 			}
 		},
 		stats={
@@ -22295,7 +22295,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Elemental Damage"
+				text="Supported Skills deal {0}% more [ElementalDamage|Elemental] Damage"
 			},
 			[2]={
 				[1]={
@@ -22308,7 +22308,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Elemental Damage"
+				text="Supported Skills deal {0}% less [ElementalDamage|Elemental] Damage"
 			}
 		},
 		stats={
@@ -22324,7 +22324,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Damage over time with non-Ailment Debuffs inflicted on full-life enemies by Supported Skills deal {0}% more damage"
+				text="Damage over time with non-[Ailments|Ailment] [Debuff|Debuffs] inflicted on full-life enemies by Supported Skills deal {0}% more damage"
 			}
 		},
 		stats={
@@ -22369,7 +22369,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Chaos damage Contributes to Freeze buildup for Hits against targets taking damage over time from Supported Skills"
+				text="[Chaos] damage [Contributes] to [Freeze] buildup for [Hit|Hits] against targets taking damage over time from Supported Skills"
 			}
 		},
 		stats={
@@ -22385,7 +22385,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more damage if you have a Charge"
+				text="Supported Skills deal {0}% more damage if you have a [Charges|Charge]"
 			},
 			[2]={
 				[1]={
@@ -22398,7 +22398,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less damage if you have a Charge"
+				text="Supported Skills deal {0}% less damage if you have a [Charges|Charge]"
 			}
 		},
 		stats={
@@ -22439,7 +22439,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Charged Shots with Supported Skills Gain {0}% of Damage as extra Lightning Damage"
+				text="Charged Shots with Supported Skills [Gain] {0}% of Damage as extra [Lightning] Damage"
 			}
 		},
 		stats={
@@ -22471,7 +22471,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Enemies killed by Hits from Supported Skills grant {0}% more Charm charges"
+				text="Enemies killed by [Hit|Hits] from Supported Skills grant {0}% more [Charm] charges"
 			},
 			[2]={
 				[1]={
@@ -22484,7 +22484,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Enemies killed by Hits from Supported Skills grant {0}% less Charm charges"
+				text="Enemies killed by [Hit|Hits] from Supported Skills grant {0}% less [Charm] charges"
 			}
 		},
 		stats={
@@ -22500,7 +22500,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Chilled Ground created by Supported Skills has {0}% more duration"
+				text="[ChilledGround|Chilled Ground] created by Supported Skills has {0}% more duration"
 			},
 			[2]={
 				[1]={
@@ -22513,7 +22513,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Chilled Ground created by Supported Skills has {0}% less duration"
+				text="[ChilledGround|Chilled Ground] created by Supported Skills has {0}% less duration"
 			}
 		},
 		stats={
@@ -22533,7 +22533,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Chilled Ground gains {0}% More Radius per second, up to a maximum of {1}%"
+				text="[ChilledGround|Chilled Ground] gains {0}% More Radius per second, up to a maximum of {1}%"
 			}
 		},
 		stats={
@@ -22554,7 +22554,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Chilled Ground radius is {0} metre"
+				text="[ChilledGround|Chilled Ground] radius is {0} metre"
 			},
 			[2]={
 				[1]={
@@ -22567,7 +22567,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Chilled Ground radius is {0} metres"
+				text="[ChilledGround|Chilled Ground] radius is {0} metres"
 			}
 		},
 		stats={
@@ -22612,7 +22612,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Attack Damage to \nenemies within 1 metre of you, scaling down to\nno bonus at 3.5 metres or further"
+				text="Supported Skills deal {0}% more [Attack] Damage to \nenemies within 1 metre of you, scaling down to\nno bonus at 3.5 metres or further"
 			}
 		},
 		stats={
@@ -22657,7 +22657,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Cold and Fire Damage"
+				text="Supported Skills deal {0}% more [Cold|Cold] and [Fire|Fire] Damage"
 			},
 			[2]={
 				[1]={
@@ -22670,7 +22670,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Cold and Fire Damage"
+				text="Supported Skills deal {0}% less [Cold|Cold] and [Fire|Fire] Damage"
 			}
 		},
 		stats={
@@ -22686,7 +22686,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Cold and Lightning Damage"
+				text="Supported Skills deal {0}% more [Cold|Cold] and [Lightning|Lightning] Damage"
 			},
 			[2]={
 				[1]={
@@ -22699,7 +22699,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Cold and Lightning Damage"
+				text="Supported Skills deal {0}% less [Cold|Cold] and [Lightning|Lightning] Damage"
 			}
 		},
 		stats={
@@ -22744,7 +22744,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Cold damage while you have a Cold Infusion"
+				text="Supported Skills deal {0}% more [Cold] damage while you have a [Cold] [ElementalInfusion|Infusion]"
 			},
 			[2]={
 				[1]={
@@ -22757,7 +22757,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Cold damage while you have a Cold Infusion"
+				text="Supported Skills deal {0}% less [Cold] damage while you have a [Cold] [ElementalInfusion|Infusion]"
 			}
 		},
 		stats={
@@ -22773,7 +22773,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Fire and Lightning Damage if you have a Cold Infusion"
+				text="Supported Skills deal {0}% more [Fire] and [Lightning] Damage if you have a [ElementalInfusion|Cold Infusion]"
 			},
 			[2]={
 				[1]={
@@ -22786,7 +22786,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Fire and Lightning Damage if you have a Cold Infusion"
+				text="Supported Skills deal {0}% less [Fire] and [Lightning] Damage if you have a [ElementalInfusion|Cold Infusion]"
 			}
 		},
 		stats={
@@ -22831,7 +22831,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Damage per Combo expended"
+				text="Supported Skills deal {0}% more Damage per [Combo] expended"
 			},
 			[2]={
 				[1]={
@@ -22844,7 +22844,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Damage per Combo expended"
+				text="Supported Skills deal {0}% less Damage per [Combo] expended"
 			}
 		},
 		stats={
@@ -22860,7 +22860,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="After expending Combo, next use of Supported Skill requires {0} additional Combo"
+				text="After expending [Combo], next use of Supported Skill requires {0} additional [Combo]"
 			}
 		},
 		stats={
@@ -22880,7 +22880,7 @@ return {
 						[2]=0
 					}
 				},
-				text="Supported Skills require {0} Combo to use"
+				text="Supported Skills require {0} [Combo] to use"
 			},
 			[2]={
 				limit={
@@ -22893,7 +22893,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills require {0} Combo for first use\nCombo requirement resets to {0} after expending {1} Combo"
+				text="Supported Skills require {0} [Combo] for first use\n[Combo] requirement resets to {0} after expending {1} [Combo]"
 			}
 		},
 		stats={
@@ -22910,7 +22910,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Minions' Command Skills deal {0}% more Damage"
+				text="Supported [Minion|Minions'] Command Skills deal {0}% more Damage"
 			},
 			[2]={
 				[1]={
@@ -22923,7 +22923,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Minions' Command Skills deal {0}% less Damage"
+				text="Supported [Minion|Minions'] Command Skills deal {0}% less Damage"
 			}
 		},
 		stats={
@@ -22943,7 +22943,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills consume {1}% of your maximum Life Flask charges on use\nSupported Skills have {0}% more Magnitude of Bleeding they inflict per Life Flask charge consumed"
+				text="Supported Skills consume {1}% of your maximum Life [Flask] charges on use\nSupported Skills have {0}% more [BuffMagnitude|Magnitude] of [Bleeding] they inflict per Life [Flask] charge consumed"
 			},
 			[2]={
 				[1]={
@@ -22960,7 +22960,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills consume {1}% of your maximum Life Flask charges on use\nSupported Skills have {0}% less Magnitude of Bleeding they inflict per Life Flask charge consumed"
+				text="Supported Skills consume {1}% of your maximum Life [Flask] charges on use\nSupported Skills have {0}% less [BuffMagnitude|Magnitude] of [Bleeding] they inflict per Life [Flask] charge consumed"
 			}
 		},
 		stats={
@@ -22977,7 +22977,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more chance to Shock"
+				text="Supported Skills have {0}% more chance to [Shock|Shock]"
 			},
 			[2]={
 				[1]={
@@ -22990,7 +22990,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less chance to Shock"
+				text="Supported Skills have {0}% less chance to [Shock|Shock]"
 			}
 		},
 		stats={
@@ -23006,7 +23006,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Supported Skills consume an Endurance Charge on Use"
+				text="Supported Skills consume an [Charges|Endurance Charge] on Use"
 			},
 			[2]={
 				limit={
@@ -23015,7 +23015,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills consume {0} Endurance Charges on Use"
+				text="Supported Skills consume {0} [Charges|Endurance Charges] on Use"
 			}
 		},
 		stats={
@@ -23031,7 +23031,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills consume a Power Charge on use\nSupported Skills have {0}% more duration when consuming a Power Charge"
+				text="Supported Skills consume a [Charges|Power Charge] on use\nSupported Skills have {0}% more duration when consuming a [Charges|Power Charge]"
 			},
 			[2]={
 				[1]={
@@ -23044,7 +23044,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills consume a Power Charge on use\nSupported Skills have {0}% less duration when consuming a Power Charge"
+				text="Supported Skills consume a [Charges|Power Charge] on use\nSupported Skills have {0}% less duration when consuming a [Charges|Power Charge]"
 			}
 		},
 		stats={
@@ -23089,7 +23089,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Cost {0}% of maximum Life for each time they have been used or Triggered Recently, up to a maximum of 30%"
+				text="Supported Skills Cost {0}% of maximum Life for each time they have been used or [Trigger|Triggered] [Recently], up to a maximum of 30%"
 			}
 		},
 		stats={
@@ -23105,7 +23105,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Warcries have {0}% more Area of Effect"
+				text="Supported [Warcry|Warcries] have {0}% more Area of Effect"
 			},
 			[2]={
 				[1]={
@@ -23118,7 +23118,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Warcries have {0}% less Area of Effect"
+				text="Supported [Warcry|Warcries] have {0}% less Area of Effect"
 			}
 		},
 		stats={
@@ -23134,7 +23134,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Lose {0}% of maximum Life per Corrupted Blood inflicted by Supported Skills"
+				text="Lose {0}% of maximum Life per [CorruptedBlood|Corrupted Blood] inflicted by Supported Skills"
 			}
 		},
 		stats={
@@ -23150,7 +23150,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Trigger Crater on landing"
+				text="Supported Skills [Trigger] Crater on landing"
 			}
 		},
 		stats={
@@ -23166,7 +23166,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Minions deal {0}% more Damage if they have Revived Recently"
+				text="Supported [Minion|Minions] deal {0}% more Damage if they have [Reviving|Revived] [Recently]"
 			},
 			[2]={
 				[1]={
@@ -23179,7 +23179,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Minions deal {0}% less Damage if they have Revived Recently"
+				text="Supported [Minion|Minions] deal {0}% less Damage if they have [Reviving|Revived] [Recently]"
 			}
 		},
 		stats={
@@ -23195,7 +23195,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Minions cause {0}% more Freeze Buildup if they have Revived Recently"
+				text="Supported [Minion|Minions] cause {0}% more [Freeze|Freeze] Buildup if they have [Reviving|Revived] [Recently]"
 			}
 		},
 		stats={
@@ -23211,7 +23211,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Minions Convert {0}% of Physical Damage to Cold Damage if they have Revived Recently"
+				text="Supported [Minion|Minions] [Conversion|Convert] {0}% of [Physical] Damage to [Cold] Damage if they have [Reviving|Revived] [Recently]"
 			}
 		},
 		stats={
@@ -23227,7 +23227,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Minions Gain {0}% of Damage as Extra Cold Damage if they have Revived Recently"
+				text="Supported [Minion|Minions] [Gain] {0}% of Damage as Extra [Cold] Damage if they have [Reviving|Revived] [Recently]"
 			}
 		},
 		stats={
@@ -23251,7 +23251,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Supported Skills create Jagged Ground lasting {1} seconds when consuming an Endurance Charge"
+				text="Supported Skills create [JaggedGround|Jagged Ground] lasting {1} seconds when consuming an [Charges|Endurance Charge]"
 			},
 			[2]={
 				[1]={
@@ -23268,7 +23268,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills create Jagged Ground lasting {1} seconds when consuming an Endurance Charge"
+				text="Supported Skills create [JaggedGround|Jagged Ground] lasting {1} seconds when consuming an [Charges|Endurance Charge]"
 			}
 		},
 		stats={
@@ -23285,7 +23285,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Consume a Power Charge to Trigger Creeping Chill on an Ice Crystal created by Supported Skills"
+				text="Consume a [Charges|Power Charge] to [Trigger] Creeping Chill on an [IceCrystals|Ice Crystal] created by Supported Skills"
 			},
 			[2]={
 				limit={
@@ -23294,7 +23294,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Consume {0} Power Charges to Trigger Creeping Chill on an Ice Crystal created by Supported Skills"
+				text="Consume {0} [Charges|Power Charges] to [Trigger] Creeping Chill on an [IceCrystals|Ice Crystal] created by Supported Skills"
 			}
 		},
 		stats={
@@ -23310,7 +23310,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Attacks with Supported Skills that are not Final Strikes have {0}% increased Attack Speed"
+				text="[Attack|Attacks] with Supported Skills that are not [FinalStrike|Final Strikes] have {0}% increased [Attack] Speed"
 			},
 			[2]={
 				[1]={
@@ -23323,7 +23323,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Attacks with Supported Skills that are not Final Strikes have {0}% reduced Attack Speed"
+				text="[Attack|Attacks] with Supported Skills that are not [FinalStrike|Final Strikes] have {0}% reduced [Attack] Speed"
 			}
 		},
 		stats={
@@ -23339,7 +23339,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more chance to Critically Hit"
+				text="Supported Skills have {0}% more chance to [Critical|Critically Hit]"
 			},
 			[2]={
 				[1]={
@@ -23352,7 +23352,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less chance to Critically Hit"
+				text="Supported Skills have {0}% less chance to [Critical|Critically Hit]"
 			}
 		},
 		stats={
@@ -23368,7 +23368,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Critical Hit chance"
+				text="Supported Skills have {0}% more [Critical|Critical Hit] chance"
 			},
 			[2]={
 				[1]={
@@ -23381,7 +23381,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Critical Hit chance"
+				text="Supported Skills have {0}% less [Critical|Critical Hit] chance"
 			}
 		},
 		stats={
@@ -23430,7 +23430,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Enemies Stunned by Supported Skills are also Crushed for {0} seconds"
+				text="Enemies Stunned by Supported Skills are also [Crushed] for {0} seconds"
 			}
 		},
 		stats={
@@ -23454,7 +23454,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Destroying an Ice Crystal grants Supported Skills {0}% of Damage Gained as extra Cold for {1} seconds, per two thousand maximum Life of the destroyed Ice Crystal"
+				text="Destroying an [IceCrystals|Ice Crystal] grants Supported Skills {0}% of Damage [Gain|Gained] as extra [Cold] for {1} seconds, per two thousand maximum Life of the destroyed [IceCrystals|Ice Crystal]"
 			}
 		},
 		stats={
@@ -23471,7 +23471,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Damage per Combo expended"
+				text="Supported Skills deal {0}% more Damage per [Combo] expended"
 			},
 			[2]={
 				[1]={
@@ -23484,7 +23484,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Damage per Combo expended"
+				text="Supported Skills deal {0}% less Damage per [Combo] expended"
 			}
 		},
 		stats={
@@ -23500,7 +23500,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Curse zones from Supported\nSkills erupt after {0}% more delay"
+				text="[Curse] zones from Supported\nSkills erupt after {0}% more delay"
 			},
 			[2]={
 				[1]={
@@ -23513,7 +23513,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Curse zones from Supported\nSkills erupt after {0}% less delay"
+				text="[Curse] zones from Supported\nSkills erupt after {0}% less delay"
 			}
 		},
 		stats={
@@ -23529,7 +23529,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Curses have {0}% more Magnitudes"
+				text="Supported [Curse|Curses] have {0}% more [BuffMagnitude|Magnitudes]"
 			},
 			[2]={
 				[1]={
@@ -23542,7 +23542,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Curses have {0}% less Magnitudes"
+				text="Supported [Curse|Curses] have {0}% less [BuffMagnitude|Magnitudes]"
 			}
 		},
 		stats={
@@ -23558,7 +23558,7 @@ return {
 						[2]=99
 					}
 				},
-				text="{0}% chance to trigger Doedre's Dark Design when Enemies enter Cursed Ground created by Supported Skills"
+				text="{0}% chance to trigger Doedre's Dark Design when Enemies enter [Curse|Cursed] Ground created by Supported Skills"
 			},
 			[2]={
 				limit={
@@ -23567,7 +23567,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Cursed Ground created by Supported Skills triggers Doedre's Dark Design when Enemies enter"
+				text="[Curse|Cursed] Ground created by Supported Skills triggers Doedre's Dark Design when Enemies enter"
 			}
 		},
 		stats={
@@ -23583,7 +23583,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Crossbow Skills deal {0}% more Damage for\neach bolt Reloaded by that Skill in the past 4 seconds"
+				text="Supported [Crossbow] Skills deal {0}% more Damage for\neach bolt [Reload|Reloaded] by that Skill in the past 4 seconds"
 			},
 			[2]={
 				[1]={
@@ -23596,7 +23596,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Crossbow Skills deal {0}% less Damage for\neach bolt Reloaded by that Skill in the past 4 seconds"
+				text="Supported [Crossbow] Skills deal {0}% less Damage for\neach bolt [Reload|Reloaded] by that Skill in the past 4 seconds"
 			}
 		},
 		stats={
@@ -23612,7 +23612,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Crossbow Skills deal {0}% more Damage for\neach bolt Reloaded by that Skill in the past 6 seconds"
+				text="Supported [Crossbow] Skills deal {0}% more Damage for\neach bolt [Reload|Reloaded] by that Skill in the past 6 seconds"
 			},
 			[2]={
 				[1]={
@@ -23625,7 +23625,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Crossbow Skills deal {0}% less Damage for\neach bolt Reloaded by that Skill in the past 6 seconds"
+				text="Supported [Crossbow] Skills deal {0}% less Damage for\neach bolt [Reload|Reloaded] by that Skill in the past 6 seconds"
 			}
 		},
 		stats={
@@ -23641,7 +23641,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Crossbow Skills deal {0}% more Damage for\neach bolt Reloaded by that Skill in the past 8 seconds"
+				text="Supported [Crossbow] Skills deal {0}% more Damage for\neach bolt [Reload|Reloaded] by that Skill in the past 8 seconds"
 			},
 			[2]={
 				[1]={
@@ -23654,7 +23654,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Crossbow Skills deal {0}% less Damage for\neach bolt Reloaded by that Skill in the past 8 seconds"
+				text="Supported [Crossbow] Skills deal {0}% less Damage for\neach bolt [Reload|Reloaded] by that Skill in the past 8 seconds"
 			}
 		},
 		stats={
@@ -23670,7 +23670,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Offering Skills deal {0}% more Damage"
+				text="Supported [Offering] Skills deal {0}% more Damage"
 			},
 			[2]={
 				[1]={
@@ -23683,7 +23683,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Offering Skills deal {0}% less Damage"
+				text="Supported [Offering] Skills deal {0}% less Damage"
 			}
 		},
 		stats={
@@ -23699,7 +23699,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills spend {0} Darkness if possible to\n count as Attacking from Stealth"
+				text="Supported Skills spend {0} [Darkness] if possible to\n count as [Attack|Attacking] from [Stealth]"
 			}
 		},
 		stats={
@@ -23719,7 +23719,7 @@ return {
 						[2]=999
 					}
 				},
-				text="Daze lasts for {0} seconds"
+				text="[Daze|Daze] lasts for {0} seconds"
 			},
 			[2]={
 				[1]={
@@ -23732,7 +23732,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Daze lasts for {0} second"
+				text="[Daze|Daze] lasts for {0} second"
 			},
 			[3]={
 				[1]={
@@ -23745,7 +23745,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Daze lasts for {0} seconds"
+				text="[Daze|Daze] lasts for {0} seconds"
 			}
 		},
 		stats={
@@ -23765,7 +23765,7 @@ return {
 						[2]=999
 					}
 				},
-				text="Daze lasts for {0} seconds"
+				text="[Daze|Daze] lasts for {0} seconds"
 			},
 			[2]={
 				[1]={
@@ -23778,7 +23778,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Daze lasts for {0} second"
+				text="[Daze|Daze] lasts for {0} second"
 			},
 			[3]={
 				[1]={
@@ -23791,7 +23791,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Daze lasts for {0} seconds"
+				text="[Daze|Daze] lasts for {0} seconds"
 			}
 		},
 		stats={
@@ -23807,7 +23807,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Damage with Hits"
+				text="Supported Skills deal {0}% more Damage with [Hit|Hits]"
 			},
 			[2]={
 				[1]={
@@ -23820,7 +23820,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Damage with Hits"
+				text="Supported Skills deal {0}% less Damage with [Hit|Hits]"
 			}
 		},
 		stats={
@@ -23836,7 +23836,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Magnitude of Poison inflicted with Supported Skills"
+				text="{0}% more [BuffMagnitude|Magnitude] of [Poison] inflicted with Supported Skills"
 			},
 			[2]={
 				[1]={
@@ -23849,7 +23849,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Magnitude of Poison inflicted with Supported Skills"
+				text="{0}% less [BuffMagnitude|Magnitude] of [Poison] inflicted with Supported Skills"
 			}
 		},
 		stats={
@@ -23873,7 +23873,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills consume {0} Corpses within {1} metres when entering Stealth"
+				text="Supported Skills consume {0} [Corpse|Corpses] within {1} metres when entering [Stealth]"
 			}
 		},
 		stats={
@@ -23894,7 +23894,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills recover {0}% of maximum Life per Corpse consumed\nSupported Skills recover {1}% of maximum Mana per Corpse consumed"
+				text="Supported Skills recover {0}% of maximum Life per [Corpse] consumed\nSupported Skills recover {1}% of maximum Mana per [Corpse] consumed"
 			}
 		},
 		stats={
@@ -23940,7 +23940,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills inflict {0}% more Decay"
+				text="Supported Skills inflict {0}% more [Decay]"
 			},
 			[2]={
 				[1]={
@@ -23953,7 +23953,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills inflict {0}% less Decay"
+				text="Supported Skills inflict {0}% less [Decay]"
 			}
 		},
 		stats={
@@ -23969,7 +23969,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Projectiles from Supported Skills deal {0}% more Damage"
+				text="[Projectile|Projectiles] from Supported Skills deal {0}% more Damage"
 			},
 			[2]={
 				[1]={
@@ -23982,7 +23982,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Projectiles from Supported Skills deal {0}% less Damage"
+				text="[Projectile|Projectiles] from Supported Skills deal {0}% less Damage"
 			}
 		},
 		stats={
@@ -23998,7 +23998,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Magnitude of Bleeding inflicted with Supported Skills"
+				text="{0}% more [BuffMagnitude|Magnitude] of [Bleeding] inflicted with Supported Skills"
 			},
 			[2]={
 				[1]={
@@ -24011,7 +24011,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Magnitude of Bleeding inflicted with Supported Skills"
+				text="{0}% less [BuffMagnitude|Magnitude] of [Bleeding] inflicted with Supported Skills"
 			}
 		},
 		stats={
@@ -24027,7 +24027,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Damage with Hits"
+				text="Supported Skills deal {0}% more Damage with [Hit|Hits]"
 			},
 			[2]={
 				[1]={
@@ -24040,7 +24040,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Damage with Hits"
+				text="Supported Skills deal {0}% less Damage with [Hit|Hits]"
 			}
 		},
 		stats={
@@ -24060,7 +24060,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Hazards created by Supported Skills that have no duration gain a base duration of {0} second"
+				text="[Hazard|Hazards] created by Supported Skills that have no duration gain a base duration of {0} second"
 			},
 			[2]={
 				[1]={
@@ -24073,7 +24073,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hazards created by Supported Skills that have no duration gain a base duration of {0} seconds"
+				text="[Hazard|Hazards] created by Supported Skills that have no duration gain a base duration of {0} seconds"
 			}
 		},
 		stats={
@@ -24147,7 +24147,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Fully Breaking Armour with Supported Skills causes affected targets to permanently take {0}% increased Physical Damage, up to 20%"
+				text="[ArmourBreak|Fully Breaking Armour] with Supported Skills causes affected targets to permanently take {0}% increased [Physical] Damage, up to 20%"
 			}
 		},
 		stats={
@@ -24163,7 +24163,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more non-Ailment Damage over time"
+				text="Supported Skills deal {0}% more non-[DamagingAilments|Ailment] Damage over time"
 			},
 			[2]={
 				[1]={
@@ -24176,7 +24176,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less non-Ailment Damage over time"
+				text="Supported Skills deal {0}% less non-[DamagingAilments|Ailment] Damage over time"
 			}
 		},
 		stats={
@@ -24192,7 +24192,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Accuracy Rating if used while Empowered"
+				text="Supported Skills have {0}% more [Accuracy|Accuracy Rating] if used while [Empowered]"
 			},
 			[2]={
 				[1]={
@@ -24205,7 +24205,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Accuracy Rating if used while Empowered"
+				text="Supported Skills have {0}% less [Accuracy|Accuracy Rating] if used while [Empowered]"
 			}
 		},
 		stats={
@@ -24221,7 +24221,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills cost {0}% more if used while Empowered"
+				text="Supported Skills cost {0}% more if used while [Empowered]"
 			},
 			[2]={
 				[1]={
@@ -24234,7 +24234,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills cost {0}% less if used while Empowered"
+				text="Supported Skills cost {0}% less if used while [Empowered]"
 			}
 		},
 		stats={
@@ -24279,7 +24279,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Damage for each different Command Skill you have used in the last 15 seconds"
+				text="Supported Skills deal {0}% more Damage for each different [Command] Skill you have used in the last 15 seconds"
 			},
 			[2]={
 				[1]={
@@ -24292,7 +24292,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Damage for each different Command Skill you have used in the last 15 seconds"
+				text="Supported Skills deal {0}% less Damage for each different [Command] Skill you have used in the last 15 seconds"
 			}
 		},
 		stats={
@@ -24308,7 +24308,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% less Reload speed"
+				text="Supported Skills have {0}% less [Reload] speed"
 			},
 			[2]={
 				[1]={
@@ -24321,7 +24321,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% more Reload speed"
+				text="Supported Skills have {0}% more [Reload] speed"
 			}
 		},
 		stats={
@@ -24378,7 +24378,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Consume all Ailments of a random type on the target when inflicting damage over time Debuffs, causing the Debuff to deal {0}% more damage if any Ailments were consumed"
+				text="Supported Skills [Consume] all [Ailments] of a random type on the target when inflicting damage over time [Debuff|Debuffs], causing the [Debuff] to deal {0}% more damage if any [Ailments] were consumed"
 			}
 		},
 		stats={
@@ -24394,7 +24394,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Attack Speed"
+				text="Supported Skills have {0}% more [Attack] Speed"
 			},
 			[2]={
 				[1]={
@@ -24407,7 +24407,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Attack Speed"
+				text="Supported Skills have {0}% less [Attack] Speed"
 			}
 		},
 		stats={
@@ -24489,7 +24489,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills count enemies as having {0}% less Power"
+				text="Supported Skills count enemies as having {0}% less [Power]"
 			},
 			[2]={
 				limit={
@@ -24498,7 +24498,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills count enemies as having {0}% more Power"
+				text="Supported Skills count enemies as having {0}% more [Power]"
 			}
 		},
 		stats={
@@ -24543,7 +24543,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Enemies Electrocuted by Supported Skills Trigger Voltaic Fulmination on death"
+				text="Enemies [Electrocute|Electrocuted] by Supported Skills [Trigger] Voltaic Fulmination on death"
 			}
 		},
 		stats={
@@ -24559,7 +24559,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Attack Damage for each Elemental Ailment on Enemies they Hit"
+				text="Supported Skills deal {0}% more [Attack] Damage for each [ElementalAilments|Elemental Ailment] on Enemies they [Hit]"
 			},
 			[2]={
 				[1]={
@@ -24572,7 +24572,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Attack Damage for each Elemental Ailment on Enemies they Hit"
+				text="Supported Skills deal {0}% less [Attack] Damage for each [ElementalAilments|Elemental Ailment] on Enemies they [Hit]"
 			}
 		},
 		stats={
@@ -24588,7 +24588,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Melee Damage for each Elemental Ailment on Enemies they Hit"
+				text="Supported Skills deal {0}% more [Melee] Damage for each [ElementalAilments|Elemental Ailment] on Enemies they [Hit]"
 			},
 			[2]={
 				[1]={
@@ -24601,7 +24601,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Melee Damage for each Elemental Ailment on Enemies they Hit"
+				text="Supported Skills deal {0}% less [Melee] Damage for each [ElementalAilments|Elemental Ailment] on Enemies they [Hit]"
 			}
 		},
 		stats={
@@ -24617,7 +24617,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Elemental Damage for each\nElemental Type of Skills used in the past 8 seconds"
+				text="Supported Skills deal {0}% more [ElementalDamage|Elemental Damage] for each\n[ElementalDamage|Elemental Type] of Skills used in the past 8 seconds"
 			},
 			[2]={
 				[1]={
@@ -24630,7 +24630,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Elemental Damage for each\nElemental Type of Skills used in the past 8 seconds"
+				text="Supported Skills deal {0}% less [ElementalDamage|Elemental Damage] for each\n[ElementalDamage|Elemental Type] of Skills used in the past 8 seconds"
 			}
 		},
 		stats={
@@ -24646,7 +24646,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Elemental Damage for each\nElemental Type of Skills used Recently"
+				text="Supported Skills deal {0}% more [ElementalDamage|Elemental Damage] for each\n[ElementalDamage|Elemental Type] of Skills used [Recently]"
 			},
 			[2]={
 				[1]={
@@ -24659,7 +24659,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Elemental Damage for each\nElemental Type of Skills used Recently"
+				text="Supported Skills deal {0}% less [ElementalDamage|Elemental Damage] for each\n[ElementalDamage|Elemental Type] of Skills used [Recently]"
 			}
 		},
 		stats={
@@ -24675,7 +24675,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Skills Empowered by Supported Skills have Culling Strike"
+				text="Skills [Empowered] by Supported Skills have [CullingStrike|Culling Strike]"
 			}
 		},
 		stats={
@@ -24691,7 +24691,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Skills Empowered by Supported Skills deal {0}% more Damage"
+				text="Skills [Empowered] by Supported Skills deal {0}% more Damage"
 			},
 			[2]={
 				[1]={
@@ -24704,7 +24704,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Skills Empowered by Supported Skills deal {0}% less Damage"
+				text="Skills [Empowered] by Supported Skills deal {0}% less Damage"
 			}
 		},
 		stats={
@@ -24720,7 +24720,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Supported Skills Empower an additional Skill use"
+				text="Supported Skills [Empowered|Empower] an additional Skill use"
 			},
 			[2]={
 				limit={
@@ -24729,7 +24729,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Empower {0} additional Skill uses"
+				text="Supported Skills [Empowered|Empower] {0} additional Skill uses"
 			}
 		},
 		stats={
@@ -24745,7 +24745,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain {0} Darkness when you enter Stealth with Supported Skills"
+				text="Gain {0} [Darkness] when you enter [Stealth] with Supported Skills"
 			}
 		},
 		stats={
@@ -24761,7 +24761,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Flammability Magnitude"
+				text="Supported Skills have {0}% more [Flammability] [BuffMagnitude|Magnitude]"
 			},
 			[2]={
 				[1]={
@@ -24774,7 +24774,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Flammability Magnitude"
+				text="Supported Skills have {0}% less [Flammability] [BuffMagnitude|Magnitude]"
 			}
 		},
 		stats={
@@ -24790,7 +24790,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Damage with Hits while you are on Low Life"
+				text="Supported Skills deal {0}% more Damage with [Hit|Hits] while you are on [LowLife|Low Life]"
 			},
 			[2]={
 				[1]={
@@ -24803,7 +24803,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Damage with Hits while you are on Low Life"
+				text="Supported Skills deal {0}% less Damage with [Hit|Hits] while you are on [LowLife|Low Life]"
 			}
 		},
 		stats={
@@ -24819,7 +24819,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Damage with Hits against Enemies that are on Low Life"
+				text="Supported Skills deal {0}% more Damage with [Hit|Hits] against Enemies that are on [LowLife|Low Life]"
 			},
 			[2]={
 				[1]={
@@ -24832,7 +24832,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Damage with Hits against Enemies that are on Low Life"
+				text="Supported Skills deal {0}% less Damage with [Hit|Hits] against Enemies that are on [LowLife|Low Life]"
 			}
 		},
 		stats={
@@ -24852,7 +24852,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Killing Blows from Supported Strike Skills against Rare monsters grant one of their Modifiers for {0} seconds"
+				text="[KillingBlow|Killing Blows] from Supported [Strike|Strike] Skills against [Rarity|Rare] monsters grant one of their [MonsterModifiers|Modifiers] for {0} seconds"
 			}
 		},
 		stats={
@@ -24872,7 +24872,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Killing Blows from Supported Strike Skills against Rare monsters grant two of their Modifiers for {0} seconds"
+				text="[KillingBlow|Killing Blows] from Supported [Strike|Strike] Skills against [Rarity|Rare] monsters grant two of their [MonsterModifiers|Modifiers] for {0} seconds"
 			}
 		},
 		stats={
@@ -24904,7 +24904,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Plants from Supported Skills Trigger the Matching Accelerated Growth skill when Overgrowing"
+				text="[Plant|Plants] from Supported Skills [Trigger] the [Matching] Accelerated Growth skill when [Plant|Overgrowing]"
 			}
 		},
 		stats={
@@ -24920,7 +24920,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Trigger the Matching Fan the Flames skill when Hitting an Ignited enemy with Supported Skills"
+				text="[Trigger] the [Matching] Fan the Flames skill when [Hit|Hitting] an [Ignite|Ignited] enemy with Supported Skills"
 			}
 		},
 		stats={
@@ -24936,7 +24936,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Attack Damage to \nenemies further than 7 metres from you, scaling down to\nno bonus at 3.5 metres or closer"
+				text="Supported Skills deal {0}% more [Attack|Attack] Damage to \nenemies further than 7 metres from you, scaling down to\nno bonus at 3.5 metres or closer"
 			}
 		},
 		stats={
@@ -24952,7 +24952,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Attack Speed"
+				text="Supported Skills have {0}% more [Attack] Speed"
 			},
 			[2]={
 				[1]={
@@ -24965,7 +24965,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Attack Speed"
+				text="Supported Skills have {0}% less [Attack] Speed"
 			}
 		},
 		stats={
@@ -25068,7 +25068,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Projectile Speed"
+				text="Supported Skills have {0}% more [Projectile|Projectile] Speed"
 			},
 			[2]={
 				[1]={
@@ -25081,7 +25081,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Projectile Speed"
+				text="Supported Skills have {0}% less [Projectile|Projectile] Speed"
 			}
 		},
 		stats={
@@ -25109,7 +25109,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Adds {0} to {1} Fire damage to Attacks for {2} seconds on Killing Enemies Ignited by Supported Skills"
+				text="Adds {0} to {1} [Fire] damage to [Attack|Attacks] for {2} seconds on Killing Enemies [Ignite|Ignited] by Supported Skills"
 			}
 		},
 		stats={
@@ -25127,7 +25127,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Fire and Lightning Damage"
+				text="Supported Skills deal {0}% more [Fire|Fire] and [Lightning|Lightning] Damage"
 			},
 			[2]={
 				[1]={
@@ -25140,7 +25140,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Fire and Lightning Damage"
+				text="Supported Skills deal {0}% less [Fire|Fire] and [Lightning|Lightning] Damage"
 			}
 		},
 		stats={
@@ -25185,7 +25185,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Cold and Lightning Damage if you have a Fire Infusion"
+				text="Supported Skills deal {0}% more [Cold] and [Lightning] Damage if you have a [ElementalInfusion|Fire Infusion]"
 			},
 			[2]={
 				[1]={
@@ -25198,7 +25198,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Cold and Lightning Damage if you have a Fire Infusion"
+				text="Supported Skills deal {0}% less [Cold] and [Lightning] Damage if you have a [ElementalInfusion|Fire Infusion]"
 			}
 		},
 		stats={
@@ -25214,7 +25214,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Fire damage while you have a Fire Infusion"
+				text="Supported Skills deal {0}% more [Fire] damage while you have a [Fire] [ElementalInfusion|Infusion]"
 			},
 			[2]={
 				[1]={
@@ -25227,7 +25227,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Fire damage while you have a Fire Infusion"
+				text="Supported Skills deal {0}% less [Fire] damage while you have a [Fire] [ElementalInfusion|Infusion]"
 			}
 		},
 		stats={
@@ -25243,7 +25243,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Curse zones from Supported\nSkills erupt after {0}% more delay"
+				text="[Curse] zones from Supported\nSkills erupt after {0}% more delay"
 			},
 			[2]={
 				[1]={
@@ -25256,7 +25256,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Curse zones from Supported\nSkills erupt after {0}% less delay"
+				text="[Curse] zones from Supported\nSkills erupt after {0}% less delay"
 			}
 		},
 		stats={
@@ -25272,7 +25272,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Attack Speed"
+				text="Supported Skills have {0}% more [Attack] Speed"
 			},
 			[2]={
 				[1]={
@@ -25285,7 +25285,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Attack Speed"
+				text="Supported Skills have {0}% less [Attack] Speed"
 			}
 		},
 		stats={
@@ -25330,7 +25330,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Melee Damage"
+				text="Supported Skills deal {0}% more [Melee] Damage"
 			},
 			[2]={
 				[1]={
@@ -25343,7 +25343,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Melee Damage"
+				text="Supported Skills deal {0}% less [Melee] Damage"
 			}
 		},
 		stats={
@@ -25359,7 +25359,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Freeze duration on you while a Supported Skill is active"
+				text="{0}% more [Freeze] duration on you while a Supported Skill is active"
 			},
 			[2]={
 				[1]={
@@ -25372,7 +25372,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Freeze duration on you while a Supported Skill is active"
+				text="{0}% less [Freeze] duration on you while a Supported Skill is active"
 			}
 		},
 		stats={
@@ -25388,7 +25388,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Magnitude of Ignite inflicted on enemies with Supported Skills per Freeze consumption"
+				text="{0}% more [BuffMagnitude|Magnitude] of [Ignite|Ignite] inflicted on enemies with Supported Skills per [Freeze|Freeze] consumption"
 			},
 			[2]={
 				[1]={
@@ -25401,7 +25401,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Magnitude of Ignite inflicted on enemies with Supported Skills per Freeze consumption"
+				text="{0}% less [BuffMagnitude|Magnitude] of [Ignite|Ignite] inflicted on enemies with Supported Skills per [Freeze|Freeze] consumption"
 			}
 		},
 		stats={
@@ -25417,7 +25417,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ice Crystals created by Supported Skills Trigger Ice Fragment for every {0} Life they lose"
+				text="[IceCrystals|Ice Crystals] created by Supported Skills [Trigger] Ice Fragment for every {0} Life they lose"
 			}
 		},
 		stats={
@@ -25441,7 +25441,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain {0}% of Damage as Physical Damage for {1} seconds on Heavy Stunning an enemy with Supported Skills"
+				text="[Gain] {0}% of Damage as [Physical] Damage for {1} seconds on [HeavyStun|Heavy Stunning] an enemy with Supported Skills"
 			}
 		},
 		stats={
@@ -25458,7 +25458,7 @@ return {
 						[2]=-100
 					}
 				},
-				text="Supported Skills do not cause Stun buildup"
+				text="Supported Skills do not cause [Stun] buildup"
 			},
 			[2]={
 				limit={
@@ -25467,7 +25467,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Stun buildup"
+				text="Supported Skills have {0}% more [Stun] buildup"
 			},
 			[3]={
 				[1]={
@@ -25480,7 +25480,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Stun buildup"
+				text="Supported Skills have {0}% less [Stun] buildup"
 			}
 		},
 		stats={
@@ -25496,7 +25496,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Skill Speed"
+				text="Supported Skills have {0}% more [SkillSpeed|Skill Speed]"
 			},
 			[2]={
 				[1]={
@@ -25509,7 +25509,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Skill Speed"
+				text="Supported Skills have {0}% less [SkillSpeed|Skill Speed]"
 			}
 		},
 		stats={
@@ -25525,7 +25525,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Grants a Frenzy Charge on Dismembering with supported Skills"
+				text="Grants a [Charges|Frenzy Charge] on [Dismember|Dismembering] with supported Skills"
 			},
 			[2]={
 				limit={
@@ -25534,7 +25534,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Grants {0} Frenzy Charges on Dismembering with supported Skills"
+				text="Grants {0} [Charges|Frenzy Charges] on [Dismember|Dismembering] with supported Skills"
 			}
 		},
 		stats={
@@ -25550,7 +25550,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Projectiles from Supported Skills deal {0}% more Damage"
+				text="[Projectile|Projectiles] from Supported Skills deal {0}% more Damage"
 			},
 			[2]={
 				[1]={
@@ -25563,7 +25563,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Projectiles from Supported Skills deal {0}% less Damage"
+				text="[Projectile|Projectiles] from Supported Skills deal {0}% less Damage"
 			}
 		},
 		stats={
@@ -25579,7 +25579,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Consume Enemy Fully Broken Armour to deal {0}% more Damage"
+				text="Supported Skills [Consume|Consume] Enemy [ArmourBreak|Fully Broken Armour] to deal {0}% more Damage"
 			},
 			[2]={
 				[1]={
@@ -25592,7 +25592,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills Consume Enemy Fully Broken Armour to deal {0}% less Damage"
+				text="Supported Skills [Consume|Consume] Enemy [ArmourBreak|Fully Broken Armour] to deal {0}% less Damage"
 			}
 		},
 		stats={
@@ -25628,7 +25628,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ice Crystals created by Supported Skills have {0}% more Life"
+				text="[IceCrystals|Ice Crystals] created by Supported Skills have {0}% more Life"
 			},
 			[2]={
 				[1]={
@@ -25641,7 +25641,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Ice Crystals created by Supported Skills have {0}% less Life"
+				text="[IceCrystals|Ice Crystals] created by Supported Skills have {0}% less Life"
 			}
 		},
 		stats={
@@ -25657,7 +25657,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills require {0}% more Glory to use"
+				text="Supported Skills require {0}% more [Glory] to use"
 			},
 			[2]={
 				[1]={
@@ -25670,7 +25670,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills require {0}% less Glory to use"
+				text="Supported Skills require {0}% less [Glory] to use"
 			}
 		},
 		stats={
@@ -25719,7 +25719,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Totems created by supported Skills regenerate {0}% of maximum Life per second per allied Totem in effect radius"
+				text="[Totem|Totems] created by supported Skills regenerate {0}% of maximum Life per second per allied [Totem] in effect radius"
 			}
 		},
 		stats={
@@ -25735,7 +25735,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Totems created by Supported Skills have {0}% more Life"
+				text="[Totem|Totems] created by Supported Skills have {0}% more Life"
 			},
 			[2]={
 				[1]={
@@ -25748,7 +25748,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Totems created by Supported Skills have {0}% less Life"
+				text="[Totem|Totems] created by Supported Skills have {0}% less Life"
 			}
 		},
 		stats={
@@ -25764,7 +25764,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Totems can gain benefits for having up\nto {0} Totems in effect radius"
+				text="Supported [Totem|Totems] can gain benefits for having up\nto {0} [Totem|Totems] in effect radius"
 			}
 		},
 		stats={
@@ -25784,7 +25784,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Counts allied Totems in radius of {0} metre"
+				text="Counts allied [Totem|Totems] in radius of {0} metre"
 			},
 			[2]={
 				[1]={
@@ -25797,7 +25797,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Counts allied Totems in radius of {0} metres"
+				text="Counts allied [Totem|Totems] in radius of {0} metres"
 			}
 		},
 		stats={
@@ -25813,7 +25813,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Grenade Skills deal {0}% more Damage"
+				text="Supported [Grenade] Skills deal {0}% more Damage"
 			},
 			[2]={
 				[1]={
@@ -25826,7 +25826,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Grenade Skills deal {0}% less Damage"
+				text="Supported [Grenade] Skills deal {0}% less Damage"
 			}
 		},
 		stats={
@@ -25926,7 +25926,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Totems created by Supported Skills have {0}% chance to trigger Tawhoa's Vengeance on death"
+				text="[Totem|Totems] created by Supported Skills have {0}% chance to trigger Tawhoa's Vengeance on death"
 			},
 			[2]={
 				limit={
@@ -25935,7 +25935,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Totems created by Supported Skills trigger Tawhoa's Vengeance on death"
+				text="[Totem|Totems] created by Supported Skills trigger Tawhoa's Vengeance on death"
 			}
 		},
 		stats={
@@ -25951,7 +25951,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Earthen Formations created by Supported Skills Trigger Skittering Stones when shattered"
+				text="[Earthen|Earthen Formations] created by Supported Skills [Trigger] Skittering Stones when shattered"
 			}
 		},
 		stats={
@@ -25979,7 +25979,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Lose up to {0}% of your maximum Runic Ward every {1} second to heal nearby allies for a total of {2}% of the amount of Ward lost"
+				text="Lose up to {0}% of your maximum [Ward|Runic Ward] every {1} second to heal nearby allies for a total of {2}% of the amount of [Ward] lost"
 			},
 			[2]={
 				[1]={
@@ -26000,7 +26000,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Lose up to {0}% of your maximum Runic Ward every {1} seconds to heal nearby allies for a total of {2}% of the amount of Ward lost"
+				text="Lose up to {0}% of your maximum [Ward|Runic Ward] every {1} seconds to heal nearby allies for a total of {2}% of the amount of [Ward] lost"
 			}
 		},
 		stats={
@@ -26018,7 +26018,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Maximum Physical Hit Damage"
+				text="Supported Skills deal {0}% more Maximum [Physical] [Hit] Damage"
 			},
 			[2]={
 				[1]={
@@ -26031,7 +26031,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Maximum Physical Hit Damage"
+				text="Supported Skills deal {0}% less Maximum [Physical] [Hit] Damage"
 			}
 		},
 		stats={
@@ -26047,7 +26047,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% Increased Recovery from Life Flasks while a Supported Skill is active"
+				text="{0}% Increased Recovery from Life [Flask|Flasks] while a Supported Skill is active"
 			},
 			[2]={
 				[1]={
@@ -26060,7 +26060,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% Reduced Recovery from Life Flasks while a Supported Skill is active"
+				text="{0}% Reduced Recovery from Life [Flask|Flasks] while a Supported Skill is active"
 			}
 		},
 		stats={
@@ -26080,7 +26080,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Gain Helbrym's Composure for {0} second when Supported Skills cause you to Shapeshift"
+				text="Gain [HelbrymsComposure|Helbrym's Composure] for {0} second when Supported Skills cause you to [Shapeshift]"
 			},
 			[2]={
 				[1]={
@@ -26093,7 +26093,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain Helbrym's Composure for {0} seconds when Supported Skills cause you to Shapeshift"
+				text="Gain [HelbrymsComposure|Helbrym's Composure] for {0} seconds when Supported Skills cause you to [Shapeshift]"
 			}
 		},
 		stats={
@@ -26109,7 +26109,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Chaos damage over time inflicted by Supported Skills also Hinders enemies"
+				text="[Chaos] damage over time inflicted by Supported Skills also [Hinder|Hinders] enemies"
 			}
 		},
 		stats={
@@ -26125,7 +26125,7 @@ return {
 						[2]=100
 					}
 				},
-				text="Hits from Supported Skills Stun Enemies as though dealing more Damage equivalent to the\ncurrent percentage of your Stun Bar"
+				text="[Hit|Hits] from Supported Skills [Stun] Enemies as though dealing more Damage equivalent to the\ncurrent percentage of your [HeavyStunPlayer|Stun Bar]"
 			},
 			[2]={
 				limit={
@@ -26134,7 +26134,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Hits from Supported Skills Stun Enemies as though dealing more Damage equivalent to {0}% of the\ncurrent percentage of your Stun Bar"
+				text="[Hit|Hits] from Supported Skills [Stun] Enemies as though dealing more Damage equivalent to {0}% of the\ncurrent percentage of your [HeavyStunPlayer|Stun Bar]"
 			}
 		},
 		stats={
@@ -26150,7 +26150,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills inflict Sundered Armour on targets with Fully Broken Armour they Hit"
+				text="Supported Skills inflict [SunderedArmour|Sundered Armour] on targets with [ArmourBreak|Fully Broken Armour] they [Hit]"
 			}
 		},
 		stats={
@@ -26170,7 +26170,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills create Consecrated Ground for {0} seconds on landing"
+				text="Supported Skills create [ConsecratedGround|Consecrated Ground] for {0} seconds on landing"
 			}
 		},
 		stats={
@@ -26190,7 +26190,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Supported Skills create Consecrated Ground in an area of {0} metre"
+				text="Supported Skills create [ConsecratedGround|Consecrated Ground] in an area of {0} metre"
 			},
 			[2]={
 				[1]={
@@ -26203,7 +26203,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills create Consecrated Ground in an area of {0} metres"
+				text="Supported Skills create [ConsecratedGround|Consecrated Ground] in an area of {0} metres"
 			}
 		},
 		stats={
@@ -26310,7 +26310,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills cause {0}% more Freeze Buildup"
+				text="Supported Skills cause {0}% more [Freeze|Freeze] Buildup"
 			},
 			[2]={
 				[1]={
@@ -26323,7 +26323,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills cause {0}% less Freeze Buildup"
+				text="Supported Skills cause {0}% less [Freeze|Freeze] Buildup"
 			}
 		},
 		stats={
@@ -26339,7 +26339,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills grant Ice Bite Buff when Freezing a target\nIce Bite grants {0}% of Damage Gained as Extra Cold Damage"
+				text="Supported Skills grant Ice Bite [Buff] when [Freeze|Freezing] a target\nIce Bite grants {0}% of Damage [Gain|Gained] as Extra [Cold] Damage"
 			}
 		},
 		stats={
@@ -26355,7 +26355,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Ice Bite duration when Freezing a Unique target"
+				text="{0}% more Ice Bite duration when [Freeze|Freezing] a [Rarity|Unique] target"
 			}
 		},
 		stats={
@@ -26404,7 +26404,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills cause {0}% more Freeze Buildup"
+				text="Supported Skills cause {0}% more [Freeze|Freeze] Buildup"
 			},
 			[2]={
 				[1]={
@@ -26417,7 +26417,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills cause {0}% less Freeze Buildup"
+				text="Supported Skills cause {0}% less [Freeze|Freeze] Buildup"
 			}
 		},
 		stats={
@@ -26433,7 +26433,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ice Crystals created by Supported Skills have {0}% more Life"
+				text="[IceCrystals|Ice Crystals] created by Supported Skills have {0}% more Life"
 			},
 			[2]={
 				[1]={
@@ -26446,7 +26446,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Ice Crystals created by Supported Skills have {0}% less Life"
+				text="[IceCrystals|Ice Crystals] created by Supported Skills have {0}% less Life"
 			}
 		},
 		stats={
@@ -26462,7 +26462,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Magnitude of Ignite inflicted with Supported Skills"
+				text="{0}% more [BuffMagnitude|Magnitude] of [Ignite] inflicted with Supported Skills"
 			},
 			[2]={
 				[1]={
@@ -26475,7 +26475,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Magnitude of Ignite inflicted with Supported Skills"
+				text="{0}% less [BuffMagnitude|Magnitude] of [Ignite] inflicted with Supported Skills"
 			}
 		},
 		stats={
@@ -26491,7 +26491,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Ignite duration on you while a Supported Skill is active"
+				text="{0}% more [Ignite] duration on you while a Supported Skill is active"
 			},
 			[2]={
 				[1]={
@@ -26504,7 +26504,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Ignite duration on you while a Supported Skill is active"
+				text="{0}% less [Ignite] duration on you while a Supported Skill is active"
 			}
 		},
 		stats={
@@ -26520,7 +26520,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ignited Ground created by Supported Skills has {0}% more duration"
+				text="[IgnitedGround|Ignited Ground] created by Supported Skills has {0}% more duration"
 			},
 			[2]={
 				[1]={
@@ -26533,7 +26533,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Ignited Ground created by Supported Skills has {0}% less duration"
+				text="[IgnitedGround|Ignited Ground] created by Supported Skills has {0}% less duration"
 			}
 		},
 		stats={
@@ -26549,7 +26549,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Flammability Magnitude"
+				text="Supported Skills have {0}% more [Flammability] [BuffMagnitude|Magnitude]"
 			},
 			[2]={
 				[1]={
@@ -26562,7 +26562,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Flammability Magnitude"
+				text="Supported Skills have {0}% less [Flammability] [BuffMagnitude|Magnitude]"
 			}
 		},
 		stats={
@@ -26586,7 +26586,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain {0}% of Damage as Fire Damage for {1} seconds on Igniting an enemy with Supported Skills"
+				text="[Gain] {0}% of Damage as [Fire] Damage for {1} seconds on [Ignite|Igniting] an enemy with Supported Skills"
 			}
 		},
 		stats={
@@ -26603,7 +26603,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Flammability Magnitude"
+				text="Supported Skills have {0}% more [Flammability] [BuffMagnitude|Magnitude]"
 			},
 			[2]={
 				[1]={
@@ -26616,7 +26616,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Flammability Magnitude"
+				text="Supported Skills have {0}% less [Flammability] [BuffMagnitude|Magnitude]"
 			}
 		},
 		stats={
@@ -26636,7 +26636,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Supported Skills cause an Aftershock when they Heavy Stun an enemy, Damaging other enemies within {0} metre\nAftershocks caused this way cannot Stun"
+				text="Supported Skills cause an [Aftershock] when they [HeavyStun|Heavy Stun] an enemy, Damaging other enemies within {0} metre\n[Aftershock|Aftershocks] caused this way cannot [Stun]"
 			},
 			[2]={
 				[1]={
@@ -26649,7 +26649,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills cause an Aftershock when they Heavy Stun an enemy, Damaging other enemies within {0} metres\nAftershocks caused this way cannot Stun"
+				text="Supported Skills cause an [Aftershock] when they [HeavyStun|Heavy Stun] an enemy, Damaging other enemies within {0} metres\n[Aftershock|Aftershocks] caused this way cannot [Stun]"
 			}
 		},
 		stats={
@@ -26665,7 +26665,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Curse Duration"
+				text="Supported Skills have {0}% more [Curse] Duration"
 			},
 			[2]={
 				[1]={
@@ -26678,7 +26678,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Curse Duration"
+				text="Supported Skills have {0}% less [Curse] Duration"
 			}
 		},
 		stats={
@@ -26694,7 +26694,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Magnitude of Bleeding inflicted with Supported Skills per Incision consumed Recently, up to 30%"
+				text="{0}% more [BuffMagnitude|Magnitude] of [Bleeding] inflicted with Supported Skills per [Incision] consumed [Recently], up to 30%"
 			}
 		},
 		stats={
@@ -26739,7 +26739,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Break {0}% more Armour"
+				text="Supported Skills [ArmourBreak|Break] {0}% more [Armour|Armour]"
 			},
 			[2]={
 				[1]={
@@ -26752,7 +26752,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills Break {0}% less Armour"
+				text="Supported Skills [ArmourBreak|Break] {0}% less [Armour|Armour]"
 			}
 		},
 		stats={
@@ -26772,7 +26772,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills gain {0}% increased Critical Hit Chance each second, up to {1}%. This Critical Hit Chance is lost whenever a skill supported by Inexorable Critical Critically Hits"
+				text="Supported Skills gain {0}% increased [Critical|Critical Hit] Chance each second, up to {1}%. This [Critical|Critical Hit] Chance is lost whenever a skill supported by Inexorable Critical [Critical|Critically Hits]"
 			}
 		},
 		stats={
@@ -26801,7 +26801,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills gain {0}% more Critical Damage Bonus each second, up to {1}%. This Critical Damage Bonus is lost whenever a skill supported by Inexorable Critical Critically Hits"
+				text="Supported Skills gain {0}% more [CriticalDamageBonus|Critical Damage Bonus] each second, up to {1}%. This [CriticalDamageBonus|Critical Damage Bonus] is lost whenever a skill supported by Inexorable Critical [Critical|Critically Hits]"
 			},
 			[2]={
 				[1]={
@@ -26822,7 +26822,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills gain {0}% less Critical Damage Bonus each second, up to {1}%. This Critical Damage Bonus is lost whenever a skill supported by Inexorable Critical Critically Hits"
+				text="Supported Skills gain {0}% less [CriticalDamageBonus|Critical Damage Bonus] each second, up to {1}%. This [CriticalDamageBonus|Critical Damage Bonus] is lost whenever a skill supported by Inexorable Critical [Critical|Critically Hits]"
 			}
 		},
 		stats={
@@ -26839,7 +26839,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more damage if you have an Infusion"
+				text="Supported Skills deal {0}% more damage if you have an [ElementalInfusion|Infusion]"
 			},
 			[2]={
 				[1]={
@@ -26852,7 +26852,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less damage if you have an Infusion"
+				text="Supported Skills deal {0}% less damage if you have an [ElementalInfusion|Infusion]"
 			}
 		},
 		stats={
@@ -26868,7 +26868,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Damage per different type of Charge or Infusion on you"
+				text="Supported Skills deal {0}% more Damage per different type of [Charges|Charge] or [ElementalInfusion|Infusion] on you"
 			},
 			[2]={
 				[1]={
@@ -26881,7 +26881,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Damage per different type of Charge or Infusion on you"
+				text="Supported Skills deal {0}% less Damage per different type of [Charges|Charge] or [ElementalInfusion|Infusion] on you"
 			}
 		},
 		stats={
@@ -26905,7 +26905,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain {0}% of Damage as Lightning Damage for {1} seconds on Shocking or Electrocuting targets with Supported Skills"
+				text="[Gain] {0}% of Damage as [Lightning] Damage for {1} seconds on [Shock|Shocking] or [Electrocute|Electrocuting] targets with Supported Skills"
 			}
 		},
 		stats={
@@ -26922,7 +26922,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more chance to Shock"
+				text="Supported Skills have {0}% more chance to [Shock|Shock]"
 			},
 			[2]={
 				[1]={
@@ -26935,7 +26935,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less chance to Shock"
+				text="Supported Skills have {0}% less chance to [Shock|Shock]"
 			}
 		},
 		stats={
@@ -27009,7 +27009,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Stun Threshold for Heavy Stuns while using Supported Skills"
+				text="{0}% more [StunThreshold|Stun Threshold] for [HeavyStunPlayer|Heavy Stuns] while using Supported Skills"
 			}
 		},
 		stats={
@@ -27025,7 +27025,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Trigger Wind Wave when Stunned while using Supported Skills"
+				text="Trigger Wind Wave when [Stun|Stunned] while using Supported Skills"
 			}
 		},
 		stats={
@@ -27045,7 +27045,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Minions from Supported Skills die {0} second after their Life is reduced to 0"
+				text="[Minion|Minions] from Supported Skills die {0} second after their Life is reduced to 0"
 			},
 			[2]={
 				[1]={
@@ -27058,7 +27058,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minions from Supported Skills die {0} seconds after their Life is reduced to 0"
+				text="[Minion|Minions] from Supported Skills die {0} seconds after their Life is reduced to 0"
 			}
 		},
 		stats={
@@ -27074,7 +27074,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minions from Supported Skills gain Soul Eater when their Life is reduced to 0"
+				text="[Minion|Minions] from Supported Skills gain [SoulEater|Soul Eater] when their Life is reduced to 0"
 			}
 		},
 		stats={
@@ -27090,7 +27090,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more chance to Shock"
+				text="Supported Skills have {0}% more chance to [Shock]"
 			},
 			[2]={
 				[1]={
@@ -27103,7 +27103,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less chance to Shock"
+				text="Supported Skills have {0}% less chance to [Shock]"
 			}
 		},
 		stats={
@@ -27119,7 +27119,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Enemies killed by Hits from Supported Skills grant {0}% more Life Flask Charges"
+				text="Enemies killed by [Hit|Hits] from Supported Skills grant {0}% more Life [Flask] Charges"
 			},
 			[2]={
 				[1]={
@@ -27132,7 +27132,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Enemies killed by Hits from Supported Skills grant {0}% less Life Flask Charges"
+				text="Enemies killed by [Hit|Hits] from Supported Skills grant {0}% less Life [Flask] Charges"
 			}
 		},
 		stats={
@@ -27281,7 +27281,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Fire and Cold Damage if you have a Lightning Infusion"
+				text="Supported Skills deal {0}% more [Fire] and [Cold] Damage if you have a [ElementalInfusion|Lightning Infusion]"
 			},
 			[2]={
 				[1]={
@@ -27294,7 +27294,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Fire and Cold Damage if you have a Lightning Infusion"
+				text="Supported Skills deal {0}% less [Fire] and [Cold] Damage if you have a [ElementalInfusion|Lightning Infusion]"
 			}
 		},
 		stats={
@@ -27310,7 +27310,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Lightning damage while you have a Lightning Infusion"
+				text="Supported Skills deal {0}% more [Lightning] damage while you have a [Lightning] [ElementalInfusion|Infusion]"
 			},
 			[2]={
 				[1]={
@@ -27323,7 +27323,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Lightning damage ehile you have a Lightning Infusion"
+				text="Supported Skills deal {0}% less [Lightning] damage ehile you have a [Lightning] [ElementalInfusion|Infusion]"
 			}
 		},
 		stats={
@@ -27368,7 +27368,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Remnants created by Supported Skills grant Khatal's Rejuvenation when collected"
+				text="[Remnant|Remnants] created by Supported Skills grant [KhatalsRejuvenation|Khatal's Rejuvenation] when collected"
 			}
 		},
 		stats={
@@ -27413,7 +27413,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Pin Buildup against enemies within 2 metres of you, scaling to no change at 12 metres"
+				text="Supported Skills have {0}% more [Pinned|Pin] Buildup against enemies within 2 metres of you, scaling to no change at 12 metres"
 			},
 			[2]={
 				[1]={
@@ -27426,7 +27426,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Pin Buildup against enemies within 2 metres of you, scaling to no change at 12 metres"
+				text="Supported Skills have {0}% less [Pinned|Pin] Buildup against enemies within 2 metres of you, scaling to no change at 12 metres"
 			}
 		},
 		stats={
@@ -27471,7 +27471,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% of Damage you take from Hits is taken from Supported Companions' Life before you"
+				text="{0}% of Damage you take from [Hit|Hits] is taken from Supported [Companion|Companions]' Life before you"
 			}
 		},
 		stats={
@@ -27487,7 +27487,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="You Recoup {0}% of Damage taken from Supported Minions' Life this way as Life"
+				text="You [Recoup] {0}% of Damage taken from Supported [Minion|Minions]' Life this way as Life"
 			}
 		},
 		stats={
@@ -27507,7 +27507,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Supported Storm Skills Trigger Gale every {0} second"
+				text="Supported [Storm] Skills [Trigger] Gale every {0} second"
 			},
 			[2]={
 				[1]={
@@ -27520,7 +27520,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Storm Skills Trigger Gale every {0} seconds"
+				text="Supported [Storm] Skills [Trigger] Gale every {0} seconds"
 			}
 		},
 		stats={
@@ -27536,7 +27536,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Modifiers to Cooldown Recovery Rate of Supported Skills also apply to Gale Trigger frequency"
+				text="Modifiers to Cooldown Recovery Rate of Supported Skills also apply to Gale [Trigger] frequency"
 			}
 		},
 		stats={
@@ -27581,7 +27581,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Enemies killed by Hits from Supported Skills grant {0}% more Mana Flask Charges"
+				text="Enemies killed by [Hit|Hits] from Supported Skills grant {0}% more Mana [Flask] Charges"
 			},
 			[2]={
 				[1]={
@@ -27594,7 +27594,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Enemies killed by Hits from Supported Skills grant {0}% less Mana Flask Charges"
+				text="Enemies killed by [Hit|Hits] from Supported Skills grant {0}% less Mana [Flask] Charges"
 			}
 		},
 		stats={
@@ -27610,7 +27610,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Fonts of Mana from Supported Skills grant {0}% increased Mana Regeneration Rate to You and Your Allies"
+				text="Fonts of Mana from Supported Skills grant {0}% increased Mana Regeneration Rate to You and Your [Allies]"
 			},
 			[2]={
 				[1]={
@@ -27623,7 +27623,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Fonts of Mana from Supported Skills grant {0}% reduced Mana Regeneration Rate to You and Your Allies"
+				text="Fonts of Mana from Supported Skills grant {0}% reduced Mana Regeneration Rate to You and Your [Allies]"
 			}
 		},
 		stats={
@@ -27684,7 +27684,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Attack Damage while you have Stun Buildup"
+				text="Supported Skills deal {0}% more [Attack] Damage while you have [HeavyStunPlayer|Stun Buildup]"
 			},
 			[2]={
 				[1]={
@@ -27697,7 +27697,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Attack Damage while you have Stun Buildup"
+				text="Supported Skills deal {0}% less [Attack] Damage while you have [HeavyStunPlayer|Stun Buildup]"
 			}
 		},
 		stats={
@@ -27713,7 +27713,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Attack speed for each time they've been used Recently"
+				text="Supported Skills have {0}% more [Attack] speed for each time they've been used [Recently]"
 			},
 			[2]={
 				[1]={
@@ -27726,7 +27726,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Attack speed for each time they've been used Recently"
+				text="Supported Skills have {0}% less [Attack] speed for each time they've been used [Recently]"
 			}
 		},
 		stats={
@@ -27784,7 +27784,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minions from Supported Skills deal {0}% more Damage"
+				text="[Minion|Minions] from Supported Skills deal {0}% more Damage"
 			},
 			[2]={
 				[1]={
@@ -27797,7 +27797,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Minions from Supported Skills deal {0}% less Damage"
+				text="[Minion|Minions] from Supported Skills deal {0}% less Damage"
 			}
 		},
 		stats={
@@ -27817,7 +27817,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Melee Damage against Enemies with a higher percentage of their Life remaining than you, and deal {1}% more Melee Damage against Enemies with a lower percentage of their Life remaining than you"
+				text="Supported Skills deal {0}% more [Melee] Damage against Enemies with a higher percentage of their Life remaining than you, and deal {1}% more [Melee] Damage against Enemies with a lower percentage of their Life remaining than you"
 			},
 			[2]={
 				[1]={
@@ -27834,7 +27834,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% more Melee Damage against Enemies with a higher percentage of their Life remaining than you, but deal {1}% less Melee Damage against Enemies with a lower percentage of their Life remaining than you"
+				text="Supported Skills deal {0}% more [Melee] Damage against Enemies with a higher percentage of their Life remaining than you, but deal {1}% less [Melee] Damage against Enemies with a lower percentage of their Life remaining than you"
 			},
 			[3]={
 				[1]={
@@ -27851,7 +27851,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% less Melee Damage against Enemies with a higher percentage of their Life remaining than you, but deal {1}% more Melee Damage against Enemies with a lower percentage of their Life remaining than you"
+				text="Supported Skills deal {0}% less [Melee] Damage against Enemies with a higher percentage of their Life remaining than you, but deal {1}% more [Melee] Damage against Enemies with a lower percentage of their Life remaining than you"
 			},
 			[4]={
 				[1]={
@@ -27872,7 +27872,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Melee Damage against Enemies with a higher percentage of their Life remaining than you, and deal {1}% less Melee Damage against Enemies with a lower percentage of their Life remaining than you"
+				text="Supported Skills deal {0}% less [Melee] Damage against Enemies with a higher percentage of their Life remaining than you, and deal {1}% less [Melee] Damage against Enemies with a lower percentage of their Life remaining than you"
 			}
 		},
 		stats={
@@ -27889,7 +27889,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Attack Speed"
+				text="Supported Skills have {0}% more [Attack] Speed"
 			},
 			[2]={
 				[1]={
@@ -27902,7 +27902,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Attack Speed"
+				text="Supported Skills have {0}% less [Attack] Speed"
 			}
 		},
 		stats={
@@ -27997,7 +27997,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Your Minions deal {0}% increased Damage while you are not on full Mana while a Supported Skill is active"
+				text="Your [Minion|Minions] deal {0}% increased Damage while you are not on full Mana while a Supported Skill is active"
 			},
 			[2]={
 				[1]={
@@ -28010,7 +28010,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Your Minions deal {0}% reduced Damage while you are not on full Mana while a Supported Skill is active"
+				text="Your [Minion|Minions] deal {0}% reduced Damage while you are not on full Mana while a Supported Skill is active"
 			}
 		},
 		stats={
@@ -28026,7 +28026,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Minions deal {0}% more Damage with non-command Skills"
+				text="Supported [Minion|Minions] deal {0}% more Damage with non-command Skills"
 			},
 			[2]={
 				[1]={
@@ -28039,7 +28039,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Minions deal {0}% less Damage with non-command Skills"
+				text="Supported [Minion|Minions] deal {0}% less Damage with non-command Skills"
 			}
 		},
 		stats={
@@ -28084,7 +28084,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minions from Supported Skills take {0}% more Damage"
+				text="[Minion|Minions] from Supported Skills take {0}% more Damage"
 			},
 			[2]={
 				[1]={
@@ -28097,7 +28097,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Minions from Supported Skills take {0}% less Damage"
+				text="[Minion|Minions] from Supported Skills take {0}% less Damage"
 			}
 		},
 		stats={
@@ -28113,7 +28113,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minions from Supported Skills have {0:+d}% to Fire Resistance"
+				text="[Minion|Minions] from Supported Skills have {0:+d}% to Fire [Resistances|Resistance]"
 			}
 		},
 		stats={
@@ -28129,7 +28129,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minions from Supported Skills have {0}% increased Critical Hit Chance against the Prey"
+				text="Minions from Supported Skills have {0}% increased [Critical|Critical Hit] Chance against the Prey"
 			},
 			[2]={
 				[1]={
@@ -28142,7 +28142,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Minions from Supported Skills have {0}% reduced Critical Hit Chance against the Prey"
+				text="Minions from Supported Skills have {0}% reduced [Critical|Critical Hit] Chance against the Prey"
 			}
 		},
 		stats={
@@ -28158,7 +28158,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minions from Supported Skills have {0:+d}% to Critical Damage Bonus against the Prey"
+				text="Minions from Supported Skills have {0:+d}% to [CriticalDamageBonus|Critical Damage Bonus] against the Prey"
 			}
 		},
 		stats={
@@ -28203,7 +28203,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minions from Supported Skills have {0}% more maximum Life"
+				text="[Minion|Minions] from Supported Skills have {0}% more maximum Life"
 			},
 			[2]={
 				[1]={
@@ -28216,7 +28216,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Minions from Supported Skills have {0}% less maximum Life"
+				text="[Minion|Minions] from Supported Skills have {0}% less maximum Life"
 			}
 		},
 		stats={
@@ -28236,7 +28236,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills remove {0}% of your maximum Life from a nearby Minion on use to deal {1}% more damage"
+				text="Supported Skills remove {0}% of your maximum Life from a nearby [Minion] on use to deal {1}% more damage"
 			}
 		},
 		stats={
@@ -28306,7 +28306,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minions from Supported Skills Ignite Enemies within a radius of {1} metres as though dealing Base Fire Damage equal to {0}% of Minion's Maximum Life"
+				text="[Minion|Minions] from Supported Skills [Ignite] Enemies within a radius of {1} metres as though dealing Base [Fire] Damage equal to {0}% of [Minion|Minion's] Maximum Life"
 			}
 		},
 		stats={
@@ -28323,7 +28323,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Mirage Archer uses Supported Skill with {0}% more Attack Speed"
+				text="Mirage Archer uses Supported Skill with {0}% more [Attack] Speed"
 			},
 			[2]={
 				[1]={
@@ -28336,7 +28336,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Mirage Archer uses Supported Skill with {0}% less Attack Speed"
+				text="Mirage Archer uses Supported Skill with {0}% less [Attack] Speed"
 			}
 		},
 		stats={
@@ -28401,7 +28401,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Skill Speed"
+				text="Supported Skills have {0}% more [SkillSpeed|Skill Speed]"
 			},
 			[2]={
 				[1]={
@@ -28414,7 +28414,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Skill Speed"
+				text="Supported Skills have {0}% less [SkillSpeed|Skill Speed]"
 			}
 		},
 		stats={
@@ -28605,7 +28605,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Enemies entering your Presence while a Supported Skill is active are Intimidated for {0} second"
+				text="Enemies entering your [Presence|Presence] while a Supported Skill is active are [Intimidate|Intimidated] for {0} second"
 			},
 			[2]={
 				[1]={
@@ -28618,7 +28618,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Enemies entering your Presence while a Supported Skill is active are Intimidated for {0} seconds"
+				text="Enemies entering your [Presence|Presence] while a Supported Skill is active are [Intimidate|Intimidated] for {0} seconds"
 			}
 		},
 		stats={
@@ -28638,7 +28638,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Allies in your Presence gain Guard equal to 10% of your maximum Life for {0} seconds, every 6 seconds while\na Supported Skill is active"
+				text="Allies in your [Presence] gain [Guard] equal to 10% of your maximum Life for {0} seconds, every 6 seconds while\na Supported Skill is active"
 			}
 		},
 		stats={
@@ -28654,7 +28654,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Poison Duration"
+				text="Supported Skills have {0}% more [Poison|Poison] Duration"
 			},
 			[2]={
 				[1]={
@@ -28671,7 +28671,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Poison Duration"
+				text="Supported Skills have {0}% less [Poison|Poison] Duration"
 			}
 		},
 		stats={
@@ -28687,7 +28687,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Projectile speed"
+				text="Supported Skills have {0}% more [Projectile] speed"
 			},
 			[2]={
 				[1]={
@@ -28700,7 +28700,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Projectile speed"
+				text="Supported Skills have {0}% less [Projectile] speed"
 			}
 		},
 		stats={
@@ -28716,7 +28716,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Attack and Cast Speed"
+				text="Supported Skills have {0}% more [Attack] and Cast Speed"
 			},
 			[2]={
 				[1]={
@@ -28729,7 +28729,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Attack and Cast Speed"
+				text="Supported Skills have {0}% less [Attack] and Cast Speed"
 			}
 		},
 		stats={
@@ -28774,7 +28774,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Skills used from Supported Ready Stance have {0}% increased Area of Effect"
+				text="Skills used from Supported [ReadyStance|Ready Stance] have {0}% increased Area of Effect"
 			},
 			[2]={
 				[1]={
@@ -28787,7 +28787,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Skills used from Supported Ready Stance have {0}% reduced Area of Effect"
+				text="Skills used from Supported [ReadyStance|Ready Stance] have {0}% reduced Area of Effect"
 			}
 		},
 		stats={
@@ -28807,7 +28807,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Energy Shield Recharge begins immediately and is not interrupted by Damage for {0} seconds when Stunned while using Supported Skills"
+				text="[EnergyShield|Energy Shield] Recharge begins immediately and is not interrupted by Damage for {0} seconds when [Stun|Stunned] while using Supported Skills"
 			}
 		},
 		stats={
@@ -28823,7 +28823,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills gain {0}% more Damage\nevery second, up to 20%\nThis Damage Bonus resets if you\nDodge Roll or use a Travel Skill"
+				text="Supported Skills gain {0}% more Damage\nevery second, up to 20%\nThis Damage Bonus resets if you\nDodge Roll or use a [Travel] Skill"
 			}
 		},
 		stats={
@@ -28868,7 +28868,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Objects created by Supported Skills can be Hit {0:+d} time"
+				text="Objects created by Supported Skills can be [Hit] {0:+d} time"
 			},
 			[2]={
 				limit={
@@ -28877,7 +28877,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Objects created by Supported Skills can be Hit {0:+d} times"
+				text="Objects created by Supported Skills can be [Hit] {0:+d} times"
 			}
 		},
 		stats={
@@ -28893,7 +28893,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Provides a Buff that causes your next {0} Attacks to trigger Bloodmoon Beams when you generate an Endurance Charge with Supported Skills"
+				text="Provides a [Buff] that causes your next {0} [Attack|Attacks] to trigger Bloodmoon Beams when you generate an [Charges|Endurance Charge] with Supported Skills"
 			}
 		},
 		stats={
@@ -28909,7 +28909,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Provides a Buff that causes your next {0} Attacks to trigger Moonbeams when you generate a Frenzy Charge with Supported Skills"
+				text="Provides a [Buff] that causes your next {0} [Attack|Attacks] to trigger Moonbeams when you generate a [Charges|Frenzy Charge] with Supported Skills"
 			}
 		},
 		stats={
@@ -28925,7 +28925,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Generate a Power Charge with Supported Skills provides a Buff that causes your next {0} Spell casts to Trigger Spark"
+				text="Generate a [Charges|Power Charge] with Supported Skills provides a [Buff] that causes your next {0} [Spell] casts to [Trigger] Spark"
 			}
 		},
 		stats={
@@ -28941,7 +28941,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Critical Damage Bonus"
+				text="Supported Skills have {0}% more [CriticalDamageBonus|Critical Damage Bonus]"
 			},
 			[2]={
 				[1]={
@@ -28954,7 +28954,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Critical Damage Bonus"
+				text="Supported Skills have {0}% less [CriticalDamageBonus|Critical Damage Bonus]"
 			}
 		},
 		stats={
@@ -28974,7 +28974,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Gain Overchannel after Channelling Supported\nSkills for {0} second"
+				text="Gain Overchannel after [Channelling] Supported\nSkills for {0} second"
 			},
 			[2]={
 				[1]={
@@ -28987,7 +28987,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain Overchannel after Channelling Supported\nSkills for {0} seconds"
+				text="Gain Overchannel after [Channelling] Supported\nSkills for {0} seconds"
 			}
 		},
 		stats={
@@ -29079,7 +29079,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hits with Supported Skills cause {0}% more Stun buildup"
+				text="Hits with Supported Skills cause {0}% more [Stun] buildup"
 			},
 			[2]={
 				limit={
@@ -29088,7 +29088,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Hits with Supported Skills cause {0}% less Stun buildup"
+				text="Hits with Supported Skills cause {0}% less [Stun] buildup"
 			}
 		},
 		stats={
@@ -29245,7 +29245,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Attacks cause Daze buildup equal to {0}% of Physical Damage dealt"
+				text="Supported [Attack|Attacks] cause [Daze|Daze] buildup equal to {0}% of [Physical|Physical] Damage dealt"
 			}
 		},
 		stats={
@@ -29261,7 +29261,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Targets take {0}% increased Physical Damage while they are Bleeding from Supported Skills"
+				text="Targets take {0}% increased [Physical] Damage while they are [Bleeding] from Supported Skills"
 			},
 			[2]={
 				[1]={
@@ -29274,7 +29274,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Targets take {0}% reduced Physical Damage while they are Bleeding from Supported Skills"
+				text="Targets take {0}% reduced [Physical] Damage while they are [Bleeding] from Supported Skills"
 			}
 		},
 		stats={
@@ -29290,7 +29290,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Projectiles from Supported Skills deal {0}% more Damage for each Enemy they Pierce"
+				text="[Projectile|Projectiles] from Supported Skills deal {0}% more Damage for each Enemy they [Pierce]"
 			},
 			[2]={
 				[1]={
@@ -29303,7 +29303,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Projectiles from Supported Skills deal {0}% less Damage for each Enemy they Pierce"
+				text="[Projectile|Projectiles] from Supported Skills deal {0}% less Damage for each Enemy they [Pierce]"
 			}
 		},
 		stats={
@@ -29319,7 +29319,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Projectiles from Supported Skills deal {0}% more Damage if they've Pierced an enemy"
+				text="[Projectile|Projectiles] from Supported Skills deal {0}% more Damage if they've [Pierce|Pierced] an enemy"
 			},
 			[2]={
 				[1]={
@@ -29332,7 +29332,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Projectiles from Supported Skills deal {0}% less Damage if they've Pierced an enemy"
+				text="[Projectile|Projectiles] from Supported Skills deal {0}% less Damage if they've [Pierce|Pierced] an enemy"
 			}
 		},
 		stats={
@@ -29348,7 +29348,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Modifiers to Stun Buildup for Supported Skills instead apply to Pin Buildup\nSupported Skills cannot cause Stun Buildup"
+				text="Modifiers to [HeavyStun|Stun Buildup] for Supported Skills instead apply to [Pinned|Pin Buildup]\nSupported Skills cannot cause [HeavyStun|Stun Buildup]"
 			}
 		},
 		stats={
@@ -29364,7 +29364,7 @@ return {
 						[2]=-100
 					}
 				},
-				text="Supported Skills do not cause Stun buildup"
+				text="Supported Skills do not cause [Stun] buildup"
 			},
 			[2]={
 				limit={
@@ -29373,7 +29373,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Stun buildup"
+				text="Supported Skills have {0}% more [Stun] buildup"
 			},
 			[3]={
 				[1]={
@@ -29386,7 +29386,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Stun buildup"
+				text="Supported Skills have {0}% less [Stun] buildup"
 			}
 		},
 		stats={
@@ -29402,7 +29402,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Physical Damage from Supported Skill is Pinning"
+				text="Physical Damage from Supported Skill is [Pinned|Pinning]"
 			}
 		},
 		stats={
@@ -29418,7 +29418,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hits with Supported Skills cause {0}% more Pin buildup"
+				text="[Hit|Hits] with Supported Skills cause {0}% more [Pinned|Pin] buildup"
 			},
 			[2]={
 				[1]={
@@ -29431,7 +29431,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Hits with Supported Skills cause {0}% less Pin buildup"
+				text="[Hit|Hits] with Supported Skills cause {0}% less [Pinned|Pin] buildup"
 			}
 		},
 		stats={
@@ -29447,7 +29447,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Pin caused by Supported Skills has {0}% more duration"
+				text="[Pinned|Pin] caused by Supported Skills has {0}% more duration"
 			},
 			[2]={
 				[1]={
@@ -29460,7 +29460,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Pin caused by Supported Skills has {0}% less duration"
+				text="[Pinned|Pin] caused by Supported Skills has {0}% less duration"
 			}
 		},
 		stats={
@@ -29476,7 +29476,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Pin caused by Supported Skills has {0}% more duration"
+				text="[Pinned|Pin] caused by Supported Skills has {0}% more duration"
 			},
 			[2]={
 				[1]={
@@ -29489,7 +29489,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Pin caused by Supported Skills has {0}% less duration"
+				text="[Pinned|Pin] caused by Supported Skills has {0}% less duration"
 			}
 		},
 		stats={
@@ -29505,7 +29505,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Critical Hit Chance"
+				text="Supported Skills have {0}% more [Critical|Critical Hit Chance]"
 			},
 			[2]={
 				[1]={
@@ -29518,7 +29518,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Critical Hit Chance"
+				text="Supported Skills have {0}% less [Critical|Critical Hit Chance]"
 			}
 		},
 		stats={
@@ -29534,7 +29534,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Critical Damage Bonus"
+				text="Supported Skills have {0}% more [CriticalDamageBonus|Critical Damage Bonus]"
 			},
 			[2]={
 				[1]={
@@ -29547,7 +29547,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Critical Damage Bonus"
+				text="Supported Skills have {0}% less [CriticalDamageBonus|Critical Damage Bonus]"
 			}
 		},
 		stats={
@@ -29563,7 +29563,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Traps cannot be Triggered by Enemies"
+				text="Supported Traps cannot be [Trigger|Triggered] by Enemies"
 			}
 		},
 		stats={
@@ -29579,7 +29579,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Damage per Power Charge"
+				text="Supported Skills deal {0}% more Damage per [Charges|Power Charge]"
 			},
 			[2]={
 				[1]={
@@ -29592,7 +29592,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Damage per Power Charge"
+				text="Supported Skills deal {0}% less Damage per [Charges|Power Charge]"
 			}
 		},
 		stats={
@@ -29608,7 +29608,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% Increased Accuracy Rating while a Supported Skill is active"
+				text="{0}% Increased [Accuracy] Rating while a Supported Skill is active"
 			},
 			[2]={
 				[1]={
@@ -29621,7 +29621,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% Reduced Accuracy Rating while a Supported Skill is active"
+				text="{0}% Reduced [Accuracy] Rating while a Supported Skill is active"
 			}
 		},
 		stats={
@@ -29637,7 +29637,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Physical Projectile Attack Damage"
+				text="Supported Skills deal {0}% more Physical Projectile [Attack] Damage"
 			},
 			[2]={
 				[1]={
@@ -29650,7 +29650,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Physical Projectile Attack Damage"
+				text="Supported Skills deal {0}% less Physical Projectile [Attack] Damage"
 			}
 		},
 		stats={
@@ -29666,7 +29666,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Projectile Attack Speed"
+				text="Supported Skills have {0}% more Projectile [Attack] Speed"
 			},
 			[2]={
 				[1]={
@@ -29679,7 +29679,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Projectile Attack Speed"
+				text="Supported Skills have {0}% less Projectile [Attack] Speed"
 			}
 		},
 		stats={
@@ -29724,7 +29724,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Attack Speed"
+				text="Supported Skills have {0}% more [Attack] Speed"
 			},
 			[2]={
 				[1]={
@@ -29737,7 +29737,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Attack Speed"
+				text="Supported Skills have {0}% less [Attack] Speed"
 			}
 		},
 		stats={
@@ -29753,7 +29753,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Melee Area Damage"
+				text="Supported Skills deal {0}% more [Melee] Area Damage"
 			},
 			[2]={
 				[1]={
@@ -29766,7 +29766,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Melee Area Damage"
+				text="Supported Skills deal {0}% less [Melee] Area Damage"
 			}
 		},
 		stats={
@@ -29782,7 +29782,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% Surpassing Chance to gain a Puppet Master stack when one of your Minions is Revived while a Supported Skill is active"
+				text="{0}% [Surpassing|Surpassing Chance] to gain a [PuppetMaster|Puppet Master] stack when one of your [Minion|Minions] is [Reviving|Revived] while a Supported Skill is active"
 			}
 		},
 		stats={
@@ -29798,7 +29798,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Shock Duration"
+				text="Supported Skills have {0}% more [Shock|Shock] Duration"
 			},
 			[2]={
 				[1]={
@@ -29811,7 +29811,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Shock Duration"
+				text="Supported Skills have {0}% less [Shock|Shock] Duration"
 			}
 		},
 		stats={
@@ -29856,7 +29856,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Attack Damage"
+				text="Supported Skills deal {0}% more [Attack|Attack] Damage"
 			},
 			[2]={
 				[1]={
@@ -29869,7 +29869,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Attack Damage"
+				text="Supported Skills deal {0}% less [Attack|Attack] Damage"
 			}
 		},
 		stats={
@@ -29885,7 +29885,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased Attack speed while you are not at maximum Rage"
+				text="Supported Skills have {0}% increased [Attack] speed while you are not at maximum [Rage]"
 			},
 			[2]={
 				[1]={
@@ -29898,7 +29898,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced Attack speed while you are not at maximum Rage"
+				text="Supported Skills have {0}% reduced [Attack] speed while you are not at maximum [Rage]"
 			}
 		},
 		stats={
@@ -29918,7 +29918,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Fonts of Rage from Supported Skills grant {0} Rage Regeneration per second to You and Your Allies"
+				text="Fonts of Rage from Supported Skills grant {0} [Rage] Regeneration per second to You and Your [Allies]"
 			}
 		},
 		stats={
@@ -29938,7 +29938,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills grant 1 Rage on Melee Hit, no more than once every {0} seconds"
+				text="Supported Skills grant 1 [Rage|Rage] on [Melee|Melee] [Hit], no more than once every {0} seconds"
 			}
 		},
 		stats={
@@ -29958,7 +29958,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills spend {0} Rage if possible to\ndeal {1}% more Damage"
+				text="Supported Skills spend {0} [Rage] if possible to\ndeal {1}% more Damage"
 			},
 			[2]={
 				[1]={
@@ -29975,7 +29975,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills spend {0} Rage if possible to\ndeal {1}% less Damage"
+				text="Supported Skills spend {0} [Rage] if possible to\ndeal {1}% less Damage"
 			}
 		},
 		stats={
@@ -30000,7 +30000,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Skills Triggered by Supported Skills have between {0}% less and {1}% more Area of Effect"
+				text="Skills [Trigger|Triggered] by Supported Skills have between {0}% less and {1}% more Area of Effect"
 			}
 		},
 		stats={
@@ -30025,7 +30025,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Skills Triggered by Supported Skills have between {0}% less and {1}% more Projectile Speed"
+				text="Skills [Trigger|Triggered] by Supported Skills have between {0}% less and {1}% more [Projectile] Speed"
 			}
 		},
 		stats={
@@ -30050,7 +30050,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Skills Triggered by Supported Skills deal between {0}% less and {1}% more Damage"
+				text="Skills [Trigger|Triggered] by Supported Skills deal between {0}% less and {1}% more Damage"
 			}
 		},
 		stats={
@@ -30075,7 +30075,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Skills Triggered by Supported Skills recover between {0}% and {1}% of cost on use"
+				text="Skills [Trigger|Triggered] by Supported Skills recover between {0}% and {1}% of cost on use"
 			}
 		},
 		stats={
@@ -30121,7 +30121,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Accuracy Rating against Enemies within two metres"
+				text="Supported Skills have {0}% more [Accuracy|Accuracy Rating] against Enemies within two metres"
 			},
 			[2]={
 				[1]={
@@ -30134,7 +30134,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Accuracy Rating against Enemies within two metres"
+				text="Supported Skills have {0}% less [Accuracy|Accuracy Rating] against Enemies within two metres"
 			}
 		},
 		stats={
@@ -30179,7 +30179,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Recover {0}% of maximum Energy Shield when a Supported Skill deals a Killing Blow to a Shocked enemy"
+				text="Recover {0}% of maximum [EnergyShield|Energy Shield] when a Supported Skill deals a [KillingBlow|Killing Blow] to a [Shock|Shocked] enemy"
 			}
 		},
 		stats={
@@ -30195,7 +30195,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased Critical Hit Chance per Inspiration Charge"
+				text="Supported Skills have {0}% increased [Critical|Critical Hit] Chance per Inspiration Charge"
 			},
 			[2]={
 				[1]={
@@ -30208,7 +30208,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced Critical Hit Chance per Inspiration Charge"
+				text="Supported Skills have {0}% reduced [Critical|Critical Hit] Chance per Inspiration Charge"
 			}
 		},
 		stats={
@@ -30293,7 +30293,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Spending {0} Rage grants you a Relentless Rage Buff, causing the next use of Supported Skills to consume that Buff to grant {1} Rage"
+				text="Spending {0} [Rage] grants you a Relentless Rage [Buff], causing the next use of Supported Skills to consume that Buff to grant {1} [Rage]"
 			}
 		},
 		stats={
@@ -30310,7 +30310,7 @@ return {
 						[2]=-100
 					}
 				},
-				text="Supported Skills deal no Melee damage"
+				text="Supported Skills deal no [Melee] damage"
 			},
 			[2]={
 				limit={
@@ -30319,7 +30319,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Melee damage"
+				text="Supported Skills deal {0}% more [Melee] damage"
 			},
 			[3]={
 				[1]={
@@ -30332,7 +30332,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Melee damage"
+				text="Supported Skills deal {0}% less [Melee] damage"
 			}
 		},
 		stats={
@@ -30348,7 +30348,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Projectile Damage if you have Damaged an Enemy with a Melee Hit Recently"
+				text="Supported Skills deal {0}% more [Projectile] Damage if you have Damaged an Enemy with a [Melee] [Hit] [Recently]"
 			},
 			[2]={
 				[1]={
@@ -30361,7 +30361,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Projectile Damage if you have Damaged an Enemy with a Melee Hit Recently"
+				text="Supported Skills deal {0}% less [Projectile] Damage if you have Damaged an Enemy with a [Melee] [Hit] [Recently]"
 			}
 		},
 		stats={
@@ -30377,7 +30377,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Projectile Damage if you have Damaged an Enemy with a Melee Hit in the past 8 seconds"
+				text="Supported Skills deal {0}% more [Projectile] Damage if you have Damaged an Enemy with a [Melee] [Hit] in the past 8 seconds"
 			},
 			[2]={
 				[1]={
@@ -30390,7 +30390,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Projectile Damage if you have Damaged an Enemy with a Melee Hit in the past 8 seconds"
+				text="Supported Skills deal {0}% less [Projectile] Damage if you have Damaged an Enemy with a [Melee] [Hit] in the past 8 seconds"
 			}
 		},
 		stats={
@@ -30406,7 +30406,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Curse zones from Supported\nSkills erupt after {0}% more delay"
+				text="[Curse] zones from Supported\nSkills erupt after {0}% more delay"
 			},
 			[2]={
 				[1]={
@@ -30419,7 +30419,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Curse zones from Supported\nSkills erupt after {0}% less delay"
+				text="[Curse] zones from Supported\nSkills erupt after {0}% less delay"
 			}
 		},
 		stats={
@@ -30435,7 +30435,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Aggravate Bleeding on Hitting Heavy Stunned Enemies"
+				text="Supported Skills [Aggravate|Aggravate] [Bleeding|Bleeding] on [Hit|Hitting] [HeavyStun|Heavy Stunned] Enemies"
 			}
 		},
 		stats={
@@ -30455,7 +30455,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Your Skills target Minions from Supported Skills within\n{0} metre if possible"
+				text="Your Skills target [Minion|Minions] from Supported Skills within\n{0} metre if possible"
 			},
 			[2]={
 				[1]={
@@ -30468,7 +30468,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Your Skills target Minions from Supported Skills within\n{0} metres if possible"
+				text="Your Skills target [Minion|Minions] from Supported Skills within\n{0} metres if possible"
 			}
 		},
 		stats={
@@ -30488,7 +30488,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Sacrificing a Shade avoids detection for {0} second"
+				text="Sacrificing a [Shade] avoids detection for {0} second"
 			},
 			[2]={
 				[1]={
@@ -30501,7 +30501,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Sacrificing a Shade avoids detection for {0} seconds"
+				text="Sacrificing a [Shade] avoids detection for {0} seconds"
 			}
 		},
 		stats={
@@ -30517,7 +30517,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hits from Sand Disks created by Supported\nSkills Break {0} Armour"
+				text="[Hit|Hits] from Sand Disks created by Supported\nSkills [ArmourBreak|Break] {0} [Armour|Armour]"
 			}
 		},
 		stats={
@@ -30533,7 +30533,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Projectile speed"
+				text="Supported Skills have {0}% more [Projectile] speed"
 			},
 			[2]={
 				[1]={
@@ -30546,7 +30546,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Projectile speed"
+				text="Supported Skills have {0}% less [Projectile] speed"
 			}
 		},
 		stats={
@@ -30562,7 +30562,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Each Fragment fired by Supported Skills has random\nProjectile speed and angle variation"
+				text="Each [Fragment] fired by Supported Skills has random\n[Projectile] speed and angle variation"
 			}
 		},
 		stats={
@@ -30578,7 +30578,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Skill Speed"
+				text="Supported Skills have {0}% more [SkillSpeed|Skill Speed]"
 			},
 			[2]={
 				[1]={
@@ -30591,7 +30591,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Skill Speed"
+				text="Supported Skills have {0}% less [SkillSpeed|Skill Speed]"
 			}
 		},
 		stats={
@@ -30669,7 +30669,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% chance to grant Onslaught for {1} seconds on\ndealing a Killing Blow"
+				text="Supported Skills have {0}% chance to grant [Onslaught] for {1} seconds on\ndealing a [KillingBlow|Killing Blow]"
 			}
 		},
 		stats={
@@ -30687,7 +30687,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Magnitude of Ignite inflicted with Supported Skills"
+				text="{0}% more [BuffMagnitude|Magnitude] of [Ignite] inflicted with Supported Skills"
 			},
 			[2]={
 				[1]={
@@ -30700,7 +30700,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Magnitude of Ignite inflicted with Supported Skills"
+				text="{0}% less [BuffMagnitude|Magnitude] of [Ignite] inflicted with Supported Skills"
 			}
 		},
 		stats={
@@ -30716,7 +30716,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Shades from Supported Skills have +{0}% to all Elemental Resistances"
+				text="[Shade|Shades] from Supported Skills have +{0}% to all Elemental [Resistances]"
 			},
 			[2]={
 				limit={
@@ -30725,7 +30725,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Shades from Supported Skills have -{0}% to all Elemental Resistances"
+				text="[Shade|Shades] from Supported Skills have -{0}% to all Elemental [Resistances]"
 			}
 		},
 		stats={
@@ -30741,7 +30741,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more\nnon-Ailment Damage over time per 100 Intelligence"
+				text="Supported Skills deal {0}% more\nnon-[DamagingAilments|Ailment] Damage over time per 100 [Intelligence]"
 			},
 			[2]={
 				[1]={
@@ -30754,7 +30754,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less\nnon-Ailment Damage over time per 100 Intelligence"
+				text="Supported Skills deal {0}% less\nnon-[DamagingAilments|Ailment] Damage over time per 100 [Intelligence]"
 			}
 		},
 		stats={
@@ -30770,7 +30770,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Shock duration on you while a Supported Skill is active"
+				text="{0}% more [Shock] duration on you while a Supported Skill is active"
 			},
 			[2]={
 				[1]={
@@ -30783,7 +30783,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Shock duration on you while a Supported Skill is active"
+				text="{0}% less [Shock] duration on you while a Supported Skill is active"
 			}
 		},
 		stats={
@@ -30799,7 +30799,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Shocked Ground created by Supported Skills has {0}% more duration"
+				text="[ShockedGround|Shocked Ground] created by Supported Skills has {0}% more duration"
 			},
 			[2]={
 				[1]={
@@ -30812,7 +30812,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Shocked Ground created by Supported Skills has {0}% less duration"
+				text="[ShockedGround|Shocked Ground] created by Supported Skills has {0}% less duration"
 			}
 		},
 		stats={
@@ -30840,7 +30840,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Supported Skills create Shocked Ground for {0} second when they Critically Hit, no more than once per Skill use\nShocked Ground created this way has a radius of {1} metre"
+				text="Supported Skills create [ShockedGround|Shocked Ground] for {0} second when they [Critical|Critically Hit], no more than once per Skill use\n[ShockedGround|Shocked Ground] created this way has a radius of {1} metre"
 			},
 			[2]={
 				[1]={
@@ -30861,7 +30861,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills create Shocked Ground for {0} second when they Critically Hit, no more than once per Skill use\nShocked Ground created this way has a radius of {1} metres"
+				text="Supported Skills create [ShockedGround|Shocked Ground] for {0} second when they [Critical|Critically Hit], no more than once per Skill use\n[ShockedGround|Shocked Ground] created this way has a radius of {1} metres"
 			},
 			[3]={
 				[1]={
@@ -30882,7 +30882,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Supported Skills create Shocked Ground for {0} seconds when they Critically Hit, no more than once per Skill use\nShocked Ground created this way has a radius of {1} metre"
+				text="Supported Skills create [ShockedGround|Shocked Ground] for {0} seconds when they [Critical|Critically Hit], no more than once per Skill use\n[ShockedGround|Shocked Ground] created this way has a radius of {1} metre"
 			},
 			[4]={
 				[1]={
@@ -30903,7 +30903,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills create Shocked Ground for {0} seconds when they Critically Hit, no more than once per Skill use\nShocked Ground created this way has a radius of {1} metres"
+				text="Supported Skills create [ShockedGround|Shocked Ground] for {0} seconds when they [Critical|Critically Hit], no more than once per Skill use\n[ShockedGround|Shocked Ground] created this way has a radius of {1} metres"
 			}
 		},
 		stats={
@@ -30949,7 +30949,7 @@ return {
 						[2]=100
 					}
 				},
-				text="Supported Skills spend Runic Ward equal to their Life and Mana Cost if possible to become Runically Boosted"
+				text="Supported Skills spend [Ward|Runic Ward] equal to their Life and Mana Cost if possible to become Runically Boosted"
 			},
 			[2]={
 				limit={
@@ -30958,7 +30958,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills spend Runic Ward equal to {0}% of Life and Mana Cost if possible to become Runically Boosted"
+				text="Supported Skills spend [Ward|Runic Ward] equal to {0}% of Life and Mana Cost if possible to become Runically Boosted"
 			}
 		},
 		stats={
@@ -31007,7 +31007,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Combat Rush grants {0}% more Attack Speed to Travel Skills not Supported by Close Combat"
+				text="Combat Rush grants {0}% more [Attack] Speed to Travel Skills not Supported by Close Combat"
 			},
 			[2]={
 				[1]={
@@ -31020,7 +31020,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Combat Rush grants {0}% less Attack Speed to Travel Skills not Supported by Close Combat"
+				text="Combat Rush grants {0}% less [Attack] Speed to Travel Skills not Supported by Close Combat"
 			}
 		},
 		stats={
@@ -31065,7 +31065,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Spells deal {0}% more Damage"
+				text="Supported [Spell|Spells] deal {0}% more Damage"
 			},
 			[2]={
 				[1]={
@@ -31078,7 +31078,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Spells deal {0}% less Damage"
+				text="Supported [Spell|Spells] deal {0}% less Damage"
 			}
 		},
 		stats={
@@ -31123,7 +31123,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Cause a Nova dealing Chaos Damage equal to {0}% of the Enemy's Maximum Energy Shield"
+				text="Cause a [Nova] dealing [Chaos] Damage equal to {0}% of the Enemy's Maximum [EnergyShield|Energy Shield]"
 			}
 		},
 		stats={
@@ -31347,7 +31347,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Cascades from Supported Skills have {0}% more Area of Effect"
+				text="[Cascadable|Cascades] from Supported Skills have {0}% more Area of Effect"
 			},
 			[2]={
 				[1]={
@@ -31360,7 +31360,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Cascades from Supported Skills have {0}% less Area of Effect"
+				text="[Cascadable|Cascades] from Supported Skills have {0}% less Area of Effect"
 			}
 		},
 		stats={
@@ -31409,7 +31409,7 @@ return {
 						[2]=0
 					}
 				},
-				text="Supported Skills Cascade to either side of the targeted Area along a random axis"
+				text="Supported Skills [Cascadable|Cascade] to either side of the targeted Area along a random axis"
 			},
 			[2]={
 				limit={
@@ -31422,7 +31422,7 @@ return {
 						[2]=0
 					}
 				},
-				text="Supported Skills Cascade to four sides of the targeted Area"
+				text="Supported Skills [Cascadable|Cascade] to four sides of the targeted Area"
 			}
 		},
 		stats={
@@ -31439,7 +31439,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Spells deal {0}% more Damage while you are above 90% of your Maximum Mana"
+				text="Supported [Spell|Spells] deal {0}% more Damage while you are above 90% of your Maximum Mana"
 			},
 			[2]={
 				[1]={
@@ -31452,7 +31452,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Spells deal {0}% less Damage while you are above 90% of your Maximum Mana"
+				text="Supported [Spell|Spells] deal {0}% less Damage while you are above 90% of your Maximum Mana"
 			}
 		},
 		stats={
@@ -31468,7 +31468,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Echoes from Supported Spells have {0}% more Area of Effect"
+				text="[Cascadable|Echoes] from Supported [Spell|Spells] have {0}% more Area of Effect"
 			},
 			[2]={
 				[1]={
@@ -31481,7 +31481,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Echoes from Supported Spells have {0}% less Area of Effect"
+				text="[Cascadable|Echoes] from Supported [Spell|Spells] have {0}% less Area of Effect"
 			}
 		},
 		stats={
@@ -31729,7 +31729,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Totems created by Supported Skills can splinter {0} time"
+				text="[Totem|Totems] created by Supported Skills can splinter {0} time"
 			},
 			[2]={
 				limit={
@@ -31738,7 +31738,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Totems created by Supported Skills can splinter up to {0} times"
+				text="[Totem|Totems] created by Supported Skills can splinter up to {0} times"
 			}
 		},
 		stats={
@@ -31758,7 +31758,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Totems created by Supported Skills have {0}% less\narea of effect for each time they have splintered"
+				text="[Totem|Totems] created by Supported Skills have {0}% less\narea of effect for each time they have splintered"
 			},
 			[2]={
 				limit={
@@ -31767,7 +31767,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Totems created by Supported Skills have {0}% more\narea of effect for each time they have splintered"
+				text="[Totem|Totems] created by Supported Skills have {0}% more\narea of effect for each time they have splintered"
 			}
 		},
 		stats={
@@ -31787,7 +31787,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Totems created by Supported Skills deal {0}% less damage for each time they have splintered"
+				text="[Totem|Totems] created by Supported Skills deal {0}% less damage for each time they have splintered"
 			},
 			[2]={
 				limit={
@@ -31796,7 +31796,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Totems created by Supported Skills deal {0}% more damage for each time they have splintered"
+				text="[Totem|Totems] created by Supported Skills deal {0}% more damage for each time they have splintered"
 			}
 		},
 		stats={
@@ -31816,7 +31816,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Totems created by Supported Skills have {0}% less maximum\nLife for each time they have splintered"
+				text="[Totem|Totems] created by Supported Skills have {0}% less maximum\nLife for each time they have splintered"
 			},
 			[2]={
 				limit={
@@ -31825,7 +31825,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Totems created by Supported Skills have {0}% more maximum\nLife for each time they have splintered"
+				text="[Totem|Totems] created by Supported Skills have {0}% more maximum\nLife for each time they have splintered"
 			}
 		},
 		stats={
@@ -31845,7 +31845,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Totems created by Supported Skills have {0}% less Skill Speed for each time they have splintered"
+				text="[Totem|Totems] created by Supported Skills have {0}% less [SkillSpeed|Skill Speed] for each time they have splintered"
 			},
 			[2]={
 				limit={
@@ -31854,7 +31854,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Totems created by Supported Skills have {0}% more Skill Speed for each time they have splintered"
+				text="[Totem|Totems] created by Supported Skills have {0}% more [SkillSpeed|Skill Speed] for each time they have splintered"
 			}
 		},
 		stats={
@@ -31870,7 +31870,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Totems created by Supported Skills splinter after\nperforming {0} action"
+				text="[Totem|Totems] created by Supported Skills splinter after\nperforming {0} action"
 			},
 			[2]={
 				limit={
@@ -31879,7 +31879,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Totems created by Supported Skills splinter after\nperforming {0} actions"
+				text="[Totem|Totems] created by Supported Skills splinter after\nperforming {0} actions"
 			}
 		},
 		stats={
@@ -31895,7 +31895,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Stun Threshold for Heavy Stuns while using Supported Skills"
+				text="{0}% more [StunThreshold|Stun Threshold] for [HeavyStunPlayer|Heavy Stuns] while using Supported Skills"
 			},
 			[2]={
 				[1]={
@@ -31908,7 +31908,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Stun Threshold for Heavy Stuns while using Supported Skills"
+				text="{0}% less [StunThreshold|Stun Threshold] for [HeavyStunPlayer|Heavy Stuns] while using Supported Skills"
 			}
 		},
 		stats={
@@ -31924,7 +31924,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Supported Skills Chain {0} time per ten Voltaic Charge consumed"
+				text="Supported Skills [Chain] {0} time per ten Voltaic Charge consumed"
 			},
 			[2]={
 				limit={
@@ -31933,7 +31933,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Chain {0} times per ten Voltaic Charge consumed"
+				text="Supported Skills [Chain] {0} times per ten Voltaic Charge consumed"
 			}
 		},
 		stats={
@@ -31949,7 +31949,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Supported Skills Chain {0} time per 40 Voltaic Charge consumed"
+				text="Supported Skills [Chain] {0} time per 40 Voltaic Charge consumed"
 			},
 			[2]={
 				limit={
@@ -31958,7 +31958,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Chain {0} times per 40 Voltaic Charge consumed"
+				text="Supported Skills [Chain] {0} times per 40 Voltaic Charge consumed"
 			}
 		},
 		stats={
@@ -31974,7 +31974,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills gain 1% of Damage as extra Lightning Damage per Voltaic Charge consumed"
+				text="Supported Skills gain 1% of Damage as extra [Lightning] Damage per Voltaic Charge consumed"
 			}
 		},
 		stats={
@@ -31990,7 +31990,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="You have {0}% more Ailment Threshold while Channelling Supported Skills"
+				text="You have {0}% more [AilmentThreshold|Ailment Threshold] while [Channelling] Supported Skills"
 			},
 			[2]={
 				[1]={
@@ -32003,7 +32003,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="You have {0}% less Ailment Threshold while Channelling Supported Skills"
+				text="You have {0}% less [AilmentThreshold|Ailment Threshold] while [Channelling] Supported Skills"
 			}
 		},
 		stats={
@@ -32019,7 +32019,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="You have {0}% more Stun Threshold while Channelling Supported Skills"
+				text="You have {0}% more [StunThreshold|Stun Threshold] while [Channelling] Supported Skills"
 			},
 			[2]={
 				[1]={
@@ -32032,7 +32032,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="You have {0}% less Stun Threshold while Channelling Supported Skills"
+				text="You have {0}% less [StunThreshold|Stun Threshold] while [Channelling] Supported Skills"
 			}
 		},
 		stats={
@@ -32048,7 +32048,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Elemental Damage"
+				text="Supported Skills deal {0}% more [ElementalDamage|Elemental] Damage"
 			},
 			[2]={
 				[1]={
@@ -32061,7 +32061,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Elemental Damage"
+				text="Supported Skills deal {0}% less [ElementalDamage|Elemental] Damage"
 			}
 		},
 		stats={
@@ -32077,7 +32077,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Grenade Skills deal {0}% more Damage"
+				text="Supported [Grenade] Skills deal {0}% more Damage"
 			},
 			[2]={
 				[1]={
@@ -32090,7 +32090,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Grenade Skills deal {0}% less Damage"
+				text="Supported [Grenade] Skills deal {0}% less Damage"
 			}
 		},
 		stats={
@@ -32334,7 +32334,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ignite on Targets Shocked by Supported Skills deals {0}% of Fire damage as additional Lightning damage"
+				text="[Ignite] on Targets [Shock|Shocked] by Supported Skills deals {0}% of [Fire] damage as additional [Lightning] damage"
 			}
 		},
 		stats={
@@ -32350,7 +32350,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Damage with Hits"
+				text="Supported Skills deal {0}% more Damage with [Hit|Hits]"
 			},
 			[2]={
 				[1]={
@@ -32363,7 +32363,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Damage with Hits"
+				text="Supported Skills deal {0}% less Damage with [Hit|Hits]"
 			}
 		},
 		stats={
@@ -32379,7 +32379,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Magnitude of Ignite inflicted with Supported Skills"
+				text="{0}% more [BuffMagnitude|Magnitude] of [Ignite] inflicted with Supported Skills"
 			},
 			[2]={
 				[1]={
@@ -32392,7 +32392,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Magnitude of Ignite inflicted with Supported Skills"
+				text="{0}% less [BuffMagnitude|Magnitude] of [Ignite] inflicted with Supported Skills"
 			}
 		},
 		stats={
@@ -32412,7 +32412,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Targets grant Forged in Flame when Heavily Stunned by Supported Skills, or when Hit by Strikes while Heavily Stunned by Supported Skills\nEach Targets can grant Forged in Flame this way no more than once per different Strike every {0} seconds"
+				text="Targets grant [ForgedInFlame|Forged in Flame] when [HeavyStun|Heavily Stunned] by Supported Skills, or when [Hit] by [Strike|Strikes] while [HeavyStun|Heavily Stunned] by Supported Skills\nEach Targets can grant [ForgedInFlame|Forged in Flame] this way no more than once per different [Strike] every {0} seconds"
 			}
 		},
 		stats={
@@ -32428,7 +32428,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Normal and Magic targets grant {0} Forged in Flame"
+				text="[Rarity|Normal] and [Rarity|Magic] targets grant {0} [ForgedInFlame|Forged in Flame]"
 			}
 		},
 		stats={
@@ -32444,7 +32444,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Rare targets grant {0} Forged in Flame"
+				text="[Rarity|Rare] targets grant {0} [ForgedInFlame|Forged in Flame]"
 			}
 		},
 		stats={
@@ -32460,7 +32460,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Unique targets grant {0} Forged in Flame"
+				text="[Rarity|Unique] targets grant {0} [ForgedInFlame|Forged in Flame]"
 			}
 		},
 		stats={
@@ -32484,7 +32484,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Gain {0}% more Spell damage for {1} second on Heavy Stunning an enemy with Supported Skills"
+				text="Gain {0}% more [Spell] damage for {1} second on [HeavyStun|Heavy Stunning] an enemy with Supported Skills"
 			},
 			[2]={
 				[1]={
@@ -32501,7 +32501,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain {0}% more Spell damage for {1} seconds on Heavy Stunning an enemy with Supported Skills"
+				text="Gain {0}% more [Spell] damage for {1} seconds on [HeavyStun|Heavy Stunning] an enemy with Supported Skills"
 			}
 		},
 		stats={
@@ -32518,7 +32518,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hazards created by Supported Skills deal {0}% more Damage"
+				text="[Hazard|Hazards] created by Supported Skills deal {0}% more Damage"
 			},
 			[2]={
 				[1]={
@@ -32531,7 +32531,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Hazards created by Supported Skills deal {0}% less Damage"
+				text="[Hazard|Hazards] created by Supported Skills deal {0}% less Damage"
 			}
 		},
 		stats={
@@ -32547,7 +32547,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hazards created by Supported Skills have {0}% more duration"
+				text="[Hazard|Hazards] created by Supported Skills have {0}% more duration"
 			},
 			[2]={
 				[1]={
@@ -32560,7 +32560,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Hazards created by Supported Skills have {0}% less duration"
+				text="[Hazard|Hazards] created by Supported Skills have {0}% less duration"
 			}
 		},
 		stats={
@@ -32576,7 +32576,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Critical Hit Chance when Ambushing"
+				text="Supported Skills have {0}% more [Critical|Critical Hit] Chance when [Ambushing]"
 			},
 			[2]={
 				[1]={
@@ -32589,7 +32589,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Critical Hit Chance when Ambushing"
+				text="Supported Skills have {0}% less [Critical|Critical Hit] Chance when [Ambushing]"
 			}
 		},
 		stats={
@@ -32605,7 +32605,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Critical Damage Bonus when Ambushing"
+				text="Supported Skills have {0}% more [CriticalDamageBonus|Critical Damage Bonus] when [Ambushing]"
 			},
 			[2]={
 				[1]={
@@ -32618,7 +32618,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Critical Damage Bonus when Ambushing"
+				text="Supported Skills have {0}% less [CriticalDamageBonus|Critical Damage Bonus] when [Ambushing]"
 			}
 		},
 		stats={
@@ -32634,7 +32634,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more non-Ailment damage over time if their duration is less than one second"
+				text="Supported Skills deal {0}% more non-[DamagingAilments|Ailment] damage over time if their duration is less than one second"
 			},
 			[2]={
 				[1]={
@@ -32647,7 +32647,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less non-Ailment damage over time if their duration is less than one second"
+				text="Supported Skills deal {0}% less non-[DamagingAilments|Ailment] damage over time if their duration is less than one second"
 			}
 		},
 		stats={
@@ -32663,7 +32663,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Duration of Supported Skills and Damaging Ailments they inflict"
+				text="{0}% more Duration of Supported Skills and Damaging [Ailments] they inflict"
 			},
 			[2]={
 				[1]={
@@ -32676,7 +32676,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Duration of Supported Skills and Damaging Ailments they inflict"
+				text="{0}% less Duration of Supported Skills and Damaging [Ailments] they inflict"
 			}
 		},
 		stats={
@@ -32692,7 +32692,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Light Radius while a Supported Skill is active"
+				text="{0}% increased [LightRadius|Light Radius] while a Supported Skill is active"
 			}
 		},
 		stats={
@@ -32708,7 +32708,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Slowing Potency of Debuffs on You while a Supported Skill is active"
+				text="{0}% increased [Slow|Slowing] Potency of [Debuff|Debuffs] on You while a Supported Skill is active"
 			},
 			[2]={
 				[1]={
@@ -32721,7 +32721,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Slowing Potency of Debuffs on You while a Supported Skill is active"
+				text="{0}% reduced [Slow|Slowing] Potency of [Debuff|Debuffs] on You while a Supported Skill is active"
 			}
 		},
 		stats={
@@ -32737,7 +32737,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Movement Speed while Sprinting while a Supported Skill is active"
+				text="{0}% increased Movement Speed while [Sprint|Sprinting] while a Supported Skill is active"
 			}
 		},
 		stats={
@@ -32753,7 +32753,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Enemies within radius of Supported Banners you place have {0}% Elemental Exposure per 1000 player Armour, up to a maximum of 50%"
+				text="Enemies within radius of Supported [Banner|Banners] you place have {0}% [Exposure|Elemental Exposure] per 1000 player [Armour], up to a maximum of 50%"
 			}
 		},
 		stats={
@@ -32769,7 +32769,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Refractive Plating grants Deflection Rating equal to {0}% of Evasion Rating"
+				text="Refractive Plating grants [Deflect|Deflection Rating] equal to {0}% of [Evasion|Evasion Rating]"
 			}
 		},
 		stats={
@@ -32785,7 +32785,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Refractive Plating causes {0}% of Armour to apply to Elemental Hit Damage taken"
+				text="Refractive Plating causes {0}% of [Armour] to apply to [ElementalDamage|Elemental Hit Damage] taken"
 			}
 		},
 		stats={
@@ -32801,7 +32801,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Deal {0}% increased Thorns Damage while a Supported Skill is active"
+				text="Deal {0}% increased [Thorns] Damage while a Supported Skill is active"
 			},
 			[2]={
 				[1]={
@@ -32814,7 +32814,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Deal {0}% reduced Thorns Damage while a Supported Skill is active"
+				text="Deal {0}% reduced [Thorns] Damage while a Supported Skill is active"
 			}
 		},
 		stats={
@@ -32834,7 +32834,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Gain Thrill of the Kill Buff for {0} second on Culling a Shocked or Electrocuted target with Supported Skills"
+				text="[Gain] Thrill of the Kill [Buff] for {0} second on [CullingStrike|Culling] a [Shock|Shocked] or [Electrocute|Electrocuted] target with Supported Skills"
 			},
 			[2]={
 				[1]={
@@ -32847,7 +32847,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain Thrill of the Kill Buff for {0} seconds on Culling a Shocked or Electrocuted target with Supported Skills"
+				text="[Gain] Thrill of the Kill [Buff] for {0} seconds on [CullingStrike|Culling] a [Shock|Shocked] or [Electrocute|Electrocuted] target with Supported Skills"
 			}
 		},
 		stats={
@@ -32863,7 +32863,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Thrill of the Kill Buff grants {0}% of Damage Gained as extra Lightning Damage"
+				text="Thrill of the Kill [Buff] grants {0}% of Damage [Gain|Gained] as extra [Lightning] Damage"
 			}
 		},
 		stats={
@@ -32879,7 +32879,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Thrill of the Kill Buff grants {0}% increased Shock chance"
+				text="Thrill of the Kill [Buff] grants {0}% increased [Shock] chance"
 			},
 			[2]={
 				[1]={
@@ -32892,7 +32892,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Thrill of the Kill Buff grants {0}% reduced Shock chance"
+				text="Thrill of the Kill [Buff] grants {0}% reduced [Shock] chance"
 			}
 		},
 		stats={
@@ -32908,7 +32908,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Buffs from Supported Skills cause those affected to gain Timerot every half second\nTimerot reduces Armour and Evasion by 5% per stack\nTimerot is removed when Buff from Supported Skill is removed, and every stack of Timerot grants Reparation\nReparation grants 5% more Armour and Evasion per stack"
+				text="[Buff|Buffs] from Supported Skills cause those affected to gain Timerot every half second\nTimerot reduces [Armour] and [Evasion] by 5% per stack\nTimerot is removed when [Buff] from Supported Skill is removed, and every stack of Timerot grants Reparation\nReparation grants 5% more [Armour] and [Evasion] per stack"
 			},
 			[2]={
 				limit={
@@ -32917,7 +32917,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buffs from Supported Skills cause those affected to gain {0} Timerot every half second\nTimerot reduces Armour and Evasion by 5% per stack\nTimerot is removed when Buff from Supported Skill is removed, and every stack of Timerot grants Reparation\nReparation grants 5% more Armour and Evasion per stack"
+				text="[Buff|Buffs] from Supported Skills cause those affected to gain {0} Timerot every half second\nTimerot reduces [Armour] and [Evasion] by 5% per stack\nTimerot is removed when [Buff] from Supported Skill is removed, and every stack of Timerot grants Reparation\nReparation grants 5% more [Armour] and [Evasion] per stack"
 			}
 		},
 		stats={
@@ -32933,7 +32933,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Attack speed"
+				text="Supported Skills have {0}% more [Attack] speed"
 			},
 			[2]={
 				[1]={
@@ -32946,7 +32946,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Attack speed"
+				text="Supported Skills have {0}% less [Attack] speed"
 			}
 		},
 		stats={
@@ -32962,7 +32962,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Projectile speed"
+				text="Supported Skills have {0}% more [Projectile] speed"
 			},
 			[2]={
 				[1]={
@@ -32975,7 +32975,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Projectile speed"
+				text="Supported Skills have {0}% less [Projectile] speed"
 			}
 		},
 		stats={
@@ -32991,7 +32991,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Projectiles that have passed through gas clouds created by Supported Skills Poison on Hit, with {0}% more Magnitude"
+				text="[Projectile|Projectiles] that have passed through gas clouds created by Supported Skills [Poison] on [Hit], with {0}% more [BuffMagnitude|Magnitude]"
 			},
 			[2]={
 				[1]={
@@ -33004,7 +33004,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Projectiles that have passed through gas clouds created by Supported Skills Poison on Hit, with {0}% less Magnitude"
+				text="[Projectile|Projectiles] that have passed through gas clouds created by Supported Skills [Poison] on [Hit], with {0}% less [BuffMagnitude|Magnitude]"
 			}
 		},
 		stats={
@@ -33049,7 +33049,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Trigger Blood Nova on Attack Hit"
+				text="Supported Skills [Trigger] Blood Nova on [Attack] [Hit]"
 			}
 		},
 		stats={
@@ -33065,7 +33065,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Slams Trigger Brambles"
+				text="Supported Slams [Trigger] Brambles"
 			}
 		},
 		stats={
@@ -33089,7 +33089,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Supported Skills have {0}% chance to Trigger Buried Blade on Hit, no more than once every second"
+				text="Supported Skills have {0}% chance to [Trigger] Buried Blade on [Hit], no more than once every second"
 			},
 			[2]={
 				[1]={
@@ -33106,7 +33106,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% chance to Trigger Buried Blade on Hit, no more than once every {1} seconds"
+				text="Supported Skills have {0}% chance to [Trigger] Buried Blade on [Hit], no more than once every {1} seconds"
 			},
 			[3]={
 				[1]={
@@ -33123,7 +33123,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Supported Skills Trigger Buried Blade on Hit, no more than once every second"
+				text="Supported Skills [Trigger] Buried Blade on [Hit], no more than once every second"
 			},
 			[4]={
 				[1]={
@@ -33140,7 +33140,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Trigger Buried Blade on Hit, no more than once every {1} seconds"
+				text="Supported Skills [Trigger] Buried Blade on [Hit], no more than once every {1} seconds"
 			}
 		},
 		stats={
@@ -33157,7 +33157,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Melee Attacks Empowered by Supported Skills Trigger Combust on Killing Blow"
+				text="[Melee] [Attack|Attacks] [Empowered] by Supported Skills Trigger Combust on [KillingBlow|Killing Blow]"
 			}
 		},
 		stats={
@@ -33173,7 +33173,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="DNT-UNUSED Supported Skills Trigger the Matching Mana Flare skill when used if they have a Mana Cost and you are at Full Mana"
+				text="[DNT-UNUSED] Supported Skills [Trigger] the [Matching] Mana Flare skill when used if they have a Mana Cost and you are at Full Mana"
 			}
 		},
 		stats={
@@ -33189,7 +33189,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Trigger the Matching Mana Flare skill on Critical Hit"
+				text="Supported Skills [Trigger] the [Matching] Mana Flare skill on [Critical|Critical Hit]"
 			}
 		},
 		stats={
@@ -33205,7 +33205,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Trigger a Runic Shockwave on Heavy Stunning an enemy"
+				text="Supported Skills [Trigger] a Runic Shockwave on [HeavyStun|Heavy Stunning] an enemy"
 			}
 		},
 		stats={
@@ -33221,7 +33221,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Mark Skills Trigger Charged Mark when they are Activated"
+				text="Supported [Mark] Skills [Trigger] Charged Mark when they are [MarkActivate|Activated]"
 			}
 		},
 		stats={
@@ -33253,7 +33253,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minions from Supported Skills have {0}% more maximum Life"
+				text="[Minion|Minions] from Supported Skills have {0}% more maximum Life"
 			},
 			[2]={
 				[1]={
@@ -33266,7 +33266,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Minions from Supported Skills have {0}% less maximum Life"
+				text="[Minion|Minions] from Supported Skills have {0}% less maximum Life"
 			}
 		},
 		stats={
@@ -33311,7 +33311,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Magnitude of Damaging Ailments inflicted with Supported Skills"
+				text="{0}% more [BuffMagnitude|Magnitude] of [DamagingAilments|Damaging Ailments] inflicted with Supported Skills"
 			},
 			[2]={
 				[1]={
@@ -33324,7 +33324,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Magnitude of Damaging Ailments inflicted with Supported Skills"
+				text="{0}% less [BuffMagnitude|Magnitude] of [DamagingAilments|Damaging Ailments] inflicted with Supported Skills"
 			}
 		},
 		stats={
@@ -33340,7 +33340,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Stun Threshold for Light Stuns while using Supported Skills"
+				text="{0}% more [StunThreshold|Stun Threshold] for [LightStun|Light Stuns] while using Supported Skills"
 			},
 			[2]={
 				[1]={
@@ -33353,7 +33353,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Stun Threshold for Light Stuns while using Supported Skills"
+				text="{0}% less [StunThreshold|Stun Threshold] for [LightStun|Light Stuns] while using Supported Skills"
 			}
 		},
 		stats={
@@ -33369,7 +33369,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Undead Minions deal {0}% more damage for each different type of Reviving Undead Minion you have summoned"
+				text="Supported Undead [Minion|Minions] deal {0}% more damage for each different type of [Reviving] Undead [Minion] you have summoned"
 			},
 			[2]={
 				[1]={
@@ -33382,7 +33382,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Undead Minions deal {0}% less damage for each different type of Reviving Undead Minion you have summoned"
+				text="Supported Undead [Minion|Minions] deal {0}% less damage for each different type of [Reviving] Undead [Minion] you have summoned"
 			}
 		},
 		stats={
@@ -33398,7 +33398,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more duration of Ailments on enemies"
+				text="Supported Skills have {0}% more duration of [Ailments|Ailments] on enemies"
 			},
 			[2]={
 				[1]={
@@ -33411,7 +33411,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less duration of Ailments on enemies"
+				text="Supported Skills have {0}% less duration of [Ailments|Ailments] on enemies"
 			}
 		},
 		stats={
@@ -33431,7 +33431,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Damage with Hits for each quarter second you have been stationary, up to {1}%\nThis Damage bonus resets when you move"
+				text="Supported Skills deal {0}% more Damage with [Hit|Hits] for each quarter second you have been stationary, up to {1}%\nThis Damage bonus resets when you move"
 			},
 			[2]={
 				[1]={
@@ -33448,7 +33448,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% less Damage with Hits for each quarter second you have been stationary, up to {1}%\nThis Damage bonus resets when you move"
+				text="Supported Skills deal {0}% less Damage with [Hit|Hits] for each quarter second you have been stationary, up to {1}%\nThis Damage bonus resets when you move"
 			}
 		},
 		stats={
@@ -33465,7 +33465,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Critical Damage Bonus with Hits against Blinded Enemies"
+				text="Supported Skills have {0}% more [CriticalDamageBonus|Critical Damage Bonus] with [Hit|Hits] against [Blind|Blinded] Enemies"
 			},
 			[2]={
 				[1]={
@@ -33478,7 +33478,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Critical Damage Bonus with Hits against Blinded Enemies"
+				text="Supported Skills have {0}% less [CriticalDamageBonus|Critical Damage Bonus] with [Hit|Hits] against [Blind|Blinded] Enemies"
 			}
 		},
 		stats={
@@ -33494,7 +33494,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more chance to Critically Hit Blinded Enemies"
+				text="Supported Skills have {0}% more chance to [Critical|Critically Hit] [Blind|Blinded] Enemies"
 			},
 			[2]={
 				[1]={
@@ -33507,7 +33507,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less chance to Critically Hit Blinded Enemies"
+				text="Supported Skills have {0}% less chance to [Critical|Critically Hit] [Blind|Blinded] Enemies"
 			}
 		},
 		stats={
@@ -33552,7 +33552,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Trigger Fiery Reclamation on landing"
+				text="Supported Skills [Trigger] Fiery Reclamation on landing"
 			}
 		},
 		stats={
@@ -33646,7 +33646,7 @@ return {
 						[2]=100
 					}
 				},
-				text="Supported Strikes trigger Volcanic Eruption on Hitting Ignited Enemies"
+				text="Supported [Strike|Strikes] trigger Volcanic Eruption on [Hit|Hitting] [Ignite|Ignited] Enemies"
 			},
 			[2]={
 				limit={
@@ -33655,7 +33655,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Strikes have {0}% chance to trigger Volcanic Eruption on Hitting Ignited Enemies"
+				text="Supported [Strike|Strikes] have {0}% chance to trigger Volcanic Eruption on [Hit|Hitting] [Ignite|Ignited] Enemies"
 			}
 		},
 		stats={
@@ -33671,7 +33671,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Damage with Hits against Isolated targets"
+				text="Supported Skills deal {0}% more Damage with [Hit|Hits] against [Isolated] targets"
 			}
 		},
 		stats={
@@ -33716,7 +33716,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more damage with Hits"
+				text="Supported Skills deal {0}% more damage with [Hit|Hits]"
 			},
 			[2]={
 				[1]={
@@ -33733,7 +33733,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less damage with Hits"
+				text="Supported Skills deal {0}% less damage with [Hit|Hits]"
 			}
 		},
 		stats={
@@ -33753,7 +33753,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Warcries consume up to {0} Rage, causing Attacks Empowered by them to deal {1}% more damage"
+				text="Supported [Warcry|Warcries] consume up to {0} [Rage], causing [Attack|Attacks] [Empowered] by them to deal {1}% more damage"
 			}
 		},
 		stats={
@@ -33770,7 +33770,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Damage when released with Perfect Timing"
+				text="Supported Skills deal {0}% more Damage when released with [PerfectTiming|Perfect Timing]"
 			},
 			[2]={
 				[1]={
@@ -33783,7 +33783,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Damage when released with Perfect Timing"
+				text="Supported Skills deal {0}% less Damage when released with [PerfectTiming|Perfect Timing]"
 			}
 		},
 		stats={
@@ -33799,7 +33799,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more effect of Chill inflicted by Supported Skills"
+				text="{0}% more effect of [Chill] inflicted by Supported Skills"
 			},
 			[2]={
 				[1]={
@@ -33812,7 +33812,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less effect of Chill inflicted by Supported Skills"
+				text="{0}% less effect of [Chill] inflicted by Supported Skills"
 			}
 		},
 		stats={
@@ -33893,7 +33893,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Offerings from Supported Skills grant you a Power Charge every {0} seconds"
+				text="[Offering|Offerings] from Supported Skills grant you a [Charges|Power Charge] every {0} seconds"
 			}
 		},
 		stats={
@@ -33993,7 +33993,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="When you Freeze a target with Supported Skills, for each 2 Rage you have, you and Allies in your Presence gain 1% of Damage as Cold Damage for {0} second"
+				text="When you [Freeze] a target with Supported Skills, for each 2 [Rage] you have, you and [Allies] in your [Presence] gain 1% of Damage as [Cold] Damage for {0} second"
 			},
 			[2]={
 				[1]={
@@ -34006,7 +34006,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="When you Freeze a target with Supported Skills, for each 2 Rage you have, you and Allies in your Presence gain 1% of Damage as Cold Damage for {0} seconds"
+				text="When you [Freeze] a target with Supported Skills, for each 2 [Rage] you have, you and [Allies] in your [Presence] gain 1% of Damage as [Cold] Damage for {0} seconds"
 			}
 		},
 		stats={
@@ -34022,7 +34022,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skill Triggers Living Lightning on dealing Lightning Damage Hits"
+				text="Supported Skill [Trigger|Triggers] Living Lightning on dealing [Lightning] Damage [Hit|Hits]"
 			}
 		},
 		stats={
@@ -34038,7 +34038,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% Surpassing Chance to gain an Endurance Charge per Power of enemies Fully Armour Broken by Supported Skills"
+				text="{0}% [Surpassing|Surpassing Chance] to gain an [Charges|Endurance Charge] per [Power] of enemies [ArmourBreak|Fully Armour Broken] by Supported Skills"
 			}
 		},
 		stats={
@@ -34054,7 +34054,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% Surpassing Chance per enemy Power to gain an Endurance Charge on Heavy Stunning with Supported Skills"
+				text="{0}% [Surpassing|Surpassing Chance] per enemy [Power] to gain an [Charges|Endurance Charge] on [HeavyStun|Heavy Stunning] with Supported Skills"
 			}
 		},
 		stats={
@@ -34074,7 +34074,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Targets Electrocuted by Supported Skills gain 1 Jolt each second, up to a maximum of 6\nAfter Electrocution ends on the target, Jolts persist for a duration equal to the Electrocution's duration"
+				text="Targets [Electrocute|Electrocuted] by Supported Skills gain 1 [Jolt] each second, up to a maximum of 6\nAfter [Electrocute|Electrocution] ends on the target, [Jolt|Jolts] persist for a duration equal to the [Electrocute|Electrocution]'s duration"
 			}
 		},
 		stats={
@@ -34091,7 +34091,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Totems summoned by Supported Skills have +{0}% to all Elemental Resistances"
+				text="[Totem|Totems] summoned by Supported Skills have +{0}% to all [ElementalDamage|Elemental] [Resistances]"
 			}
 		},
 		stats={
@@ -34111,7 +34111,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Totems created by Supported Skills gain Onslaught for {0} second after being summoned"
+				text="[Totem|Totems] created by Supported Skills gain [Onslaught] for {0} second after being summoned"
 			},
 			[2]={
 				[1]={
@@ -34124,7 +34124,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Totems created by Supported Skills gain Onslaught for {0} seconds after being summoned"
+				text="[Totem|Totems] created by Supported Skills gain [Onslaught] for {0} seconds after being summoned"
 			}
 		},
 		stats={
@@ -34144,7 +34144,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Totems created by Supported Skills have {0}% increased Skill Speed per second they've existed, up to a maximum of {1}%"
+				text="[Totem|Totems] created by Supported Skills have {0}% increased [SkillSpeed|Skill Speed] per second they've existed, up to a maximum of {1}%"
 			},
 			[2]={
 				[1]={
@@ -34161,7 +34161,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Totems created by Supported Skills have {0}% reduced Skill Speed per second they've existed, up to a maximum of {1}%"
+				text="[Totem|Totems] created by Supported Skills have {0}% reduced [SkillSpeed|Skill Speed] per second they've existed, up to a maximum of {1}%"
 			}
 		},
 		stats={
@@ -34178,7 +34178,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Curses from Supported Skills spread to enemies within 3 metres when a Cursed enemy dies"
+				text="[Curse|Curses] from Supported Skills spread to enemies within 3 metres when a [Curse|Cursed] enemy dies"
 			}
 		},
 		stats={
@@ -34194,7 +34194,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0:+d}% to Critical Damage Bonus per Power Charge when used by Traps"
+				text="Supported Skills have {0:+d}% to [CriticalDamageBonus|Critical Damage Bonus] per Power Charge when used by Traps"
 			}
 		},
 		stats={
@@ -34239,7 +34239,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Traps thrown by Supported Skills have {0}% more Trigger range"
+				text="[Trap|Traps] thrown by Supported Skills have {0}% more [Trigger] range"
 			},
 			[2]={
 				[1]={
@@ -34252,7 +34252,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Traps thrown by Supported Skills have {0}% less Trigger range"
+				text="[Trap|Traps] thrown by Supported Skills have {0}% less [Trigger] range"
 			}
 		},
 		stats={
@@ -34355,7 +34355,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Hits with Supported Skills have {0}% chance to treat Enemy Monster Elemental Resistance values as inverted"
+				text="[Hit|Hits] with Supported Skills have {0}% chance to treat Enemy Monster [ElementalDamage|Elemental] [Resistances|Resistance] values as inverted"
 			},
 			[2]={
 				limit={
@@ -34364,7 +34364,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hits with Supported Skills treat Enemy Monster Elemental Resistance values as inverted"
+				text="[Hit|Hits] with Supported Skills treat Enemy Monster [ElementalDamage|Elemental] [Resistances|Resistance] values as inverted"
 			}
 		},
 		stats={
@@ -34380,7 +34380,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills trigger Ice Fragments on Killing Blow against Frozen Enemies"
+				text="Supported Skills trigger Ice Fragments on [KillingBlow|Killing Blow] against [Frozen] Enemies"
 			}
 		},
 		stats={
@@ -34396,7 +34396,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills trigger Bone Shrapnel Explosions on Killing Blow against Pinned Enemies"
+				text="Supported Skills trigger Bone Shrapnel Explosions on [KillingBlow|Killing Blow] against [Pinned|Pinned] Enemies"
 			}
 		},
 		stats={
@@ -34441,7 +34441,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Projectiles from Supported Skills Trigger Caltrops when they reach the end of their flight"
+				text="[Projectile|Projectiles] from Supported Skills [Trigger] Caltrops when they reach the end of their flight"
 			}
 		},
 		stats={
@@ -34461,7 +34461,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Trigger Annihilation when Cursed Ground from Supported Skills have persisted for {0} second"
+				text="[Trigger] Annihilation when [Curse|Cursed] Ground from Supported Skills have persisted for {0} second"
 			},
 			[2]={
 				[1]={
@@ -34474,7 +34474,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Trigger Annihilation when Cursed Ground from Supported Skills have persisted for {0} seconds"
+				text="[Trigger] Annihilation when [Curse|Cursed] Ground from Supported Skills have persisted for {0} seconds"
 			}
 		},
 		stats={
@@ -34490,7 +34490,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Trigger Frozen Vortex on Shattering an Enemy"
+				text="Supported Skills [Trigger] Frozen Vortex on [Shatter|Shattering] an Enemy"
 			}
 		},
 		stats={
@@ -34506,7 +34506,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Trigger Supported Skill when you Hit a Rare or Unique Enemy with an Attack"
+				text="Trigger Supported Skill when you Hit a Rare or Unique Enemy with an [Attack]"
 			}
 		},
 		stats={
@@ -34538,7 +34538,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Trigger Toxic Pustule on Hitting an enemy"
+				text="Supported Skills [Trigger] Toxic Pustule on [Hit|Hitting] an enemy"
 			}
 		},
 		stats={
@@ -34579,7 +34579,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Skills Triggered by Supported Meta Skills\nhave {0}% chance to refund half of their Energy cost"
+				text="Skills Triggered by Supported [Meta] Skills\nhave {0}% chance to refund half of their [Energy] cost"
 			}
 		},
 		stats={
@@ -34595,7 +34595,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Supported Skills trigger Quill Burst on their next Hit after you Retaliate with Thorns"
+				text="Supported Skills trigger Quill Burst on their next [Hit] after you [ThornsRetaliation|Retaliate with Thorns]"
 			},
 			[2]={
 				limit={
@@ -34604,7 +34604,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills trigger Quill Burst on their next {0} Hits after you Retaliate with Thorns"
+				text="Supported Skills trigger Quill Burst on their next {0} [Hit|Hits] after you [ThornsRetaliation|Retaliate with Thorns]"
 			}
 		},
 		stats={
@@ -34652,7 +34652,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Spells are Triggered by Attacks Exerted by Battlemage's Cry"
+				text="Supported Spells are Triggered by [Attack|Attacks] Exerted by Battlemage's Cry"
 			}
 		},
 		stats={
@@ -34718,7 +34718,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hitting an enemy with Fan the Flames Spreads that enemy's Ignite to all enemies Hit"
+				text="[Hit|Hitting] an enemy with Fan the Flames [AilmentSpread|Spreads] that enemy's [Ignite] to all enemies [Hit]"
 			}
 		},
 		stats={
@@ -34735,7 +34735,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Socketed Spells deal {0}% increased Damage when triggered"
+				text="Socketed Spells deal {0}% increased Damage when [Trigger|triggered]"
 			},
 			[2]={
 				limit={
@@ -34812,7 +34812,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Warcries spend {0} Rage to bypass their Cooldown, instead of an Endurance Charge"
+				text="Supported [Warcry|Warcries] spend {0} [Rage] to bypass their Cooldown, instead of an [Charges|Endurance Charge]"
 			}
 		},
 		stats={
@@ -34832,7 +34832,7 @@ return {
 						[2]=0
 					}
 				},
-				text="Supported Skills Echo {0} time, with a 0.5 second delay"
+				text="Supported Skills [Cascadable|Echo] {0} time, with a 0.5 second delay"
 			},
 			[2]={
 				limit={
@@ -34845,7 +34845,7 @@ return {
 						[2]=0
 					}
 				},
-				text="Supported Skills Echo {0} times, with a 0.5 second delay"
+				text="Supported Skills [Cascadable|Echo] {0} times, with a 0.5 second delay"
 			},
 			[3]={
 				[1]={
@@ -34862,7 +34862,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Echo {0} time, with a {1} second delay"
+				text="Supported Skills [Cascadable|Echo] {0} time, with a {1} second delay"
 			},
 			[4]={
 				[1]={
@@ -34879,7 +34879,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Echo {0} times, with a {1} second delay"
+				text="Supported Skills [Cascadable|Echo] {0} times, with a {1} second delay"
 			}
 		},
 		stats={
@@ -34900,7 +34900,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less area of effect per time they have Echoed"
+				text="Supported Skills have {0}% less area of effect per time they have [Cascadable|Echoed]"
 			},
 			[2]={
 				limit={
@@ -34909,7 +34909,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more area of effect per time they have Echoed"
+				text="Supported Skills have {0}% more area of effect per time they have [Cascadable|Echoed]"
 			}
 		},
 		stats={
@@ -34925,7 +34925,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills grant {0} Rage per 5 Power of counted Enemies in range"
+				text="Supported Skills grant {0} [Rage|Rage] per 5 [Power] of counted Enemies in range"
 			}
 		},
 		stats={
@@ -34941,7 +34941,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% increased Warcry Speed"
+				text="Supported Skills have {0}% increased [Warcry|Warcry] Speed"
 			},
 			[2]={
 				[1]={
@@ -34954,7 +34954,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% reduced Warcry Speed"
+				text="Supported Skills have {0}% reduced [Warcry|Warcry] Speed"
 			}
 		},
 		stats={
@@ -34970,7 +34970,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Trigger Corrupted Cry for each enemy in range"
+				text="Supported Skills [Trigger] Corrupted Cry for each enemy in range"
 			}
 		},
 		stats={
@@ -34986,7 +34986,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Trigger Twisted Pact for each enemy in range"
+				text="Supported Skills [Trigger] Twisted Pact for each enemy in range"
 			}
 		},
 		stats={
@@ -35047,7 +35047,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Chance to inflict Withered on Hit with Supported\nSkills can Surpass 100%"
+				text="Chance to inflict [Withered] on [Hit] with Supported\nSkills can [Surpassing|Surpass 100%]"
 			}
 		},
 		stats={
@@ -35063,7 +35063,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Supported Skills have {0}% chance to inflict Withered on Hit with Chaos damage"
+				text="Supported Skills have {0}% chance to inflict [Withered] on [Hit] with [Chaos] damage"
 			},
 			[2]={
 				limit={
@@ -35072,7 +35072,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills inflict Withered on Hit with Chaos damage"
+				text="Supported Skills inflict [Withered] on [Hit] with [Chaos] damage"
 			}
 		},
 		stats={
@@ -35092,7 +35092,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have 1% chance to inflict\nWithered on Hit for every {0}% of enemy\nAilment Threshold dealt as Chaos damage"
+				text="Supported Skills have 1% chance to inflict\n[Withered] on [Hit] for every {0}% of enemy\n[AilmentThreshold|Ailment Threshold] dealt as [Chaos] damage"
 			}
 		},
 		stats={
@@ -35108,7 +35108,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Consume Freeze on enemies to deal {0}% more Damage"
+				text="Supported Skills [Consume|Consume] [Freeze] on enemies to deal {0}% more Damage"
 			},
 			[2]={
 				[1]={
@@ -35121,7 +35121,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills Consume Freeze on enemies to deal {0}% less Damage"
+				text="Supported Skills [Consume|Consume] [Freeze] on enemies to deal {0}% less Damage"
 			}
 		},
 		stats={
@@ -35137,7 +35137,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills Consume Freeze on enemies to deal {0}% more Damage"
+				text="Supported Skills [Consume|Consume] [Freeze] on enemies to deal {0}% more Damage"
 			},
 			[2]={
 				[1]={
@@ -35150,7 +35150,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills Consume Freeze on enemies to deal {0}% less Damage"
+				text="Supported Skills [Consume|Consume] [Freeze] on enemies to deal {0}% less Damage"
 			}
 		},
 		stats={
@@ -35166,7 +35166,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="You have Mysticism while on full Energy Shield while a Supported Skill is active"
+				text="You have [Mysticism] while on full [EnergyShield|Energy Shield] while a Supported Skill is active"
 			}
 		},
 		stats={
@@ -35182,7 +35182,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Supported Skills have {0}% chance to Mark another Enemy within 3 Metres of Marked Enemy when Consumed"
+				text="Supported Skills have {0}% chance to [Mark] another Enemy within 3 Metres of [Mark|Marked] Enemy when [Consume|Consumed]"
 			},
 			[2]={
 				limit={
@@ -35191,7 +35191,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills will Mark another Enemy within 3 Metres of Marked Enemy when Consumed"
+				text="Supported Skills will [Mark] another Enemy within 3 Metres of [Mark|Marked] Enemy when [Consume|Consumed]"
 			}
 		},
 		stats={
@@ -35207,7 +35207,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Traps can be Detonated by Detonator skills"
+				text="Supported Traps can be [Detonator|Detonated] by [Detonator] skills"
 			}
 		},
 		stats={
@@ -35223,7 +35223,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Freezes Consumed by Supported Skills Chill the target"
+				text="[Freeze|Freezes] [Consume|Consumed] by Supported Skills [Chill] the target"
 			}
 		},
 		stats={
@@ -35239,7 +35239,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills deal {0}% more Damage when Repeating"
+				text="Supported Skills deal {0}% more Damage when [Repeat|Repeating]"
 			},
 			[2]={
 				[1]={
@@ -35252,7 +35252,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills deal {0}% less Damage when Repeating"
+				text="Supported Skills deal {0}% less Damage when [Repeat|Repeating]"
 			}
 		},
 		stats={
@@ -35300,7 +35300,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% chance to\ncause an additional Aftershock"
+				text="Supported Skills have {0}% chance to\ncause an additional [Aftershock]"
 			}
 		},
 		stats={
@@ -35316,7 +35316,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Warcries cause Ice Crystals to explode"
+				text="Supported [Warcry|Warcries] cause [IceCrystals|Ice Crystals] to explode"
 			}
 		},
 		stats={
@@ -35332,7 +35332,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% chance to\ncause two additional Aftershocks"
+				text="Supported Skills have {0}% chance to\ncause two additional [Aftershock|Aftershocks]"
 			}
 		},
 		stats={
@@ -35348,7 +35348,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Warcries Detonate your Ice Fragments"
+				text="Supported [Warcry|Warcries] [Detonator|Detonate] your Ice [Fragment|Fragments]"
 			}
 		},
 		stats={
@@ -35364,7 +35364,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Fully Broken Armour inflicted with Supported Skills also increases Cold and Lightning Damage Taken from Hits"
+				text="[ArmourBreak|Fully Broken Armour] inflicted with Supported Skills also increases [Cold] and [Lightning] Damage Taken from [Hit|Hits]"
 			}
 		},
 		stats={
@@ -35380,7 +35380,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain {0}% increased Culling Strike Threshold for 20 seconds on Culling with Supported Skills"
+				text="Gain {0}% increased [CullingStrike|Culling Strike] Threshold for 20 seconds on [CullingStrike|Culling] with Supported Skills"
 			},
 			[2]={
 				[1]={
@@ -35393,7 +35393,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Gain {0}% reduced Culling Strike Threshold for 20 seconds on Culling with Supported Skills"
+				text="Gain {0}% reduced [CullingStrike|Culling Strike] Threshold for 20 seconds on [CullingStrike|Culling] with Supported Skills"
 			}
 		},
 		stats={
@@ -35409,7 +35409,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minions from Supported Skills gain {0}% increased Attack and Cast Speed when their Life is reduced to 0"
+				text="[Minion|Minions] from Supported Skills gain {0}% increased [Attack] and Cast Speed when their Life is reduced to 0"
 			},
 			[2]={
 				[1]={
@@ -35422,7 +35422,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Minions from Supported Skills gain {0}% reduced Attack and Cast Speed when their Life is reduced to 0"
+				text="[Minion|Minions] from Supported Skills gain {0}% reduced [Attack] and Cast Speed when their Life is reduced to 0"
 			}
 		},
 		stats={
@@ -35438,7 +35438,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Returning Projectiles from Supported Skills Pierce all targets"
+				text="[Return|Returning] [Projectile|Projectiles] from Supported Skills [Pierce] all targets"
 			}
 		},
 		stats={
@@ -35454,7 +35454,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% chance to cause\nthree additional Aftershocks"
+				text="Supported Skills have {0}% chance to cause\nthree additional [Aftershock|Aftershocks]"
 			}
 		},
 		stats={
@@ -35532,7 +35532,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Warcries Empower {0} additional Attacks if they destroy at least 5 total Ice Crystals and Ice Fragments"
+				text="Supported [Warcry|Warcries] [Empowered|Empower] {0} additional [Attack|Attacks] if they destroy at least 5 total [IceCrystals|Ice Crystals] and Ice [Fragment|Fragments]"
 			}
 		},
 		stats={

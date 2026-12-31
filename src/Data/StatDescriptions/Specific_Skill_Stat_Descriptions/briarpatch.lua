@@ -19,7 +19,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Stores {0}% of Physical Attack damage dealt, up to {1}"
+				text="Stores {0}% of [Physical] [Attack] damage dealt, up to {1}"
 			}
 		},
 		stats={
@@ -47,7 +47,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Thorny Ground radius is {0} metre"
+				text="[ThornyGround|Thorny Ground] radius is {0} metre"
 			},
 			[2]={
 				[1]={
@@ -60,7 +60,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Thorny Ground radius is {0} metres"
+				text="[ThornyGround|Thorny Ground] radius is {0} metres"
 			}
 		},
 		stats={
@@ -76,7 +76,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} patch of Thorny Ground"
+				text="[Limit] {0} patch of [ThornyGround|Thorny Ground]"
 			}
 		},
 		stats={
@@ -96,7 +96,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Thorny Ground duration is {0} second"
+				text="[ThornyGround|Thorny Ground] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -109,7 +109,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Thorny Ground duration is {0} seconds"
+				text="[ThornyGround|Thorny Ground] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -129,7 +129,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Cannot create more than one patch of\nThorny Ground every second"
+				text="Cannot create more than one patch of\n[ThornyGround|Thorny Ground] every second"
 			},
 			[2]={
 				[1]={
@@ -142,7 +142,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Cannot create more than one patch of\nThorny Ground every {0} seconds"
+				text="Cannot create more than one patch of\n[ThornyGround|Thorny Ground] every {0} seconds"
 			}
 		},
 		stats={
@@ -165,7 +165,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Overgrown Thorny Ground deals damage 50% more\nfrequently and expires 50% slower"
+				text="[Plant|Overgrown] [ThornyGround|Thorny Ground] deals damage 50% more\nfrequently and expires 50% slower"
 			}
 		},
 		stats={

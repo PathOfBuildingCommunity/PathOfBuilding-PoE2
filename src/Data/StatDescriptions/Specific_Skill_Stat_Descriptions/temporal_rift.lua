@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Removes damage delayed by Phased Form"
+				text="Removes damage delayed by [PhasedForm|Phased Form]"
 			}
 		},
 		stats={

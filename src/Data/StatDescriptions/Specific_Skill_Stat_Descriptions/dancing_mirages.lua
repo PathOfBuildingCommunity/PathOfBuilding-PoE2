@@ -47,7 +47,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain {0} Tailwind on Skill use"
+				text="Gain {0} [Tailwind] on Skill use"
 			}
 		},
 		stats={

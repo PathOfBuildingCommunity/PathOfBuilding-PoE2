@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Collapse deals Melee damage"
+				text="Collapse deals [Melee] damage"
 			}
 		},
 		stats={
@@ -38,7 +38,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Whirlwind radius is {0} metre"
+				text="[Whirlwind] radius is {0} metre"
 			},
 			[2]={
 				[1]={
@@ -51,7 +51,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Whirlwind radius is {0} metres"
+				text="[Whirlwind] radius is {0} metres"
 			}
 		},
 		stats={
@@ -71,7 +71,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Whirlwind duration is {0} second"
+				text="[Whirlwind] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -84,7 +84,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Whirlwind duration is {0} seconds"
+				text="[Whirlwind] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -127,7 +127,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Whirlwind"
+				text="[Limit] {0} [Whirlwind]"
 			},
 			[2]={
 				limit={
@@ -136,7 +136,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Whirlwinds"
+				text="[Limit] {0} [Whirlwind|Whirlwinds]"
 			}
 		},
 		stats={
@@ -153,7 +153,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Elemental Whirlwinds Gain +{0}% of damage as damage of the corresponding Type"
+				text="Elemental [Whirlwind|Whirlwinds] [Gain] +{0}% of damage as damage of the corresponding [DamageTypes|Type]"
 			},
 			[2]={
 				limit={
@@ -162,7 +162,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Elemental Whirlwinds Gain {0}% of damage as damage of the corresponding Type"
+				text="Elemental [Whirlwind|Whirlwinds] [Gain] {0}% of damage as damage of the corresponding [ElementalDamage|Type]"
 			}
 		},
 		stats={

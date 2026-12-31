@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% chance to Hinder enemies on spreading Poison to them"
+				text="{0}% chance to [Hinder] enemies on spreading [Poison] to them"
 			}
 		},
 		stats={
@@ -35,7 +35,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Each Poison affecting enemies you kill is Spread to\nan enemy within {1} metre"
+				text="Each [Poison] affecting enemies you kill is [AilmentSpread|Spread] to\nan enemy within {1} metre"
 			},
 			[2]={
 				[1]={
@@ -52,7 +52,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Each Poison affecting enemies you kill is Spread to\nan enemy within {1} metres"
+				text="Each [Poison] affecting enemies you kill is [AilmentSpread|Spread] to\nan enemy within {1} metres"
 			},
 			[3]={
 				[1]={
@@ -69,7 +69,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Each Poison affecting enemies you kill is Spread to\n{0} enemies within {1} metre"
+				text="Each [Poison] affecting enemies you kill is [AilmentSpread|Spread] to\n{0} enemies within {1} metre"
 			},
 			[4]={
 				[1]={
@@ -86,7 +86,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Each Poison affecting enemies you kill is Spread to\n{0} enemies within {1} metres"
+				text="Each [Poison] affecting enemies you kill is [AilmentSpread|Spread] to\n{0} enemies within {1} metres"
 			}
 		},
 		stats={

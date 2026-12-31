@@ -55,7 +55,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Oil duration is {0} second"
+				text="[Oil] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -68,7 +68,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Oil duration is {0} seconds"
+				text="[Oil] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -84,7 +84,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Consumes a Power Charge every second to\ncontinue Channelling"
+				text="Consumes a [Charges|Power Charge] every second to\ncontinue [Channelling]"
 			},
 			[2]={
 				[1]={
@@ -97,7 +97,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Consumes a Power Charge every {0} seconds to\ncontinue Channelling"
+				text="Consumes a [Charges|Power Charge] every {0} seconds to\ncontinue [Channelling]"
 			}
 		},
 		stats={
@@ -113,7 +113,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Cannot Ignite"
+				text="Cannot [Ignite]"
 			}
 		},
 		stats={
@@ -136,7 +136,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="You cannot gain Power Charges while using this Skill"
+				text="You cannot gain [Charges|Power Charges] while using this Skill"
 			}
 		},
 		stats={

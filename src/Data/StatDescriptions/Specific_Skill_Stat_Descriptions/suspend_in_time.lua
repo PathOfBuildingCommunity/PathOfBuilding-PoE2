@@ -110,7 +110,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Sand Mimic"
+				text="[Limit] {0} Sand Mimic"
 			},
 			[2]={
 				limit={
@@ -119,7 +119,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Sand Mimics"
+				text="[Limit] {0} Sand Mimics"
 			}
 		},
 		stats={
@@ -172,7 +172,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Sand Mimic Spells deal {0}% less Damage"
+				text="Sand Mimic [Spell|Spells] deal {0}% less Damage"
 			}
 		},
 		stats={
@@ -188,7 +188,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Sand Mimic"
+				text="[Limit] {0} Sand Mimic"
 			},
 			[2]={
 				limit={
@@ -197,7 +197,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Sand Mimics"
+				text="[Limit] {0} Sand Mimics"
 			}
 		},
 		stats={

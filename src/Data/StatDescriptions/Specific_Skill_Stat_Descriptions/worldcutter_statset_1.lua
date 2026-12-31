@@ -15,7 +15,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Blood Ground duration is {0} second"
+				text="[BloodGround|Blood Ground] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -28,7 +28,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Blood Ground duration is {0} seconds"
+				text="[BloodGround|Blood Ground] duration is {0} seconds"
 			}
 		},
 		stats={

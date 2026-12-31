@@ -16,7 +16,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% Surpassing Chance to spawn a Scrap Part Remnant when one of your Grenades or Traps Detonates"
+				text="{0}% [Surpassing|Surpassing Chance] to spawn a Scrap Part [Remnant] when one of your [Grenade|Grenades] or [Trap|Traps] Detonates"
 			}
 		},
 		stats={
@@ -36,7 +36,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Scrap Remnants last for {0} second"
+				text="Scrap [Remnant|Remnants] last for {0} second"
 			},
 			[2]={
 				[1]={
@@ -49,7 +49,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Scrap Remnants last for {0} seconds"
+				text="Scrap [Remnant|Remnants] last for {0} seconds"
 			}
 		},
 		stats={
@@ -65,7 +65,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain an Ordnance after collecting {0} Scrap Parts"
+				text="Gain an [Ordnance] after collecting {0} Scrap Parts"
 			}
 		},
 		stats={
@@ -81,7 +81,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} to Maximum Ordnance"
+				text="{0:+d} to Maximum [Ordnance]"
 			}
 		},
 		stats={
@@ -108,7 +108,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Scrap Remnant duration@{0}s"
+				text="Scrap [Remnant|Remnant] duration@{0}s"
 			}
 		},
 		stats={

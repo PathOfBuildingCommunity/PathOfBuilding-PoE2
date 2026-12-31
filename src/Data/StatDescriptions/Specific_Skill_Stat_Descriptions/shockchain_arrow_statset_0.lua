@@ -11,7 +11,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Projectile Chains an additional time on first hitting a Shocked or Electrocuted enemy, releasing a Shockwave on each Hit"
+				text="[Projectile] [Chain|Chains] an additional time on first hitting a [Shock|Shocked] or [Electrocute|Electrocuted] enemy, releasing a Shockwave on each [Hit]"
 			},
 			[2]={
 				limit={
@@ -20,7 +20,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Projectile Chains {0} additional times on first hitting a Shocked or Electrocuted enemy, releasing a Shockwave on each Hit"
+				text="[Projectile] [Chain|Chains] {0} additional times on first hitting a [Shock|Shocked] or [Electrocute|Electrocuted] enemy, releasing a Shockwave on each [Hit]"
 			}
 		},
 		stats={
@@ -69,7 +69,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Arrow disappears after being Chained to once"
+				text="Arrow disappears after being [Chain|Chained] to once"
 			},
 			[2]={
 				limit={
@@ -78,7 +78,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Arrow disappears after being Chained to {0} times"
+				text="Arrow disappears after being [Chain|Chained] to {0} times"
 			}
 		},
 		stats={

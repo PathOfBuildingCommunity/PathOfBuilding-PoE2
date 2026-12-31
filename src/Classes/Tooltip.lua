@@ -45,6 +45,8 @@ local separatorConfigs = {
 	MAGIC = "Assets/itemsseparatormagic.png",
 	NORMAL = "Assets/itemsseparatorwhite.png",
 	GEM = "Assets/itemsseparatorgem.png",
+	GEMHALF = "Assets/itemsseparatorgemhalf.png",
+	KEYWORD = "Assets/itemsseparatorkeyword.png",
 }
 -- spell-checker: enable
 
@@ -116,11 +118,13 @@ local function getSkillAssetByName(name)
 end
 
 ---@class Tooltip
+---@field sideTooltip Tooltip?
 local TooltipClass = newClass("Tooltip")
 
 function TooltipClass:Tooltip()
 	self.lines = { }
 	self.blocks = { }
+	self.keywordTooltips = {}
 	self:Clear()
 	return self
 end
@@ -168,15 +172,16 @@ end
 -- Finds which keywords from self.keywords (displayed word -> keyword id) appear in a line.
 -- For one row of a wrapped line, pass the whole line and which part of it the row covers,
 -- so a keyword split over two rows is found on both
-function TooltipClass:FindKeywords(text, rowStart, rowLength)
-	if not self.keywords then
+-- Alternatively, the keywords applicable to a line can be provided as an argument
+function TooltipClass:FindKeywords(text, rowStart, rowLength, keywords)
+	if not (self.keywords or keywords) then
 		return
 	end
 	local plain = StripEscapes(text)
 	rowStart = rowStart or 1
 	local rowEnd = rowStart + (rowLength or #plain) - 1
 	local spans = { }
-	for word, id in pairs(self.keywords) do
+	for word, id in pairs(self.keywords or keywords) do
 		local popup = data.keywordPopups[id]
 		if popup and popup.description ~= "" then
 			local s, e = plain:find(word, 1, true)
@@ -195,7 +200,7 @@ function TooltipClass:FindKeywords(text, rowStart, rowLength)
 	return spans
 end
 
-function TooltipClass:AddLine(size, text, font, background, modLine)
+function TooltipClass:AddLine(size, text, font, background, modLine, keywords)
 	if text then
 		local fontToUse
 		if main.showFlavourText then
@@ -223,11 +228,11 @@ function TooltipClass:AddLine(size, text, font, background, modLine)
 						end
 					end
 					if activeColour then wrappedLine = wrappedLine .. "^7" end
-					t_insert(self.lines, { size = size, text = wrappedLine, block = #self.blocks, font = fontToUse, center = self.center, background = background, modLine = modLine, keywords = self:FindKeywords(line, rowStart, rowLength) })
+					t_insert(self.lines, { size = size, text = wrappedLine, block = #self.blocks, font = fontToUse, center = self.center, background = background, modLine = modLine, keywords = self:FindKeywords(line, rowStart, rowLength, keywords) })
 					rowStart = rowStart + rowLength + 1
 				end
 			else
-				t_insert(self.lines, { size = size, text = line, block = #self.blocks, font = fontToUse, center = self.center, background = background, modLine = modLine, keywords = self:FindKeywords(line) })
+				t_insert(self.lines, { size = size, text = line, block = #self.blocks, font = fontToUse, center = self.center, background = background, modLine = modLine, keywords = self:FindKeywords(line, nil, nil, keywords) })
 			end
 		end
 	end
@@ -318,25 +323,29 @@ function TooltipClass:SetRecipe(recipe)
 	self.recipe = recipe
 end
 
-function TooltipClass:AddSeparator(size)
+function TooltipClass:AddSeparator(size, imageOverride, leftPadding, separatorWidth)
 	size = size or 10
 
 	local lastLine = self.lines[#self.lines]
 	if lastLine and lastLine.separatorImage then
-		-- Prevent back-to-back separator lines
+		-- Prevent back-to-back separator lines by keeping only the last one
+		table.remove(self.lines)
+		lastLine = self.lines[#self.lines]
 		return
 	end
 
 	local separatorImage = nil
 
-	if self.tooltipHeader then
-		local rarity = tostring(self.tooltipHeader):upper()
+	if self.tooltipHeader or imageOverride then
+		local rarity = tostring(imageOverride or self.tooltipHeader):upper()
 		separatorImage = getSeparatorImage(rarity)
 	end
 
 	local lastBlock = lastLine and lastLine.block or 1
 	t_insert(self.lines, {
 		separatorImage = separatorImage,
+		separatorWidth = separatorWidth,
+		separatorLeftPadding = leftPadding,
 		size = size,
 		block = lastBlock,
 	})
@@ -513,7 +522,9 @@ function TooltipClass:CalculateColumns(ttY, ttX, ttH, ttW, viewPort)
 				columns = columns + 1
 			end
 			currentBlock = data.block
-			t_insert(drawStack, {{ handle = data.separatorImage, isSeparator = true }, x + (H_PAD / 2), y, ttW - H_PAD, sepSize})
+			local sepX = x + (H_PAD / 2) + (data.separatorLeftPadding or 0)
+			local sepWidth = data.separatorWidth or ttW - H_PAD
+			t_insert(drawStack, { { handle = data.separatorImage, isSeparator = true }, sepX, y, sepWidth, sepSize })
 			y = y + sepSize
 
 		elseif self.lines[i + 1] and self.lines[i - 1] and self.lines[i + 1].text then
@@ -567,6 +578,99 @@ function TooltipClass:CalculateColumns(ttY, ttX, ttH, ttW, viewPort)
 
 	return columns, maxColumnHeight, drawStack, extraColumnWidth
 end
+
+-- Returns the topmost open tooltip under the cursor, and its depth: 0 is the node's tooltip, 1 and up are keywords
+function TooltipClass:GetTooltipUnderCursor()
+	for depth = #self.keywordTooltips, 0, -1 do
+		local tooltip = self.keywordTooltips[depth] or self
+		if tooltip.drawnBounds and isMouseInRegion(tooltip.drawnBounds) then
+			return tooltip, depth
+		end
+	end
+	for _, child in ipairs(self.childTooltips or { }) do
+		if child.drawnBounds and isMouseInRegion(child.drawnBounds) then
+			return child, 0
+		end
+	end
+	local side = self.sideTooltip
+	if side and side.drawnBounds and isMouseInRegion(side.drawnBounds) then
+		return side, 0
+	end
+end
+
+-- Returns the colour code at a given position in the text
+local function getColourAt(text, length)
+	local colour = "^7"
+	for pos, kind in s_gmatch(text, "()%^([%dx])") do
+		if #StripEscapes(text:sub(1, pos - 1)) > length then
+			break
+		end
+		colour = text:sub(pos, kind == "x" and pos + 7 or pos + 1)
+	end
+	return colour
+end
+
+local function newKeywordTooltip(anchorKeywordRect)
+	local popup = data.keywordPopups[anchorKeywordRect.id]
+	local tooltip = new("Tooltip"):Tooltip()
+	tooltip.keywordId = anchorKeywordRect.id
+	tooltip.anchor = anchorKeywordRect
+	tooltip.center = true
+	tooltip.maxWidth = 420
+	tooltip.minWidth = 500
+	tooltip.titleYOffset = 6
+	tooltip.color = colorCodes.GEMDESCRIPTION
+	-- The heading uses a slightly lighter font
+	tooltip:AddLine(22, "^xF0E4C2" .. popup.name, "FONTIN")
+	tooltip:AddSeparator(10, "KEYWORD")
+	tooltip.keywords = {}
+	local escaped, keywords = keywordsOf(popup.description)
+	for display, id in pairs(keywords) do
+		if id ~= anchorKeywordRect.id then
+			tooltip.keywords[display] = id
+		end
+	end
+	tooltip:AddLine(18, colorCodes.GEMDESCRIPTION .. escaped:gsub("\r", ""), "FONTIN")
+	-- Hacky offset from bottom
+	tooltip:AddLine(4, "")
+	return tooltip
+end
+
+-- Opens the tooltip of the keyword under the cursor, replacing any opened from the same tooltip, and draws all open ones
+function TooltipClass:DrawKeywordTooltips(viewPort)
+	-- Close tooltips when the cursor leaves both them and their keyword
+	for i = #self.keywordTooltips, 1, -1 do
+		local bounds, anchor = self.keywordTooltips[i].drawnBounds, self.keywordTooltips[i].anchor
+		-- We also have an extra margin for crossing over gaps
+		if isMouseInRegion(anchor) or isMouseInRegion({ x = bounds.x - 6, y = bounds.y - 6, width = bounds.width + 12, height = bounds.height + 12 }) then
+			break
+		end
+		self.keywordTooltips[i] = nil
+	end
+	local tooltip, depth = self:GetTooltipUnderCursor()
+	if tooltip then
+		local hovered
+		for _, rect in ipairs(tooltip.keywordRects) do
+			-- Keywords can overlap, like "Energy Shield" and "Energy Shield Recharge", so use the longest
+			if isMouseInRegion(rect) and (not hovered or rect.width > hovered.width) then
+				hovered = rect
+			end
+		end
+		local open = self.keywordTooltips[depth + 1]
+		if hovered and not (open and open.keywordId == hovered.id) then
+			for i = #self.keywordTooltips, depth + 1, -1 do
+				self.keywordTooltips[i] = nil
+			end
+			t_insert(self.keywordTooltips, newKeywordTooltip(hovered))
+		end
+	end
+	for i, keywordTooltip in ipairs(self.keywordTooltips) do
+		local anchor = keywordTooltip.anchor
+		SetDrawLayer(nil, 100 + i)
+		keywordTooltip:DrawNow(anchor.x, anchor.y, anchor.width, anchor.height, viewPort)
+	end
+end
+
 --- Draws tooltip to screen
 ---@param x number x-coordinate to draw the tooltip at
 ---@param y number y-coordinate to draw the tooltip at
@@ -574,7 +678,32 @@ end
 ---@param h number|nil optional height of the UI element being hovered over. Needs to be provided alongside `w`
 ---@param viewPort table A table `{x, y, width, height}` contains active screen boundaries
 function TooltipClass:Draw(x, y, w, h, viewPort)
+	if not IsKeyDown("ALT") or self.alwaysShown then
+		return self:DrawNow(x, y, w, h, viewPort)
+	end
+	-- Once the owner stops drawing the pinned tooltip, main:OnFrame does so instead
+	local pinned = main.pinnedTooltip
+	if pinned and pinned ~= self and pinned:GetTooltipUnderCursor() then
+		return
+	end
+	if pinned ~= self or self.drawArgs[1] ~= x or self.drawArgs[2] ~= y then
+		self.keywordTooltips = { }
+	end
+	self.drawArgs = { x, y, w, h, viewPort }
+	main.pinnedTooltip = self
+	self:DrawPinned()
+end
+
+function TooltipClass:DrawPinned()
+	main.pinnedTooltipDrawn = true
+	self:DrawNow(unpack(self.drawArgs, 1, 5))
+	self:DrawKeywordTooltips(self.drawArgs[5])
+end
+
+-- Draws the tooltip without pinning it
+function TooltipClass:DrawNow(x, y, w, h, viewPort)
 	self.keywordRects = { }
+	self.drawnBounds = nil
 	if #self.lines == 0 then
 		return
 	end
@@ -815,8 +944,8 @@ function TooltipClass:Draw(x, y, w, h, viewPort)
 				local prevR, prevG, prevB, prevA = GetDrawColor()
 				local textW = DrawStringWidth(line[4], line[5], line[6])
 				local textX = line[3] == "CENTER_X" and line[1] - textW / 2 or line[1]
-				SetDrawColor(0.65, 0.65, 0.65, 0.8)
 				for _, span in ipairs(line.keywords) do
+					SetDrawColor(getColourAt(line[6], #span.prefix))
 					local x = textX + DrawStringWidth(line[4], line[5], span.prefix)
 					local width = DrawStringWidth(line[4], line[5], span.text)
 					DrawImage(nil, x, line[2] + line[4], width, 1)
@@ -862,7 +991,7 @@ function TooltipClass:Draw(x, y, w, h, viewPort)
 		for _, tt in ipairs(self.childTooltips) do
 			local childW, childH = tt:GetSize(viewPort)
 			local furthestAllowedX = viewPort.width - childW / 2
-			tt:Draw(math.min(ttX + ttW, furthestAllowedX), yPos, nil, nil,
+			tt:DrawNow(math.min(ttX + ttW, furthestAllowedX), yPos, nil, nil,
 				viewPort)
 			-- next tooltip goes below this one
 			yPos = yPos + childH

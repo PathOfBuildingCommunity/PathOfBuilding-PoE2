@@ -22,7 +22,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Explosion and Shocked Ground radius are {0} metre"
+				text="Explosion and [ShockedGround|Shocked Ground] radius are {0} metre"
 			},
 			[2]={
 				[1]={
@@ -35,7 +35,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Explosion and Shocked Ground radius are {0} metres"
+				text="Explosion and [ShockedGround|Shocked Ground] radius are {0} metres"
 			}
 		},
 		stats={
@@ -55,7 +55,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Shocked Ground duration is {0} second"
+				text="[ShockedGround|Shocked Ground] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -68,7 +68,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Shocked Ground duration is {0} seconds"
+				text="[ShockedGround|Shocked Ground] duration is {0} seconds"
 			}
 		},
 		stats={

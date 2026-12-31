@@ -12,7 +12,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Pulse grants Guard equal to an additional {0}% of Runic Ward spent"
+				text="Pulse grants [Guard] equal to an additional {0}% of [Ward|Runic Ward] spent"
 			},
 			[2]={
 				limit={
@@ -21,7 +21,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Pulse spends 100% of your Runic Ward to grant Allies\nGuard equal to {0}% of Runic Ward spent"
+				text="Pulse spends 100% of your [Ward|Runic Ward] to grant [Allies]\n[Guard] equal to {0}% of [Ward|Runic Ward] spent"
 			}
 		},
 		stats={
@@ -82,7 +82,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} seconds to Guard duration"
+				text="{0:+d} seconds to [Guard] duration"
 			},
 			[2]={
 				[1]={
@@ -95,7 +95,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Guard duration is {0} second"
+				text="[Guard] duration is {0} second"
 			},
 			[3]={
 				[1]={
@@ -108,7 +108,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Guard duration is {0} seconds"
+				text="[Guard] duration is {0} seconds"
 			}
 		},
 		stats={

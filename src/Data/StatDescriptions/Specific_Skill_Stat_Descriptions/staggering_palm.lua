@@ -15,7 +15,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Buff duration is {0} second"
+				text="[Buff] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -28,7 +28,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff duration is {0} seconds"
+				text="[Buff] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -44,7 +44,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Dashes and Strikes additional valid targets"
+				text="Dashes and [Strike|Strikes] additional valid targets"
 			}
 		},
 		stats={
@@ -71,7 +71,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Maximum Buff duration is {0} second"
+				text="Maximum [Buff] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -84,7 +84,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Maximum Buff duration is {0} seconds"
+				text="Maximum [Buff] duration is {0} seconds"
 			}
 		},
 		stats={

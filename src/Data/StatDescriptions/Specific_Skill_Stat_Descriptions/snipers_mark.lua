@@ -20,7 +20,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Maximum Mark duration is {0} second"
+				text="Maximum [Mark] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -33,7 +33,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Maximum Mark duration is {0} seconds"
+				text="Maximum [Mark] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -49,7 +49,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Next Critical Hit against Marked Enemy has {0}% increased Critical Damage Bonus"
+				text="Next [Critical|Critical Hit] against Marked Enemy has {0}% increased [CriticalDamageBonus|Critical Damage Bonus]"
 			}
 		},
 		stats={
@@ -72,7 +72,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Normal and Magic monsters grant 1 Frenzy Charge\nRare monsters grant 2 Frenzy Charges\nUnique monsters grant 3 Frenzy Charges"
+				text="[Rarity|Normal and Magic] monsters grant 1 [Charges|Frenzy Charge]\n[Rarity|Rare] monsters grant 2 [Charges|Frenzy Charges]\n[Rarity|Unique] monsters grant 3 [Charges|Frenzy Charges]"
 			}
 		},
 		stats={

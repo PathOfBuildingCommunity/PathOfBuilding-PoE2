@@ -60,7 +60,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Buff duration is {0} second"
+				text="[Buff] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -73,7 +73,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff duration is {0} seconds"
+				text="[Buff] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -107,7 +107,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff grants Allies {0} to {1} added Cold damage to Attacks"
+				text="[Buff] grants [Allies] {0} to {1} added [Cold] damage to [Attack|Attacks]"
 			}
 		},
 		stats={
@@ -124,7 +124,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff grants Allies {0}% increased Freeze buildup"
+				text="[Buff] grants [Allies] {0}% increased [Freeze] buildup"
 			}
 		},
 		stats={
@@ -144,7 +144,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Empowered Attacks deal {0} to {1} additional Cold damage"
+				text="[Empowered] [Attack|Attacks] deal {0} to {1} additional [Cold] damage"
 			}
 		},
 		stats={
@@ -165,7 +165,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Empowered Slams create Chilled Ground for {0} second"
+				text="[Empowered] [Slam|Slams] create [ChilledGround|Chilled Ground] for {0} second"
 			},
 			[2]={
 				[1]={
@@ -178,7 +178,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Empowered Slams create Chilled Ground for {0} seconds"
+				text="[Empowered] [Slam|Slams] create [ChilledGround|Chilled Ground] for {0} seconds"
 			}
 		},
 		stats={

@@ -81,7 +81,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Explosion Buffs Allies within {0} metre for {1} seconds"
+				text="Explosion [Buff|Buffs] [Allies] within {0} metre for {1} seconds"
 			},
 			[2]={
 				[1]={
@@ -102,7 +102,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Explosion Buffs Allies within {0} metres for {1} seconds"
+				text="Explosion [Buff|Buffs] [Allies] within {0} metres for {1} seconds"
 			}
 		},
 		stats={
@@ -119,7 +119,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Allies gain {0} Guard when Buffed"
+				text="[Allies] gain {0} [Guard] when [Buff|Buffed]"
 			}
 		},
 		stats={
@@ -135,7 +135,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff grants {0}% of Damage Gained as Extra Lightning Damage"
+				text="Buff grants {0}% of Damage [Gain|Gained] as [Gain|Extra] [Lightning] Damage"
 			}
 		},
 		stats={

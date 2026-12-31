@@ -64,7 +64,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Buff duration is {0} second"
+				text="[Buff] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -77,7 +77,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff duration is {0} seconds"
+				text="[Buff] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -97,7 +97,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Consecrated Ground radius is {0} metre"
+				text="[ConsecratedGround|Consecrated Ground] radius is {0} metre"
 			},
 			[2]={
 				[1]={
@@ -110,7 +110,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Consecrated Ground radius is {0} metres"
+				text="[ConsecratedGround|Consecrated Ground] radius is {0} metres"
 			}
 		},
 		stats={

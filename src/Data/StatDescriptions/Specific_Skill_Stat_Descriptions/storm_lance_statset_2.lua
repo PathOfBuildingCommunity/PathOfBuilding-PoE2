@@ -38,7 +38,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} lodged spear"
+				text="[Limit] {0} lodged spear"
 			},
 			[2]={
 				limit={
@@ -47,7 +47,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} lodged spears"
+				text="[Limit] {0} lodged spears"
 			}
 		},
 		stats={
@@ -96,7 +96,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Bolts Chain to {0} enemy"
+				text="Bolts [Chain] to {0} enemy"
 			},
 			[2]={
 				limit={
@@ -105,7 +105,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Bolts Chain to {0} enemies"
+				text="Bolts [Chain] to {0} enemies"
 			}
 		},
 		stats={

@@ -15,7 +15,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff duration is {0} seconds"
+				text="[Buff] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -35,7 +35,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff duration is {0} seconds"
+				text="[Buff] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -55,7 +55,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff duration is {0} seconds per Power Charge Consumed"
+				text="[Buff] duration is {0} seconds per [Charges|Power Charge] Consumed"
 			}
 		},
 		stats={
@@ -75,7 +75,7 @@ return {
 						[2]=0
 					}
 				},
-				text="{0:+d}% more Elemental Damage per Power Charge Consumed"
+				text="{0:+d}% more [ElementalDamage|Elemental Damage] per [Charges|Power Charge] Consumed"
 			},
 			[2]={
 				limit={
@@ -88,7 +88,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Elemental Damage per Power Charge Consumed\nBuff causes all Elemental Damage to Contribute to Flammability and Ignite Magnitudes, Shock chance, and Freeze buildup"
+				text="{0}% more [ElementalDamage|Elemental Damage] per [Charges|Power Charge] Consumed\n[Buff] causes all [ElementalDamage|Elemental Damage] to [Contributes|Contribute] to [Flammability] and [Ignite] [BuffMagnitude|Magnitudes], [Shock] chance, and [Freeze] buildup"
 			}
 		},
 		stats={

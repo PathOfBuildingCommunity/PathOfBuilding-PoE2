@@ -79,7 +79,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Volcano"
+				text="[Limit] {0} Volcano"
 			},
 			[2]={
 				limit={
@@ -88,7 +88,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Volcanoes"
+				text="[Limit] {0} Volcanoes"
 			}
 		},
 		stats={
@@ -137,7 +137,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Initial eruption Triggers Ice Fragments with\n{0} additional Projectiles"
+				text="Initial eruption [Trigger|Triggers] Ice Fragments with\n{0} additional [Projectile|Projectiles]"
 			}
 		},
 		stats={
@@ -158,7 +158,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Triggers Ice Fragments every {0:+d} seconds"
+				text="[Trigger|Triggers] Ice Fragments every {0:+d} seconds"
 			},
 			[2]={
 				[1]={
@@ -171,7 +171,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Triggers Ice Fragments every second"
+				text="[Trigger|Triggers] Ice Fragments every second"
 			},
 			[3]={
 				[1]={
@@ -184,7 +184,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Triggers Ice Fragments every {0} seconds"
+				text="[Trigger|Triggers] Ice Fragments every {0} seconds"
 			}
 		},
 		stats={

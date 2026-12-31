@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Shield Bash causes {0}% more Heavy Stun buildup"
+				text="Shield Bash causes {0}% more [HeavyStun|Heavy Stun] buildup"
 			},
 			[2]={
 				[1]={
@@ -24,7 +24,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Shield Bash causes {0}% less Heavy Stun buildup"
+				text="Shield Bash causes {0}% less [HeavyStun|Heavy Stun] buildup"
 			}
 		},
 		stats={
@@ -40,7 +40,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Shield Bash always Light Stuns\nShield Bash Dazes if holding a Tower Shield"
+				text="Shield Bash always [LightStun|Light Stuns]\nShield Bash [Daze|Dazes] if holding a Tower Shield"
 			}
 		},
 		stats={
@@ -56,7 +56,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Shield Bash can't be Evaded"
+				text="Shield Bash can't be [Evasion|Evaded]"
 			}
 		},
 		stats={
@@ -76,7 +76,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Shield Bash deals {0} to {1} Physical Damage per 5 Armour on Shield"
+				text="Shield Bash deals {0} to {1} [Physical|Physical] Damage per 5 [Armour|Armour] on [Shield|Shield]"
 			}
 		},
 		stats={

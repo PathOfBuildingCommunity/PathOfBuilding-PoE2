@@ -91,7 +91,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Fractured Mimic"
+				text="[Limit] {0} Fractured Mimic"
 			},
 			[2]={
 				limit={
@@ -100,7 +100,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Fractured Mimics"
+				text="[Limit] {0} Fractured Mimics"
 			}
 		},
 		stats={
@@ -116,7 +116,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Fractured Mimic Limit@{0}"
+				text="Fractured Mimic [Limit]@{0}"
 			}
 		},
 		stats={

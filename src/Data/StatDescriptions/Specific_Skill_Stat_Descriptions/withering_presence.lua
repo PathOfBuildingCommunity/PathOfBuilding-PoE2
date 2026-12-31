@@ -15,7 +15,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Withered duration is {0} second"
+				text="[Withered] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -28,7 +28,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Withered duration is {0} seconds"
+				text="[Withered] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -55,7 +55,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Withers enemies in your Presence every second"
+				text="[Withered|Withers] enemies in your [Presence] every second"
 			},
 			[2]={
 				[1]={
@@ -68,7 +68,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Withers enemies in your Presence every {0} seconds"
+				text="[Withered|Withers] enemies in your [Presence] every {0} seconds"
 			}
 		},
 		stats={

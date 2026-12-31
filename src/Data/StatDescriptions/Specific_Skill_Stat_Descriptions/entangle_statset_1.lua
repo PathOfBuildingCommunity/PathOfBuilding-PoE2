@@ -42,7 +42,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Each attached Vine Slows enemy by {0}%"
+				text="Each attached Vine [Slow|Slows] enemy by {0}%"
 			}
 		},
 		stats={
@@ -116,7 +116,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Overgrown fissures can attach up to {0} additional Vine"
+				text="[Plant|Overgrown] fissures can attach up to {0} additional Vine"
 			},
 			[2]={
 				limit={
@@ -125,7 +125,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Overgrown fissures can attach up to {0} additional Vines"
+				text="[Plant|Overgrown] fissures can attach up to {0} additional Vines"
 			}
 		},
 		stats={

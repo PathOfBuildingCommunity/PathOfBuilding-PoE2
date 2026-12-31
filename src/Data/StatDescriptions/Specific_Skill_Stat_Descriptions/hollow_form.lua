@@ -63,7 +63,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Consumes a Power Charge to create {0} additional Image"
+				text="Consumes a [Charges|Power Charge] to create {0} additional Image"
 			},
 			[2]={
 				limit={
@@ -72,7 +72,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Consumes a Power Charge to create {0} additional Images"
+				text="Consumes a [Charges|Power Charge] to create {0} additional Images"
 			}
 		},
 		stats={
@@ -88,7 +88,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="You cannot gain Power Charges while using this Skill"
+				text="You cannot gain [Charges|Power Charges] while using this Skill"
 			}
 		},
 		stats={

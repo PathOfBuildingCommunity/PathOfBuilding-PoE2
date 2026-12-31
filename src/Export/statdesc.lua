@@ -48,11 +48,9 @@ function loadStatFile(fileName)
 			elseif not line:match('table_only') then
 				local statLimits, quality, text, special = line:match('([%d%-#| !]+)%s*([%w_]*)%s*"(.-)"%s*(.*)')
 				if statLimits then
-					local desc = { text = escapeGGGString(text):gsub("\\([^nb])", "\\n%1"), limit = { }, keywords = { } }
 					-- GGG tags keywords as [id] or [id|displayed text]
-					for id, display in text:gmatch("%[([^|%]]+)|?([^%]]*)%]") do
-						desc.keywords[display ~= "" and display or id] = id
-					end
+					local escapedText, keywords = keywordsOf(text)
+					local desc = { text = escapedText:gsub("\\([^nb])", "\\n%1"), limit = {}, keywords = keywords }
 					for statLimit in statLimits:gmatch("[!%d%-#|]+") do
 						local limit = { }
 						

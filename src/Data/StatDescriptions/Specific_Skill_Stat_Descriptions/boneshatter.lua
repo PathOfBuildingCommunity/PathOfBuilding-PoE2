@@ -64,7 +64,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more damage with Hits for Shockwaves originating\nfrom a Unique enemy"
+				text="{0}% more damage with [Hit|Hits] for Shockwaves originating\nfrom a [Rarity|Unique] enemy"
 			},
 			[2]={
 				[1]={
@@ -77,7 +77,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less damage with Hits for Shockwaves originating\nfrom a Unique enemy"
+				text="{0}% less damage with [Hit|Hits] for Shockwaves originating\nfrom a [Rarity|Unique] enemy"
 			}
 		},
 		stats={
@@ -101,7 +101,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Stunning a monster grants {2} Endurance Charges"
+				text="[Stun|Stunning] a monster grants {2} [Charges|Endurance Charges]"
 			},
 			[2]={
 				limit={
@@ -118,7 +118,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Normal and Magic monsters grant {0} Endurance Charge\nRare monsters grant {1} Endurance Charge\nUnique monsters grant {2} Endurance Charges"
+				text="[Rarity|Normal and Magic] monsters grant {0} [Charges|Endurance Charge]\n[Rarity|Rare] monsters grant {1} [Charges|Endurance Charge]\n[Rarity|Unique] monsters grant {2} [Charges|Endurance Charges]"
 			},
 			[3]={
 				limit={
@@ -135,7 +135,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Normal and Magic monsters grant {0} Endurance Charge\nRare monsters grant {1} Endurance Charges\nUnique monsters grant {2} Endurance Charge"
+				text="[Rarity|Normal and Magic] monsters grant {0} [Charges|Endurance Charge]\n[Rarity|Rare] monsters grant {1} [Charges|Endurance Charges]\n[Rarity|Unique] monsters grant {2} [Charges|Endurance Charge]"
 			},
 			[4]={
 				limit={
@@ -152,7 +152,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Normal and Magic monsters grant {0} Endurance Charges\nRare monsters grant {1} Endurance Charge\nUnique monsters grant {2} Endurance Charge"
+				text="[Rarity|Normal and Magic] monsters grant {0} [Charges|Endurance Charges]\n[Rarity|Rare] monsters grant {1} [Charges|Endurance Charge]\n[Rarity|Unique] monsters grant {2} [Charges|Endurance Charge]"
 			},
 			[5]={
 				limit={
@@ -169,7 +169,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Normal and Magic monsters grant {0} Endurance Charges\nRare monsters grant {1} Endurance Charge\nUnique monsters grant {2} Endurance Charges"
+				text="[Rarity|Normal and Magic] monsters grant {0} [Charges|Endurance Charges]\n[Rarity|Rare] monsters grant {1} [Charges|Endurance Charge]\n[Rarity|Unique] monsters grant {2} [Charges|Endurance Charges]"
 			},
 			[6]={
 				limit={
@@ -186,7 +186,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Normal and Magic monsters grant {0} Endurance Charges\nRare monsters grant {1} Endurance Charges\nUnique monsters grant {2} Endurance Charge"
+				text="[Rarity|Normal and Magic] monsters grant {0} [Charges|Endurance Charges]\n[Rarity|Rare] monsters grant {1} [Charges|Endurance Charges]\n[Rarity|Unique] monsters grant {2} [Charges|Endurance Charge]"
 			},
 			[7]={
 				limit={
@@ -203,7 +203,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Normal and Magic monsters grant {0} Endurance Charge\nRare monsters grant {1} Endurance Charges\nUnique monsters grant {2} Endurance Charges"
+				text="[Rarity|Normal and Magic] monsters grant {0} [Charges|Endurance Charge]\n[Rarity|Rare] monsters grant {1} [Charges|Endurance Charges]\n[Rarity|Unique] monsters grant {2} [Charges|Endurance Charges]"
 			},
 			[8]={
 				limit={
@@ -220,7 +220,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Normal and Magic monsters grant {0} Endurance Charges\nRare monsters grant {1} Endurance Charges\nUnique monsters grant {2} Endurance Charges"
+				text="[Rarity|Normal and Magic] monsters grant {0} [Charges|Endurance Charges]\n[Rarity|Rare] monsters grant {1} [Charges|Endurance Charges]\n[Rarity|Unique] monsters grant {2} [Charges|Endurance Charges]"
 			}
 		},
 		stats={

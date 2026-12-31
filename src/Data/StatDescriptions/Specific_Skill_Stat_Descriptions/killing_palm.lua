@@ -24,7 +24,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Culling a monster grants {2} Power Charge"
+				text="Culling a monster grants {2} [Charges|Power Charge]"
 			},
 			[2]={
 				limit={
@@ -41,7 +41,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Normal and Magic monsters grant {0} Power Charge\nRare monsters grant {1} Power Charge\nUnique monsters grant {2} Power Charges"
+				text="[Rarity|Normal and Magic] monsters grant {0} [Charges|Power Charge]\n[Rarity|Rare] monsters grant {1} [Charges|Power Charge]\n[Rarity|Unique] monsters grant {2} [Charges|Power Charges]"
 			},
 			[3]={
 				limit={
@@ -58,7 +58,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Normal and Magic monsters grant {0} Power Charge\nRare monsters grant {1} Power Charges\nUnique monsters grant {2} Power Charge"
+				text="[Rarity|Normal and Magic] monsters grant {0} [Charges|Power Charge]\n[Rarity|Rare] monsters grant {1} [Charges|Power Charges]\n[Rarity|Unique] monsters grant {2} [Charges|Power Charge]"
 			},
 			[4]={
 				limit={
@@ -75,7 +75,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Normal and Magic monsters grant {0} Power Charges\nRare monsters grant {1} Power Charge\nUnique monsters grant {2} Power Charge"
+				text="[Rarity|Normal and Magic] monsters grant {0} [Charges|Power Charges]\n[Rarity|Rare] monsters grant {1} [Charges|Power Charge]\n[Rarity|Unique] monsters grant {2} [Charges|Power Charge]"
 			},
 			[5]={
 				limit={
@@ -92,7 +92,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Normal and Magic monsters grant {0} Power Charges\nRare monsters grant {1} Power Charge\nUnique monsters grant {2} Power Charges"
+				text="[Rarity|Normal and Magic] monsters grant {0} [Charges|Power Charges]\n[Rarity|Rare] monsters grant {1} [Charges|Power Charge]\n[Rarity|Unique] monsters grant {2} [Charges|Power Charges]"
 			},
 			[6]={
 				limit={
@@ -109,7 +109,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Normal and Magic monsters grant {0} Power Charges\nRare monsters grant {1} Power Charges\nUnique monsters grant {2} Power Charge"
+				text="[Rarity|Normal and Magic] monsters grant {0} [Charges|Power Charges]\n[Rarity|Rare] monsters grant {1} [Charges|Power Charges]\n[Rarity|Unique] monsters grant {2} [Charges|Power Charge]"
 			},
 			[7]={
 				limit={
@@ -126,7 +126,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Normal and Magic monsters grant {0} Power Charge\nRare monsters grant {1} Power Charges\nUnique monsters grant {2} Power Charges"
+				text="[Rarity|Normal and Magic] monsters grant {0} [Charges|Power Charge]\n[Rarity|Rare] monsters grant {1} [Charges|Power Charges]\n[Rarity|Unique] monsters grant {2} [Charges|Power Charges]"
 			},
 			[8]={
 				limit={
@@ -143,7 +143,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Normal and Magic monsters grant {0} Power Charges\nRare monsters grant {1} Power Charges\nUnique monsters grant {2} Power Charges"
+				text="[Rarity|Normal and Magic] monsters grant {0} [Charges|Power Charges]\n[Rarity|Rare] monsters grant {1} [Charges|Power Charges]\n[Rarity|Unique] monsters grant {2} [Charges|Power Charges]"
 			}
 		},
 		stats={

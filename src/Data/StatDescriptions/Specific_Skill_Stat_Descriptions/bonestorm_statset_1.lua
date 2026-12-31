@@ -66,7 +66,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Area of Effect per Power Charge Consumed"
+				text="{0}% more Area of Effect per [Charges|Power Charge] Consumed"
 			},
 			[2]={
 				[1]={
@@ -79,7 +79,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Area of Effect per Power Charge Consumed"
+				text="{0}% less Area of Effect per [Charges|Power Charge] Consumed"
 			}
 		},
 		stats={
@@ -99,7 +99,7 @@ return {
 						[2]=10
 					}
 				},
-				text="+{0} metre to explosion radius if a\nPower Charge was Consumed"
+				text="+{0} metre to explosion radius if a\n[Charges|Power Charge] was Consumed"
 			},
 			[2]={
 				[1]={
@@ -112,7 +112,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="+{0} metres to explosion radius if a\nPower Charge was Consumed"
+				text="+{0} metres to explosion radius if a\n[Charges|Power Charge] was Consumed"
 			}
 		},
 		stats={

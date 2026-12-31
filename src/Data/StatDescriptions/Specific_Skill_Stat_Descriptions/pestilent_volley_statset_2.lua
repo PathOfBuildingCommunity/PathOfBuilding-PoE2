@@ -44,7 +44,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Spreads strongest Poison on target to enemies in the cloud as Necrotic Poison"
+				text="[AilmentSpread|Spreads] strongest [Poison] on target to enemies in the cloud as [NecroticPoison|Necrotic Poison]"
 			}
 		},
 		stats={

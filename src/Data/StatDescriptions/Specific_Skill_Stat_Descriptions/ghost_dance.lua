@@ -80,7 +80,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="When Hit, lose a Ghost Shroud \nRegenerate Energy Shield equal to {0}% of your Evasion Rating per second if you have lost a Ghost Shroud Recently"
+				text="When [Hit], lose a Ghost Shroud \nRegenerate [EnergyShield|Energy Shield] equal to {0}% of your [Evasion|Evasion Rating] per second if you have lost a Ghost Shroud [Recently]"
 			}
 		},
 		stats={

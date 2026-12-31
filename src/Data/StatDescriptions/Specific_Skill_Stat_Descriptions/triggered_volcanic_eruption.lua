@@ -59,7 +59,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Fires {0} Molten Projectile"
+				text="Fires {0} Molten [Projectile]"
 			},
 			[2]={
 				limit={
@@ -76,7 +76,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Fires {0} Molten Projectiles"
+				text="Fires {0} Molten [Projectile|Projectiles]"
 			}
 		},
 		stats={

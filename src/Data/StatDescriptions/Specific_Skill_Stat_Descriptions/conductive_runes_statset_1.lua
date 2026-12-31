@@ -21,7 +21,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Electrocution buildup from Hits with this skill"
+				text="{0}% more [Electrocute|Electrocution] buildup from [Hit|Hits] with this skill"
 			},
 			[2]={
 				[1]={
@@ -34,7 +34,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Electrocution buildup from Hits with this skill"
+				text="{0}% less [Electrocute|Electrocution] buildup from [Hit|Hits] with this skill"
 			}
 		},
 		stats={

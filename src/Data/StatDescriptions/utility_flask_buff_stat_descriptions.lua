@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Grants Immunity to Chill if used while Chilled"
+				text="Grants Immunity to [Chill|Chill] if used while [Chill|Chilled]"
 			}
 		},
 		stats={
@@ -27,7 +27,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Grants Immunity to Freeze"
+				text="Grants Immunity to [Freeze|Freeze]"
 			}
 		},
 		stats={
@@ -43,7 +43,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Grants Immunity to Ignite"
+				text="Grants Immunity to [Ignite|Ignite]"
 			}
 		},
 		stats={
@@ -59,7 +59,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Grants Immunity to Shock"
+				text="Grants Immunity to [Shock|Shock]"
 			}
 		},
 		stats={
@@ -75,7 +75,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Grants Immunity to Bleeding"
+				text="Grants Immunity to [Bleeding|Bleeding]"
 			}
 		},
 		stats={
@@ -91,7 +91,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Grants Immunity to Burning if used while Burning"
+				text="Grants Immunity to [Burning|Burning] if used while [Burning|Burning]"
 			}
 		},
 		stats={
@@ -107,7 +107,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Grants Immunity to Curses"
+				text="Grants Immunity to [Curse|Curses]"
 			}
 		},
 		stats={
@@ -123,7 +123,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Grants Immunity to Poison"
+				text="Grants Immunity to [Poison|Poison]"
 			}
 		},
 		stats={

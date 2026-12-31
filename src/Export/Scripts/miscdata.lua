@@ -217,7 +217,9 @@ utils.saveTableToFile("../Data/VerisiumCrafts.lua", verisiumCrafts, "A list of p
 
 local keywordPopups = { }
 for row in dat("KeywordPopups"):Rows() do
-	keywordPopups[row.Id] = { name = row.Name, description = row.Description }
+	-- Replace spell and attack icon tags with A/S, bullet points with *, and em-dashes with a regular dash
+	local description = row.Description:gsub("<<support_context_attack>>", "A"):gsub("<<support_context_spell>>", "S"):gsub("•", "*"):gsub("—", "-")
+	keywordPopups[row.Id] = { name = row.Name, description = description }
 end
 
 -- tweak to allow multiline to maintain GGG's paragraph breaks

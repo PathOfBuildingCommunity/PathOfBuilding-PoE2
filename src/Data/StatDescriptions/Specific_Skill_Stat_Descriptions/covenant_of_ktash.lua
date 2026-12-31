@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Covenant Buff grants a Soul to all Minions within the Covenant on Kill"
+				text="Covenant [Buff] grants a [SoulEaterMonster|Soul] to all [Minion|Minions] within the Covenant on Kill"
 			}
 		},
 		stats={
@@ -27,7 +27,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Covenant Buff grants {0}% more Minion Damage"
+				text="Covenant [Buff] grants {0}% more [Minion] Damage"
 			},
 			[2]={
 				[1]={
@@ -40,7 +40,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Covenant Buff grants {0}% less Minion Damage"
+				text="Covenant [Buff] grants {0}% less [Minion] Damage"
 			}
 		},
 		stats={
@@ -56,7 +56,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Covenant Buff grants Recover {0}% of maximum Energy Shield on Kill"
+				text="Covenant [Buff] grants Recover {0}% of maximum [EnergyShield|Energy Shield] on Kill"
 			},
 			[2]={
 				[1]={
@@ -69,7 +69,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Covenant Buff grants Lose {0}% of maximum Energy Shield on Kill"
+				text="Covenant [Buff] grants Lose {0}% of maximum [EnergyShield|Energy Shield] on Kill"
 			}
 		},
 		stats={
@@ -151,7 +151,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Covenant"
+				text="[Limit] {0} Covenant"
 			},
 			[2]={
 				limit={
@@ -160,7 +160,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Covenants"
+				text="[Limit] {0} Covenants"
 			}
 		},
 		stats={

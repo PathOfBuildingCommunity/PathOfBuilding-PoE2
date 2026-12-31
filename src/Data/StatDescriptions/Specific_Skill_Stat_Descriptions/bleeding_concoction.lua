@@ -51,7 +51,7 @@ return {
 						[2]=99
 					}
 				},
-				text="{0}% chance to Aggravate Bleeding on Hit"
+				text="{0}% chance to [Aggravate] [Bleeding] on [Hit]"
 			},
 			[2]={
 				limit={
@@ -60,7 +60,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Aggravate Bleeding on Hit"
+				text="[Aggravate] [Bleeding] on [Hit]"
 			}
 		},
 		stats={

@@ -15,7 +15,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Shocked Ground radius is {0} metre"
+				text="[ShockedGround|Shocked Ground] radius is {0} metre"
 			},
 			[2]={
 				[1]={
@@ -28,7 +28,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Shocked Ground radius is {0} metres"
+				text="[ShockedGround|Shocked Ground] radius is {0} metres"
 			}
 		},
 		stats={
@@ -52,7 +52,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Creates Shocked Ground with a {1} second duration"
+				text="Creates [ShockedGround|Shocked Ground] with a {1} second duration"
 			},
 			[2]={
 				[1]={
@@ -69,7 +69,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Has a {0}% chance to create Shocked Ground with a {1} second duration"
+				text="Has a {0}% chance to create [ShockedGround|Shocked Ground] with a {1} second duration"
 			},
 			[3]={
 				[1]={
@@ -86,7 +86,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Creates Shocked Ground with a {1} second duration"
+				text="Creates [ShockedGround|Shocked Ground] with a {1} second duration"
 			},
 			[4]={
 				[1]={
@@ -103,7 +103,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Has a {0}% chance to create Shocked Ground with a {1} second duration"
+				text="Has a {0}% chance to create [ShockedGround|Shocked Ground] with a {1} second duration"
 			}
 		},
 		stats={

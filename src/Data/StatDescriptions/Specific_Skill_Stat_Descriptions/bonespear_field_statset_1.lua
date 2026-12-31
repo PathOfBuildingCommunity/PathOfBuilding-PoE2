@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Impale Magnitude"
+				text="{0}% more [Impale] [BuffMagnitude|Magnitude]"
 			},
 			[2]={
 				[1]={
@@ -24,7 +24,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Impale Magnitude"
+				text="{0}% less [Impale] [BuffMagnitude|Magnitude]"
 			}
 		},
 		stats={

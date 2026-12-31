@@ -225,7 +225,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Cannot Drench enemies above level {0}"
+				text="Cannot [Drenched|Drench] enemies above level {0}"
 			}
 		},
 		stats={
@@ -261,7 +261,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Drenched lingers on targets for a {0} second duration"
+				text="[Drenched] lingers on targets for a {0} second duration"
 			}
 		},
 		stats={
@@ -284,7 +284,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Thunderstorm"
+				text="[Limit] {0} Thunderstorm"
 			},
 			[2]={
 				limit={
@@ -293,7 +293,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Thunderstorms"
+				text="[Limit] {0} Thunderstorms"
 			}
 		},
 		stats={

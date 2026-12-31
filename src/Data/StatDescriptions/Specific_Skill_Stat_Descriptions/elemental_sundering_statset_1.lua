@@ -94,7 +94,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more damage with Hits for pulses originating\nfrom a Unique enemy"
+				text="{0}% more damage with [Hit|Hits] for pulses originating\nfrom a [Rarity|Unique] enemy"
 			},
 			[2]={
 				[1]={
@@ -107,7 +107,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less damage with Hits for pulses originating\nfrom a Unique enemy"
+				text="{0}% less damage with [Hit|Hits] for pulses originating\nfrom a [Rarity|Unique] enemy"
 			}
 		},
 		stats={

@@ -15,7 +15,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0} second duration between Element randomisations"
+				text="{0} second duration between [ElementalDamage|Element] randomisations"
 			}
 		},
 		stats={
@@ -38,7 +38,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff grants {0}% more damage with the affected Element"
+				text="[Buff] grants {0}% more damage with the affected [ElementalDamage|Element]"
 			},
 			[2]={
 				[1]={
@@ -51,7 +51,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Buff grants {0}% less damage with the affected Element"
+				text="[Buff] grants {0}% less damage with the affected [ElementalDamage|Element]"
 			}
 		},
 		stats={

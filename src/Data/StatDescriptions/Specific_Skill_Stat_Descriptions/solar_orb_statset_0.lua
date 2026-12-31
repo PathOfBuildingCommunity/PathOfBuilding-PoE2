@@ -55,7 +55,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Orb duration is {0} second"
+				text="[Orb] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -68,7 +68,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Orb duration is {0} seconds"
+				text="[Orb] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -91,7 +91,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Solar Orb"
+				text="[Limit] {0} Solar Orb"
 			},
 			[2]={
 				limit={
@@ -100,7 +100,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Solar Orbs"
+				text="[Limit] {0} Solar Orbs"
 			}
 		},
 		stats={

@@ -36,7 +36,7 @@ return {
 						[2]=0
 					}
 				},
-				text="{0:+d} metre to Chilling radius"
+				text="{0:+d} metre to [Chill|Chilling] radius"
 			},
 			[2]={
 				[1]={
@@ -53,7 +53,7 @@ return {
 						[2]=0
 					}
 				},
-				text="{0:+d} metres to Chilling radius"
+				text="{0:+d} metres to [Chill|Chilling] radius"
 			},
 			[3]={
 				[1]={
@@ -70,7 +70,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Chilling radius is {0} metre"
+				text="[Chill|Chilling] radius is {0} metre"
 			},
 			[4]={
 				[1]={
@@ -87,7 +87,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Chilling radius is {0} metres"
+				text="[Chill|Chilling] radius is {0} metres"
 			}
 		},
 		stats={
@@ -108,7 +108,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Frenzy-Charged fragment duration is {0} second"
+				text="[Charges|Frenzy-Charged] fragment duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -121,7 +121,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Frenzy-Charged fragment duration is {0} seconds"
+				text="[Charges|Frenzy-Charged] fragment duration is {0} seconds"
 			}
 		},
 		stats={

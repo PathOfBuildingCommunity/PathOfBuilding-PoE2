@@ -22,7 +22,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Blinds monsters within {0} metre radius"
+				text="[Blind|Blinds] monsters within {0} metre radius"
 			}
 		},
 		stats={

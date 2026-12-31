@@ -26,7 +26,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Triggers after you take a total of {0} Lightning Hit Damage"
+				text="[Trigger|Triggers] after you take a total of {0} [Lightning] [Hit|Hit Damage]"
 			}
 		},
 		stats={

@@ -22,7 +22,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Whirlwind radius is {0} metre"
+				text="[Whirlwind] radius is {0} metre"
 			},
 			[2]={
 				[1]={
@@ -35,7 +35,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Whirlwind radius is {0} metres"
+				text="[Whirlwind] radius is {0} metres"
 			}
 		},
 		stats={
@@ -71,7 +71,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Elemental Whirlwinds Gain {0}% of damage as damage of the corresponding Type"
+				text="Elemental [Whirlwind|Whirlwinds] [Gain] {0}% of damage as damage of the corresponding [ElementalDamage|Type]"
 			}
 		},
 		stats={

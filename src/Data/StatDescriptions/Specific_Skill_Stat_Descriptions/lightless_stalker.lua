@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Lightless Stalker's Hits put targets under the Watcher's Gaze for 6 seconds\n{0}% Surpassing chance per enemy Power to Trigger Foul Eye Minion when you or your Minions kill an enemy under the Watcher's Gaze"
+				text="Lightless Stalker's [Hit|Hits] put targets under the Watcher's Gaze for 6 seconds\n{0}% [Surpassing] chance per enemy [Power] to [Trigger] Foul Eye [Minion] when you or your [Minion|Minions] kill an enemy under the Watcher's Gaze"
 			}
 		},
 		stats={
@@ -27,7 +27,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% chance to Trigger Foul Eye when you or your Minions Hit a Rare or Unique enemy under the Watcher's Gaze"
+				text="{0}% chance to [Trigger] Foul Eye when you or your [Minion|Minions] [Hit] a [Rarity|Rare or Unique] enemy under the Watcher's Gaze"
 			}
 		},
 		stats={

@@ -91,7 +91,7 @@ return {
 						[2]=1
 					}
 				},
-				text="DNT-UNUSED Limit {0} Bell"
+				text="[DNT-UNUSED] [Limit] {0} Bell"
 			},
 			[2]={
 				limit={
@@ -100,7 +100,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="DNT-UNUSED Limit {0} Bells"
+				text="[DNT-UNUSED] [Limit] {0} Bells"
 			}
 		},
 		stats={

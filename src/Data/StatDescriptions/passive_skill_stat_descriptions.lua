@@ -77,7 +77,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} to Strength"
+				text="{0:+d} to [Strength]"
 			}
 		},
 		stats={
@@ -93,7 +93,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Strength"
+				text="{0}% increased [Strength]"
 			},
 			[2]={
 				[1]={
@@ -106,7 +106,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Strength"
+				text="{0}% reduced [Strength]"
 			}
 		},
 		stats={
@@ -122,7 +122,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} to Dexterity"
+				text="{0:+d} to [Dexterity]"
 			}
 		},
 		stats={
@@ -138,7 +138,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Dexterity"
+				text="{0}% increased [Dexterity]"
 			},
 			[2]={
 				[1]={
@@ -151,7 +151,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Dexterity"
+				text="{0}% reduced [Dexterity]"
 			}
 		},
 		stats={
@@ -167,7 +167,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} to Intelligence"
+				text="{0:+d} to [Intelligence]"
 			}
 		},
 		stats={
@@ -183,7 +183,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Intelligence"
+				text="{0}% increased [Intelligence]"
 			},
 			[2]={
 				[1]={
@@ -196,7 +196,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Intelligence"
+				text="{0}% reduced [Intelligence]"
 			}
 		},
 		stats={
@@ -252,7 +252,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} to Maximum Endurance Charges"
+				text="{0:+d} to Maximum [Charges|Endurance Charges]"
 			}
 		},
 		stats={
@@ -268,7 +268,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} to Maximum Frenzy Charges"
+				text="{0:+d} to Maximum [Charges|Frenzy Charges]"
 			}
 		},
 		stats={
@@ -284,7 +284,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} to Maximum Power Charges"
+				text="{0:+d} to Maximum [Charges|Power Charges]"
 			}
 		},
 		stats={
@@ -316,7 +316,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain a Frenzy Charge on kill"
+				text="Gain a [Charges|Frenzy Charge] on kill"
 			}
 		},
 		stats={
@@ -332,7 +332,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Converts all Evasion Rating to Armour"
+				text="[StatConversion|Converts] all [Evasion|Evasion Rating] to [Armour]"
 			}
 		},
 		stats={
@@ -364,7 +364,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Convert 100% of maximum Energy Shield to maximum Mana\nMana Costs are Doubled"
+				text="[StatConversion|Convert] 100% of maximum [EnergyShield|Energy Shield] to maximum Mana\nMana Costs are Doubled"
 			}
 		},
 		stats={
@@ -380,7 +380,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Your Totem Limit is doubled\nNo Charge requirement for placing Totems\nTotems reserve 75 Spirit each"
+				text="Your [Totem] [Limit] is doubled\nNo [Charges|Charge] requirement for placing [Totem|Totems]\n[Totem|Totems] reserve 75 [Spirit] each"
 			}
 		},
 		stats={
@@ -444,7 +444,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Can Evade all Hits\n75% less Evasion Rating"
+				text="Can [Evasion|Evade] all Hits\n75% less [Evasion] Rating"
 			}
 		},
 		stats={
@@ -460,7 +460,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Deal 20% more Damage for 8 seconds when you are Hit by an Enemy when on Low Life\nHits against you have 50% more Critical Damage Bonus"
+				text="Deal 20% more Damage for 8 seconds when you are [Hit] by an Enemy when on [LowLife|Low Life]\nHits against you have 50% more [CriticalDamageBonus|Critical Damage Bonus]"
 			}
 		},
 		stats={
@@ -476,7 +476,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Projectile Attack Hits deal up to 30% more Damage to targets at the start of their movement, dealing less Damage to targets as the projectile travels farther"
+				text="Projectile [Attack] Hits deal up to 30% more Damage to targets at the start of their movement, dealing less Damage to targets as the projectile travels farther"
 			}
 		},
 		stats={
@@ -492,7 +492,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="If you would gain a Charge, Allies in your Presence gain that Charge instead"
+				text="If you would gain a [Charges|Charge], [Allies] in your [Presence] gain that [Charges|Charge] instead"
 			}
 		},
 		stats={
@@ -508,7 +508,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="You have no Mana\nSkill Mana Costs Converted to Life Costs"
+				text="You have no Mana\nSkill Mana Costs [StatConversion|Converted] to Life Costs"
 			}
 		},
 		stats={
@@ -524,7 +524,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minions Explode when reduced to Low Life, dealing 33% of their Life as Fire Damage to surrounding Enemies"
+				text="Minions Explode when reduced to [LowLife|Low Life], dealing 33% of their Life as Fire Damage to surrounding Enemies"
 			}
 		},
 		stats={
@@ -540,7 +540,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Create Lightning Infusion Remnants instead of Fire\nCreate Cold Infusion Remnants instead of Lightning\nCreate Fire Infusion Remnants instead of Cold"
+				text="Create [Lightning] [ElementalInfusion|Infusion] [Remnant|Remnants] instead of [Fire]\nCreate [Cold] [ElementalInfusion|Infusion] [Remnant|Remnants] instead of [Lightning]\nCreate [Fire] [ElementalInfusion|Infusion] [Remnant|Remnants] instead of [Cold]"
 			}
 		},
 		stats={
@@ -556,7 +556,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Maximum Life is 1\nImmune to Chaos Damage and Bleeding"
+				text="Maximum Life is 1\nImmune to [Chaos] Damage and [Bleeding]"
 			}
 		},
 		stats={
@@ -572,7 +572,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="50% more amount of Life Leeched\nLeech Life 67% less quickly\nCannot Recover Life other than from Leech\nLife Leech effects are not removed when Unreserved Life is Filled"
+				text="50% more amount of [LifeLeech|Life Leeched]\n[LifeLeech|Leech Life] 67% less quickly\nCannot Recover Life other than from [LifeLeech|Leech]\n[LifeLeech|Life Leech] effects are not removed when [Reservation|Unreserved] Life is Filled"
 			}
 		},
 		stats={
@@ -588,7 +588,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Critical Hit Chance"
+				text="{0}% increased [Critical|Critical Hit Chance]"
 			},
 			[2]={
 				[1]={
@@ -601,7 +601,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Critical Hit Chance"
+				text="{0}% reduced [Critical|Critical Hit Chance]"
 			}
 		},
 		stats={
@@ -617,7 +617,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d}% Chance to Block Attack Damage while wielding a Staff"
+				text="{0:+d}% Chance to Block [Attack] Damage while wielding a Staff"
 			}
 		},
 		stats={
@@ -633,7 +633,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="All Damage is taken from Mana before Life\n50% less Mana Recovery Rate"
+				text="All [DamageTypes|Damage] is taken from Mana before Life\n50% less Mana Recovery Rate"
 			}
 		},
 		stats={
@@ -649,7 +649,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Accuracy Rating is Doubled\nNever deal Critical Hits"
+				text="[Accuracy] Rating is Doubled\nNever deal [Critical|Critical Hits]"
 			}
 		},
 		stats={
@@ -665,7 +665,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Cannot be Light Stunned\nHits taken while Sprinting only cause 35% Heavy Stun buildup\nMovement Speed bonus from Sprinting is halved"
+				text="Cannot be [LightStun|Light Stunned]\n[Hit|Hits] taken while [Sprint|Sprinting] only cause 35% [HeavyStunPlayer|Heavy Stun] buildup\nMovement Speed bonus from [Sprint|Sprinting] is halved"
 			}
 		},
 		stats={
@@ -697,7 +697,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} to Strength and Dexterity"
+				text="{0:+d} to [Strength|Strength] and [Dexterity|Dexterity]"
 			}
 		},
 		stats={
@@ -713,7 +713,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} to Strength and Intelligence"
+				text="{0:+d} to [Strength|Strength] and [Intelligence|Intelligence]"
 			}
 		},
 		stats={
@@ -729,7 +729,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} to Dexterity and Intelligence"
+				text="{0:+d} to [Dexterity|Dexterity] and [Intelligence|Intelligence]"
 			}
 		},
 		stats={
@@ -745,7 +745,7 @@ return {
 						[2]=99
 					}
 				},
-				text="{0}% chance to Blind Enemies on Hit"
+				text="{0}% chance to [Blind] Enemies on [Hit]"
 			},
 			[2]={
 				limit={
@@ -754,7 +754,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Blind Enemies on Hit"
+				text="[Blind] Enemies on [Hit]"
 			}
 		},
 		stats={
@@ -774,7 +774,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Skills fire an additional Projectile"
+				text="Skills fire an additional [Projectile|Projectile]"
 			},
 			[2]={
 				limit={
@@ -787,7 +787,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Skills fire {1} additional Projectiles"
+				text="Skills fire {1} additional [Projectile|Projectiles]"
 			}
 		},
 		stats={
@@ -881,7 +881,7 @@ return {
 						[2]=99
 					}
 				},
-				text="{0}% chance to create Consecrated Ground on kill, lasting 8 seconds"
+				text="{0}% chance to create [ConsecratedGround|Consecrated Ground] on kill, lasting 8 seconds"
 			},
 			[2]={
 				limit={
@@ -890,7 +890,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Create Consecrated Ground on kill, lasting 8 seconds"
+				text="Create [ConsecratedGround|Consecrated Ground] on kill, lasting 8 seconds"
 			}
 		},
 		stats={
@@ -910,7 +910,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="-{0} second to base Energy Shield Recharge delay"
+				text="-{0} second to base [ESRecharge|Energy Shield Recharge] delay"
 			},
 			[2]={
 				[1]={
@@ -923,7 +923,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="-{0} seconds to base Energy Shield Recharge delay"
+				text="-{0} seconds to base [ESRecharge|Energy Shield Recharge] delay"
 			}
 		},
 		stats={
@@ -939,7 +939,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Non-Persistent Area Fire Skills are Detonators"
+				text="Non-[Persistent] Area [Fire] Skills are [Detonator|Detonators]"
 			}
 		},
 		stats={
@@ -955,7 +955,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Gain {0} Life Flask Charge per 2% Life spent"
+				text="Gain {0} Life [Flask] Charge per 2% Life spent"
 			},
 			[2]={
 				limit={
@@ -964,7 +964,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain {0} Life Flask Charges per 2% Life spent"
+				text="Gain {0} Life [Flask] Charges per 2% Life spent"
 			}
 		},
 		stats={
@@ -980,7 +980,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ancestral Boost has {0}% increased effect on your skills used by Totems"
+				text="[AncestralBoost|Ancestral Boost] has {0}% increased effect on your skills used by [Totem|Totems]"
 			},
 			[2]={
 				[1]={
@@ -993,7 +993,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Ancestral Boost has {0}% reduced effect on your skills used by Totems"
+				text="[AncestralBoost|Ancestral Boost] has {0}% reduced effect on your skills used by [Totem|Totems]"
 			}
 		},
 		stats={
@@ -1009,7 +1009,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Armour, Evasion and Energy Shield"
+				text="{0}% increased [Armour], [Evasion] and [EnergyShield|Energy Shield]"
 			},
 			[2]={
 				[1]={
@@ -1022,7 +1022,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Armour, Evasion and Energy Shield"
+				text="{0}% reduced [Armour], [Evasion] and [EnergyShield|Energy Shield]"
 			}
 		},
 		stats={
@@ -1042,7 +1042,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Adaptations have a duration of {0} second"
+				text="[Adaptation|Adaptations] have a duration of {0} second"
 			},
 			[2]={
 				[1]={
@@ -1055,7 +1055,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Adaptations have a duration of {0} seconds"
+				text="[Adaptation|Adaptations] have a duration of {0} seconds"
 			}
 		},
 		stats={
@@ -1071,7 +1071,7 @@ return {
 						[2]=99
 					}
 				},
-				text="{0}% Chance to build an additional Combo on Hit"
+				text="{0}% Chance to build an additional [Combo] on [Hit]"
 			},
 			[2]={
 				limit={
@@ -1080,7 +1080,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Build an additional Combo on Hit"
+				text="Build an additional [Combo] on [Hit]"
 			}
 		},
 		stats={
@@ -1096,7 +1096,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="+{0}% to Maximum Elemental Resistances while you have a Totem"
+				text="+{0}% to [MaximumResistances|Maximum Elemental Resistances] while you have a [Totem]"
 			}
 		},
 		stats={
@@ -1112,7 +1112,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Bleeding you inflict on Pinned Enemies is Aggravated"
+				text="[Bleeding] you inflict on [Pinned] Enemies is [Aggravate|Aggravated]"
 			}
 		},
 		stats={
@@ -1128,7 +1128,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Armour from Equipped Boots while you have a Totem"
+				text="{0}% more [Armour] from Equipped Boots while you have a [Totem]"
 			},
 			[2]={
 				[1]={
@@ -1141,7 +1141,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Armour from Equipped Boots while you have a Totem"
+				text="{0}% less [Armour] from Equipped Boots while you have a [Totem]"
 			}
 		},
 		stats={
@@ -1157,7 +1157,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Damage against Rare and Unique enemies"
+				text="{0}% more Damage against [Rarity|Rare] and [Rarity|Unique] enemies"
 			},
 			[2]={
 				[1]={
@@ -1170,7 +1170,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Damage against Rare and Unique enemies"
+				text="{0}% less Damage against [Rarity|Rare] and [Rarity|Unique] enemies"
 			}
 		},
 		stats={
@@ -1218,7 +1218,7 @@ return {
 						[2]=1
 					}
 				},
-				text="You secretly entered the Lord's Labyrinth, taking its defences for your own:\nTrigger Dart Traps when one of your Hazards detonate"
+				text="You secretly entered the Lord's Labyrinth, taking its defences for your own:\n[Trigger] Dart Traps when one of your [Hazard|Hazards] detonate"
 			}
 		},
 		stats={
@@ -1234,7 +1234,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Grants Thaumaturgical Dynamism"
+				text="Grants [ThaumaturgicalDynamism|Thaumaturgical Dynamism]"
 			}
 		},
 		stats={
@@ -1250,7 +1250,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gem Quality grants Socketed Skills an additional effect"
+				text="Gem [Quality] grants Socketed Skills an additional effect"
 			}
 		},
 		stats={
@@ -1266,7 +1266,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Skills detonated by Detonators deal {0}% more Damage"
+				text="Skills detonated by [Detonator|Detonators] deal {0}% more Damage"
 			}
 		},
 		stats={
@@ -1282,7 +1282,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Damaging Spells consume a Power Charge if able to trigger Abyssal Apparition"
+				text="Damaging [Spell|Spells] consume a [Charges|Power Charge] if able to trigger Abyssal Apparition"
 			}
 		},
 		stats={
@@ -1298,7 +1298,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Skeletal Minions you would create instead grant you Umbral Souls for each Minion you would have created"
+				text="Skeletal [Minion|Minions] you would create instead grant you [LichSkeletalBuff|Umbral Souls] for each [Minion] you would have created"
 			}
 		},
 		stats={
@@ -1318,7 +1318,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Your Strikes are Vampirically Boosted once every {0} seconds"
+				text="Your [Strike|Strikes] are [VampiricBoost|Vampirically Boosted] once every {0} seconds"
 			}
 		},
 		stats={
@@ -1334,7 +1334,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Walk the Paths Not Taken"
+				text="Walk the [OraclePaths|Paths Not Taken]"
 			}
 		},
 		stats={
@@ -1350,7 +1350,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="DNT-UNUSED Ignites you inflict have up to {0}% more Magnitude, at random"
+				text="[DNT-UNUSED] [Ignite|Ignites] you inflict have up to {0}% more [BuffMagnitude|Magnitude], at random"
 			}
 		},
 		stats={
@@ -1395,7 +1395,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain an additional {0} Spirit for each empty available Charm slot you have"
+				text="Gain an additional {0} [Spirit] for each empty available [Charm] slot you have"
 			}
 		},
 		stats={
@@ -1411,7 +1411,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Every 2 Rage also grants {0}% more Spell damage"
+				text="Every 2 [Rage] also grants {0}% more [Spell] damage"
 			}
 		},
 		stats={
@@ -1427,7 +1427,7 @@ return {
 						[2]=-100
 					}
 				},
-				text="Cannot cause Immobilisation buildup"
+				text="Cannot cause [Immobilised|Immobilisation] buildup"
 			},
 			[2]={
 				limit={
@@ -1436,7 +1436,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Immobilisation buildup"
+				text="{0}% more [Immobilised|Immobilisation] buildup"
 			},
 			[3]={
 				[1]={
@@ -1449,7 +1449,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Immobilisation buildup"
+				text="{0}% less [Immobilised|Immobilisation] buildup"
 			}
 		},
 		stats={
@@ -1465,7 +1465,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Targets Cursed by you have at least {0}% of Life Reserved"
+				text="Targets [Curse|Cursed] by you have at least {0}% of Life [Reservation|Reserved]"
 			}
 		},
 		stats={
@@ -1481,7 +1481,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Attack Speed while you have a Totem"
+				text="{0}% increased [Attack] Speed while you have a [Totem]"
 			}
 		},
 		stats={
@@ -1501,7 +1501,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Regenerate {0}% of your maximum Rage per second"
+				text="Regenerate {0}% of your maximum [Rage] per second"
 			}
 		},
 		stats={
@@ -1517,7 +1517,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Magnitude of Bleeding for each time you have Hit an Enemy Recently, up to 50%"
+				text="{0}% increased [BuffMagnitude|Magnitude] of [Bleeding] for each time you have [Hit] an Enemy [Recently], up to 50%"
 			}
 		},
 		stats={
@@ -1533,7 +1533,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Magnitude of Bleeding you inflict if you have consumed Bleeding Recently"
+				text="{0}% increased [BuffMagnitude|Magnitude] of [Bleeding] you inflict if you have consumed Bleeding [Recently]"
 			}
 		},
 		stats={
@@ -1561,7 +1561,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="On Hitting an Enemy while a Life Flask is at full Charges, {0}% of its Charges are consumed\nGain {1}% of damage as Physical damage for {2} second per Charge consumed this way"
+				text="On [Hit|Hitting] an Enemy while a Life [Flask] is at full Charges, {0}% of its Charges are consumed\n[Gain] {1}% of damage as [Physical] damage for {2} second per Charge consumed this way"
 			},
 			[2]={
 				[1]={
@@ -1582,7 +1582,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="On Hitting an Enemy while a Life Flask is at full Charges, {0}% of its Charges are consumed\nGain {1}% of damage as Physical damage for {2} seconds per Charge consumed this way"
+				text="On [Hit|Hitting] an Enemy while a Life [Flask] is at full Charges, {0}% of its Charges are consumed\n[Gain] {1}% of damage as [Physical] damage for {2} seconds per Charge consumed this way"
 			}
 		},
 		stats={
@@ -1600,7 +1600,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Brinerot Arc Chains an additional time"
+				text="Brinerot Arc [Chain|Chains] an additional time"
 			},
 			[2]={
 				limit={
@@ -1609,7 +1609,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Brinerot Ars Chains {0} additional times"
+				text="Brinerot Ars [Chain|Chains] {0} additional times"
 			}
 		},
 		stats={
@@ -1625,7 +1625,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Conduit of the Stormy Seas also Triggers Brinerot Arc when you use a Strike within its radius"
+				text="Conduit of the Stormy Seas also [Trigger|Triggers] Brinerot Arc when you use a [Strike] within its radius"
 			}
 		},
 		stats={
@@ -1641,7 +1641,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="You can equip a Focus while wielding a Staff"
+				text="You can equip a [Focus] while wielding a [Staff]"
 			}
 		},
 		stats={
@@ -1657,7 +1657,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="You can equip a Wand while wielding a Bow"
+				text="You can equip a [Wand] while wielding a [Bow]"
 			}
 		},
 		stats={
@@ -1673,7 +1673,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain Combo from all Attack Hits"
+				text="Gain [Combo] from all [Attack] [Hit|Hits]"
 			}
 		},
 		stats={
@@ -1689,7 +1689,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="All Flames of Chayula that you manifest are Blue"
+				text="All [FlamesOfChayula|Flames of Chayula] that you manifest are [BlueFlamesOfChayula|Blue]"
 			}
 		},
 		stats={
@@ -1705,7 +1705,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="All Flames of Chayula that you manifest are Purple"
+				text="All [FlamesOfChayula|Flames of Chayula] that you manifest are [PurpleFlamesOfChayula|Purple]"
 			}
 		},
 		stats={
@@ -1721,7 +1721,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="All Flames of Chayula that you manifest are Red"
+				text="All [FlamesOfChayula|Flames of Chayula] that you manifest are [RedFlamesOfChayula|Red]"
 			}
 		},
 		stats={
@@ -1737,7 +1737,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Enemies Cannot Leech Life From you while you have a Totem"
+				text="Enemies Cannot [Leech] Life From you while you have a [Totem]"
 			}
 		},
 		stats={
@@ -1753,7 +1753,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Cannot inflict non-Necrotic Poison on targets already inflicted with non-Necrotic Poison"
+				text="Cannot inflict non-[NecroticPoison|Necrotic] [Poison] on targets already inflicted with non-[NecroticPoison|Necrotic] [Poison]"
 			}
 		},
 		stats={
@@ -1769,7 +1769,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="DNT-UNUSED Your Melee Totems have {0}% chance for (some elemental ailments but not all of them because this fundamentally can't work with poise effects) to be inflicted on them instead of Allies in their presence"
+				text="[DNT-UNUSED] Your Melee [Totem|Totems] have {0}% chance for (some elemental ailments but not all of them because this fundamentally can't work with poise effects) to be inflicted on them instead of [Allies|Allies] in their presence"
 			}
 		},
 		stats={
@@ -1785,7 +1785,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% chance for Damage with Hits to be Lucky"
+				text="{0}% chance for Damage with [Hit|Hits] to be [Lucky]"
 			}
 		},
 		stats={
@@ -1801,7 +1801,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% chance to gain an Owl Feather on Critical Hit"
+				text="{0}% chance to gain an Owl Feather on [Critical|Critical Hit]"
 			}
 		},
 		stats={
@@ -1817,7 +1817,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="+{0}% to Chaos Resistance while you have a Totem"
+				text="+{0}% to [Resistances|Chaos Resistance] while you have a [Totem]"
 			}
 		},
 		stats={
@@ -1833,7 +1833,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Skills have {0}% chance to not remove Charges but still count as consuming them"
+				text="Skills have {0}% chance to not remove [Charges|Charges] but still count as consuming them"
 			}
 		},
 		stats={
@@ -1849,7 +1849,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased duration of Chill inflicted on you while you have a Totem"
+				text="{0}% increased duration of [Chill] inflicted on you while you have a [Totem]"
 			},
 			[2]={
 				[1]={
@@ -1862,7 +1862,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced duration of Chill inflicted on you while you have a Totem"
+				text="{0}% reduced duration of [Chill] inflicted on you while you have a [Totem]"
 			}
 		},
 		stats={
@@ -1878,7 +1878,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Magnitude of Chill you inflict"
+				text="{0}% increased [BuffMagnitude|Magnitude] of [Chill] you inflict"
 			},
 			[2]={
 				[1]={
@@ -1891,7 +1891,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Magnitude of Chill you inflict"
+				text="{0}% reduced [BuffMagnitude|Magnitude] of [Chill] you inflict"
 			}
 		},
 		stats={
@@ -1940,7 +1940,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Grants Sands of Time"
+				text="Grants [Chronobuff|Sands of Time]"
 			}
 		},
 		stats={
@@ -1957,7 +1957,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="4 seconds after being Damaged by an Enemy Hit, take Damage equal to {0}% of that Hit's Damage"
+				text="4 seconds after being Damaged by an Enemy [Hit], take Damage equal to {0}% of that [Hit]'s Damage"
 			}
 		},
 		stats={
@@ -1973,7 +1973,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="+{0}% to Cold Resistance while you have a Totem"
+				text="+{0}% to [Resistances|Cold Resistance] while you have a [Totem]"
 			}
 		},
 		stats={
@@ -1993,7 +1993,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Remove Corrupted Blood equal to {0}% of your maximum Life per second"
+				text="Remove [CorruptedBlood|Corrupted Blood] equal to {0}% of your maximum Life per second"
 			}
 		},
 		stats={
@@ -2025,7 +2025,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% chance for Remnants you create to grant their effects twice"
+				text="{0}% chance for [Remnant|Remnants] you create to grant their effects twice"
 			}
 		},
 		stats={
@@ -2041,7 +2041,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Your Hits are Crushing Blows"
+				text="Your [Hit|Hits] are [CrushingBlow|Crushing Blows]"
 			}
 		},
 		stats={
@@ -2057,7 +2057,7 @@ return {
 						[2]=99
 					}
 				},
-				text="{0}% of Current Energy Shield also grants Physical Damage reduction"
+				text="{0}% of Current [EnergyShield|Energy Shield] also grants [Physical|Physical Damage] reduction"
 			},
 			[2]={
 				limit={
@@ -2066,7 +2066,7 @@ return {
 						[2]=100
 					}
 				},
-				text="Current Energy Shield also grants Physical Damage reduction"
+				text="Current [EnergyShield|Energy Shield] also grants [Physical|Physical Damage] reduction"
 			},
 			[3]={
 				limit={
@@ -2075,7 +2075,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% of Current Energy Shield also grants Physical Damage reduction"
+				text="{0}% of Current [EnergyShield|Energy Shield] also grants [Physical|Physical Damage] reduction"
 			}
 		},
 		stats={
@@ -2091,7 +2091,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Damage of Enemies Hitting you is Unlucky"
+				text="Damage of Enemies [Hit|Hitting] you is [Unlucky]"
 			}
 		},
 		stats={
@@ -2107,7 +2107,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% chance to Daze Enemies whose Hits you Block with a Raised Shield"
+				text="{0}% chance to [Daze] Enemies whose [Hit|Hits] you [Block] with a [ActiveBlocking|Raised] [Shield]"
 			}
 		},
 		stats={
@@ -2123,7 +2123,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="DNT-UNUSED Enable Living Bomb"
+				text="[DNT-UNUSED] Enable Living Bomb"
 			}
 		},
 		stats={
@@ -2155,7 +2155,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="DNT-UNUSED Enable Explosive Teleport"
+				text="[DNT-UNUSED] Enable Explosive Teleport"
 			}
 		},
 		stats={
@@ -2171,7 +2171,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="DNT-UNUSED Enable Hand Slam"
+				text="[DNT-UNUSED] Enable Hand Slam"
 			}
 		},
 		stats={
@@ -2187,7 +2187,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="DNT-UNUSED Enable Knife Toss"
+				text="[DNT-UNUSED] Enable Knife Toss"
 			}
 		},
 		stats={
@@ -2203,7 +2203,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Attribute Passive Skills can instead grant 5% increased Damage\nAttribute Passive Skills can instead grant 5% increased Armour, Evasion and Energy Shield\nAttribute Passive Skills can instead grant 5% increased Cost Efficiency"
+				text="Attribute Passive Skills can instead grant 5% increased Damage\nAttribute Passive Skills can instead grant 5% increased [Armour], [Evasion] and [EnergyShield|Energy Shield]\nAttribute Passive Skills can instead grant 5% increased Cost [Efficiency]"
 			}
 		},
 		stats={
@@ -2235,7 +2235,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Double Adaptation Effect"
+				text="Double [Adaptation] Effect"
 			}
 		},
 		stats={
@@ -2267,7 +2267,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} to Limit for Elemental Skills"
+				text="{0:+d} to [Limit] for [ElementalDamage|Elemental] Skills"
 			}
 		},
 		stats={
@@ -2287,7 +2287,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Fissures created by Empowered Attacks create Jagged Ground with a radius of {0} metres at the end of the Fissures"
+				text="Fissures created by [Empowered] Attacks create [JaggedGround|Jagged Ground] with a radius of {0} metres at the end of the Fissures"
 			},
 			[2]={
 				[1]={
@@ -2300,7 +2300,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Fissures created by Empowered Attacks create Jagged Ground with a radius of {0} metres at the end of the Fissures"
+				text="Fissures created by [Empowered] Attacks create [JaggedGround|Jagged Ground] with a radius of {0} metres at the end of the Fissures"
 			}
 		},
 		stats={
@@ -2316,7 +2316,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Enemies killed by your Melee Totems have a {0}% chance to Explode, dealing 25% of their maximum Life as Fire Damage"
+				text="Enemies killed by your [Melee] [Totem|Totems] have a {0}% chance to Explode, dealing 25% of their maximum Life as [Fire] Damage"
 			}
 		},
 		stats={
@@ -2352,7 +2352,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Exposure you inflict does not expire on Enemies affected by an Elemental Ailment"
+				text="[Exposure] you inflict does not expire on Enemies affected by an [ElementalAilments|Elemental Ailment]"
 			}
 		},
 		stats={
@@ -2368,7 +2368,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hits against you have {0}% increased Critical Damage Bonus while you have a Totem"
+				text="[Hit|Hits] against you have {0}% increased [CriticalDamageBonus|Critical Damage Bonus] while you have a [Totem]"
 			},
 			[2]={
 				[1]={
@@ -2381,7 +2381,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Hits against you have {0}% reduced Critical Damage Bonus while you have a Totem"
+				text="[Hit|Hits] against you have {0}% reduced [CriticalDamageBonus|Critical Damage Bonus] while you have a [Totem]"
 			}
 		},
 		stats={
@@ -2397,7 +2397,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="+{0}% to Fire Resistance while you have a Totem"
+				text="+{0}% to [Resistances|Fire Resistance] while you have a [Totem]"
 			}
 		},
 		stats={
@@ -2471,7 +2471,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased bonuses gained from Equipped Focus"
+				text="{0}% increased bonuses gained from Equipped [Focus]"
 			},
 			[2]={
 				[1]={
@@ -2484,7 +2484,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced bonuses gained from Equipped Focus"
+				text="{0}% reduced bonuses gained from Equipped [Focus]"
 			}
 		},
 		stats={
@@ -2500,7 +2500,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain {0} Volatility on inflicting an Elemental Ailment"
+				text="Gain {0} [Volatility] on inflicting an [ElementalAilments|Elemental Ailment]"
 			}
 		},
 		stats={
@@ -2516,7 +2516,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="You have Onslaught while at maximum Satiated"
+				text="You have [Onslaught] while at maximum [Satiated]"
 			}
 		},
 		stats={
@@ -2532,7 +2532,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain 1 Satiated each second while standing on Blood Ground"
+				text="Gain 1 [Satiated] each second while standing on [BloodGround|Blood Ground]"
 			},
 			[2]={
 				[1]={
@@ -2545,7 +2545,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain 1 Satiated each {0} seconds while standing on Blood Ground"
+				text="Gain 1 [Satiated] each {0} seconds while standing on [BloodGround|Blood Ground]"
 			}
 		},
 		stats={
@@ -2561,7 +2561,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain {0} Rage when you kill a Bleeding Enemy"
+				text="Gain {0} [Rage] when you kill a [Bleeding] Enemy"
 			}
 		},
 		stats={
@@ -2577,7 +2577,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain {0} Rage on Melee Hit if you've spent a Frenzy Charge Recently"
+				text="Gain {0} [Rage] on [Melee] [Hit] if you've spent a [Charges|Frenzy Charge] [Recently]"
 			}
 		},
 		stats={
@@ -2593,7 +2593,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain {0} Rage when you summon a Totem"
+				text="Gain {0} [Rage] when you summon a [Totem]"
 			}
 		},
 		stats={
@@ -2609,7 +2609,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Unlocks: Soul Contracts\nUnique Bosses drop Prospero's Coins when slain\nYou can equip up to 2 Prospero's Coins"
+				text="Unlocks: Soul Contracts\n[Rarity|Unique] Bosses drop Prospero's Coins when slain\nYou can equip up to 2 Prospero's Coins"
 			}
 		},
 		stats={
@@ -2625,7 +2625,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hit damage is taken from Mana before Life if your current Mana is higher than your current Life"
+				text="[Hit] damage is taken from Mana before Life if your current Mana is higher than your current Life"
 			}
 		},
 		stats={
@@ -2641,7 +2641,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased duration of Ignites inflicted on you while you have a Totem"
+				text="{0}% increased duration of [Ignite|Ignites] inflicted on you while you have a [Totem]"
 			},
 			[2]={
 				[1]={
@@ -2654,7 +2654,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced duration of Ignites inflicted on you while you have a Totem"
+				text="{0}% reduced duration of [Ignite|Ignites] inflicted on you while you have a [Totem]"
 			}
 		},
 		stats={
@@ -2670,7 +2670,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Take no Damage from Volatility"
+				text="Take no Damage from [Volatility]"
 			}
 		},
 		stats={
@@ -2686,7 +2686,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Impale Magnitude per Impale you have extracted in the past 8 seconds, up to 40%"
+				text="{0}% increased [Impale] [BuffMagnitude|Magnitude] per [Impale] you have extracted in the past 8 seconds, up to 40%"
 			}
 		},
 		stats={
@@ -2702,7 +2702,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Impales inflicted are Spectral"
+				text="[Impale|Impales] inflicted are [SpectralImpale|Spectral]"
 			}
 		},
 		stats={
@@ -2718,7 +2718,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain Elemental Archon when you cast a Spell while on High Infernal Flame"
+				text="Gain [ElementalArchon|Elemental Archon] when you cast a [Spell] while on [HighInfernalFlame|High Infernal Flame]"
 			}
 		},
 		stats={
@@ -2734,7 +2734,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Elemental Archon does not expire while on High Infernal Flame"
+				text="[ElementalArchon|Elemental Archon] does not expire while on [HighInfernalFlame|High Infernal Flame]"
 			}
 		},
 		stats={
@@ -2750,7 +2750,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Lose Elemental Archon on reaching maximum Infernal Flame"
+				text="Lose [ElementalArchon|Elemental Archon] on reaching maximum Infernal Flame"
 			}
 		},
 		stats={
@@ -2766,7 +2766,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Enemies you Kill inflict {0}% of their Decay on another enemy within 3 metres"
+				text="Enemies you Kill inflict {0}% of their [Decay] on another enemy within 3 metres"
 			}
 		},
 		stats={
@@ -2782,7 +2782,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="You can have two Companions of different types\n30% more Reservation Efficiency of Companion Skills\n20% less Reservation Efficiency of non-Companion Skills"
+				text="You can have two [Companion|Companions] of different types\n30% more [Reservation] [Efficiency] of [Companion] Skills\n20% less [Reservation] [Efficiency] of non-[Companion] Skills"
 			}
 		},
 		stats={
@@ -2798,7 +2798,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Modifiers which add a percentage of maximum Energy Shield to your Stun or Ailment Threshold add a percentage of maximum Mana to your Stun or Ailment Threshold instead"
+				text="Modifiers which add a percentage of maximum [EnergyShield|Energy Shield] to your [StunThreshold|Stun] or [AilmentThreshold|Ailment Threshold] add a percentage of maximum Mana to your [StunThreshold|Stun] or [AilmentThreshold|Ailment Threshold] instead"
 			}
 		},
 		stats={
@@ -2814,7 +2814,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="You can equip a Wand while wielding a Bow\n50% less bonuses gained from Equipped Wand"
+				text="You can equip a [Wand] while wielding a [Bow]\n50% less bonuses gained from [Equipped] [Wand]"
 			}
 		},
 		stats={
@@ -2830,7 +2830,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Dodge Roll cannot Avoid Damage\nTake 30% less Damage from Hits while Dodge Rolling"
+				text="Dodge Roll cannot Avoid Damage\nTake 30% less [Hit|Damage from Hits] while Dodge Rolling"
 			}
 		},
 		stats={
@@ -2846,7 +2846,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Bleeding you inflict is Aggravated\nBase Bleeding Duration is 1 second\n50% more Magnitude of Bleeding you inflict"
+				text="[Bleeding] you inflict is [Aggravate|Aggravated]\nBase [Bleeding] Duration is 1 second\n50% more [BuffMagnitude|Magnitude] of [Bleeding] you inflict"
 			}
 		},
 		stats={
@@ -2894,7 +2894,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="You can wield Two-Handed Axes, Maces and Swords in one hand\nTriple Attribute requirements of Martial Weapons\nInherent Life granted by Strength is halved"
+				text="You can wield [Two-Handed] [Axe|Axes], [Mace|Maces] and [Sword|Swords] in one hand\nTriple [Attributes|Attribute] requirements of [MartialWeapon|Martial Weapons]\nInherent Life granted by [Strength] is halved"
 			}
 		},
 		stats={
@@ -2910,7 +2910,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Withered you inflict also increases Chaos Hit Damage Taken\nYou deal no Damage over Time"
+				text="[Withered] you inflict also increases [Chaos] [Hit] Damage Taken\nYou deal no Damage over Time"
 			}
 		},
 		stats={
@@ -2926,7 +2926,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Excess Life Recovery from Regeneration is applied to Energy Shield\nEnergy Shield does not Recharge"
+				text="Excess Life Recovery from Regeneration is applied to [EnergyShield|Energy Shield]\n[EnergyShield|Energy Shield] does not Recharge"
 			}
 		},
 		stats={
@@ -2942,7 +2942,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Leech recovers based on Chaos Damage as well as Physical Damage"
+				text="[Leech] recovers based on [Chaos] Damage as well as [Physical] Damage"
 			}
 		},
 		stats={
@@ -2958,7 +2958,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Life Leeched from Empowered Attacks is Instant"
+				text="Life [LifeLeech|Leeched] from [Empowered] Attacks is Instant"
 			}
 		},
 		stats={
@@ -3003,7 +3003,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="+{0}% to Lightning Resistance while you have a Totem"
+				text="+{0}% to [Resistances|Lightning Resistance] while you have a [Totem]"
 			}
 		},
 		stats={
@@ -3019,7 +3019,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Increases and Reductions to Mana Regeneration Rate also apply to Rage Regeneration Rate"
+				text="Increases and Reductions to Mana Regeneration Rate also apply to [Rage] Regeneration Rate"
 			}
 		},
 		stats={
@@ -3035,7 +3035,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Maximum Block chance is {0}%"
+				text="Maximum [Block] chance is {0}%"
 			}
 		},
 		stats={
@@ -3051,7 +3051,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased maximum Darkness per 1% Chaos Resistance"
+				text="{0}% increased maximum Darkness per 1% [Chaos|Chaos Resistance]"
 			}
 		},
 		stats={
@@ -3067,7 +3067,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Your Melee Totems can be Overgrown\n\nSkills used by Overgrown Totems have:\nFissures Branch an additional time\nStrikes deal Splash Damage\nSlams have 20% chance to cause an additional Aftershock"
+				text="Your Melee [Totem|Totems] can be [Plant|Overgrown]\n\nSkills used by [Plant|Overgrown] [Totem|Totems] have:\nFissures Branch an additional time\n[Strike|Strikes] deal [MeleeSplash|Splash Damage]\n[Slam|Slams] have 20% chance to cause an additional [Aftershock]"
 			}
 		},
 		stats={
@@ -3083,7 +3083,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Your Melee Totems can be Overgrown\n\nSkills used by Overgrown Totems have:\nFissures Branch an additional time\nStrikes deal Splash Damage\nSlams have 25% chance to cause an additional Aftershock"
+				text="Your Melee [Totem|Totems] can be [Plant|Overgrown]\n\nSkills used by [Plant|Overgrown] [Totem|Totems] have:\nFissures Branch an additional time\n[Strike|Strikes] deal [MeleeSplash|Splash Damage]\n[Slam|Slams] have 25% chance to cause an additional [Aftershock]"
 			}
 		},
 		stats={
@@ -3099,7 +3099,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="DNT-UNUSED Remove nearby Enemy Elemental Ground Effects when you summon a Melee Totem"
+				text="[DNT-UNUSED] Remove nearby Enemy [ElementalGround|Elemental Ground Effects] when you summon a Melee [Totem|Totem]"
 			}
 		},
 		stats={
@@ -3115,7 +3115,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="DNT-UNUSED {0}% chance to create Jagged Ground around Melee Totems you summon"
+				text="[DNT-UNUSED] {0}% chance to create [JaggedGround|Jagged Ground] around Melee [Totem|Totems] you summon"
 			}
 		},
 		stats={
@@ -3131,7 +3131,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minions Gain {0}% of Elemental Damage as Extra Chaos Damage"
+				text="[Minion|Minions] [Gain] {0}% of Elemental Damage as Extra Chaos Damage"
 			}
 		},
 		stats={
@@ -3147,7 +3147,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Your Molten Fissures Aftershock every 4 seconds"
+				text="Your [MoltenFissure|Molten Fissures] [Aftershock] every 4 seconds"
 			}
 		},
 		stats={
@@ -3163,7 +3163,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Movement Speed Penalty while Blocking"
+				text="{0}% increased Movement Speed Penalty while [ActiveBlocking|Blocking]"
 			},
 			[2]={
 				[1]={
@@ -3176,7 +3176,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Movement Speed Penalty while Blocking"
+				text="{0}% reduced Movement Speed Penalty while [ActiveBlocking|Blocking]"
 			}
 		},
 		stats={
@@ -3192,7 +3192,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Attacks Empowered by Owl Feathers have {0}% more Critical Damage Bonus"
+				text="[Attack|Attacks] [Empowered] by Owl Feathers have {0}% more [CriticalDamageBonus|Critical Damage Bonus]"
 			}
 		},
 		stats={
@@ -3208,7 +3208,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Skills have {0:+d} to Rage cost"
+				text="Skills have {0:+d} to [Rage] cost"
 			}
 		},
 		stats={
@@ -3224,7 +3224,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} to Maximum Rage"
+				text="{0:+d} to Maximum [Rage]"
 			}
 		},
 		stats={
@@ -3264,7 +3264,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="For each colour of Socketed Support Gem that is most numerous, gain:\nRed: Hits against you have no Critical Damage Bonus\nBlue: Skills have {1}% more cost\nGreen: {2}% more Movement Speed Penalty from using Skills while Moving"
+				text="For each colour of Socketed Support Gem that is most numerous, gain:\nRed: [Hit|Hits] against you have no [CriticalDamageBonus|Critical Damage Bonus]\nBlue: Skills have {1}% more cost\nGreen: {2}% more Movement Speed Penalty from using Skills while Moving"
 			},
 			[2]={
 				[1]={
@@ -3285,7 +3285,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="For each colour of Socketed Support Gem that is most numerous, gain:\nRed: Hits against you have no Critical Damage Bonus\nBlue: Skills have {1}% less cost\nGreen: {2}% more Movement Speed Penalty from using Skills while Moving"
+				text="For each colour of Socketed Support Gem that is most numerous, gain:\nRed: [Hit|Hits] against you have no [CriticalDamageBonus|Critical Damage Bonus]\nBlue: Skills have {1}% less cost\nGreen: {2}% more Movement Speed Penalty from using Skills while Moving"
 			},
 			[3]={
 				[1]={
@@ -3310,7 +3310,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="For each colour of Socketed Support Gem that is most numerous, gain:\nRed: Hits against you have no Critical Damage Bonus\nBlue: Skills have {1}% less cost\nGreen: {2}% less Movement Speed Penalty from using Skills while Moving"
+				text="For each colour of Socketed Support Gem that is most numerous, gain:\nRed: [Hit|Hits] against you have no [CriticalDamageBonus|Critical Damage Bonus]\nBlue: Skills have {1}% less cost\nGreen: {2}% less Movement Speed Penalty from using Skills while Moving"
 			},
 			[4]={
 				[1]={
@@ -3331,7 +3331,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="For each colour of Socketed Support Gem that is most numerous, gain:\nRed: Hits against you have no Critical Damage Bonus\nBlue: Skills have {1}% more cost\nGreen: {2}% less Movement Speed Penalty from using Skills while Moving"
+				text="For each colour of Socketed Support Gem that is most numerous, gain:\nRed: [Hit|Hits] against you have no [CriticalDamageBonus|Critical Damage Bonus]\nBlue: Skills have {1}% more cost\nGreen: {2}% less Movement Speed Penalty from using Skills while Moving"
 			}
 		},
 		stats={
@@ -3349,7 +3349,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Non-Necrotic Poison you inflict has {0}% chance to be re-inflicted as Necrotic Poison after expiring, with an unscalable duration of 16 seconds"
+				text="Non-[NecroticPoison|Necrotic] [Poison] you inflict has {0}% chance to be re-inflicted as [NecroticPoison|Necrotic Poison] after expiring, with an unscalable duration of 16 seconds"
 			}
 		},
 		stats={
@@ -3365,7 +3365,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain {0}% of Damage as Extra Cold Damage while you have a Totem"
+				text="[Gain] {0}% of Damage as Extra [Cold] Damage while you have a [Totem]"
 			}
 		},
 		stats={
@@ -3381,7 +3381,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Skills that have consumed a Frenzy Charge Gain {0}% of Damage as Extra Cold Damage"
+				text="Skills that have consumed a [Charges|Frenzy Charge] [Gain] {0}% of Damage as Extra [Cold] Damage"
 			}
 		},
 		stats={
@@ -3397,7 +3397,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain {0}% of Damage as Extra Fire Damage while you have a Totem"
+				text="[Gain] {0}% of Damage as Extra [Fire] Damage while you have a [Totem]"
 			}
 		},
 		stats={
@@ -3413,7 +3413,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Skills that have consumed a Frenzy Charge Gain {0}% of Damage as Extra Fire Damage"
+				text="Skills that have consumed a [Charges|Frenzy Charge] [Gain] {0}% of Damage as Extra [Fire] Damage"
 			}
 		},
 		stats={
@@ -3429,7 +3429,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain {0}% of Damage as Extra Lightning Damage while you have a Totem"
+				text="[Gain] {0}% of Damage as Extra [Lightning] Damage while you have a [Totem]"
 			}
 		},
 		stats={
@@ -3445,7 +3445,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Skills that have consumed a Frenzy Charge Gain {0}% of Damage as Extra Lightning Damage"
+				text="Skills that have consumed a [Charges|Frenzy Charge] [Gain] {0}% of Damage as Extra [Lightning] Damage"
 			}
 		},
 		stats={
@@ -3461,7 +3461,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Non-Unique Time-Lost Jewels have {0}% increased radius"
+				text="Non-[Rarity|Unique] Time-Lost [Jewel|Jewels] have {0}% increased radius"
 			}
 		},
 		stats={
@@ -3485,7 +3485,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Traps Triggered by breaking Stealth grant bonuses to the skills they Trigger based on order Triggered:\nFirst Trap: {0}% increased Damage\nSecond Trap: {1}% increased Immobilisation Buildup\nThird Trap: {2}% increased Magnitude of Non-Damaging Ailments"
+				text="[Trap|Traps] [Trigger|Triggered] by breaking [Stealth] grant bonuses to the skills they [Trigger] based on order [Trigger|Triggered]:\nFirst [Trap]: {0}% increased Damage\nSecond [Trap]: {1}% increased [Immobilised|Immobilisation] Buildup\nThird [Trap]: {2}% increased [BuffMagnitude|Magnitude] of [NonDamagingAilments|Non-Damaging Ailments]"
 			}
 		},
 		stats={
@@ -3511,7 +3511,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Traps Triggered by breaking Stealth grant bonuses to the skills they Trigger based on order Triggered:\nFirst Trap: {0}% chance for Damage with Hits to be Lucky\nSecond Trap: {1}% chance for Damage with Hits to be Lucky\nThird Trap: {2}% chance for Damage with Hits to be Lucky"
+				text="[Trap|Traps] [Trigger|Triggered] by breaking [Stealth] grant bonuses to the skills they [Trigger] based on order [Trigger|Triggered]:\nFirst [Trap]: {0}% chance for Damage with [Hit|Hits] to be [Lucky]\nSecond [Trap]: {1}% chance for Damage with [Hit|Hits] to be [Lucky]\nThird [Trap]: {2}% chance for Damage with [Hit|Hits] to be [Lucky]"
 			}
 		},
 		stats={
@@ -3537,7 +3537,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Traps Triggered by breaking Stealth gain bonuses based on order Triggered:\nFirst Trap: {0:+d}% Surpassing chance to Rearm\nSecond Trap: {1:+d}% Surpassing chance to Rearm\nThird Trap: {2:+d}% Surpassing chance to Rearm"
+				text="[Trap|Traps] [Trigger|Triggered] by breaking [Stealth] gain bonuses based on order [Trigger|Triggered]:\nFirst [Trap]: {0:+d}% [Surpassing] chance to [Rearm]\nSecond [Trap]: {1:+d}% [Surpassing] chance to [Rearm]\nThird [Trap]: {2:+d}% [Surpassing] chance to [Rearm]"
 			}
 		},
 		stats={
@@ -3580,7 +3580,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Your Offerings can target Enemies in Culling range"
+				text="Your [Offering|Offerings] can target Enemies in [CullingStrike|Culling] range"
 			}
 		},
 		stats={
@@ -3596,7 +3596,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Your Offerings affect you instead of your Minions"
+				text="Your [Offering|Offerings] affect you instead of your [Minion|Minions]"
 			}
 		},
 		stats={
@@ -3612,7 +3612,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Inevitable Critical Hits"
+				text="[InevitableCriticalHits|Inevitable Critical Hits]"
 			}
 		},
 		stats={
@@ -3686,7 +3686,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Slams used by Totems are Ancestrally Boosted, no more than once every {0} seconds for each Totem"
+				text="[Slam|Slams] used by [Totem|Totems] are [AncestralBoost|Ancestrally Boosted], no more than once every {0} seconds for each [Totem]"
 			}
 		},
 		stats={
@@ -3702,7 +3702,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Physical Damage"
+				text="{0}% increased [Physical] Damage"
 			},
 			[2]={
 				[1]={
@@ -3715,7 +3715,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Physical Damage"
+				text="{0}% reduced [Physical] Damage"
 			}
 		},
 		stats={
@@ -3731,7 +3731,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Physical Spell Critical Hits build Pin"
+				text="[Physical] [Spell] [Critical] [Hit|Hits] build [Pinned|Pin]"
 			}
 		},
 		stats={
@@ -3747,7 +3747,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="DNT-UNUSED Projectile Attacks always Chain to Marked Enemies with {0}% increased Chaining Distance"
+				text="[DNT-UNUSED] [Projectile] [Attack|Attacks] always [Chain] to [Mark|Marked] Enemies with {0}% increased [Chain|Chaining Distance]"
 			}
 		},
 		stats={
@@ -3763,7 +3763,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain {0} Rage when you use a Life Flask"
+				text="Gain {0} [Rage] when you use a Life [Flask]"
 			}
 		},
 		stats={
@@ -3779,7 +3779,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="DNT-UNUSED Freeze you inflict has up to {0}% increased duration, at random"
+				text="[DNT-UNUSED] [Freeze] you inflict has up to {0}% increased duration, at random"
 			}
 		},
 		stats={
@@ -3795,7 +3795,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Consuming Redblade-Forged causes a Forged Mirage to Echo the Strike"
+				text="Consuming Redblade-Forged causes a Forged Mirage to [Echo] the [Strike]"
 			}
 		},
 		stats={
@@ -3815,7 +3815,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Remnants you create reappear once, {0} second after being collected"
+				text="[Remnant|Remnants] you create reappear once, {0} second after being collected"
 			},
 			[2]={
 				[1]={
@@ -3828,7 +3828,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Remnants you create reappear once, {0} seconds after being collected"
+				text="[Remnant|Remnants] you create reappear once, {0} seconds after being collected"
 			}
 		},
 		stats={
@@ -3844,7 +3844,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Sacrificing Energy Shield does not interrupt Recharge"
+				text="[Sacrifice|Sacrificing] [EnergyShield|Energy Shield] does not interrupt [ESRecharge|Recharge]"
 			}
 		},
 		stats={
@@ -3860,7 +3860,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased duration of Shock inflicted on you while you have a Totem"
+				text="{0}% increased duration of [Shock] inflicted on you while you have a [Totem]"
 			},
 			[2]={
 				[1]={
@@ -3873,7 +3873,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced duration of Shock inflicted on you while you have a Totem"
+				text="{0}% reduced duration of [Shock] inflicted on you while you have a [Totem]"
 			}
 		},
 		stats={
@@ -3889,7 +3889,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Magnitude of Shock you inflict"
+				text="{0}% increased [BuffMagnitude|Magnitude] of [Shock|Shock] you inflict"
 			},
 			[2]={
 				[1]={
@@ -3902,7 +3902,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Magnitude of Shock you inflict"
+				text="{0}% reduced [BuffMagnitude|Magnitude] of [Shock|Shock] you inflict"
 			}
 		},
 		stats={
@@ -3918,7 +3918,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased cost of Skills per Soul Core in your equipment"
+				text="{0}% increased cost of Skills per [SoulCore|Soul Core] in your equipment"
 			},
 			[2]={
 				[1]={
@@ -3931,7 +3931,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced cost of Skills per Soul Core in your equipment"
+				text="{0}% reduced cost of Skills per [SoulCore|Soul Core] in your equipment"
 			}
 		},
 		stats={
@@ -3947,7 +3947,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Skills gain {0} Glory when you use a Boosted Skill"
+				text="Skills gain {0} [Glory] when you use a [Boosted|Boosted Skill]"
 			}
 		},
 		stats={
@@ -3963,7 +3963,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Slowing Potency of Debuffs on You while you have a Totem"
+				text="{0}% increased [Slow|Slowing] Potency of [Debuff|Debuffs] on You while you have a [Totem|Totem]"
 			},
 			[2]={
 				[1]={
@@ -3976,7 +3976,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Slowing Potency of Debuffs on You while you have a Totem"
+				text="{0}% reduced [Slow|Slowing] Potency of [Debuff|Debuffs] on You while you have a [Totem|Totem]"
 			}
 		},
 		stats={
@@ -3996,7 +3996,7 @@ return {
 						[2]=0
 					}
 				},
-				text="Sacrifice {0}% of maximum Energy Shield when you Cast a Spell"
+				text="[Sacrifice] {0}% of maximum [EnergyShield|Energy Shield] when you Cast a [Spell]"
 			},
 			[2]={
 				limit={
@@ -4009,7 +4009,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Sacrifice {0}% of maximum Energy Shield when you Cast a Spell\nSpells for which this Sacrifice was fully made deal {1}% more Damage"
+				text="[Sacrifice] {0}% of maximum [EnergyShield|Energy Shield] when you Cast a [Spell]\n[Spell|Spells] for which this [Sacrifice] was fully made deal {1}% more Damage"
 			},
 			[3]={
 				[1]={
@@ -4026,7 +4026,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Sacrifice {0}% of maximum Energy Shield when you Cast a Spell\nSpells for which this Sacrifice was fully made deal {1}% less Damage"
+				text="[Sacrifice] {0}% of maximum [EnergyShield|Energy Shield] when you Cast a [Spell]\n[Spell|Spells] for which this [Sacrifice] was fully made deal {1}% less Damage"
 			}
 		},
 		stats={
@@ -4043,7 +4043,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Your Energy Shield starts at zero"
+				text="Your [EnergyShield|Energy Shield] starts at zero"
 			}
 		},
 		stats={
@@ -4059,7 +4059,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% Surpassing chance to extract an additional Impale"
+				text="{0}% [Surpassing] chance to extract an additional [Impale]"
 			}
 		},
 		stats={
@@ -4075,7 +4075,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Totems you place grant Embankment Auras"
+				text="[Totem|Totems] you place grant [TacticianTotemBuff|Embankment Auras]"
 			}
 		},
 		stats={
@@ -4091,7 +4091,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Create 3 Tempests with 40% less Durability\nTempests no longer copy Projectiles"
+				text="Create 3 Tempests with 40% less Durability\nTempests no longer copy [Projectile|Projectiles]"
 			}
 		},
 		stats={
@@ -4107,7 +4107,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Tempests destroyed by Projectiles Trigger Icy Slam under enemies within their radius"
+				text="Tempests destroyed by [Projectile|Projectiles] [Trigger] Icy Slam under enemies within their radius"
 			}
 		},
 		stats={
@@ -4123,7 +4123,7 @@ return {
 						[2]=100
 					}
 				},
-				text="Molten Eruptions grant Redblade-Forged on Hit"
+				text="Molten Eruptions grant Redblade-Forged on [Hit]"
 			},
 			[2]={
 				limit={
@@ -4132,7 +4132,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Molten Eruptions have a {0}% chance to grant Redblade-Forged on Hit"
+				text="Molten Eruptions have a {0}% chance to grant Redblade-Forged on [Hit]"
 			}
 		},
 		stats={
@@ -4148,7 +4148,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Every Rage also grants {0}% increased Totem Damage"
+				text="Every [Rage] also grants {0}% increased [Totem|Totem] Damage"
 			},
 			[2]={
 				[1]={
@@ -4161,7 +4161,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Every Rage also grants {0}% reduced Totem Damage"
+				text="Every [Rage] also grants {0}% reduced [Totem|Totem] Damage"
 			}
 		},
 		stats={
@@ -4181,7 +4181,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="DNT-UNUSED Jagged Ground created when you summon a Melee Totem lasts {0} seconds"
+				text="[DNT-UNUSED] [JaggedGround|Jagged Ground] created when you summon a Melee [Totem] lasts {0} seconds"
 			}
 		},
 		stats={
@@ -4197,7 +4197,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Every Rage also grants {0}% increased Totem Stun Buildup"
+				text="Every [Rage] also grants {0}% increased [Totem|Totem] [Stun] Buildup"
 			},
 			[2]={
 				[1]={
@@ -4210,7 +4210,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Every Rage also grants {0}% reduced Totem Stun Buildup"
+				text="Every [Rage] also grants {0}% reduced [Totem|Totem] [Stun] Buildup"
 			}
 		},
 		stats={
@@ -4230,7 +4230,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Your Totems apply Ravenous on Hit for {0} seconds"
+				text="Your [Totem|Totems] apply [Ravenous] on [Hit] for {0} seconds"
 			}
 		},
 		stats={
@@ -4246,7 +4246,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Your Totems cannot die if they have been Summoned Recently"
+				text="Your [Totem|Totems] cannot die if they have been Summoned [Recently]"
 			}
 		},
 		stats={
@@ -4266,7 +4266,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Your Totems grant Onslaught to allies in their Presence if they have been Summoned for {0} seconds"
+				text="Your [Totem|Totems] grant [Onslaught] to allies in their [Presence] if they have been Summoned for {0} seconds"
 			}
 		},
 		stats={
@@ -4282,7 +4282,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Critical Damage Bonus with Traps"
+				text="{0}% increased [CriticalDamageBonus|Critical Damage Bonus] with [Trap|Traps]"
 			}
 		},
 		stats={
@@ -4298,7 +4298,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Grants Unravelling"
+				text="Grants [UnravellingBuff|Unravelling]"
 			}
 		},
 		stats={
@@ -4314,7 +4314,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased bonuses gained from Equipped Wand"
+				text="{0}% increased bonuses gained from Equipped [Wand]"
 			},
 			[2]={
 				[1]={
@@ -4327,7 +4327,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced bonuses gained from Equipped Wand"
+				text="{0}% reduced bonuses gained from Equipped [Wand]"
 			}
 		},
 		stats={
@@ -4343,7 +4343,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Your Warcries cause your Molten Fissures to Aftershock"
+				text="Your [Warcry|Warcries] cause your [MoltenFissure|Molten Fissures] to [Aftershock]"
 			}
 		},
 		stats={
@@ -4359,7 +4359,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} to maximum Runic Ward per 5 Armour and Evasion on Equipped Body Armour"
+				text="{0:+d} to maximum [Ward|Runic Ward] per 5 [ItemArmour|Armour] and [ItemEvasion|Evasion] on [Equipped] Body Armour"
 			}
 		},
 		stats={
@@ -4375,7 +4375,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} to maximum Runic Ward per 5 Energy Shield on Equipped Body Armour"
+				text="{0:+d} to maximum [Ward|Runic Ward] per 5 [ItemEnergyShield|Energy Shield] on [Equipped] Body Armour"
 			}
 		},
 		stats={
@@ -4391,7 +4391,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Companions gain added Attack damage equal to {0}% of your main hand Weapon's damage"
+				text="[Companion|Companions] gain added [Attack] damage equal to {0}% of your main hand Weapon's damage"
 			}
 		},
 		stats={
@@ -4407,7 +4407,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain added Cold Attack damage equal to {0}% of thrown weapon's Cold damage"
+				text="Gain added [Cold] [Attack] damage equal to {0}% of thrown weapon's [Cold] damage"
 			}
 		},
 		stats={
@@ -4423,7 +4423,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain added Fire Attack damage equal to {0}% of thrown weapon's Fire damage"
+				text="Gain added [Fire] [Attack] damage equal to {0}% of thrown weapon's [Fire] damage"
 			}
 		},
 		stats={
@@ -4439,7 +4439,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain added Lightning Attack damage equal to {0}% of thrown weapon's Lightning damage"
+				text="Gain added [Lightning] [Attack] damage equal to {0}% of thrown weapon's [Lightning] damage"
 			}
 		},
 		stats={
@@ -4455,7 +4455,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Damaging Attacks which do not already consume Endurance Charges consume an Endurance Charges if able to deal {0}% more Damage"
+				text="Damaging [Attack|Attacks] which do not already consume [Charges|Endurance Charges] consume an [Charges|Endurance Charges] if able to deal {0}% more Damage"
 			},
 			[2]={
 				[1]={
@@ -4468,7 +4468,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Damaging Attacks which do not already consume Endurance Charges consume an Endurance Charges if able to deal {0}% less Damage"
+				text="Damaging [Attack|Attacks] which do not already consume [Charges|Endurance Charges] consume an [Charges|Endurance Charges] if able to deal {0}% less Damage"
 			}
 		},
 		stats={
@@ -4484,7 +4484,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% of Armour also applies to Elemental Damage while you have a Totem"
+				text="{0}% of [Armour] also applies to [ElementalDamage|Elemental Damage] while you have a [Totem]"
 			}
 		},
 		stats={
@@ -4500,7 +4500,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Chaos area damage dealt when Extracting Impales inflicts Neurotoxin"
+				text="[Chaos] area damage dealt when Extracting [Impale|Impales] inflicts [Neurotoxin]"
 			}
 		},
 		stats={
@@ -4536,7 +4536,7 @@ return {
 						[2]=0
 					}
 				},
-				text="Chosen Skill has {0}% increased Runic Ward Cost Efficiency and no base Reservation"
+				text="Chosen Skill has {0}% increased [Ward|Runic Ward] Cost [Efficiency] and no base Reservation"
 			}
 		},
 		stats={
@@ -4553,7 +4553,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Offerings created by Culling Enemies have {0}% increased Effect per Power of Culled Enemy"
+				text="[Offering|Offerings] created by [CullingStrike|Culling] Enemies have {0}% increased [BuffEffect|Effect] per [Power] of [CullingStrike|Culled] Enemy"
 			}
 		},
 		stats={
@@ -4594,7 +4594,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain no inherent bonus from Dexterity\n1% increased Armour per 2 Dexterity"
+				text="Gain no inherent bonus from [Dexterity]\n1% increased [Armour|Armour] per 2 Dexterity"
 			}
 		},
 		stats={
@@ -4610,7 +4610,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="5% of Physical Damage prevented Recouped as Energy Shield per monster Power\nEnergy Shield does not Recharge\nYou cannot Recover Energy Shield from Regeneration\nYou cannot Recover Energy Shield to above Armour"
+				text="5% of [Physical] Damage prevented [Recoup|Recouped] as [EnergyShield|Energy Shield] per monster [Power]\n[EnergyShield|Energy Shield] does not [ESRecharge|Recharge]\nYou cannot Recover [EnergyShield|Energy Shield] from Regeneration\nYou cannot Recover [EnergyShield|Energy Shield] to above [Armour]"
 			}
 		},
 		stats={
@@ -4626,7 +4626,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain no inherent bonus from Intelligence\n1% increased Evasion Rating per 2 Intelligence"
+				text="Gain no inherent bonus from [Intelligence]\n1% increased [Evasion|Evasion Rating] per 2 Intelligence"
 			}
 		},
 		stats={
@@ -4642,7 +4642,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain no inherent bonus from Strength\n1% increased Energy Shield per 2 Strength"
+				text="Gain no inherent bonus from [Strength]\n1% increased [EnergyShield|Energy Shield] per 2 Strength"
 			}
 		},
 		stats={
@@ -4658,7 +4658,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="When taking damage from Hits, 20% of Life Loss is prevented, then 150% of Life Loss prevented this way is Lost over 4 seconds"
+				text="When taking damage from [Hit|Hits], 20% of Life Loss is prevented, then 150% of Life Loss prevented this way is Lost over 4 seconds"
 			}
 		},
 		stats={
@@ -4674,7 +4674,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Invocation Skills instead Trigger Spells every 2 seconds\nInvocation Skills cannot gain Energy while Triggering Spells\nInvoked Spells consume 50% less Energy"
+				text="[Invoke|Invocation] Skills instead [Trigger] [Spell|Spells] every 2 seconds\n[Invoke|Invocation] Skills cannot gain [Energy] while [Trigger|Triggering] [Spell|Spells]\n[Invoke|Invoked] Spells consume 50% less [Energy]"
 			}
 		},
 		stats={
@@ -4690,7 +4690,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Attack Projectiles always inflict Bleeding and Maim, and Knock Back Enemies\nProjectiles cannot Pierce, Fork or Chain"
+				text="[Attack] Projectiles always inflict Bleeding and Maim, and Knock Back Enemies\nProjectiles cannot Pierce, Fork or Chain"
 			}
 		},
 		stats={
@@ -4706,7 +4706,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="You are Blind\nBlind does not affect your Light Radius\n25% more Melee Critical Hit Chance while Blinded"
+				text="You are Blind\nBlind does not affect your Light Radius\n25% more [Melee] [Critical|Critical Hit] Chance while Blinded"
 			}
 		},
 		stats={
@@ -4738,7 +4738,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain Power Charges instead of Frenzy Charges\nGain Frenzy Charges instead of Endurance Charges\nGain Endurance Charges instead of Power Charges"
+				text="Gain [Charges|Power Charges] instead of [Charges|Frenzy Charges]\nGain [Charges|Frenzy Charges] instead of [Charges|Endurance Charges]\nGain [Charges|Endurance Charges] instead of [Charges|Power Charges]"
 			}
 		},
 		stats={
@@ -4754,7 +4754,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="You have no Spirit\nBase Maximum Nightguard is 100\n+10 to Maximum Nightguard per Level\nIf you would lose Energy Shield or Life from taking Damage, Reserve that much Nightguard instead if able\nNightguard Reservation lasts for 5 seconds"
+				text="You have no [Spirit]\nBase Maximum Nightguard is 100\n+10 to Maximum Nightguard per Level\nIf you would lose [EnergyShield|Energy Shield] or Life from taking Damage, [Reservation|Reserve] that much Nightguard instead if able\nNightguard [Reservation] lasts for 5 seconds"
 			}
 		},
 		stats={
@@ -4770,7 +4770,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Every second, Consume a nearby Corpse to Recover 5% of maximum Life and Mana\n10% more Damage taken if you haven't Consumed a Corpse Recently"
+				text="Every second, Consume a nearby Corpse to Recover 5% of maximum Life and Mana\n10% more Damage taken if you haven't Consumed a Corpse [Recently]"
 			}
 		},
 		stats={
@@ -4802,7 +4802,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Cannot Recover Energy Shield to above Armour\n3% of Physical Damage prevented from Hits Recently is Regenerated as Energy Shield per second"
+				text="Cannot Recover [EnergyShield|Energy Shield] to above Armour\n3% of Physical Damage prevented from Hits Recently is Regenerated as [EnergyShield|Energy Shield] per second"
 			}
 		},
 		stats={
@@ -4818,7 +4818,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="100% more Maximum Rage\nRegenerate 1 Rage per second per 4 Rage spent Recently\nNo Rage effect"
+				text="100% more Maximum [Rage]\nRegenerate 1 [Rage] per second per 4 [Rage] spent [Recently]\nNo [Rage] effect"
 			}
 		},
 		stats={
@@ -4834,7 +4834,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Skills that have dealt a Critical Hit in the past 8 seconds deal 40% more Elemental Damage with Hits\nYour Critical Hits do not deal extra Damage"
+				text="Skills that have dealt a [Critical|Critical Hit] in the past 8 seconds deal 40% more Elemental Damage with Hits\nYour [Critical|Critical Hits] do not deal extra Damage"
 			}
 		},
 		stats={
@@ -4850,7 +4850,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Your Companions use your Life Flasks when reaching Low Life"
+				text="Your [Companion|Companions] use your Life [Flask|Flasks] when reaching [LowLife|Low Life]"
 			}
 		},
 		stats={
@@ -4866,7 +4866,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Life Recovery from Flasks also applies to Energy Shield\n30% less Life Recovery from Flasks"
+				text="Life Recovery from [Flask|Flasks] also applies to Energy Shield\n30% less Life Recovery from [Flask|Flasks]"
 			}
 		},
 		stats={
@@ -4882,7 +4882,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Life Recharges instead of Energy Shield\n50% less Life Recovery from Flasks"
+				text="Life [LifeRecharge|Recharges] instead of [ESRecharge|Energy Shield]\n50% less Life Recovery from [Flask|Flasks]"
 			}
 		},
 		stats={
@@ -4898,7 +4898,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Fire Spells Convert 100% of Fire Damage to Chaos Damage\nChaos Damage from Fire Spells Contributes to Flammability and Ignite Magnitudes\nIgnite inflicted with Fire Spells deals Chaos Damage instead of Fire Damage"
+				text="[Fire] [Spell|Spells] [Conversion|Convert] 100% of Fire Damage to [Chaos|Chaos Damage]\n[Chaos|Chaos Damage] from [Fire] [Spell|Spells] [Contributes] to [Flammability] and [Ignite] [BuffMagnitude|Magnitudes]\n[Ignite] inflicted with [Fire] [Spell|Spells] deals [Chaos|Chaos Damage] instead of Fire Damage"
 			}
 		},
 		stats={
@@ -4930,7 +4930,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Chance to Evade is Unlucky\nChance to Deflect is Lucky"
+				text="Chance to [Evasion|Evade] is [Unlucky]\nChance to [Deflect] is [Lucky]"
 			}
 		},
 		stats={
@@ -4978,7 +4978,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="You can apply an additional Curse\nDouble Activation Delay of Curses"
+				text="You can apply an additional [Curse]\nDouble Activation Delay of [Curse|Curses]"
 			}
 		},
 		stats={
@@ -4994,7 +4994,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Can Attack as though using a Quarterstaff while both of your hand slots are empty\nUnarmed Attacks that would use an Equipped Quarterstaff's damage have:\nBase Unarmed Physical damage replaced with damage based on their Skill Level\n1% more Attack Speed per 75 Item Evasion on Equipped Armour Items\n+0.1% to Critical Hit Chance per 10 Item Energy Shield on Equipped Armour Items"
+				text="Can [Attack] as though using a [Quarterstaff] while both of your hand slots are empty\n[UnarmedAttack|Unarmed Attacks] that would use an [Equipped] [Quarterstaff]'s damage have:\nBase [UnarmedDamage|Unarmed] [Physical] damage replaced with damage based on their Skill Level\n1% more [Attack] Speed per 75 [ItemEvasion|Item Evasion] on [EquipArmour|Equipped Armour Items]\n+0.1% to [Critical|Critical Hit Chance] per 10 [ItemEnergyShield|Item Energy Shield] on [EquipArmour|Equipped Armour Items]"
 			}
 		},
 		stats={
@@ -5010,7 +5010,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain no inherent bonus from Strength\n1% increased Projectile Attack damage per 2 Strength"
+				text="Gain no inherent bonus from [Strength]\n1% increased [Projectile] [Attack] damage per 2 [Strength]"
 			}
 		},
 		stats={
@@ -5026,7 +5026,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain no inherent bonus from Strength\n1% increased Spell damage per 2 Strength"
+				text="Gain no inherent bonus from [Strength]\n1% increased [Spell] damage per 2 [Strength]"
 			}
 		},
 		stats={
@@ -5042,7 +5042,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="You deal 1% more Damage per 2 total Power of your Undead Minions\nUndead Minions have 25% less maximum Life"
+				text="You deal 1% more Damage per 2 total [Power|Power] of your [Undead] Minions\n[Undead] Minions have 25% less maximum Life"
 			}
 		},
 		stats={
@@ -5058,7 +5058,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Mana Recovery from Regeneration Overflows maximum Mana\n50% less Mana Regeneration Rate"
+				text="Mana Recovery from Regeneration [Overflow|Overflows] maximum Mana\n50% less Mana Regeneration Rate"
 			}
 		},
 		stats={
@@ -5074,7 +5074,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="You can equip a non-Unique Sceptre while wielding a Talisman\n50% less Spirit\nNon-Minion Skills have 50% less Reservation Efficiency"
+				text="You can equip a non-[ItemRarity|Unique] [Sceptre] while wielding a [Talisman]\n50% less [Spirit]\nNon-[Minion] Skills have 50% less [Reservation] [Efficiency]"
 			}
 		},
 		stats={
@@ -5106,7 +5106,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="80% of Maximum Mana is Converted to twice that much Armour"
+				text="80% of Maximum Mana is Converted to twice that much [Armour]"
 			}
 		},
 		stats={
@@ -5138,7 +5138,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Cannot use Charms\n30% more Recovery from Flasks"
+				text="Cannot use [Charm|Charms]\n30% more Recovery from [Flask|Flasks]"
 			}
 		},
 		stats={
@@ -5154,7 +5154,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="40% more Attack Damage if Accuracy Rating is higher than Maximum Life\nNever deal Critical Hits"
+				text="40% more [Attack] Damage if Accuracy Rating is higher than Maximum Life\nNever deal [Critical|Critical Hits]"
 			}
 		},
 		stats={
@@ -5170,7 +5170,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="+100% of Armour applies to Elemental Damage\nArmour does not apply to Physical Damage\n-15% to all maximum Elemental Resistances"
+				text="+100% of [Armour] applies to [ElementalDamage|Elemental Damage]\n[Armour] does not apply to [Physical|Physical Damage]\n-15% to all maximum Elemental Resistances"
 			}
 		},
 		stats={
@@ -5186,7 +5186,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="3% more Spell Damage per Power Charge\nGain Power Charges instead of Frenzy Charges"
+				text="3% more [Spell|Spell] Damage per [Charges|Power Charge]\nGain [Charges|Power Charges] instead of [Charges|Frenzy Charges]"
 			}
 		},
 		stats={
@@ -5234,7 +5234,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Cannot Ignite, Chill, Freeze or Shock\nCritical Hits inflict Scorch, Brittle and Sapped"
+				text="Cannot Ignite, Chill, Freeze or Shock\n[Critical|Critical Hits] inflict Scorch, Brittle and Sapped"
 			}
 		},
 		stats={
@@ -5250,7 +5250,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Can't use Helmets\nYour Critical Hit Chance is Lucky\nYour Damage with Critical Hits is Lucky\nEnemies' Damage with Critical Hits against you is Lucky"
+				text="Can't use Helmets\nYour [Critical|Critical Hit] Chance is Lucky\nYour Damage with [Critical|Critical Hits] is Lucky\nEnemies' Damage with [Critical|Critical Hits] against you is Lucky"
 			}
 		},
 		stats={
@@ -5266,7 +5266,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ignore Attribute Requirements\nGain no inherent bonuses from Attributes"
+				text="Ignore [Attributes|Attribute] Requirements\nGain no inherent bonuses from [Attributes]"
 			}
 		},
 		stats={
@@ -5314,7 +5314,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="You can use Grenade Skills with any Main Hand Martial Weapon\nGrenade Skills require consuming 10 Mana Flask charges"
+				text="You can use [Grenade] Skills with any Main Hand [MartialWeapon|Martial Weapon]\n[Grenade] Skills require consuming 10 Mana [Flask] charges"
 			}
 		},
 		stats={
@@ -5330,7 +5330,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Projectiles do one of the following at random:\nFork an additional time\nChain an additional time\nChain from Terrain an additional time\nCannot collide with targets"
+				text="[Projectile|Projectiles] do one of the following at random:\n[Fork] an additional time\n[Chain] an additional time\n[Chain] from Terrain an additional time\nCannot collide with targets"
 			}
 		},
 		stats={
@@ -5346,7 +5346,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="-25% to maximum Chance to Block Attack Damage\n-25% to maximum Chance to Block Spell Damage\n+2% Chance to Block Spell Damage for each 1% Overcapped Chance to Block Attack Damage"
+				text="-25% to maximum Chance to Block [Attack] Damage\n-25% to maximum Chance to Block Spell Damage\n+2% Chance to Block Spell Damage for each 1% Overcapped Chance to Block [Attack] Damage"
 			}
 		},
 		stats={
@@ -5362,7 +5362,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="+10% to all Elemental Resistances and maximum Elemental Resistances while affected by a Non-Vaal Guard Skill\n20% additional Physical Damage Reduction while affected by a Non-Vaal Guard Skill\n20% more Damage taken if a Non-Vaal Guard Buff was lost Recently"
+				text="+10% to all Elemental Resistances and maximum Elemental Resistances while affected by a Non-Vaal Guard Skill\n20% additional Physical Damage Reduction while affected by a Non-Vaal Guard Skill\n20% more Damage taken if a Non-Vaal Guard Buff was lost [Recently]"
 			}
 		},
 		stats={
@@ -5378,7 +5378,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Storm and Plant Spells:\ndeal 50% more damage\ncost 50% less\nhave 75% less duration"
+				text="[Storm|Storm] and [Plant|Plant] [Spell|Spells]:\ndeal 50% more damage\ncost 50% less\nhave 75% less duration"
 			}
 		},
 		stats={

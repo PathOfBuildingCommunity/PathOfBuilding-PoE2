@@ -12,7 +12,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} to Verisium Manifestation Limit"
+				text="{0:+d} to Verisium Manifestation [Limit]"
 			},
 			[2]={
 				limit={
@@ -21,7 +21,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Summoned Verisium Manifestation"
+				text="[Limit] {0} Summoned Verisium Manifestation"
 			},
 			[3]={
 				limit={
@@ -30,7 +30,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Summoned Verisium Manifestations"
+				text="[Limit] {0} Summoned Verisium Manifestations"
 			}
 		},
 		stats={

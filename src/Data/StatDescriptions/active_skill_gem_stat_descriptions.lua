@@ -21,7 +21,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Attack damage of this skill is {0}% of Default Attack Damage"
+				text="Attack damage of this skill is {0}% of [DefaultAttackDamage|Default Attack Damage]"
 			}
 		},
 		stats={
@@ -41,7 +41,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0} to {1} Base Off Hand Physical Damage"
+				text="{0} to {1} Base Off Hand [Physical|Physical] Damage"
 			}
 		},
 		stats={
@@ -62,7 +62,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0} to {1} Added Fire damage per 15 Armour on Shield"
+				text="{0} to {1} Added [Fire|Fire] damage per 15 [Armour|Armour] on [Shield|Shield]"
 			}
 		},
 		stats={
@@ -83,7 +83,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0} to {1} Added Fire damage per 15 Evasion on Shield"
+				text="{0} to {1} Added [Fire|Fire] damage per 15 [Evasion] on [Shield|Shield]"
 			}
 		},
 		stats={
@@ -104,7 +104,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0} to {1} Added Physical damage per 15 Armour or Evasion Rating on Shield"
+				text="{0} to {1} Added Physical damage per 15 [Armour|Armour] or [Evasion|Evasion Rating] on [Shield|Shield]"
 			}
 		},
 		stats={
@@ -125,7 +125,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0} to {1} Added Physical damage per 5 Armour or\nEvasion Rating on Shield"
+				text="{0} to {1} Added Physical damage per 5 [Armour|Armour] or\n[Evasion|Evasion Rating] on [Shield|Shield]"
 			}
 		},
 		stats={
@@ -146,7 +146,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0} to {1} Base Off Hand Fire Damage"
+				text="{0} to {1} Base Off Hand [Fire|Fire] Damage"
 			}
 		},
 		stats={
@@ -167,7 +167,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Base Off Hand Attack time is {0} seconds"
+				text="Base Off Hand [Attack] time is {0} seconds"
 			}
 		},
 		stats={
@@ -187,7 +187,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0} to {1} Base Off Hand Cold Damage"
+				text="{0} to {1} Base Off Hand [Cold] Damage"
 			}
 		},
 		stats={
@@ -208,7 +208,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Deals {0} to {1} Physical damage"
+				text="Deals {0} to {1} [Physical] damage"
 			}
 		},
 		stats={
@@ -229,7 +229,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Deals {0} to {1} Fire damage"
+				text="Deals {0} to {1} [Fire] damage"
 			}
 		},
 		stats={
@@ -250,7 +250,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Deals {0} to {1} Cold damage"
+				text="Deals {0} to {1} [Cold] damage"
 			}
 		},
 		stats={
@@ -271,7 +271,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Deals {0} to {1} Lightning damage"
+				text="Deals {0} to {1} [Lightning] damage"
 			}
 		},
 		stats={
@@ -292,7 +292,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Deals {0} to {1} Chaos damage"
+				text="Deals {0} to {1} [Chaos] damage"
 			}
 		},
 		stats={
@@ -309,7 +309,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Deals {0}% more Attack damage"
+				text="Deals {0}% more [Attack] damage"
 			},
 			[2]={
 				[1]={
@@ -322,7 +322,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Deals {0}% less Attack damage"
+				text="Deals {0}% less [Attack] damage"
 			}
 		},
 		stats={
@@ -338,7 +338,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Attack Speed"
+				text="{0}% more [Attack] Speed"
 			},
 			[2]={
 				[1]={
@@ -351,7 +351,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Attack Speed"
+				text="{0}% less [Attack] Speed"
 			}
 		},
 		stats={
@@ -371,7 +371,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Deals {0}% more Attack damage"
+				text="Deals {0}% more [Attack] damage"
 			},
 			[2]={
 				[1]={
@@ -384,7 +384,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Deals {0}% less Attack damage"
+				text="Deals {0}% less [Attack] damage"
 			}
 		},
 		stats={
@@ -429,7 +429,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minions deal {0}% more damage"
+				text="[Minion|Minions] deal {0}% more damage"
 			}
 		},
 		stats={
@@ -449,7 +449,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minions deal {0}% of Physical damage"
+				text="[Minion|Minions] deal {0}% of [Physical] damage"
 			}
 		},
 		stats={
@@ -465,7 +465,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Deals {0}% more Physical damage"
+				text="Deals {0}% more [Physical] damage"
 			},
 			[2]={
 				[1]={
@@ -478,7 +478,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Deals {0}% less Physical damage"
+				text="Deals {0}% less [Physical] damage"
 			}
 		},
 		stats={
@@ -494,7 +494,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Physical damage per Frenzy Charge"
+				text="{0}% increased [Physical] damage per [Charges|Frenzy Charge]"
 			},
 			[2]={
 				[1]={
@@ -507,7 +507,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Physical damage per Frenzy Charge"
+				text="{0}% reduced [Physical] damage per [Charges|Frenzy Charge]"
 			}
 		},
 		stats={
@@ -523,7 +523,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Raised Zombie"
+				text="[Limit] {0} Raised Zombie"
 			},
 			[2]={
 				limit={
@@ -532,7 +532,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Raised Zombies"
+				text="[Limit] {0} Raised Zombies"
 			}
 		},
 		stats={
@@ -598,7 +598,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Summoned Wolf"
+				text="[Limit] {0} Summoned Wolf"
 			},
 			[2]={
 				limit={
@@ -607,7 +607,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Summoned Wolves"
+				text="[Limit] {0} Summoned Wolves"
 			}
 		},
 		stats={
@@ -623,7 +623,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Summoned Wolf"
+				text="[Limit] {0} Summoned Wolf"
 			},
 			[2]={
 				limit={
@@ -632,7 +632,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Summoned Wolves"
+				text="[Limit] {0} Summoned Wolves"
 			}
 		},
 		stats={
@@ -648,7 +648,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Summoned Raging Spirit"
+				text="[Limit] {0} Summoned Raging Spirit"
 			},
 			[2]={
 				limit={
@@ -657,7 +657,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Summoned Raging Spirits"
+				text="[Limit] {0} Summoned Raging Spirits"
 			}
 		},
 		stats={
@@ -702,7 +702,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Aura Magnitudes"
+				text="{0}% increased [Aura] [BuffMagnitude|Magnitudes]"
 			},
 			[2]={
 				[1]={
@@ -715,7 +715,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Aura Magnitudes"
+				text="{0}% reduced [Aura] [BuffMagnitude|Magnitudes]"
 			}
 		},
 		stats={
@@ -920,7 +920,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="{0:+d} second to Totem duration"
+				text="{0:+d} second to [Totem] duration"
 			},
 			[2]={
 				[1]={
@@ -934,7 +934,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} seconds to Totem duration"
+				text="{0:+d} seconds to [Totem] duration"
 			},
 			[3]={
 				[1]={
@@ -947,7 +947,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Totem duration is {0} second"
+				text="[Totem] duration is {0} second"
 			},
 			[4]={
 				[1]={
@@ -960,7 +960,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Totem duration is {0} seconds"
+				text="[Totem] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -976,7 +976,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} to Ballista Totem Limit"
+				text="{0:+d} to [Ballista] [Totem|Totem] Limit"
 			}
 		},
 		stats={
@@ -992,7 +992,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Totem"
+				text="[Limit] {0} [Totem]"
 			},
 			[2]={
 				limit={
@@ -1001,7 +1001,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Totems"
+				text="[Limit] {0} [Totem|Totems]"
 			}
 		},
 		stats={
@@ -1017,7 +1017,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Fires {0} Shard Projectiles in a Spiral when Projectile ends\nModifiers to number of Projectiles only apply\nto the final Spiral"
+				text="Fires {0} Shard [Projectile|Projectiles] in a Spiral when [Projectile|Projectile] ends\nModifiers to number of [Projectile|Projectiles] only apply\nto the final Spiral"
 			}
 		},
 		stats={
@@ -1111,7 +1111,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Socketed Attacks do not cost Mana"
+				text="Socketed [Attack|Attacks] do not cost Mana"
 			}
 		},
 		stats={
@@ -1206,7 +1206,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Attack damage with Two Handed Weapons"
+				text="{0}% more [Attack] damage with [Two-Handed|Two Handed Weapons]"
 			},
 			[2]={
 				[1]={
@@ -1219,7 +1219,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Attack damage with Two Handed Weapons"
+				text="{0}% less [Attack] damage with [Two-Handed|Two Handed Weapons]"
 			}
 		},
 		stats={
@@ -1235,7 +1235,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Attack Speed with Two Handed Weapons"
+				text="{0}% more [Attack] Speed with Two Handed Weapons"
 			},
 			[2]={
 				[1]={
@@ -1248,7 +1248,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Attack Speed with Two Handed Weapons"
+				text="{0}% less [Attack] Speed with Two Handed Weapons"
 			}
 		},
 		stats={
@@ -1264,7 +1264,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gains {0}% of Physical damage as Cold damage"
+				text="[Gain|Gains] {0}% of [Physical] damage as [Cold] damage"
 			}
 		},
 		stats={
@@ -1280,7 +1280,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gains {0}% of Physical damage as Lightning damage"
+				text="[Gain|Gains] {0}% of [Physical] damage as [Lightning] damage"
 			}
 		},
 		stats={
@@ -1296,7 +1296,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Requires {0} stored Corpse per Zombie raised"
+				text="Requires {0} stored [Corpse|Corpse] per Zombie raised"
 			},
 			[2]={
 				limit={
@@ -1305,7 +1305,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Requires {0} stored Corpses per Zombie raised"
+				text="Requires {0} stored [Corpse|Corpses] per Zombie raised"
 			}
 		},
 		stats={
@@ -1346,7 +1346,7 @@ return {
 						[2]=100
 					}
 				},
-				text="Increases and Reductions to Cast Speed apply to this Skill's Attack Speed"
+				text="Increases and Reductions to Cast Speed apply to this Skill's [Attack] Speed"
 			},
 			[2]={
 				limit={
@@ -1355,7 +1355,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Increases and Reductions to Cast Speed apply to this Skill's Attack Speed at {0}% of their value"
+				text="Increases and Reductions to Cast Speed apply to this Skill's [Attack] Speed at {0}% of their value"
 			}
 		},
 		stats={
@@ -1400,7 +1400,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Critical Hit Chance"
+				text="{0}% more [Critical|Critical Hit] Chance"
 			},
 			[2]={
 				[1]={
@@ -1413,7 +1413,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Critical Hit Chance"
+				text="{0}% less [Critical|Critical Hit] Chance"
 			}
 		},
 		stats={
@@ -1429,7 +1429,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ignites you inflict with this skill deal Damage {0}% more rapidly"
+				text="[Ignite|Ignites] you inflict with this skill deal Damage {0}% more rapidly"
 			},
 			[2]={
 				[1]={
@@ -1442,7 +1442,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Ignites you inflict with this skill deal Damage {0}% more slowly"
+				text="[Ignite|Ignites] you inflict with this skill deal Damage {0}% more slowly"
 			}
 		},
 		stats={
@@ -1549,7 +1549,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% chance to gain a Power Charge on kill"
+				text="{0}% chance to gain a [Charges|Power Charge] on kill"
 			}
 		},
 		stats={
@@ -1569,7 +1569,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d}% to Critical Hit Chance"
+				text="{0:+d}% to [Critical|Critical Hit] Chance"
 			}
 		},
 		stats={
@@ -1589,7 +1589,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Totem base attack time is {0} second"
+				text="[Totem] base attack time is {0} second"
 			},
 			[2]={
 				[1]={
@@ -1602,7 +1602,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Totem base attack time is {0} seconds"
+				text="[Totem] base attack time is {0} seconds"
 			}
 		},
 		stats={
@@ -1622,7 +1622,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Totem base Critical Hit chance is {0}%"
+				text="[Totem] base [Critical|Critical Hit] chance is {0}%"
 			}
 		},
 		stats={
@@ -1642,7 +1642,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0} to {1} base Cold damage"
+				text="{0} to {1} base [Cold] damage"
 			}
 		},
 		stats={
@@ -1663,7 +1663,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0} to {1} base Lightning damage"
+				text="{0} to {1} base [Lightning] damage"
 			}
 		},
 		stats={
@@ -1684,7 +1684,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Totem uses its own weapon, dealing\n{0} to {1} base Physical damage"
+				text="[Totem|Totem] uses its own weapon, dealing\n{0} to {1} base [Physical|Physical] damage"
 			}
 		},
 		stats={
@@ -1730,7 +1730,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Hit damage when Chaining"
+				text="{0}% more [Hit] damage when [Chain|Chaining]"
 			},
 			[2]={
 				[1]={
@@ -1743,7 +1743,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Hit damage when Chaining"
+				text="{0}% less [Hit] damage when [Chain|Chaining]"
 			}
 		},
 		stats={
@@ -1821,7 +1821,7 @@ return {
 						[2]=0
 					}
 				},
-				text="Deals additional Fire damage equal to {0:+d}% of Minion's maximum Life"
+				text="Deals additional [Fire] damage equal to {0:+d}% of [Minion]'s maximum Life"
 			},
 			[2]={
 				limit={
@@ -1834,7 +1834,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Deals additional Fire damage equal to {0}% of Minion's maximum Life"
+				text="Deals additional [Fire] damage equal to {0}% of [Minion]'s maximum Life"
 			}
 		},
 		stats={
@@ -1851,7 +1851,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Attack and Cast Speed"
+				text="{0}% increased [Attack] and Cast Speed"
 			},
 			[2]={
 				[1]={
@@ -1864,7 +1864,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Attack and Cast Speed"
+				text="{0}% reduced [Attack] and Cast Speed"
 			}
 		},
 		stats={
@@ -1880,7 +1880,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Attack and Cast Speed during Onslaught"
+				text="{0}% increased [Attack] and Cast Speed during Onslaught"
 			},
 			[2]={
 				[1]={
@@ -1893,7 +1893,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Attack and Cast Speed during Onslaught"
+				text="{0}% reduced [Attack] and Cast Speed during Onslaught"
 			}
 		},
 		stats={
@@ -1913,7 +1913,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0} to {1} Added Chaos damage"
+				text="{0} to {1} Added [Chaos] damage"
 			}
 		},
 		stats={
@@ -1934,7 +1934,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0} to {1} Added Cold damage"
+				text="{0} to {1} Added [Cold|Cold] damage"
 			}
 		},
 		stats={
@@ -1976,7 +1976,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0} to {1} Added Lightning damage"
+				text="{0} to {1} Added [Lightning] damage"
 			}
 		},
 		stats={
@@ -1997,7 +1997,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0} to {1} Added Attack Physical damage"
+				text="{0} to {1} Added [Attack|Attack] [Physical|Physical] damage"
 			}
 		},
 		stats={
@@ -2014,7 +2014,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Increases to Attack Speed apply to Critical Damage Bonus"
+				text="Increases to [Attack] Speed apply to [CriticalDamageBonus|Critical Damage Bonus]"
 			}
 		},
 		stats={
@@ -2030,7 +2030,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Attack Speed"
+				text="{0}% increased [Attack] Speed"
 			},
 			[2]={
 				[1]={
@@ -2043,7 +2043,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Attack Speed"
+				text="{0}% reduced [Attack] Speed"
 			}
 		},
 		stats={
@@ -2059,7 +2059,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Attack Speed"
+				text="{0}% increased [Attack] Speed"
 			},
 			[2]={
 				[1]={
@@ -2072,7 +2072,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Attack Speed"
+				text="{0}% reduced [Attack] Speed"
 			}
 		},
 		stats={
@@ -2088,7 +2088,7 @@ return {
 						[2]=99
 					}
 				},
-				text="{0}% chance to Blind targets Hit"
+				text="{0}% chance to [Blind|Blind] targets [Hit]"
 			},
 			[2]={
 				limit={
@@ -2097,7 +2097,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Blinds targets Hit"
+				text="[Blind|Blinds] targets [Hit]"
 			}
 		},
 		stats={
@@ -2142,7 +2142,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hits enemies in range every {0} seconds"
+				text="[Hit|Hits] enemies in range every {0} seconds"
 			}
 		},
 		stats={
@@ -2404,7 +2404,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Critical Damage Bonus"
+				text="{0}% increased [CriticalDamageBonus|Critical Damage Bonus]"
 			},
 			[2]={
 				[1]={
@@ -2417,7 +2417,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Critical Damage Bonus"
+				text="{0}% reduced [CriticalDamageBonus|Critical Damage Bonus]"
 			}
 		},
 		stats={
@@ -2433,7 +2433,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Curse Duration"
+				text="{0}% increased [Curse] Duration"
 			},
 			[2]={
 				[1]={
@@ -2446,7 +2446,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Curse Duration"
+				text="{0}% reduced [Curse] Duration"
 			}
 		},
 		stats={
@@ -2466,7 +2466,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Inflicts {0} Decay per second"
+				text="Inflicts {0} [Decay] per second"
 			}
 		},
 		stats={
@@ -2482,7 +2482,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% chance to Knock Enemies Back on hit"
+				text="{0}% chance to [Knockback|Knock Enemies Back] on hit"
 			}
 		},
 		stats={
@@ -2527,7 +2527,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Knocks Back Enemies"
+				text="[Knockback|Knocks Back] Enemies"
 			}
 		},
 		stats={
@@ -2688,7 +2688,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Modifiers to number of Projectiles instead apply to the number of times this skill Repeats"
+				text="Modifiers to number of Projectiles instead apply to the number of times this skill [Repeat|Repeats]"
 			}
 		},
 		stats={
@@ -2720,7 +2720,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Bone Offering Spike"
+				text="[Limit] {0} Bone Offering Spike"
 			},
 			[2]={
 				limit={
@@ -2729,7 +2729,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Bone Offering Spikes"
+				text="[Limit] {0} Bone Offering Spikes"
 			}
 		},
 		stats={
@@ -2795,7 +2795,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Pain Offering Spike"
+				text="[Limit] {0} Pain Offering Spike"
 			},
 			[2]={
 				limit={
@@ -2804,7 +2804,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Pain Offering Spikes"
+				text="[Limit] {0} Pain Offering Spikes"
 			}
 		},
 		stats={
@@ -2820,7 +2820,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Soul Offering Spike"
+				text="[Limit] {0} Soul Offering Spike"
 			},
 			[2]={
 				limit={
@@ -2829,7 +2829,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Soul Offering Spikes"
+				text="[Limit] {0} Soul Offering Spikes"
 			}
 		},
 		stats={
@@ -2870,7 +2870,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Bone Construct"
+				text="[Limit] {0} Bone Construct"
 			},
 			[2]={
 				limit={
@@ -2879,7 +2879,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Bone Constructs"
+				text="[Limit] {0} Bone Constructs"
 			}
 		},
 		stats={
@@ -2895,7 +2895,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Poison Duration"
+				text="{0}% increased [Poison] Duration"
 			},
 			[2]={
 				[1]={
@@ -2908,7 +2908,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Poison Duration"
+				text="{0}% reduced [Poison] Duration"
 			}
 		},
 		stats={
@@ -2924,7 +2924,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Projectile Speed"
+				text="{0}% increased [Projectile|Projectile] Speed"
 			},
 			[2]={
 				[1]={
@@ -2937,7 +2937,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Projectile Speed"
+				text="{0}% reduced [Projectile|Projectile] Speed"
 			}
 		},
 		stats={
@@ -2953,7 +2953,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Penetrates {0}% Cold Resistance"
+				text="[Penetration|Penetrates] {0}% [Resistances|Cold Resistance]"
 			}
 		},
 		stats={
@@ -2969,7 +2969,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Penetrates {0}% Fire Resistance"
+				text="[Penetration|Penetrates] {0}% [Resistances|Fire Resistance]"
 			}
 		},
 		stats={
@@ -2985,7 +2985,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Penetrates {0}% Lightning Resistance"
+				text="[Penetration|Penetrates] {0}% [Resistances|Lightning Resistance]"
 			}
 		},
 		stats={
@@ -3001,7 +3001,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Reservation Efficiency"
+				text="{0}% increased [Reservation] [Efficiency]"
 			},
 			[2]={
 				[1]={
@@ -3014,7 +3014,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Reservation Efficiency"
+				text="{0}% reduced [Reservation] [Efficiency]"
 			}
 		},
 		stats={
@@ -3088,7 +3088,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="This Skill cannot cause Meta Skills to generate Energy"
+				text="This Skill cannot cause [Meta] Skills to generate [Energy]"
 			}
 		},
 		stats={
@@ -3293,7 +3293,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Reserves {0} Spirit per socketed Curse"
+				text="Reserves {0} [Spirit] per socketed [Curse]"
 			}
 		},
 		stats={
@@ -3371,7 +3371,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Debuffed enemies take {0} to {1} additional\nPhysical damage from next Attack"
+				text="[Debuff|Debuffed] enemies take {0} to {1} additional\n[Physical] damage from next [Attack]"
 			}
 		},
 		stats={
@@ -3483,7 +3483,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Projectiles have {0}% chance for an additional Projectile when Forking"
+				text="Projectiles have {0}% chance for an additional Projectile when [Fork|Forking]"
 			}
 		},
 		stats={
@@ -3499,7 +3499,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Melee Hits Fortify"
+				text="[Melee] Hits Fortify"
 			},
 			[2]={
 				limit={
@@ -3508,7 +3508,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Melee Hits have {0}% chance to Fortify"
+				text="[Melee] Hits have {0}% chance to Fortify"
 			}
 		},
 		stats={
@@ -3524,7 +3524,7 @@ return {
 						[2]=99
 					}
 				},
-				text="{0}% chance to gain a Frenzy Charge on killing a Frozen enemy"
+				text="{0}% chance to gain a [Charges|Frenzy Charge] on killing a [Freeze|Frozen] enemy"
 			},
 			[2]={
 				limit={
@@ -3533,7 +3533,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain a Frenzy Charge on killing a Frozen enemy"
+				text="Gain a [Charges|Frenzy Charge] on killing a [Freeze|Frozen] enemy"
 			}
 		},
 		stats={
@@ -3603,7 +3603,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Chill Duration on Enemies"
+				text="{0}% increased [Chill|Chill] Duration on Enemies"
 			},
 			[2]={
 				[1]={
@@ -3616,7 +3616,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Chill Duration on Enemies"
+				text="{0}% reduced [Chill|Chill] Duration on Enemies"
 			}
 		},
 		stats={
@@ -3632,7 +3632,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Magnitude of Chills you inflict"
+				text="{0}% increased [BuffMagnitude|Magnitude] of Chills you inflict"
 			},
 			[2]={
 				[1]={
@@ -3645,7 +3645,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Magnitude of Chills you inflict"
+				text="{0}% reduced [BuffMagnitude|Magnitude] of Chills you inflict"
 			}
 		},
 		stats={
@@ -3690,7 +3690,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Magnitude of Cold Ailments you inflict"
+				text="{0}% increased [BuffMagnitude|Magnitude] of Cold Ailments you inflict"
 			},
 			[2]={
 				[1]={
@@ -3703,7 +3703,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Magnitude of Cold Ailments you inflict"
+				text="{0}% reduced [BuffMagnitude|Magnitude] of Cold Ailments you inflict"
 			}
 		},
 		stats={
@@ -3748,7 +3748,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Effect of Consecrated Ground"
+				text="{0}% increased Effect of [ConsecratedGround|Consecrated Ground]"
 			}
 		},
 		stats={
@@ -3921,7 +3921,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Fires Projectiles {0}% faster"
+				text="Fires [Projectile|Projectiles] {0}% faster"
 			},
 			[2]={
 				[1]={
@@ -3934,7 +3934,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Fires Projectiles {0}% slower"
+				text="Fires [Projectile|Projectiles] {0}% slower"
 			}
 		},
 		stats={
@@ -3950,7 +3950,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Magnitude of Damaging Ailments you inflict with Critical Hits"
+				text="{0}% increased [BuffMagnitude|Magnitude] of Damaging Ailments you inflict with [Critical|Critical Hits]"
 			},
 			[2]={
 				[1]={
@@ -3963,7 +3963,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Magnitude of Damaging Ailments you inflict with Critical Hits"
+				text="{0}% reduced [BuffMagnitude|Magnitude] of Damaging Ailments you inflict with [Critical|Critical Hits]"
 			}
 		},
 		stats={
@@ -3979,7 +3979,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{:+d}% to Critical Damage Bonus per 100 Maximum Energy Shield on Shield"
+				text="{:+d}% to [CriticalDamageBonus|Critical Damage Bonus] per 100 Maximum [EnergyShield|Energy Shield] on Shield"
 			}
 		},
 		stats={
@@ -3995,7 +3995,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Critical Hit Chance"
+				text="{0}% increased [Critical|Critical Hit] Chance"
 			},
 			[2]={
 				[1]={
@@ -4008,7 +4008,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Critical Hit Chance"
+				text="{0}% reduced [Critical|Critical Hit] Chance"
 			}
 		},
 		stats={
@@ -4024,7 +4024,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ignores Curse limit"
+				text="Ignores [Curse] limit"
 			}
 		},
 		stats={
@@ -4201,7 +4201,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Damage per Power Charge"
+				text="{0}% increased Damage per [Charges|Power Charge]"
 			},
 			[2]={
 				[1]={
@@ -4214,7 +4214,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Damage per Power Charge"
+				text="{0}% reduced Damage per [Charges|Power Charge]"
 			}
 		},
 		stats={
@@ -4230,7 +4230,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Damage with Hits against Enemies that are on Full Life"
+				text="{0}% increased Damage with [Hit|Hits] against Enemies that are on Full Life"
 			},
 			[2]={
 				[1]={
@@ -4243,7 +4243,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Damage with Hits against Enemies that are on Full Life"
+				text="{0}% reduced Damage with [Hit|Hits] against Enemies that are on Full Life"
 			}
 		},
 		stats={
@@ -4288,7 +4288,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Damage with Hits against Frozen Enemies"
+				text="{0}% increased Damage with Hits against [Frozen] Enemies"
 			},
 			[2]={
 				[1]={
@@ -4301,7 +4301,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Damage with Hits against Frozen Enemies"
+				text="{0}% reduced Damage with Hits against [Frozen] Enemies"
 			}
 		},
 		stats={
@@ -4317,7 +4317,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Damage while on Full Energy Shield"
+				text="{0}% increased Damage while on Full [EnergyShield|Energy Shield]"
 			},
 			[2]={
 				[1]={
@@ -4330,7 +4330,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Damage while on Full Energy Shield"
+				text="{0}% reduced Damage while on Full [EnergyShield|Energy Shield]"
 			}
 		},
 		stats={
@@ -4375,7 +4375,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Damage when on Low Life"
+				text="{0}% increased Damage when on [LowLife|Low Life]"
 			},
 			[2]={
 				[1]={
@@ -4388,7 +4388,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Damage when on Low Life"
+				text="{0}% reduced Damage when on [LowLife|Low Life]"
 			}
 		},
 		stats={
@@ -4404,7 +4404,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Damage with Hits per Curse on Enemy"
+				text="{0}% increased Damage with Hits per [Curse] on Enemy"
 			},
 			[2]={
 				[1]={
@@ -4417,7 +4417,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Damage with Hits per Curse on Enemy"
+				text="{0}% reduced Damage with Hits per [Curse] on Enemy"
 			}
 		},
 		stats={
@@ -4433,7 +4433,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Damage with Hits against Enemies that are on Low Life"
+				text="{0}% increased Damage with [Hit|Hits] against Enemies that are on [LowLife|Low Life]"
 			}
 		},
 		stats={
@@ -4489,7 +4489,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Can store up to 10 Corpses"
+				text="Can store up to 10 [Corpse|Corpses]"
 			}
 		},
 		stats={
@@ -4586,7 +4586,7 @@ return {
 						[2]=0
 					}
 				},
-				text="Empowered Attacks Repeat {0:+d} time"
+				text="[Empowered] [Attack|Attacks] [Repeat] {0:+d} time"
 			},
 			[2]={
 				limit={
@@ -4599,7 +4599,7 @@ return {
 						[2]=0
 					}
 				},
-				text="Empowered Attacks Repeat {0:+d} times"
+				text="[Empowered] [Attack|Attacks] [Repeat] {0:+d} times"
 			},
 			[3]={
 				limit={
@@ -4612,7 +4612,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Empowered Attacks Repeat {1:+d} time per Frenzy Charge consumed"
+				text="[Empowered] [Attack|Attacks] [Repeat] {1:+d} time per Frenzy Charge consumed"
 			},
 			[4]={
 				limit={
@@ -4625,7 +4625,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Empowered Attacks Repeat {1:+d} time per Frenzy Charge consumed"
+				text="[Empowered] [Attack|Attacks] [Repeat] {1:+d} time per Frenzy Charge consumed"
 			},
 			[5]={
 				limit={
@@ -4638,7 +4638,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Empowered Attacks Repeat {0:+d} times, and a further {1:+d} time per Frenzy Charge consumed"
+				text="[Empowered] [Attack|Attacks] [Repeat] {0:+d} times, and a further {1:+d} time per Frenzy Charge consumed"
 			},
 			[6]={
 				limit={
@@ -4651,7 +4651,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Empowered Attacks Repeat {0:+d} time, and a further {1:+d} times per Frenzy Charge consumed"
+				text="[Empowered] [Attack|Attacks] [Repeat] {0:+d} time, and a further {1:+d} times per Frenzy Charge consumed"
 			},
 			[7]={
 				limit={
@@ -4664,7 +4664,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Empowered Attacks Repeat {0:+d} time, and a further {1:+d} times per Frenzy Charge consumed"
+				text="[Empowered] [Attack|Attacks] [Repeat] {0:+d} time, and a further {1:+d} times per Frenzy Charge consumed"
 			},
 			[8]={
 				limit={
@@ -4677,7 +4677,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Empowered Attacks Repeat {0:+d} times, and a further {1:+d} times per Frenzy Charge consumed"
+				text="[Empowered] [Attack|Attacks] [Repeat] {0:+d} times, and a further {1:+d} times per Frenzy Charge consumed"
 			}
 		},
 		stats={
@@ -4737,7 +4737,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Reserves {0} Spirit per socketed Banner skill"
+				text="Reserves {0} [Spirit] per socketed [Banner] skill"
 			}
 		},
 		stats={
@@ -4753,7 +4753,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Overwhelm {0}% Physical Damage Reduction"
+				text="[Overwhelm|Overwhelm] {0}% [Physical|Physical] Damage Reduction"
 			}
 		},
 		stats={
@@ -4794,7 +4794,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Bleeding you inflict deals damage {0}% faster"
+				text="[Bleeding] you inflict deals damage {0}% faster"
 			}
 		},
 		stats={
@@ -4810,7 +4810,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ignites you inflict with this skill deal Damage {0}% faster"
+				text="[Ignite|Ignites] you inflict with this skill deal Damage {0}% faster"
 			},
 			[2]={
 				[1]={
@@ -4823,7 +4823,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Ignites you inflict with this skill deal Damage {0}% slower"
+				text="[Ignite|Ignites] you inflict with this skill deal Damage {0}% slower"
 			}
 		},
 		stats={
@@ -4917,7 +4917,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="DNT-Unused Linked target gains {0} to {1} Added Fire Damage"
+				text="[DNT-Unused] [Link|Linked] target gains {0} to {1} Added [Fire] Damage"
 			}
 		},
 		stats={
@@ -4979,7 +4979,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Freeze Duration on Enemies"
+				text="{0}% increased [Freeze] Duration on Enemies"
 			},
 			[2]={
 				[1]={
@@ -4992,7 +4992,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Freeze Duration on Enemies"
+				text="{0}% reduced [Freeze] Duration on Enemies"
 			}
 		},
 		stats={
@@ -5008,7 +5008,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Chill can Slow by up to {0}%"
+				text="[Chill] can [Slow] by up to {0}%"
 			}
 		},
 		stats={
@@ -5049,7 +5049,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Orb"
+				text="[Limit] {0} [Orb]"
 			},
 			[2]={
 				limit={
@@ -5058,7 +5058,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Orbs"
+				text="[Limit] {0} [Orb|Orbs]"
 			}
 		},
 		stats={
@@ -5360,7 +5360,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Crystal has {0} initial stages"
+				text="[IceCrystals|Crystal] has {0} initial stages"
 			}
 		},
 		stats={
@@ -5380,7 +5380,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Crystal loses a stage every {0} seconds"
+				text="[IceCrystals|Crystal] loses a stage every {0} seconds"
 			}
 		},
 		stats={
@@ -5396,7 +5396,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Ignite Duration on Enemies"
+				text="{0}% increased [Ignite] Duration on Enemies"
 			},
 			[2]={
 				[1]={
@@ -5409,7 +5409,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Ignite Duration on Enemies"
+				text="{0}% reduced [Ignite] Duration on Enemies"
 			}
 		},
 		stats={
@@ -5470,7 +5470,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Knockback Distance"
+				text="{0}% increased [Knockback] Distance"
 			},
 			[2]={
 				[1]={
@@ -5483,7 +5483,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Knockback Distance"
+				text="{0}% reduced [Knockback] Distance"
 			}
 		},
 		stats={
@@ -5499,7 +5499,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Magnitude of Lightning Ailments you inflict"
+				text="{0}% increased [BuffMagnitude|Magnitude] of Lightning Ailments you inflict"
 			},
 			[2]={
 				[1]={
@@ -5512,7 +5512,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Magnitude of Lightning Ailments you inflict"
+				text="{0}% reduced [BuffMagnitude|Magnitude] of Lightning Ailments you inflict"
 			}
 		},
 		stats={
@@ -5642,7 +5642,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0} to {1} base Chaos Damage"
+				text="{0} to {1} base [Chaos] Damage"
 			}
 		},
 		stats={
@@ -5663,7 +5663,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0} to {1} base Cold Damage"
+				text="{0} to {1} base [Cold] Damage"
 			}
 		},
 		stats={
@@ -5684,7 +5684,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0} to {1} base Fire Damage"
+				text="{0} to {1} base [Fire] Damage"
 			}
 		},
 		stats={
@@ -5705,7 +5705,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0} to {1} base Lightning Damage"
+				text="{0} to {1} base [Lightning] Damage"
 			}
 		},
 		stats={
@@ -5726,7 +5726,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0} to {1} base Physical Damage"
+				text="{0} to {1} base [Physical] Damage"
 			}
 		},
 		stats={
@@ -5801,7 +5801,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Melee Strikes target {0} additional nearby Enemy"
+				text="[Melee] Strikes target {0} additional nearby Enemy"
 			},
 			[2]={
 				limit={
@@ -5810,7 +5810,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Melee Strikes target {0} additional nearby Enemies"
+				text="[Melee] Strikes target {0} additional nearby Enemies"
 			}
 		},
 		stats={
@@ -5826,7 +5826,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Melee Damage"
+				text="{0}% increased [Melee] Damage"
 			},
 			[2]={
 				[1]={
@@ -5839,7 +5839,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Melee Damage"
+				text="{0}% reduced [Melee] Damage"
 			}
 		},
 		stats={
@@ -5855,7 +5855,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Melee Damage against Bleeding Enemies"
+				text="{0}% increased [Melee] Damage against Bleeding Enemies"
 			},
 			[2]={
 				[1]={
@@ -5868,7 +5868,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Melee Damage against Bleeding Enemies"
+				text="{0}% reduced [Melee] Damage against Bleeding Enemies"
 			}
 		},
 		stats={
@@ -5884,7 +5884,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Melee Physical Damage"
+				text="{0}% increased [Melee] Physical Damage"
 			},
 			[2]={
 				[1]={
@@ -5897,7 +5897,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Melee Physical Damage"
+				text="{0}% reduced [Melee] Physical Damage"
 			}
 		},
 		stats={
@@ -5913,7 +5913,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minions have {0}% chance to deal Double Damage"
+				text="[Minion|Minions] have {0}% chance to deal Double Damage"
 			}
 		},
 		stats={
@@ -5929,7 +5929,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minions from this Skill have {0:+d}% to all Elemental Resistances"
+				text="[Minion|Minions] from this Skill have {0:+d}% to all Elemental [Resistances]"
 			}
 		},
 		stats={
@@ -5945,7 +5945,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Modifiers to number of Projectiles instead apply to number of targets Pierced"
+				text="Modifiers to number of [Projectile|Projectiles] instead apply to number of targets [Pierce|Pierced]"
 			}
 		},
 		stats={
@@ -5961,7 +5961,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Modifiers to number of Projectiles instead apply to\nthe number of targets Projectile Splits towards"
+				text="Modifiers to number of Projectiles instead apply to\nthe number of targets Projectile [Split|Splits] towards"
 			}
 		},
 		stats={
@@ -5977,7 +5977,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Aura Magnitudes"
+				text="{0}% increased [Aura] [BuffMagnitude|Magnitudes]"
 			},
 			[2]={
 				[1]={
@@ -5990,7 +5990,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Aura Magnitudes"
+				text="{0}% reduced [Aura] [BuffMagnitude|Magnitudes]"
 			}
 		},
 		stats={
@@ -6035,7 +6035,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Fires an additional Projectile"
+				text="Fires an additional [Projectile|Projectile]"
 			},
 			[2]={
 				limit={
@@ -6048,7 +6048,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Fires {1} additional Projectiles"
+				text="Fires {1} additional [Projectile|Projectiles]"
 			}
 		},
 		stats={
@@ -6085,7 +6085,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Chains {0} time"
+				text="[Chain|Chains] {0} time"
 			},
 			[4]={
 				limit={
@@ -6094,7 +6094,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Chains {0} times"
+				text="[Chain|Chains] {0} times"
 			}
 		},
 		stats={
@@ -6160,7 +6160,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Number of Projectiles cannot be modified"
+				text="Number of [Projectile|Projectiles] cannot be modified"
 			}
 		},
 		stats={
@@ -6205,7 +6205,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0} to {1} Added Physical Damage per 15 Armour on Shield"
+				text="{0} to {1} Added [Physical|Physical] Damage per 15 [Armour|Armour] on [Shield|Shield]"
 			}
 		},
 		stats={
@@ -6226,7 +6226,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0} to {1} Added Physical Damage per 5 Armour on Shield"
+				text="{0} to {1} Added [Physical|Physical] Damage per 5 [Armour|Armour] on [Shield|Shield]"
 			}
 		},
 		stats={
@@ -6247,7 +6247,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Fires a bolt every second, and when you\ncast a Spell near the Orb"
+				text="Fires a bolt every second, and when you\ncast a [Spell] near the [Orb|Orb]"
 			},
 			[2]={
 				[1]={
@@ -6260,7 +6260,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Fires a bolt every {0} seconds, and when you\ncast a Spell near the Orb"
+				text="Fires a bolt every {0} seconds, and when you\ncast a [Spell] near the [Orb|Orb]"
 			}
 		},
 		stats={
@@ -6280,7 +6280,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Fires every second while Channelling a Lightning Skill near the Orb"
+				text="Fires every second while Channelling a [Lightning|Lightning] Skill near the [Orb|Orb]"
 			},
 			[2]={
 				[1]={
@@ -6293,7 +6293,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Fires every {0} seconds while Channelling a Lightning Skill near the Orb"
+				text="Fires every {0} seconds while Channelling a [Lightning|Lightning] Skill near the [Orb|Orb]"
 			}
 		},
 		stats={
@@ -6309,7 +6309,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Orb"
+				text="[Limit] {0} [Orb]"
 			},
 			[2]={
 				limit={
@@ -6318,7 +6318,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Orbs"
+				text="[Limit] {0} [Orb|Orbs]"
 			}
 		},
 		stats={
@@ -6354,7 +6354,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Physical Damage"
+				text="{0}% increased [Physical] Damage"
 			},
 			[2]={
 				[1]={
@@ -6367,7 +6367,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Physical Damage"
+				text="{0}% reduced [Physical] Damage"
 			}
 		},
 		stats={
@@ -6490,7 +6490,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Pierces {0} target"
+				text="[Pierce|Pierces] {0} target"
 			},
 			[2]={
 				limit={
@@ -6499,7 +6499,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Pierces {0} targets"
+				text="[Pierce|Pierces] {0} targets"
 			}
 		},
 		stats={
@@ -6545,7 +6545,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Projectiles Split towards {0:+d} targets"
+				text="Projectiles [Split] towards {0:+d} targets"
 			},
 			[2]={
 				limit={
@@ -6554,7 +6554,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Projectiles Split towards {0} targets"
+				text="Projectiles [Split] towards {0} targets"
 			}
 		},
 		stats={
@@ -6590,7 +6590,7 @@ return {
 						[2]=99
 					}
 				},
-				text="Projectiles have {1}% chance to Return to you"
+				text="[Projectile|Projectiles] have {1}% chance to [Return] to you"
 			},
 			[2]={
 				limit={
@@ -6603,7 +6603,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Projectiles Return to you"
+				text="[Projectile|Projectiles] [Return] to you"
 			},
 			[3]={
 				limit={
@@ -6616,7 +6616,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Projectiles Return to you"
+				text="[Projectile|Projectiles] [Return] to you"
 			}
 		},
 		stats={
@@ -6752,7 +6752,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} active rituals"
+				text="[Limit] {0} active rituals"
 			}
 		},
 		stats={
@@ -6797,7 +6797,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Shock Duration"
+				text="{0}% increased [Shock] Duration"
 			},
 			[2]={
 				[1]={
@@ -6810,7 +6810,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Shock Duration"
+				text="{0}% reduced [Shock] Duration"
 			}
 		},
 		stats={
@@ -6826,7 +6826,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Deals {0}% of your maximum Energy Shield as base Chaos Damage"
+				text="Deals {0}% of your maximum [EnergyShield|Energy Shield] as base [Chaos|Chaos] Damage"
 			}
 		},
 		stats={
@@ -6842,7 +6842,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Deals {0}% of your maximum Life as base Chaos Damage"
+				text="Deals {0}% of your maximum Life as base [Chaos|Chaos] Damage"
 			}
 		},
 		stats={
@@ -6858,7 +6858,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Inflicts {0} Corrupted Blood"
+				text="Inflicts {0} [CorruptedBlood|Corrupted Blood]"
 			}
 		},
 		stats={
@@ -6874,7 +6874,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Summons {0:+d} Wolf if Marked target is Rare"
+				text="Summons {0:+d} Wolf if [Mark|Marked] target is [Rarity|Rare]"
 			},
 			[2]={
 				[1]={
@@ -6887,7 +6887,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Summons {0:+d} Wolves if Marked target is Rare"
+				text="Summons {0:+d} Wolves if [Mark|Marked] target is [Rarity|Rare]"
 			}
 		},
 		stats={
@@ -6903,7 +6903,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Summons {0:+d} Wolf if Marked target is Unique"
+				text="Summons {0:+d} Wolf if [Mark|Marked] target is [Rarity|Unique]"
 			},
 			[2]={
 				[1]={
@@ -6916,7 +6916,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Summons {0:+d} Wolves if Marked target is Unique"
+				text="Summons {0:+d} Wolves if [Mark|Marked] target is [Rarity|Unique]"
 			}
 		},
 		stats={
@@ -6936,7 +6936,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Fire Area Spells summon a Spirit per {0} metres of radius\nProjectiles from Fire Spells summon a Spirit on hit"
+				text="[Fire] Area [Spell|Spells] summon a Spirit per {0} metres of radius\n[Projectile|Projectiles] from [Fire] [Spell|Spells] summon a Spirit on hit"
 			}
 		},
 		stats={
@@ -6952,7 +6952,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Maximum {0} Spirit summoned per Spell cast"
+				text="Maximum {0} Spirit summoned per [Spell] cast"
 			},
 			[2]={
 				limit={
@@ -6961,7 +6961,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Maximum {0} Spirits summoned per Spell cast"
+				text="Maximum {0} Spirits summoned per [Spell] cast"
 			}
 		},
 		stats={
@@ -7017,7 +7017,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Take {0}% of maximum Life and {1}% of maximum Energy Shield as Chaos Damage"
+				text="Take {0}% of maximum Life and {1}% of maximum [EnergyShield|Energy Shield] as [Chaos|Chaos] Damage"
 			}
 		},
 		stats={
@@ -7169,7 +7169,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Energy Blades have minimum Lightning Damage equal to {2}% of Energy Shield, plus {0}\nEnergy Blades have maximum Lightning Damage equal to {3}% of Energy Shield, plus {1}"
+				text="Energy Blades have minimum Lightning Damage equal to {2}% of [EnergyShield|Energy Shield], plus {0}\nEnergy Blades have maximum Lightning Damage equal to {3}% of [EnergyShield|Energy Shield], plus {1}"
 			}
 		},
 		stats={
@@ -7249,7 +7249,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Area of Effect per 0.1 metres of\nKnockback the triggering Hit would have caused"
+				text="{0}% more Area of Effect per 0.1 metres of\n[Knockback] the triggering Hit would have caused"
 			},
 			[2]={
 				[1]={
@@ -7262,7 +7262,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Area of Effect per 0.1 metres of\nKnockback the triggering Hit would have caused"
+				text="{0}% less Area of Effect per 0.1 metres of\n[Knockback] the triggering Hit would have caused"
 			}
 		},
 		stats={
@@ -7278,7 +7278,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gains {0}% of Physical Damage as Extra Damage of each Type matching an Elemental Ailment on the Bell"
+				text="Gains {0}% of [Physical] Damage as [Gain|Extra] Damage of each Type matching an [ElementalAilments|Elemental Ailment] on the Bell"
 			}
 		},
 		stats={
@@ -7323,7 +7323,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Fires {0} secondary Projectile"
+				text="Fires {0} secondary [Projectile|Projectile]"
 			},
 			[2]={
 				limit={
@@ -7332,7 +7332,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Fires {0} secondary Projectiles"
+				text="Fires {0} secondary [Projectile|Projectiles]"
 			}
 		},
 		stats={
@@ -7352,7 +7352,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="{0:+d} second to Total Cast Time"
+				text="{0:+d} second to [TotalPlus|Total] Cast Time"
 			},
 			[2]={
 				[1]={
@@ -7365,7 +7365,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} seconds to Total Cast Time"
+				text="{0:+d} seconds to [TotalPlus|Total] Cast Time"
 			}
 		},
 		stats={
@@ -7401,7 +7401,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Totems Regenerate {0}% of maximum Life per second"
+				text="[Totem|Totems] Regenerate {0}% of maximum Life per second"
 			}
 		},
 		stats={
@@ -7626,7 +7626,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Fissure"
+				text="[Limit] {0} Fissure"
 			},
 			[2]={
 				limit={
@@ -7635,7 +7635,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Fissures"
+				text="[Limit] {0} Fissures"
 			}
 		},
 		stats={
@@ -7651,7 +7651,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Warcry Speed"
+				text="{0}% increased [Warcry|Warcry] Speed"
 			},
 			[2]={
 				[1]={
@@ -7664,7 +7664,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Warcry Speed"
+				text="{0}% reduced [Warcry|Warcry] Speed"
 			}
 		},
 		stats={

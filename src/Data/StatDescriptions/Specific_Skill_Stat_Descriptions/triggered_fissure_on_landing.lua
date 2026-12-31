@@ -116,7 +116,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Fissure allowed"
+				text="[Limit] {0} Fissure allowed"
 			},
 			[2]={
 				limit={
@@ -125,7 +125,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Fissures allowed"
+				text="[Limit] {0} Fissures allowed"
 			}
 		},
 		stats={

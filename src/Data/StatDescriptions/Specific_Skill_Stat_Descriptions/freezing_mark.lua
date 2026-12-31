@@ -20,7 +20,7 @@ return {
 						[2]=0
 					}
 				},
-				text="Hits against Marked enemy cause {0:+d}% more Freeze buildup"
+				text="[Hit|Hits] against [Mark|Marked] enemy cause {0:+d}% more [Freeze] buildup"
 			},
 			[2]={
 				limit={
@@ -33,7 +33,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hits against Marked enemy cause {0}% more Freeze buildup"
+				text="[Hit|Hits] against [Mark|Marked] enemy cause {0}% more [Freeze] buildup"
 			},
 			[3]={
 				[1]={
@@ -50,7 +50,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hits against Marked enemy cause {0}% less Freeze buildup"
+				text="[Hit|Hits] against [Mark|Marked] enemy cause {0}% less [Freeze] buildup"
 			}
 		},
 		stats={
@@ -67,7 +67,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Marked enemy becomes Frozen when\nHit while Primed for Freeze"
+				text="[Mark|Marked] enemy becomes [Frozen] when\n[Hit] while [PrimedFreeze|Primed for Freeze]"
 			}
 		},
 		stats={
@@ -87,7 +87,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Mark duration is {0} second"
+				text="[Mark] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -100,7 +100,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Mark duration is {0} seconds"
+				text="[Mark] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -116,7 +116,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff grants {0}% of damage Gained as Cold damage"
+				text="[Buff] grants {0}% of damage [Gain|Gained] as [Cold] damage"
 			}
 		},
 		stats={
@@ -150,7 +150,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Buff duration is {0} second"
+				text="[Buff] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -163,7 +163,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff duration is {0} seconds"
+				text="[Buff] duration is {0} seconds"
 			}
 		},
 		stats={

@@ -55,7 +55,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Ignite duration is {0} second"
+				text="[Ignite] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -68,7 +68,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ignite duration is {0} seconds"
+				text="[Ignite] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -85,7 +85,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ignites as though dealing {0:+d}% of\nOverkill damage as unscalable Fire damage"
+				text="[Ignite|Ignites] as though dealing {0:+d}% of\n[Overkill] damage as unscalable [Fire] damage"
 			},
 			[2]={
 				limit={
@@ -94,7 +94,7 @@ return {
 						[2]=0
 					}
 				},
-				text="Ignites as though dealing {0}% of\nOverkill damage as unscalable Fire damage"
+				text="[Ignite|Ignites] as though dealing {0}% of\n[Overkill] damage as unscalable [Fire] damage"
 			}
 		},
 		stats={
@@ -110,7 +110,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ignite surrounding enemies if Overkill damage is at least {0}% of enemy's maximum Life"
+				text="[Ignite] surrounding enemies if Overkill damage is at least {0}% of enemy's maximum Life"
 			}
 		},
 		stats={

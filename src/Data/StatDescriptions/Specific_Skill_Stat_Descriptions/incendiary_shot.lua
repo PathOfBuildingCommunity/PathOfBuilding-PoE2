@@ -75,7 +75,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d}% more Ignite duration for each Fragment in a single hit"
+				text="{0:+d}% more [Ignite] duration for each Fragment in a single hit"
 			},
 			[2]={
 				limit={
@@ -84,7 +84,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Ignite duration for each Fragment in a single hit"
+				text="{0}% more [Ignite] duration for each Fragment in a single hit"
 			}
 		},
 		stats={
@@ -101,7 +101,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d}% increased Ignite duration for each Fragment in a single hit"
+				text="{0:+d}% increased [Ignite] duration for each Fragment in a single hit"
 			},
 			[2]={
 				limit={
@@ -110,7 +110,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Ignite duration for each Fragment in a single hit"
+				text="{0}% increased [Ignite] duration for each Fragment in a single hit"
 			}
 		},
 		stats={

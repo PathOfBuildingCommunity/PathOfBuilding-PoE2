@@ -51,7 +51,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Deals {0}% of slain target's Maximum Life as Cold Damage"
+				text="Deals {0}% of slain target's Maximum Life as [Cold] Damage"
 			}
 		},
 		stats={

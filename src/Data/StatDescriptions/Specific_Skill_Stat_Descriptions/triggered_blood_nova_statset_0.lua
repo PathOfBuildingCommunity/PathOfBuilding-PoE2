@@ -31,7 +31,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Consumes {0}% of current Life to deal that much base Physical Attack damage"
+				text="Consumes {0}% of current Life to deal that much base [Physical] [Attack] damage"
 			}
 		},
 		stats={

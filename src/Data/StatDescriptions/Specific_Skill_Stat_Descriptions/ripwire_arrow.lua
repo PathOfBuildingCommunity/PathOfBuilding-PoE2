@@ -61,7 +61,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Modifiers to number of Projectiles fired instead apply\nto number of Hits per salvo"
+				text="Modifiers to number of [Projectile|Projectiles] fired instead apply\nto number of [Hit|Hits] per salvo"
 			},
 			[2]={
 				limit={
@@ -70,7 +70,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hits {0} times per salvo\nModifiers to number of Projectiles fired instead apply\nto number of Hits per salvo"
+				text="[Hit|Hits] {0} times per salvo\nModifiers to number of [Projectile|Projectiles] fired instead apply\nto number of [Hit|Hits] per salvo"
 			}
 		},
 		stats={

@@ -77,7 +77,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Converts {0}% of Physical Damage to Lightning Damage"
+				text="[Conversion|Converts] {0}% of [Physical] Damage to [Lightning] Damage"
 			}
 		},
 		stats={
@@ -93,7 +93,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Lightning damage from Hits with this skill Contributes to Electrocution Buildup"
+				text="[Lightning] damage from [Hit|Hits] with this skill [Contributes] to [Electrocute|Electrocution] Buildup"
 			}
 		},
 		stats={
@@ -109,7 +109,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Electrocution buildup from Hits with this skill"
+				text="{0}% more [Electrocute|Electrocution] buildup from [Hit|Hits] with this skill"
 			},
 			[2]={
 				[1]={
@@ -122,7 +122,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Electrocution buildup from Hits with this skill"
+				text="{0}% less [Electrocute|Electrocution] buildup from [Hit|Hits] with this skill"
 			}
 		},
 		stats={
@@ -142,7 +142,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Electrocution buildup Debuff duration is {0} second"
+				text="[Electrocute|Electrocution] buildup [Debuff] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -155,7 +155,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Electrocution buildup Debuff duration is {0} seconds"
+				text="[Electrocute|Electrocution] buildup [Debuff] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -175,7 +175,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="DNT-UNUSED Sulphite Intoxication Buff lasts {0} second"
+				text="[DNT-UNUSED] Sulphite Intoxication [Buff] lasts {0} second"
 			},
 			[2]={
 				[1]={
@@ -188,7 +188,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="DNT-UNUSED Sulphite Intoxication Buff lasts {0} seconds"
+				text="[DNT-UNUSED] Sulphite Intoxication [Buff] lasts {0} seconds"
 			}
 		},
 		stats={

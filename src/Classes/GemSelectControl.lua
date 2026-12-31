@@ -632,24 +632,26 @@ function GemSelectClass:Draw(viewPort, noTooltip)
 		if mOver and (not self.skillsTab.selControl or self.skillsTab.selControl._className ~= "GemSelectControl" or not self.skillsTab.selControl.dropped) and (not noTooltip or self.forceTooltip) then
 			local gemInstance = self.skillsTab.displayGroup.gemList[self.index]
 			local cursorX, cursorY = GetCursorPos()
-			-- Clear the update params too, so the dropdown hover tooltip above knows to rebuild
-			self.tooltip:Clear(true)
-			self.tooltip.maxWidth = 600
-			if gemInstance and gemInstance.gemData then
-				self:AddGemTooltip(gemInstance, true)
-			else
-				self.tooltip:AddLine(16, toolTipText)
+			-- Editing the note or partially typing a gem name doesn't change the output revision
+			if self.tooltip:CheckForUpdate(gemInstance, gemInstance?.gemData, gemInstance?.displayEffect, gemInstance?.note,
+					self.skillsTab.build.outputRevision, launch.devModeAlt, main.showFlavourText) then
+				self.tooltip.maxWidth = 600
+				if gemInstance and gemInstance.gemData then
+					self:AddGemTooltip(gemInstance, true)
+				else
+					self.tooltip:AddLine(16, toolTipText)
+				end
 			end
 
 			colorS = 0.5
 			colorA = 0.5
-			if cursorX > (x + width - 18) then
+			if not IsKeyDown("ALT") and cursorX > (x + width - 18) then
 				colorS = 1
-				self.tooltip:Clear()
+				self.tooltip:Clear(true)
 				self.tooltip:AddLine(16, "Only show Support gems")
-			elseif (cursorX > (x + width - 40) and cursorX < (cursorX + width - 20)) then
+			elseif not IsKeyDown("ALT") and (cursorX > (x + width - 40) and cursorX < (cursorX + width - 20)) then
 				colorA = 1
-				self.tooltip:Clear()
+				self.tooltip:Clear(true)
 				self.tooltip:AddLine(16, "Only show Active gems")
 			end
 

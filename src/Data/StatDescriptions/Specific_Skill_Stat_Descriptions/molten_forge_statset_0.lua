@@ -16,7 +16,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Anvil"
+				text="[Limit] {0} Anvil"
 			},
 			[2]={
 				limit={
@@ -25,7 +25,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Anvils"
+				text="[Limit] {0} Anvils"
 			}
 		},
 		stats={
@@ -42,7 +42,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Anvil is destroyed after {0:+d} Hits"
+				text="Anvil is destroyed after {0:+d} [Hit|Hits]"
 			},
 			[2]={
 				limit={
@@ -51,7 +51,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Anvil is destroyed after {0} Hits"
+				text="Anvil is destroyed after {0} [Hit|Hits]"
 			}
 		},
 		stats={
@@ -100,7 +100,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain {0} Forged in Flame when you Hit the Anvil with a Strike"
+				text="Gain {0} [ForgedInFlame|Forged in Flame] when you [Hit] the Anvil with a [Strike]"
 			}
 		},
 		stats={

@@ -15,7 +15,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hits affected enemies every {0} seconds until the affected Pin expires"
+				text="[Hit|Hits] affected enemies every {0} seconds until the affected [Pinned|Pin] expires"
 			}
 		},
 		stats={
@@ -31,7 +31,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Can Extract Impale"
+				text="Can Extract [Impale]"
 			}
 		},
 		stats={

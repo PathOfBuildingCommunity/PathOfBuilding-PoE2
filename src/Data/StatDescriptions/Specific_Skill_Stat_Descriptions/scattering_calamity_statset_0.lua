@@ -77,7 +77,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Can accumulate up to {0} Wellsprites\nModifiers to number of Projectiles instead\napply to number of Wellsprites accumulated"
+				text="Can accumulate up to {0} Wellsprites\nModifiers to number of [Projectile|Projectiles] instead\napply to number of Wellsprites accumulated"
 			}
 		},
 		stats={

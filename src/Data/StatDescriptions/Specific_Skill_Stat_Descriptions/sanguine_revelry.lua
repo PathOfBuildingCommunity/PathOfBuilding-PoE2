@@ -11,7 +11,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Spawn a Remnant on Hitting a Bleeding enemy, no more than once per second"
+				text="Spawn a [Remnant] on [Hit|Hitting] a [Bleeding] enemy, no more than once per second"
 			},
 			[2]={
 				[1]={
@@ -24,7 +24,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Spawn a Remnant on Hitting a Bleeding enemy, no more than once every {0} seconds"
+				text="Spawn a [Remnant] on [Hit|Hitting] a [Bleeding] enemy, no more than once every {0} seconds"
 			}
 		},
 		stats={
@@ -40,7 +40,7 @@ return {
 						[2]=99
 					}
 				},
-				text="{0}% chance to Spawn a Remnant on killing a Bleeding enemy"
+				text="{0}% chance to Spawn a [Remnant] on killing a [Bleeding] enemy"
 			},
 			[2]={
 				limit={
@@ -49,7 +49,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Spawn a Remnant on killing a Bleeding enemy"
+				text="Spawn a [Remnant] on killing a [Bleeding] enemy"
 			}
 		},
 		stats={
@@ -65,7 +65,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Each Remnant grants {0} Rage"
+				text="Each [Remnant] grants {0} [Rage]"
 			}
 		},
 		stats={
@@ -85,7 +85,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Each Remnant causes you to recover {0}% of maximum Life per 5 Current Rage"
+				text="Each [Remnant] causes you to recover {0}% of maximum Life per 5 Current [Rage]"
 			}
 		},
 		stats={

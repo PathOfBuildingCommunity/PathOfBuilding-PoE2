@@ -215,7 +215,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Improves {0} Bolt per Chill Consumed"
+				text="Improves {0} Bolt per [Chill] [Consume|Consumed]"
 			},
 			[2]={
 				limit={
@@ -224,7 +224,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Improves {0} Bolts per Chill Consumed"
+				text="Improves {0} Bolts per [Chill] [Consume|Consumed]"
 			}
 		},
 		stats={
@@ -240,7 +240,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Improves {0} Bolt per Power of enemies from\nwhich Freeze is Consumed"
+				text="Improves {0} Bolt per [Power] of enemies from\nwhich [Freeze] is [Consume|Consumed]"
 			},
 			[2]={
 				limit={
@@ -249,7 +249,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Improves {0} Bolts per Power of enemies from\nwhich Freeze is Consumed"
+				text="Improves {0} Bolts per [Power] of enemies from\nwhich [Freeze] is [Consume|Consumed]"
 			}
 		},
 		stats={
@@ -265,7 +265,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Icestorm"
+				text="[Limit] {0} Icestorm"
 			},
 			[2]={
 				limit={
@@ -274,7 +274,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Icestorms"
+				text="[Limit] {0} Icestorms"
 			}
 		},
 		stats={

@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Inflicts a Weakness equal to {0}% of the target's maximum Life, or 16% if they are Heavy Stunned"
+				text="[InflictWeakness|Inflicts] a [Weakness] equal to {0}% of the target's maximum Life, or 16% if they are [HeavyStun|Heavy Stunned]"
 			}
 		},
 		stats={
@@ -27,7 +27,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Applies Immune to Weakness on Hit\nImmune to Weakness is removed when the target is Heavy Stunned"
+				text="Applies Immune to Weakness on [Hit]\nImmune to Weakness is removed when the target is [HeavyStun|Heavy Stunned]"
 			}
 		},
 		stats={

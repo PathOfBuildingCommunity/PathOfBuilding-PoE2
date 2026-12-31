@@ -56,7 +56,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Damage with Hits for each stage"
+				text="{0}% more Damage with [Hit|Hits] for each stage"
 			},
 			[2]={
 				[1]={
@@ -69,7 +69,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Damage with Hits for each stage"
+				text="{0}% less Damage with [Hit|Hits] for each stage"
 			}
 		},
 		stats={
@@ -115,7 +115,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Maximum {0} Stages\nChannelling ends 1 second after reaching maximum Stages\nReleases 1 Aftershock per Stage"
+				text="Maximum {0} Stages\nChannelling ends 1 second after reaching maximum Stages\nReleases 1 [Aftershock|Aftershock] per Stage"
 			}
 		},
 		stats={

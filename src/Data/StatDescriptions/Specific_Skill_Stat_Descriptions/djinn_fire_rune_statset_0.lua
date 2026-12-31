@@ -51,7 +51,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Rune"
+				text="[Limit] {0} Rune"
 			},
 			[2]={
 				limit={
@@ -60,7 +60,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Runes"
+				text="[Limit] {0} Runes"
 			}
 		},
 		stats={

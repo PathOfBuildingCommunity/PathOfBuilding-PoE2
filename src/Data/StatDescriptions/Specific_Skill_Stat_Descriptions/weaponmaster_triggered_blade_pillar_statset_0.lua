@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="This Skill is Triggered when you use a Slam"
+				text="This Skill is [Trigger|Triggered] when you use a [Slam]"
 			}
 		},
 		stats={
@@ -27,7 +27,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Triggers a Blade eruption per 2.5 square metres of\nSlam area, up to 5 Blades"
+				text="[Trigger|Triggers] a Blade eruption per 2.5 square metres of\n[Slam] area, up to 5 Blades"
 			}
 		},
 		stats={
@@ -137,7 +137,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} active Blade"
+				text="[Limit] {0} active Blade"
 			},
 			[2]={
 				limit={
@@ -146,7 +146,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} active Blades"
+				text="[Limit] {0} active Blades"
 			}
 		},
 		stats={
@@ -166,7 +166,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Blades charge for {0} second when Hit by Lightning beams"
+				text="Blades charge for {0} second when [Hit] by [Lightning] beams"
 			},
 			[2]={
 				[1]={
@@ -179,7 +179,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Blades charge for {0} seconds when Hit by Lightning beams"
+				text="Blades charge for {0} seconds when [Hit] by [Lightning] beams"
 			}
 		},
 		stats={

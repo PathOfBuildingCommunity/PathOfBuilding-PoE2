@@ -15,7 +15,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Grants {0}% of Physical Attack Leeched as Life per Rage"
+				text="Grants {0}% of [Physical] [Attack] [LifeLeech|Leeched] as Life per [Rage]"
 			}
 		},
 		stats={
@@ -35,7 +35,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Lose {0}% of maximum Life per Rage per second while not losing Rage"
+				text="[LifeLoss|Lose] {0}% of maximum Life per [Rage] per second while not losing [Rage]"
 			}
 		},
 		stats={
@@ -51,7 +51,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Grants {0}% increased Rage effect"
+				text="Grants {0}% increased [Rage] effect"
 			},
 			[2]={
 				[1]={
@@ -64,7 +64,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Grants {0}% reduced Rage effect"
+				text="Grants {0}% reduced [Rage] effect"
 			}
 		},
 		stats={

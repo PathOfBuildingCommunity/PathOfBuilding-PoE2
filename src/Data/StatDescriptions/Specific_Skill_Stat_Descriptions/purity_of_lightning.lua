@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Aura grants {0:+d}% to Lightning Resistance"
+				text="[Aura] grants {0:+d}% to [Lightning|Lightning] Resistance"
 			}
 		},
 		stats={

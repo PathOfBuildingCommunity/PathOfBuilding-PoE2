@@ -56,7 +56,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Consumes Daze on enemies to deal {0}% more damage"
+				text="[Consume|Consumes] [Daze] on enemies to deal {0}% more damage"
 			},
 			[2]={
 				limit={
@@ -65,7 +65,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Consumes Daze on enemies to deal {0}% less damage"
+				text="[Consume|Consumes] [Daze] on enemies to deal {0}% less damage"
 			}
 		},
 		stats={

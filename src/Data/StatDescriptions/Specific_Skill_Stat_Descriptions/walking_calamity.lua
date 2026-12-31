@@ -11,7 +11,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Trigger a Meteor every second"
+				text="[Trigger] a Meteor every second"
 			},
 			[2]={
 				[1]={
@@ -24,7 +24,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Trigger a Meteor every {0} seconds"
+				text="[Trigger] a Meteor every {0} seconds"
 			}
 		},
 		stats={
@@ -101,7 +101,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Meteors Trigger {0}% more frequently for each\nadditional enemy in radius, up to {1}%"
+				text="Meteors [Trigger] {0}% more frequently for each\nadditional enemy in radius, up to {1}%"
 			}
 		},
 		stats={
@@ -155,7 +155,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Buff duration is {0} second"
+				text="[Buff] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -168,7 +168,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff duration is {0} seconds"
+				text="[Buff] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -195,7 +195,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff grants {0} Rage regenerated per second"
+				text="[Buff] grants {0} [Rage] regenerated per second"
 			}
 		},
 		stats={
@@ -212,7 +212,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff grants {0:+d}% of damage Gained as Fire damage"
+				text="[Buff] grants {0:+d}% of damage [Gain|Gained] as [Fire] damage"
 			},
 			[2]={
 				limit={
@@ -221,7 +221,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff grants {0}% of damage Gained as Fire damage"
+				text="[Buff] grants {0}% of damage [Gain|Gained] as [Fire] damage"
 			}
 		},
 		stats={

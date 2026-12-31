@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Socketed Curse Skills ignore Attribute Requirements"
+				text="Socketed [Curse] Skills ignore [Attributes|Attribute] Requirements"
 			}
 		},
 		stats={

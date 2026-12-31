@@ -15,7 +15,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Sacrifices your Undead Minions when Cast to grant Tribute of Beidat for {0} seconds"
+				text="Sacrifices your [Undead] [Minion|Minions] when Cast to grant [BeidatBuff|Tribute of Beidat] for {0} seconds"
 			}
 		},
 		stats={
@@ -31,7 +31,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Covenant Buff grants {0}% more Spell Damage"
+				text="Covenant [Buff] grants {0}% more [Spell] Damage"
 			}
 		},
 		stats={
@@ -47,7 +47,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Covenant Buff grants Recover {0}% of maximum Mana on Kill"
+				text="Covenant [Buff] grants Recover {0}% of maximum Mana on Kill"
 			},
 			[2]={
 				[1]={
@@ -60,7 +60,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Covenant Buff grants Lose {0}% of maximum Mana on Kill"
+				text="Covenant [Buff] grants Lose {0}% of maximum Mana on Kill"
 			}
 		},
 		stats={
@@ -142,7 +142,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Covenant"
+				text="[Limit] {0} Covenant"
 			},
 			[2]={
 				limit={
@@ -151,7 +151,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Covenants"
+				text="[Limit] {0} Covenants"
 			}
 		},
 		stats={

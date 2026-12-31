@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Inflicts {0} Corrupted Blood Debuffs"
+				text="Inflicts {0} [CorruptedBlood|Corrupted Blood] Debuffs"
 			}
 		},
 		stats={
@@ -31,7 +31,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Corrupted Blood deals {0} Physical damage per second"
+				text="[CorruptedBlood|Corrupted Blood] deals {0} [Physical] damage per second"
 			}
 		},
 		stats={
@@ -55,7 +55,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Corrupted Blood duration is {0} second"
+				text="[CorruptedBlood|Corrupted Blood] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -72,7 +72,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Corrupted Blood duration is {0} seconds"
+				text="[CorruptedBlood|Corrupted Blood] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -100,7 +100,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Inflict {0}% more Corrupted Blood per 10 Upfront Life Cost of Triggered Skill"
+				text="Inflict {0}% more [CorruptedBlood|Corrupted Blood] per 10 Upfront Life Cost of [Trigger|Triggered] Skill"
 			}
 		},
 		stats={
@@ -116,7 +116,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Inflict {0}% more Corrupted Blood on Unique enemies"
+				text="Inflict {0}% more [CorruptedBlood|Corrupted Blood] on [Rarity|Unique] enemies"
 			},
 			[2]={
 				[1]={
@@ -129,7 +129,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Inflict {0}% less Corrupted Blood on Unique enemies"
+				text="Inflict {0}% less [CorruptedBlood|Corrupted Blood] on [Rarity|Unique] enemies"
 			}
 		},
 		stats={

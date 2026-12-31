@@ -82,7 +82,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Puppet frequency per Spell Puppets could cast"
+				text="{0}% more Puppet frequency per [Spell] Puppets could cast"
 			},
 			[2]={
 				[1]={
@@ -95,7 +95,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Puppet frequency per Spell Puppets could cast"
+				text="{0}% less Puppet frequency per [Spell] Puppets could cast"
 			}
 		},
 		stats={
@@ -115,7 +115,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="You gain {0}% increased Skill Speed per different Spell your Puppets have cast in the past {1} seconds"
+				text="You gain {0}% increased Skill Speed per different [Spell] your Puppets have cast in the past {1} seconds"
 			}
 		},
 		stats={

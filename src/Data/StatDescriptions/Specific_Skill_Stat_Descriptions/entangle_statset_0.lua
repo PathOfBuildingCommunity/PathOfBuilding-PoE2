@@ -92,7 +92,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} to Fissure Limit"
+				text="{0:+d} to Fissure [Limit]"
 			},
 			[2]={
 				limit={
@@ -101,7 +101,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Fissure"
+				text="[Limit] {0} Fissure"
 			},
 			[3]={
 				limit={
@@ -110,7 +110,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Fissures"
+				text="[Limit] {0} Fissures"
 			}
 		},
 		stats={
@@ -196,7 +196,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Overgrown fissures expire {0}% slower"
+				text="[Plant|Overgrown] fissures expire {0}% slower"
 			}
 		},
 		stats={
@@ -212,7 +212,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Fissure Limit@{0}"
+				text="Fissure [Limit]@{0}"
 			}
 		},
 		stats={

@@ -42,7 +42,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Warcry radius is {0} metre"
+				text="[Warcry] radius is {0} metre"
 			},
 			[2]={
 				[1]={
@@ -55,7 +55,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Warcry radius is {0} metres"
+				text="[Warcry] radius is {0} metres"
 			}
 		},
 		stats={
@@ -71,7 +71,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Knocks back and interrupts enemies in a smaller area"
+				text="[Knockback|Knocks back] and interrupts enemies in a smaller area"
 			}
 		},
 		stats={
@@ -91,7 +91,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Warcry duration is {0} second"
+				text="[Warcry] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -104,7 +104,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Warcry duration is {0} seconds"
+				text="[Warcry] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -121,7 +121,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d}% increased Warcry duration per Endurance Charge consumed"
+				text="{0:+d}% increased [Warcry] duration per [Charges|Endurance Charge] consumed"
 			},
 			[2]={
 				limit={
@@ -130,7 +130,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Consumes all Endurance Charges to increase Warcry duration by {0}% per charge"
+				text="Consumes all [Charges|Endurance Charges] to increase [Warcry] duration by {0}% per charge"
 			}
 		},
 		stats={
@@ -146,7 +146,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Converts {0}% of Physical Damage to Fire damage with Boosted Attacks"
+				text="[Conversion|Converts] {0}% of [Physical|Physical Damage] to [Fire] damage with [AncestralBoost|Boosted] [Attack|Attacks]"
 			}
 		},
 		stats={
@@ -166,7 +166,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Trigger Volcanic Steps every {0} metre travelled"
+				text="[Trigger] Volcanic Steps every {0} metre travelled"
 			},
 			[2]={
 				[1]={
@@ -179,7 +179,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Trigger Volcanic Steps every {0} metres travelled"
+				text="[Trigger] Volcanic Steps every {0} metres travelled"
 			}
 		},
 		stats={

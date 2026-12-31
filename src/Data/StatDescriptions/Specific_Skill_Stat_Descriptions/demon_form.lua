@@ -40,7 +40,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} to Level of all Spell Skills while in Demon Form"
+				text="{0:+d} to Level of all [Spell|Spell] Skills while in Demon Form"
 			}
 		},
 		stats={
@@ -60,7 +60,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Lose {0}% of maximum Life per second per Demonflame"
+				text="[LifeLoss|Lose] {0}% of maximum Life per second per Demonflame"
 			}
 		},
 		stats={
@@ -80,7 +80,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0} Life Loss per second per Demonflame"
+				text="{0} Life [LifeLoss|Loss] per second per Demonflame"
 			}
 		},
 		stats={
@@ -96,7 +96,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Deal {0}% more Spell damage per Demonflame"
+				text="Deal {0}% more [Spell] damage per Demonflame"
 			},
 			[2]={
 				limit={
@@ -105,7 +105,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Deal {0}% less Spell damage per Demonflame"
+				text="Deal {0}% less [Spell] damage per Demonflame"
 			}
 		},
 		stats={

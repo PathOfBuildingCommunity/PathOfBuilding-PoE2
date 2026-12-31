@@ -51,7 +51,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Consumes {0}% of current Mana to deal that much Fire damage"
+				text="Consumes {0}% of current Mana to deal that much [Fire] damage"
 			}
 		},
 		stats={

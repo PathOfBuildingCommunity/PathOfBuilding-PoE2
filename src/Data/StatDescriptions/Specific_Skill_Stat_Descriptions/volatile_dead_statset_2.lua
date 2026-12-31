@@ -15,7 +15,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ignites as though dealing {0} to {1} Fire damage"
+				text="[Ignite|Ignites] as though dealing {0} to {1} [Fire] damage"
 			}
 		},
 		stats={
@@ -36,7 +36,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ignites enemies within {0} metre radius"
+				text="[Ignite|Ignites] enemies within {0} metre radius"
 			}
 		},
 		stats={

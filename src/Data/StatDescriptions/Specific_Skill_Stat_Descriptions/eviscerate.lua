@@ -11,7 +11,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Requires {0} Frenzy Charge to use this Skill"
+				text="Requires {0} [Charges|Frenzy Charge] to use this Skill"
 			},
 			[2]={
 				limit={
@@ -20,7 +20,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Requires {0} Frenzy Charge to use this Skill"
+				text="Requires {0} [Charges|Frenzy Charge] to use this Skill"
 			}
 		},
 		stats={
@@ -44,7 +44,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Killing Blows grant Additional Strikes"
+				text="[KillingBlow|Killing Blows] grant [EviscerateAdditionalStrikes|Additional Strikes]"
 			}
 		},
 		stats={
@@ -100,7 +100,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Strikes {0:+d} time per Frenzy Charge Consumed"
+				text="[Strike|Strikes] {0:+d} time per [Charges|Frenzy Charge] Consumed"
 			},
 			[2]={
 				limit={
@@ -113,7 +113,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Strikes {0} time per Frenzy Charge Consumed, with {1}% more Attack Speed"
+				text="[Strike|Strikes] {0} time per [Charges|Frenzy Charge] Consumed, with {1}% more Attack Speed"
 			},
 			[3]={
 				limit={
@@ -126,7 +126,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Strikes {0} times per Frenzy Charge Consumed, with {1}% more Attack Speed"
+				text="[Strike|Strikes] {0} times per [Charges|Frenzy Charge] Consumed, with {1}% more Attack Speed"
 			}
 		},
 		stats={
@@ -147,7 +147,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Zone radius is increased by {0}% per Killing Blow with this Skill during its use, up to {1}%"
+				text="Zone radius is increased by {0}% per [KillingBlow|Killing Blow] with this Skill during its use, up to {1}%"
 			}
 		},
 		stats={
@@ -164,7 +164,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Deals {0}% more damage per previous Strike during Skill use"
+				text="Deals {0}% more damage per previous [Strike] during Skill use"
 			}
 		},
 		stats={

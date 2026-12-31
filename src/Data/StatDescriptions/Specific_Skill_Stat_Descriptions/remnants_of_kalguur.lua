@@ -16,7 +16,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d}% chance to spawn a Remnant on Stunning an Enemy"
+				text="{0:+d}% chance to spawn a [Remnant] on [Stun|Stunning] an Enemy"
 			},
 			[2]={
 				limit={
@@ -29,7 +29,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="{0}% chance to spawn a Remnant on Stunning an Enemy, no more than once per second"
+				text="{0}% chance to spawn a [Remnant] on [Stun|Stunning] an Enemy, no more than once per second"
 			},
 			[3]={
 				[1]={
@@ -46,7 +46,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% chance to spawn a Remnant on Stunning an Enemy, no more than once every {1} seconds"
+				text="{0}% chance to spawn a [Remnant] on [Stun|Stunning] an Enemy, no more than once every {1} seconds"
 			},
 			[4]={
 				limit={
@@ -59,7 +59,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Spawn a Remnant on Stunning an Enemy, no more than once per second"
+				text="Spawn a [Remnant] on [Stun|Stunning] an Enemy, no more than once per second"
 			},
 			[5]={
 				[1]={
@@ -76,7 +76,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Spawn a Remnant on Stunning an Enemy, no more than once every {1} seconds"
+				text="Spawn a [Remnant] on [Stun|Stunning] an Enemy, no more than once every {1} seconds"
 			}
 		},
 		stats={
@@ -94,7 +94,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d}% chance to spawn a Remnant on killing an enemy"
+				text="{0:+d}% chance to spawn a [Remnant] on killing an enemy"
 			},
 			[2]={
 				limit={
@@ -103,7 +103,7 @@ return {
 						[2]=99
 					}
 				},
-				text="{0}% chance to spawn a Remnant on killing an enemy"
+				text="{0}% chance to spawn a [Remnant] on killing an enemy"
 			},
 			[3]={
 				limit={
@@ -112,7 +112,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Spawn a Remnant on killing an enemy"
+				text="Spawn a [Remnant] on killing an enemy"
 			}
 		},
 		stats={
@@ -129,7 +129,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Each Remnant grants {0:+d} Runic Ward"
+				text="Each [Remnant] grants {0:+d} [Ward|Runic Ward]"
 			},
 			[2]={
 				limit={
@@ -138,7 +138,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Each Remnant grants {0} Runic Ward"
+				text="Each [Remnant] grants {0} [Ward|Runic Ward]"
 			}
 		},
 		stats={
@@ -166,7 +166,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d}% chance to spawn a Remnant on Immobilising an Enemy"
+				text="{0:+d}% chance to spawn a [Remnant] on [Immobilised|Immobilising] an Enemy"
 			},
 			[2]={
 				limit={
@@ -179,7 +179,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="{0}% chance to spawn a Remnant on Immobilising an Enemy, no more than once per second"
+				text="{0}% chance to spawn a [Remnant] on [Immobilised|Immobilising] an Enemy, no more than once per second"
 			},
 			[3]={
 				[1]={
@@ -196,7 +196,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% chance to spawn a Remnant on Immobilising an Enemy, no more than once every {1} seconds"
+				text="{0}% chance to spawn a [Remnant] on [Immobilised|Immobilising] an Enemy, no more than once every {1} seconds"
 			},
 			[4]={
 				limit={
@@ -209,7 +209,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Spawn a Remnant on Immobilising an Enemy, no more than once per second"
+				text="Spawn a [Remnant] on [Immobilised|Immobilising] an Enemy, no more than once per second"
 			},
 			[5]={
 				[1]={
@@ -226,7 +226,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Spawn a Remnant on Immobilising an Enemy, no more than once every {1} seconds"
+				text="Spawn a [Remnant] on [Immobilised|Immobilising] an Enemy, no more than once every {1} seconds"
 			}
 		},
 		stats={

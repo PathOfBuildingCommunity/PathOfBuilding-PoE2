@@ -55,7 +55,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Stored Poison grants up to {0}% more Area of Effect"
+				text="Stored [Poison|Poison] grants up to {0}% more Area of Effect"
 			}
 		},
 		stats={

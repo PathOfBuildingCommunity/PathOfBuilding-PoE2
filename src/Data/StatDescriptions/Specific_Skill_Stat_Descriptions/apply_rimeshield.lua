@@ -88,7 +88,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Ice Armour grants {0}% reduced damage taken from Hits"
+				text="Ice Armour grants {0}% reduced damage taken from [Hit|Hits]"
 			},
 			[2]={
 				limit={
@@ -97,7 +97,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ice Armour grants {0}% increased damage taken from Hits"
+				text="Ice Armour grants {0}% increased damage taken from [Hit|Hits]"
 			}
 		},
 		stats={
@@ -124,7 +124,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ice Armour deals {0} to {1} Cold damage to enemies"
+				text="Ice Armour deals {0} to {1} [Cold] damage to enemies"
 			}
 		},
 		stats={

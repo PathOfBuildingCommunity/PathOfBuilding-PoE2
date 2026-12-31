@@ -81,7 +81,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Reprieve Slows targets by {0}%"
+				text="Reprieve [Slow|Slows] targets by {0}%"
 			}
 		},
 		stats={

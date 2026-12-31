@@ -70,7 +70,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Overgrown Pustules count as taking {0} additional Poison damage per second"
+				text="[Plant|Overgrown] Pustules count as taking {0} additional [Poison] damage per second"
 			}
 		},
 		stats={
@@ -90,7 +90,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Pustules Detonate 1% faster per {0} damage taken from Poison"
+				text="Pustules [DetonationTime|Detonate] 1% faster per {0} damage taken from [Poison]"
 			}
 		},
 		stats={
@@ -110,7 +110,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Poison damage taken adds up to {0} metre to explosion radius"
+				text="[Poison|Poison] damage taken adds up to {0} metre to explosion radius"
 			},
 			[2]={
 				[1]={
@@ -123,7 +123,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Poison damage taken adds up to {0} metres to explosion radius"
+				text="[Poison|Poison] damage taken adds up to {0} metres to explosion radius"
 			}
 		},
 		stats={
@@ -139,7 +139,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Poison damage taken grants up to {0}% more damage"
+				text="[Poison|Poison] damage taken grants up to {0}% more damage"
 			}
 		},
 		stats={
@@ -155,7 +155,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Pustules have maximum bonus to damage and radius after taking {0} total damage from Poison"
+				text="Pustules have maximum bonus to damage and radius after taking {0} total damage from [Poison]"
 			}
 		},
 		stats={

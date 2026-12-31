@@ -51,7 +51,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Will Consume a Fragment of Divinity within 3 metres of you or targeted location when you leap to become Empowered"
+				text="Will [Consume] a [DivineFragment|Fragment of Divinity] within 3 metres of you or targeted location when you leap to become [Empowered]"
 			}
 		},
 		stats={

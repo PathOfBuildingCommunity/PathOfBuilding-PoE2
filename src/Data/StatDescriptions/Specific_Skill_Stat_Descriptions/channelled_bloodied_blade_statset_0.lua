@@ -16,7 +16,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Applies Bleeding on Hit to enemies with the Parried Debuff"
+				text="Applies [Bleeding] on [Hit] to enemies with the [ParriedDebuff|Parried Debuff]"
 			}
 		},
 		stats={
@@ -36,7 +36,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Channelling ends automatically after {0} second"
+				text="[Channelling] ends automatically after {0} second"
 			},
 			[2]={
 				[1]={
@@ -49,7 +49,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Channelling ends automatically after {0} seconds"
+				text="[Channelling] ends automatically after {0} seconds"
 			}
 		},
 		stats={

@@ -27,7 +27,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Warcry radius is {0} metre"
+				text="[Warcry] radius is {0} metre"
 			},
 			[2]={
 				[1]={
@@ -40,7 +40,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Warcry radius is {0} metres"
+				text="[Warcry] radius is {0} metres"
 			}
 		},
 		stats={
@@ -60,7 +60,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Frozen explosion radius is {0} metre"
+				text="[Freeze|Frozen] explosion radius is {0} metre"
 			},
 			[2]={
 				[1]={
@@ -73,7 +73,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Frozen explosion radius is {0} metres"
+				text="[Freeze|Frozen] explosion radius is {0} metres"
 			}
 		},
 		stats={
@@ -93,7 +93,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Intimidation duration is {0} second"
+				text="[Intimidate|Intimidation] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -106,7 +106,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Intimidation duration is {0} seconds"
+				text="[Intimidate|Intimidation] duration is {0} seconds"
 			}
 		},
 		stats={

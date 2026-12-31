@@ -70,7 +70,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Toxic Bloom Radius is {0} metre\nPlant skills used within the domain are Overgrown"
+				text="Toxic Bloom Radius is {0} metre\n[Plant] skills used within the domain are [Plant|Overgrown]"
 			},
 			[4]={
 				[1]={
@@ -83,7 +83,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Toxic Bloom Radius is {0} metres\nPlant skills used within the domain are Overgrown"
+				text="Toxic Bloom Radius is {0} metres\n[Plant] skills used within the domain are [Plant|Overgrown]"
 			}
 		},
 		stats={
@@ -233,7 +233,7 @@ return {
 						[2]=100
 					}
 				},
-				text="Projectile Hits attach a Pustule"
+				text="[Projectile] [Hit|Hits] attach a Pustule"
 			},
 			[2]={
 				limit={
@@ -242,7 +242,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% chance for Projectile Hits to attach a Pustule"
+				text="{0}% chance for [Projectile] [Hit|Hits] to attach a Pustule"
 			}
 		},
 		stats={

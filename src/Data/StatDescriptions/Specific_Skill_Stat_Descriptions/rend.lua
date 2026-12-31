@@ -15,7 +15,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Buff duration is {0} second"
+				text="[Buff] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -28,7 +28,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff duration is {0} seconds"
+				text="[Buff] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -67,7 +67,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff grants {0}% of damage Gained as Lightning"
+				text="[Buff] grants {0}% of damage [Gain|Gained] as [Lightning]"
 			}
 		},
 		stats={
@@ -83,7 +83,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff grants {0}% of Physical damage Gained as Lightning"
+				text="[Buff] grants {0}% of [Physical] damage [Gain|Gained] as [Lightning]"
 			}
 		},
 		stats={

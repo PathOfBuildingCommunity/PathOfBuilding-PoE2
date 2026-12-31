@@ -49,7 +49,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Area of Effect per 0.1 metres of\nKnockback the triggering Hit would have caused"
+				text="{0}% more Area of Effect per 0.1 metres of\n[Knockback] the triggering Hit would have caused"
 			},
 			[2]={
 				[1]={
@@ -62,7 +62,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Area of Effect per 0.1 metres of\nKnockback the triggering Hit would have caused"
+				text="{0}% less Area of Effect per 0.1 metres of\n[Knockback] the triggering Hit would have caused"
 			}
 		},
 		stats={
@@ -107,7 +107,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gains {0}% of Physical Damage as Extra Fire Damage while the Anvil is Ignited"
+				text="Gains {0}% of [Physical] Damage as [Gain|Extra] [Fire] Damage while the Anvil is [Ignite|Ignited]"
 			}
 		},
 		stats={

@@ -20,7 +20,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Curse duration is {0} second"
+				text="[Curse] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -33,7 +33,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Curse duration is {0} seconds"
+				text="[Curse] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -49,7 +49,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Curse applies {0} Fragility"
+				text="[Curse] applies {0} Fragility"
 			}
 		},
 		stats={
@@ -65,7 +65,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Marked target"
+				text="[Limit] {0} [Mark|Marked] target"
 			},
 			[2]={
 				limit={
@@ -74,7 +74,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Marked targets"
+				text="[Limit] {0} [Mark|Marked] targets"
 			}
 		},
 		stats={

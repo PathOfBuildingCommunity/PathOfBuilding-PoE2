@@ -52,7 +52,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d}% Surpassing chance to grant a Power Charge on\nHeavy Stun, modified by Monster Power"
+				text="{0:+d}% [Surpassing] chance to grant a [Charges|Power Charge] on\n[HeavyStun|Heavy Stun], modified by [Power|Monster Power]"
 			},
 			[2]={
 				limit={
@@ -61,7 +61,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% Surpassing chance to grant a Power Charge on\nHeavy Stun, modified by Monster Power"
+				text="{0}% [Surpassing] chance to grant a [Charges|Power Charge] on\n[HeavyStun|Heavy Stun], modified by [Power|Monster Power]"
 			}
 		},
 		stats={

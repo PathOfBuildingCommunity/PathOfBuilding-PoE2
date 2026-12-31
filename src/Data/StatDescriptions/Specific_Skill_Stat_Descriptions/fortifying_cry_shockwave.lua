@@ -16,7 +16,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="This Attack is Triggered by Fortifying Cry and counts as Empowered by it"
+				text="This Attack is [Trigger|Triggered] by Fortifying Cry and counts as [Empowered] by it"
 			}
 		},
 		stats={
@@ -72,7 +72,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Modifiers to Damage with Warcries affect this Skill"
+				text="Modifiers to Damage with [Warcry|Warcries] affect this Skill"
 			}
 		},
 		stats={

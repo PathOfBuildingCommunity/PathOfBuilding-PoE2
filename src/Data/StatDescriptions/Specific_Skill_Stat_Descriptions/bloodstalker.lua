@@ -51,7 +51,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased movement speed while in Stealth"
+				text="{0}% increased movement speed while in [Stealth]"
 			},
 			[2]={
 				[1]={
@@ -64,7 +64,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced movement speed while in Stealth"
+				text="{0}% reduced movement speed while in [Stealth]"
 			}
 		},
 		stats={
@@ -141,7 +141,7 @@ return {
 						[2]=0
 					}
 				},
-				text="Killing an enemy resets this Skill's Cooldown if it has no\nuses available and you are not in Stealth"
+				text="Killing an enemy resets this Skill's Cooldown if it has no\nuses available and you are not in [Stealth]"
 			},
 			[2]={
 				limit={
@@ -154,7 +154,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Killing an enemy resets this Skill's Cooldown if it has no uses\navailable, you are not in Stealth and you are level {1} or below"
+				text="Killing an enemy resets this Skill's Cooldown if it has no uses\navailable, you are not in [Stealth] and you are level {1} or below"
 			}
 		},
 		stats={

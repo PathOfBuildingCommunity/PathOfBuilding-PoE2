@@ -84,7 +84,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Vortex deals {0}% of Overkill Damage from the Hit which Triggered it as Cold Damage over time"
+				text="Vortex deals {0}% of Overkill Damage from the [Hit] which [Trigger|Triggered] it as [Cold] Damage over time"
 			}
 		},
 		stats={

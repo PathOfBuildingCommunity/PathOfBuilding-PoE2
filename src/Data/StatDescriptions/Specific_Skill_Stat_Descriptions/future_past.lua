@@ -49,7 +49,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Foresight prevents Dodge Roll from Avoiding Hits and lasts until immediately before you are Hit while Dodge Rolling\nSight Beyond Sight makes you unable to die and lasts for a {0} second duration\nFully recover Life when you gain Sight Beyond Sight"
+				text="Foresight prevents Dodge Roll from Avoiding [Hit|Hits] and lasts until immediately before you are [Hit] while Dodge Rolling\nSight Beyond Sight makes you unable to die and lasts for a {0} second duration\nFully recover Life when you gain Sight Beyond Sight"
 			}
 		},
 		stats={

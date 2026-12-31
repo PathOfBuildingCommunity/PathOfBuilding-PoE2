@@ -96,7 +96,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Elemental Squall Gains {0}% of damage as extra damage of the corresponding Type"
+				text="Elemental Squall [Gain|Gains] {0}% of damage as extra damage of the corresponding [ElementalDamage|Type]"
 			}
 		},
 		stats={
@@ -116,7 +116,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Squall can Hit each target no more than\nonce every {0} second"
+				text="Squall can [Hit] each target no more than\nonce every {0} second"
 			},
 			[2]={
 				[1]={
@@ -129,7 +129,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Squall can Hit each target no more than\nonce every {0} seconds"
+				text="Squall can [Hit] each target no more than\nonce every {0} seconds"
 			}
 		},
 		stats={

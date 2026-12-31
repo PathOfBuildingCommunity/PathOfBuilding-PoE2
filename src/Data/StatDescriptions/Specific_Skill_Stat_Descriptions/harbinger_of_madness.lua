@@ -84,7 +84,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Unstable Apparitions spawned from slain enemies deal {0}% of that enemy's Life as added unscalable Physical damage"
+				text="Unstable Apparitions spawned from slain enemies deal {0}% of that enemy's Life as added unscalable [Physical] damage"
 			}
 		},
 		stats={
@@ -100,7 +100,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Unstable Apparitions deal {0}% more damage per Power of the enemy they're drawn from"
+				text="Unstable Apparitions deal {0}% more damage per [Power] of the enemy they're drawn from"
 			}
 		},
 		stats={
@@ -116,7 +116,7 @@ return {
 						[2]=99
 					}
 				},
-				text="{0}% Chance to draw out an Unstable Apparition from Rare or Unique enemies you Hit"
+				text="{0}% Chance to draw out an Unstable Apparition from [Rarity|Rare] or [Rarity|Unique] enemies you [Hit]"
 			},
 			[2]={
 				limit={
@@ -125,7 +125,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Draws out an Unstable Apparition from Rare or Unique enemies you Hit"
+				text="Draws out an Unstable Apparition from [Rarity|Rare] or [Rarity|Unique] enemies you [Hit]"
 			}
 		},
 		stats={
@@ -145,7 +145,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Draws out an Unstable Apparition from enemies you kill with Melee Hits, no more than once every {0} second"
+				text="Draws out an Unstable Apparition from enemies you kill with [Melee] [Hit|Hits], no more than once every {0} second"
 			},
 			[2]={
 				[1]={
@@ -158,7 +158,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Draws out an Unstable Apparition from enemies you kill with Melee Hits, no more than once every {0} seconds"
+				text="Draws out an Unstable Apparition from enemies you kill with [Melee] [Hit|Hits], no more than once every {0} seconds"
 			}
 		},
 		stats={

@@ -20,7 +20,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Buff duration is {0} second per Frenzy Charge consumed"
+				text="[Buff] duration is {0} second per [Charges|Frenzy Charge] consumed"
 			},
 			[2]={
 				[1]={
@@ -33,7 +33,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff duration is {0} seconds per Frenzy Charge consumed"
+				text="[Buff] duration is {0} seconds per [Charges|Frenzy Charge] consumed"
 			}
 		},
 		stats={
@@ -53,7 +53,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff grants {0} to {1} Added Sword Attack Physical damage per Frenzy Charge Consumed, up to your maximum Frenzy Charges"
+				text="[Buff] grants {0} to {1} Added [Sword] [Attack|Attack] [Physical] damage per [Charges|Frenzy Charge] Consumed, up to your maximum [Charges|Frenzy Charges]"
 			}
 		},
 		stats={

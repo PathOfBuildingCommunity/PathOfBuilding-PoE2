@@ -55,7 +55,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d}% chance to create an additional Remnant"
+				text="{0:+d}% chance to create an additional [Remnant]"
 			},
 			[2]={
 				limit={
@@ -64,7 +64,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% chance to create an additional Remnant"
+				text="{0}% chance to create an additional [Remnant]"
 			}
 		},
 		stats={
@@ -84,7 +84,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% chance to grant an additional Power Charge when killed"
+				text="{0}% chance to grant an additional [Charges|Power Charge] when killed"
 			},
 			[2]={
 				limit={
@@ -97,7 +97,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Grants an additional Power Charge when killed"
+				text="Grants an additional [Charges|Power Charge] when killed"
 			},
 			[3]={
 				limit={
@@ -110,7 +110,7 @@ return {
 						[2]=0
 					}
 				},
-				text="{0:+d}% chance to grant an additional Power Charge when killed"
+				text="{0:+d}% chance to grant an additional [Charges|Power Charge] when killed"
 			}
 		},
 		stats={

@@ -27,7 +27,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Ignited Ground radius is {0} metre"
+				text="[IgnitedGround|Ignited Ground] radius is {0} metre"
 			},
 			[2]={
 				[1]={
@@ -40,7 +40,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ignited Ground radius is {0} metres"
+				text="[IgnitedGround|Ignited Ground] radius is {0} metres"
 			}
 		},
 		stats={

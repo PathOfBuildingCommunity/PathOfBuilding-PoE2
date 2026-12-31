@@ -15,7 +15,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Skills can use your Undead Reviving Minions in\nplace of Corpses\nMinions Revive {0}% more slowly"
+				text="Skills can use your [Undead] [Reviving] [Minion|Minions] in\nplace of [Corpse|Corpses]\n[Minion|Minions] [Reviving|Revive] {0}% more slowly"
 			},
 			[2]={
 				limit={
@@ -24,7 +24,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minions Revive {0:+d}% more quickly"
+				text="[Minion|Minions] [Reviving|Revive] {0:+d}% more quickly"
 			}
 		},
 		stats={

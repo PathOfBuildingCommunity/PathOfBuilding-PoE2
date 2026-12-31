@@ -21,7 +21,7 @@ return {
 						[2]=100
 					}
 				},
-				text="Summons a Spirit of Ngamahu when you Hit with an Ancestrally Boosted Fire Spell"
+				text="Summons a Spirit of Ngamahu when you [Hit] with an [AncestralBoost|Ancestrally Boosted] [Fire] [Spell]"
 			},
 			[2]={
 				limit={
@@ -30,7 +30,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% chance to summon a Spirit of Ngamahu when you Hit with an Ancestrally Boosted Fire Spell"
+				text="{0}% chance to summon a Spirit of Ngamahu when you [Hit] with an [AncestralBoost|Ancestrally Boosted] [Fire] [Spell]"
 			}
 		},
 		stats={
@@ -93,7 +93,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Maximum number of Spirits of Ngamahu is equal to your maximum Fire Infusions"
+				text="Maximum number of Spirits of Ngamahu is equal to your maximum [ElementalInfusion|Fire Infusions]"
 			}
 		},
 		stats={

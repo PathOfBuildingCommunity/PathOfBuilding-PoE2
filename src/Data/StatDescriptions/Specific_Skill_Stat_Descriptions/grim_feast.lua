@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Remnants store {0}% of Minion maximum Life"
+				text="[Remnant|Remnants] store {0}% of [Minion] maximum Life"
 			}
 		},
 		stats={
@@ -27,7 +27,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="You can store up to {0} collected Minion Life"
+				text="You can store up to {0} collected [Minion] Life"
 			}
 		},
 		stats={

@@ -55,7 +55,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Liquefies a Buried Blade each second"
+				text="Liquefies a [BuriedBlade|Buried Blade] each second"
 			},
 			[2]={
 				[1]={
@@ -72,7 +72,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Liquefies a Buried Blade every {0} seconds"
+				text="Liquefies a [BuriedBlade|Buried Blade] every {0} seconds"
 			},
 			[3]={
 				limit={
@@ -85,7 +85,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Liquefies {1} Buried Blades each second"
+				text="Liquefies {1} [BuriedBlade|Buried Blades] each second"
 			},
 			[4]={
 				[1]={
@@ -102,7 +102,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Liquefies {1} Buried Blades every {0} seconds"
+				text="Liquefies {1} [BuriedBlade|Buried Blades] every {0} seconds"
 			}
 		},
 		stats={
@@ -152,7 +152,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Modifiers to Cooldown Recovery Rate also apply to\nBuried Blade Liquefying frequency"
+				text="Modifiers to Cooldown Recovery Rate also apply to\n[BuriedBlade|Buried Blade] Liquefying frequency"
 			}
 		},
 		stats={
@@ -168,7 +168,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Modifiers to the number of Projectiles instead grant {0}% Surpassing chance to gain an additional Floating Sword"
+				text="Modifiers to the number of [Projectile|Projectiles] instead grant {0}% [Surpassing] chance to gain an additional Floating Sword"
 			}
 		},
 		stats={

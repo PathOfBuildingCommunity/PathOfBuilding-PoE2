@@ -31,7 +31,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} Cold Damage taken from Hits"
+				text="{0:+d} [Cold] Damage taken from [Hit|Hits]"
 			}
 		},
 		stats={
@@ -47,7 +47,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} Physical Damage taken from Hits"
+				text="{0:+d} [Physical] Damage taken from [Hit|Hits]"
 			}
 		},
 		stats={

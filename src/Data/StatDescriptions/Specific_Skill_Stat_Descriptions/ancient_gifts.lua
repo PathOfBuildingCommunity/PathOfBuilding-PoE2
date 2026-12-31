@@ -15,7 +15,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Ancient Blooms fade after {0} second if not picked up"
+				text="[AncientBlooms|Ancient Blooms] fade after {0} second if not picked up"
 			},
 			[2]={
 				[1]={
@@ -28,7 +28,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ancient Blooms fade after {0} seconds if not picked up"
+				text="[AncientBlooms|Ancient Blooms] fade after {0} seconds if not picked up"
 			}
 		},
 		stats={
@@ -44,7 +44,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ancient Blooms within 5m of you are revealed"
+				text="[AncientBlooms|Ancient Blooms] within 5m of you are revealed"
 			}
 		},
 		stats={
@@ -60,7 +60,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="An Ancient Bloom manifests within 8.5m of\n you every second"
+				text="An [AncientBlooms|Ancient Bloom] manifests within 8.5m of\n you every second"
 			},
 			[2]={
 				[1]={
@@ -73,7 +73,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="An Ancient Bloom manifests within 8.5m of\n you every {0} seconds"
+				text="An [AncientBlooms|Ancient Bloom] manifests within 8.5m of\n you every {0} seconds"
 			}
 		},
 		stats={
@@ -89,7 +89,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ancient Blooms have {0}% increased effect"
+				text="[AncientBlooms|Ancient Blooms] have {0}% increased effect"
 			},
 			[2]={
 				[1]={
@@ -102,7 +102,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Ancient Blooms have {0}% reduced effect"
+				text="[AncientBlooms|Ancient Blooms] have {0}% reduced effect"
 			}
 		},
 		stats={

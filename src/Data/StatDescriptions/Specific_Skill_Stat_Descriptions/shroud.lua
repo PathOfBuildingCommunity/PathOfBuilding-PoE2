@@ -22,7 +22,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hits and Blinds targets within {0} metre radius"
+				text="[Hit|Hits] and [Blind|Blinds] targets within {0} metre radius"
 			}
 		},
 		stats={
@@ -42,7 +42,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Blinds Unique monsters within {0} metre radius"
+				text="[Blind|Blinds] [Rarity|Unique] monsters within {0} metre radius"
 			}
 		},
 		stats={
@@ -70,7 +70,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="{0:+d} second to Stealth duration"
+				text="{0:+d} second to [Stealth] duration"
 			},
 			[2]={
 				[1]={
@@ -84,7 +84,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} seconds to Stealth duration"
+				text="{0:+d} seconds to [Stealth] duration"
 			},
 			[3]={
 				[1]={
@@ -97,7 +97,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Stealth duration is {0} second"
+				text="[Stealth] duration is {0} second"
 			},
 			[4]={
 				[1]={
@@ -110,7 +110,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Stealth duration is {0} seconds"
+				text="[Stealth] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -137,7 +137,7 @@ return {
 						[2]=0
 					}
 				},
-				text="Killing an enemy resets this Skill's Cooldown if it has no\nuses available and you are not in Stealth"
+				text="Killing an enemy resets this Skill's Cooldown if it has no\nuses available and you are not in [Stealth]"
 			},
 			[2]={
 				limit={
@@ -150,7 +150,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Killing an enemy resets this Skill's Cooldown if it has no uses\navailable, you are not in Stealth and you are level {1} or below"
+				text="Killing an enemy resets this Skill's Cooldown if it has no uses\navailable, you are not in [Stealth] and you are level {1} or below"
 			}
 		},
 		stats={

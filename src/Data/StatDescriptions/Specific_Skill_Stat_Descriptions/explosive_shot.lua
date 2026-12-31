@@ -56,7 +56,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Causes Secondary Explosion on hitting an Ignited target"
+				text="Causes Secondary Explosion on hitting an [Ignite|Ignited] target"
 			}
 		},
 		stats={
@@ -72,7 +72,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Deals {0}% of Ignite Magnitude as unscalable Fire damage"
+				text="Deals {0}% of [Ignite] [BuffMagnitude|Magnitude] as unscalable [Fire] damage"
 			}
 		},
 		stats={
@@ -88,7 +88,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Only one secondary explosion from each Projectile explosion can Hit each target"
+				text="Only one secondary explosion from each [Projectile] explosion can [Hit] each target"
 			}
 		},
 		stats={

@@ -91,7 +91,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Elemental twisters Gain {0}% of damage as damage of the corresponding Type"
+				text="Elemental twisters [Gain] {0}% of damage as damage of the corresponding [ElementalDamage|Type]"
 			}
 		},
 		stats={
@@ -111,7 +111,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Twisters fired from the same Trigger can Hit the same target no more than once per {0} second"
+				text="Twisters fired from the same [Trigger] can [Hit] the same target no more than once per {0} second"
 			},
 			[2]={
 				[1]={
@@ -124,7 +124,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Twisters fired from the same Trigger can Hit the same target no more than once every {0} seconds"
+				text="Twisters fired from the same [Trigger] can [Hit] the same target no more than once every {0} seconds"
 			}
 		},
 		stats={

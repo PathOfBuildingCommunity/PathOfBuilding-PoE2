@@ -117,7 +117,7 @@ return {
 						[2]=10
 					}
 				},
-				text="{0:+d} metre to Ignited Ground radius"
+				text="{0:+d} metre to [IgnitedGround|Ignited Ground] radius"
 			},
 			[2]={
 				[1]={
@@ -131,7 +131,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} metres to Ignited Ground radius"
+				text="{0:+d} metres to [IgnitedGround|Ignited Ground] radius"
 			},
 			[3]={
 				[1]={
@@ -144,7 +144,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Ignited Ground radius is {0} metre"
+				text="[IgnitedGround|Ignited Ground] radius is {0} metre"
 			},
 			[4]={
 				[1]={
@@ -157,7 +157,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ignited Ground radius is {0} metres"
+				text="[IgnitedGround|Ignited Ground] radius is {0} metres"
 			}
 		},
 		stats={
@@ -191,7 +191,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Ignited Ground duration is {0} second"
+				text="[IgnitedGround|Ignited Ground] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -204,7 +204,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ignited Ground duration is {0} seconds"
+				text="[IgnitedGround|Ignited Ground] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -220,7 +220,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ignited Ground Ignites targets as though dealing the explosion's damage"
+				text="[IgnitedGround|Ignited Ground] [Ignite|Ignites] targets as though dealing the explosion's damage"
 			}
 		},
 		stats={

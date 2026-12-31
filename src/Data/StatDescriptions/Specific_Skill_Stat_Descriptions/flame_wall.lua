@@ -15,7 +15,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Wall deals {0} Fire Damage per second"
+				text="Wall deals {0} [Fire] Damage per second"
 			}
 		},
 		stats={
@@ -35,7 +35,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Lingering Ignite duration is {0} second"
+				text="Lingering [Ignite] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -48,7 +48,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Lingering Ignite duration is {0} seconds"
+				text="Lingering [Ignite] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -101,7 +101,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Projectiles which pass through the wall deal {0} to {1} Added Fire Damage"
+				text="[Projectile|Projectiles] which pass through the wall deal {0} to {1} Added [Fire] Damage"
 			}
 		},
 		stats={
@@ -122,7 +122,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Projectiles which pass through the Infused wall deal {0} to {1} Added Lightning Damage"
+				text="[Projectile|Projectiles] which pass through the [ElementalInfusion|Infused] wall deal {0} to {1} Added [Lightning] Damage"
 			}
 		},
 		stats={
@@ -139,7 +139,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Projectiles which pass through the wall gain extra {0}% damage as Fire"
+				text="[Projectile|Projectiles] which pass through the wall gain extra {0}% damage as [Fire]"
 			}
 		},
 		stats={
@@ -159,7 +159,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Lingering Ignite deals {0} Fire Damage per second"
+				text="Lingering [Ignite] deals {0} [Fire] Damage per second"
 			}
 		},
 		stats={
@@ -179,7 +179,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Lingering Ignite damage per second@{0}"
+				text="Lingering [Ignite] damage per second@{0}"
 			}
 		},
 		stats={
@@ -213,7 +213,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ignites as though dealing {0} to {1} Fire damage"
+				text="[Ignite|Ignites] as though dealing {0} to {1} [Fire] damage"
 			}
 		},
 		stats={

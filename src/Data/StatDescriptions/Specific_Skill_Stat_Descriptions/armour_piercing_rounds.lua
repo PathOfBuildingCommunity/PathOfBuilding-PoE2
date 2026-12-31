@@ -16,7 +16,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Bolts Pierce {0} Target"
+				text="Bolts [Pierce] {0} Target"
 			},
 			[2]={
 				[1]={
@@ -29,7 +29,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Bolts Pierce {0} Targets"
+				text="Bolts [Pierce] {0} Targets"
 			}
 		},
 		stats={

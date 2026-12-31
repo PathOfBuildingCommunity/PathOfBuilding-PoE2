@@ -1111,6 +1111,18 @@ function escapeGGGString(text)
 	return line
 end
 
+-- Extracts and strips the keywords from a piece of text. GGG tags keywords as [id] or [id|displayed text].
+---@param text string
+---@return string escapedText
+---@return table<string, string> keywords A map of keywords from the display text to the keyword ID. Empty if none were present.
+function keywordsOf(text)
+	local keywords = {}
+	-- Matches [GGG|GGG] tags
+	for id, display in text:gmatch("%[([^|%]]+)|?([^%]]*)%]") do
+		keywords[display ~= "" and display or id] = id
+	end
+	return escapeGGGString(text), keywords
+end
 function getHashFromString(string)
 	return common.sha1(string)
 end

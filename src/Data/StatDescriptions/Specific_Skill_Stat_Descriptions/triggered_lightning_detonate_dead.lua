@@ -51,7 +51,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Cannot Contribute to Electrocution Buildup"
+				text="Cannot [Contributes|Contribute] to [Electrocute|Electrocution] Buildup"
 			}
 		},
 		stats={
@@ -67,7 +67,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Deals Lightning damage equal to {0}% of Corpse's maximum Life"
+				text="Deals [Lightning] damage equal to {0}% of [Corpse|Corpse's] maximum Life"
 			}
 		},
 		stats={

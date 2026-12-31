@@ -23,7 +23,7 @@ return {
 						[2]=10
 					}
 				},
-				text="{0:+d} metre to Pustule Detonation radius"
+				text="{0:+d} metre to Pustule [DetonationTime|Detonation] radius"
 			},
 			[2]={
 				[1]={
@@ -37,7 +37,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} metres to Pustule Detonation radius"
+				text="{0:+d} metres to Pustule [DetonationTime|Detonation] radius"
 			},
 			[3]={
 				[1]={
@@ -50,7 +50,7 @@ return {
 						[2]=10
 					}
 				},
-				text="PustuleDetonation radius is {0} metre"
+				text="Pustule[DetonationTime|Detonation] radius is {0} metre"
 			},
 			[4]={
 				[1]={
@@ -63,7 +63,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Pustule Detonation radius is {0} metres"
+				text="Pustule [DetonationTime|Detonation] radius is {0} metres"
 			}
 		},
 		stats={
@@ -83,7 +83,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Pustule Detonates after {0} second"
+				text="Pustule [DetonationTime|Detonates] after {0} second"
 			},
 			[2]={
 				[1]={
@@ -96,7 +96,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Pustule Detonates after {0} seconds"
+				text="Pustule [DetonationTime|Detonates] after {0} seconds"
 			}
 		},
 		stats={
@@ -116,7 +116,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hits always Poison"
+				text="[Hit|Hits] always [Poison]"
 			}
 		},
 		stats={
@@ -136,7 +136,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Overgrown Pustules gain bonuses as though target is taking {0} additional Poison damage per second"
+				text="[Plant|Overgrown] Pustules gain bonuses as though target is taking {0} additional [Poison] damage per second"
 			}
 		},
 		stats={
@@ -156,7 +156,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Pustules Detonate 1% faster per {0} damage target has taken from Poison"
+				text="Pustules [DetonationTime|Detonate] 1% faster per {0} damage target has taken from [Poison]"
 			}
 		},
 		stats={
@@ -176,7 +176,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Poison damage taken adds up to {0} metre to explosion radius"
+				text="[Poison|Poison] damage taken adds up to {0} metre to explosion radius"
 			},
 			[2]={
 				[1]={
@@ -189,7 +189,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Poison damage taken adds up to {0} metres to explosion radius"
+				text="[Poison|Poison] damage taken adds up to {0} metres to explosion radius"
 			}
 		},
 		stats={
@@ -205,7 +205,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Poison damage taken grants up to {0}% more damage"
+				text="[Poison|Poison] damage taken grants up to {0}% more damage"
 			}
 		},
 		stats={
@@ -221,7 +221,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Pustules have maximum bonus to damage and radius once target has taken {0} total damage from Poison"
+				text="Pustules have maximum bonus to damage and radius once target has taken {0} total damage from [Poison]"
 			}
 		},
 		stats={

@@ -42,7 +42,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Creates an icy burst when you Hit with Unarmed Melee damage, no more than {0} time every {1} seconds"
+				text="Creates an icy burst when you [Hit] with [UnarmedDamage|Unarmed] [Melee] damage, no more than {0} time every {1} seconds"
 			},
 			[3]={
 				[1]={
@@ -59,7 +59,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Creates an icy burst when you Hit with Unarmed Melee damage, no more than {0} times every {1} seconds"
+				text="Creates an icy burst when you [Hit] with [UnarmedDamage|Unarmed] [Melee] damage, no more than {0} times every {1} seconds"
 			}
 		},
 		stats={

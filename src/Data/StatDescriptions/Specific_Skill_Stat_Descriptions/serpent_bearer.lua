@@ -29,7 +29,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Stores {0} Venom per second while Sprinting, up to {1}\nDeals Physical damage equal to the stored Venom"
+				text="Stores {0} Venom per second while [Sprint|Sprinting], up to {1}\nDeals [Physical] damage equal to the stored Venom"
 			}
 		},
 		stats={

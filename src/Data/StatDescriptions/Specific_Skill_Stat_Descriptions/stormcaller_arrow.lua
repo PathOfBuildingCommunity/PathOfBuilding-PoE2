@@ -60,7 +60,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="If any target Hit by Bolt is Shocked, also Shocks all Enemies within a {0} metre radius"
+				text="If any target [Hit] by Bolt is [Shock|Shocked], also [Shock|Shocks] all Enemies within a {0} metre radius"
 			}
 		},
 		stats={

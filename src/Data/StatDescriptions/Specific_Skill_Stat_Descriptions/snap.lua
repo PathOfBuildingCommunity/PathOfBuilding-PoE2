@@ -121,7 +121,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more damage with Orb explosions"
+				text="{0}% more damage with [Orb] explosions"
 			},
 			[2]={
 				[1]={
@@ -134,7 +134,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less damage with Orb explosions"
+				text="{0}% less damage with [Orb] explosions"
 			}
 		},
 		stats={
@@ -150,7 +150,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more damage with Hits for blasts originating\nfrom a Unique enemy"
+				text="{0}% more damage with [Hit|Hits] for blasts originating\nfrom a [Rarity|Unique] enemy"
 			},
 			[2]={
 				[1]={
@@ -163,7 +163,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less damage with Hits for blasts originating\nfrom a Unique enemy"
+				text="{0}% less damage with [Hit|Hits] for blasts originating\nfrom a [Rarity|Unique] enemy"
 			}
 		},
 		stats={

@@ -115,7 +115,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Tornadoes Hit enemies once per second"
+				text="Tornadoes [Hit] enemies once per second"
 			},
 			[2]={
 				[1]={
@@ -128,7 +128,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Tornadoes Hit enemies every {0} seconds"
+				text="Tornadoes [Hit] enemies every {0} seconds"
 			}
 		},
 		stats={

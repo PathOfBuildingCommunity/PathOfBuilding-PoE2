@@ -34,7 +34,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Molten Sphere can be Slammed {0:+d} times"
+				text="Molten Sphere can be [Slam|Slammed] {0:+d} times"
 			},
 			[2]={
 				limit={
@@ -43,7 +43,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Molten Sphere can be Slammed up to {0} times"
+				text="Molten Sphere can be [Slam|Slammed] up to {0} times"
 			}
 		},
 		stats={
@@ -150,7 +150,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Redblade-Forged causes Strikes to Trigger a Flare"
+				text="Redblade-Forged causes [Strike|Strikes] to [Trigger] a Flare"
 			}
 		},
 		stats={

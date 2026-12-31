@@ -51,7 +51,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Area of Effect per Stage"
+				text="{0}% more Area of Effect per [GainsStages|Stage]"
 			},
 			[2]={
 				[1]={
@@ -64,7 +64,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Area of Effect per Stage"
+				text="{0}% less Area of Effect per [GainsStages|Stage]"
 			}
 		},
 		stats={
@@ -80,7 +80,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Deals {0}% more Damage per Stage"
+				text="Deals {0}% more Damage per [GainsStages|Stage]"
 			},
 			[2]={
 				[1]={
@@ -93,7 +93,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Deals {0}% less Damage per Stage"
+				text="Deals {0}% less Damage per [GainsStages|Stage]"
 			}
 		},
 		stats={
@@ -109,7 +109,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0} maximum Stages"
+				text="{0} maximum [GainsStages|Stages]"
 			}
 		},
 		stats={
@@ -125,7 +125,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Modifiers to number of Projectiles instead apply to maximum Stages"
+				text="Modifiers to number of [Projectile|Projectiles] instead apply to maximum [GainsStages|Stages]"
 			}
 		},
 		stats={
@@ -141,7 +141,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Stun buildup per Stage"
+				text="{0}% more [Stun] buildup per [GainsStages|Stage]"
 			},
 			[2]={
 				[1]={
@@ -154,7 +154,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Stun buildup per Stage"
+				text="{0}% less [Stun] buildup per [GainsStages|Stage]"
 			}
 		},
 		stats={

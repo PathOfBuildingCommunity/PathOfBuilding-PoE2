@@ -238,7 +238,7 @@ return {
 						[2]=100
 					}
 				},
-				text="Projectile Hits attach a Pustule"
+				text="[Projectile] [Hit|Hits] attach a Pustule"
 			},
 			[2]={
 				limit={
@@ -247,7 +247,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% chance for Projectile Hits to attach a Pustule"
+				text="{0}% chance for [Projectile] [Hit|Hits] to attach a Pustule"
 			}
 		},
 		stats={

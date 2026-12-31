@@ -61,7 +61,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Consumes Freeze on Hit to cause an icy blast\nConsumes Ignite on Hit to fire Projectiles"
+				text="[Consume|Consumes] [Freeze] on [Hit] to cause an icy blast\n[Consume|Consumes] [Ignite] on [Hit] to fire [Projectile|Projectiles]"
 			}
 		},
 		stats={

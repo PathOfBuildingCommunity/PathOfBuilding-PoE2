@@ -25,7 +25,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Vortex spits out {0} copies of Projectiles fired into it"
+				text="Vortex spits out {0} copies of [Projectile|Projectiles] fired into it"
 			}
 		},
 		stats={
@@ -43,7 +43,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="+{0} to Limit of Vortices"
+				text="+{0} to [Limit] of Vortices"
 			},
 			[2]={
 				limit={
@@ -52,7 +52,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Vortex"
+				text="[Limit] {0} Vortex"
 			},
 			[3]={
 				limit={
@@ -61,7 +61,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Vortices"
+				text="[Limit] {0} Vortices"
 			}
 		},
 		stats={
@@ -124,7 +124,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Vortex disappears after being Hit once"
+				text="Vortex disappears after being [Hit] once"
 			},
 			[2]={
 				limit={
@@ -133,7 +133,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Vortex disappears after being Hit {0} times"
+				text="Vortex disappears after being [Hit] {0} times"
 			}
 		},
 		stats={
@@ -153,7 +153,7 @@ return {
 						[2]=0
 					}
 				},
-				text="Copied Projectiles deal {0:+d}% more damage"
+				text="Copied [Projectile|Projectiles] deal {0:+d}% more damage"
 			},
 			[2]={
 				limit={
@@ -166,7 +166,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Copied Projectiles deal {0}% more damage"
+				text="Copied [Projectile|Projectiles] deal {0}% more damage"
 			},
 			[3]={
 				[1]={
@@ -183,7 +183,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Copied Projectiles deal {0}% less damage"
+				text="Copied [Projectile|Projectiles] deal {0}% less damage"
 			}
 		},
 		stats={
@@ -204,7 +204,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Copied Projectiles have a maximum travel distance of {0} metres"
+				text="Copied [Projectile|Projectiles] have a maximum travel distance of {0} metres"
 			}
 		},
 		stats={

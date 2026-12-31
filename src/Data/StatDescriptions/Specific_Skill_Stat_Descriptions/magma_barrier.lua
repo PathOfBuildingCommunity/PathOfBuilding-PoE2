@@ -15,7 +15,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Fully imbues Shield in {0} second"
+				text="Fully imbues [Shield] in {0} second"
 			},
 			[2]={
 				[1]={
@@ -28,7 +28,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Fully imbues Shield in {0} seconds"
+				text="Fully imbues [Shield] in {0} seconds"
 			}
 		},
 		stats={
@@ -61,7 +61,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d}% increased Block chance"
+				text="{0:+d}% increased [Block] chance"
 			},
 			[2]={
 				limit={
@@ -70,7 +70,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Grants {0}% increased Block chance"
+				text="Grants {0}% increased [Block] chance"
 			},
 			[3]={
 				[1]={
@@ -83,7 +83,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Grants {0}% reduced Block chance"
+				text="Grants {0}% reduced [Block] chance"
 			}
 		},
 		stats={

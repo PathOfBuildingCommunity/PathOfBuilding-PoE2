@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="You have Culling Strike against Rare and Unique enemies that have been in your Presence for a total of at least {0} seconds"
+				text="You have [CullingStrike|Culling Strike] against [Rarity|Rare] and [Rarity|Unique] enemies that have been in your [Presence] for a total of at least {0} seconds"
 			}
 		},
 		stats={
@@ -32,7 +32,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="You deal {0}% more Hit damage to Rare and Unique enemies for every 2 seconds they have ever been in your Presence, up to {1}%"
+				text="You deal {0}% more [Hit] damage to [Rarity|Rare] and [Rarity|Unique] enemies for every 2 seconds they have ever been in your [Presence], up to {1}%"
 			},
 			[2]={
 				limit={
@@ -45,7 +45,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="You deal {0}% more Hit damage to Rare and Unique enemies for every 2 seconds they have ever been in your Presence, up to {1}%"
+				text="You deal {0}% more [Hit] damage to [Rarity|Rare] and [Rarity|Unique] enemies for every 2 seconds they have ever been in your [Presence], up to {1}%"
 			}
 		},
 		stats={

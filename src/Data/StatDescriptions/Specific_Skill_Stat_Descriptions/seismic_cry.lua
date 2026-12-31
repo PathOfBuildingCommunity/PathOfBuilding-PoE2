@@ -56,7 +56,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Empowered Attack Aftershocks deal {0}% more damage"
+				text="[Empowered] [Attack] [Aftershock|Aftershocks] deal {0}% more damage"
 			},
 			[2]={
 				[1]={
@@ -69,7 +69,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Empowered Attack Aftershocks deal {0}% less damage"
+				text="[Empowered] [Attack] [Aftershock|Aftershocks] deal {0}% less damage"
 			}
 		},
 		stats={
@@ -89,7 +89,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Empowers one Slam per enemy Power in\nrange, counting up to {1} Power"
+				text="[Empowered|Empowers] one [Slam] per enemy [Power] in\nrange, counting up to {1} [Power]"
 			},
 			[2]={
 				limit={
@@ -102,7 +102,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Empowers one Slam per {0} enemy Power in\nrange, counting up to {1} Power"
+				text="[Empowered|Empowers] one [Slam] per {0} enemy [Power] in\nrange, counting up to {1} [Power]"
 			}
 		},
 		stats={

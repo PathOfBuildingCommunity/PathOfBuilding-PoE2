@@ -55,7 +55,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Chilled Ground radius is {0} metre"
+				text="[ChilledGround|Chilled Ground] radius is {0} metre"
 			},
 			[2]={
 				[1]={
@@ -68,7 +68,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Chilled Ground radius is {0} metres"
+				text="[ChilledGround|Chilled Ground] radius is {0} metres"
 			}
 		},
 		stats={

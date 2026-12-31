@@ -51,7 +51,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Consumes Fully Broken Armour on enemies to cause {0}% more Stun buildup"
+				text="Consumes [ArmourBreak|Fully Broken Armour] on enemies to cause {0}% more [Stun] buildup"
 			},
 			[2]={
 				[1]={
@@ -64,7 +64,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Consumes Fully Broken Armour on enemies to cause {0}% less Stun buildup"
+				text="Consumes [ArmourBreak|Fully Broken Armour] on enemies to cause {0}% less [Stun] buildup"
 			}
 		},
 		stats={
@@ -84,7 +84,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Shocked Ground duration is {0} second"
+				text="[ShockedGround|Shocked Ground] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -97,7 +97,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Shocked Ground duration is {0} seconds"
+				text="[ShockedGround|Shocked Ground] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -113,7 +113,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Area of Effect if you've Sprinted Recently"
+				text="{0}% more Area of Effect if you've [Sprint|Sprinted] [Recently]"
 			},
 			[2]={
 				[1]={
@@ -126,7 +126,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Area of Effect if you've Sprinted Recently"
+				text="{0}% less Area of Effect if you've [Sprint|Sprinted] [Recently]"
 			}
 		},
 		stats={
@@ -149,7 +149,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Causes {0} additional Aftershock if you've Sprinted Recently"
+				text="Causes {0} additional [Aftershock] if you've [Sprint|Sprinted] [Recently]"
 			},
 			[2]={
 				limit={
@@ -158,7 +158,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Causes {0} additional Aftershocks if you've Sprinted Recently"
+				text="Causes {0} additional [Aftershock|Aftershocks] if you've [Sprint|Sprinted] [Recently]"
 			}
 		},
 		stats={

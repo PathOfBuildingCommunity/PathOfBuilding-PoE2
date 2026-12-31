@@ -15,7 +15,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Demon Shade duration is {0} second"
+				text="Demon [Shade] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -28,7 +28,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Demon Shade duration is {0} seconds"
+				text="Demon [Shade] duration is {0} seconds"
 			}
 		},
 		stats={

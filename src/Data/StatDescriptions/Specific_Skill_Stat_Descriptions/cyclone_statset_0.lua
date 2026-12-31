@@ -72,7 +72,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Cannot be Knocked Back while Channelling"
+				text="Cannot be [Knockback|Knocked Back] while [Channelling]"
 			}
 		},
 		stats={
@@ -88,7 +88,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Elemental cyclones Gain {0}% of damage as damage of the corresponding Type"
+				text="Elemental cyclones [Gain] {0}% of damage as damage of the corresponding [ElementalDamage|Type]"
 			}
 		},
 		stats={

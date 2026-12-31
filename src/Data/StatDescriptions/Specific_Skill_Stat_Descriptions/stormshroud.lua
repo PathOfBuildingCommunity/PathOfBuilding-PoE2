@@ -225,7 +225,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Stormshroud"
+				text="[Limit] {0} Stormshroud"
 			},
 			[2]={
 				limit={
@@ -234,7 +234,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Stormshrouds"
+				text="[Limit] {0} Stormshrouds"
 			}
 		},
 		stats={
@@ -266,7 +266,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="You and Allies take {0}% of Physical damage from Hits as Lightning damage while in the Storm"
+				text="You and [Allies] take {0}% of [Physical] damage from [Hit|Hits] as [Lightning] damage while in the [Storm]"
 			}
 		},
 		stats={
@@ -282,7 +282,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="You and Allies inflict {0}% more Electrocute buildup while in the Storm"
+				text="You and [Allies] inflict {0}% more [Electrocute] buildup while in the [Storm]"
 			}
 		},
 		stats={

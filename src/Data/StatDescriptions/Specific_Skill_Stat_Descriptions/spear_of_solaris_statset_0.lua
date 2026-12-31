@@ -69,7 +69,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="This Skill generates {0} Glory when you Shock or Ignite a target"
+				text="This Skill generates {0} [Glory] when you [Shock] or [Ignite] a target"
 			}
 		},
 		stats={

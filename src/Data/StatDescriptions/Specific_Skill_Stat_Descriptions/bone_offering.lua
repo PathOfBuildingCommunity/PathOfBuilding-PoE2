@@ -89,7 +89,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minions take {0}% increased damage from Hits while shielded"
+				text="[Minion|Minions] take {0}% increased damage from [Hit|Hits] while shielded"
 			},
 			[2]={
 				[1]={
@@ -102,7 +102,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Minions take {0}% reduced damage from Hits while shielded"
+				text="[Minion|Minions] take {0}% reduced damage from [Hit|Hits] while shielded"
 			}
 		},
 		stats={
@@ -118,7 +118,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Absorbs first Hit dealing over {0}% of Minion's maximum life"
+				text="Absorbs first [Hit] dealing over {0}% of [Minion|Minion's] maximum life"
 			}
 		},
 		stats={

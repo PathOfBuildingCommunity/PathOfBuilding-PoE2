@@ -51,7 +51,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Modifiers to number of Impales Extracted also apply to number of Impales removed from Corpses"
+				text="Modifiers to number of [Impale|Impales] Extracted also apply to number of [Impale|Impales] removed from [Corpse|Corpses]"
 			}
 		},
 		stats={
@@ -67,7 +67,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Can Extract up to {0} Impales per use"
+				text="Can Extract up to {0} [Impale|Impales] per use"
 			}
 		},
 		stats={

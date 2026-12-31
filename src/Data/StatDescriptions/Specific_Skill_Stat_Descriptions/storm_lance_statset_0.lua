@@ -16,7 +16,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Spear thrown per Attack"
+				text="[Limit] {0} Spear thrown per [Attack]"
 			},
 			[2]={
 				limit={
@@ -25,7 +25,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Spears thrown per Attack"
+				text="[Limit] {0} Spears thrown per [Attack]"
 			}
 		},
 		stats={

@@ -16,7 +16,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Charge speed is affected by movement speed modifiers instead of Attack speed modifiers"
+				text="Charge speed is affected by movement speed modifiers instead of [Attack] speed modifiers"
 			}
 		},
 		stats={
@@ -61,7 +61,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Standards are Triggered while Charging with {0}% increased Cooldown Recovery Rate"
+				text="[CulturalBanner|Standards] are [Trigger|Triggered] while Charging with {0}% increased Cooldown Recovery Rate"
 			},
 			[2]={
 				[1]={
@@ -74,7 +74,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Standards are Triggered while Charging with {0}% reduced Cooldown Recovery Rate"
+				text="[CulturalBanner|Standards] are [Trigger|Triggered] while Charging with {0}% reduced Cooldown Recovery Rate"
 			}
 		},
 		stats={

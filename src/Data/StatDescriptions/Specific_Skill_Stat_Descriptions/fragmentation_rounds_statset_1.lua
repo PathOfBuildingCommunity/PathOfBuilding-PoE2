@@ -66,7 +66,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more damage with Hits for explosions originating\nfrom a Unique enemy"
+				text="{0}% more damage with [Hit|Hits] for explosions originating\nfrom a [Rarity|Unique] enemy"
 			},
 			[2]={
 				[1]={
@@ -79,7 +79,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less damage with Hits for explosions originating\nfrom a Unique enemy"
+				text="{0}% less damage with [Hit|Hits] for explosions originating\nfrom a [Rarity|Unique] enemy"
 			}
 		},
 		stats={
@@ -95,7 +95,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Consumes Freeze on enemies Hit to\ntrigger a secondary explosion at their location\nSecondary explosions cannot Consume Freeze"
+				text="[Consume|Consumes] [Freeze] on enemies [Hit] to\ntrigger a secondary explosion at their location\nSecondary explosions cannot [Consume] [Freeze]"
 			}
 		},
 		stats={

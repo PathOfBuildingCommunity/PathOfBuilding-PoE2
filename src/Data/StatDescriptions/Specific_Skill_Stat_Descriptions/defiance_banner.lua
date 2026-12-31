@@ -22,7 +22,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Banner Aura radius is {0} metre"
+				text="Banner [Aura] radius is {0} metre"
 			},
 			[2]={
 				[1]={
@@ -35,7 +35,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Banner Aura radius is {0} metres"
+				text="Banner [Aura] radius is {0} metres"
 			}
 		},
 		stats={
@@ -51,7 +51,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Aura grants {0}% more Armour and Evasion Rating"
+				text="Aura grants {0}% more [Armour] and [Evasion|Evasion Rating]"
 			},
 			[2]={
 				[1]={
@@ -64,7 +64,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Aura grants {0}% less Armour and Evasion Rating"
+				text="Aura grants {0}% less [Armour] and [Evasion|Evasion Rating]"
 			}
 		},
 		stats={
@@ -142,7 +142,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Aura grants {0}% more Armour and Evasion"
+				text="Aura grants {0}% more [Armour] and [Evasion]"
 			},
 			[2]={
 				[1]={
@@ -155,7 +155,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Aura grants {0}% less Armour and Evasion"
+				text="Aura grants {0}% less [Armour] and [Evasion]"
 			}
 		},
 		stats={

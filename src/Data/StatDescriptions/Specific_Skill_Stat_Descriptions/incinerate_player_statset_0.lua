@@ -61,7 +61,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ignites from a single use of this Skill Compound if not\nfrom Ignited Ground"
+				text="[Ignite|Ignites] from a single use of this Skill [CompoundIgnite|Compound] if not\nfrom [IgnitedGround|Ignited Ground]"
 			}
 		},
 		stats={
@@ -81,7 +81,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Deals {0} Fire Damage per second"
+				text="Deals {0} [Fire] Damage per second"
 			}
 		},
 		stats={
@@ -101,7 +101,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Fire Exposure duration is {0} second"
+				text="[Exposure|Fire Exposure] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -114,7 +114,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Fire Exposure duration is {0} seconds"
+				text="[Exposure|Fire Exposure] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -206,7 +206,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Inflicts stacking Fire Exposure at maximum stages, reducing Fire Resistance by {0}% per stack, up to a maximum of {1}%"
+				text="Inflicts stacking [Exposure|Fire Exposure] at maximum stages, reducing [Resistances|Fire Resistance] by {0}% per stack, up to a maximum of {1}%"
 			}
 		},
 		stats={
@@ -234,7 +234,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Ignites as though dealing {0} to {1} Fire damage, every 0.075 seconds"
+				text="[Ignite|Ignites] as though dealing {0} to {1} [Fire] damage, every 0.075 seconds"
 			}
 		},
 		stats={

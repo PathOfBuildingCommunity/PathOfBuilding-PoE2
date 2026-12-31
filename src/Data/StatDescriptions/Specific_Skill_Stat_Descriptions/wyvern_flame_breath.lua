@@ -51,7 +51,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Empowered Flame Breath Gains {0}% of\ndamage as Lightning damage"
+				text="[Empowered] Flame Breath [Gain|Gains] {0}% of\ndamage as [Lightning] damage"
 			}
 		},
 		stats={
@@ -71,7 +71,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Empowered Flame Breath costs {0}% less Rage per second"
+				text="[Empowered] Flame Breath costs {0}% less [Rage] per second"
 			}
 		},
 		stats={

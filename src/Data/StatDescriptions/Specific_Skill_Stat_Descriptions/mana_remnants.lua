@@ -11,7 +11,7 @@ return {
 						[2]=99
 					}
 				},
-				text="{0}% chance to spawn a Remnant on killing an enemy affected by an Elemental Ailment"
+				text="{0}% chance to spawn a [Remnant] on killing an enemy affected by an [ElementalAilments|Elemental Ailment]"
 			},
 			[2]={
 				limit={
@@ -20,7 +20,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Spawn a Remnant on killing an enemy affected by an Elemental Ailment"
+				text="Spawn a [Remnant] on killing an enemy affected by an [ElementalAilments|Elemental Ailment]"
 			}
 		},
 		stats={
@@ -36,7 +36,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Spawn a Remnant on Critically Hitting target affected by an Elemental Ailment, no more than once per second"
+				text="Spawn a [Remnant] on [Critical|Critically Hitting] target affected by an [ElementalAilments|Elemental Ailment], no more than once per second"
 			},
 			[2]={
 				[1]={
@@ -49,7 +49,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Spawn a Remnant on Critically Hitting a target affected by an Elemental Ailment, no more than once every {0} seconds"
+				text="Spawn a [Remnant] on [Critical|Critically Hitting] a target affected by an [ElementalAilments|Elemental Ailment], no more than once every {0} seconds"
 			}
 		},
 		stats={
@@ -65,7 +65,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Each Remnant grants {0} Mana"
+				text="Each [Remnant] grants {0} Mana"
 			}
 		},
 		stats={

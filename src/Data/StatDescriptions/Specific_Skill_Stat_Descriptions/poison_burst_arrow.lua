@@ -60,7 +60,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Poison duration is {0} second"
+				text="[Poison] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -73,7 +73,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Poison duration is {0} seconds"
+				text="[Poison] duration is {0} seconds"
 			}
 		},
 		stats={

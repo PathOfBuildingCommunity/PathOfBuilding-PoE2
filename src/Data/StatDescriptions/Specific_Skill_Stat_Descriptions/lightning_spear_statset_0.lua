@@ -31,7 +31,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Spear cannot Pierce, Fork, Chain or Return\nModifiers to the number of Projectiles fired only affect\nthe maximum number of lightning bolt Projectiles"
+				text="Spear cannot [Pierce|Pierce], [Fork|Fork], [Chain|Chain] or [Return|Return]\nModifiers to the number of [Projectile|Projectiles] fired only affect\nthe maximum number of lightning bolt [Projectile|Projectiles]"
 			}
 		},
 		stats={
@@ -47,7 +47,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Splits towards {0} targets when Consuming a Frenzy Charge"
+				text="Splits towards {0} targets when Consuming a [Charges|Frenzy Charge]"
 			}
 		},
 		stats={
@@ -63,7 +63,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Deals {0}% more damage when Consuming a Frenzy Charge"
+				text="Deals {0}% more damage when Consuming a [Charges|Frenzy Charge]"
 			}
 		},
 		stats={

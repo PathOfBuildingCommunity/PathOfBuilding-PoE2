@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain {0} Guard per Darkness consumed"
+				text="Gain {0} [Guard] per [Darkness] consumed"
 			}
 		},
 		stats={
@@ -31,7 +31,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Guard duration is {0} second"
+				text="[Guard] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -44,7 +44,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Guard duration is {0} seconds"
+				text="[Guard] duration is {0} seconds"
 			}
 		},
 		stats={

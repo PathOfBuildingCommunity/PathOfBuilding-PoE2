@@ -56,7 +56,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="{0:+d} second to Withering Ground duration"
+				text="{0:+d} second to [WitheringGround|Withering Ground] duration"
 			},
 			[2]={
 				[1]={
@@ -70,7 +70,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} seconds to Withering Ground duration"
+				text="{0:+d} seconds to [WitheringGround|Withering Ground] duration"
 			},
 			[3]={
 				[1]={
@@ -83,7 +83,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Withering Ground duration is {0} second"
+				text="[WitheringGround|Withering Ground] duration is {0} second"
 			},
 			[4]={
 				[1]={
@@ -96,7 +96,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Withering Ground duration is {0} seconds"
+				text="[WitheringGround|Withering Ground] duration is {0} seconds"
 			}
 		},
 		stats={

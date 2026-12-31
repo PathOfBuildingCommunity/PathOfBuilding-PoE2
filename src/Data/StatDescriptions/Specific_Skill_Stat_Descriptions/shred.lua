@@ -16,7 +16,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Triggers Ice Fragments on the first Frozen target Hit"
+				text="Triggers Ice Fragments on the first [Frozen] target [Hit]"
 			}
 		},
 		stats={

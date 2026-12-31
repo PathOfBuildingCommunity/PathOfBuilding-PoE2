@@ -77,7 +77,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Shocking Rift"
+				text="[Limit] {0} Shocking Rift"
 			},
 			[2]={
 				limit={
@@ -86,7 +86,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Shocking Rifts"
+				text="[Limit] {0} Shocking Rifts"
 			}
 		},
 		stats={
@@ -131,7 +131,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Pulses apply Hinder for {0} second"
+				text="Pulses apply [Hinder] for {0} second"
 			},
 			[2]={
 				[1]={
@@ -144,7 +144,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Pulses apply Hinder for {0} seconds"
+				text="Pulses apply [Hinder] for {0} seconds"
 			}
 		},
 		stats={
@@ -198,7 +198,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased pulse speed for each Shock Consumed by the rift"
+				text="{0}% increased pulse speed for each [Shock] [Consume|Consumed] by the rift"
 			},
 			[2]={
 				limit={
@@ -207,7 +207,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced pulse speed for each Shock Consumed by the rift"
+				text="{0}% reduced pulse speed for each [Shock] [Consume|Consumed] by the rift"
 			}
 		},
 		stats={

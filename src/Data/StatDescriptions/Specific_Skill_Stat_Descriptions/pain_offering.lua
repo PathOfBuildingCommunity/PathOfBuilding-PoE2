@@ -31,7 +31,7 @@ return {
 						[2]=0
 					}
 				},
-				text="{0:+d} metre to Minion Aura radius"
+				text="{0:+d} metre to [Minion] [Aura] radius"
 			},
 			[2]={
 				[1]={
@@ -48,7 +48,7 @@ return {
 						[2]=0
 					}
 				},
-				text="{0:+d} metres to Minion Aura radius"
+				text="{0:+d} metres to [Minion] [Aura] radius"
 			},
 			[3]={
 				[1]={
@@ -65,7 +65,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minion Aura radius is {0} metre"
+				text="[Minion] [Aura] radius is {0} metre"
 			},
 			[4]={
 				[1]={
@@ -82,7 +82,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Minion Aura radius is {0} metres"
+				text="[Minion] [Aura] radius is {0} metres"
 			}
 		},
 		stats={
@@ -139,7 +139,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Aura grants Minions {0}% increased Attack and Cast Speed"
+				text="[Aura] grants [Minion|Minions] {0}% increased [Attack] and Cast Speed"
 			},
 			[2]={
 				[1]={
@@ -152,7 +152,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Aura grants Minions {0}% reduced Attack and Cast Speed"
+				text="[Aura] grants [Minion|Minions] {0}% reduced [Attack] and Cast Speed"
 			}
 		},
 		stats={
@@ -168,7 +168,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Aura grants Minions {0}% increased damage"
+				text="[Aura] grants [Minion|Minions] {0}% increased damage"
 			},
 			[2]={
 				[1]={
@@ -181,7 +181,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Aura grants Minions {0}% reduced damage"
+				text="[Aura] grants [Minion|Minions] {0}% reduced damage"
 			}
 		},
 		stats={

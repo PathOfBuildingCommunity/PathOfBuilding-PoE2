@@ -46,7 +46,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="A Raven joins the Flock every {0} second while a Rare or Unique enemy is in your Presence"
+				text="A Raven joins the Flock every {0} second while a Rare or Unique enemy is in your [Presence]"
 			},
 			[2]={
 				[1]={
@@ -59,7 +59,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="A Raven joins the Flock every {0} seconds while a Rare or Unique enemy is in your Presence"
+				text="A Raven joins the Flock every {0} seconds while a Rare or Unique enemy is in your [Presence]"
 			}
 		},
 		stats={
@@ -75,7 +75,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="A Raven joins the Flock for every {0} total Power of enemies slain by you or your Minions"
+				text="A Raven joins the Flock for every {0} total [Power] of enemies slain by you or your [Minion|Minions]"
 			}
 		},
 		stats={

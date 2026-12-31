@@ -25,7 +25,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Tornado spits out {0} copies of Projectiles fired into it"
+				text="Tornado spits out {0} copies of [Projectile|Projectiles] fired into it"
 			}
 		},
 		stats={
@@ -43,7 +43,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="+{0} to Limit of Tornadoes"
+				text="+{0} to [Limit] of Tornadoes"
 			},
 			[2]={
 				limit={
@@ -52,7 +52,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Tornado"
+				text="[Limit] {0} Tornado"
 			},
 			[3]={
 				limit={
@@ -61,7 +61,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Tornadoes"
+				text="[Limit] {0} Tornadoes"
 			}
 		},
 		stats={
@@ -124,7 +124,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Tornado disappears after being Hit once"
+				text="Tornado disappears after being [Hit] once"
 			},
 			[2]={
 				limit={
@@ -133,7 +133,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Tornado disappears after being Hit {0} times"
+				text="Tornado disappears after being [Hit] {0} times"
 			}
 		},
 		stats={
@@ -153,7 +153,7 @@ return {
 						[2]=0
 					}
 				},
-				text="Copied Projectiles deal {0:+d}% more damage"
+				text="Copied [Projectile|Projectiles] deal {0:+d}% more damage"
 			},
 			[2]={
 				limit={
@@ -166,7 +166,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Copied Projectiles deal {0}% more damage"
+				text="Copied [Projectile|Projectiles] deal {0}% more damage"
 			},
 			[3]={
 				[1]={
@@ -183,7 +183,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Copied Projectiles deal {0}% less damage"
+				text="Copied [Projectile|Projectiles] deal {0}% less damage"
 			}
 		},
 		stats={
@@ -204,7 +204,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Copied Projectiles have a maximum travel distance of {0} metres"
+				text="Copied [Projectile|Projectiles] have a maximum travel distance of {0} metres"
 			}
 		},
 		stats={

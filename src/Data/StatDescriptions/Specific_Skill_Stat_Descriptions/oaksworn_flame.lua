@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain {0}% of Damage as Extra Fire Damage while on an Oaksworn Path"
+				text="[Gain] {0}% of Damage as Extra [Fire] Damage while on an Oaksworn Path"
 			}
 		},
 		stats={

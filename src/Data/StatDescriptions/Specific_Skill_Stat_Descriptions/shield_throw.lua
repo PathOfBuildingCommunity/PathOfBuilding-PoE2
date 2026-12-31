@@ -48,7 +48,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0} to {1} Base Off Hand Physical Damage"
+				text="{0} to {1} Base Off Hand [Physical|Physical] Damage"
 			}
 		},
 		stats={
@@ -69,7 +69,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0} to {1} Added Physical damage per 15 Armour or Evasion Rating on Shield"
+				text="{0} to {1} Added Physical damage per 15 [Armour|Armour] or [Evasion|Evasion Rating] on [Shield|Shield]"
 			}
 		},
 		stats={
@@ -90,7 +90,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="{0:+d} second to flight time per additional Chain"
+				text="{0:+d} second to flight time per additional [Chain]"
 			},
 			[2]={
 				[1]={
@@ -103,7 +103,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} seconds to flight time per additional Chain"
+				text="{0:+d} seconds to flight time per additional [Chain]"
 			}
 		},
 		stats={
@@ -119,7 +119,7 @@ return {
 						[2]=100
 					}
 				},
-				text="Dazes on Hit"
+				text="[Daze|Dazes] on [Hit]"
 			},
 			[2]={
 				limit={
@@ -128,7 +128,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% chance to Daze on Hit"
+				text="{0}% chance to [Daze] on [Hit]"
 			}
 		},
 		stats={
@@ -216,7 +216,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Shield has {0}% less Projectile Speed while Returning"
+				text="Shield has {0}% less Projectile Speed while [Return|Returning]"
 			},
 			[2]={
 				limit={
@@ -225,7 +225,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Shield has {0}% more Projectile Speed while Returning"
+				text="Shield has {0}% more Projectile Speed while [Return|Returning]"
 			}
 		},
 		stats={
@@ -241,7 +241,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Projectiles cannot Fork"
+				text="[Projectile|Projectiles] cannot [Fork]"
 			}
 		},
 		stats={
@@ -257,7 +257,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Projectiles cannot Split"
+				text="[Projectile|Projectiles] cannot [Split]"
 			}
 		},
 		stats={
@@ -273,7 +273,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Modifiers to Projectile Speed inversely apply to total Skill flight time"
+				text="Modifiers to [Projectile] Speed inversely apply to total Skill flight time"
 			}
 		},
 		stats={

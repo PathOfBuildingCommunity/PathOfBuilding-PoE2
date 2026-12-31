@@ -67,7 +67,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Covenant Buff grants {0}% more Damage over Time"
+				text="Covenant [Buff] grants {0}% more Damage over Time"
 			},
 			[2]={
 				[1]={
@@ -80,7 +80,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Covenant Buff grants {0}% less Damage over Time"
+				text="Covenant [Buff] grants {0}% less Damage over Time"
 			}
 		},
 		stats={
@@ -96,7 +96,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Covenant Buff grants Recover {0}% of maximum Life on Kill"
+				text="Covenant [Buff] grants Recover {0}% of maximum Life on Kill"
 			},
 			[2]={
 				[1]={
@@ -109,7 +109,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Covenant Buff grants Lose {0}% of maximum Life on Kill"
+				text="Covenant [Buff] grants Lose {0}% of maximum Life on Kill"
 			}
 		},
 		stats={
@@ -191,7 +191,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Covenant"
+				text="[Limit] {0} Covenant"
 			},
 			[2]={
 				limit={
@@ -200,7 +200,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Covenants"
+				text="[Limit] {0} Covenants"
 			}
 		},
 		stats={

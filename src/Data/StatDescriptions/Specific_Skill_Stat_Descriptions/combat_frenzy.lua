@@ -16,7 +16,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0} seconds to delay on gaining a Frenzy Charge"
+				text="{0} seconds to delay on gaining a [Charges|Frenzy Charge]"
 			},
 			[2]={
 				limit={
@@ -25,7 +25,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Gain a Frenzy Charge when you Freeze, Electrocute or Pin an enemy, no more than once per second"
+				text="Gain a [Charges|Frenzy Charge] when you [Freeze], [Electrocute] or [Pinned|Pin] an enemy, no more than once per second"
 			},
 			[3]={
 				[1]={
@@ -38,7 +38,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Gain a Frenzy Charge when you Freeze, Electrocute or Pin an enemy, no more than once every {0} seconds"
+				text="Gain a [Charges|Frenzy Charge] when you [Freeze], [Electrocute] or [Pinned|Pin] an enemy, no more than once every {0} seconds"
 			}
 		},
 		stats={

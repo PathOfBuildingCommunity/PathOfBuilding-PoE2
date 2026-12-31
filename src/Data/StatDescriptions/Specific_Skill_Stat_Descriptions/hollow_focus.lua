@@ -154,7 +154,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Bells are destroyed after {0} Hit"
+				text="Bells are destroyed after {0} [Hit]"
 			},
 			[2]={
 				limit={
@@ -163,7 +163,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Bells are destroyed after {0} Hits"
+				text="Bells are destroyed after {0} [Hit|Hits]"
 			}
 		},
 		stats={
@@ -231,7 +231,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} active Bell"
+				text="[Limit] {0} active Bell"
 			},
 			[2]={
 				limit={
@@ -240,7 +240,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} active Bells"
+				text="[Limit] {0} active Bells"
 			}
 		},
 		stats={

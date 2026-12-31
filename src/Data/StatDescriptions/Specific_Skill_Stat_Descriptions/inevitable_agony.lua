@@ -69,7 +69,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Debuff duration is {0} second"
+				text="[Debuff] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -82,7 +82,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Debuff duration is {0} seconds"
+				text="[Debuff] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -98,7 +98,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Debuffed targets lose life equal to {0}% of Hit Damage dealt to them while Debuffed when Debuff expires\n Culls enemies if Debuff reaches Culling Strike Threshold"
+				text="[Debuff|Debuffed] targets [LifeLoss|lose life] equal to {0}% of [Hit|Hit Damage] dealt to them while [Debuff|Debuffed] when [Debuff] expires\n [CullingStrike|Culls] enemies if [Debuff] reaches [CullingStrike|Culling Strike] Threshold"
 			}
 		},
 		stats={

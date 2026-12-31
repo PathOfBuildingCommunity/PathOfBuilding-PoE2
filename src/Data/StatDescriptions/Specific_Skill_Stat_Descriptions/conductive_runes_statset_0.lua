@@ -142,7 +142,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} active Runes"
+				text="[Limit] {0} active Runes"
 			}
 		},
 		stats={

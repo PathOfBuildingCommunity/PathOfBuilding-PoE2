@@ -16,7 +16,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Marked enemy becomes Electrocuted when\nHit while Primed for Electrocution"
+				text="[Mark|Marked] enemy becomes [Electrocute|Electrocuted] when\n[Hit] while [PrimedElectrocution|Primed for Electrocution]"
 			}
 		},
 		stats={
@@ -36,7 +36,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Buff duration is {0} second"
+				text="[Buff] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -49,7 +49,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff duration is {0} seconds"
+				text="[Buff] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -69,7 +69,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Mark duration is {0} second"
+				text="[Mark] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -82,7 +82,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Mark duration is {0} seconds"
+				text="[Mark] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -112,7 +112,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Buff grants {0}% of damage Gained as Lightning damage"
+				text="[Buff] grants {0}% of damage [Gain|Gained] as [Lightning] damage"
 			}
 		},
 		stats={
@@ -128,7 +128,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hits against Marked enemy have\n{0}% more chance to Shock"
+				text="[Hit|Hits] against [Mark|Marked] enemy have\n{0}% more chance to [Shock]"
 			},
 			[2]={
 				[1]={
@@ -141,7 +141,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Hits against Marked enemy have\n{0}% less chance to Shock"
+				text="[Hit|Hits] against [Mark|Marked] enemy have\n{0}% less chance to [Shock]"
 			}
 		},
 		stats={
@@ -158,7 +158,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Shock has {0:+d}% increased effect on Marked enemy"
+				text="[Shock] has {0:+d}% increased [BuffEffect|effect] on [Mark|Marked] enemy"
 			},
 			[2]={
 				limit={
@@ -167,7 +167,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Shock has {0}% increased effect on Marked enemy"
+				text="[Shock] has {0}% increased [BuffEffect|effect] on [Mark|Marked] enemy"
 			},
 			[3]={
 				[1]={
@@ -180,7 +180,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Shock has {0}% reduced effect on Marked enemy"
+				text="[Shock] has {0}% reduced [BuffEffect|effect] on [Mark|Marked] enemy"
 			}
 		},
 		stats={
@@ -197,7 +197,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hits against Marked enemy cause {0:+d}% increased Electrocute buildup"
+				text="[Hit|Hits] against [Mark|Marked] enemy cause {0:+d}% increased [Electrocute] buildup"
 			},
 			[2]={
 				limit={
@@ -206,7 +206,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hits against Marked enemy cause {0}% increased Electrocute buildup"
+				text="[Hit|Hits] against [Mark|Marked] enemy cause {0}% increased [Electrocute] buildup"
 			},
 			[3]={
 				[1]={
@@ -219,7 +219,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Hits against Marked enemy cause {0}% reduced Electrocute buildup"
+				text="[Hit|Hits] against [Mark|Marked] enemy cause {0}% reduced [Electrocute] buildup"
 			}
 		},
 		stats={

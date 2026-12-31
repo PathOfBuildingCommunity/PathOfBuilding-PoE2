@@ -15,7 +15,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Blood Boil applies to non-Unique enemies\nin your Presence every second"
+				text="Blood Boil applies to [Rarity|non-Unique] enemies\nin your [Presence] every second"
 			},
 			[2]={
 				[1]={
@@ -28,7 +28,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Blood Boil applies to non-Unique enemies\nin your Presence every {0} seconds"
+				text="Blood Boil applies to [Rarity|non-Unique] enemies\nin your [Presence] every {0} seconds"
 			}
 		},
 		stats={
@@ -48,7 +48,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Applying Blood Boils cause targets to take {0}% of their Corrupted Blood as Physical damage over 1 second per Blood Boil"
+				text="Applying Blood Boils cause targets to take {0}% of their [CorruptedBlood|Corrupted Blood] as [Physical] damage over 1 second per Blood Boil"
 			}
 		},
 		stats={
@@ -64,7 +64,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Each Blood Boil on slain enemies pops to inflict\nCorrupted Blood equal to {0}% of slain Enemy Life"
+				text="Each Blood Boil on slain enemies pops to inflict\n[CorruptedBlood|Corrupted Blood] equal to {0}% of slain Enemy Life"
 			}
 		},
 		stats={
@@ -84,7 +84,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Corrupted Blood infliction radius is {0} metre"
+				text="[CorruptedBlood|Corrupted Blood] infliction radius is {0} metre"
 			},
 			[2]={
 				[1]={
@@ -97,7 +97,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Corrupted Blood infliction radius is {0} metres"
+				text="[CorruptedBlood|Corrupted Blood] infliction radius is {0} metres"
 			}
 		},
 		stats={
@@ -113,7 +113,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Corrupted Blood infliction Area of Effect\nper Blood Boil on slain Enemy"
+				text="{0}% more [CorruptedBlood|Corrupted Blood] infliction Area of Effect\nper Blood Boil on slain Enemy"
 			},
 			[2]={
 				[1]={
@@ -126,7 +126,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Corrupted Blood infliction Area of Effect\nper Blood Boil on slain Enemy"
+				text="{0}% less [CorruptedBlood|Corrupted Blood] infliction Area of Effect\nper Blood Boil on slain Enemy"
 			}
 		},
 		stats={
@@ -146,7 +146,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Corrupted Blood infliction radius@{0}m"
+				text="[CorruptedBlood|Corrupted Blood] infliction radius@{0}m"
 			}
 		},
 		stats={

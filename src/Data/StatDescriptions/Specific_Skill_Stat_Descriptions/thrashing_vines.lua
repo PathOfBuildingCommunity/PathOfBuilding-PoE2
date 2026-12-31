@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Overgrown vines deal {0}% more damage"
+				text="[Plant|Overgrown] vines deal {0}% more damage"
 			}
 		},
 		stats={
@@ -135,7 +135,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Overgrown vines are {0}% larger"
+				text="[Plant|Overgrown] vines are {0}% larger"
 			}
 		},
 		stats={
@@ -257,7 +257,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} vine growth area"
+				text="[Limit] {0} vine growth area"
 			},
 			[2]={
 				limit={
@@ -266,7 +266,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} vine growth areas"
+				text="[Limit] {0} vine growth areas"
 			}
 		},
 		stats={

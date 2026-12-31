@@ -16,7 +16,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Each Projectile's first Hit against a target affected by non-Necrotic Poison removes that Poison to inflict that many Necrotic Poisons on that target and subsequent targets"
+				text="Each [Projectile]'s first [Hit] against a target affected by non-[NecroticPoison|Necrotic] [Poison] removes that [Poison] to inflict that many [NecroticPoison|Necrotic Poisons] on that target and subsequent targets"
 			}
 		},
 		stats={
@@ -32,7 +32,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Cannot otherwise inflict Poison"
+				text="Cannot otherwise inflict [Poison]"
 			}
 		},
 		stats={

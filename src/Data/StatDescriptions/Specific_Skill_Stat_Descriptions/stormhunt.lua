@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Triggers Stormshroud when used with Perfect Timing"
+				text="[Trigger|Triggers] Stormshroud when used with [PerfectTiming|Perfect Timing]"
 			}
 		},
 		stats={

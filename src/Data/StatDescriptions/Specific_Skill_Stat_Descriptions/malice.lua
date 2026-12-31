@@ -15,7 +15,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Critical Weakness duration is {0} second"
+				text="[CriticalWeakness|Critical Weakness] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -28,7 +28,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Critical Weakness duration is {0} seconds"
+				text="[CriticalWeakness|Critical Weakness] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -48,7 +48,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Applies Critical Weakness to enemies every {0} second"
+				text="Applies [CriticalWeakness|Critical Weakness] to enemies every {0} second"
 			},
 			[2]={
 				[1]={
@@ -61,7 +61,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Applies Critical Weakness to enemies every {0} seconds"
+				text="Applies [CriticalWeakness|Critical Weakness] to enemies every {0} seconds"
 			}
 		},
 		stats={

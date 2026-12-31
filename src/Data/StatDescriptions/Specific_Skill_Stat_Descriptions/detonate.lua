@@ -22,7 +22,7 @@ return {
 						[2]=10
 					}
 				},
-				text="Trigger radius is {0} metre"
+				text="[Trigger] radius is {0} metre"
 			},
 			[2]={
 				[1]={
@@ -35,7 +35,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Trigger radius is {0} metres"
+				text="[Trigger] radius is {0} metres"
 			}
 		},
 		stats={

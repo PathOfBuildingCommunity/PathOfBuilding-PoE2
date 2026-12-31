@@ -55,7 +55,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Empowered Attacks Trigger a Shockwave on the first enemy Hit"
+				text="[Empowered] [Attack|Attacks] [Trigger] a Shockwave on the first enemy [Hit]"
 			},
 			[2]={
 				limit={
@@ -68,7 +68,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Empowered Attacks Trigger a Shockwave on up to the first {1} enemies Hit"
+				text="[Empowered] [Attack|Attacks] [Trigger] a Shockwave on up to the first {1} enemies [Hit]"
 			}
 		},
 		stats={

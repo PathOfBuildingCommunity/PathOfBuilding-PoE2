@@ -51,7 +51,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Damage per 50 Strength"
+				text="{0}% more Damage per 50 [Strength]"
 			},
 			[2]={
 				[1]={
@@ -64,7 +64,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less Damage per 50 Strength"
+				text="{0}% less Damage per 50 [Strength]"
 			}
 		},
 		stats={
@@ -80,7 +80,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Deals Physical Damage equal to {0}% Broken Armour of the target Triggered from\nDoes not take into account Overbroken Armour"
+				text="Deals [Physical] Damage equal to {0}% [ArmourBreak|Broken Armour] of the target [Trigger|Triggered] from\nDoes not take into account [ArmourOverbreak|Overbroken Armour]"
 			}
 		},
 		stats={

@@ -89,7 +89,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more damage with Hits for each stage"
+				text="{0}% more damage with [Hit|Hits] for each stage"
 			},
 			[2]={
 				[1]={
@@ -102,7 +102,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% less damage with Hits for each stage"
+				text="{0}% less damage with [Hit|Hits] for each stage"
 			}
 		},
 		stats={

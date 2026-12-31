@@ -12,7 +12,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d}% increased duration of socketed Curses"
+				text="{0:+d}% increased duration of socketed [Curse|Curses]"
 			},
 			[2]={
 				limit={
@@ -21,7 +21,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased duration of socketed Curses"
+				text="{0}% increased duration of socketed [Curse|Curses]"
 			},
 			[3]={
 				[1]={
@@ -34,7 +34,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced duration of socketed Curses"
+				text="{0}% reduced duration of socketed [Curse|Curses]"
 			}
 		},
 		stats={
@@ -51,7 +51,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d}% increased Magnitudes of socketed Curses"
+				text="{0:+d}% increased [BuffMagnitude|Magnitudes] of socketed [Curse|Curses]"
 			},
 			[2]={
 				limit={
@@ -60,7 +60,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Curse Magnitudes"
+				text="{0}% increased [Curse] [BuffMagnitude|Magnitudes]"
 			},
 			[3]={
 				[1]={
@@ -73,7 +73,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Curse Magnitudes"
+				text="{0}% reduced [Curse] [BuffMagnitude|Magnitudes]"
 			}
 		},
 		stats={
@@ -90,7 +90,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d}% increased Effect of Socketed Marks"
+				text="{0:+d}% increased Effect of Socketed [Mark|Marks]"
 			},
 			[2]={
 				limit={
@@ -99,7 +99,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased Effect of Socketed Marks"
+				text="{0}% increased Effect of Socketed [Mark|Marks]"
 			},
 			[3]={
 				[1]={
@@ -112,7 +112,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced Effect of Socketed Marks"
+				text="{0}% reduced Effect of Socketed [Mark|Marks]"
 			}
 		},
 		stats={

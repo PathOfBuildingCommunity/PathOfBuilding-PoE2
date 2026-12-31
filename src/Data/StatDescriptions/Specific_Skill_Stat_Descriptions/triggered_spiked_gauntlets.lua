@@ -51,7 +51,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Deals Thorns Damage to other targets in an area around the Triggering target"
+				text="Deals [Thorns] Damage to other targets in an area around the Triggering target"
 			}
 		},
 		stats={

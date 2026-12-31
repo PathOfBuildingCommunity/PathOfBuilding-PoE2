@@ -96,7 +96,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Leech {0}% of Physical Attack Damage as Life from Explosions with at least 10 Bloodstone Lances"
+				text="[LifeLeech|Leech] {0}% of [Physical] [Attack] Damage as Life from Explosions with at least 10 Bloodstone Lances"
 			}
 		},
 		stats={
@@ -112,7 +112,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Bloodstone Lances are shattered based on {0}% of your Presence area"
+				text="Bloodstone Lances are shattered based on {0}% of your [Presence] area"
 			}
 		},
 		stats={

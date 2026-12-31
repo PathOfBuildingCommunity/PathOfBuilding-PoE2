@@ -11,7 +11,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Creates {0} Temporary Minion"
+				text="Creates {0} [TemporaryMinion|Temporary Minion]"
 			},
 			[2]={
 				limit={
@@ -20,7 +20,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Creates {0} Temporary Minions"
+				text="Creates {0} [TemporaryMinion|Temporary Minions]"
 			}
 		},
 		stats={
@@ -36,7 +36,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Temporary Minion"
+				text="[Limit] {0} [TemporaryMinion|Temporary Minion]"
 			},
 			[2]={
 				limit={
@@ -45,7 +45,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Temporary Minions"
+				text="[Limit] {0} [TemporaryMinion|Temporary Minions]"
 			}
 		},
 		stats={

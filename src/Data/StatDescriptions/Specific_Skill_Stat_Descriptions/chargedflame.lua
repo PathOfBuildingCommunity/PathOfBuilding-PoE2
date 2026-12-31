@@ -15,7 +15,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% more Electrocute Buildup for each 1% of enemy's Ailment Threshold dealt by the affected Ignite per second"
+				text="{0}% more [Electrocute] Buildup for each 1% of enemy's [AilmentThreshold|Ailment Threshold] dealt by the affected [Ignite] per second"
 			}
 		},
 		stats={
@@ -31,7 +31,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Hits enemies every 0.5 seconds until affected Ignite expires"
+				text="[Hit|Hits] enemies every 0.5 seconds until affected [Ignite] expires"
 			}
 		},
 		stats={
@@ -47,7 +47,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Supported Skills have {0}% more Electrocution Duration"
+				text="Supported Skills have {0}% more [Electrocute|Electrocution] Duration"
 			},
 			[2]={
 				[1]={
@@ -60,7 +60,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Supported Skills have {0}% less Electrocution Duration"
+				text="Supported Skills have {0}% less [Electrocute|Electrocution] Duration"
 			}
 		},
 		stats={

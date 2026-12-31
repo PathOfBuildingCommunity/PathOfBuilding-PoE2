@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Breaks {0}% more Armour"
+				text="[ArmourBreak|Breaks] {0}% more [Armour|Armour]"
 			},
 			[2]={
 				[1]={
@@ -24,7 +24,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Breaks {0}% less Armour"
+				text="[ArmourBreak|Breaks] {0}% less [Armour|Armour]"
 			}
 		},
 		stats={

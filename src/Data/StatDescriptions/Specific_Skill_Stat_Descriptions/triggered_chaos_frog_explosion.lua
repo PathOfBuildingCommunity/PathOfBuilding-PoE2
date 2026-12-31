@@ -51,7 +51,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="This skill is Triggered when Witchtoads leap at enemies"
+				text="This skill is [Trigger|Triggered] when Witchtoads leap at enemies"
 			}
 		},
 		stats={

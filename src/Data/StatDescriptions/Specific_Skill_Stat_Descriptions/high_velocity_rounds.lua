@@ -26,7 +26,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Bolts Pierce {0} Target"
+				text="Bolts [Pierce] {0} Target"
 			},
 			[2]={
 				[1]={
@@ -39,7 +39,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Bolts Pierce {0} Targets"
+				text="Bolts [Pierce] {0} Targets"
 			}
 		},
 		stats={
@@ -59,7 +59,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Applies Riven Armour on Hit\nRiven Armour lasts until Fully Broken Armour is removed"
+				text="Applies [RivenArmour|Riven Armour] on [Hit]\n[RivenArmour|Riven Armour] lasts until [ArmourBreak|Fully] [ArmourBreak|Broken Armour] is removed"
 			}
 		},
 		stats={
@@ -75,7 +75,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Deals {0}% less damage to Unique enemies"
+				text="Deals {0}% less damage to [Rarity|Unique] enemies"
 			},
 			[2]={
 				limit={
@@ -84,7 +84,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Deals {0}% more damage to Unique enemies"
+				text="Deals {0}% more damage to [Rarity|Unique] enemies"
 			}
 		},
 		stats={

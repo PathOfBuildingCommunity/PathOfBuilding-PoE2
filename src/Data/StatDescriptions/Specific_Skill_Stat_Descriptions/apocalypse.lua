@@ -66,7 +66,7 @@ return {
 						[2]=-1000
 					}
 				},
-				text="{0:-d} second between Triggers"
+				text="{0:-d} second between [Trigger|Triggers]"
 			},
 			[2]={
 				[1]={
@@ -80,7 +80,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:-d} seconds between Triggers"
+				text="{0:-d} seconds between [Trigger|Triggers]"
 			},
 			[3]={
 				[1]={
@@ -93,7 +93,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Triggers one of three disasters every {0} second"
+				text="[Trigger|Triggers] one of three disasters every {0} second"
 			},
 			[4]={
 				[1]={
@@ -106,7 +106,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Triggers one of three disasters every {0} seconds"
+				text="[Trigger|Triggers] one of three disasters every {0} seconds"
 			}
 		},
 		stats={
@@ -123,7 +123,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced frequency of Triggers"
+				text="{0}% reduced frequency of [Trigger|Triggers]"
 			},
 			[2]={
 				["gem_quality"]=true,
@@ -133,7 +133,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased frequency of Triggers"
+				text="{0}% increased frequency of [Trigger|Triggers]"
 			},
 			[3]={
 				limit={
@@ -142,7 +142,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="{0}% reduced frequency of Triggers"
+				text="{0}% reduced frequency of [Trigger|Triggers]"
 			},
 			[4]={
 				limit={
@@ -151,7 +151,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% increased frequency of Triggers"
+				text="{0}% increased frequency of [Trigger|Triggers]"
 			}
 		},
 		stats={

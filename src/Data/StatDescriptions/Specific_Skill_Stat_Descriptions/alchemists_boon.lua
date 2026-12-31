@@ -11,7 +11,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0}% of recovery from your Flasks is also\ngranted to Allies in your Presence"
+				text="{0}% of recovery from your [Flask|Flasks] is also\ngranted to [Allies] in your [Presence]"
 			}
 		},
 		stats={
@@ -31,7 +31,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Grants you {0} Flask charges per second"
+				text="Grants you {0} [Flask] charges per second"
 			}
 		},
 		stats={

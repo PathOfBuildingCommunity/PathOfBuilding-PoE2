@@ -73,7 +73,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Creates {0:+d} Grim Pillar"
+				text="Creates {0:+d} [IceCrystals|Grim Pillar]"
 			},
 			[2]={
 				["gem_quality"]=true,
@@ -83,7 +83,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Creates {0:+d} Grim Pillars"
+				text="Creates {0:+d} [IceCrystals|Grim Pillars]"
 			},
 			[3]={
 				limit={
@@ -92,7 +92,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Creates {0} Grim Pillars"
+				text="Creates {0} [IceCrystals|Grim Pillars]"
 			},
 			[4]={
 				limit={
@@ -101,7 +101,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Creates {0} Grim Pillars"
+				text="Creates {0} [IceCrystals|Grim Pillars]"
 			}
 		},
 		stats={
@@ -182,7 +182,7 @@ return {
 						[2]=1000
 					}
 				},
-				text="Grim Pillar duration is {0} second"
+				text="[IceCrystals|Grim Pillar] duration is {0} second"
 			},
 			[2]={
 				[1]={
@@ -195,7 +195,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Grim Pillar duration is {0} seconds"
+				text="[IceCrystals|Grim Pillar] duration is {0} seconds"
 			}
 		},
 		stats={
@@ -215,7 +215,7 @@ return {
 						[2]=0
 					}
 				},
-				text="Grim Pillars have {0} maximum Life"
+				text="[IceCrystals|Grim Pillars] have {0} maximum Life"
 			},
 			[2]={
 				limit={
@@ -228,7 +228,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Grim Pillar has {0} maximum Life"
+				text="[IceCrystals|Grim Pillar] has {0} maximum Life"
 			}
 		},
 		stats={
@@ -245,7 +245,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} Grim Pillars"
+				text="[Limit] {0} [IceCrystals|Grim Pillars]"
 			},
 			[2]={
 				limit={
@@ -254,7 +254,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} Grim Pillars"
+				text="[Limit] {0} [IceCrystals|Grim Pillars]"
 			}
 		},
 		stats={

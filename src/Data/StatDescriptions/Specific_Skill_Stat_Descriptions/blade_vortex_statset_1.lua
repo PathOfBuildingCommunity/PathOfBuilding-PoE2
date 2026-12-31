@@ -137,7 +137,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="{0:+d} Hits before disintegrating"
+				text="{0:+d} [Hit|Hits] before disintegrating"
 			},
 			[2]={
 				limit={
@@ -146,7 +146,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Non-weapon blades disintegrate after {0} Hit"
+				text="Non-weapon blades disintegrate after {0} [Hit]"
 			},
 			[3]={
 				limit={
@@ -155,7 +155,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Non-weapon blades disintegrate after {0} Hits"
+				text="Non-weapon blades disintegrate after {0} [Hit|Hits]"
 			}
 		},
 		stats={
@@ -171,7 +171,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Blades disintegrate {0}% faster against\nNormal and Magic monsters"
+				text="Blades disintegrate {0}% faster against\n[Rarity|Normal] and [Rarity|Magic] monsters"
 			},
 			[2]={
 				[1]={
@@ -184,7 +184,7 @@ return {
 						[2]=-1
 					}
 				},
-				text="Blades disintegrate {0}% slower against\nNormal and Magic monsters"
+				text="Blades disintegrate {0}% slower against\n[Rarity|Normal] and [Rarity|Magic] monsters"
 			}
 		},
 		stats={

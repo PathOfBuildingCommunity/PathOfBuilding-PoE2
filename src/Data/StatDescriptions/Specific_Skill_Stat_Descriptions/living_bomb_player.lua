@@ -84,7 +84,7 @@ return {
 						[2]=1
 					}
 				},
-				text="Limit {0} active Seed"
+				text="[Limit] {0} active Seed"
 			},
 			[2]={
 				limit={
@@ -93,7 +93,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Limit {0} active Seeds"
+				text="[Limit] {0} active Seeds"
 			}
 		},
 		stats={
@@ -109,7 +109,7 @@ return {
 						[2]="#"
 					}
 				},
-				text="Explodes after enemy is dealt damage equal to {0}% of its Ailment Threshold"
+				text="Explodes after enemy is dealt damage equal to {0}% of its [AilmentThreshold|Ailment Threshold]"
 			}
 		},
 		stats={
