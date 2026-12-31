@@ -1954,6 +1954,14 @@ statMap = {
 #skill TriggeredElementalDischargeOnConsumeIgnitePlayer
 #set TriggeredElementalDischargeOnConsumeIgnitePlayer
 #flags auto
+statMap = {
+	["elemental_discharge_no_physical_chaos_damage"] = {
+		flag("DealNoPhysical"),
+		flag("DealNoCold"),
+		flag("DealNoLightning"),
+		flag("DealNoChaos"),
+	},
+},
 #mods
 #skillEnd
 
