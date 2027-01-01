@@ -2150,13 +2150,18 @@ function calcs.initEnv(build, mode, override, specEnv)
 					group = { label = "On Kill Monster Explosion", enabled = true, gemList = { }, source = "Explode", noSupports = true }
 					t_insert(build.skillsTab.socketGroupList, group)
 				end
-				-- Hack to remove duplicates
-				local explodeBySource = { }
+				-- Deduplicate sources (buildModListForNodeList runs multiple times per initEnv)
+				local explodesSeen = { }
+				local explodeSources = { }
 				for _, explodeSource in ipairs(env.explodeSources) do
-					explodeBySource[explodeSource.modSource or explodeSource.id] = explodeSource
+					local key = explodeSource.modSource or explodeSource.id
+					if not explodesSeen[key] then
+						explodesSeen[key] = true
+						t_insert(explodeSources, explodeSource)
+					end
 				end
 				-- Update the group
-				group.explodeSources = explodeBySource
+				group.explodeSources = explodeSources
 				local gemsBySource = { }
 				for _, gem in ipairs(group.gemList) do
 					if gem.explodeSource then
@@ -2164,7 +2169,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 					end
 				end
 				wipeTable(group.gemList)
-				for _, explodeSource in pairs(explodeBySource) do
+				for _, explodeSource in ipairs(explodeSources) do
 					local activeGemInstance
 					if gemsBySource[explodeSource.modSource or explodeSource.id] then
 						activeGemInstance = gemsBySource[explodeSource.modSource or explodeSource.id]
