@@ -2023,11 +2023,15 @@ function calcs.perform(env, skipEHP)
 		end
 	end
 
+	local charmLimit = m_min(modDB:Override(nil, "CharmLimit") or modDB:Sum("BASE", nil, "CharmLimit"), 6)
+	local equippedCharmCount = 0
+	for _ in pairs(env.equippedCharms or {}) do
+		equippedCharmCount = equippedCharmCount + 1
+	end
+	output.CharmLimit = charmLimit
+	output.EmptyCharms = m_max(0, charmLimit - equippedCharmCount)
 	local effectInc = modDB:Sum("INC", {actor = "player"}, "CharmEffect")
 	local effectIncMagic = modDB:Sum("INC", {actor = "player"}, "MagicCharmEffect")
-	local charmLimit = m_min(modDB:Override(nil, "CharmLimit") or modDB:Sum("BASE", nil, "CharmLimit"), 6)
-
-	output.CharmLimit = charmLimit
 
 	-- charm breakdown
 	if breakdown then
@@ -2085,7 +2089,6 @@ function calcs.perform(env, skipEHP)
 			return (a.id or 0) < (b.id or 0)
 		end)
 		local cannotUseCharms = modDB:Flag(nil, "CannotUseCharms")
-		local originalCharmLimit = charmLimit
 		for _, item in ipairs(orderedCharms) do
 			if charmLimit <= 0 then
 				break
@@ -2099,13 +2102,6 @@ function calcs.perform(env, skipEHP)
 				calcCharmMods(item, item.baseName, item.buffModList, item.modList, charmBuffs, charmBuffsPerBase)
 			end
 		end
-		local equippedCount = 0
-		if env.equippedCharms then
-			for _ in pairs(env.equippedCharms) do
-				equippedCount = equippedCount + 1
-			end
-		end
-		output.EmptyCharms = m_max(0, originalCharmLimit - equippedCount)
 		for charmCond, status in pairs(charmConditions) do
 			modDB.conditions[charmCond] = status
 		end
