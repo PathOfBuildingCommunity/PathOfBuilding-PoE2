@@ -129,7 +129,30 @@ function calcLib.canGrantedEffectSupportActiveSkill(grantedEffect, activeSkill)
 	if grantedEffect.isTrigger and activeSkill.actor.enemy.player ~= activeSkill.actor then
 		return false
 	end
-	return not grantedEffect.requireSkillTypes[1] or calcLib.doesTypeExpressionMatch(grantedEffect.requireSkillTypes, effectiveSkillTypes, effectiveMinionTypes)
+	local isMinionProxy = effectiveSkillTypes[SkillType.SupportedByDemonMagus] or effectiveSkillTypes[SkillType.SupportedByDeadRinger]
+	local requireTypes = effectiveSkillTypes
+	if isMinionProxy and effectiveSkillTypes[SkillType.UsedByTotem] then
+		-- Minion proxy supports (Demon Magus and Dead Ringer) add UsedByTotem so player-only
+		-- exclusions still apply, but they are not Totems and must not accept Totem-only supports.
+		requireTypes = copyTable(effectiveSkillTypes, true)
+		requireTypes[SkillType.UsedByTotem] = nil
+	end
+	if not grantedEffect.requireSkillTypes[1] or calcLib.doesTypeExpressionMatch(grantedEffect.requireSkillTypes, requireTypes, effectiveMinionTypes) then
+		return true
+	end
+	local gemData = activeSkill.activeEffect.gemData
+	if not isMinionProxy and effectiveSkillTypes[SkillType.UsedByTotem]
+		and ((gemData and gemData.grantedEffect.skillTypes[SkillType.SummonsTotem])
+			or effectiveSkillTypes[SkillType.SupportedBySpellTotem]
+			or effectiveSkillTypes[SkillType.SupportedByAncestralWarriorTotem]
+			or effectiveSkillTypes[SkillType.SupportedByBallistaTotem]
+			or effectiveSkillTypes[SkillType.SupportedByMortarTotem]) then
+		-- Supports for the Totem gem also reach the skill that the Totem uses.
+		local totemSkillTypes = copyTable(effectiveSkillTypes, true)
+		totemSkillTypes[SkillType.SummonsTotem] = true
+		return calcLib.doesTypeExpressionMatch(grantedEffect.requireSkillTypes, totemSkillTypes, effectiveMinionTypes)
+	end
+	return false
 end
 
 -- Check if given gem is of the given type ("all", "strength", "melee", etc)
