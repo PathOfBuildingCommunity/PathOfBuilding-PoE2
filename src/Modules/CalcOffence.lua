@@ -5614,10 +5614,11 @@ function calcs.offence(env, actor, activeSkill)
 		---@return number baseVal
 		local function calcAilmentDamage(ailment, sourceCritChance, sourceHitDmg, sourceCritDmg, hideFromBreakdown)
 
+			local effectiveCritChance = skillModList:Flag(cfg, "AilmentsAreNeverFromCrit") and 0 or sourceCritChance
 			local chanceOnHit, chanceOnCrit = output[ailment.."ChanceOnHit"], output[ailment.."ChanceOnCrit"]
 			-- Use sourceCritChance to factor in chance a critical ailment is present
-			local chanceFromHit = chanceOnHit * (1 - sourceCritChance / 100)
-			local chanceFromCrit = chanceOnCrit * sourceCritChance / 100
+			local chanceFromHit = chanceOnHit * (1 - effectiveCritChance / 100)
+			local chanceFromCrit = chanceOnCrit * effectiveCritChance / 100
 			local chance = chanceFromHit + chanceFromCrit
 			output[ailment.."Chance"] = chance
 			local baseFromHit = sourceHitDmg * chanceFromHit / (chanceFromHit + chanceFromCrit)
@@ -5637,9 +5638,9 @@ function calcs.offence(env, actor, activeSkill)
 				t_insert(breakdownChance, s_format("Chance on Crit: %d%%", chanceOnCrit))
 				if chanceOnHit ~= chanceOnCrit then
 					t_insert(breakdownChance, "Combined chance:")
-					t_insert(breakdownChance, s_format("%d x (1 - %.4f) ^8(chance from non-crits)", chanceOnHit, sourceCritChance/100))
-					t_insert(breakdownChance, s_format("+ %d x %.4f ^8(chance from crits)", chanceOnCrit, sourceCritChance/100))
-					local chancePerHit = chanceOnHit * (1 - sourceCritChance / 100) + chanceOnCrit * sourceCritChance / 100
+					t_insert(breakdownChance, s_format("%d x (1 - %.4f) ^8(chance from non-crits)", chanceOnHit, effectiveCritChance/100))
+					t_insert(breakdownChance, s_format("+ %d x %.4f ^8(chance from crits)", chanceOnCrit, effectiveCritChance/100))
+					local chancePerHit = chanceOnHit * (1 - effectiveCritChance / 100) + chanceOnCrit * effectiveCritChance / 100
 					t_insert(breakdownChance, s_format("= %.2f", chancePerHit))
 				end
 			end
