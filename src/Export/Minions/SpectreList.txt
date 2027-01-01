@@ -964,8 +964,6 @@ Metadata/Monsters/Urchins/MeleeUrchin1                                          
 Metadata/Monsters/Skeletons/FungalSkeletonUnarmed                                         		----		Fungal Rattler
 Metadata/Monsters/Werewolves/Conquerors/WerewolfProwlerLANDMARK                           		----		Ulvang, the Frost Claw
 Metadata/Monsters/Werewolves/Conquerors/WerewolfProwlerLANDMARKMinion                     		----		Frost Werewolf
-Metadata/Monsters/Gargoyle/Runemarked/GargoyleGolemRunemarked                             		----		Gargoyle Demon
-Metadata/Monsters/SkeletonSoldier/Rusted/RustedSoldierCrossbow                            		----		Ancient Ezomyte
 Metadata/Monsters/BoneStalker/TombStalker1Tencent_                                        		----		Bone Stalker
 Metadata/Monsters/Zombies/Farmer/FarmerZombieSkinny                                       		----		Risen Farmhand
 Metadata/Monsters/RisenArbalestSanctumTrial                                               		----		Risen Arbalest
@@ -989,15 +987,6 @@ Metadata/Monsters/PlagueNymph/PlagueNymphSewer                                  
 Metadata/Monsters/WingedCreature/WingedCreatureUndercroft                                 		----		Winged Horror
 Metadata/Monsters/VaalSavage/VaalSavageShamanWaterways                                    		----		Azak Shaman
 Metadata/Monsters/BloodClan/BloodClanDagger                                               		----		Sea-tribe Daggerbearer
-Metadata/Monsters/Doryani/WingedVessel/WingedVesselDoryanisDream                          		----		Transcended Thaumaturge
-Metadata/Monsters/Doryani/Watcher/WatcherDoryanisDream                                    		----		The Discarded Prototype
-Metadata/Monsters/Doryani/SummonerVessel/SummonerVesselDoryanisDream                      		----		Unrealised Vision
-Metadata/Monsters/Doryani/SocketedHead/SocketedHeadDoryanisDream_                         		----		Restless Screamer
-Metadata/Monsters/Doryani/HeadBomb/HeadBombDoryanisDream                                  		----		Melded Thought
-Metadata/Monsters/Doryani/Colossus/ColossusDoryanisDream                                  		----		Foreboding Colossus
-Metadata/Monsters/Doryani/Colossus/DoryaniColossusEye                                     		----		Colossal Eyeball
-Metadata/Monsters/Doryani/FloatingSeedpod/FloatingSeedpodDoryanisDream                    		----		Gleaming Delusion
-Metadata/Monsters/Doryani/DoryaniGuardian/DoryaniGuardianDoryanisDream                    		----		Mindless Guardian
 Metadata/Monsters/ZombieTreasureHunters/IllFatedExplorer2                                 		----		Ill-fated Explorer
 Metadata/Monsters/ZombieTreasureHunters/IllFatedExplorerNoSpores1                         		----		Ill-fated Explorer
 Metadata/Monsters/Quadrilla/IcyQuadrillaBossMinion1                                       		----		The Abominable Yeti
@@ -1018,15 +1007,6 @@ Metadata/Monsters/Hags/CreepyHag                                                
 Metadata/Monsters/Urchins/SlumsUrchin                                                     		----		Slumborn Urchin
 Metadata/Monsters/SkeletonProwler/HairySlumsProwler                                       		----		Malformed Streetcrawler
 Metadata/Monsters/RootedGuys/RootedGuy01/RootedGuy1____                                   		----		Blightstalker
-Metadata/Monsters/MundaneMagi/BagLady                                                     		----		Spiteful Porter
-Metadata/Monsters/BansheeRemake/Screecher                                                 		----		Wailing Widow
-Metadata/Monsters/NavalZombieHarbourTeam                                                  		----		Restless Mariner
-Metadata/Monsters/TwilightOrderBellBearer/TwilightOrderBellBearer                         		----		Tortured Heretic
-Metadata/Monsters/IceHermitSpider/IceHermitSpider                                         		----		Skullbearer
-Metadata/Monsters/CarnivorousPlantEater/CarnivorousPlantEater_                            		----		Carnivorous Thorns
-Metadata/Monsters/PrimordialMonsters/PrimordialMonster3                                   		----		Primordial Shrieker
-Metadata/Monsters/PrimordialMonsters/PrimordialMothMonster                                		----		Blightmother
-Metadata/Monsters/ScarecrowBeast/Runemarked/ScarecrowBeastRunemarked                      		----		Scarecrow Beast
 Metadata/Monsters/PrimordialMonsters/PrimordialHound                                      		----		Spore Hound
 Metadata/Monsters/SewersMonsterCockroach/SewerCockroach                                   		----		Giant Cockroach
 Metadata/Monsters/RootedGuys/Cocoons3/Cocoons3                                            		----		Blighted Corpsepincer
@@ -1034,8 +1014,6 @@ Metadata/Monsters/PrimordialMonsters/PrimordialMonster1VolatileFireFly          
 Metadata/Monsters/RootedGuys/Cocoons2/Cocoons2__                                          		----		Infested Cadaver
 Metadata/Monsters/PlantWormMonster/PlantWormMedium                                        		----		Overgrown Grub
 Metadata/Monsters/PlantWormMonster/PlantWormSmall                                         		----		Overgrown Grub
-Metadata/Monsters/TwilightOrderExecratus/ExecratusExecutioner                             		----		Execratus Executioner
-Metadata/Monsters/TwilightOrderExecratus/ExecratusAlchemist                               		----		Execratus Poisoner
 Metadata/Monsters/GorillaDemon/GorillaDemon                                               		----		Primitive Instinct
 Metadata/Monsters/MushroomFungus/MushroomFungus                                           		----		Parasitic Monstrosity
 Metadata/Monsters/GinsengBabies/GinsengBabyMedium                                         		----		Rootmaw Cutting
@@ -1093,9 +1071,6 @@ Metadata/Monsters/LeagueDelirium/DeliriumDemonUniquePhysicalPizzaSlam           
 Metadata/Monsters/Breach/BreachOverseerBoss/BreachBossSpider                              		----		It That Crawls
 Metadata/Monsters/LeagueRitual/DryadFaction/FungalZombie/DruidicFungusZombieTreeHollowSpectre		----		Treant Foulspawn
 Metadata/Monsters/EtchedBeetles/MediumEtchedBeetleSummon                                  		----		Volatile Scarab
-Metadata/Monsters/Skeletons/Essence/EssenceSkeletonCasterFire                             		----		Risen Rattler
-Metadata/Monsters/Skeletons/Essence/EssenceSkeletonCasterCold                             		----		Risen Rattler
-Metadata/Monsters/Skeletons/Essence/EssenceSkeletonCasterLightning                        		----		Risen Rattler
 Metadata/Monsters/TormentedSpirits/Stag/SpiritStag                                        		----		Stag Spirit
 Metadata/Monsters/Goblins/Beast/FireBeastBoss/FireBeastBossMinion1                        		----		Vornas, the Fell Flame
 Metadata/Monsters/GemlingPetMiniboss/GemlingBossMinion2                                   		----		Siro, the Tortured Beast
@@ -1103,11 +1078,6 @@ Metadata/Monsters/GemlingPetMiniboss/GemlingBossMinion                          
 Metadata/Monsters/SlumsNun/SlumsNunLandmark                                               		----		Constance, Disgraced Nun
 Metadata/Monsters/Pirates/Oriath/PirateBarrel                                             		----		Rotting Demolitionist
 Metadata/Monsters/Pirates/Oriath/PirateCannonRARE                                         		----		Admiral Korvan, the Festering
-Metadata/Monsters/GoatmanGladiators/GoatmanGladiatorCleaver                               		----		Bleating Butcher
-Metadata/Monsters/GoatmanGladiators/GoatmanGladiatorFlail__                               		----		Bleating Gladiator
-Metadata/Monsters/GoatmanGladiators/GoatmanGladiator1HMace                                		----		Bleating Crusher
-Metadata/Monsters/GoatmanGladiators/GoatmanGladiator2HMace                                		----		Bleating Smasher
-Metadata/Monsters/GoatmanGladiators/GoatmanGladiatorRARE                                  		----		Radafilk, Champion of Bone
 Metadata/Monsters/ChimeraCreature/ChimeraCreature                                         		----		Chained Chimera
 Metadata/Monsters/TongueCaster/TongueCaster                                               		----		Flesh Scrapers
 Metadata/Monsters/TongueCaster/TongueCasterBossMinion                                     		----		Flesh Scrapers
@@ -1117,17 +1087,12 @@ Metadata/Monsters/Painter/PainterRARE                                           
 Metadata/Monsters/KitavaCultistZombies/KitavaCultistZombie01                              		----		Scion of Kitava
 Metadata/Monsters/KitavaCultistZombies/KitavaCultistZombie02                              		----		Malcontent of Kitava
 Metadata/Monsters/KitavaCultistZombies/KitavaCultistZombie03Unarmed                       		----		Derelict of Kitava
-Metadata/Monsters/TheLieutenantMage/TheLieutenantMage_                                    		----		Gemling Mage
 Metadata/Monsters/GladiatorsLiving/WoundedGladiator/CassiusTheWounded                     		----		Cassius, the Wounded
 Metadata/Monsters/AsalasDevotedElite                                                      		----		Sightless Devotee
 Metadata/Monsters/AsalasSpiderServant                                                     		----		Wretched Adherent
 Metadata/Monsters/AsalasGuardEliteWorshipper                                              		----		Faith-crazed Guardian
 Metadata/Monsters/AsalaCentaur                                                            		----		Bestial Worshipper
 Metadata/Monsters/ParasiteMonsters/BlightedParasiteMonster/BlightedParasite               		----		Furious Broodmother
-Metadata/Monsters/TwilightOrder/Headmaster/HeadmasteroftheNine                            		----		Rector Austerus
-Metadata/Monsters/TwilightOrder/TwilightOrderNighthawkAssassin/ProcessionAssassinRare     		----		Sicarius, Hand of Truth
-Metadata/Monsters/TwilightOrder/TwilightOrderCaster/TwilightOrderMessenger                		----		Twilight Dogmatist
-Metadata/Monsters/TwilightOrder/TwilightOrderCaster/TwilightOrderBird                     		----		Restless Rook
 Metadata/Monsters/TumourMonsters/Spiders/TumourSpiderBeast                                		----		Boneflesh Crawler
 Metadata/Monsters/TumourMonsters/Spiders/BabyTumourSpiderBeast                            		----		Bloated Crawler
 Metadata/Monsters/TheCountsEliteGuardCorrupted/MeleeVariantB/CorruptedEliteBloaterBeast   		----		Twisted Brute
@@ -1144,8 +1109,6 @@ Metadata/Monsters/FleshEater                                                    
 Metadata/Monsters/ParasiteHostMiniBoss/ParasiteHostBeast                                  		----		Sentient Carapace
 Metadata/Monsters/BeastFlowerSpawner                                                      		----		Birthing Growth
 Metadata/Monsters/BeastFlowerSpawnerLarge                                                 		----		Birthing Growth
-Metadata/Monsters/KaruiSoulCaster/SoulCasterJadeSpirit                                    		----		Unbound Ancestor
-Metadata/Monsters/KaruiHookDancer                                                         		----		Carved Hook Dancer
 Metadata/Monsters/OwlBossMinion/BeastOwlCreature                                          		----		Flayed Fledgeling
 Metadata/Monsters/BreachMoleRatMinion/BeastMoleRat                                        		----		Molting Vermin
 Metadata/Monsters/CountesDreamScriptureAngel/CountessDreamAngel                           		----		Seraph of Blind Faith
@@ -1156,9 +1119,6 @@ Metadata/Monsters/CountesHands/CountessHands1                                   
 Metadata/Monsters/CountesHands/CountessHands2                                             		----		Hands of the Forsaken
 Metadata/Monsters/CountesHands/CountessHands3_                                            		----		Hands of the Forsaken
 Metadata/Monsters/MartyrStatue/MartyrStatue                                               		----		Martyr of Mercy
-Metadata/Monsters/KaruiJadeSpearSpirit/KaruiJadeSpearSpiritFemale                         		----		Jade Spearwoman
-Metadata/Monsters/KaruiJadeSpearSpirit/KaruiJadeSpiritMale                                		----		Jade Warrior
-Metadata/Monsters/KaruiJuggernautTotemCaster/KaruiJuggernautTotemCaster                   		----		Fossilised Juggernaut
 Metadata/Monsters/JadeWomanCaster/JadeWomanHalberd                                        		----		Preserved Warmaster
 Metadata/Monsters/Overmind/FleshOvermind                                                  		----		Tangible Impulse
 Metadata/Monsters/BigMouth/FleshMaw                                                       		----		Boneflesh Ravager
@@ -1166,10 +1126,6 @@ Metadata/Monsters/LargeScorpionDemon/ScorpionDemon                              
 Metadata/Monsters/CockroachMan/CockroachManRare                                           		----		Ravenous Mimic
 Metadata/Monsters/BlackGuardCleric/SinWorshipper                                          		----		Severian, Cleric of Sin
 Metadata/Monsters/StatueSculptor/StatueSculptor                                           		----		Gnaeus, the Fell Sculptor
-Metadata/Monsters/Conquerors/Vampire/CourtesanConquerorsNonTroopBeyond                    		----		Courtesan
-Metadata/Monsters/Conquerors/Vampire/WingedCreatureConquerorsNonTroopBeyond               		----		Winged Horror
-Metadata/Monsters/Conquerors/Vampire/ChimeraEliteConquerorsNonTroopBeyond                 		----		Sanguar Chimera
-Metadata/Monsters/Conquerors/Vampire/AssassinConquerorsRARE                               		----		Sanguar Acolyte
 Metadata/Monsters/BarrelHermitSpider/BarrelHermitSpider                                   		----		Cask Crawler
 Metadata/Monsters/LeagueConquerors/Catapult/Catapult                                      		----		Catapult
 Metadata/Monsters/BoneCultists/OgTheMangler/OgTheManglerLandmarkRare                      		----		Og, The Mangler
