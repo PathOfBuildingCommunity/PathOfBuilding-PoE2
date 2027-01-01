@@ -16,6 +16,8 @@ local b_rshift = bit.rshift
 local band = AND64 -- bit.band
 local bor = OR64 -- bit.bor
 
+local timelessJewel = LoadModule("Modules/TimelessJewel")
+
 local legacyClassIdMap = {
 	["0_1"] = { [0] = 2, [1] = 6, [2] = 9, [3] = 1, [4] = 7, [5] = 10 },
 	["0_2"] = { [0] = 2, [1] = 8, [2] = 6, [3] = 9, [4] = 1, [5] = 7, [6] = 10 },
@@ -1008,6 +1010,18 @@ local function isUnallocGlobalNode(node)
 	return not node.alloc and (node.type == "Keystone" or node.type == "Socket" or node.containJewelSocket)
 end
 
+-- A node with an unlock constraint (e.g. Aspect of the Sisters) only connects other nodes once all of its constraint nodes are allocated
+local function isUnlockConstraintMet(spec, node)
+	if node.unlockConstraint then
+		for _, nodeId in ipairs(node.unlockConstraint.nodes) do
+			if not spec.nodes[nodeId]?.alloc then
+				return false
+			end
+		end
+	end
+	return true
+end
+
 local function pathHasUnallocGlobalNode(path)
 	for _, pathNode in ipairs(path) do
 		if isUnallocGlobalNode(pathNode) then
@@ -1264,7 +1278,7 @@ function PassiveSpecClass:FindStartFromNode(node, visited, noAscend, allocMode, 
 		--  - there is a path to a start node through the other node which didn't pass through any nodes which have already been visited
 		local startIndex = nodeAscendancy and #visited + 1
 		local otherAlloc = other.alloc or (alternateClassStartNodes and alternateClassStartNodes[other.id])
-		if otherAlloc and self:CanPathThroughAllocMode(allocMode, other) then
+		if otherAlloc and self:CanPathThroughAllocMode(allocMode, other) and isUnlockConstraintMet(self, other) then
 			local otherType = other.type
 			if
 				(otherType == "ClassStart" or otherType == "AscendClassStart" or
@@ -1647,6 +1661,22 @@ function PassiveSpecClass:GetJewelRadiusIndex(item)
 	return radiusIndex
 end
 
+-- Places the "One Conquered Notable Passive Skill becomes X" lines of the timeless jewel in a socket
+---@return table<integer, table> @Legion notable for each node that one lands on
+function PassiveSpecClass:PlaceConqueredOverrides(socketId, jewelType)
+	local item = self.build.itemsTab.items[self.jewels[socketId]]
+	local slotIndex = self.tree.jewelSlotIndex[socketId]
+	local overrides = { }
+	for _, name in ipairs(item.jewelData.conqueredNotableOverrides or { }) do
+		t_insert(overrides, self.tree.legion.overridesByName[name])
+	end
+	if not overrides[1] or not slotIndex then
+		return { }
+	end
+	local breakValue = timelessJewel.BreakValue(item.jewelData.conqueredBy.id, jewelType, slotIndex)
+	return timelessJewel.PlaceOverrides(self.tree, self.tree.nodes[socketId], item.jewelRadiusIndex, overrides, breakValue, jewelType)
+end
+
 -- Rebuilds dependencies and paths for all nodes
 function PassiveSpecClass:BuildAllDependsAndPaths()
 	for _, node in pairs(self.allocNodes) do
@@ -1699,10 +1729,15 @@ function PassiveSpecClass:BuildAllDependsAndPaths()
 
 	-- Check all nodes for other nodes which depend on them (i.e. are only connected to the tree through that node)
 	self.switchableNodes = { }
+	-- Conquered notables that desecrated timeless jewels replaced, which the tree draws differently
+	self.desecratedNodes = { }
+	-- Desecrated notables placed by the timeless jewel in each socket
+	local placedOverrides = { }
 	for id, node in pairs(self.nodes) do
 		node.depends = wipeTable(node.depends)
 		node.intuitiveLeapLikesAffecting = wipeTable(node.intuitiveLeapLikesAffecting)
 		node.conqueredBy = nil
+		node.conquerorType = nil
 
 		-- ignore cluster jewel nodes that don't have an id in the tree
 		if self.tree.nodes[id] then
@@ -1734,6 +1769,7 @@ function PassiveSpecClass:BuildAllDependsAndPaths()
 							end
 							if item.jewelData.conqueredBy then
 								node.conqueredBy = item.jewelData.conqueredBy
+								node.conqueredSocket = nodeId
 							end
 						end
 					end
@@ -1781,13 +1817,35 @@ function PassiveSpecClass:BuildAllDependsAndPaths()
 		end
 	end
 
+	-- Nodes with unlockConstraints depend on their constraint nodes, but they can also connect those nodes to the tree,
+	-- so they are only added to the constraint nodes' depends after the path search below
+	local unlockDependents = { }
+	-- Removing a constraint node also removes the nodes it unlocks and every node that only they connect to the tree
+	local function addUnlockDependents(node)
+		local unlockedNodes = unlockDependents[node.id]
+		if not unlockedNodes then
+			return
+		end
+		unlockDependents[node.id] = nil
+		local seen = { }
+		for _, depNode in ipairs(node.depends) do
+			seen[depNode] = true
+		end
+		for _, unlockedNode in ipairs(unlockedNodes) do
+			for _, depNode in ipairs(unlockedNode.alloc and unlockedNode.depends or { unlockedNode }) do
+				if not seen[depNode] then
+					seen[depNode] = true
+					t_insert(node.depends, depNode)
+				end
+			end
+		end
+	end
 	for _, node in pairs(self.nodes) do
-		-- if the node have unlockConstraints, add this node as dependent to the constraint nodes
-		-- we are running here after wiping all depends above
 		if node.unlockConstraint then
 			for _, nodeId in ipairs(node.unlockConstraint.nodes) do
 				if self.nodes[nodeId] then
-					t_insert(self.nodes[nodeId].depends, node)
+					unlockDependents[nodeId] = unlockDependents[nodeId] or { }
+					t_insert(unlockDependents[nodeId], node)
 				end
 			end
 		end
@@ -1806,183 +1864,45 @@ function PassiveSpecClass:BuildAllDependsAndPaths()
 			end
 		end
 
+		-- The conquering socket is drawn like the nodes it conquers
+		local socketJewel = node.type == "Socket" and self.allocNodes[node.id] and self.build.itemsTab.items[self.jewels[node.id]]
+		if socketJewel and socketJewel.jewelData and socketJewel.jewelData.conqueredBy then
+			node.conquerorType = socketJewel.jewelData.conqueredBy.conqueror.type
+		end
 		-- If node is conquered, replace it or add mods
 		if node.conqueredBy and node.type ~= "Socket" then
 			local conqueredBy = node.conqueredBy
-			local legionNodes = self.tree.legion.nodes
-			local legionAdditions = self.tree.legion.additions
-
-			-- FIXME - continue implementing
-			local jewelType = 5
-			if conqueredBy.conqueror.type == "kalguur" then
-				jewelType = 1
-			elseif conqueredBy.conqueror.type == "abyss" then
-				jewelType = 2
-			end
-			local seed = conqueredBy.id
-			if jewelType == 5 then
-				seed = seed / 20
-			end
-
-			local replaceHelperFunc = function(statToFix, statKey, statMod, value)
-				if statMod.fmt == "g" then -- note the only one we actually care about is "Ritual of Flesh" life regen
-					if statKey:find("per_minute") then
-						value = round(value / 60, 1)
-					elseif statKey:find("permyriad") then
-						value = value / 100
-					elseif statKey:find("_ms") then
-						value = value / 1000
-					end
-				end
-				--if statMod.fmt == "d" then -- only ever d or g, and we want both past here
-				if statMod.min ~= statMod.max then
-					return statToFix:gsub("%(" .. statMod.min .. "%-" .. statMod.max .. "%)", value)
-				elseif statMod.min ~= value then -- only true for might/legacy of the vaal which can combine stats
-					return statToFix:gsub(statMod.min, value)
-				end
-				return statToFix -- if it doesn't need to be changed
-			end
+			node.conquerorType = conqueredBy.conqueror.type
+			local legionNodesById = self.tree.legion.nodesById
 
 			if node.type == "Notable" then
-				-- todo: update once we get seed data
-				--local jewelDataTbl = { }
-				--if seed ~= m_max(m_min(seed, data.timelessJewelSeedMax[jewelType]), data.timelessJewelSeedMin[jewelType]) then
-				--	ConPrintf("ERROR: Seed " .. seed .. " is outside of valid range [" .. data.timelessJewelSeedMin[jewelType] .. " - " .. data.timelessJewelSeedMax[jewelType] .. "] for jewel type: " .. data.timelessJewelTypes[jewelType])
-				--else
-				--	jewelDataTbl = data.readLUT(conqueredBy.id, node.id, jewelType)
-				--end
-				----print("Need to Update: " .. node.id .. " [" .. node.dn .. "]")
-				--if not next(jewelDataTbl) then
-				--	ConPrintf("Missing LUT: " .. data.timelessJewelTypes[jewelType])
-				--else
-				--	if jewelType == 1 then
-				--		local headerSize = #jewelDataTbl
-				--		-- FIXME: complete implementation of this. Need to set roll values for stats
-				--		--        based on their `fmt` specification
-				--		if headerSize == 2 or headerSize == 3 then
-				--			self:ReplaceNode(node, legionNodes[jewelDataTbl[1] + 1 - data.timelessJewelAdditions])
-				--
-				--			for i, repStat in ipairs(legionNodes[jewelDataTbl[1] + 1 - data.timelessJewelAdditions].sd) do
-				--				local statKey = legionNodes[jewelDataTbl[1] + 1 - data.timelessJewelAdditions].sortedStats[i]
-				--				local statMod = legionNodes[jewelDataTbl[1] + 1 - data.timelessJewelAdditions].stats[statKey]
-				--				repStat = replaceHelperFunc(repStat, statKey, statMod, jewelDataTbl[statMod.index + 1])
-				--				self:NodeAdditionOrReplacementFromString(node, repStat, i == 1) -- wipe mods on first run
-				--			end
-				--			-- should fix the stat values here (note headerSize == 3 has 2 values)
-				--		elseif headerSize == 6 or headerSize == 8 then
-				--			local bias = 0
-				--			for i,val in ipairs(jewelDataTbl) do
-				--				if i > (headerSize / 2) then
-				--					break
-				--				elseif val <= 21 then
-				--					bias = bias + 1
-				--				else
-				--					bias = bias - 1
-				--				end
-				--			end
-				--			if bias >= 0 then
-				--				self:ReplaceNode(node, legionNodes[77]) -- might of the vaal
-				--			else
-				--				self:ReplaceNode(node, legionNodes[78]) -- legacy of the vaal
-				--			end
-				--			local additions = {}
-				--			for i,val in ipairs(jewelDataTbl) do
-				--				if i <= (headerSize / 2) then
-				--					local roll = jewelDataTbl[i + headerSize / 2]
-				--					if not additions[val] then
-				--						additions[val] = roll
-				--					else
-				--						additions[val] = additions[val] + roll
-				--					end
-				--				else
-				--					break
-				--				end
-				--			end
-				--			for add, val in pairs(additions) do
-				--				local addition = legionAdditions[add + 1]
-				--				for _, addStat in ipairs(addition.sd) do
-				--					for k,statMod in pairs(addition.stats) do -- should only be 1 big, these didn't get changed so can't just grab index
-				--						addStat = replaceHelperFunc(addStat, k, statMod, val)
-				--					end
-				--					self:NodeAdditionOrReplacementFromString(node, addStat)
-				--				end
-				--			end
-				--		else
-				--			ConPrintf("Unhandled Glorious Vanity headerSize: " .. headerSize)
-				--		end
-				--	else
-				--		for _, jewelData in ipairs(jewelDataTbl) do
-				--			if jewelData >= data.timelessJewelAdditions then -- replace
-				--				jewelData = jewelData + 1 - data.timelessJewelAdditions
-				--				local legionNode = legionNodes[jewelData]
-				--				if legionNode then
-				--					self:ReplaceNode(node, legionNode)
-				--				else
-				--					ConPrintf("Unhandled 'replace' ID: " .. jewelData)
-				--				end
-				--			elseif jewelData then -- add
-				--				local addition = legionAdditions[jewelData + 1]
-				--				for _, addStat in ipairs(addition.sd) do
-				--					self:NodeAdditionOrReplacementFromString(node, " \n" .. addStat)
-				--				end
-				--			elseif next(jewelData) then
-				--				ConPrintf("Unhandled OP: " .. jewelData + 1)
-				--			end
-				--		end
-				--	end
-				--end
+				-- Timeless jewel LUTs are keyed by the jewel's alternate tree version
+				local jewelType = 7
+				if conqueredBy.conqueror.type == "kalguur" then
+					jewelType = 6
+				end
+				local socketId = node.conqueredSocket
+				placedOverrides[socketId] = placedOverrides[socketId] or self:PlaceConqueredOverrides(socketId, jewelType)
+				local legionNode = placedOverrides[socketId][node.id]
+				if legionNode then
+					self.desecratedNodes[node.id] = node
+				else
+					legionNode = legionNodesById[data.readLUT(conqueredBy.id, socketId, node.id, jewelType)]
+				end
+				if legionNode then
+					self:ReplaceNode(node, legionNode)
+				end
 			elseif node.type == "Keystone" then
-				local matchStr = conqueredBy.conqueror.type .. "_keystone_" .. conqueredBy.conqueror.id
-				for _, legionNode in ipairs(legionNodes) do
-					if legionNode.id == matchStr then
-						self:ReplaceNode(node, legionNode)
-						break
-					end
+				local legionNode = legionNodesById[conqueredBy.conqueror.type .. "_keystone_" .. conqueredBy.conqueror.id]
+				if legionNode then
+					self:ReplaceNode(node, legionNode)
 				end
 			elseif node.type == "Normal" then
-			-- todo: update once we get seed data
-			--	if conqueredBy.conqueror.type == "vaal" then
-			--		local jewelDataTbl = { }
-			--		if seed ~= m_max(m_min(seed, data.timelessJewelSeedMax[jewelType]), data.timelessJewelSeedMin[jewelType]) then
-			--			ConPrintf("ERROR: Seed " .. seed .. " is outside of valid range [" .. data.timelessJewelSeedMin[jewelType] .. " - " .. data.timelessJewelSeedMax[jewelType] .. "] for jewel type: " .. data.timelessJewelTypes[jewelType])
-			--		else
-			--			jewelDataTbl = data.readLUT(conqueredBy.id, node.id, jewelType)
-			--		end
-			--		--print("Need to Update: " .. node.id .. " [" .. node.dn .. "]")
-			--		if not next(jewelDataTbl) then
-			--			ConPrintf("Missing LUT: " .. data.timelessJewelTypes[jewelType])
-			--		else
-			--			self:ReplaceNode(node, legionNodes[jewelDataTbl[1] + 1 - data.timelessJewelAdditions])
-			--			for i, repStat in ipairs(node.sd) do
-			--				local statKey = legionNodes[jewelDataTbl[1] + 1 - data.timelessJewelAdditions].sortedStats[i]
-			--				local statMod = legionNodes[jewelDataTbl[1] + 1 - data.timelessJewelAdditions].stats[statKey]
-			--				repStat = replaceHelperFunc(repStat, statKey, statMod, jewelDataTbl[2])
-			--				self:NodeAdditionOrReplacementFromString(node, repStat, true)
-			--			end
-			--		end
-			--	elseif conqueredBy.conqueror.type == "karui" then
-			--		local str = isValueInArray(attributes, node.dn) and "2" or "4"
-			--		self:NodeAdditionOrReplacementFromString(node, " \n+" .. str .. " to Strength")
-			--	elseif conqueredBy.conqueror.type == "maraketh" then
-			--		local dex = isValueInArray(attributes, node.dn) and "2" or "4"
-			--		self:NodeAdditionOrReplacementFromString(node, " \n+" .. dex .. " to Dexterity")
-			--	elseif conqueredBy.conqueror.type == "templar" then
-			--		if isValueInArray(attributes, node.dn) then
-			--			local legionNode = legionNodes[91] -- templar_devotion_node
-			--			self:ReplaceNode(node, legionNode)
-			--		else
-			--			self:NodeAdditionOrReplacementFromString(node, " \n+5 to Devotion")
-			--		end
-			--	elseif conqueredBy.conqueror.type == "eternal" then
-			--		local legionNode = legionNodes[110] -- eternal_small_blank
-			--		self:ReplaceNode(node, legionNode)
-			--	end
 				if conqueredBy.conqueror.type == "abyss" then
 					if isValueInArray(attributes, node.dn) then
 						self:NodeAdditionOrReplacementFromString(node, " \n+3 to Tribute")
 					else
-						local legionNode = legionNodes[201] -- abyss_small_tribute
-						self:ReplaceNode(node, legionNode)
+						self:ReplaceNode(node, legionNodesById["abyss_small_tribute"])
 					end
 				end
 			end
@@ -2049,7 +1969,7 @@ function PassiveSpecClass:BuildAllDependsAndPaths()
 		end
 		for _, other in ipairs(node.linked) do
 			local otherAlloc = other.alloc or alternateClassStartNodes[other.id]
-			if otherAlloc and self:CanPathThroughAllocMode(node.allocMode or 0, other) and not isValueInArray(node.depends, other) then
+			if otherAlloc and self:CanPathThroughAllocMode(node.allocMode or 0, other) and isUnlockConstraintMet(self, other) and not isValueInArray(node.depends, other) then
 				-- The other node is allocated and isn't already dependent on this node, so try and find a path to a start node through it
 				if other.type == "ClassStart" or other.type == "AscendClassStart" then
 					-- Well that was easy!
@@ -2152,6 +2072,7 @@ function PassiveSpecClass:BuildAllDependsAndPaths()
 		if not anyStartFound then
 			-- No start nodes were found through ANY nodes
 			-- Therefore this node and all nodes depending on it are orphans and should be pruned
+			addUnlockDependents(node)
 			for _, depNode in ipairs(node.depends) do
 				local prune = true
 				for nodeId, itemId in pairs(self.jewels) do
@@ -2190,7 +2111,7 @@ function PassiveSpecClass:BuildAllDependsAndPaths()
 					if allocatable then
 						if intuitiveLeapMap.from == "Keystone" then
 							for keyName, keyNode in pairs(self.tree.keystoneMap) do
-								if keyNode.nodesInRadius and keyNode.nodesInRadius[intuitiveLeapMap.radiusIndex][depNode.id] then
+								if self.allocNodes[keyNode.id] and keyNode.nodesInRadius and keyNode.nodesInRadius[intuitiveLeapMap.radiusIndex][depNode.id] then
 									-- Hold off on the pruning; this node could be supported by Intuitive Leap-like jewel
 									prune = false
 									if not intuitiveLeaps[keyNode.id] then
@@ -2248,6 +2169,9 @@ function PassiveSpecClass:BuildAllDependsAndPaths()
 				end
 			end
 		end
+	end
+	for nodeId in pairs(unlockDependents) do
+		addUnlockDependents(self.nodes[nodeId])
 	end
 	
 	-- Reset and rebuild all node paths

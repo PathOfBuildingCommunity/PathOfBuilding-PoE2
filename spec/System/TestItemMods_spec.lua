@@ -7,6 +7,15 @@ describe("TetsItemMods", function()
 		-- newBuild() takes care of resetting everything in setup()
 	end)
 
+	it("parses Surpassing chance to Pierce a target", function()
+		local mods, extra = modLib.parseMod("+150% Surpassing chance to Pierce a target")
+		assert.is_nil(extra)
+		assert.are.equals(1, #mods)
+		assert.are.equals("PierceChance", mods[1].name)
+		assert.are.equals("BASE", mods[1].type)
+		assert.are.equals(150, mods[1].value)
+	end)
+	
 	it("clears catalyst quality when removing a catalyst and reopening an item", function()
 		local tab = build.itemsTab
 		tab:CreateDisplayItemFromRaw("Rarity: Rare\nTest Ring\nBreach Ring\nImplicits: 0\n{tags:life}+50 to maximum Life")
