@@ -406,7 +406,7 @@ local attributeColours = { ["200, 103, 110"] = "Strength", ["134, 189, 163"] = "
 local function recommendedAttribute(text)
 	local textLower = text:lower()
 	local rgb = text:match("<rgb%(([%d, ]+)%)>")
-	return rgb and attributeColours[rgb] or textLower:match("strength") or textLower:match("dexterity") or textLower:match("intelligence")
+	return rgb and attributeColours[rgb] or textLower:match("strength") and "Strength" or textLower:match("dexterity") and "Dexterity" or textLower:match("intelligence") and "Intelligence"
 end
 
 -- Normalises a list of ids or { id = ... } entries. If any entries have level intervals, only the

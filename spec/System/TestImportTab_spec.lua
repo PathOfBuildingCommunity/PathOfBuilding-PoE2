@@ -99,6 +99,9 @@ describe("ImportTab", function()
 		assert.is_not_nil(templarStartPassive)
 		assert.is_nil(spec.tree.classNameMap.Templar)
 		assert.are.equals(61525, spec.tree.classStartNodeNameMap.Templar)
+		-- The socket's path must lead to the imported class start
+		spec:SelectClass(spec.tree.classNameMap.Witch)
+		spec:BuildAllDependsAndPaths()
 
 		local hashes = { socketNode.id, templarStartPassive.id }
 		for _, pathNode in ipairs(socketNode.path or { }) do
@@ -140,6 +143,70 @@ describe("ImportTab", function()
 		assert.are.equals(0, importedSpec.nodes[spec.tree.classStartNodeNameMap.Templar].pathDist)
 		assert.True(importedSpec.nodes[templarStartPassive.id].alloc)
 		assert.True(importedSpec.nodes[templarStartPassive.id].connectedToStart)
+	end)
+
+	it("keeps the tribute of conquered attribute nodes and places desecrated notables on character import", function()
+		local slotIndex
+		for index, nodeId in ipairs(build.latestTree.jewelSlots) do
+			if nodeId == 61834 then
+				slotIndex = index - 1
+			end
+		end
+		build.spec:AllocNode(build.spec.nodes[61834])
+		local attributeId
+		for nodeId, node in pairs(build.spec.tree.nodes[61834].nodesInRadius[4]) do
+			if node.isAttribute and build.spec.nodes[nodeId].path then
+				attributeId = nodeId
+				break
+			end
+		end
+		build.spec:AllocNode(build.spec.nodes[attributeId])
+		local hashes = { }
+		for nodeId in pairs(build.spec.allocNodes) do
+			table.insert(hashes, nodeId)
+		end
+
+		build.importTab:ImportPassiveTreeAndJewels({
+			class = "Witch2",
+			level = 90,
+			jewels = { {
+				id = "timeless", name = "Undying Hate", typeLine = "Timeless Jewel", baseType = "Timeless Jewel",
+				frameType = 3, ilvl = 0, identified = true, inventoryId = "PassiveJewels", x = slotIndex, y = 0,
+				properties = { { name = "Radius", values = { { "Very Large", 0 } } } },
+				explicitMods = {
+					"Glorifying the defilement of 8205 souls in tribute to Amanamu",
+					"Passives in radius are Conquered by the Abyssals",
+					{ description = "One Conquered Notable Passive Skill becomes [AbyssJewelHistoricOverrideNotable_T_T_11|Grand Tribute]", flags = { desecrated = true } },
+					{ description = "One Conquered Notable Passive Skill becomes [AbyssJewelHistoricOverrideNotable_T_T_1|Ephemeral Contact]", flags = { desecrated = true } },
+				},
+			} },
+			passives = {
+				hashes = hashes,
+				specialisations = { },
+				skill_overrides = { [tostring(attributeId)] = { name = "Intelligence" } },
+				jewel_data = { },
+				quest_stats = { },
+			},
+		})
+
+		-- Desecrated lines replace the conquests of the notables that they land on
+		assert.are.equal("Grand Tribute", build.spec.nodes[63659].dn)
+		assert.are.equal("Ephemeral Contact", build.spec.nodes[37688].dn)
+
+		local node = build.spec.nodes[attributeId]
+		assert.are.equal("Intelligence", node.dn)
+		assert.are.equal(3, node.modList:Sum("BASE", nil, "Tribute"))
+		assert.is_true(node.modList:Sum("BASE", nil, "Int") > 0)
+
+		-- The conquered passives' stats reach the calculations
+		local tribute = 0
+		for _, allocNode in pairs(build.spec.allocNodes) do
+			tribute = tribute + allocNode.modList:Sum("BASE", nil, "Tribute")
+		end
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.is_true(tribute > 3)
+		assert.are.equal(tribute, build.calcsTab.mainOutput.Tribute)
 	end)
 
 	it("skips jewels in sockets missing from the passive tree", function()

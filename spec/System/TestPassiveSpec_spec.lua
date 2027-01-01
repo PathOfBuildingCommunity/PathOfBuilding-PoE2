@@ -972,6 +972,9 @@ Item Level: 80
 					local onPath = { }
 					for _, pathNode in ipairs(liveKeystone.path) do
 						onPath[pathNode.id] = true
+						for _, linkedNode in ipairs(pathNode.linked) do
+							onPath[linkedNode.id] = true
+						end
 					end
 					for nodeId in pairs(keyNode.nodesInRadius[radiusMap.radiusIndex]) do
 						local candidate = spec.nodes[nodeId]
