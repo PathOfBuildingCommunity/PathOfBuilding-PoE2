@@ -8157,7 +8157,7 @@ c["Chaos Skills have 40% increased Skill Effect Duration"]={{[1]={flags=0,keywor
 c["Chaos area damage dealt when Extracting Impales inflicts Neurotoxin"]={nil,"Chaos area damage dealt when Extracting Impales inflicts Neurotoxin "}
 c["Charms applied to you have 1% increased Effect per 10 Tribute"]={nil,"Charms applied to you have 1% increased Effect per 10 Tribute "}
 c["Charms applied to you have 10% increased Effect"]={{[1]={[1]={actor="player",type="ActorCondition"},flags=0,keywordFlags=0,name="CharmEffect",type="INC",value=10}},nil}
-c["Charms applied to you have 100% increased Effect per empty Charm slot"]={nil,"Charms applied to you have 100% increased Effect per empty Charm slot "}
+c["Charms applied to you have 100% increased Effect per empty Charm slot"]={{[1]={[1]={actor="player",type="ActorCondition"},[2]={stat="EmptyCharms",type="PerStat"},flags=0,keywordFlags=0,name="CharmEffect",type="INC",value=100}},nil}
 c["Charms applied to you have 20% increased Effect"]={{[1]={[1]={actor="player",type="ActorCondition"},flags=0,keywordFlags=0,name="CharmEffect",type="INC",value=20}},nil}
 c["Charms applied to you have 25% increased Effect"]={{[1]={[1]={actor="player",type="ActorCondition"},flags=0,keywordFlags=0,name="CharmEffect",type="INC",value=25}},nil}
 c["Charms cannot be Used"]={{[1]={flags=0,keywordFlags=0,name="CannotUseCharms",type="FLAG",value=true}},nil}
