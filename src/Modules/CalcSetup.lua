@@ -1314,6 +1314,12 @@ function calcs.initEnv(build, mode, override, specEnv)
 					goto continue
 				end
 			end
+			-- A passive tree comparison can remove the keystone that allows the equipped off hand.
+			if item and slot.weaponSet and slotName == defaultAttackSlots[slot.weaponSet][2]
+				and not override.repSlotName and (override.addNodes or override.removeNodes or override.spec)
+				and not build.itemsTab:IsItemValidForSlot(item, slotName, nil, weaponFlagState) then
+				goto continue
+			end
 			if item and item.grantedSkills then
 				-- Find skills granted by this item
 				for _, skill in ipairs(item.grantedSkills) do
