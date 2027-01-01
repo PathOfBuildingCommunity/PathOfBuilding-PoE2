@@ -7,6 +7,15 @@ describe("TetsItemMods", function()
 		-- newBuild() takes care of resetting everything in setup()
 	end)
 
+	it("parses Surpassing chance to Pierce a target", function()
+		local mods, extra = modLib.parseMod("+150% Surpassing chance to Pierce a target")
+		assert.is_nil(extra)
+		assert.are.equals(1, #mods)
+		assert.are.equals("PierceChance", mods[1].name)
+		assert.are.equals("BASE", mods[1].type)
+		assert.are.equals(150, mods[1].value)
+	end)
+	
 	it("clears catalyst quality when removing a catalyst and reopening an item", function()
 		local tab = build.itemsTab
 		tab:CreateDisplayItemFromRaw("Rarity: Rare\nTest Ring\nBreach Ring\nImplicits: 0\n{tags:life}+50 to maximum Life")
@@ -498,6 +507,29 @@ Has +1 to maximum Runic Ward per 2 player levels
 		scaledModList:ScaleAddList(baseModList, 4)
 
 		assert.are.equals(-90, scaledModList:Sum("INC", nil, "EnemyAilmentThreshold"))
+	end)
+
+	it("Treefingers ignores only the main-hand weapon's Strength requirement", function()
+		local tab = build.itemsTab
+		for slot = 1, 2 do
+			local mace = new("Item"):Item("New Item\nPlated Mace")
+			tab:AddItem(mace)
+			tab.slots["Weapon "..slot]:SetSelItemId(mace.id)
+		end
+		tab:CreateDisplayItemFromRaw([[
+			Rarity: UNIQUE
+			Treefingers
+			Riveted Mitts
+			Ignore Strength Requirements of main hand Weapon
+			Giant's Blood
+		]])
+		tab:AddDisplayItem()
+		runCallback("OnFrame")
+
+		local output = build.calcsTab.mainOutput
+		assert.equals(0, output["StrRequirementsOnWeapon 1"])
+		assert.is_true(output["StrRequirementsOnWeapon 2"] > 0)
+		assert.equals("Weapon 2", output.ReqStrItem.sourceSlot)
 	end)
 
 	it("Jarngreipr - strength satisfies melee weapons and skills", function()

@@ -99,6 +99,9 @@ describe("ImportTab", function()
 		assert.is_not_nil(templarStartPassive)
 		assert.is_nil(spec.tree.classNameMap.Templar)
 		assert.are.equals(61525, spec.tree.classStartNodeNameMap.Templar)
+		-- The socket's path must lead to the imported class start
+		spec:SelectClass(spec.tree.classNameMap.Witch)
+		spec:BuildAllDependsAndPaths()
 
 		local hashes = { socketNode.id, templarStartPassive.id }
 		for _, pathNode in ipairs(socketNode.path or { }) do
@@ -142,6 +145,70 @@ describe("ImportTab", function()
 		assert.True(importedSpec.nodes[templarStartPassive.id].connectedToStart)
 	end)
 
+	it("keeps the tribute of conquered attribute nodes and places desecrated notables on character import", function()
+		local slotIndex
+		for index, nodeId in ipairs(build.latestTree.jewelSlots) do
+			if nodeId == 61834 then
+				slotIndex = index - 1
+			end
+		end
+		build.spec:AllocNode(build.spec.nodes[61834])
+		local attributeId
+		for nodeId, node in pairs(build.spec.tree.nodes[61834].nodesInRadius[4]) do
+			if node.isAttribute and build.spec.nodes[nodeId].path then
+				attributeId = nodeId
+				break
+			end
+		end
+		build.spec:AllocNode(build.spec.nodes[attributeId])
+		local hashes = { }
+		for nodeId in pairs(build.spec.allocNodes) do
+			table.insert(hashes, nodeId)
+		end
+
+		build.importTab:ImportPassiveTreeAndJewels({
+			class = "Witch2",
+			level = 90,
+			jewels = { {
+				id = "timeless", name = "Undying Hate", typeLine = "Timeless Jewel", baseType = "Timeless Jewel",
+				frameType = 3, ilvl = 0, identified = true, inventoryId = "PassiveJewels", x = slotIndex, y = 0,
+				properties = { { name = "Radius", values = { { "Very Large", 0 } } } },
+				explicitMods = {
+					"Glorifying the defilement of 8205 souls in tribute to Amanamu",
+					"Passives in radius are Conquered by the Abyssals",
+					{ description = "One Conquered Notable Passive Skill becomes [AbyssJewelHistoricOverrideNotable_T_T_11|Grand Tribute]", flags = { desecrated = true } },
+					{ description = "One Conquered Notable Passive Skill becomes [AbyssJewelHistoricOverrideNotable_T_T_1|Ephemeral Contact]", flags = { desecrated = true } },
+				},
+			} },
+			passives = {
+				hashes = hashes,
+				specialisations = { },
+				skill_overrides = { [tostring(attributeId)] = { name = "Intelligence" } },
+				jewel_data = { },
+				quest_stats = { },
+			},
+		})
+
+		-- Desecrated lines replace the conquests of the notables that they land on
+		assert.are.equal("Grand Tribute", build.spec.nodes[63659].dn)
+		assert.are.equal("Ephemeral Contact", build.spec.nodes[37688].dn)
+
+		local node = build.spec.nodes[attributeId]
+		assert.are.equal("Intelligence", node.dn)
+		assert.are.equal(3, node.modList:Sum("BASE", nil, "Tribute"))
+		assert.is_true(node.modList:Sum("BASE", nil, "Int") > 0)
+
+		-- The conquered passives' stats reach the calculations
+		local tribute = 0
+		for _, allocNode in pairs(build.spec.allocNodes) do
+			tribute = tribute + allocNode.modList:Sum("BASE", nil, "Tribute")
+		end
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.is_true(tribute > 3)
+		assert.are.equal(tribute, build.calcsTab.mainOutput.Tribute)
+	end)
+
 	it("skips jewels in sockets missing from the passive tree", function()
 		local spec = build.spec
 		local socketNodeId = spec.tree.jewelSlots[1]
@@ -158,6 +225,7 @@ describe("ImportTab", function()
 					frameType = 1,
 					name = "",
 					typeLine = "Ruby",
+					baseType = "Ruby",
 					inventoryId = "PassiveJewels",
 					x = #spec.tree.jewelSlots,
 					ilvl = 84,
@@ -169,6 +237,7 @@ describe("ImportTab", function()
 					frameType = 1,
 					name = "",
 					typeLine = "Ruby",
+					baseType = "Ruby",
 					inventoryId = "PassiveJewels",
 					x = 0,
 					ilvl = 84,
@@ -276,6 +345,7 @@ describe("ImportTab", function()
 			frameType = 0,
 			name = "",
 			typeLine = "Runeforged Sentinel Greathelm",
+			baseType = "Runeforged Sentinel Greathelm",
 			inventoryId = "Helm",
 			ilvl = 52,
 			properties = { { name = "[Ward|Runic Ward]", values = { { "180", 0 } } } },
@@ -374,6 +444,42 @@ describe("ImportTab", function()
 		assert.True(displayItem.suffixes[1].crafted)
 	end)
 
+	it("keeps the radius prefix and separate lines of Time-Lost jewel mods", function()
+		build.importTab:ImportItem({
+			id = "time-lost-jewel-test",
+			frameType = 2,
+			name = "Loath Bliss",
+			typeLine = "Time-Lost Emerald",
+			inventoryId = "PassiveJewels",
+			x = 0,
+			ilvl = 80,
+			properties = { { name = "Radius", values = { { "Small", 0 } } } },
+			mods = {
+				explicit = {
+					{ id = "JewelRadiusPoisonDamage", stats = { ["base_poison_effect_+%"] = 6 } },
+					{ id = "JewelRadiusHazardRearmChance", stats = { ["hazard_rearm_surpassing_%_chance"] = 3 } },
+					{ id = "JewelRadiusNotableEffectNew", stats = { ["local_jewel_notable_passive_in_radius_effect_+%"] = 22 } },
+				},
+			},
+		})
+		local _, jewel = next(build.itemsTab.items)
+		local lines = { }
+		for _, modLine in ipairs(jewel.explicitModLines) do
+			lines[itemLib.formatModLine(modLine):gsub("%^x%x%x%x%x%x%x", "")] = true
+		end
+		assert.are.same({
+			["Notable Passive Skills in Radius also grant 6% increased Magnitude of Poison you inflict"] = true,
+			["Notable Passive Skills in Radius also grant Hazards have 3% Surpassing Chance to Rearm"] = true,
+			["22% increased Effect of Notable Passive Skills in Radius"] = true,
+		}, lines)
+		-- The mods are recognised as affixes that can be recrafted
+		assert.are.equals("JewelRadiusPoisonDamage", jewel.prefixes[1].modId)
+		assert.are.equals("JewelRadiusHazardRearmChance", jewel.suffixes[1].modId)
+
+		-- An unsupported line must not be combined with the effect line below it
+		assert.is_nil((modLib.parseMod("Unsupported line 22% increased Effect of Notable Passive Skills in Radius")))
+	end)
+
 	it("names stats that are indexes or hashes into game data", function()
 		local hash, node
 		for nodeHash, treeNode in pairs(build.spec.tree.nodes) do
@@ -402,6 +508,27 @@ describe("ImportTab", function()
 		assert.are.equals("Allocates " .. node.dn, belt.enchantModLines[1].line)
 		assert.are.equals("Legacy of Amethyst", belt.explicitModLines[1].line)
 		assert.falsy(belt.explicitModLines[1].extra)
+	end)
+
+	it("keeps the mod tags of Transcendent Limbs", function()
+		build.importTab:ImportItem({
+			id = "limb-test",
+			frameType = 0,
+			name = "",
+			typeLine = "Decrepifying Arm",
+			baseType = "Decrepifying Arm",
+			inventoryId = "IncursionArmLeft",
+			ilvl = 80,
+			implicitMods = { "15% increased Curse Magnitudes" },
+			mods = {
+				implicit = {
+					{ id = "IncursionLimb", stats = { has_incursion_limb = 1 } },
+					{ id = "IncursionArm4", stats = { ["curse_effect_+%"] = 15 } },
+				},
+			},
+		})
+		local arm = build.itemsTab.items[build.itemsTab.slots["Arm 2"].selItemId]
+		assert.are.same({ "caster", "curse" }, arm.implicitModLines[1].modTags)
 	end)
 
 	it("uses only the mod descriptions for items with stats that PoB doesn't know yet", function()

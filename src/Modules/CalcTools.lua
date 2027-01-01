@@ -157,6 +157,16 @@ function calcLib.getGemStatRequirement(level, multi, isSupport)
 	return req < 8 and 0 or req
 end
 
+-- Unlevelled item curses use the defaults in KeywordPopups.Description (matched by CurseTypes.Id).
+-- Keep the gem's level 1 stats where the keyword does not specify a value.
+local defaultCurseStats = {
+	DespairPlayer = { ["base_skill_buff_chaos_damage_resistance_%_to_apply"] = -30 },
+	ElementalWeaknessPlayer = { ["base_skill_buff_all_elements_resistance_%_to_apply"] = -30, base_skill_effect_duration = 20000 },
+	EnfeeblePlayer = { ["base_skill_buff_damage_+%_final_to_apply"] = -20 },
+	TemporalChainsPlayer = { ["base_skill_debuff_action_speed_+%_final_to_inflict"] = -26 },
+	VulnerabilityPlayer = { ["base_skill_buff_total_armour_-_to_grant"] = 191 },
+}
+
 -- Build table of stats for the given skill instance statset
 function calcLib.buildSkillInstanceStats(skillInstance, grantedEffect, statSet, includeAltQualityStats)
 	local stats = { }
@@ -178,9 +188,26 @@ function calcLib.buildSkillInstanceStats(skillInstance, grantedEffect, statSet, 
 	local statSetLevel = statSet.levels[skillInstance.level] or statSet.levels[1] or { }
 	local availableEffectiveness
 	local actorLevel = skillInstance.actorLevel or grantedEffectLevel.levelRequirement or 1
+	-- Monster skills without level requirements scale between their rows by monster level
+	local lowRow, highRow
+	if skillInstance.actorLevel and #statSet.levels > 1 and (#grantedEffect.levels == 1 or #grantedEffect.levels == 2 and grantedEffect.levels[2].levelRequirement == 0) then
+		for _, row in ipairs(statSet.levels) do
+			if not lowRow or row.actorLevel <= actorLevel then
+				lowRow = row
+			elseif not highRow then
+				highRow = row
+			end
+		end
+	end
 	for index, stat in ipairs(statSet.stats) do
 		-- Static value used as default (assumes statInterpolation == 1)
 		local statValue = statSetLevel[index] or 1
+		if lowRow and lowRow[index] and lowRow.statInterpolation and lowRow.statInterpolation[index] == 1 then
+			statValue = lowRow[index]
+			if highRow and highRow[index] and highRow.actorLevel > lowRow.actorLevel then
+				statValue = m_floor(statValue + (highRow[index] - statValue) * m_max(actorLevel - lowRow.actorLevel, 0) / (highRow.actorLevel - lowRow.actorLevel))
+			end
+		end
 		if statSetLevel.statInterpolation then
 			if statSetLevel.statInterpolation[index] == 3 then
 				-- Effectiveness interpolation
@@ -225,6 +252,14 @@ function calcLib.buildSkillInstanceStats(skillInstance, grantedEffect, statSet, 
 	if statSet.constantStats then
 		for _, stat in ipairs(statSet.constantStats) do
 			stats[stat[1]] = (stats[stat[1]] or 0) + (stat[2] or 0)
+		end
+	end
+	local defaults = (skillInstance.srcInstance or skillInstance).useDefaultCurseStats and defaultCurseStats[grantedEffect.id]
+	if defaults then
+		for stat, value in pairs(defaults) do
+			if stats[stat] then
+				stats[stat] = value
+			end
 		end
 	end
 	return stats

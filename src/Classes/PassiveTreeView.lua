@@ -22,6 +22,33 @@ local gemTooltip = LoadModule("Classes/GemTooltip")
 local JEWEL_RADIUS_TINT_NEUTRAL = { 1, 1, 1, 0.7 }
 local JEWEL_RADIUS_TINT_PRIMARY_ONLY = { 1, 0, 0, 0.7 }
 local JEWEL_RADIUS_TINT_COMPARE_ONLY = { 0, 1, 0, 0.7 }
+-- Tree art for nodes conquered by timeless jewels, by conqueror type
+local conquestArt = {
+	abyss = {
+		connectionArt = "AbyssAlternateTree",
+		framePrefix = "Abyss",
+		socketPattern = "art/textures/interface/2d/2dart/uiimages/ingame/abyss/abyssactivepatternkeystone.dds",
+		desecratedPattern = "art/textures/interface/2d/2dart/uiimages/ingame/abyss/abyssactivepatternnotable.dds",
+	},
+}
+
+local function newKeywordTooltip(anchor)
+	local popup = data.keywordPopups[anchor.id]
+	local tooltip = new("Tooltip"):Tooltip()
+	tooltip.keywordId = anchor.id
+	tooltip.anchor = anchor
+	tooltip.maxWidth = 500
+	tooltip:AddLine(16, colorCodes.MAGIC .. popup.name)
+	tooltip:AddSeparator(10)
+	tooltip.keywords = { }
+	for id, display in popup.description:gmatch("%[([^|%]]+)|?([^%]]*)%]") do
+		if id ~= anchor.id then
+			tooltip.keywords[display ~= "" and display or id] = id
+		end
+	end
+	tooltip:AddLine(14, "^xA0A080" .. escapeGGGString(popup.description):gsub("\r", ""))
+	return tooltip
+end
 
 ---@class PassiveTreeView
 local PassiveTreeViewClass = newClass("PassiveTreeView")
@@ -42,6 +69,7 @@ function PassiveTreeViewClass:PassiveTreeView()
 
 	self.tooltip = new("Tooltip"):Tooltip()
 	self.skillTooltip = new("Tooltip"):Tooltip()
+	self.keywordTooltips = { }
 
 	self.zoomLevel = 3
 	self.zoom = 1.2 ^ self.zoomLevel
@@ -137,6 +165,42 @@ local function compareJewelsEqual(a, b)
 		return a == b
 	end
 	return a:BuildRaw() == b:BuildRaw()
+end
+
+-- Returns the topmost open tooltip under the cursor, and its depth: 0 is the node's tooltip, 1 and up are keywords
+function PassiveTreeViewClass:GetTooltipUnderCursor()
+	for depth = #self.keywordTooltips, 0, -1 do
+		local tooltip = self.keywordTooltips[depth] or self.tooltip
+		if tooltip.drawnBounds and isMouseInRegion(tooltip.drawnBounds) then
+			return tooltip, depth
+		end
+	end
+end
+
+-- Opens the tooltip of the keyword under the cursor, replacing any opened from the same tooltip, and draws all open ones
+function PassiveTreeViewClass:DrawKeywordTooltips(viewPort)
+	local tooltip, depth = self:GetTooltipUnderCursor()
+	if tooltip then
+		local hovered
+		for _, rect in ipairs(tooltip.keywordRects) do
+			-- Keywords can overlap, like "Energy Shield" and "Energy Shield Recharge", so use the longest
+			if isMouseInRegion(rect) and (not hovered or rect.width > hovered.width) then
+				hovered = rect
+			end
+		end
+		local open = self.keywordTooltips[depth + 1]
+		if hovered and not (open and open.keywordId == hovered.id) then
+			for i = #self.keywordTooltips, depth + 1, -1 do
+				self.keywordTooltips[i] = nil
+			end
+			t_insert(self.keywordTooltips, newKeywordTooltip(hovered))
+		end
+	end
+	for i, keywordTooltip in ipairs(self.keywordTooltips) do
+		local anchor = keywordTooltip.anchor
+		SetDrawLayer(nil, 100 + i)
+		keywordTooltip:Draw(anchor.x, anchor.y, anchor.width, anchor.height, viewPort)
+	end
 end
 
 -- Returns the draw color for a node when compare overlay is active.
@@ -296,7 +360,16 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 		self.tracePath = nil
 	end
 
+	local ascendClass = spec.curAscendClass
+	local centerAscendancy, centerX, centerY
+	if ascendClass.background then
+		centerAscendancy = ascendClass.replace or ascendClass.id
+		centerX = -ascendClass.background.x * tree.scaleImage
+		centerY = -ascendClass.background.y * tree.scaleImage
+	end
+
 	local hoverNode
+	local hoverCenter = false
 	local hoverCompareNode -- Track compare-only node hover separately
 	if mOver then
 		-- Cursor is over the tree, check if it is over a node
@@ -310,6 +383,15 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 				if vX * vX + vY * vY <= node.rsq then
 					hoverNode = node
 					break
+				end
+				if centerAscendancy and node.ascendancyName == centerAscendancy then
+					vX = vX - centerX
+					vY = vY - centerY
+					if vX * vX + vY * vY <= node.rsq then
+						hoverNode = node
+						hoverCenter = true
+						break
+					end
 				end
 			end
 		end
@@ -328,9 +410,29 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			end
 		end
 	end
-
+	-- Hold Alt to keep the node's tooltip open, so the cursor can move into it.
+	-- Hovering another node outside the tooltip switches to that node instead
+	if IsKeyDown("ALT") and self.pinnedNode then
+		local tooltip, depth = self:GetTooltipUnderCursor()
+		-- The node's own tooltip can overlap the node, which should stay clickable
+		local inTooltip = tooltip and (depth > 0 or hoverNode ~= self.pinnedNode)
+		if inTooltip or not (hoverNode or hoverCompareNode) then
+			hoverNode = self.pinnedNode
+			hoverCenter = self.hoverCenter
+			hoverCompareNode = nil
+			treeClick = nil
+		end
+	end
+	local pinnedNode = IsKeyDown("ALT") and hoverNode or nil
+	if pinnedNode ~= self.pinnedNode or self.dragging then
+		self.keywordTooltips = { }
+	end
+	self.pinnedNode = pinnedNode
+	-- Set again by Draw, so it never describes a tooltip that is no longer shown
+	self.tooltip.drawnBounds = nil
 	unseenPathHover = hoverNode and hoverNode.id == 5571 and not hoverNode.alloc or false
 	self.hoverNode = hoverNode
+	self.hoverCenter = hoverCenter
 	-- If hovering over a node, find the path to it (if unallocated) or the list of dependent nodes (if allocated)
 	local hoverPath, hoverDep
 	if self.traceMode then
@@ -651,6 +753,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 		treeCenter.width = class.background['bg'].width
 		treeCenter.height = class.background['bg'].height
 		self:DrawAsset(treeCenter, scrX, scrY, scale)
+		self:DrawAscendancyText(spec.curAscendClass, scrX, scrY, scale, 1)
 	end
 
 	-- draw ascendancies
@@ -674,6 +777,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 				SetDrawColor(0.5, 0.5, 0.5)
 			end
 			self:DrawAsset(bg, scrX, scrY, scale)
+			self:DrawAscendancyText(ascendancy, scrX, scrY, scale, name == spec.curAscendClassBaseName and 1 or 0.5)
 		end
 	end
 
@@ -694,6 +798,27 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			renderGroup(group)
 		end
 	end
+	-- Desecrated notables get a pattern in place of their mastery art
+	for _, node in pairs(spec.desecratedNodes) do
+		local art = conquestArt[node.conquerorType]
+		if art then
+			local scrX, scrY = treeToScreen(node.x, node.y)
+			-- Unlike group art, the game draws these patterns at their pixel size
+			self:DrawAsset(tree:GetAssetByName(art.desecratedPattern), scrX, scrY, scale * tree.scaleImage * 0.5)
+		end
+	end
+	-- The game brightens the texture up slightly. It's not clear how exactly, but we can brighten
+	-- it up here a bit, at least. This doesn't seem to work on Rusty PoB.
+	SetDrawColor(1.5, 1.5, 1.5)
+	for nodeId in pairs(tree.sockets) do
+		local node = spec.nodes[nodeId]
+		local art = node and conquestArt[node.conquerorType]
+		if art then
+			local scrX, scrY = treeToScreen(node.x, node.y)
+			self:DrawAsset(tree:GetAssetByName(art.socketPattern), scrX, scrY, scale * tree.scaleImage * 0.65)
+		end
+	end
+	SetDrawColor(1, 1, 1)
 
 	local function nodeIsHoverPathEndpoint(node)
 		if node == hoverNode or hoverPath[node] then
@@ -789,6 +914,16 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			connector.colour = inactiveGray
 		end
 		local handleName = connector.assetNames[state]
+		-- Lines between nodes conquered by the same timeless jewel type use its art
+		local art = node1.conquerorType and node1.conquerorType == node2.conquerorType and conquestArt[node1.conquerorType]
+		if art and tree.assets[art.connectionArt .. "LineConnectorNormal"] then
+			connector.conquestAssetNames = connector.conquestAssetNames or { }
+			handleName = connector.conquestAssetNames[state]
+			if not handleName then
+				handleName = art.connectionArt .. connector.type .. state
+				connector.conquestAssetNames[state] = handleName
+			end
+		end
 		connector.state = state
 		local connectorHandleQueue = self.connectorQueue[handleName]
 		if not connectorHandleQueue then
@@ -807,8 +942,8 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 	for i = 1, #tree.connectors do
 		local connector = tree.connectors[i]
 		-- avoid rendering connectors that are out of view
-		if vpMinX <= connector.maxX and connector.minX <= vpMaxX
-			and vpMinY <= connector.maxY and connector.minY <= vpMaxY then
+		if (centerAscendancy and connector.ascendancyName == centerAscendancy) or (vpMinX <= connector.maxX and connector.minX <= vpMaxX
+			and vpMinY <= connector.maxY and connector.minY <= vpMaxY) then
 			local node1 = spec.nodes[connector.nodeId1]
 			local node2 = spec.nodes[connector.nodeId2]
 			if (node1.variantRequirement and not spec:IsNodeVariantVisible(node1)) or (node2.variantRequirement and not spec:IsNodeVariantVisible(node2)) then
@@ -842,6 +977,10 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 					currentColour = colour
 				end
 				DrawImageQuad(handle, c[1], c[2], c[3], c[4], c[5], c[6], c[7], c[8], c[9], c[10], c[11], c[12], c[13], c[14], c[15], c[16])
+				if centerAscendancy and connector.ascendancyName == centerAscendancy then
+					local x, y = centerX * scale, centerY * scale
+					DrawImageQuad(handle, c[1] + x, c[2] + y, c[3] + x, c[4] + y, c[5] + x, c[6] + y, c[7] + x, c[8] + y, c[9], c[10], c[11], c[12], c[13], c[14], c[15], c[16])
+				end
 			end
 		end
 	end
@@ -922,7 +1061,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 		for _, connection in ipairs(hoverNode.connections) do
 			-- draw connections by hand
 			local node2 = spec.nodes[connection.id]
-			if connection.orbit ~= 0 and tree.orbitRadii[math.abs(connection.orbit) + 1] then
+			if node2 ~= nil and connection.orbit ~= 0 and tree.orbitRadii[math.abs(connection.orbit) + 1] then
 				local r =  tree.orbitRadii[math.abs(connection.orbit) + 1] * tree.scaleImage
 
 				local dx, dy = node2.x - node1.x, node2.y - node1.y
@@ -951,7 +1090,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 
 	-- Draw the nodes
 	local halfGray = "^x808080"
-	for nodeId, node in pairs(spec.nodes) do
+	local function drawNode(nodeId, node, isCenter)
 		if node.variantRequirement and not spec:IsNodeVariantVisible(node) then
 			goto continueNode
 		end
@@ -1005,7 +1144,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			else
 				-- Normal node (includes keystones and notables)
 				-- draws image below notables which light up when allocated
-				if node.activeEffectImage then
+				if node.activeEffectImage and not spec.desecratedNodes[nodeId] then
 					if not node.unlockConstraint then
 						effect = tree:GetAssetByName(node.activeEffectImage)
 					elseif self:checkUnlockConstraints(build, node) then
@@ -1020,11 +1159,19 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 					base = tree:GetAssetByName(node.icon)
 					overlay = node.overlay[state]
 				end
+				-- Conquered nodes have their own frames
+				local art = conquestArt[node.conquerorType]
+				if overlay and art and art.framePrefix then
+					local conquestOverlay = art.framePrefix .. node.type .. "Frame" .. (state == "alloc" and "Allocated" or state == "path" and "CanAllocate" or "Unallocated")
+					if tree.ddsMap[conquestOverlay] then
+						overlay = conquestOverlay
+					end
+				end
 			end
 		end
 
 		-- Convert node position to screen-space
-		local scrX, scrY = treeToScreen(node.x, node.y)
+		local scrX, scrY = treeToScreen(node.x + (isCenter and centerX or 0), node.y + (isCenter and centerY or 0))
 
 		-- Determine color for the base artwork
 		if self.showHeatMap then
@@ -1233,7 +1380,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			end
 
 		end
-		if node == hoverNode and (not node.unlockConstraint or self:checkUnlockConstraints(build, node)) and (node.type ~= "Socket" or not IsKeyDown("SHIFT")) and not IsKeyDown("CTRL") and not main.popups[1] then
+		if node == hoverNode and isCenter == hoverCenter and (not node.unlockConstraint or self:checkUnlockConstraints(build, node)) and (node.type ~= "Socket" or not IsKeyDown("SHIFT")) and not IsKeyDown("CTRL") and not main.popups[1] then
 			-- Draw tooltip
 			SetDrawLayer(nil, 100)
 			local size = m_floor(node.size * scale)
@@ -1283,6 +1430,9 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			else
 				self.tooltip:Draw(m_max(ttX, viewPort.x), m_min(nodeY, viewPort.height - ttHeight + viewPort.y), nil, nil, viewPort)
 			end
+			if self.pinnedNode then
+				self:DrawKeywordTooltips(viewPort)
+			end
 			SetDrawLayer(nil, 99)
 			-- draw below main tooltip
 			if fatSkill then
@@ -1295,6 +1445,12 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			end
 		end
 		::continueNode::
+	end
+	for nodeId, node in pairs(spec.nodes) do
+		drawNode(nodeId, node, false)
+		if centerAscendancy and node.ascendancyName == centerAscendancy then
+			drawNode(nodeId, node, true)
+		end
 	end
 
 	-- Draw ring overlays for jewel sockets
@@ -1406,6 +1562,42 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			end
 		end
 	end
+end
+
+function PassiveTreeViewClass:DrawAscendancyText(ascendancy, scrX, scrY, scale, brightness)
+	local rect = ascendancy.flavourTextRect
+	local baseHeight = 73
+	local lineHeight = baseHeight * scale
+	if not rect or lineHeight < 8 then
+		return
+	end
+	if not ascendancy.flavourTextLines then
+		ascendancy.flavourTextLines = { }
+		local maxWidth = rect.width * 1.027
+		for paragraph in ascendancy.flavourText:gmatch("[^\n]+") do
+			local line
+			for word in paragraph:gmatch("%S+") do
+				local joined = line and line .. " " .. word or word
+				if line and DrawStringWidth(56, "FONTIN ITALIC", joined) > maxWidth then
+					t_insert(ascendancy.flavourTextLines, line)
+					line = word
+				else
+					line = joined
+				end
+			end
+			t_insert(ascendancy.flavourTextLines, line)
+		end
+	end
+
+	local lines = ascendancy.flavourTextLines
+	local colour = ascendancy.flavourTextColour
+	local textX = scrX + rect.x * 2 * scale
+	local textY = scrY + rect.y * 2 * scale - #lines * lineHeight / 2
+	SetDrawColor(colour[1] / 255 * brightness, colour[2] / 255 * brightness, colour[3] / 255 * brightness)
+	for i, line in ipairs(lines) do
+		DrawString(textX, textY + (i - 1) * lineHeight, "CENTER_X", lineHeight, "FONTIN ITALIC", line)
+	end
+	SetDrawColor(1, 1, 1)
 end
 
 -- Draws the given asset at the given position
@@ -1733,6 +1925,8 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 	local fontSizeBig = main.showFlavourText and 18 or 16
 	tooltip.center = true
 	tooltip.maxWidth = 800
+	self.skillTooltip:Clear()
+	self.skillTooltip.maxWidth = 600
 	-- Appends the compare spec's jewel tooltip if it has a jewel in this socket
 	local function addCompareJewelSection(socket, withLabel)
 		local cJewel = self.compareSpec and self:GetCompareJewel(node.id)
@@ -1838,7 +2032,7 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 			end
 
 			-- Apply Inc Node scaling from Hulking Form + Radius Jewels only visually
-			if (((incSmallPassiveSkillEffect + localIncEffect) > 0 and node.type == "Normal") or (localIncEffect > 0 and node.type == "Notable")) and not node.isQuestReward and not node.isAttribute and not node.ascendancyName and node.mods[i].list then
+			if (((incSmallPassiveSkillEffect + localIncEffect) ~= 0 and node.type == "Normal") or (localIncEffect > 0 and node.type == "Notable")) and not node.isQuestReward and not node.isAttribute and not node.ascendancyName and node.mods[i].list then
 				local base = (localIncEffect or 0)
 				local scale = 1 + ((node.type == "Normal" and ((incSmallPassiveSkillEffect or 0) + base) or base) / 100)
 
@@ -1916,9 +2110,9 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 				if modCriteria.type == "Condition" and modCriteria.var and modCriteria.var:match("^WeaponSet") then
 					if tonumber(modCriteria.var:match("(%d)")) == weaponSet then
 						if mod.name == "JewelSmallPassiveSkillEffect" then
-							localIncEffect = mod.value
+							localIncEffect = localIncEffect + mod.value
 						elseif mod.name == "JewelNotablePassiveSkillEffect" then
-							localIncEffect = mod.value
+							localIncEffect = localIncEffect + mod.value
 						elseif mod.parsedLine then
 							mergeStats(newSd, mod.parsedLine, build.spec)
 						end
@@ -1928,9 +2122,9 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 			end
 			if not hasWSCondition then
 				if mod.name == "JewelSmallPassiveSkillEffect" then
-					localIncEffect = mod.value
+					localIncEffect = localIncEffect + mod.value
 				elseif mod.name == "JewelNotablePassiveSkillEffect" then
-						localIncEffect = mod.value
+						localIncEffect = localIncEffect + mod.value
 				elseif mod.parsedLine then
 					mergeStats(newSd, mod.parsedLine, build.spec)
 				end
@@ -2000,12 +2194,12 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 		if not (mNode.isAttribute and not mNode.conqueredBy) and (mNode.type == "Normal" or mNode.type == "Notable") and isNodeInARadius(node) then
 			localIncEffect = processTimeLostModsAndGetLocalEffect(mNode, build)
 		end
+		tooltip.keywords = tooltip == self.tooltip and mNode.keywords
 		for i, line in ipairs(mNode.sd) do
 			addModInfoToTooltip(mNode, i, line, localIncEffect)
 		end
+		tooltip.keywords = nil
 		-- add child tooltip for skills
-		self.skillTooltip:Clear()
-		self.skillTooltip.maxWidth = 600
 		for _, mod in ipairs(mNode.finalModList or mNode.modList or {}) do
 			if mod.name == "ExtraSkill" then
 				for grantedEffect, gemId in pairs(data.gemForSkill) do
@@ -2102,6 +2296,12 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 		tooltip:AddLine(14, "^1This node can only be allocated to a weapon set, but you are not in weapon set allocation mode.")
 	end
 
+	-- add isQuestFlagNode warning message
+	if node.isQuestFlagNode then
+		tooltip:AddSeparator(14)
+		tooltip:AddLine(14, "^1This node is a quest flag node and may have special allocation requirements in game.")
+	end
+
 	-- Pathing distance
 	tooltip:AddSeparator(14)
 	if node.path and #node.path > 0 then
@@ -2175,6 +2375,9 @@ function PassiveTreeViewClass:AddNodeTooltip(tooltip, node, build, incSmallPassi
 	else
 		tooltip:AddLine(14, colorCodes.TIP.."Tip: Hold Ctrl to hide this tooltip.")
 		tooltip:AddLine(14, colorCodes.TIP.."Tip: Press Ctrl+C to copy this node's text.")
+		if node.keywords and tooltip == self.tooltip then
+			tooltip:AddLine(14, colorCodes.TIP.."Tip: Hold Alt and hover an underlined keyword to see what it means.")
+		end
 	end
 	-- Per-node author note (Shift+Right-Click to set/edit) emitted into the PoE2 .build export.
 	if node.id and build.spec and build.spec.nodeNotes then

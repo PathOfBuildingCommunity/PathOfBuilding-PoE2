@@ -40,7 +40,8 @@ local weaponClassMap = {
 	["Bow"] = "Bow",
 	["Crossbow"] = "Crossbow",
 	["Fishing Rod"] = "Fishing Rod",
-	["Warstaff"] = "Staff",
+	["Warstaff"] = "Quarterstaff",
+	["Staff"] = "Staff",
 	["Two Hand Sword"] = "Two Hand Sword",
 	["Two Hand Axe"] = "Two Hand Axe",
 	["Two Hand Mace"] = "Two Hand Mace",
@@ -48,6 +49,10 @@ local weaponClassMap = {
 	["Flail"] = "Flail",
 	["Spear"] = "Spear",
 	["Talisman"] = "Talisman",
+	["Targe"] = "Targe",
+	["Tower Shield"] = "Tower Shield",
+	["Crest Shield"] = "Crest Shield",
+	["Buckler"] = "Buckler",
 }
 
 local gems = { }
@@ -610,8 +615,8 @@ directiveTable.set = function(state, args, out)
 		if state.skill.setIndex ~= 1 and statRow.OffhandCritChance ~= 0 then
 			level.extra.critChance = (baseStatRow.OffhandCritChance + statRow.OffhandCritChance) / 100
 		end
-		-- If UseSetAttackMulti is true, then take the multi from the stat set, otherwise add the value from base set and current set
-		if state.skill.setIndex ~= 1 and grantedEffectStatSet.UseSetAttackMulti and statRow.BaseMultiplier and statRow.BaseMultiplier ~= 0 then
+		-- With UseSetAttackMulti, a zero BaseMultiplier overrides the base set with 100% damage.
+		if state.skill.setIndex ~= 1 and grantedEffectStatSet.UseSetAttackMulti and statRow.BaseMultiplier then
 			level.extra.baseMultiplier = statRow.BaseMultiplier / 10000 + 1
 		elseif state.skill.setIndex ~= 1 and not grantedEffectStatSet.UseSetAttackMulti and statRow.BaseMultiplier and statRow.BaseMultiplier ~= 0 then
 			if skill.levels[indx].extra.baseMultiplier then
