@@ -1302,6 +1302,8 @@ worldAreas["MapHideoutEstate_Claimable"] = {
 	isMap = true,
 	isHideout = false,
 	monsterVarieties = {
+		"Gemling Mage",
+		"Gemling Militant",
 	},
 }
 
@@ -3431,9 +3433,14 @@ worldAreas["G5_1"] = {
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
+		"Decrepit Corsair",
+		"Decrepit Harpooner",
+		"Decrepit Roustabout",
 		"Hungering Stalker",
+		"Restless Mariner",
 		"Rotting Cannoneer",
 		"Rotting Demolitionist",
+		"Twilight Order Assassin",
 		"Twilight Order Officer",
 		"Twilight Order Soldier",
 	},
@@ -3453,6 +3460,8 @@ worldAreas["G5_2"] = {
 	isHideout = false,
 	monsterVarieties = {
 		"Mangy Dog",
+		"Spiteful Porter",
+		"Wailing Widow",
 	},
 	bossVarieties = {
 		"Ursea, Matron of the Slumborn",
@@ -3487,6 +3496,7 @@ worldAreas["G5_4"] = {
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
+		"Subservant",
 	},
 	bossVarieties = {
 		"Armando, the Showman",
@@ -3503,6 +3513,13 @@ worldAreas["G5_5"] = {
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
+		"Congealed Crawler",
+		"Corrupted Mutilator",
+		"Distended Quarry",
+		"Putrescence",
+		"Slab-clotted Crawler",
+		"Stone Lamia",
+		"Thrashing Facsimile",
 	},
 	bossVarieties = {
 		"The Profane Colossus",
@@ -3519,6 +3536,14 @@ worldAreas["G5_6"] = {
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
+		"Bleating Butcher",
+		"Bleating Crusher",
+		"Bleating Gladiator",
+		"Bleating Smasher",
+		"Faceless Gladiator",
+		"Flamehorn Gladiator",
+		"Pit Hound",
+		"Rageful Minotaur",
 	},
 	bossVarieties = {
 		"Thrax, Cyclops of Trarthus",
@@ -3535,7 +3560,12 @@ worldAreas["G5_7"] = {
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
+		"Forgotten Brutaliser",
+		"Forgotten Cloven",
 		"Forgotten Crawler",
+		"Forgotten Eviscerator",
+		"Forgotten Mauler",
+		"Forgotten Medusine",
 		"Forgotten Satyr",
 		"Forgotten Stag",
 		"Forgotten Stalker",
@@ -3555,6 +3585,10 @@ worldAreas["G5_8_1"] = {
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
+		"Ambling Rootlet",
+		"Fungal Reaver",
+		"Mycelium Crawler",
+		"Sporebearer",
 	},
 	bossVarieties = {
 		"Caelus, Blighted Knight",
@@ -3571,6 +3605,9 @@ worldAreas["G5_8_2"] = {
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
+		"Ambling Rootlet",
+		"Blightmother",
+		"Primordial Shrieker",
 	},
 	bossVarieties = {
 		"Heart of the Blight",
@@ -3588,6 +3625,7 @@ worldAreas["G5_9"] = {
 	isHideout = false,
 	monsterVarieties = {
 		"Bane Sapling",
+		"Carnivorous Thorns",
 	},
 }
 
@@ -3601,6 +3639,11 @@ worldAreas["G5_10"] = {
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
+		"Gemling Lieutenant",
+		"Gemling Militant",
+		"Gemling Pikeman",
+		"Gemling Shieldbearer",
+		"Gemling Sniper",
 	},
 }
 
@@ -3614,6 +3657,13 @@ worldAreas["G5_11"] = {
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
+		"Gemling Alchemist",
+		"Gemling Lieutenant",
+		"Gemling Mage",
+		"Gemling Militant",
+		"Gemling Pikeman",
+		"Gemling Shieldbearer",
+		"Gemling Sniper",
 	},
 	bossVarieties = {
 		"Siro, the Tortured Beast",
@@ -3633,6 +3683,7 @@ worldAreas["G5_12"] = {
 		"Black Strider",
 		"Cinder Spider",
 		"Mantis Rat",
+		"Soot Weaver",
 		"Tombshrieker",
 		"Winged Horror",
 	},
@@ -3650,8 +3701,10 @@ worldAreas["G5_13"] = {
 	monsterVarieties = {
 		"Faithful Warrior",
 		"Righteous Axewielder",
+		"Twilight Order Attendant",
 		"Twilight Order Oathsworn",
 		"Twilight Order Priest",
+		"Twilight Order Scholar",
 	},
 	bossVarieties = {
 		"Paulius, Protector of the Nine",
@@ -3668,9 +3721,13 @@ worldAreas["G5_14"] = {
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
+		"Execratus Executioner",
+		"Execratus Poisoner",
 		"Faithful Warrior",
 		"Righteous Axewielder",
+		"Twilight Order Assassin",
 		"Twilight Order Priest",
+		"Twilight Overseer",
 	},
 	bossVarieties = {
 		"Nero, Pontifex of Utopia",
@@ -3689,6 +3746,9 @@ worldAreas["G5_15"] = {
 	monsterVarieties = {
 		"Faithful Archer",
 		"Faithful Warrior",
+		"Tortured Heretic",
+		"Twilight Dogmatist",
+		"Twilight Order Assassin",
 	},
 	bossVarieties = {
 		"Magnus, Gavel of the Saviour",
@@ -3705,9 +3765,11 @@ worldAreas["G5_16"] = {
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
+		"Execratus Poisoner",
 		"Faithful Archer",
 		"Faithful Warrior",
 		"Righteous Axewielder",
+		"Twilight Order Assassin",
 		"Twilight Order Oathsworn",
 		"Twilight Order Officer",
 		"Twilight Order Soldier",
@@ -3753,6 +3815,8 @@ worldAreas["G6_2"] = {
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
+		"Maraketh Blade",
+		"Maraketh Marksman",
 	},
 	bossVarieties = {
 		"Asala, the Divine Sekhema",
@@ -3769,6 +3833,13 @@ worldAreas["G6_3"] = {
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
+		"Foreboding Colossus",
+		"Gleaming Delusion",
+		"Melded Thought",
+		"Mindless Guardian",
+		"Restless Screamer",
+		"Transcended Thaumaturge",
+		"Unrealised Vision",
 	},
 	bossVarieties = {
 		"Doryani, the Prodigium",
@@ -3786,7 +3857,12 @@ worldAreas["G6_4"] = {
 	isHideout = false,
 	monsterVarieties = {
 		"Ancestral Archer",
+		"Carved Hook Dancer",
 		"Guardian Lizard",
+		"Jade Spearwoman",
+		"Jade Warrior",
+		"Preserved Warmaster",
+		"Unbound Ancestor",
 	},
 	bossVarieties = {
 		"Tavakai, the Ngakuramakoi",
@@ -3819,6 +3895,8 @@ worldAreas["G6_6_1"] = {
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
+		"Beastskin Crawler",
+		"Beastskin Skitterer",
 	},
 }
 
@@ -3832,6 +3910,7 @@ worldAreas["G6_6_2"] = {
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
+		"Serrated Vermin",
 	},
 	bossVarieties = {
 		"The Beast",
@@ -5191,6 +5270,7 @@ worldAreas["MapReservoir"] = {
 		"Azak Spearthrower",
 		"Azak Stalker",
 		"Azak Throatcutter",
+		"Orok Stalker",
 	},
 	bossVarieties = {
 		"Grudgelash, Vile Thorn",
@@ -5301,6 +5381,7 @@ worldAreas["MapGhetto"] = {
 	isMap = true,
 	isHideout = false,
 	monsterVarieties = {
+		"Spiteful Porter",
 	},
 	bossVarieties = {
 		"Margot, the Castrator",
@@ -5579,6 +5660,7 @@ worldAreas["MapAmphitheatre"] = {
 	isMap = true,
 	isHideout = false,
 	monsterVarieties = {
+		"Pit Hound",
 	},
 	bossVarieties = {
 		"Incarnation of Death",
@@ -5841,6 +5923,8 @@ worldAreas["MapDocks"] = {
 	isMap = true,
 	isHideout = false,
 	monsterVarieties = {
+		"Decrepit Roustabout",
+		"Restless Mariner",
 	},
 	bossVarieties = {
 		"Ultor, Reckoning's Hammer",
@@ -5858,6 +5942,7 @@ worldAreas["MapMezzanine"] = {
 	isHideout = false,
 	monsterVarieties = {
 		"Faithful Warrior",
+		"Twilight Order Scholar",
 	},
 	bossVarieties = {
 		"Acheron, Priest of the Damned",
@@ -6065,6 +6150,8 @@ worldAreas["MapCatacombs"] = {
 	isMap = true,
 	isHideout = false,
 	monsterVarieties = {
+		"Blightmother",
+		"Primordial Shrieker",
 	},
 	bossVarieties = {
 		"Core of the Blight",
@@ -6099,6 +6186,8 @@ worldAreas["MapDomes"] = {
 	isMap = true,
 	isHideout = false,
 	monsterVarieties = {
+		"Tortured Heretic",
+		"Twilight Dogmatist",
 	},
 	bossVarieties = {
 		"Trividon, the One-Eyed",
@@ -6115,6 +6204,7 @@ worldAreas["MapCabaret"] = {
 	isMap = true,
 	isHideout = false,
 	monsterVarieties = {
+		"Subservant",
 	},
 	bossVarieties = {
 		"Valentino, the Bohemian",
@@ -6131,6 +6221,7 @@ worldAreas["MapCloister"] = {
 	isMap = true,
 	isHideout = false,
 	monsterVarieties = {
+		"Forgotten Mauler",
 		"Forgotten Stalker",
 	},
 	bossVarieties = {
@@ -6164,6 +6255,7 @@ worldAreas["MapCircuit"] = {
 	isMap = true,
 	isHideout = false,
 	monsterVarieties = {
+		"Pit Hound",
 	},
 	bossVarieties = {
 		"Netor, the Gem-Crusted",
@@ -6198,6 +6290,8 @@ worldAreas["MapDomicile"] = {
 	isMap = true,
 	isHideout = false,
 	monsterVarieties = {
+		"Gemling Lieutenant",
+		"Gemling Shieldbearer",
 	},
 	bossVarieties = {
 		"Netor, the Gem-Crusted",
@@ -6214,6 +6308,8 @@ worldAreas["MapMausoleum"] = {
 	isMap = true,
 	isHideout = false,
 	monsterVarieties = {
+		"Ambling Rootlet",
+		"Fungal Reaver",
 	},
 	bossVarieties = {
 		"Ravaging Blightfiend",
@@ -6230,6 +6326,8 @@ worldAreas["MapWharf"] = {
 	isMap = true,
 	isHideout = false,
 	monsterVarieties = {
+		"Decrepit Roustabout",
+		"Restless Mariner",
 	},
 	bossVarieties = {
 		"Raynor, the Subjugator",
@@ -6263,6 +6361,8 @@ worldAreas["MapPlaza"] = {
 	isMap = true,
 	isHideout = false,
 	monsterVarieties = {
+		"Stone Lamia",
+		"Thrashing Facsimile",
 	},
 	bossVarieties = {
 		"The Heinous Violation",
@@ -7747,6 +7847,7 @@ worldAreas["MapMothersoul_Male"] = {
 	isHideout = false,
 	monsterVarieties = {
 		"Black Strider",
+		"Precursor Centipede",
 		"Precursor Driller",
 		"Precursor Fabricator",
 		"Precursor Refractor",
@@ -7769,6 +7870,7 @@ worldAreas["MapMothersoul_Female"] = {
 	isHideout = false,
 	monsterVarieties = {
 		"Black Strider",
+		"Precursor Centipede",
 		"Precursor Driller",
 		"Precursor Fabricator",
 		"Precursor Refractor",
@@ -7823,6 +7925,7 @@ worldAreas["MapUniqueReactor_01"] = {
 	isHideout = false,
 	monsterVarieties = {
 		"Black Strider",
+		"Precursor Centipede",
 		"Precursor Driller",
 		"Precursor Fabricator",
 		"Precursor Refractor",
@@ -7845,6 +7948,7 @@ worldAreas["MapUniqueReactor_02"] = {
 	isHideout = false,
 	monsterVarieties = {
 		"Black Strider",
+		"Precursor Centipede",
 		"Precursor Driller",
 		"Precursor Fabricator",
 		"Precursor Refractor",
@@ -7864,6 +7968,7 @@ worldAreas["MapUniqueReactor_03"] = {
 	isHideout = false,
 	monsterVarieties = {
 		"Black Strider",
+		"Precursor Centipede",
 		"Precursor Driller",
 		"Precursor Fabricator",
 		"Precursor Refractor",
@@ -8399,6 +8504,7 @@ worldAreas["Conquerors_Carver"] = {
 		"Azak Shaman",
 		"Azak Spearthrower",
 		"Azak Throatcutter",
+		"Orok Mauler",
 	},
 	bossVarieties = {
 		"Ixlitzi, the Blood Drinker",
@@ -8419,6 +8525,7 @@ worldAreas["Conquerors_Carver_Endgame"] = {
 		"Azak Shaman",
 		"Azak Spearthrower",
 		"Azak Throatcutter",
+		"Orok Mauler",
 	},
 	bossVarieties = {
 		"Amatili, the Blood Boiler",
@@ -8621,6 +8728,7 @@ worldAreas["Conquerors_LostMen_Ritual_Endgame"] = {
 	isHideout = false,
 	monsterVarieties = {
 		"Chaos Zealot",
+		"Orok Mauler",
 		"Skeletal Cobra",
 		"Walking Goliath",
 	},
@@ -8703,6 +8811,13 @@ worldAreas["Conquerors_EstateSiege"] = {
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
+		"Gemling Alchemist",
+		"Gemling Lieutenant",
+		"Gemling Mage",
+		"Gemling Militant",
+		"Gemling Pikeman",
+		"Gemling Shieldbearer",
+		"Gemling Sniper",
 	},
 }
 
@@ -8716,6 +8831,10 @@ worldAreas["Conquerors_EstateSiege_Endgame"] = {
 	isMap = true,
 	isHideout = false,
 	monsterVarieties = {
+		"Gemling Militant",
+		"Gemling Pikeman",
+		"Gemling Shieldbearer",
+		"Gemling Sniper",
 	},
 }
 
@@ -8802,6 +8921,7 @@ worldAreas["Conquerors_QuarryCamp_Endgame"] = {
 		"Righteous Axewielder",
 		"Twilight Order Officer",
 		"Twilight Order Soldier",
+		"Twilight Overseer",
 	},
 	bossVarieties = {
 		"Bodom, the Scorned Axe",
@@ -8817,6 +8937,14 @@ worldAreas["Conquerors_Temples"] = {
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
+		"Carnivorous Thorns",
+		"Gemling Alchemist",
+		"Gemling Lieutenant",
+		"Gemling Mage",
+		"Gemling Militant",
+		"Gemling Pikeman",
+		"Gemling Shieldbearer",
+		"Gemling Sniper",
 	},
 	bossVarieties = {
 		"Kyros, the Ruptured",
@@ -8833,6 +8961,11 @@ worldAreas["Conquerors_Temples_Endgame"] = {
 	isMap = true,
 	isHideout = false,
 	monsterVarieties = {
+		"Gemling Alchemist",
+		"Gemling Lieutenant",
+		"Gemling Mage",
+		"Gemling Militant",
+		"Gemling Sniper",
 	},
 	bossVarieties = {
 		"Paron, the Suffering",
@@ -8848,7 +8981,9 @@ worldAreas["Conquerors_Docks"] = {
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
+		"Execratus Executioner",
 		"Faithful Archer",
+		"Twilight Order Assassin",
 		"Twilight Order Officer",
 		"Twilight Order Soldier",
 	},
@@ -8867,6 +9002,7 @@ worldAreas["Conquerors_Docks_Endgame"] = {
 	isMap = true,
 	isHideout = false,
 	monsterVarieties = {
+		"Execratus Executioner",
 		"Faithful Archer",
 		"Twilight Order Officer",
 		"Twilight Order Priest",
@@ -8962,6 +9098,9 @@ worldAreas["Conquerors_Castle_Karui"] = {
 		"Ancestral Warrior",
 		"Blackbark Demolisher",
 		"Guardian Lizard",
+		"Jade Spearwoman",
+		"Jade Warrior",
+		"Preserved Warmaster",
 		"Spearfisher",
 		"Tasalio Trawler",
 	},
