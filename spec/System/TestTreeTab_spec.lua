@@ -390,4 +390,87 @@ describe("TreeTab", function()
 			assert.are.equals(150, build.calcsTab:CalculatePowerStat(selection, outputWithNode, baseOutput))
 		end)
 	end)
+
+	it("finds timeless jewel seeds, adds the jewel, conquers the tree with it and copies a trade search", function()
+		-- In game, Heroic Tragedy 5998 in socket 60735 turns Staggering Wounds into Natural Energies
+		local naturalEnergies
+		for _, legionNode in pairs(build.spec.tree.legion.nodes) do
+			if legionNode.dn == "Natural Energies" then
+				naturalEnergies = legionNode.id
+			end
+		end
+		build.timelessData.jewelType = { id = 6 }
+		build.timelessData.conquerorType = { id = 3 }
+		build.timelessData.jewelSocket = { id = 60735 }
+		build.timelessData.searchList = naturalEnergies .. ", 1, 0, 0"
+		build.treeTab:FindTimelessJewel()
+		local controls = main.popups[1].controls
+		controls.searchButton.onClick()
+
+		local results = build.timelessData.searchResults
+		local index
+		for i, result in ipairs(results) do
+			if result.seed == 5998 then
+				index = i
+			end
+		end
+		assert.is_not_nil(index)
+		assert.is_truthy(isValueInArray(results[index][naturalEnergies].targetNodeNames, "Staggering Wounds"))
+
+		controls.searchResults:OnSelClick(index, results[index], true)
+		local item = build.itemsTab.items[build.itemsTab.itemOrderList[#build.itemsTab.itemOrderList]]
+		assert.are.equal("Heroic Tragedy", item.title:match("^Heroic Tragedy"))
+		assert.are.equal(5998, item.jewelData.conqueredBy.id)
+		assert.are.same({ id = 2, type = "kalguur" }, item.jewelData.conqueredBy.conqueror)
+
+		build.spec:AllocNode(build.spec.nodes[60735])
+		build.spec.jewels[60735] = item.id
+		build.itemsTab.sockets[60735]:SetSelItemId(item.id)
+		build.spec:BuildAllDependsAndPaths()
+		assert.are.equal("Natural Energies", build.spec.nodes[61104].dn)
+
+		local copied
+		local originalCopy = _G.Copy
+		_G.Copy = function(text) copied = text end
+		controls.searchTradeButton.onClick()
+		_G.Copy = originalCopy
+		assert.is_truthy(copied:find("/trade2/search/poe2/", 1, true))
+		while main.popups[1] do
+			main:ClosePopup()
+		end
+	end)
+
+	it("generates timeless jewel fallback weights for stats that the build does and doesn't have", function()
+		build.timelessData.jewelType = { id = 6 }
+		build.timelessData.conquerorType = { id = 2 }
+		build.timelessData.jewelSocket = { id = 60735 }
+		build.treeTab:FindTimelessJewel()
+		local controls = main.popups[1].controls
+		local function generate(stat)
+			for index, entry in ipairs(controls.fallbackWeightsList.list) do
+				if entry.stat == stat then
+					controls.fallbackWeightsList.selIndex = index
+				end
+			end
+			assert.are.equal(stat, controls.fallbackWeightsList.list[controls.fallbackWeightsList.selIndex].stat)
+			controls.fallbackWeightsButton.onClick()
+			local weights = { }
+			for id, weight in controls.searchListFallback.buf:gmatch("([%w_]+), ([^,]+), [^\n]+") do
+				weights[id] = tonumber(weight)
+			end
+			return weights
+		end
+
+		-- The build has no minion
+		assert.are.same({ }, generate("MinionLife"))
+		-- Less damage taken is better, so its weights are positive too
+		for _, stat in ipairs({ "Life", "LightningTakenHit" }) do
+			local weights = generate(stat)
+			assert.is_not_nil(next(weights))
+			for _, weight in pairs(weights) do
+				assert.is_true(weight > 0)
+			end
+		end
+		main:ClosePopup()
+	end)
 end)

@@ -34,4 +34,24 @@ describe("TestSkillLevelStats", function()
 		assert.are.equals(0, statsAt("ScrapCollectorPlayer", 10)["skill_buff_grants_maximum_ordnance_+"])
 		assert.are.equals(1, statsAt("ScrapCollectorPlayer", 11)["skill_buff_grants_maximum_ordnance_+"])
 	end)
+
+	it("interpolates static monster skill rows by actorLevel", function()
+		local grantedEffect = data.skills["HealSkeletonClericMinion"]
+		local statName = "skeletal_cleric_grants_base_life_regeneration_rate_per_minute"
+		local function healAt(actorLevel)
+			return calcLib.buildSkillInstanceStats({ level = 1, quality = 0, actorLevel = actorLevel }, grantedEffect, grantedEffect.statSets[1])[statName]
+		end
+
+		-- Exact table rows (actorLevel 1 -> 776, actorLevel 3 -> 1410, actorLevel 79 -> 136534)
+		assert.are.equals(776, healAt(1))
+		assert.are.equals(1410, healAt(3))
+		assert.are.equals(136534, healAt(79))
+
+		-- Midpoint linear interpolation between rows (1..3 -> 1093, 77..79 -> 131729)
+		assert.are.equals(1093, healAt(2))
+		assert.are.equals(131729, healAt(78))
+
+		-- Clamps at the highest defined row above actorLevel 79
+		assert.are.equals(136534, healAt(80))
+	end)
 end)

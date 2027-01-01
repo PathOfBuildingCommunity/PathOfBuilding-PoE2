@@ -188,9 +188,26 @@ function calcLib.buildSkillInstanceStats(skillInstance, grantedEffect, statSet, 
 	local statSetLevel = statSet.levels[skillInstance.level] or statSet.levels[1] or { }
 	local availableEffectiveness
 	local actorLevel = skillInstance.actorLevel or grantedEffectLevel.levelRequirement or 1
+	-- Monster skills without level requirements scale between their rows by monster level
+	local lowRow, highRow
+	if skillInstance.actorLevel and #statSet.levels > 1 and (#grantedEffect.levels == 1 or #grantedEffect.levels == 2 and grantedEffect.levels[2].levelRequirement == 0) then
+		for _, row in ipairs(statSet.levels) do
+			if not lowRow or row.actorLevel <= actorLevel then
+				lowRow = row
+			elseif not highRow then
+				highRow = row
+			end
+		end
+	end
 	for index, stat in ipairs(statSet.stats) do
 		-- Static value used as default (assumes statInterpolation == 1)
 		local statValue = statSetLevel[index] or 1
+		if lowRow and lowRow[index] and lowRow.statInterpolation and lowRow.statInterpolation[index] == 1 then
+			statValue = lowRow[index]
+			if highRow and highRow[index] and highRow.actorLevel > lowRow.actorLevel then
+				statValue = m_floor(statValue + (highRow[index] - statValue) * m_max(actorLevel - lowRow.actorLevel, 0) / (highRow.actorLevel - lowRow.actorLevel))
+			end
+		end
 		if statSetLevel.statInterpolation then
 			if statSetLevel.statInterpolation[index] == 3 then
 				-- Effectiveness interpolation
