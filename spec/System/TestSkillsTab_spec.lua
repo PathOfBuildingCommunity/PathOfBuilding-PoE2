@@ -571,6 +571,50 @@ describe("TestSkillsTab", function()
 					assert.is_not_true(gemData.grantedEffect.fromTree)
 				end
 			end)
+
+			it("lists passive and item sources on the On Kill Monster Explosion group", function()
+				local ruptureNode
+				for _, node in pairs(build.spec.nodes) do
+					if node.dn == "Rupture the Soul" then
+						ruptureNode = node
+						break
+					end
+				end
+				assert.is_not_nil(ruptureNode)
+				build.spec.allocNodes[ruptureNode.id] = ruptureNode
+
+				build.itemsTab:CreateDisplayItemFromRaw([[
+Rarity: Rare
+Explode Ring
+Ruby Ring
+Enemies you Kill have a 33% chance to Explode, dealing a quarter of their maximum Life as Chaos Damage
+]])
+				build.itemsTab:AddDisplayItem()
+				build.buildFlag = true
+				runCallback("OnFrame")
+
+				local explodeGroup
+				for _, group in ipairs(build.skillsTab.socketGroupList) do
+					if group.source == "Explode" then
+						explodeGroup = group
+						break
+					end
+				end
+				assert.is_not_nil(explodeGroup)
+				assert.are.equals(2, #explodeGroup.explodeSources)
+
+				build.skillsTab:SetDisplayGroup(explodeGroup)
+				local label = build.skillsTab.controls.sourceNote.label()
+				assert.is_truthy(label:find("Rupture the Soul", 1, true))
+				assert.is_truthy(label:find("Explode Ring", 1, true))
+
+				local lines = { }
+				local tooltip = { AddLine = function(_, _, text) table.insert(lines, text) end }
+				build.skillsTab:AddSocketGroupTooltip(tooltip, explodeGroup)
+				local joined = table.concat(lines, "\n")
+				assert.is_truthy(joined:find("Rupture the Soul", 1, true))
+				assert.is_truthy(joined:find("Explode Ring", 1, true))
+			end)
 		end)
 	end)
 end)
