@@ -1,5 +1,95 @@
 return {
 	assets={
+		AbyssAlternateTreeLineConnectorActive={
+			[1]="AbyssAlternateTree_orbit_intermediateactive0.png"
+		},
+		AbyssAlternateTreeLineConnectorIntermediate={
+			[1]="AbyssAlternateTree_orbit_intermediate0.png"
+		},
+		AbyssAlternateTreeLineConnectorNormal={
+			[1]="AbyssAlternateTree_orbit_normal0.png"
+		},
+		AbyssAlternateTreeOrbit1Active={
+			[1]="AbyssAlternateTree_orbit_intermediateactive9.png"
+		},
+		AbyssAlternateTreeOrbit1Intermediate={
+			[1]="AbyssAlternateTree_orbit_intermediate9.png"
+		},
+		AbyssAlternateTreeOrbit1Normal={
+			[1]="AbyssAlternateTree_orbit_normal9.png"
+		},
+		AbyssAlternateTreeOrbit2Active={
+			[1]="AbyssAlternateTree_orbit_intermediateactive8.png"
+		},
+		AbyssAlternateTreeOrbit2Intermediate={
+			[1]="AbyssAlternateTree_orbit_intermediate8.png"
+		},
+		AbyssAlternateTreeOrbit2Normal={
+			[1]="AbyssAlternateTree_orbit_normal8.png"
+		},
+		AbyssAlternateTreeOrbit3Active={
+			[1]="AbyssAlternateTree_orbit_intermediateactive6.png"
+		},
+		AbyssAlternateTreeOrbit3Intermediate={
+			[1]="AbyssAlternateTree_orbit_intermediate6.png"
+		},
+		AbyssAlternateTreeOrbit3Normal={
+			[1]="AbyssAlternateTree_orbit_normal6.png"
+		},
+		AbyssAlternateTreeOrbit4Active={
+			[1]="AbyssAlternateTree_orbit_intermediateactive5.png"
+		},
+		AbyssAlternateTreeOrbit4Intermediate={
+			[1]="AbyssAlternateTree_orbit_intermediate5.png"
+		},
+		AbyssAlternateTreeOrbit4Normal={
+			[1]="AbyssAlternateTree_orbit_normal5.png"
+		},
+		AbyssAlternateTreeOrbit5Active={
+			[1]="AbyssAlternateTree_orbit_intermediateactive4.png"
+		},
+		AbyssAlternateTreeOrbit5Intermediate={
+			[1]="AbyssAlternateTree_orbit_intermediate4.png"
+		},
+		AbyssAlternateTreeOrbit5Normal={
+			[1]="AbyssAlternateTree_orbit_normal4.png"
+		},
+		AbyssAlternateTreeOrbit6Active={
+			[1]="AbyssAlternateTree_orbit_intermediateactive3.png"
+		},
+		AbyssAlternateTreeOrbit6Intermediate={
+			[1]="AbyssAlternateTree_orbit_intermediate3.png"
+		},
+		AbyssAlternateTreeOrbit6Normal={
+			[1]="AbyssAlternateTree_orbit_normal3.png"
+		},
+		AbyssAlternateTreeOrbit7Active={
+			[1]="AbyssAlternateTree_orbit_intermediateactive7.png"
+		},
+		AbyssAlternateTreeOrbit7Intermediate={
+			[1]="AbyssAlternateTree_orbit_intermediate7.png"
+		},
+		AbyssAlternateTreeOrbit7Normal={
+			[1]="AbyssAlternateTree_orbit_normal7.png"
+		},
+		AbyssAlternateTreeOrbit8Active={
+			[1]="AbyssAlternateTree_orbit_intermediateactive2.png"
+		},
+		AbyssAlternateTreeOrbit8Intermediate={
+			[1]="AbyssAlternateTree_orbit_intermediate2.png"
+		},
+		AbyssAlternateTreeOrbit8Normal={
+			[1]="AbyssAlternateTree_orbit_normal2.png"
+		},
+		AbyssAlternateTreeOrbit9Active={
+			[1]="AbyssAlternateTree_orbit_intermediateactive1.png"
+		},
+		AbyssAlternateTreeOrbit9Intermediate={
+			[1]="AbyssAlternateTree_orbit_intermediate1.png"
+		},
+		AbyssAlternateTreeOrbit9Normal={
+			[1]="AbyssAlternateTree_orbit_normal1.png"
+		},
 		CharacterAscendancyLineConnectorActive={
 			[1]="CharacterAscendancy_orbit_intermediateactive0.png"
 		},
@@ -283,6 +373,18 @@ return {
 						x=15587.658034869,
 						y=1637.5235949291
 					},
+					flavourText="A woman can change the world with a single well-placed arrow.",
+					flavourTextColour={
+						[1]=206,
+						[2]=205,
+						[3]=255
+					},
+					flavourTextRect={
+						height=500,
+						width=1000,
+						x=0,
+						y=-600
+					},
 					id="Deadeye",
 					internalId="Ranger1",
 					name="Deadeye"
@@ -295,6 +397,18 @@ return {
 						width=1500,
 						x=14906.57000849,
 						y=4842.5961134435
+					},
+					flavourText="There are venoms and virtues aplenty in the wilds, if you know where to look.",
+					flavourTextColour={
+						[1]=159,
+						[2]=234,
+						[3]=178
+					},
+					flavourTextRect={
+						height=500,
+						width=1000,
+						x=0,
+						y=-600
 					},
 					id="Pathfinder",
 					internalId="Ranger3",
@@ -334,6 +448,18 @@ return {
 						x=13573.993343082,
 						y=7836.0239444461
 					},
+					flavourText="You became a weapon of war so that others could live in peace.",
+					flavourTextColour={
+						[1]=220,
+						[2]=245,
+						[3]=203
+					},
+					flavourTextRect={
+						height=500,
+						width=1000,
+						x=0,
+						y=-550
+					},
 					id="Amazon",
 					internalId="Huntress1",
 					name="Amazon"
@@ -347,6 +473,18 @@ return {
 						x=11648.168033334,
 						y=10486.979927662
 					},
+					flavourText="You were chosen by the Sacred Wisps to enact the Spirit's will.",
+					flavourTextColour={
+						[1]=238,
+						[2]=146,
+						[3]=102
+					},
+					flavourTextRect={
+						height=500,
+						width=1000,
+						x=0,
+						y=-550
+					},
 					id="Spirit Walker",
 					internalId="Huntress2",
 					name="Spirit Walker"
@@ -359,6 +497,18 @@ return {
 						width=1500,
 						x=9213.2618864175,
 						y=12679.604565926
+					},
+					flavourText="Corruption cost you your home, but taught you so much more...",
+					flavourTextColour={
+						[1]=240,
+						[2]=229,
+						[3]=255
+					},
+					flavourTextRect={
+						height=500,
+						width=1000,
+						x=0,
+						y=-550
 					},
 					id="Ritualist",
 					internalId="Huntress3",
@@ -398,6 +548,18 @@ return {
 						x=-11652.717775837,
 						y=10481.924201817
 					},
+					flavourText="Incredible might has always laid buried within you. Now is the time to rise.",
+					flavourTextColour={
+						[1]=246,
+						[2]=184,
+						[3]=138
+					},
+					flavourTextRect={
+						height=500,
+						width=1000,
+						x=0,
+						y=-600
+					},
 					id="Titan",
 					internalId="Warrior1",
 					name="Titan"
@@ -411,6 +573,18 @@ return {
 						x=-13577.392518287,
 						y=7830.1327536845
 					},
+					flavourText="Your home has been threatened. A good man must be roused to war.",
+					flavourTextColour={
+						[1]=221,
+						[2]=193,
+						[3]=163
+					},
+					flavourTextRect={
+						height=500,
+						width=1000,
+						x=0,
+						y=-600
+					},
 					id="Warbringer",
 					internalId="Warrior2",
 					name="Warbringer"
@@ -423,6 +597,18 @@ return {
 						width=1500,
 						x=-14908.67005613,
 						y=4836.1269310702
+					},
+					flavourText="You hunger for power, and by force of arms, you will take it.",
+					flavourTextColour={
+						[1]=120,
+						[2]=179,
+						[3]=173
+					},
+					flavourTextRect={
+						height=500,
+						width=700,
+						x=150,
+						y=-550
 					},
 					id="Smith of Kitava",
 					internalId="Warrior3",
@@ -462,6 +648,18 @@ return {
 						x=6393.9508500346,
 						y=14309.925194189
 					},
+					flavourText="You've travelled far and wide to hone your craft: in your hands, all the world is a weapon.",
+					flavourTextColour={
+						[1]=150,
+						[2]=175,
+						[3]=200
+					},
+					flavourTextRect={
+						height=500,
+						width=530,
+						x=-260,
+						y=-500
+					},
 					id="Master at Arms",
 					internalId="Duelist1",
 					name="Master at Arms"
@@ -474,6 +672,18 @@ return {
 						width=1500,
 						x=3279.0269405716,
 						y=15326.596127613
+					},
+					flavourText="You will deliver the righteous justice this cruel world did not afford you.",
+					flavourTextColour={
+						[1]=239,
+						[2]=191,
+						[3]=4
+					},
+					flavourTextRect={
+						height=500,
+						width=700,
+						x=450,
+						y=-190
 					},
 					id="Knight",
 					internalId="Duelist2",
@@ -513,6 +723,18 @@ return {
 						x=20.793819288705,
 						y=15673.421265092
 					},
+					flavourText="Countless wars have left you with skills somewhat resembling a decent officer...",
+					flavourTextColour={
+						[1]=240,
+						[2]=230,
+						[3]=174
+					},
+					flavourTextRect={
+						height=500,
+						width=1000,
+						x=0,
+						y=-600
+					},
 					id="Tactician",
 					internalId="Mercenary1",
 					name="Tactician"
@@ -526,6 +748,18 @@ return {
 						x=-3238.3480916769,
 						y=15335.242683867
 					},
+					flavourText="There's something very wrong with this world... and you're going to fix it.",
+					flavourTextColour={
+						[1]=189,
+						[2]=233,
+						[3]=225
+					},
+					flavourTextRect={
+						height=500,
+						width=1000,
+						x=0,
+						y=-600
+					},
 					id="Witchhunter",
 					internalId="Mercenary2",
 					name="Witchhunter"
@@ -538,6 +772,18 @@ return {
 						width=1500,
 						x=-6355.9586517181,
 						y=14326.840410698
+					},
+					flavourText="The more you embrace virtue gems, the more power they offer...",
+					flavourTextColour={
+						[1]=224,
+						[2]=221,
+						[3]=179
+					},
+					flavourTextRect={
+						height=500,
+						width=1000,
+						x=0,
+						y=-600
 					},
 					id="Gemling Legionnaire",
 					internalId="Mercenary3",
@@ -577,6 +823,18 @@ return {
 						x=-14279.892762072,
 						y=-6460.7452542017
 					},
+					flavourText="There are many paths to achieve your goals... and you see them all.",
+					flavourTextColour={
+						[1]=199,
+						[2]=213,
+						[3]=255
+					},
+					flavourTextRect={
+						height=500,
+						width=800,
+						x=0,
+						y=530
+					},
 					id="Oracle",
 					internalId="Druid1",
 					name="Oracle"
@@ -589,6 +847,18 @@ return {
 						width=1500,
 						x=-12624.578374213,
 						y=-9288.5191182083
+					},
+					flavourText="Wraeclast has suffered for too long.\nYou are vengeance incarnate.",
+					flavourTextColour={
+						[1]=255,
+						[2]=175,
+						[3]=168
+					},
+					flavourTextRect={
+						height=500,
+						width=1000,
+						x=0,
+						y=-600
 					},
 					id="Shaman",
 					internalId="Druid2",
@@ -628,6 +898,18 @@ return {
 						x=-9212.6139802052,
 						y=-12680.075322634
 					},
+					flavourText="You seek power at any cost... and there is no price too high to pay.",
+					flavourTextColour={
+						[1]=255,
+						[2]=165,
+						[3]=126
+					},
+					flavourTextRect={
+						height=500,
+						width=1000,
+						x=0,
+						y=400
+					},
 					id="Infernalist",
 					internalId="Witch1",
 					name="Infernalist"
@@ -640,6 +922,18 @@ return {
 						width=1500,
 						x=-6374.960361199,
 						y=-14318.395403435
+					},
+					flavourText="Your search for power took you on a journey inwards.",
+					flavourTextColour={
+						[1]=234,
+						[2]=213,
+						[3]=159
+					},
+					flavourTextRect={
+						height=500,
+						width=1000,
+						x=0,
+						y=400
 					},
 					id="Blood Mage",
 					internalId="Witch2",
@@ -654,6 +948,18 @@ return {
 						x=-3258.6903839546,
 						y=-15330.932897821
 					},
+					flavourText="Death is your domain, your flesh merely a material to be mastered.",
+					flavourTextColour={
+						[1]=214,
+						[2]=229,
+						[3]=254
+					},
+					flavourTextRect={
+						height=500,
+						width=1000,
+						x=0,
+						y=400
+					},
 					id="Lich",
 					internalId="Witch3",
 					name="Lich",
@@ -667,6 +973,18 @@ return {
 						width=1500,
 						x=-3258.6903839546,
 						y=-15330.932897821
+					},
+					flavourText="The Well of Souls is yours to command.",
+					flavourTextColour={
+						[1]=214,
+						[2]=229,
+						[3]=254
+					},
+					flavourTextRect={
+						height=500,
+						width=1000,
+						x=0,
+						y=400
 					},
 					id="Abyssal Lich",
 					internalId="Witch3b",
@@ -707,6 +1025,18 @@ return {
 						x=9.5972110380754e-13,
 						y=-15673.435058594
 					},
+					flavourText="The rumble of thunder heralds your approach. Woe to those that draw your ire.",
+					flavourTextColour={
+						[1]=227,
+						[2]=191,
+						[3]=255
+					},
+					flavourTextRect={
+						height=500,
+						width=1000,
+						x=0,
+						y=400
+					},
 					id="Stormweaver",
 					internalId="Sorceress1",
 					name="Stormweaver"
@@ -720,6 +1050,18 @@ return {
 						x=3258.6903839546,
 						y=-15330.932897821
 					},
+					flavourText="The tapestry of time is yours to weave; an element you alone may master.",
+					flavourTextColour={
+						[1]=191,
+						[2]=209,
+						[3]=255
+					},
+					flavourTextRect={
+						height=500,
+						width=800,
+						x=0,
+						y=550
+					},
 					id="Chronomancer",
 					internalId="Sorceress2",
 					name="Chronomancer"
@@ -732,6 +1074,18 @@ return {
 						width=1500,
 						x=6374.960361199,
 						y=-14318.395403435
+					},
+					flavourText="By your command, they will earn redemption...one duty at a time.",
+					flavourTextColour={
+						[1]=154,
+						[2]=195,
+						[3]=201
+					},
+					flavourTextRect={
+						height=500,
+						width=700,
+						x=0,
+						y=650
 					},
 					id="Disciple of Varashta",
 					internalId="Sorceress3",
@@ -771,6 +1125,18 @@ return {
 						x=9247.3910893689,
 						y=-12654.735262984
 					},
+					flavourText="The Silent Brotherhood taught \nyou the fine art of murder. \nProspero shall have the \nsouls you owe.",
+					flavourTextColour={
+						[1]=114,
+						[2]=129,
+						[3]=141
+					},
+					flavourTextRect={
+						height=500,
+						width=700,
+						x=-150,
+						y=400
+					},
 					id="Assassin",
 					internalId="Shadow1",
 					name="Assassin"
@@ -783,6 +1149,18 @@ return {
 						width=1500,
 						x=11676.380812492,
 						y=-10455.558218366
+					},
+					flavourText="Wraeclast holds many secrets, begging to be stolen.",
+					flavourTextColour={
+						[1]=114,
+						[2]=129,
+						[3]=141
+					},
+					flavourTextRect={
+						height=500,
+						width=700,
+						x=-120,
+						y=200
 					},
 					id="Infiltrator",
 					internalId="Shadow2",
@@ -822,6 +1200,18 @@ return {
 						x=13595.056664617,
 						y=-7799.4231082699
 					},
+					flavourText="They made you a human weapon... but that strength has set you free.",
+					flavourTextColour={
+						[1]=115,
+						[2]=181,
+						[3]=245
+					},
+					flavourTextRect={
+						height=700,
+						width=1000,
+						x=0,
+						y=600
+					},
 					id="Martial Artist",
 					internalId="Monk1",
 					name="Martial Artist"
@@ -835,6 +1225,18 @@ return {
 						x=14919.563304179,
 						y=-4802.4157825583
 					},
+					flavourText="True strength lies within. One must only focus... and believe.",
+					flavourTextColour={
+						[1]=199,
+						[2]=184,
+						[3]=238
+					},
+					flavourTextRect={
+						height=500,
+						width=1000,
+						x=0,
+						y=400
+					},
 					id="Invoker",
 					internalId="Monk2",
 					name="Invoker"
@@ -847,6 +1249,18 @@ return {
 						width=1500,
 						x=15592.01343534,
 						y=-1595.5198426012
+					},
+					flavourText="The truth of your faith threatens to break your very soul... but in that struggle lies power beyond belief.",
+					flavourTextColour={
+						[1]=255,
+						[2]=211,
+						[3]=220
+					},
+					flavourTextRect={
+						height=500,
+						width=1000,
+						x=0,
+						y=400
 					},
 					id="Acolyte of Chayula",
 					internalId="Monk3",
@@ -1561,91 +1975,133 @@ return {
 			}
 		},
 		["group-background_112_112_BC7.dds.zst"]={
-			PSSkillFrame={
-				[1]=0,
-				[2]=0,
-				[3]=102,
-				[4]=102,
-				[5]=6
-			},
-			PSSkillFrameActive={
-				[1]=0,
-				[2]=0,
-				[3]=102,
-				[4]=102,
-				[5]=4
-			},
-			PSSkillFrameHighlighted={
-				[1]=0,
-				[2]=0,
-				[3]=102,
-				[4]=102,
-				[5]=5
-			},
-			["art/textures/interface/2d/2dart/uiimages/ingame/oraclepassiveskillscreenpassiveframeactive.dds"]={
+			AbyssNormalFrameAllocated={
 				[1]=0,
 				[2]=0,
 				[3]=102,
 				[4]=102,
 				[5]=1
 			},
-			["art/textures/interface/2d/2dart/uiimages/ingame/oraclepassiveskillscreenpassiveframecanallocate.dds"]={
+			AbyssNormalFrameCanAllocate={
 				[1]=0,
 				[2]=0,
 				[3]=102,
 				[4]=102,
 				[5]=2
 			},
-			["art/textures/interface/2d/2dart/uiimages/ingame/oraclepassiveskillscreenpassiveframenormal.dds"]={
+			AbyssNormalFrameUnallocated={
 				[1]=0,
 				[2]=0,
 				[3]=102,
 				[4]=102,
 				[5]=3
+			},
+			PSSkillFrame={
+				[1]=0,
+				[2]=0,
+				[3]=102,
+				[4]=102,
+				[5]=9
+			},
+			PSSkillFrameActive={
+				[1]=0,
+				[2]=0,
+				[3]=102,
+				[4]=102,
+				[5]=7
+			},
+			PSSkillFrameHighlighted={
+				[1]=0,
+				[2]=0,
+				[3]=102,
+				[4]=102,
+				[5]=8
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/oraclepassiveskillscreenpassiveframeactive.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=102,
+				[4]=102,
+				[5]=4
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/oraclepassiveskillscreenpassiveframecanallocate.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=102,
+				[4]=102,
+				[5]=5
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/oraclepassiveskillscreenpassiveframenormal.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=102,
+				[4]=102,
+				[5]=6
 			}
 		},
 		["group-background_160_164_BC7.dds.zst"]={
+			AbyssNotableFrameAllocated={
+				[1]=0,
+				[2]=0,
+				[3]=151,
+				[4]=152,
+				[5]=4
+			},
+			AbyssNotableFrameCanAllocate={
+				[1]=0,
+				[2]=0,
+				[3]=151,
+				[4]=152,
+				[5]=5
+			},
+			AbyssNotableFrameUnallocated={
+				[1]=0,
+				[2]=0,
+				[3]=151,
+				[4]=152,
+				[5]=6
+			},
 			JewelFrameAllocated={
 				[1]=0,
 				[2]=0,
 				[3]=151,
 				[4]=152,
-				[5]=16
+				[5]=19
 			},
 			JewelFrameCanAllocate={
 				[1]=0,
 				[2]=0,
 				[3]=151,
 				[4]=152,
-				[5]=17
+				[5]=20
 			},
 			JewelFrameUnallocated={
 				[1]=0,
 				[2]=0,
 				[3]=151,
 				[4]=152,
-				[5]=18
+				[5]=21
 			},
 			NotableFrameAllocated={
 				[1]=0,
 				[2]=0,
 				[3]=151,
 				[4]=152,
-				[5]=13
+				[5]=16
 			},
 			NotableFrameCanAllocate={
 				[1]=0,
 				[2]=0,
 				[3]=151,
 				[4]=152,
-				[5]=14
+				[5]=17
 			},
 			NotableFrameUnallocated={
 				[1]=0,
 				[2]=0,
 				[3]=151,
 				[4]=152,
-				[5]=15
+				[5]=18
 			},
 			["art/textures/interface/2d/2dart/uiimages/ingame/abyss/abysslichpassiveskillscreenjewelsocketactive.dds"]={
 				[1]=0,
@@ -1673,63 +2129,63 @@ return {
 				[2]=0,
 				[3]=151,
 				[4]=152,
-				[5]=4
+				[5]=7
 			},
 			["art/textures/interface/2d/2dart/uiimages/ingame/deliriumpassiveskillscreenjewelsocketcanallocate.dds"]={
 				[1]=0,
 				[2]=0,
 				[3]=151,
 				[4]=152,
-				[5]=5
+				[5]=8
 			},
 			["art/textures/interface/2d/2dart/uiimages/ingame/deliriumpassiveskillscreenjewelsocketnormal.dds"]={
 				[1]=0,
 				[2]=0,
 				[3]=151,
 				[4]=152,
-				[5]=6
+				[5]=9
 			},
 			["art/textures/interface/2d/2dart/uiimages/ingame/lichpassiveskillscreenjewelsocketactive.dds"]={
 				[1]=0,
 				[2]=0,
 				[3]=151,
 				[4]=152,
-				[5]=7
+				[5]=10
 			},
 			["art/textures/interface/2d/2dart/uiimages/ingame/lichpassiveskillscreenjewelsocketcanallocate.dds"]={
 				[1]=0,
 				[2]=0,
 				[3]=151,
 				[4]=152,
-				[5]=8
+				[5]=11
 			},
 			["art/textures/interface/2d/2dart/uiimages/ingame/lichpassiveskillscreenjewelsocketnormal.dds"]={
 				[1]=0,
 				[2]=0,
 				[3]=151,
 				[4]=152,
-				[5]=9
+				[5]=12
 			},
 			["art/textures/interface/2d/2dart/uiimages/ingame/oraclepassiveskillscreennotableframeactive.dds"]={
 				[1]=0,
 				[2]=0,
 				[3]=151,
 				[4]=152,
-				[5]=10
+				[5]=13
 			},
 			["art/textures/interface/2d/2dart/uiimages/ingame/oraclepassiveskillscreennotableframecanallocate.dds"]={
 				[1]=0,
 				[2]=0,
 				[3]=151,
 				[4]=152,
-				[5]=11
+				[5]=14
 			},
 			["art/textures/interface/2d/2dart/uiimages/ingame/oraclepassiveskillscreennotableframenormal.dds"]={
 				[1]=0,
 				[2]=0,
 				[3]=151,
 				[4]=152,
-				[5]=12
+				[5]=15
 			}
 		},
 		["group-background_164_164_BC7.dds.zst"]={
@@ -2926,26 +3382,47 @@ return {
 			}
 		},
 		["group-background_228_232_BC7.dds.zst"]={
-			KeystoneFrameAllocated={
+			AbyssKeystoneFrameAllocated={
 				[1]=0,
 				[2]=0,
 				[3]=217,
 				[4]=221,
 				[5]=1
 			},
-			KeystoneFrameCanAllocate={
+			AbyssKeystoneFrameCanAllocate={
 				[1]=0,
 				[2]=0,
 				[3]=217,
 				[4]=221,
 				[5]=2
 			},
-			KeystoneFrameUnallocated={
+			AbyssKeystoneFrameUnallocated={
 				[1]=0,
 				[2]=0,
 				[3]=217,
 				[4]=221,
 				[5]=3
+			},
+			KeystoneFrameAllocated={
+				[1]=0,
+				[2]=0,
+				[3]=217,
+				[4]=221,
+				[5]=4
+			},
+			KeystoneFrameCanAllocate={
+				[1]=0,
+				[2]=0,
+				[3]=217,
+				[4]=221,
+				[5]=5
+			},
+			KeystoneFrameUnallocated={
+				[1]=0,
+				[2]=0,
+				[3]=217,
+				[4]=221,
+				[5]=6
 			}
 		},
 		["group-background_368_368_BC7.dds.zst"]={
@@ -3165,44 +3642,47 @@ return {
 		},
 		["legion_128_128_BC1.dds.zst"]={
 			["Art/2DArt/SkillIcons/passives/AbyssDexNotable.dds"]=1,
-			["Art/2DArt/SkillIcons/passives/AbyssIntNotable.dds"]=2,
-			["Art/2DArt/SkillIcons/passives/AbyssStrNotable.dds"]=3,
-			["Art/2DArt/SkillIcons/passives/AmanamusDefiance.dds"]=4,
-			["Art/2DArt/SkillIcons/passives/CorruptedDefences.dds"]=5,
-			["Art/2DArt/SkillIcons/passives/DevotionNotable.dds"]=6,
-			["Art/2DArt/SkillIcons/passives/DivineFlesh.dds"]=7,
-			["Art/2DArt/SkillIcons/passives/EternalEmpireDefensiveNotable.dds"]=8,
-			["Art/2DArt/SkillIcons/passives/EternalEmpireOffensiveNotable.dds"]=9,
-			["Art/2DArt/SkillIcons/passives/EternalYouth.dds"]=10,
-			["Art/2DArt/SkillIcons/passives/FocusedRage.dds"]=11,
-			["Art/2DArt/SkillIcons/passives/GlancingBlows.dds"]=12,
-			["Art/2DArt/SkillIcons/passives/InnerConviction.dds"]=13,
-			["Art/2DArt/SkillIcons/passives/KalguuranDexKeystone.dds"]=14,
-			["Art/2DArt/SkillIcons/passives/KalguuranDexNotable.dds"]=15,
-			["Art/2DArt/SkillIcons/passives/KalguuranIntKeystone.dds"]=16,
-			["Art/2DArt/SkillIcons/passives/KalguuranIntNotable.dds"]=17,
-			["Art/2DArt/SkillIcons/passives/KalguuranStrKeystone.dds"]=18,
-			["Art/2DArt/SkillIcons/passives/KalguuranStrNotable.dds"]=19,
-			["Art/2DArt/SkillIcons/passives/KulemaksSovereignty.dds"]=20,
-			["Art/2DArt/SkillIcons/passives/KurgasAmbition.dds"]=21,
-			["Art/2DArt/SkillIcons/passives/MiracleMaker.dds"]=22,
-			["Art/2DArt/SkillIcons/passives/OasisKeystone.dds"]=23,
-			["Art/2DArt/SkillIcons/passives/PowerOfPurpose.dds"]=24,
-			["Art/2DArt/SkillIcons/passives/SharpandBrittle.dds"]=25,
-			["Art/2DArt/SkillIcons/passives/SoulTetherKeystone.dds"]=26,
-			["Art/2DArt/SkillIcons/passives/StrengthOfBlood.dds"]=27,
-			["Art/2DArt/SkillIcons/passives/SupremeDecadence.dds"]=28,
-			["Art/2DArt/SkillIcons/passives/SupremeEgo.dds"]=29,
-			["Art/2DArt/SkillIcons/passives/SupremeGrandstand.dds"]=30,
-			["Art/2DArt/SkillIcons/passives/SupremeProdigy.dds"]=31,
-			["Art/2DArt/SkillIcons/passives/TecrodsBrutality.dds"]=32,
-			["Art/2DArt/SkillIcons/passives/TemperedByWar.dds"]=33,
-			["Art/2DArt/SkillIcons/passives/TheBlindMonk.dds"]=34,
-			["Art/2DArt/SkillIcons/passives/TranscendenceKeystone.dds"]=35,
-			["Art/2DArt/SkillIcons/passives/UlamansVision.dds"]=36,
-			["Art/2DArt/SkillIcons/passives/VaalNotableDefensive.dds"]=37,
-			["Art/2DArt/SkillIcons/passives/VaalNotableOffensive.dds"]=38,
-			["Art/2DArt/SkillIcons/passives/WindDancer.dds"]=39
+			["Art/2DArt/SkillIcons/passives/AbyssDexNotableConverted.dds"]=2,
+			["Art/2DArt/SkillIcons/passives/AbyssIntNotable.dds"]=3,
+			["Art/2DArt/SkillIcons/passives/AbyssIntNotableConverted.dds"]=4,
+			["Art/2DArt/SkillIcons/passives/AbyssStrNotable.dds"]=5,
+			["Art/2DArt/SkillIcons/passives/AbyssStrNotableConverted.dds"]=6,
+			["Art/2DArt/SkillIcons/passives/AmanamusDefiance.dds"]=7,
+			["Art/2DArt/SkillIcons/passives/CorruptedDefences.dds"]=8,
+			["Art/2DArt/SkillIcons/passives/DevotionNotable.dds"]=9,
+			["Art/2DArt/SkillIcons/passives/DivineFlesh.dds"]=10,
+			["Art/2DArt/SkillIcons/passives/EternalEmpireDefensiveNotable.dds"]=11,
+			["Art/2DArt/SkillIcons/passives/EternalEmpireOffensiveNotable.dds"]=12,
+			["Art/2DArt/SkillIcons/passives/EternalYouth.dds"]=13,
+			["Art/2DArt/SkillIcons/passives/FocusedRage.dds"]=14,
+			["Art/2DArt/SkillIcons/passives/GlancingBlows.dds"]=15,
+			["Art/2DArt/SkillIcons/passives/InnerConviction.dds"]=16,
+			["Art/2DArt/SkillIcons/passives/KalguuranDexKeystone.dds"]=17,
+			["Art/2DArt/SkillIcons/passives/KalguuranDexNotable.dds"]=18,
+			["Art/2DArt/SkillIcons/passives/KalguuranIntKeystone.dds"]=19,
+			["Art/2DArt/SkillIcons/passives/KalguuranIntNotable.dds"]=20,
+			["Art/2DArt/SkillIcons/passives/KalguuranStrKeystone.dds"]=21,
+			["Art/2DArt/SkillIcons/passives/KalguuranStrNotable.dds"]=22,
+			["Art/2DArt/SkillIcons/passives/KulemaksSovereignty.dds"]=23,
+			["Art/2DArt/SkillIcons/passives/KurgasAmbition.dds"]=24,
+			["Art/2DArt/SkillIcons/passives/MiracleMaker.dds"]=25,
+			["Art/2DArt/SkillIcons/passives/OasisKeystone.dds"]=26,
+			["Art/2DArt/SkillIcons/passives/PowerOfPurpose.dds"]=27,
+			["Art/2DArt/SkillIcons/passives/SharpandBrittle.dds"]=28,
+			["Art/2DArt/SkillIcons/passives/SoulTetherKeystone.dds"]=29,
+			["Art/2DArt/SkillIcons/passives/StrengthOfBlood.dds"]=30,
+			["Art/2DArt/SkillIcons/passives/SupremeDecadence.dds"]=31,
+			["Art/2DArt/SkillIcons/passives/SupremeEgo.dds"]=32,
+			["Art/2DArt/SkillIcons/passives/SupremeGrandstand.dds"]=33,
+			["Art/2DArt/SkillIcons/passives/SupremeProdigy.dds"]=34,
+			["Art/2DArt/SkillIcons/passives/TecrodsBrutality.dds"]=35,
+			["Art/2DArt/SkillIcons/passives/TemperedByWar.dds"]=36,
+			["Art/2DArt/SkillIcons/passives/TheBlindMonk.dds"]=37,
+			["Art/2DArt/SkillIcons/passives/TranscendenceKeystone.dds"]=38,
+			["Art/2DArt/SkillIcons/passives/UlamansVision.dds"]=39,
+			["Art/2DArt/SkillIcons/passives/VaalNotableDefensive.dds"]=40,
+			["Art/2DArt/SkillIcons/passives/VaalNotableOffensive.dds"]=41,
+			["Art/2DArt/SkillIcons/passives/WindDancer.dds"]=42
 		},
 		["legion_572_572_BC7.dds.zst"]={
 			["art/textures/interface/2d/2dart/uiimages/ingame/passiveskillscreeneternalempirejewelcircle1.dds"]={
@@ -3290,12 +3770,30 @@ return {
 				[5]=12
 			}
 		},
+		["legion_580_576_BC7.dds.zst"]={
+			["art/textures/interface/2d/2dart/uiimages/ingame/abyss/abyssactivepatternnotable.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=571,
+				[4]=565,
+				[5]=1
+			}
+		},
 		["legion_64_64_BC1.dds.zst"]={
 			["Art/2DArt/SkillIcons/passives/AbyssJewelNode.dds"]=1,
 			["Art/2DArt/SkillIcons/passives/DevotionNode.dds"]=2,
 			["Art/2DArt/SkillIcons/passives/EternalEmpireBlank.dds"]=3,
 			["Art/2DArt/SkillIcons/passives/VaalDefensive.dds"]=4,
 			["Art/2DArt/SkillIcons/passives/VaalOffensive.dds"]=5
+		},
+		["legion_784_776_BC7.dds.zst"]={
+			["art/textures/interface/2d/2dart/uiimages/ingame/abyss/abyssactivepatternkeystone.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=1
+			}
 		},
 		["mastery-active-effect_784_776_BC7.dds.zst"]={
 			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryAccuracyPattern"]={

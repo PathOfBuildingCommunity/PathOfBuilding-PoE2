@@ -189,13 +189,12 @@ function TreeTabClass:TreeTab(build)
 
 	self.tradeLeaguesList = { }
 	-- Find Timeless Jewel Button
-	-- Add button back if/when we figure out how to search for them again
-	--self.controls.findTimelessJewel = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.treeSearch, "RIGHT" }, { 8, 0, 150, 20 }, "Find Timeless Jewel", function()
-		--self:FindTimelessJewel()
-	--end)
+	self.controls.findTimelessJewel = new("ButtonControl"):ButtonControl({ "LEFT", self.controls.treeSearch, "RIGHT" }, { 8, 0, 150, 20 }, "Find Timeless Jewel", function()
+		self:FindTimelessJewel()
+	end)
 
 	-- Show Node Power Checkbox
-	self.controls.treeHeatMap = new("CheckBoxControl"):CheckBoxControl({ "LEFT", self.controls.treeSearch, "RIGHT" }, { 130, 0, 20 }, "Show Node Power:", function(state)
+	self.controls.treeHeatMap = new("CheckBoxControl"):CheckBoxControl({ "LEFT", self.controls.findTimelessJewel, "RIGHT" }, { 130, 0, 20 }, "Show Node Power:", function(state)
 		self.viewer.showHeatMap = state
 		self.controls.treeHeatMapStatSelect.shown = state
 
@@ -391,7 +390,7 @@ function TreeTabClass:Draw(viewPort, inputEvents)
 								+ (self.isComparing and (self.controls.compareSelect.width + self.controls.compareSelect.x) or 0)
 	
 	local widthSecondLineControls = self.controls.treeSearch.width + 8
-									--+ self.controls.findTimelessJewel.width + self.controls.findTimelessJewel.x
+		+ self.controls.findTimelessJewel.width + self.controls.findTimelessJewel.x
 									+ self.controls.treeHeatMap.width + 130
 									+ self.controls.nodePowerMaxDepthSelect.width + self.controls.nodePowerMaxDepthSelect.x
 									+ (self.isCustomMaxDepth and (self.controls.nodePowerMaxDepthCustom.width + self.controls.nodePowerMaxDepthCustom.x) or 0)
@@ -409,9 +408,8 @@ function TreeTabClass:Draw(viewPort, inputEvents)
 	end
 
 	-- Check second line
-	-- Revert comments if we add back find Timeless Jewel function
 	if viewPort.width >= widthSecondLineControls + rightMargin then
-		self.controls.treeHeatMap:SetAnchor("LEFT", self.controls.treeSearch, "RIGHT", 130, 0)
+		self.controls.treeHeatMap:SetAnchor("LEFT", self.controls.findTimelessJewel, "RIGHT", 130, 0)
 	else
 		linesHeight = linesHeight * 2
 		self.controls.treeHeatMap:SetAnchor("TOPLEFT", self.controls.treeSearch, "BOTTOMLEFT", 124, 4)
@@ -1108,128 +1106,62 @@ end
 function TreeTabClass:FindTimelessJewel()
 	local socketViewer = new("PassiveTreeView"):PassiveTreeView()
 	local treeData = self.build.spec.tree
-	local legionNodes = treeData.legion.nodes
-	local legionAdditions = treeData.legion.additions
+	local legionNodesById = treeData.legion.nodesById
 	local timelessData = self.build.timelessData
 	local controls = { }
 	local modData = { }
-	local ignoredMods = { "Might of the Vaal", "Legacy of the Vaal", "Strength", "Add Strength", "Dex", "Add Dexterity", "Devotion", "Price of Glory" }
-	local totalMods = { [2] = "Strength", [3] = "Dexterity", [4] = "Devotion" }
-	local totalModIDs = {
-		["total_strength"] = { ["karui_notable_add_strength"] = true, ["karui_attribute_strength"] = true, ["karui_small_strength"] = true },
-		["total_dexterity"] = { ["maraketh_notable_add_dexterity"] = true, ["maraketh_attribute_dex"] = true, ["maraketh_small_dex"] = true },
-		["total_devotion"] = { ["templar_notable_devotion"] = true, ["templar_devotion_node"] = true, ["templar_small_devotion"] = true }
-	}
-	local reverseTotalModIDs = {
-		["karui_notable_add_strength"] = true,
-		["karui_attribute_strength"] = true,
-		["karui_small_strength"] = true,
-		["maraketh_notable_add_dexterity"] = true,
-		["maraketh_attribute_dex"] = true,
-		["maraketh_small_dex"] = true,
-		["templar_notable_devotion"] = true,
-		["templar_devotion_node"] = true,
-		["templar_small_devotion"] = true
-	}
+	local jewelRadiusIndex = 4 -- both timeless jewels have a Very Large radius
+	-- ids are the jewels' alternate tree versions
 	local jewelTypes = {
-		{ label = "Glorious Vanity", name = "vaal", id = 1 },
-		{ label = "Lethal Pride", name = "karui", id = 2 },
-		{ label = "Brutal Restraint", name = "maraketh", id = 3 },
-		{ label = "Militant Faith", name = "templar", id = 4 },
-		{ label = "Elegant Hubris", name = "eternal", id = 5 }
+		{ label = "Heroic Tragedy", name = "kalguur", id = 6 },
+		{ label = "Undying Hate", name = "abyss", id = 7 }
 	}
 	-- rebuild `timelessData.jewelType` as we only store the minimum amount of `jewelType` data in build XML
-	if next(timelessData.jewelType) then
-		for idx, jewelType in ipairs(jewelTypes) do
-			if jewelType.id == timelessData.jewelType.id then
-				timelessData.jewelType = jewelType
-				break
-			end
+	local jewelTypeIdx = 1
+	for idx, jewelType in ipairs(jewelTypes) do
+		if jewelType.id == timelessData.jewelType.id then
+			jewelTypeIdx = idx
+			break
 		end
-	else
-		timelessData.jewelType = jewelTypes[1]
 	end
+	timelessData.jewelType = jewelTypes[jewelTypeIdx]
 	local conquerorTypes = {
-		[1] = {
+		[6] = {
 			{ label = "Any", id = 1 },
-			{ label = "Doryani (Corrupted Soul)", id = 2 },
-			{ label = "Xibaqua (Divine Flesh)", id = 3 },
-			{ label = "Ahuana (Immortal Ambition)", id = 4 }
+			{ label = "Vorana (Black Scythe Training)", id = 2 },
+			{ label = "Medved (Circular Teachings)", id = 3 },
+			{ label = "Olroth (Knightly Tenets)", id = 4 }
 		},
-		[2] = {
+		[7] = {
 			{ label = "Any", id = 1 },
-			{ label = "Kaom (Strength of Blood)", id = 2 },
-			{ label = "Rakiata (Tempered by War)", id = 3 },
-			{ label = "Akoya (Chainbreaker)", id = 4 }
-		},
-		[3] = {
-			{ label = "Any", id = 1 },
-			{ label = "Asenath (Dance with Death)", id = 2 },
-			{ label = "Nasima (Second Sight)", id = 3 },
-			{ label = "Balbala (The Traitor)", id = 4 }
-		},
-		[4] = {
-			{ label = "Any", id = 1 },
-			{ label = "Avarius (Power of Purpose)", id = 2 },
-			{ label = "Dominus (Inner Conviction)", id = 3 },
-			{ label = "Maxarius (Transcendence)", id = 4 }
-		},
-		[5] = {
-			{ label = "Any", id = 1 },
-			{ label = "Cadiro (Supreme Decadence)", id = 2 },
-			{ label = "Victario (Supreme Grandstanding)", id = 3 },
-			{ label = "Caspiro (Supreme Ostentation)", id = 4 }
+			{ label = "Amanamu (Sacrifice of Flesh)", id = 2 },
+			{ label = "Kulemak (Sacrifice of Loyalty)", id = 3 },
+			{ label = "Kurgal (Sacrifice of Mind)", id = 4 },
+			{ label = "Tecrod (Sacrifice of Blood)", id = 5 },
+			{ label = "Ulaman (Sacrifice of Sight)", id = 6 }
 		}
 	}
 	-- rebuild `timelessData.conquerorType` as we only store the minimum amount of `conquerorType` data in build XML
-	if next(timelessData.conquerorType) then
-		for idx, conquerorType in ipairs(conquerorTypes[timelessData.jewelType.id]) do
-			if conquerorType.id == timelessData.conquerorType.id then
-				timelessData.conquerorType = conquerorType
-				break
-			end
-		end
-	else
-		timelessData.conquerorType = conquerorTypes[timelessData.jewelType.id][1]
-	end
-	local devotionVariants = {
-		{ id = 1 , label = "Any" },
-		{ id = 2 , label = "Totem Damage" },
-		{ id = 3 , label = "Brand Damage" },
-		{ id = 4 , label = "Channelling Damage" },
-		{ id = 5 , label = "Area Damage" },
-		{ id = 6 , label = "Elemental Damage" },
-		{ id = 7 , label = "Elemental Resistances" },
-		{ id = 8 , label = "Effect of non-Damaging Ailments" },
-		{ id = 9 , label = "Elemental Ailment Duration" },
-		{ id = 10, label = "Duration of Curses" },
-		{ id = 11, label = "Minion Attack and Cast Speed" },
-		{ id = 12, label = "Minions Accuracy Rating" },
-		{ id = 13, label = "Mana Regen" },
-		{ id = 14, label = "Skill Cost" },
-		{ id = 15, label = "Non-Curse Aura Effect" },
-		{ id = 16, label = "Defences from Shield" }
-	}
+	timelessData.conquerorType = conquerorTypes[timelessData.jewelType.id][timelessData.conquerorType.id] or conquerorTypes[timelessData.jewelType.id][1]
 	local jewelSockets = { }
 	for socketId, socketData in pairs(self.build.spec.nodes) do
-		if socketData.isJewelSocket and socketData.name ~= "Charm Socket"then
+		-- sockets without radius data, such as the ones of special jewels, cannot hold timeless jewels
+		if socketData.isJewelSocket and socketData.name ~= "Charm Socket" and treeData.nodes[socketId].nodesInRadius then
+			-- name sockets after their closest keystone, or their closest notable when there is no keystone in radius
 			local keystone = "Unknown"
-			if socketId == 26725 then
-				keystone = "Marauder"
-			elseif socketId == 54127 then
-				keystone = "Duelist"
-			elseif socketId == 7960 then
-				keystone = "Templar/Witch"
-			else
+			for _, nodeFlag in ipairs({ "isKeystone", "isNotable" }) do
 				local minDistance = math.huge
-				for _, nodeInRadius in pairs(treeData.nodes[socketId].nodesInRadius[3]) do
-					if nodeInRadius.isKeystone then
+				for _, nodeInRadius in pairs(treeData.nodes[socketId].nodesInRadius[jewelRadiusIndex]) do
+					if nodeInRadius[nodeFlag] then
 						local distance = math.sqrt((nodeInRadius.x - socketData.x) ^ 2 + (nodeInRadius.y - socketData.y) ^ 2)
 						if distance < minDistance then
 							keystone = nodeInRadius.name
 							minDistance = distance
 						end
 					end
+				end
+				if keystone ~= "Unknown" then
+					break
 				end
 			end
 			local label = keystone .. ": " .. socketId
@@ -1245,68 +1177,34 @@ function TreeTabClass:FindTimelessJewel()
 	end
 	t_sort(jewelSockets, function(a, b) return a.label < b.label end)
 	-- rebuild `timelessData.jewelSocket` as we only store the minimum amount of `jewelSocket` data in build XML
-	if next(timelessData.jewelSocket) then
-		for idx, jewelSocket in ipairs(jewelSockets) do
-			if jewelSocket.id == timelessData.jewelSocket.id then
-				timelessData.jewelSocket = jewelSocket
-				break
-			end
+	local jewelSocket = jewelSockets[1]
+	for _, socket in ipairs(jewelSockets) do
+		if socket.id == timelessData.jewelSocket.id then
+			jewelSocket = socket
+			break
 		end
-	else
-		timelessData.jewelSocket = jewelSockets[1]
 	end
+	timelessData.jewelSocket = jewelSocket
 
 	local function buildMods()
 		wipeTable(modData)
-		local smallModData = { }
-		for _, node in pairs(legionNodes) do
-			if node.id:match("^" .. timelessData.jewelType.name .. "_.+") and not isValueInArray(ignoredMods, node.dn) and not node.ks then
-				if node["not"] then
-					t_insert(modData, {
-						label = node.dn .. "                                                " .. node.sd[1],
-						descriptions = copyTable(node.sd),
-						type = timelessData.jewelType.name,
-						id = node.id
-					})
-					if node.sd[2] then
-						modData[#modData].label = modData[#modData].label .. " " .. node.sd[2]
-					end
-				else
-					t_insert(smallModData, {
-						label = node.dn,
-						descriptions = copyTable(node.sd),
-						type = timelessData.jewelType.name,
-						id = node.id
-					})
+		-- the notables that the jewel conquers with
+		for _, legionId in ipairs(data.readLUTPool(timelessData.jewelType.id)) do
+			local node = legionNodesById[legionId]
+			if node then
+				t_insert(modData, {
+					label = node.dn .. "                                                " .. node.sd[1],
+					descriptions = copyTable(node.sd),
+					type = timelessData.jewelType.name,
+					id = node.id
+				})
+				if node.sd[2] then
+					modData[#modData].label = modData[#modData].label .. " " .. node.sd[2]
 				end
 			end
 		end
-		for _, addition in pairs(legionAdditions) do
-			-- exclude passives that are already added (vaal, attributes, devotion)
-			if addition.id:match("^" .. timelessData.jewelType.name .. "_.+") and not isValueInArray(ignoredMods, addition.dn) and timelessData.jewelType.name ~= "vaal" then
-				t_insert(modData, {
-					label = addition.dn,
-					descriptions = copyTable(addition.sd),
-					type = timelessData.jewelType.name,
-					id = addition.id
-				})
-			end
-		end
 		t_sort(modData, function(a, b) return a.label < b.label end)
-		t_sort(smallModData, function (a, b) return a.label < b.label end)
-		if totalMods[timelessData.jewelType.id] then
-			t_insert(modData, 1, {
-				label = "Total " .. totalMods[timelessData.jewelType.id],
-				descriptions = { "This is a hybrid node containing all additions to " .. totalMods[timelessData.jewelType.id] },
-				type = timelessData.jewelType.name,
-				id = "total_" .. totalMods[timelessData.jewelType.id]:lower(),
-				totalMod = true
-			})
-		end
 		t_insert(modData, 1, { label = "..." })
-		for i = 1, #smallModData do
-			modData[#modData + 1] = smallModData[i]
-		end
 	end
 
 	local function getNodeWeights()
@@ -1412,22 +1310,9 @@ function TreeTabClass:FindTimelessJewel()
 		self.build.modFlag = true
 	end
 
-	controls.devotionSelectLabel = new("LabelControl"):LabelControl({ "TOPRIGHT", nil, "TOPLEFT" }, { 820, 25, 0, 16 }, "^7Devotion modifiers:")
-	controls.devotionSelectLabel.shown = timelessData.jewelType.id == 4
-	controls.devotionSelect1 = new("DropDownControl"):DropDownControl({ "TOP", controls.devotionSelectLabel, "BOTTOM" }, { 0, 8, 200, 18 }, devotionVariants, function(index, value)
-		timelessData.devotionVariant1 = index
-	end)
-	controls.devotionSelect1.selIndex = timelessData.devotionVariant1
-	controls.devotionSelect2 = new("DropDownControl"):DropDownControl({ "TOP", controls.devotionSelect1, "BOTTOM" }, { 0, 7, 200, 18 }, devotionVariants, function(index, value)
-		timelessData.devotionVariant2 = index
-	end)
-	controls.devotionSelect2.selIndex = timelessData.devotionVariant2
-
 	controls.jewelSelectLabel = new("LabelControl"):LabelControl({ "TOPRIGHT", nil, "TOPLEFT" }, { 405, 25, 0, 16 }, "^7Jewel Type:")
 	controls.jewelSelect = new("DropDownControl"):DropDownControl({ "LEFT", controls.jewelSelectLabel, "RIGHT" }, { 10, 0, 200, 18 }, jewelTypes, function(index, value)
 		timelessData.jewelType = value
-		controls.devotionSelectLabel.shown = value.id == 4 -- Militant Faith
-		controls.protectAllocatedLabel.shown = (value.id == 4 and controls.socketFilter.state)
 		controls.conquerorSelect.list = conquerorTypes[timelessData.jewelType.id]
 		controls.conquerorSelect.selIndex = 1
 		timelessData.conquerorType = conquerorTypes[timelessData.jewelType.id][1]
@@ -1436,7 +1321,7 @@ function TreeTabClass:FindTimelessJewel()
 		updateSearchList("", false)
 		updateSearchList("", true)
 	end)
-	controls.jewelSelect.selIndex = timelessData.jewelType.id
+	controls.jewelSelect.selIndex = jewelTypeIdx
 
 	controls.conquerorSelectLabel = new("LabelControl"):LabelControl({ "TOPRIGHT", nil, "TOPLEFT" }, { 405, 50, 0, 16 }, "^7Conqueror:")
 	controls.conquerorSelect = new("DropDownControl"):DropDownControl({ "LEFT", controls.conquerorSelectLabel, "RIGHT" }, { 10, 0, 200, 18 }, conquerorTypes[timelessData.jewelType.id], function(index, value)
@@ -1445,29 +1330,9 @@ function TreeTabClass:FindTimelessJewel()
 	end)
 	controls.conquerorSelect.selIndex = timelessData.conquerorType.id
 
-	local allocatedNodes = { }
-	local protectedNodes = { }
-	local protectedNodesCount = 0
-	self.allocatedNodesInRadiusCount = 0
-	local function setAllocatedNodes() -- find allocated nodes in radius for Militant Faith filtering / protected nodes dropdown
-		local nodeNames = { }
-		local radiusNodes = treeData.nodes[timelessData.jewelSocket.id].nodesInRadius[3] -- large radius around timelessData.jewelSocket.id
-		for nodeId in pairs(radiusNodes) do
-			if self.build.calcsTab.mainEnv.grantedPassives[nodeId] ~= nil or self.build.spec.allocNodes[nodeId] ~= nil then
-				allocatedNodes[nodeId] = true
-				if treeData.nodes[nodeId] and treeData.nodes[nodeId].isNotable then
-					t_insert(nodeNames, treeData.nodes[nodeId].dn)
-				end
-			end
-		end
-		controls.protectAllocatedSelect:SetList(nodeNames)
-		self.allocatedNodesInRadiusCount = #nodeNames
-	end
-
 	controls.socketSelectLabel = new("LabelControl"):LabelControl({ "TOPRIGHT", nil, "TOPLEFT" }, { 405, 75, 0, 16 }, "^7Jewel Socket:")
 	controls.socketSelect = new("TimelessJewelSocketControl"):TimelessJewelSocketControl({ "LEFT", controls.socketSelectLabel, "RIGHT" }, { 10, 0, 200, 18 }, jewelSockets, function(index, value)
 		timelessData.jewelSocket = value
-		setAllocatedNodes() -- reset list when changing sockets
 		self.build.modFlag = true
 	end, self.build, socketViewer)
 	-- we need to search through `jewelSockets` for the correct `id` as the `idx` can become stale due to dynamic sorting
@@ -1477,16 +1342,7 @@ function TreeTabClass:FindTimelessJewel()
 			break
 		end
 	end
-	
-	local function clearProtected() -- clear all controls, nodes related to Militant Faith filtering
-		protectedNodesCount = 0
-		protectedNodes = { }
-		for index, _ in pairs(controls) do
-			if index:find("protected:") then
-				controls[index] = nil
-			end
-		end
-	end
+
 	controls.socketFilterLabel = new("LabelControl"):LabelControl({ "TOPRIGHT", nil, "TOPLEFT" }, { 405, 100, 0, 16 }, "^7Filter Nodes:")
 	controls.socketFilter = new("CheckBoxControl"):CheckBoxControl({ "LEFT", controls.socketFilterLabel, "RIGHT" }, { 10, 0, 18 }, nil, function(value)
 		timelessData.socketFilter = value
@@ -1494,13 +1350,6 @@ function TreeTabClass:FindTimelessJewel()
 		controls.socketFilterAdditionalDistanceLabel.shown = value
 		controls.socketFilterAdditionalDistance.shown = value
 		controls.socketFilterAdditionalDistanceValue.shown = value
-		controls.protectAllocatedLabel.shown = (value and timelessData.jewelType.label == "Militant Faith")
-
-		if value then
-			setAllocatedNodes()
-		else
-			clearProtected()
-		end
 	end)
 	controls.socketFilter.tooltipFunc = function(tooltip, mode, index, value)
 		tooltip:Clear()
@@ -1508,32 +1357,6 @@ function TreeTabClass:FindTimelessJewel()
 		tooltip:AddLine(16, "^7This can be useful if you're never going to path towards those excluded nodes and don't care what happens to them.")
 	end
 	controls.socketFilter.state = timelessData.socketFilter
-
-	-- Militant Faith protect notables controls
-	controls.protectAllocatedLabel = new("LabelControl"):LabelControl({ "TOPLEFT", nil, "TOPLEFT" }, { 15, 25, 0, 16 }, "^7Protect allocated nodes from changing:")
-	controls.protectAllocatedSelect = new("DropDownControl"):DropDownControl({ "TOPLEFT", controls.protectAllocatedLabel, "BOTTOMLEFT" }, { 0, 8, 200, 18 }, nil, nil)
-	controls.protectAllocatedButtonAdd = new("ButtonControl"):ButtonControl({ "LEFT", controls.protectAllocatedSelect, "RIGHT" }, { 5, 0, 44, 18 }, "Add", function()
-		local selValue = controls.protectAllocatedSelect:GetSelValue()
-		if selValue and not controls["protected:"..selValue] then
-			protectedNodesCount = protectedNodesCount + 1
-			t_insert(protectedNodes, selValue)
-			controls["protected:" .. selValue] = new("LabelControl"):LabelControl({ "TOPLEFT", controls.protectAllocatedSelect, "BOTTOMLEFT" }, { 0, 16 * protectedNodesCount - 10, 0, 16 }, "^7" .. selValue)
-		end
-	end)
-	controls.protectAllocatedButtonClear = new("ButtonControl"):ButtonControl({ "LEFT", controls.protectAllocatedButtonAdd, "RIGHT" }, { 5, 0, 44, 18 }, "Clear", function()
-		clearProtected()
-	end)
-	-- set shown and list on load
-	if controls.socketFilter.state then
-		setAllocatedNodes()
-	end
-	controls.protectAllocatedLabel.shown = controls.jewelSelect.selIndex == 4 and controls.socketFilter.state
-
-	controls.protectAllocatedButtonAdd.tooltipFunc = function(tooltip, mode, index, value)
-		tooltip:Clear()
-		tooltip:AddLine(16, "^7Protect allocated nodes during search.")
-		tooltip:AddLine(16, "^7This can be useful if transforming certain notables would break your build.")
-	end
 
 	local socketFilterAdditionalDistanceMAX = 10
 	controls.socketFilterAdditionalDistanceLabel = new("LabelControl"):LabelControl({ "LEFT", controls.socketFilter, "RIGHT" }, { 10, 0, 0, 16 }, "^7Node Distance:")
@@ -1682,25 +1505,10 @@ function TreeTabClass:FindTimelessJewel()
 		nodeSliderStatLabel = "None"
 		nodeSlider2StatLabel = "None"
 		if value.id then
-			local statCount = 0
-			for _, legionNode in ipairs(legionNodes) do
-				if legionNode.id == value.id then
-					statCount = #legionNode.sd
-					nodeSliderStatLabel = legionNode.sd[1] or "None"
-					nodeSlider2StatLabel = legionNode.sd[2] or "None"
-					break
-				end
-			end
-			if statCount == 0 then
-				for _, legionAddition in ipairs(legionAdditions) do
-					if legionAddition.id == value.id then
-						statCount = #legionAddition.sd
-						nodeSliderStatLabel = legionAddition.sd[1] or "None"
-						nodeSlider2StatLabel = legionAddition.sd[2] or "None"
-						break
-					end
-				end
-			end
+			local legionNode = legionNodesById[value.id]
+			local statCount = #legionNode.sd
+			nodeSliderStatLabel = legionNode.sd[1] or "None"
+			nodeSlider2StatLabel = legionNode.sd[2] or "None"
 			if statCount <= 1 then
 				controls.nodeSlider2Label.label = "^9Secondary Node Weight:"
 				controls.nodeSlider2.val = 0
@@ -1746,155 +1554,29 @@ function TreeTabClass:FindTimelessJewel()
 		end
 	end
 
-	local function generateFallbackWeights(nodes, selection)
-		local calcFunc, calcBase = self.build.calcsTab:GetMiscCalculator(self.build)
+	local function generateFallbackWeights(nodes, powerStat)
+		local calcFunc, calcBase = self.build.calcsTab:GetMiscCalculator()
 		local newList = { }
-		local baseOutput = calcFunc()
-		if baseOutput.Minion then
-			baseOutput = baseOutput.Minion
-		end
-		local baseValue = baseOutput[selection.stat] or 1
-		if selection.transform then
-			baseValue = selection.transform(baseValue)
-		end
+		local basePower = data.powerStatList.GetFromOutput(calcBase, powerStat)
 		for _, newNode in ipairs(nodes) do
-			local output = nil
-			if newNode.calcMultiple then
-				output = calcFunc({ addNodes = { [newNode.node[1]] = true } })
-			else
-				output = calcFunc({ addNodes = { [newNode] = true } })
+			local nodePower = data.powerStatList.GetFromOutput(calcFunc({ addNodes = { [newNode] = true } }), powerStat)
+			local weight = 0
+			-- avoid dividing by zero, and nan if both are infinite, which maximum hits can be
+			if basePower ~= 0 and nodePower ~= basePower then
+				weight = (nodePower - basePower) /
+					-- normalize with absolute base power so that the result isn't negative
+					math.abs(basePower)
 			end
-			if output.Minion then
-				output = output.Minion
-			end
-			local outputValue = output[selection.stat] or 0
-			if selection.transform then
-				outputValue = selection.transform(outputValue)
-			end
-			outputValue = outputValue / baseValue
-			if outputValue ~= outputValue then
-				outputValue = 1
-			end
-			t_insert(newList, {
-				id = newNode.id,
-				weight1 = (outputValue - 1) / (newNode.divisor or 1)
-			})
-			if newNode.calcMultiple then
-				output = calcFunc({ addNodes = { [newNode.node[2]] = true } })
-				if output.Minion then
-					output = output.Minion
-				end
-				outputValue = output[selection.stat] or 0
-				if selection.transform then
-					outputValue = selection.transform(outputValue)
-				end
-				outputValue = outputValue / baseValue
-				if outputValue ~= outputValue then
-					outputValue = 1
-				end
-				newList[#newList].weight2 = (outputValue - 1) / (newNode.divisor or 1)
-			end
+			t_insert(newList, { id = newNode.id, weight1 = weight })
 		end
 		return newList
 	end
 
 	local function setupFallbackWeights()
-		-- replaceHelperFunc is duplicated from PassiveSpec.lua
-		local replaceHelperFunc = function(statToFix, statKey, statMod, value)
-			if statMod.fmt == "g" then -- note the only one we actually care about is "Ritual of Flesh" life regen
-				if statKey:find("per_minute") then
-					value = round(value / 60, 1)
-				elseif statKey:find("permyriad") then
-					value = value / 100
-				elseif statKey:find("_ms") then
-					value = value / 1000
-				end
-			end
-			--if statMod.fmt == "d" then -- only ever d or g, and we want both past here
-			if statMod.min ~= statMod.max then
-				return statToFix:gsub("%(" .. statMod.min .. "%-" .. statMod.max .. "%)", value)
-			elseif statMod.min ~= value then -- only true for might/legacy of the vaal which can combine stats
-				return statToFix:gsub(statMod.min, value)
-			end
-			return statToFix -- if it doesn't need to be changed
-		end
-
 		local nodes = { }
 		for _, modNode in ipairs(modData) do
 			if modNode.id then
-				local newNode = nil
-				for _, legionNode in ipairs(legionNodes) do
-					if legionNode.id == modNode.id or (totalModIDs[modNode.id] and totalModIDs[modNode.id][legionNode.id]) then
-							newNode = { }
-							newNode.id = modNode.id
-							if modNode.type == "vaal" then
-								if #legionNode.sd == 2 then
-									newNode.calcMultiple = true
-									if legionNode.modListGenerated then
-										newNode.node = copyTable(legionNode.modListGenerated)
-									else
-										-- generate modList
-										local modList1, extra1 = modLib.parseMod(replaceHelperFunc(legionNode.sd[1], legionNode.sortedStats[1], legionNode.stats[legionNode.sortedStats[1]], 100))
-										local modList2, extra2 = modLib.parseMod(replaceHelperFunc(legionNode.sd[2], legionNode.sortedStats[2], legionNode.stats[legionNode.sortedStats[2]], 100))
-										local modLists = { { modList = modList1 }, { modList = modList2 } }
-										legionNode.modListGenerated = copyTable(modLists)
-										newNode.node = copyTable(modLists)
-									end
-									newNode.node[1].id = legionNode.id
-									newNode.node[2].id = legionNode.id
-								else
-									if legionNode.modListGenerated then
-										newNode.modList = copyTable(legionNode.modListGenerated)
-									else
-										-- generate modList
-										local modList, extra = modLib.parseMod(replaceHelperFunc(legionNode.sd[1], legionNode.sortedStats[1], legionNode.stats[legionNode.sortedStats[1]], 100))
-										legionNode.modListGenerated = modList
-										newNode.modList = modList
-									end
-								end
-								newNode.divisor = 100
-							else
-								newNode.modList = legionNode.modList
-								if modNode.totalMod then
-									newNode.divisor = legionNode.modList[1].value
-								end
-							end
-						break
-					end
-				end
-				if not newNode then
-					for _, legionAddition in ipairs(legionAdditions) do
-						if legionAddition.id == modNode.id or (totalModIDs[modNode.id] and totalModIDs[modNode.id][legionAddition.id]) then
-							newNode = { }
-							newNode.id = modNode.id
-							if legionAddition.modList then
-								newNode.modList = legionAddition.modList
-							elseif legionAddition.modListGenerated then
-								newNode.modList = legionAddition.modListGenerated
-							else
-								-- generate modList
-								local line = legionAddition.sd[1]
-								if modNode.type == "vaal" then
-									for key, stat in legionAddition.stats do -- should only be length 1
-										line = replaceHelperFunc(line, key, stat, 100)
-									end
-								end
-								local modList, extra = modLib.parseMod(line)
-								legionAddition.modListGenerated = modList
-								newNode.modList = modList
-							end
-							if modNode.type == "vaal" then
-								newNode.divisor = 100
-							elseif modNode.totalMod then
-								newNode.divisor = newNode.modList[1].value
-							end
-							break
-						end
-					end
-				end
-				if newNode then
-					t_insert(nodes, newNode)
-				end
+				t_insert(nodes, { id = modNode.id, modList = legionNodesById[modNode.id].modList })
 			end
 		end
 		local output = generateFallbackWeights(nodes, controls.fallbackWeightsList.list[controls.fallbackWeightsList.selIndex])
@@ -2027,7 +1709,8 @@ function TreeTabClass:FindTimelessJewel()
 	controls.searchTradeButton = new("ButtonControl"):ButtonControl({ "BOTTOMRIGHT", controls.searchResults, "TOPRIGHT" }, { 0, -5, 170, 20 }, "Copy Trade URL", function()
 		local seedTrades = {}
 		local startRow = controls.searchResults.selIndex or 1
-		local endRow = startRow + m_floor(10 / ((timelessData.sharedResults.conqueror.id == 1) and 3 or 1))
+		local conquerorKeystoneTradeIds = data.timelessJewelTradeIDs[timelessData.sharedResults.type.id].keystone
+		local endRow = startRow + m_floor(10 / ((timelessData.sharedResults.conqueror.id == 1) and #conquerorKeystoneTradeIds or 1))
 		if controls.searchResults.highlightIndex then
 			startRow = m_min(controls.searchResults.selIndex, controls.searchResults.highlightIndex)
 			endRow = m_max(controls.searchResults.selIndex, controls.searchResults.highlightIndex)
@@ -2053,8 +1736,7 @@ function TreeTabClass:FindTimelessJewel()
 		for i = startRow, startRow + seedCount - 1 do
 			local result = timelessData.searchResults[i]
 
-			local conquerorKeystoneTradeIds = data.timelessJewelTradeIDs[timelessData.jewelType.id].keystone
-			local conquerorTradeIds = { conquerorKeystoneTradeIds[1], conquerorKeystoneTradeIds[2], conquerorKeystoneTradeIds[3] }
+			local conquerorTradeIds = conquerorKeystoneTradeIds
 			if timelessData.sharedResults.conqueror.id > 1 then
 				conquerorTradeIds = { conquerorKeystoneTradeIds[timelessData.sharedResults.conqueror.id - 1] }
 			end
@@ -2085,26 +1767,10 @@ function TreeTabClass:FindTimelessJewel()
 			}
 		}
 
-		if data.timelessJewelTradeIDs[timelessData.jewelType.id].devotion ~= nil then
-			local devotionFilters = {}
-			if timelessData.sharedResults.devotionVariant1.id > 1 then
-				t_insert(devotionFilters, { id = data.timelessJewelTradeIDs[timelessData.jewelType.id].devotion[timelessData.sharedResults.devotionVariant1.id - 1] })
-			end
-			if timelessData.sharedResults.devotionVariant2.id > 1 then
-				t_insert(devotionFilters, { id = data.timelessJewelTradeIDs[timelessData.jewelType.id].devotion[timelessData.sharedResults.devotionVariant2.id - 1] })
-			end
-			if next(devotionFilters) then
-				t_insert(search.query.stats, {
-					filters = devotionFilters,
-					type = "and"
-				})
-			end
-		end
-
 		-- if the league was not selected via dropdown, then default to the first league in the dropdown or "" if the leagues could not be read
 		self.timelessJewelLeagueSelect = self.timelessJewelLeagueSelect or (self.tradeLeaguesList and #self.tradeLeaguesList > 0 and self.tradeLeaguesList[1]) or ""
 
-		Copy("https://www.pathofexile.com/trade/search/" .. (self.timelessJewelLeagueSelect) .. "/" .. tradeHelpers.B64GzipEncode(dkjson.encode(search)))
+		Copy(self.tradeQueryRequests:buildUrl("https://www.pathofexile.com/trade2/search", "poe2", self.timelessJewelLeagueSelect) .. "/" .. tradeHelpers.B64GzipEncode(dkjson.encode(search)))
 
 		controls.searchTradeButton.label = "Copy Next Trade URL"
 	end)
@@ -2125,12 +1791,11 @@ function TreeTabClass:FindTimelessJewel()
 	local buttonX = -totalWidth / 2 + width / 2
 
 	controls.searchButton = new("ButtonControl"):ButtonControl(nil, { buttonX, 485, width, 20 }, "Search", function()
-		if treeData.nodes[timelessData.jewelSocket.id] and treeData.nodes[timelessData.jewelSocket.id].isJewelSocket then
-			local radiusNodes = treeData.nodes[timelessData.jewelSocket.id].nodesInRadius[3] -- large radius around timelessData.jewelSocket.id
+		if timelessData.jewelSocket and treeData.nodes[timelessData.jewelSocket.id] then
+			local radiusNodes = treeData.nodes[timelessData.jewelSocket.id].nodesInRadius[jewelRadiusIndex]
 			local allocatedNodes = { }
 			local unAllocatedNodesDistance = { }
-			local targetNodes = { }
-			local targetSmallNodes = { ["attributeSmalls"] = 0, ["otherSmalls"] = 0 }
+			local targetNodes = {}
 			local desiredNodes = { }
 			local minimumWeights = { }
 			local resultNodes = { }
@@ -2151,31 +1816,10 @@ function TreeTabClass:FindTimelessJewel()
 				if #desiredNode > 1 then
 					local displayName = nil
 					local singleStat = false
-					if totalMods[timelessData.jewelType.id] and desiredNode[1] == "total_" .. totalMods[timelessData.jewelType.id]:lower() then
-						desiredNode[1] = "totalStat"
-						displayName = totalMods[timelessData.jewelType.id]
-					end
-					if displayName == nil then
-						for _, legionNode in ipairs(legionNodes) do
-							if legionNode.id == desiredNode[1] then
-								-- non-vaal replacements only support one nodeWeight
-								if timelessData.jewelType.id > 1 then
-									singleStat = true
-								end
-								displayName = t_concat(legionNode.sd, " + ")
-								break
-							end
-						end
-					end
-					if displayName == nil then
-						for _, legionAddition in ipairs(legionAdditions) do
-							if legionAddition.id == desiredNode[1] then
-								-- additions only support one nodeWeight
-								singleStat = true
-								displayName = t_concat(legionAddition.sd, " + ")
-								break
-							end
-						end
+					if legionNodesById[desiredNode[1]] then
+						-- conquests replace whole notables, so they only support one nodeWeight
+						singleStat = true
+						displayName = t_concat(legionNodesById[desiredNode[1]].sd, " + ")
 					end
 					if displayName ~= nil then
 						for i, val in ipairs(desiredNode) do
@@ -2191,11 +1835,6 @@ function TreeTabClass:FindTimelessJewel()
 						end
 						if desiredNode[4] ~= nil and tonumber(desiredNode[4]) > 0 then
 							t_insert(minimumWeights, { reqNode = desiredNode[1], weight = tonumber(desiredNode[4]) })
-						end
-						-- if we're protecting a node and the number of protected nodes is less than the total allocated in radius and the total desired nodes is less than the total allocated in radius
-						-- these constraints avoid a blank result in the case where you set a min weight of 1 onto a non devotion stat with zero unprotected nodes
-						if protectedNodesCount > 0 and protectedNodesCount < self.allocatedNodesInRadiusCount and (#searchListCombinedTbl < self.allocatedNodesInRadiusCount) then
-							t_insert(minimumWeights, { reqNode = desiredNode[1], weight = 1 })
 						end
 						if desiredNodes[desiredNode[1]] then
 							desiredNodes[desiredNode[1]] = {
@@ -2234,105 +1873,23 @@ function TreeTabClass:FindTimelessJewel()
 				and not treeData.nodes[nodeId].isJewelSocket
 				and not treeData.nodes[nodeId].isKeystone
 				and (not controls.socketFilter.state or allocatedNodes[nodeId] or (timelessData.socketFilterDistance > 0 and unAllocatedNodesDistance[nodeId] <= timelessData.socketFilterDistance)) then
-					if (treeData.nodes[nodeId].isNotable or timelessData.jewelType.id == 1) then
+					if treeData.nodes[nodeId].isNotable then
 						targetNodes[nodeId] = true
-					elseif desiredNodes["totalStat"] and not treeData.nodes[nodeId].isNotable then
-						if isValueInArray({ "Strength", "Intelligence", "Dexterity" }, treeData.nodes[nodeId].dn) then
-							targetSmallNodes.attributeSmalls = targetSmallNodes.attributeSmalls + 1
-						else
-							targetSmallNodes.otherSmalls = targetSmallNodes.otherSmalls + 1
-						end
 					end
 				end
 			end
 			local seedWeights = { }
-			local seedMultiplier = timelessData.jewelType.id == 5 and 20 or 1 -- Elegant Hubris
-			for curSeed = data.timelessJewelSeedMin[timelessData.jewelType.id] * seedMultiplier, data.timelessJewelSeedMax[timelessData.jewelType.id] * seedMultiplier, seedMultiplier do
+			for curSeed = data.timelessJewelSeedMin[timelessData.jewelType.id], data.timelessJewelSeedMax[timelessData.jewelType.id] do
 				seedWeights[curSeed] = 0
 				resultNodes[curSeed] = { }
 				for targetNode in pairs(targetNodes) do
-					local jewelDataTbl = data.readLUT(curSeed, targetNode, timelessData.jewelType.id)
-					if not next(jewelDataTbl) then
-						ConPrintf("Missing LUT: " .. timelessData.jewelType.label)
-					else
-						local curNode = nil
-						local curNodeId = nil
-						if (timelessData.jewelType.id == 4 and isValueInTable(protectedNodes, treeData.nodes[targetNode].dn)) then
-							if not desiredNodes["totalStat"] then -- only add if user has not entered their own Devotion to the table
-								desiredNodes["totalStat"] = {
-									nodeWeight = 0.1, -- keeps total score low to let desired stats decide sort
-									nodeWeight2 = 0,
-									displayName = "Devotion",
-									desiredIdx = desiredIdx + 1
-								}
-							end
-							curNodeId = "totalStat"
-						end
-						if jewelDataTbl[1] >= data.timelessJewelAdditions and not isValueInTable(protectedNodes, treeData.nodes[targetNode].dn) then -- replace
-							curNode = legionNodes[jewelDataTbl[1] + 1 - data.timelessJewelAdditions]
-							curNodeId = curNode and legionNodes[jewelDataTbl[1] + 1 - data.timelessJewelAdditions].id or nil
-						else -- add
-							curNode = legionAdditions[jewelDataTbl[1] + 1]
-							curNodeId = curNode and legionAdditions[jewelDataTbl[1] + 1].id or nil
-						end
-						if desiredNodes["totalStat"] and reverseTotalModIDs[curNodeId] then
-							curNodeId = "totalStat"
-						end
-						if timelessData.jewelType.id == 1 then
-							local headerSize = #jewelDataTbl
-							if headerSize == 2 or headerSize == 3 then
-								if desiredNodes[curNodeId] then
-									resultNodes[curSeed][curNodeId] = resultNodes[curSeed][curNodeId] or { targetNodeNames = { }, totalWeight = 0 }
-									local statMod1 = curNode.stats[curNode.sortedStats[1]]
-									local weight = desiredNodes[curNodeId].nodeWeight * jewelDataTbl[statMod1.index + 1]
-									local statMod2 = curNode.stats[curNode.sortedStats[2]]
-									if statMod2 then
-										weight = weight + desiredNodes[curNodeId].nodeWeight2 * jewelDataTbl[statMod2.index + 1]
-									end
-									t_insert(resultNodes[curSeed][curNodeId], targetNode)
-									t_insert(resultNodes[curSeed][curNodeId].targetNodeNames, treeData.nodes[targetNode].name)
-									resultNodes[curSeed][curNodeId].totalWeight = resultNodes[curSeed][curNodeId].totalWeight + weight
-									seedWeights[curSeed] = seedWeights[curSeed] + weight
-								end
-							elseif headerSize == 6 or headerSize == 8 then
-								for i, jewelData in ipairs(jewelDataTbl) do
-									curNode = legionAdditions[jewelDataTbl[i] + 1]
-									curNodeId = curNode and legionAdditions[jewelDataTbl[i] + 1].id or nil
-									if i <= (headerSize / 2) then
-										if desiredNodes[curNodeId] then
-											resultNodes[curSeed][curNodeId] = resultNodes[curSeed][curNodeId] or { targetNodeNames = { }, totalWeight = 0 }
-											local weight = desiredNodes[curNodeId].nodeWeight * jewelDataTbl[i + (headerSize / 2)]
-											resultNodes[curSeed][curNodeId].totalWeight = resultNodes[curSeed][curNodeId].totalWeight + weight
-											t_insert(resultNodes[curSeed][curNodeId], targetNode)
-											t_insert(resultNodes[curSeed][curNodeId].targetNodeNames, treeData.nodes[targetNode].name)
-											seedWeights[curSeed] = seedWeights[curSeed] + weight
-										end
-									else
-										break
-									end
-								end
-							end
-						elseif desiredNodes[curNodeId] then
-							resultNodes[curSeed][curNodeId] = resultNodes[curSeed][curNodeId] or { targetNodeNames = { }, totalWeight = 0 }
-							resultNodes[curSeed][curNodeId].totalWeight = resultNodes[curSeed][curNodeId].totalWeight + desiredNodes[curNodeId].nodeWeight
-							t_insert(resultNodes[curSeed][curNodeId], targetNode)
-							t_insert(resultNodes[curSeed][curNodeId].targetNodeNames, treeData.nodes[targetNode].name)
-							seedWeights[curSeed] = seedWeights[curSeed] + desiredNodes[curNodeId].nodeWeight
-						end
-					end
-				end
-				if desiredNodes["totalStat"] then
-					resultNodes[curSeed]["totalStat"] = resultNodes[curSeed]["totalStat"] or { targetNodeNames = { }, totalWeight = 0 }
-					if timelessData.jewelType.id == 4 then -- Militant Faith
-						local addedWeight = desiredNodes["totalStat"].nodeWeight * (5 * targetSmallNodes.otherSmalls + 10 * targetSmallNodes.attributeSmalls)
-						addedWeight = addedWeight + resultNodes[curSeed]["totalStat"].totalWeight * 4
-						resultNodes[curSeed]["totalStat"].totalWeight = resultNodes[curSeed]["totalStat"].totalWeight + addedWeight
-						seedWeights[curSeed] = seedWeights[curSeed] + addedWeight
-					else
-						local addedWeight = desiredNodes["totalStat"].nodeWeight * (4 * targetSmallNodes.otherSmalls + 2 * targetSmallNodes.attributeSmalls)
-						addedWeight = addedWeight + resultNodes[curSeed]["totalStat"].totalWeight * 19
-						resultNodes[curSeed]["totalStat"].totalWeight = resultNodes[curSeed]["totalStat"].totalWeight + addedWeight
-						seedWeights[curSeed] = seedWeights[curSeed] + addedWeight
+					local curNodeId = data.readLUT(curSeed, timelessData.jewelSocket.id, targetNode, timelessData.jewelType.id)
+					if curNodeId and desiredNodes[curNodeId] then
+						resultNodes[curSeed][curNodeId] = resultNodes[curSeed][curNodeId] or { targetNodeNames = {}, totalWeight = 0 }
+						resultNodes[curSeed][curNodeId].totalWeight = resultNodes[curSeed][curNodeId].totalWeight + desiredNodes[curNodeId].nodeWeight
+						t_insert(resultNodes[curSeed][curNodeId], targetNode)
+						t_insert(resultNodes[curSeed][curNodeId].targetNodeNames, treeData.nodes[targetNode].name)
+						seedWeights[curSeed] = seedWeights[curSeed] + desiredNodes[curNodeId].nodeWeight
 					end
 				end
 				-- check minimum weights
@@ -2347,8 +1904,6 @@ function TreeTabClass:FindTimelessJewel()
 			wipeTable(timelessData.sharedResults)
 			timelessData.sharedResults.type = timelessData.jewelType
 			timelessData.sharedResults.conqueror = timelessData.conquerorType
-			timelessData.sharedResults.devotionVariant1 = devotionVariants[timelessData.devotionVariant1]
-			timelessData.sharedResults.devotionVariant2 = devotionVariants[timelessData.devotionVariant2]
 			timelessData.sharedResults.socket = timelessData.jewelSocket
 			timelessData.sharedResults.desiredNodes = desiredNodes
 			local function formatSearchValue(input)
@@ -2367,27 +1922,11 @@ function TreeTabClass:FindTimelessJewel()
 				:gsub(matchPattern4, replacePattern4)
 			end
 			local searchResultsIdx = 1
+			local seedDigits = #tostring(data.timelessJewelSeedMax[timelessData.jewelType.id])
 			for seedMatch, seedData in pairs(resultNodes) do
 				if seedWeights[seedMatch] > 0 then
-					timelessData.searchResults[searchResultsIdx] = { label = seedMatch .. ":" }
-					if timelessData.jewelType.id == 1 or timelessData.jewelType.id == 3 then
-						-- Glorious Vanity [100-8000], Brutal Restraint [500-8000]
-						if seedMatch < 1000 then
-							timelessData.searchResults[searchResultsIdx].label = "  " .. timelessData.searchResults[searchResultsIdx].label
-						end
-					elseif timelessData.jewelType.id == 4 then
-						-- Militant Faith [2000-10000]
-						if seedMatch < 10000 then
-							timelessData.searchResults[searchResultsIdx].label = "  " .. timelessData.searchResults[searchResultsIdx].label
-						end
-					else
-						-- Elegant Hubris [2000-160000]
-						if seedMatch < 10000 then
-							timelessData.searchResults[searchResultsIdx].label = "    " .. timelessData.searchResults[searchResultsIdx].label
-						elseif seedMatch < 100000 then
-							timelessData.searchResults[searchResultsIdx].label = "  " .. timelessData.searchResults[searchResultsIdx].label
-						end
-					end
+					-- pad seeds to the same width, a digit is as wide as two spaces
+					timelessData.searchResults[searchResultsIdx] = { label = string.rep("  ", seedDigits - #tostring(seedMatch)) .. seedMatch .. ":" }
 					local sortedNodeArray = { }
 					for legionId, desiredNode in pairs(desiredNodes) do
 						if seedData[legionId] then
@@ -2421,7 +1960,6 @@ function TreeTabClass:FindTimelessJewel()
 		updateSearchList("", false)
 		wipeTable(timelessData.searchResults)
 		controls.searchTradeButton.enabled = false
-		clearProtected()
 	end)
 	controls.closeButton = new("ButtonControl"):ButtonControl(nil, { buttonX + (width + divider) * 2, 485, width, 20 }, "Cancel", function()
 		main:ClosePopup()
