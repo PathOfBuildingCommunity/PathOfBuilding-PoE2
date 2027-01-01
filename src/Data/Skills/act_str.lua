@@ -14687,6 +14687,12 @@ skills["OilBarragePlayer"] = {
 			label = "Empowered",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "oil_barrage_statset_2",
+			statMap = {
+				-- Empowered Oil Barrage does not create Oil Ground; suppress Oil Exposure from base/ground stat sets and gem quality.
+				["skill_base_oil_exposure_-_to_total_elemental_resistance"] = {
+					suppressGlobalMerge = true,
+				},
+			},
 			baseFlags = {
 				area = true, -- is_area_damage stat
 				attack = true, -- Attack type without Spell or NonWeaponAttack
@@ -14705,10 +14711,6 @@ skills["OilBarragePlayer"] = {
 				{ "electric_spit_empowered_channel_consume_power_charge_per_X_ms", 1500 },
 				{ "minimum_projectile_target_distance_+", 40 },
 				{ "active_skill_override_turn_duration_ms", 200 },
-				{ "ground_oil_art_variation", 2000 },
-				{ "skill_base_oil_movement_speed_+%_final_to_apply", -20 },
-				{ "skill_base_oil_exposure_-_to_total_elemental_resistance", 30 },
-				{ "base_skill_effect_duration", 6000 },
 				{ "active_skill_base_physical_damage_%_to_convert_to_lightning", 40 },
 			},
 			stats = {

@@ -1571,6 +1571,46 @@ describe("TestSkills", function()
 		assert.True(build.calcsTab.calcsOutput.TotalDPS > noMinionDps)
 	end)
 
+	it("suppresses Oil Exposure on Empowered Oil Barrage and avoids double-merging auxiliary global stats", function()
+		local function oilExposureFor(statSetIndex, quality)
+			newBuild()
+			build.itemsTab:AddItem(new("Item"):Item("Rarity: NORMAL\nChangeling Talisman"))
+			build.skillsTab:PasteSocketGroup(string.format("Oil Barrage 20/%d  1", quality))
+			build.mainSocketGroup = 1
+			build.skillsTab.socketGroupList[1].gemList[1].statSet = { OilBarragePlayer = statSetIndex }
+			build.buildFlag = true
+			runCallback("OnFrame")
+			return build.calcsTab.mainEnv.enemyDB:Sum("BASE", nil, "FireExposure")
+		end
+
+		-- Base (1) and Oil Ground (2) apply 30% Oil Exposure at Q0 and 35% at Q20
+		assert.are.equals(30, oilExposureFor(1, 0))
+		assert.are.equals(35, oilExposureFor(1, 20))
+		assert.are.equals(30, oilExposureFor(2, 0))
+		assert.are.equals(35, oilExposureFor(2, 20))
+
+		-- Empowered (3) does not create Oil Ground, so it must not apply Oil Exposure at Q0 or Q20
+		assert.are.equals(0, oilExposureFor(3, 0))
+		assert.are.equals(0, oilExposureFor(3, 20))
+
+		-- Direct mergeSkillInstanceMods check: two auxiliary stat sets sharing a GlobalEffect stat only merge it once
+		newBuild()
+		runCallback("OnFrame")
+		local env = build.calcsTab.mainEnv
+		local sharedStatMap = {
+			test_global_stat = {
+				modLib.createMod("FireExposure", "BASE", nil, "", 0, 0, { type = "GlobalEffect", effectType = "Debuff" }),
+			},
+		}
+		local set1 = { stats = {}, constantStats = { { "test_global_stat", 30 } }, levels = { [1] = {} }, statMap = sharedStatMap, baseMods = {} }
+		local set2 = { stats = {}, constantStats = { { "test_global_stat", 30 } }, levels = { [1] = {} }, statMap = sharedStatMap, baseMods = {} }
+		local set3 = { stats = {}, constantStats = {}, levels = { [1] = {} }, statMap = {}, baseMods = {} }
+		local grantedEffect = { id = "TestMultiStatSet", levels = { [1] = { levelRequirement = 1 } }, statSets = { set1, set2, set3 } }
+		local modList = new("ModList")
+		build.calcsTab.calcs.mergeSkillInstanceMods(env, modList, { grantedEffect = grantedEffect, level = 1, quality = 0 }, set3)
+		assert.are.equals(30, modList:Sum("BASE", nil, "FireExposure"))
+	end)
+
 	it("Test conditional exposure supports make exposure configurable", function()
 		build.itemsTab:CreateDisplayItemFromRaw([[
 			New Item

@@ -84,16 +84,24 @@ local function mergeStatSet(set, onlyGlobals, skillEffect, grantedEffect, env, e
 				stats[stat.key] = (stats[stat.key] or 0) + stat.value
 			end
 		end
+		if not onlyGlobals and set.statMap then
+			for stat, map in pairs(set.statMap) do
+				if map.suppressGlobalMerge then
+					selectedGlobalStats[stat] = true
+				end
+			end
+		end
 		for stat, statValue in pairs(stats) do
 			local map = set.statMap[stat]
 			if map then
+				local mergedGlobal = false
 				-- Some mods need different scalars for different stats, but the same value.  Putting them in a group allows this
 				for _, modOrGroup in ipairs(map) do
 					local isGlobal = isGlobalEffect(modOrGroup)
-					if isGlobal and not onlyGlobals then
-						selectedGlobalStats[stat] = true
-					end
 					if (not onlyGlobals or isGlobal) and not (onlyGlobals and selectedGlobalStats[stat]) then
+						if isGlobal then
+							mergedGlobal = true
+						end
 						local scalar = checkForScalarMultiplier(modOrGroup, modList)
 						-- Found a mod, since all mods have names
 						if modOrGroup.name then
@@ -107,6 +115,9 @@ local function mergeStatSet(set, onlyGlobals, skillEffect, grantedEffect, env, e
 							end
 						end
 					end
+				end
+				if mergedGlobal then
+					selectedGlobalStats[stat] = true
 				end
 			end
 		end
