@@ -89,4 +89,85 @@ describe("TestGemGroupCount", function()
 		assert.are.equals(0, GlobalGemAssignments["GemGroupCount"])
 		assert.is_nil(build.calcsTab.mainEnv.itemWarnings.gemGroupCountWarning)
 	end)
+
+	local function findGroupBySource(source)
+		for _, group in ipairs(build.skillsTab.socketGroupList) do
+			if group.source == source then
+				return group
+			end
+		end
+	end
+
+	local function allocateNodeByName(name)
+		for _, node in pairs(build.spec.nodes) do
+			if node.dn == name then
+				build.spec.allocNodes[node.id] = node
+				return node
+			end
+		end
+		error("Passive node not found: " .. name)
+	end
+
+	-- Synthetic "On Kill Monster Explosion" groups (source = "Explode",
+	-- skillId = "EnemyExplode") generated from passive nodes or equipped items
+	-- do not occupy a character skill slot.
+	it("does not count an on-kill explosion group granted by a passive node", function()
+		allocateNodeByName("Rupture the Soul")
+		for _ = 1, 9 do
+			addGroup(ICE_SHOT)
+		end
+		build.buildFlag = true
+		runCallback("OnFrame")
+
+		assert.is_not_nil(findGroupBySource("Explode"))
+		assert.are.equals(9, groupCount())
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.is_nil(build.calcsTab.mainEnv.itemWarnings.gemGroupCountWarning)
+	end)
+
+	it("does not count an on-kill explosion group granted by an item", function()
+		build.itemsTab:CreateDisplayItemFromRaw([[
+Rarity: Rare
+Explode Ring
+Ruby Ring
+Enemies you Kill have a 33% chance to Explode, dealing a quarter of their maximum Life as Chaos Damage
+]])
+		build.itemsTab:AddDisplayItem()
+		for _ = 1, 9 do
+			addGroup(ICE_SHOT)
+		end
+		build.buildFlag = true
+		runCallback("OnFrame")
+
+		assert.is_not_nil(findGroupBySource("Explode"))
+		assert.are.equals(9, groupCount())
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.is_nil(build.calcsTab.mainEnv.itemWarnings.gemGroupCountWarning)
+	end)
+
+	it("does not count a saved on-kill explosion group on initial load", function()
+		build.itemsTab:CreateDisplayItemFromRaw([[
+Rarity: Rare
+Explode Ring
+Ruby Ring
+Enemies you Kill have a 33% chance to Explode, dealing a quarter of their maximum Life as Chaos Damage
+]])
+		build.itemsTab:AddDisplayItem()
+		for _ = 1, 9 do
+			addGroup(ICE_SHOT)
+		end
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.is_not_nil(findGroupBySource("Explode"))
+
+		local xml = build:SaveDB("test")
+		newBuild()
+		loadBuildFromXML(xml, "test")
+
+		assert.is_not_nil(findGroupBySource("Explode"))
+		assert.are.equals(9, GlobalGemAssignments["GemGroupCount"])
+		assert.is_nil(build.calcsTab.mainEnv.itemWarnings.gemGroupCountWarning)
+	end)
 end)
