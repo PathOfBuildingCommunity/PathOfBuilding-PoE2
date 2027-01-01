@@ -2674,8 +2674,8 @@ describe("TestSkills", function()
 		runCallback("OnFrame")
 
 		assert.are.equals(30000, build.calcsTab.mainEnv.player.output.Armour)
-		assert.are.equals(60, build.calcsTab.mainEnv.enemyDB:Sum("BASE", nil, "FireExposure"))
-		assert.are.equals(20, build.calcsTab.mainEnv.enemyDB:Sum("BASE", nil, "FireResist"))
+		assert.are.equals(50, build.calcsTab.mainEnv.enemyDB:Sum("BASE", nil, "FireExposure"))
+		assert.are.equals(25, build.calcsTab.mainEnv.enemyDB:Sum("BASE", nil, "FireResist"))
 		assert.True(build.calcsTab.mainEnv.enemyDB:Flag(nil, "Condition:HasExposure"))
 	end)
 
