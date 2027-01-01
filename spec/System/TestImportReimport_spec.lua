@@ -111,6 +111,36 @@ describe("TestImportReimport", function()
 		assert.are.equals("None", build.itemsTab.activeItemSet["Helmet Rune #1"].runeName)
 	end)
 
+	it("keeps items used by other item sets when replacing imported equipment", function()
+		local itemsTab = build.itemsTab
+		build.importTab.controls.charImportItemsClearItems.state = true
+		local function import(...)
+			build.importTab:ImportItemsAndSkills(buildImportPayload({ ... }, {}))
+			runCallback("OnFrame")
+		end
+		local belt = makeImportItem("Rawhide Belt", "Belt", "test-import-belt")
+		local gloves = makeImportItem("Linen Wraps", "Gloves", "test-import-gloves")
+		import(belt, gloves)
+
+		local beltId = itemsTab.activeItemSet["Belt"].selItemId
+		local glovesId = itemsTab.activeItemSet["Gloves"].selItemId
+		local plannedSet = itemsTab:CopyItemSet(itemsTab.activeItemSetId, "Planned")
+		plannedSet["Gloves"].selItemId = 0
+
+		-- The character still wears the belt, so both sets share it
+		import(belt)
+		assert.are.equal(beltId, itemsTab.activeItemSet["Belt"].selItemId)
+		assert.are.equal(beltId, plannedSet["Belt"].selItemId)
+		-- Only the active set used the gloves
+		assert.is_nil(itemsTab.items[glovesId])
+
+		-- The character no longer wears the belt
+		import()
+		assert.are.equal(0, itemsTab.activeItemSet["Belt"].selItemId)
+		assert.are.equal(beltId, plannedSet["Belt"].selItemId)
+		assert.is_not_nil(itemsTab.items[beltId])
+	end)
+
 	it("preserves full DPS state and manually disabled gems when reimporting items and skills", function()
 		build.skillsTab:PasteSocketGroup([[
 Slot: Gloves

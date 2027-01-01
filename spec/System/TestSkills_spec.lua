@@ -1395,6 +1395,44 @@ describe("TestSkills", function()
 		assert.True(avgDPS < lightningDPS)
 	end)
 
+	it("applies Exsanguinate more hit damage per time chained up to ChainMax", function()
+		build.configTab.input.enemyArmour = 0
+		build.configTab:BuildModList()
+		build.skillsTab:PasteSocketGroup("skillId:ExsanguinatePlayer Exsanguinate 20/0  1")
+		build.mainSocketGroup = 1
+		runCallback("OnFrame")
+
+		local baseHit = build.calcsTab.mainOutput.AverageHit
+		assert.are.equals(2, build.calcsTab.mainOutput.ChainMax)
+		assert.are.equals(0, build.calcsTab.mainOutput.Chain)
+		assert.is_true(baseHit > 0)
+
+		build.configTab.input.skillChainCount = 1
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.are.equals(1, build.calcsTab.mainOutput.Chain)
+		assert.are.near(baseHit * 1.2, build.calcsTab.mainOutput.AverageHit, baseHit * 0.005)
+
+		-- Chained count is clamped to ChainMax (2)
+		build.configTab.input.skillChainCount = 5
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.are.equals(2, build.calcsTab.mainOutput.Chain)
+		assert.are.near(baseHit * 1.4, build.calcsTab.mainOutput.AverageHit, baseHit * 0.005)
+
+		-- Extra chains raise the cap and allow further per-chain scaling
+		build.configTab.input.customMods = "Skills Chain +2 times"
+		build.configTab.input.skillChainCount = 4
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.are.equals(4, build.calcsTab.mainOutput.ChainMax)
+		assert.are.equals(4, build.calcsTab.mainOutput.Chain)
+		assert.are.near(baseHit * 1.8, build.calcsTab.mainOutput.AverageHit, baseHit * 0.005)
+	end)
+
 	it("scales spell bleed magnitude from maximum Life", function()
 		build.configTab.input.customMods = [[
 			+5000 to maximum Life
@@ -2171,6 +2209,18 @@ describe("TestSkills", function()
 		assert.are.equals("Saved shield", group.label)
 		assert.are.equals("ShieldBlockPlayer", group.gemList[1].skillId)
 		assert.are.equals("Minion Pact I", group.gemList[2].nameSpec)
+	end)
+
+	it("applies item quality to skills granted by items", function()
+		local item = new("Item"):Item("New Item\nShrine Sceptre (Purity of Cold)\nQuality: 20\nImplicits: 1\nGrants Skill: Level 1 Purity of Ice")
+		build.itemsTab:AddItem(item, true)
+		build.itemsTab.slots["Weapon 1"]:SetSelItemId(item.id)
+		recalculate()
+
+		local grantedGroup = findGrantedGroup("sourceItem", item)
+		assert.is_not_nil(grantedGroup)
+		assert.are.equals("Purity of Ice", grantedGroup.gemList[1].nameSpec)
+		assert.are.equals(20, grantedGroup.gemList[1].quality)
 	end)
 
 	it("keeps both sets' default attacks and treats a quiver as unarmed", function()
@@ -3202,43 +3252,5 @@ Elemental Weakness 20/0  1]])
 				assert.are.near(baseHit * 2, spellHit, 0.01)
 			end
 		end
-	end)
-
-	it("applies Exsanguinate more hit damage per time chained up to ChainMax", function()
-		build.configTab.input.enemyArmour = 0
-		build.configTab:BuildModList()
-		build.skillsTab:PasteSocketGroup("skillId:ExsanguinatePlayer Exsanguinate 20/0  1")
-		build.mainSocketGroup = 1
-		runCallback("OnFrame")
-
-		local baseHit = build.calcsTab.mainOutput.AverageHit
-		assert.are.equals(2, build.calcsTab.mainOutput.ChainMax)
-		assert.are.equals(0, build.calcsTab.mainOutput.Chain)
-		assert.is_true(baseHit > 0)
-
-		build.configTab.input.skillChainCount = 1
-		build.configTab:BuildModList()
-		build.buildFlag = true
-		runCallback("OnFrame")
-		assert.are.equals(1, build.calcsTab.mainOutput.Chain)
-		assert.are.near(baseHit * 1.2, build.calcsTab.mainOutput.AverageHit, baseHit * 0.005)
-
-		-- Chained count is clamped to ChainMax (2)
-		build.configTab.input.skillChainCount = 5
-		build.configTab:BuildModList()
-		build.buildFlag = true
-		runCallback("OnFrame")
-		assert.are.equals(2, build.calcsTab.mainOutput.Chain)
-		assert.are.near(baseHit * 1.4, build.calcsTab.mainOutput.AverageHit, baseHit * 0.005)
-
-		-- Extra chains raise the cap and allow further per-chain scaling
-		build.configTab.input.customMods = "Skills Chain +2 times"
-		build.configTab.input.skillChainCount = 4
-		build.configTab:BuildModList()
-		build.buildFlag = true
-		runCallback("OnFrame")
-		assert.are.equals(4, build.calcsTab.mainOutput.ChainMax)
-		assert.are.equals(4, build.calcsTab.mainOutput.Chain)
-		assert.are.near(baseHit * 1.8, build.calcsTab.mainOutput.AverageHit, baseHit * 0.005)
 	end)
 end)
