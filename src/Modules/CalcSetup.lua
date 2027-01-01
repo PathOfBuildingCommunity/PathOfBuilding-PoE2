@@ -1058,8 +1058,8 @@ function calcs.initEnv(build, mode, override, specEnv)
 		modDB:NewMod("AdditionalStrikeTarget", "BASE", 2, "Base", 0, 0, { type = "Multiplier", var = "AncestralBoostEffect" }, { type = "SkillType", skillType = SkillType.Slam, neg = true }, { type = "Condition", var = "AncestrallyBoosted" })
 		modDB:NewMod("Condition:Empowered", "FLAG", 1, "Base", { type = "Condition", var = "AncestrallyBoosted" })
 		-- A boost is a condition, so two sources of Lunaris Boost do not stack.
-		modDB:NewMod("PhysicalDamageConvertToCold", "BASE", 100, "Lunaris Boost", { type = "Condition", var = "LunarisBoosted" })
-		modDB:NewMod("EnemyFreezeBuildup", "INC", 100, "Lunaris Boost", { type = "Condition", var = "LunarisBoosted" })
+		modDB:NewMod("PhysicalDamageConvertToCold", "BASE", data.gameConstants["LunarisBoostPhysicalDamagePercentToConvertToCold"], "Lunaris Boost", { type = "Condition", var = "LunarisBoosted" })
+		modDB:NewMod("EnemyFreezeBuildup", "INC", data.gameConstants["LunarisBoostFreezeBuildupPluspercent"], "Lunaris Boost", { type = "Condition", var = "LunarisBoosted" })
 		modDB:NewMod("Condition:Empowered", "FLAG", true, "Lunaris Boost", { type = "Condition", var = "LunarisBoosted" })
 		modDB:NewMod("MaxEmpoweredUptimeRatio", "FLAG", true, "Lunaris Boost", { type = "Condition", var = "LunarisBoosted" })
 

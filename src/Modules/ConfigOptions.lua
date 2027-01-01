@@ -1294,9 +1294,6 @@ Huge sets the radius to 11.
 	{ var = "conditionInStealth", type = "check", label = "Are you in Stealth?", ifCond = "InStealth", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:InStealth", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
-	{ var = "conditionAmbushing", type = "check", label = "Are your other Strikes Ambushing?", ifCond = "Ambushing", tooltip = "Enable when using a Strike from Stealth or during Eclipse. For Blade of Night, select its Ambushing stat set instead.", apply = function(val, modList, enemyModList)
-		modList:NewMod("Condition:Ambushing", "FLAG", true, "Config", { type = "Condition", var = "Combat" }, { type = "SkillType", skillType = SkillType.Strike }, { type = "SkillName", skillName = "Blade of Night", neg = true })
-	end },
 	{ var = "conditionStealthBrokenRecently", type = "check", label = "Has Stealth broken Recently?", ifCond = "StealthBrokenRecently", apply = function(val, modList, enemyModList)
 		modList:NewMod("Condition:StealthBrokenRecently", "FLAG", true, "Config", { type = "Condition", var = "Combat" })
 	end },
