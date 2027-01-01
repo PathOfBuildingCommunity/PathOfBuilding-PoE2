@@ -65,34 +65,11 @@ Steps:
 
 ## Timeless Jewel updates
 
-The Timeless jewels determine what effect they have on a node based on the "Look up Tables" in \src\Data\TimelessJewelData
-The LuTs for the Timeless jewels come from https://github.com/Regisle/TimelessJewelData
-More information can be found there.
+Which notable each seed of a timeless jewel conquers a notable with is stored in look up tables in `./src/Data/TimelessJewelData`.
+They have to be regenerated whenever the passive tree or the timeless jewel passives change:
 
-The LuTs PoB uses are slightly different due to historical reasons, and so they can be generated using the generator from there.
-
-
--------------------------------------------------------------------------------------------------------
-Steps to Generate Timeless Jewel LuTs for PoB:
-1. Clone repo from https://github.com/Regisle/TimelessJewelData/tree/Generator
-2. Open DatafileGenerator.sln in Visual Studio
-3. Grab new data.json tree file
-4. Grab new AlternatePassiveAdditions.json and AlternatePassiveSkills.json from https://snosme.github.io/poe-dat-viewer/ and clicking on 'Export data' in the top right
-5. Run following commands in the Visual Studio command prompt order, adjusting for file location
-	dotnet run --project DataFileGenerator
-	E:\PoB Dev Work\TimelessJewelData\AlternatePassiveAdditions.json
-	E:\PoB Dev Work\TimelessJewelData\AlternatePassiveSkills.json
-	E:\PoB Dev Work\GGG Skill Tree\data.json
-	E:\PoB Dev Work\PathOfBuilding-PoE2\src\Data\TimelessJewelData
-6. Choose Compressed
-7. Replace updated Files in \src\Data\TimelessJewelData
-
-Alt tab out and back in to make right click paste work
-------------------------------------------------------------------------------------------------------- 
-
-If updated this way making a PR to https://github.com/Regisle/TimelessJewelData with the files in the format it uses is appreciated.
-To do this follow steps 1-5 the same and choose the other option for step 6.
-
+1. Export the new passive tree and passives by running the `passivetree` and `legionPassives` scripts in the exporter.
+2. Run the `legionLookUpTables` script. The exporter freezes for about 20 seconds while it works.
 
 ## Installer creation
 

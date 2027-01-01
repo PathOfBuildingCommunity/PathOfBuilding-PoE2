@@ -4,7 +4,7 @@ end
 local statDescriptions = getStatDescriptors("stat_descriptions.csd")
 loadStatFile("stat_descriptions.csd")
 
--- not comprehensive. see mod domains table in export tool and enums.lua
+-- Not comprehensive. The game has no table for this
 local Domains = {
 	GenericMod = 1,
 	FlaskCharm = 2,
@@ -12,8 +12,7 @@ local Domains = {
 	UniqueJewel = 22,
 	Veiled = 28,
 	Bloodmarked = 30,
-	-- not actually present on the table, but still referenced by mods
-	IncursionLimb = 37,
+	IncursionLimb = 39,
 	AssassinCoin = 40,
 }
 
@@ -89,6 +88,13 @@ local function writeMods(outName, condFunc)
 				out:write('"', table.concat(stats, '", "'), '", ')
 				out:write('statOrder = { ', table.concat(orders, ', '), ' }, ')
 				out:write('level = ', mod.Level, ', group = "', mod.Type.Id, '", ')
+				if mod.Family[1] then
+					out:write('families = { ')
+					for _, family in ipairs(mod.Family) do
+						out:write('"', family.Id, '", ')
+					end
+					out:write('}, ')
+				end
 				out:write('weightKey = { ')
 				for _, tag in ipairs(mod.SpawnTags) do
 					out:write('"', getSpawnWeightTag(mod, tag), '", ')

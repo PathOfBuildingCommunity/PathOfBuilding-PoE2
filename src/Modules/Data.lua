@@ -32,27 +32,31 @@ local itemTypes = {
 	"dagger",
 	"fishing",
 	"flail",
-	"focus",
 	"mace",
+	"sceptre",
 	"spear",
 	"staff",
-	"sceptre",
+	"quarterstaff",
 	"sword",
-	"talisman",
 	"wand",
-	"body",
-	"gloves",
 	"helmet",
+	"body",
+	"focus",
+	"gloves",
 	"boots",
-	"shield",
+	"buckler",
+	"targe",
+	"crestshield",
+	"towershield",
 	"quiver",
+	"traptool",
 	"amulet",
 	"ring",
 	"belt",
 	"jewel",
 	"flask",
+	"talisman",
 	"incursionlimb",
-	"traptool",
 }
 
 local function makeSkillMod(modName, modType, modVal, flags, keywordFlags, ...)
@@ -248,7 +252,7 @@ data.misc = { -- magic numbers
 	ServerTickTime = 0.033,
 	ServerTickRate = 1 / 0.033,
 	AccuracyPerDexBase = 6,
-	LowPoolThreshold = 0.35,
+	LowPoolThreshold = data.gameConstants["DefaultLowStatusThresholdPercent"] / 100,
 	TemporalChainsEffectCap = 75,
 	BuffExpirationSlowCap = 0.25,
 	DamageReductionCap = data.characterConstants["maximum_physical_damage_reduction_%"],
@@ -283,7 +287,7 @@ data.misc = { -- magic numbers
 	IgnitePercentBase = data.gameConstants["IgniteHitDamagePercentPerMinute"] / 60 / 100,
 	IgniteDurationBase = data.gameConstants["BaseIgniteDuration"],
 	ImpaleStoredDamageBase = 0.1,
-	TrapTriggerRadiusBase = 10,
+	TrapTriggerRadiusBase = data.gameConstants["TrapBaseDetectionRadius"],
 	MineDetonationRadiusBase = 60,
 	MineAuraRadiusBase = 35,
 	SurroundedRadiusBase = 30,
@@ -294,6 +298,7 @@ data.misc = { -- magic numbers
 	MinStunChanceNeeded = data.gameConstants["LightStunMinimumChancePlayer"],
 	StunBaseMult = 200,
 	StunBaseDuration = data.characterConstants["stun_base_duration_override_ms"] / 1000,
+	EnemyStunBaseDuration = data.monsterConstants["stun_base_duration_override_ms"] / 1000,
 	MinionBaseStunDuration = (data.monsterConstants["stun_base_duration_override_ms"] + data.playerMinionIntrinsicStats["stun_base_duration_override_ms"]) / 1000,
 	MeleeStunMult = data.monsterConstants["melee_hit_damage_stun_multiplier_+%_final_from_ot"] / 100,
 	PhysicalStunMult = data.monsterConstants["physical_hit_damage_stun_multiplier_+%_final_from_ot"] / 100,
@@ -317,7 +322,7 @@ data.misc = { -- magic numbers
 	-- more iterations would reduce the cases where max hit would result in overkill damage or leave some life.
 	maxHitSmoothingPasses = 8,
 	-- maximum increase for stat weights, only used in trader for now.
-	maxStatIncrease = 2, -- 100% increased
+	maxStatIncrease = 10, -- 1000% increased
 	-- PvP scaling used for hogm
 	PvpElemental1 = 0.55,
 	PvpElemental2 = 150,
@@ -495,6 +500,7 @@ data.defaultAilmentDamageTypes = {
 -- Used in ModStoreClass:ScaleAddMod(...) to identify high precision modifiers
 data.defaultHighPrecision = 1
 data.modScalability = LoadModule("Data/ModScalability")
+data.keywordPopups = LoadModule("Data/KeywordPopups")
 data.highPrecisionMods = {
 	["CritChance"] = {
 		["BASE"] = 2,
@@ -627,8 +633,8 @@ data.weaponTypeInfo = {
 	["Spear"] = { oneHand = true, melee = true, flag = "Spear" },
 	["Flail"] = { oneHand = true, melee = true, flag = "Flail" },
 	["Trap"] = { oneHand = false, melee = false, flag = "Trap" },
-	["Staff"] = { oneHand = false, melee = true, flag = "Staff", label = "Quarterstaff" },
-	["Warstaff"] = { oneHand = false, melee = true, flag = "Warstaff" },
+	["Staff"] = { oneHand = false, melee = false, flag = "Staff" },
+	["Quarterstaff"] = { oneHand = false, melee = true, flag = "Quarterstaff" },
 	["Wand"] = { oneHand = true, melee = false, flag = "Wand" },
 	["One Hand Axe"] = { oneHand = true, melee = true, flag = "Axe" },
 	["One Hand Mace"] = { oneHand = true, melee = true, flag = "Mace" },
@@ -759,20 +765,38 @@ data.itemMods = {
 	Bloodmarked = LoadModule("Data/ModBloodmarked"),
 }
 
+-- Time-lost jewel mod prefixes keyed by node type. These are not a part of the stat descriptor and
+-- need to be added manually
+data.jewelRadiusNodeTypePrefixes = {
+	[1] = "Small Passive Skills in Radius also grant ",
+	[2] = "Notable Passive Skills in Radius also grant ",
+}
 -- update JewelRadius affixes for Time-Lost jewels
 do
 	for _, key in ipairs({ "Jewel", "Desecrated" }) do
 		for index, value in pairs(data.itemMods[key]) do
 			if (index:find("JewelRadius") or index:find("AbyssModRadiusJewel")) and value.nodeType and value[1] then
-				if value.nodeType == 1 then
-					value[1] = "Small Passive Skills in Radius also grant " .. value[1]
-				elseif value.nodeType == 2 then
-					value[1] = "Notable Passive Skills in Radius also grant " .. value[1]
-				end
+				value[1] = (data.jewelRadiusNodeTypePrefixes[value.nodeType] or "") .. value[1]
 			end
 		end
 	end
 end
+
+-- Timeless jewels, keyed by their alternate tree version
+data.timelessJewelTypes = {
+	[6] = "Heroic Tragedy",
+	[7] = "Undying Hate",
+}
+data.timelessJewelSeedMin = {
+	[6] = 100,
+	[7] = 79,
+}
+data.timelessJewelSeedMax = {
+	[6] = 8000,
+	[7] = 30977,
+}
+data.timelessJewelTradeIDs = LoadModule("Data/TimelessJewelData/LegionTradeIds")
+data.readLUT, data.readLUTPool = LoadModule("Modules/DataLegionLookUpTableHelper")
 
 data.essences = LoadModule("Data/Essence")
 data.affinities = LoadModule("Data/Affinities")

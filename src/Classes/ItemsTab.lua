@@ -23,6 +23,8 @@ for itemType, file in pairs({
 	["Weapon"] = "icon_weapon",
 	["Wand"] = "icon_weapon",
 	["Sceptre"] = "icon_weapon",
+	["Staff"] = "icon_weapon",
+	["Quarterstaff"] = "icon_weapon",
 	["Bow"] = "icon_bow",
 	["Quiver"] = "icon_quiver",
 	["Shield"] = "icon_shield",
@@ -2351,6 +2353,15 @@ function ItemsTabClass:CraftClusterJewel()
 	end
 end
 
+local function sharesFamily(mod, families)
+	for _, family in ipairs(mod.families or { }) do
+		if families and isValueInArray(families, family) then
+			return true
+		end
+	end
+	return false
+end
+
 -- Update affix selection controls
 function ItemsTabClass:UpdateAffixControls()
 	self.affixSortRevision = self.build.outputRevision
@@ -2421,22 +2432,39 @@ function ItemsTabClass:GetValidRunesForItem(item)
 	local soulCoreTypes = item.socketedSoulCoreTypes
 	local uniqueItem = item.rarity == "UNIQUE" or item.rarity == "RELIC"
 	local jewellery = item.type == "Ring" or item.type == "Amulet" or item.type == "Belt"
+	local itemIsShield = item.base.tags and item.base.tags.shield
+	-- Rune names that already have a direct entry for this item's own type
+	local hasDirectEntry = { }
+	for _, rune in ipairs(runeModLines) do
+		if rune.slot == specificType then
+			hasDirectEntry[rune.name] = true
+		end
+	end
 	for _, rune in ipairs(runeModLines) do
 		if rune.slot == "None" then
 			t_insert(runes, rune)
-		elseif (rune.slot == baseType or rune.slot == specificType or (rune.type == "SoulCore" and soulCoreTypes[rune.slot])) and (not socketedItemType or rune.type == socketedItemType) and (not uniqueItem or rune.canSocketInUniqueItems) and (not jewellery or rune.canSocketInJewellery) then
-			local addedRune = addedRunes[rune.name]
-			if not addedRune then
-				addedRune = copyTable(rune, true)
-				addedRune.lines = { }
-				addedRune.modLines = { }
-				t_insert(runes, addedRune)
-				addedRunes[rune.name] = addedRune
+		else
+			local isDirectMatch = rune.slot == baseType or rune.slot == specificType
+			local isSoulCoreMatch = not isDirectMatch and rune.type == "SoulCore" and soulCoreTypes[rune.slot]
+			-- A shield base already gets its own shield-type entry (targe, buckler, etc.),
+			-- so the generic shield entry would be listed a second time
+			if isSoulCoreMatch and itemIsShield and rune.slot == "shield" and hasDirectEntry[rune.name] then
+				isSoulCoreMatch = false
 			end
-			addedRune.label = addedRune.label or rune.label
-			for index, line in ipairs(rune.lines) do
-				t_insert(addedRune.lines, line)
-				t_insert(addedRune.modLines, rune.modLines[index])
+			if (isDirectMatch or isSoulCoreMatch) and (not socketedItemType or rune.type == socketedItemType) and (not uniqueItem or rune.canSocketInUniqueItems) and (not jewellery or rune.canSocketInJewellery) then
+				local addedRune = addedRunes[rune.name]
+				if not addedRune then
+					addedRune = copyTable(rune, true)
+					addedRune.lines = { }
+					addedRune.modLines = { }
+					t_insert(runes, addedRune)
+					addedRunes[rune.name] = addedRune
+				end
+				addedRune.label = addedRune.label or rune.label
+				for index, line in ipairs(rune.lines) do
+					t_insert(addedRune.lines, line)
+					t_insert(addedRune.modLines, rune.modLines[index])
+				end
 			end
 		end
 	end
@@ -2492,6 +2520,7 @@ end
 function ItemsTabClass:UpdateAffixControl(control, item, affixType, outputTable, outputIndex, powerCache)
 	local extraTags = { }
 	local excludeGroups = { }
+	local excludeFamilies = { }
 	for _, table in ipairs({"prefixes","suffixes"}) do
 		for index = 1, (item[table].limit or (item.affixLimit / 2)) do
 			if index ~= outputIndex or table ~= outputTable then
@@ -2499,6 +2528,9 @@ function ItemsTabClass:UpdateAffixControl(control, item, affixType, outputTable,
 				if mod then
 					if mod.group then
 						excludeGroups[mod.group] = true
+					end
+					for _, family in ipairs(mod.families or { }) do
+						t_insert(excludeFamilies, family)
 					end
 					if mod.tags then
 						for _, tag in ipairs(mod.tags) do
@@ -2515,10 +2547,14 @@ function ItemsTabClass:UpdateAffixControl(control, item, affixType, outputTable,
 			extraTags[skill.tag] = true
 		end
 	end
+	local selAffix = item[outputTable][outputIndex].modId
 	local affixList = { }
 	for modId, mod in pairs(item.affixes) do
 		if mod.type == affixType and not excludeGroups[mod.group] and item:GetModSpawnWeight(mod, extraTags) > 0 then
-			t_insert(affixList, modId)
+			-- Older builds can already have two different groups from the same family.
+			if modId == selAffix or not sharesFamily(mod, excludeFamilies) then
+				t_insert(affixList, modId)
+			end
 		end
 	end
 	table.sort(affixList, function(a, b)
@@ -2542,7 +2578,6 @@ function ItemsTabClass:UpdateAffixControl(control, item, affixType, outputTable,
 	control.slider.shown = false
 	control.slider.val = main.defaultItemAffixQuality or 0.5
 	control.rollCount = nil
-	local selAffix = item[outputTable][outputIndex].modId
 	if (item.type == "Jewel" and item.base.subType ~= "Abyss") then
 		for i, modId in pairs(affixList) do
 			local mod = item.affixes[modId]
@@ -2740,7 +2775,7 @@ end
 
 -- Returns the slot icon matching the item's type, if there is one
 function ItemsTabClass:GetItemIcon(item)
-	return itemTypeIcons[item.type] or (item.base and item.base.weapon and itemTypeIcons["Weapon"])
+	return itemTypeIcons[item.type] or (item.base and item.base.weapon and itemTypeIcons["Weapon"] or (item.base and item.base.tags.shield and itemTypeIcons["Shield"]))
 end
 
 -- Returns the first slot in which the given item is equipped
@@ -2833,10 +2868,12 @@ function ItemsTabClass:IsItemValidForSlot(item, slotName, itemSet, flagState)
 			return not item.clusterJewel or item.clusterJewel.sizeIndex <= node.expansionJewel.size
 		end
 	elseif item.type == "Flask" and slotType == "Flask" then
-		if item.base.subType == "Life" and slotName:match("Flask 1") then
+		local flaskType = item.base.subType
+		if (flaskType == "Life" and slotName:match("Flask 1")) or (flaskType == "Mana" and slotName:match("Flask 2")) then
 			return true
-		elseif item.base.subType == "Mana" and slotName:match("Flask 2") then
-			return true
+		elseif (flaskType == "Life" and slotName:match("Flask 2")) or (flaskType == "Mana" and slotName:match("Flask 1")) then
+			local belt = self.items[itemSet.Belt.selItemId]
+			return belt and belt.baseModList:Flag(nil, "LifeManaFlaskAnySlot")
 		end
 	elseif item.base.subType == "Transcendent Arm" and slotType == "Arm" then
 		return true
@@ -2876,7 +2913,7 @@ function ItemsTabClass:IsItemValidForSlot(item, slotName, itemSet, flagState)
 		elseif weapon1Base.type == "Staff" and instrumentsOfPower then
 			return item.type == "Focus"
 		elseif weapon1Base == "Unarmed" or weapon1Base.tags.onehand or (giantsBlood and (weapon1Base.tags.axe or weapon1Base.tags.mace or weapon1Base.tags.sword)) then
-			return item.type == "Shield" or item.type == "Focus" or item.type == "Sceptre"
+			return item.type == "Targe" or item.type == "Buckler" or item.type == "Crest Shield" or item.type == "Tower Shield" or item.type == "Focus" or item.type == "Sceptre"
 					or (item.base.tags.one_hand_weapon and weapon1Base.type ~= "Wand" and weapon1Base.type ~= "Sceptre" and item.type ~= "Spear")
 					or (giantsBlood and (item.base.tags.axe or item.base.tags.mace or item.base.tags.sword))
 		end
@@ -2972,6 +3009,9 @@ function ItemsTabClass:CraftItem()
 				end
 				item.itemSocketCount = #item.sockets
 			end
+		end
+		if base.base.jewelSocketLimit then
+			item.jewelSocketCount = base.base.jewelSocketLimit
 		end
 		local raritySel = controls.rarity.selIndex
 		if base.base.flask
@@ -3290,8 +3330,9 @@ function ItemsTabClass:CorruptDisplayItem() -- todo implement vaal orb new outco
 			local mod = listMod.mod
 			local alreadySelected = false
 			for _, other in ipairs(others) do
-				local otherMod = other and other.selIndex and other.selIndex > 1 and other.list[other.selIndex].mod
-				if otherMod and mod.group == otherMod.group then
+				local selected = other:GetSelValue()
+				local otherMod = selected and selected.mod
+				if otherMod and (mod.group == otherMod.group or (modType == "Corrupted" and sharesFamily(mod, otherMod.families))) then
 					alreadySelected = true
 				end
 			end
@@ -3640,7 +3681,7 @@ function ItemsTabClass:AddCustomModifierToDisplayItem()
 				return modA.level > modB.level
 			end)
 		elseif sourceId == "ESSENCE" then
-			local itemType = (self.displayItem.type == "Staff" and self.displayItem.base.subType) or self.displayItem.type
+			local itemType = self.displayItem.type
 			for _, essence in pairs(self.build.data.essences) do
 				local modId = essence.mods[itemType]
 				if modId then

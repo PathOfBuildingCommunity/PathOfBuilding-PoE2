@@ -90,14 +90,6 @@ statMap = {
 #skill SupportBlasphemyPlayer
 #set SupportBlasphemyPlayer
 #flags auto
-statMap = {
-	["support_blasphemy_curse_effect_+%_final"] = {
-		mod("CurseEffect", "MORE", nil),
-	},
-	["active_skill_base_area_of_effect_radius"] = {
-		skill("radiusExtra", nil),
-	},
-},
 #mods
 #skillEnd
 
@@ -250,10 +242,10 @@ statMap = {
 #set ChargedStaffPlayer
 statMap = {
 	["charged_staff_attack_minimum_added_lightning_damage_per_stack"] = {
-		mod("LightningMin", "BASE", nil, bit.bor(ModFlag.Attack, ModFlag.Staff), 0, { type = "Multiplier", var = "RemovablePowerCharge", scalar = "ConsumedPowerChargeEffect" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Charged Staff", effectCond = "UsePowerCharges" }),
+		mod("LightningMin", "BASE", nil, bit.bor(ModFlag.Attack, ModFlag.Quarterstaff), 0, { type = "Multiplier", var = "RemovablePowerCharge", scalar = "ConsumedPowerChargeEffect" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Charged Staff", effectCond = "UsePowerCharges" }),
 	},
 	["charged_staff_attack_maximum_added_lightning_damage_per_stack"] = {
-		mod("LightningMax", "BASE", nil, bit.bor(ModFlag.Attack, ModFlag.Staff), 0, { type = "Multiplier", var = "RemovablePowerCharge", scalar = "ConsumedPowerChargeEffect" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Charged Staff", effectCond = "UsePowerCharges" }),
+		mod("LightningMax", "BASE", nil, bit.bor(ModFlag.Attack, ModFlag.Quarterstaff), 0, { type = "Multiplier", var = "RemovablePowerCharge", scalar = "ConsumedPowerChargeEffect" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Charged Staff", effectCond = "UsePowerCharges" }),
 	},
 	["charged_staff_buff_duration_per_stack_ms"] = {
 		mod("ChargedStaffBuffDuration", "BASE", nil, 0, 0, { type = "Multiplier", var = "RemovablePowerCharge", scalar = "ConsumedPowerChargeEffect" }, { type = "GlobalEffect", effectType = "Buff", effectName = "Charged Staff", effectCond = "UsePowerCharges" }),
@@ -1378,12 +1370,6 @@ statMap = {
 #skill SolarOrbPlayer
 #set SolarOrbPlayer
 #flags auto
-statMap = {
-	["solar_orb_base_pulse_frequency_ms"] = {
-		skill("hitTimeOverride", nil),
-		div = 1000,
-	},
-},
 #mods
 #set SolarOrbAuraPlayer
 #flags auto
@@ -1749,7 +1735,7 @@ statMap = {
 #set ConcussiveTrapFrozenExplosionPlayer
 #flags auto
 #mods
-#set ConcussiveTrapFireExplosionPlayer
+#set ConcussiveTrapFireProjectilesPlayer
 #flags auto
 #mods
 #skillEnd
@@ -1873,6 +1859,7 @@ statMap = {
 #skill GeyserPlayer
 #set GeyserPlayer
 #flags auto
+infoMessage = "DPS of one active geyser",
 #mods
 #skillEnd
 

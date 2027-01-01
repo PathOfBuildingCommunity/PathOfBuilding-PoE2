@@ -275,7 +275,8 @@ end
 
 -- Opens the item pricing popup
 function TradeQueryClass:PriceItem()
-	self.tradeQueryGenerator = new("TradeQueryGenerator"):TradeQueryGenerator(self)
+	-- reuse the generator so that the last used query options are kept when reopening the popup
+	self.tradeQueryGenerator = self.tradeQueryGenerator or new("TradeQueryGenerator"):TradeQueryGenerator(self)
 	main.onFrameFuncs["TradeQueryGenerator"] = function()
 		self.tradeQueryGenerator:OnFrame()
 	end
@@ -928,7 +929,7 @@ function TradeQueryClass:GetResultEvaluation(row_idx, result_index, calcFunc, ba
 		local statDetails = self:ComputeStatDetails(baseOutput, fullNewOutput)
 		result.evaluation = {{ output = output, weight = weight, statDetails = statDetails }}
 	else
-		local slotName = jewelNodeId and "Jewel " .. tostring(jewelNodeId) or slotTbl.slotName
+		local slotName = jewelNodeId and "Jewel " .. tostring(jewelNodeId) or slotTbl.fullName or slotTbl.slotName
 		local item = new("Item"):Item(result.item_string)
 
 		local fullNewOutput = calcFunc({ repSlotName = slotName, repItem = item })
@@ -1349,7 +1350,7 @@ you can add them, copy the link here, and press "Price Item" to evaluate the ite
 		self.itemsTab:AddDisplayItem(true)
 		-- Autoequip it
 		local jewelNodeId = slotTbl.nodeId or slotTbl.selectedJewelNodeId
-		local slot = jewelNodeId and self.itemsTab.sockets[jewelNodeId] or self.itemsTab.slots[slotTbl.slotName]
+		local slot = getSelectedSlot()
 		if slot and (jewelNodeId or slotTbl.slotName == slot.label) and slot:IsShown() and self.itemsTab:IsItemValidForSlot(item, slot.slotName) then
 			slot:SetSelItemId(item.id)
 			self.itemsTab:PopulateSlots()
@@ -1399,15 +1400,19 @@ you can add them, copy the link here, and press "Price Item" to evaluate the ite
 				-- use trade sum to get the specific item. both min and max
 				-- weight on site uses floats but only shows integer in the api
 				-- e.g. weight of 172.3 shows up as 172 in the api
-				if exactQuery.query.stats[1].type == "weight" then
+			local isWeighted = exactQuery.query.stats[1].type == "weight"
+			if isWeighted then
 					exactQuery.query.stats[1].value = { min = floor(itemResult.weight, 1) - 1, max = round(itemResult.weight, 1) + 1 }
 				end
-				-- also apply trader name. this should make false positives
-				-- extremely unlikely. this doesn't seem to take up a filter slot
+			-- also apply the exact price. previously the trader name was used, but with a
+			-- weight group this fails due to the query being too complex
 				exactQuery.query.filters = exactQuery.query.filters or { }
 				exactQuery.query.filters.trade_filters = exactQuery.query.filters.trade_filters or { filters = { } }
 				exactQuery.query.filters.trade_filters.filters = exactQuery.query.filters.trade_filters.filters or { }
+			exactQuery.query.filters.trade_filters.filters.price = { option = itemResult.currency, min = itemResult.amount, max = itemResult.amount }
+			if not isWeighted then
 				exactQuery.query.filters.trade_filters.filters.account = { input = itemResult.trader }
+			end
 
 				local exactQueryStr = dkjson.encode(exactQuery.query)
 

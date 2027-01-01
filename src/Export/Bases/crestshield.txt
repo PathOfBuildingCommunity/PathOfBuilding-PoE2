@@ -1,0 +1,12 @@
+-- Item data (c) Grinding Gear Games
+return function(itemBases)
+
+#type Crest Shield
+#socketLimit 3
+
+#subType Armour/Energy Shield
+#baseMatch Metadata/Items/Armours/Shields/FourShieldStrInt%d+
+#baseMatch Metadata/Items/Armours/Shields/FourShieldStrIntUnique
+#baseMatch Metadata/Items/Armours/Shields/FourShieldStrIntVerisiumUnique
+
+end

@@ -1051,9 +1051,6 @@ statMap = {
 	["living_lightning_maximum_number_of_attacks"] = {
 	mod("MinionModifier", "LIST", { mod = mod("RepeatCount", "BASE", nil), }),
 	},
-	["living_lightning_beam_attack_time_ms"] = {
-		mod("MinionModifier", "LIST", { mod = mod("Multiplier:LivingLightningAttackTime", "BASE", nil) }),
-	},
 },
 #mods
 #skillEnd
@@ -1065,9 +1062,6 @@ statMap = {
 statMap = {
 	["living_lightning_maximum_number_of_attacks"] = {
 	mod("MinionModifier", "LIST", { mod = mod("RepeatCount", "BASE", nil), }),
-	},
-	["living_lightning_beam_attack_time_ms"] = {
-		mod("MinionModifier", "LIST", { mod = mod("Multiplier:LivingLightningAttackTime", "BASE", nil) }),
 	},
 },
 #mods
@@ -1086,9 +1080,6 @@ statMap = {
 	["living_lightning_maximum_number_of_attacks"] = {
 	mod("MinionModifier", "LIST", { mod = mod("RepeatCount", "BASE", nil), }),
 	},
-	["living_lightning_beam_attack_time_ms"] = {
-		mod("MinionModifier", "LIST", { mod = mod("Multiplier:LivingLightningAttackTime", "BASE", nil) }),
-	},
 },
 #mods
 #skillEnd
@@ -1100,9 +1091,6 @@ statMap = {
 statMap = {
 	["living_lightning_maximum_number_of_attacks"] = {
 	mod("MinionModifier", "LIST", { mod = mod("RepeatCount", "BASE", nil), }),
-	},
-	["living_lightning_beam_attack_time_ms"] = {
-		mod("MinionModifier", "LIST", { mod = mod("Multiplier:LivingLightningAttackTime", "BASE", nil) }),
 	},
 },
 #mods
@@ -1707,12 +1695,6 @@ statMap = {
 #skill TriggeredLundarasGalePlayer
 #set TriggeredLundarasGalePlayer
 #flags auto
-statMap = {
-	["twister_hit_interval_ms"] = {
-		skill("hitTimeOverride", nil),
-		div = 1000,
-	},
-},
 #mods
 #skillEnd
 
