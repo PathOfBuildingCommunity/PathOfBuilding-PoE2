@@ -748,7 +748,7 @@ function calcs.offence(env, actor, activeSkill)
 			if skillData.radiusSecondary then
 				local incAreaSecondary, moreAreaSecondary = calcLib.mods(skillModList, skillCfg, "AreaOfEffect", "AreaOfEffectSecondary")
 				output.AreaOfEffectModSecondary = calcAreaMod(incAreaSecondary, moreAreaSecondary)
-				baseRadius = skillData.radiusSecondary + (skillData.radiusExtra or 0)
+				baseRadius = skillData.radiusSecondary + (skillData.radiusExtra or 0) + (skillData.radiusSecondaryExtra or 0)
 				output.AreaOfEffectRadiusSecondary = calcRadius(baseRadius, output.AreaOfEffectModSecondary, radiusMod)
 				output.AreaOfEffectRadiusSecondaryMetres = output.AreaOfEffectRadiusSecondary / 10
 				if breakdown then

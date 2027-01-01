@@ -821,6 +821,9 @@ return function(mod, flag, skill)
 ["active_skill_base_secondary_area_of_effect_radius"] = {
 	skill("radiusSecondary", nil),
 },
+["firestorm_secondary_radius_+_if_consumed_fire_infusion"] = {
+	skill("radiusSecondaryExtra", nil, { type = "Condition", var = "FirestormFireInfused" }),
+},
 ["active_skill_base_tertiary_area_of_effect_radius"] = {
 	skill("radiusTertiary", nil),
 },
