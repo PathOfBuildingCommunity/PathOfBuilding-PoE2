@@ -178,9 +178,24 @@ end
 
 do
 	local kulemakMods = { }
+	local kulemakNukedMods = {
+		AmanamuReducedMovementPenalty = true,
+		KurgalAbyssalWastingVolatility = true,
+		AmanamuYouAndAllyCooldownPresence = true,
+		AmanamuFasterCursedActivation = true,
+		KurgalManaRegenWhileSurrounded = true,
+		KurgalMetaSkillsGenerateIncreasedEnergy = true,
+		KurgalTriggeredSkillsDealIncreasedDamage = true,
+		KurgalAbyssalWastingAccuracyRatingPlusPercent = true,
+		UlamanLifeRegenWhileSurrounded = true,
+		UlamanYouAndAllyAccuracyRatingPercent = true,
+		-- these two mods were completely removed even from pre-existing items:
+		KurgalAbyssalWastingInstantManaLeechPercent = true,
+		UlamanAbyssalWastingInstantLifeLeechPercent = true
+	}
 	for modName, mod in pairs(uniqueMods) do
 		local name = modName:match("^PassageUnique(.+)$")
-		if name and name ~= "AmanamuReducedMovementPenalty" and name ~= "KurgalAbyssalWastingVolatility" then
+		if name and not kulemakNukedMods[name] then
 			table.insert(kulemakMods, {
 				mod = mod,
 				name = name

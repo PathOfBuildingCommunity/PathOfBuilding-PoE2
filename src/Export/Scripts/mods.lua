@@ -88,6 +88,13 @@ local function writeMods(outName, condFunc)
 				out:write('"', table.concat(stats, '", "'), '", ')
 				out:write('statOrder = { ', table.concat(orders, ', '), ' }, ')
 				out:write('level = ', mod.Level, ', group = "', mod.Type.Id, '", ')
+				if mod.Family[1] then
+					out:write('families = { ')
+					for _, family in ipairs(mod.Family) do
+						out:write('"', family.Id, '", ')
+					end
+					out:write('}, ')
+				end
 				out:write('weightKey = { ')
 				for _, tag in ipairs(mod.SpawnTags) do
 					out:write('"', getSpawnWeightTag(mod, tag), '", ')

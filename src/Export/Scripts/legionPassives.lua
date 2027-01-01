@@ -215,6 +215,26 @@ for i=1, alternatePassiveAdditionsDat.rowCount do
 	data.additions[i] = legionPassiveAddition
 end
 
+-- Desecrated Undying Hate "One Conquered Notable Passive Skill becomes X" targets and the values of the tree's notables
+-- that decide where they land: stat count, Stat2, Stat3 and Stat5
+data.overrides = { }
+data.overrideHashInputs = { }
+for passive in dat("PassiveSkills"):Rows() do
+	if passive.Id:match("^AbyssJewelHistoricOverrideNotable") then
+		local overrideNode = { id = passive.Id, hash = passive.PassiveSkillNodeId, dn = passive.Name, icon = passive.Icon, ["not"] = true, sd = { }, stats = { } }
+		local statRow = { StatsKeys = passive.Stats }
+		for idx = 1, #passive.Stats do
+			statRow["Stat"..idx] = { passive["Stat"..idx], passive["Stat"..idx] }
+		end
+		parseStats(statRow, overrideNode)
+		table.insert(data.overrides, overrideNode)
+	-- Notables that a desecrated line can land on
+	elseif passive.Notable and not passive.JewelSocket and #passive.ClassStart == 0 and not passive.Ascendancy
+		and not passive.Id:match("^Atlas") and not passive.Id:match("^BrequelTree") then
+		data.overrideHashInputs[passive.PassiveSkillNodeId] = { #passive.Stats, passive.Stat2, passive.Stat3, passive.Stat5 }
+	end
+end
+
 utils.saveTableToFile("../Data/TimelessJewelData/LegionPassives.lua", data)
 
 print("Legion passives exported.")
