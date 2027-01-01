@@ -2173,6 +2173,18 @@ describe("TestSkills", function()
 		assert.are.equals("Minion Pact I", group.gemList[2].nameSpec)
 	end)
 
+	it("applies item quality to skills granted by items", function()
+		local item = new("Item"):Item("New Item\nShrine Sceptre (Purity of Cold)\nQuality: 20\nImplicits: 1\nGrants Skill: Level 1 Purity of Ice")
+		build.itemsTab:AddItem(item, true)
+		build.itemsTab.slots["Weapon 1"]:SetSelItemId(item.id)
+		recalculate()
+
+		local grantedGroup = findGrantedGroup("sourceItem", item)
+		assert.is_not_nil(grantedGroup)
+		assert.are.equals("Purity of Ice", grantedGroup.gemList[1].nameSpec)
+		assert.are.equals(20, grantedGroup.gemList[1].quality)
+	end)
+
 	it("keeps both sets' default attacks and treats a quiver as unarmed", function()
 		local bow = new("Item"):Item("New Item\nCrude Bow")
 		local quiver = new("Item"):Item("New Item\nBroadhead Quiver")
@@ -2462,6 +2474,33 @@ describe("TestSkills", function()
 		assert.is_false(group.set1)
 		assert.is_true(group.set2)
 		assert.are.near(supportedDPS, build.calcsTab.mainOutput.TotalDPS, 0.001)
+	end)
+
+	it("uses living_lightning_beam_attack_time_ms as timeOverride for Brinerot Living Bolt", function()
+		local sword = new("Item"):Item("Rarity: Normal\nShortsword")
+		build.itemsTab:AddItem(sword, true)
+		build.itemsTab.slots["Weapon 1"]:SetSelItemId(sword.id)
+		build.skillsTab:PasteSocketGroup("skillId:BrinerotConduitPlayer Conduit of the Stormy Seas 20/0  1")
+		local group = build.skillsTab.socketGroupList[1]
+		build.mainSocketGroup = 1
+		build.buildFlag = true
+		runCallback("OnFrame")
+
+		local boltIndex
+		for index, skill in ipairs(group.displaySkillList) do
+			if skill.activeEffect.grantedEffect.id == "BrinerotLivingLightningZapPlayer" then
+				boltIndex = index
+				break
+			end
+		end
+		assert.is_not_nil(boltIndex)
+		group.mainActiveSkill = boltIndex
+		build.buildFlag = true
+		runCallback("OnFrame")
+
+		assert.are.near(0.14, build.calcsTab.mainEnv.player.mainSkill.skillData.timeOverride, 0.0001)
+		assert.are.near(0.14, build.calcsTab.mainOutput.Time, 0.0001)
+		assert.are.near(1 / 0.14, build.calcsTab.mainOutput.Speed, 0.001)
 	end)
 
 	it("preserves supports on item-granted skill groups when the item is re-equipped", function()
@@ -3202,32 +3241,5 @@ Elemental Weakness 20/0  1]])
 				assert.are.near(baseHit * 2, spellHit, 0.01)
 			end
 		end
-	end)
-
-	it("uses living_lightning_beam_attack_time_ms as timeOverride for Brinerot Living Bolt", function()
-		local sword = new("Item"):Item("Rarity: Normal\nShortsword")
-		build.itemsTab:AddItem(sword, true)
-		build.itemsTab.slots["Weapon 1"]:SetSelItemId(sword.id)
-		build.skillsTab:PasteSocketGroup("skillId:BrinerotConduitPlayer Conduit of the Stormy Seas 20/0  1")
-		local group = build.skillsTab.socketGroupList[1]
-		build.mainSocketGroup = 1
-		build.buildFlag = true
-		runCallback("OnFrame")
-
-		local boltIndex
-		for index, skill in ipairs(group.displaySkillList) do
-			if skill.activeEffect.grantedEffect.id == "BrinerotLivingLightningZapPlayer" then
-				boltIndex = index
-				break
-			end
-		end
-		assert.is_not_nil(boltIndex)
-		group.mainActiveSkill = boltIndex
-		build.buildFlag = true
-		runCallback("OnFrame")
-
-		assert.are.near(0.14, build.calcsTab.mainEnv.player.mainSkill.skillData.timeOverride, 0.0001)
-		assert.are.near(0.14, build.calcsTab.mainOutput.Time, 0.0001)
-		assert.are.near(1 / 0.14, build.calcsTab.mainOutput.Speed, 0.001)
 	end)
 end)
