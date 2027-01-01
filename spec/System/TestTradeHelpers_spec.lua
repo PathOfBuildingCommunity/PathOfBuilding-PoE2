@@ -120,12 +120,13 @@ describe("TradeHelpers trade hash matching", function()
 			assert.equal(25, value)
 		end)
 
-		it("picks the canonical stat on a single line right to left descriptor", function()
-			-- "{1}% increased Movement Speed for {0} seconds on Throwing a Trap"
-			local ids, value = tradeHelpers.findTradeHash("15% increased Movement Speed for 9 seconds on Throwing a Trap")
-			assert.is_truthy(isValueInArray(ids,
-				HashStats({ "movement_speed_bonus_when_throwing_trap_ms", "movement_speed_+%_on_throwing_trap" })))
-			assert.equal(15, value)
+		it("matches a single line right to left descriptor without a canonical stat flag", function()
+			local ids, value = tradeHelpers.findTradeHash(
+				"Gain Redblade Ferocity for 1 second when your Warcry counts at least 10 Power")
+			assert.is_true(contains(ids, HashStats({
+				"unique_shield_redblade_banner_warcry_power_threshold",
+				"unique_shield_redblade_banner_ferocity_duration_ms" })))
+			assert.equal(1, value)
 		end)
 
 		it("uses the value implied by the limits when the canonical stat has no value group", function()

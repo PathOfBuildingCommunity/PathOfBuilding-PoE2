@@ -104,6 +104,9 @@ describe("TestIdolatry", function()
 		assert.are.equals(1, #localUnlock)
 		assert.are.equals("SocketedIdolsUseBondedModifiers", localUnlock[1].name)
 		assert.are.equals("FLAG", localUnlock[1].type)
+		local otherIdolsUnlock = parseMod("Other Idols socketed in this item gain the benefits of their Bonded modifiers")
+		assert.are.equals(1, #otherIdolsUnlock)
+		assert.are.equals("SocketedIdolsUseBondedModifiers", otherIdolsUnlock[1].name)
 
 		-- 5) The ascendancy unlock is a flag consumed by calc setup, not a condition on each bonded mod.
 		local globalUnlock = parseMod("Gain the benefits of Bonded modifiers on Runes and Idols")
@@ -117,22 +120,26 @@ describe("TestIdolatry", function()
 		assert.are.equals("MinionModifier", minionMod[1].name)
 	end)
 
-	it("enables only Idol Bonded modifiers from Fox Idol locally", function()
+	it("enables Bonded modifiers of other Idols, but not Fox Idol's own, locally", function()
 		local item = new("Item"):Item([[
 			Test Body
 			Rusted Cuirass
 		]])
-		item.itemSocketCount = 2
-		item.runes = { "Fox Idol", "Lesser Body Rune" }
+		item.itemSocketCount = 3
+		item.runes = { "Fox Idol", "Hawk Idol", "Lesser Body Rune" }
 		item:UpdateRunes()
 		item:BuildAndParseRaw()
 		assert.is_true(item.socketedIdolsUseBondedModifiers)
 
 		local foxBondedLine
+		local hawkBondedLine
 		local bodyRuneBondedLife
 		for _, modLine in ipairs(item.runeModLines) do
 			if modLine.line == "Bonded: +5% to Quality of all Skills" then
 				foxBondedLine = modLine
+			end
+			if modLine.line == "Bonded: +12% to Cold Resistance" then
+				hawkBondedLine = modLine
 			end
 			if modLine.line == "Bonded: +20 to maximum Life" then
 				bodyRuneBondedLife = modLine
@@ -140,6 +147,8 @@ describe("TestIdolatry", function()
 		end
 		assert.is_not_nil(foxBondedLine)
 		assert.are.equals("GemProperty", foxBondedLine.modList[1].name)
+		assert.is_not_nil(hawkBondedLine)
+		assert.are.equals("ColdResist", hawkBondedLine.modList[1].name)
 		assert.is_not_nil(bodyRuneBondedLife)
 		assert.are.equals("Life", bodyRuneBondedLife.modList[1].name)
 
@@ -148,19 +157,40 @@ describe("TestIdolatry", function()
 		runCallback("OnFrame")
 
 		local modDB = build.calcsTab.mainEnv.itemModDB
-		local foxBondedQuality
-		for _, mod in ipairs(modDB.mods.GemProperty or { }) do
-			if mod.value.value == 5 and mod.source == item.modSource then
-				foxBondedQuality = mod
+		local hawkBondedCold
+		for _, mod in ipairs(modDB.mods.ColdResist or { }) do
+			if mod.type == "BASE" and mod.value == 12 and mod.source == item.modSource then
+				hawkBondedCold = mod
 				break
 			end
 		end
-		assert.is_not_nil(foxBondedQuality)
-		assert.is_not_nil(foxBondedLine.bondedModList)
+		assert.is_not_nil(hawkBondedCold)
 
+		for _, mod in ipairs(modDB.mods.GemProperty or { }) do
+			assert.is_false(mod.value.value == 5 and mod.source == item.modSource)
+		end
 		for _, mod in ipairs(modDB.mods.Life or { }) do
 			assert.is_false(mod.type == "BASE" and mod.value == 20 and mod.source == item.modSource)
 		end
+	end)
+
+	it("applies Fox Idol's own Bonded modifier with the global Bonded unlock", function()
+		local item = new("Item"):Item([[
+			Test Body
+			Rusted Cuirass
+		]])
+		item.itemSocketCount = 1
+		item.runes = { "Fox Idol" }
+		item:UpdateRunes()
+		item:BuildAndParseRaw()
+
+		local foxBondedQuality
+		for _, mod in ipairs(item:GetActiveModListForSlotNum(nil, true)) do
+			if mod.name == "GemProperty" and mod.value.value == 5 then
+				foxBondedQuality = mod
+			end
+		end
+		assert.is_not_nil(foxBondedQuality)
 	end)
 
 	it("does not enable disabled Bonded modifiers", function()

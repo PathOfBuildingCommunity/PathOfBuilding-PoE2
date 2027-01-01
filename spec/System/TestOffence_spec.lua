@@ -42,6 +42,21 @@ describe("TestOffence", function()
 		assert.are.equals(0.5, build.calcsTab.mainOutput.ColdSummedMinBase)
 	end)
 
+	it("applies a global conversion on top of a skill conversion to the same type independently of table order", function()
+		build.skillsTab:PasteSocketGroup("skillId:ExsanguinatePlayer Exsanguinate 20/0  1")
+		build.configTab.input.customMods = [[
+		20% of Exsanguinate and Reap Physical Damage Converted to Fire Damage
+		75% of Damage Converted to Fire Damage
+		]]
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+
+		-- Skill conversion first: 20% of Physical to Fire; then 75% of the remaining 80% to Fire.
+		-- The Fire part stays Fire (75% of Fire to Fire is no conversion).
+		local conversion = build.calcsTab.mainEnv.player.mainSkill.conversionTable.Physical
+		assert.are.equals(0.8, conversion.Fire)
+		assert.is_true(math.abs(conversion.mult - 0.2) < 0.000001)
+  end)
 	it("keeps below-zero armour break within its hypothetical Full DPS calculation", function()
 		build.skillsTab:PasteSocketGroup("Bonestorm 20/0  1")
 		build.skillsTab.socketGroupList[1].includeInFullDPS = true
@@ -62,5 +77,33 @@ describe("TestOffence", function()
 		local negativeDPS = calcFunc({ addNodes = { [implodingImpacts] = true } }, true, options).FullDPS
 		assert.is_true(negativeDPS > normalDPS)
 		assert.are.equal(normalDPS, calcFunc(normalOverride, true, options).FullDPS)
+	end)
+
+	it("caps Soul Eater at 50 stacks, scales TotemPlacementSpeed, and parses 1.0 Soul Eater wordings", function()
+		for _, line in ipairs({
+			"Eat a Soul when you Hit an enemy with an Open Weakness",
+			"Eat a Soul when you Hit a Unique Enemy, no more than once every 0.5 seconds",
+		}) do
+			local mods, extra = modLib.parseMod(line)
+			assert.is_nil(extra)
+			assert.are.equal(1, #mods)
+			assert.are.equal("Condition:CanHaveSoulEater", mods[1].name)
+			assert.are.equal("FLAG", mods[1].type)
+			assert.is_true(mods[1].value)
+		end
+
+		build.skillsTab:PasteSocketGroup("Shockwave Totem 20/0  1")
+		build.mainSocketGroup = 1
+		build.configTab.input.customMods = "Eat a Soul when you Hit an enemy with an Open Weakness"
+		build.configTab.input.multiplierSoulEater = 60
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+
+		local modDB = build.calcsTab.mainEnv.player.modDB
+		assert.is_true(modDB:Flag(nil, "Condition:CanHaveSoulEater"))
+		assert.are.equal(50, modDB:Sum("BASE", nil, "SoulEaterMax"))
+		assert.are.equal(50, modDB:Sum("INC", { flags = ModFlag.Attack }, "Speed"))
+		assert.are.equal(50, modDB:Sum("INC", { flags = ModFlag.Cast }, "Speed"))
+		assert.are.equal(50, modDB:Sum("INC", nil, "TotemPlacementSpeed"))
 	end)
 end)

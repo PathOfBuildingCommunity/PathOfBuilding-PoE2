@@ -73,6 +73,20 @@ describe("TestItemParse", function()
 		assertThornsPercentOfLife("Gain Physical Thorns damage equal to 10% of maximum Life", 10, 10)
 	end)
 
+	it("resolves item-granted skills that share a name with a support gem", function()
+		local function assertGrant(name, id)
+			local item = new("Item"):Item(raw("Grants Skill: Level 18 " .. name))
+			assert.are.equal(1, #item.grantedSkills, name)
+			assert.are.equal(id, item.grantedSkills[1].skillId, name)
+		end
+		for id, effect in pairs(data.skills) do
+			if effect.fromItem and not effect.support and data.gemForBaseName[effect.name:lower() .. " support"] then
+				assertGrant(effect.name, id)
+			end
+		end
+		assertGrant("Bone Shrapnel", "TriggeredBoneShrapnelOnPinPlayer")
+	end)
+
 	it("grants the skill gem over supports and unique triggered skills of the same name", function()
 		local function grantedSkillIds(item)
 			local ids = { }
@@ -148,7 +162,7 @@ describe("TestItemParse", function()
 			Rarity: Magic
 			Sturdy Runemastered Torment Jacket of the Fox
 		]])
-		assert.are.equal("Runemastered Torment Jacket", item.baseName)
+		assert.are.equal("Runemastered Reckoner Jacket", item.baseName)
 	end)
 
 	it("Unique ID", function()
@@ -258,7 +272,7 @@ describe("TestItemParse", function()
 
 		assert.are.equals(1, item.baseModList:Sum("BASE", nil, "LegacyOfAmethyst"))
 	end)
-	
+
 	--TODO: Alt variants for POB2
 	--it("Alt Variant", function()
 	--end)
@@ -701,7 +715,23 @@ describe("TestItemParse", function()
 	it("keeps legacy base implicit variants as implicits", function()
 		for _, rawUnique in ipairs(data.uniques.belt) do
 			if rawUnique:match("Goregirdle") then
-				assert(rawUnique:find("Implicits: 3\n{variant:2}+(140-180) to Armour\n{variant:1}+(100-140) to Armour\nHas (1-3) Charm Slot", 1, true))
+				local item = new("Item"):Item(rawUnique)
+				assert.same({ "Pre 0.5.0", "Pre 1.0.0", "Current" }, item.versionList)
+				for version, expected in ipairs({
+					{ "+(100-140) to Armour", "Has (1-3) Charm Slot" },
+					{ "+(140-180) to Armour", "Has (1-3) Charm Slot" },
+					{ "+(140-180) to Armour", "Has (1-2) Charm Slot" },
+				}) do
+					item.selectedVersion = version
+					item:BuildAndParseRaw()
+					local active = { }
+					for _, line in ipairs(item.implicitModLines) do
+						if item:CheckModLineVariant(line) then
+							table.insert(active, line.line)
+						end
+					end
+					assert.same(expected, active)
+				end
 				return
 			end
 		end
@@ -820,12 +850,14 @@ describe("TestItemParse", function()
 		end
 	end)
 
-	it("inherits implicits from variant base types", function()
-		for _, rawUnique in ipairs(data.uniques.shield) do
+	it("keeps one shared Raise Shield grant across versions", function()
+		for _, rawUnique in ipairs(data.uniques.towershield) do
 			if rawUnique:match("The Surrender") then
-				assert(rawUnique:find("Implicits: 1\nGrants Skill: Raise Shield", 1, true))
 				local item = new("Item"):Item(rawUnique)
+				assert.same({ "Pre 0.4.0", "Current" }, item.versionList)
 				assert.are.equals(75, item.requirements.level)
+				assert.equals(1, #item.implicitModLines)
+				assert.equals("Grants Skill: Raise Shield", item.implicitModLines[1].line)
 				return
 			end
 		end
@@ -873,7 +905,7 @@ describe("TestItemParse", function()
 		assert.truthy(item.canHaveThreeEnchants)
 		assert.truthy(item.canHaveFourEnchants)
 	end)
-	
+
 	it("tags", function()
 		local item = new("Item"):Item(raw("{tags:life,physical_damage}+8 to Strength"))
 		assert.are.same({ "life", "physical_damage" }, item.explicitModLines[1].modTags)
@@ -909,7 +941,7 @@ describe("TestItemParse", function()
 		assert.truthy(item.enchantModLines[1].enchant)
 		assert.truthy(item.enchantModLines[1].implicit)
 	end)
-	
+
 	it("fractured", function()
 		local item = new("Item"):Item(raw("{fractured}+8 to Strength"))
 		assert.truthy(item.explicitModLines[1].fractured)
@@ -974,7 +1006,7 @@ describe("TestItemParse", function()
 		assert.are.equals(70, item.requirements.strMod)
 		assert.are.equals(45, item.requirements.dexMod)
 		assert.are.equals(60, item.requirements.intMod)
-		
+
 	end)
 
 
@@ -1214,6 +1246,98 @@ describe("TestItemParse", function()
 		assert.are.equals(65, item.requirements.level)
 	end)
 
+	it("Pale Sovereign's Demand affinities grant their stats", function()
+		local item = new("Item"):Item([[
+			Item Class: Jewels
+			Rarity: Unique
+			Pale Sovereign's Demand
+			Diamond
+			--------
+			Limited to: 1
+			--------
+			Item Level: 82
+			--------
+			{ Unique Modifier }
+			Grants Lesser Agility Affinity(...) — Unscalable Value
+			{ Unique Modifier }
+			Grants Moderate Marksman Affinity(...) — Unscalable Value
+			--------
+			Corrupted
+		]])
+		assert.are.equals(2, #item.explicitModLines)
+		for _, modLine in ipairs(item.explicitModLines) do
+			assert.is_nil(modLine.extra)
+		end
+		-- Each bonus needs one more Equipped Item with a matching modifier tag
+		local modDB = new("ModDB"):ModDB()
+		modDB:AddList(item.modList)
+		modDB.multipliers.AffinityItemspeed = 1
+		modDB.multipliers.AffinityItemcritical = 2
+		assert.are.equals(0, modDB:Sum("INC", nil, "MovementSpeed"))
+		assert.are.equals(0, modDB:Sum("INC", nil, "CritMultiplier"))
+		modDB.multipliers.AffinityItemspeed = 2
+		modDB.multipliers.AffinityItemcritical = 3
+		assert.is_true(modDB:Sum("INC", nil, "MovementSpeed") > 0)
+		assert.is_true(modDB:Sum("INC", nil, "CritMultiplier") > 0)
+
+		-- Equipped items count once for each of their mod tags
+		newBuild()
+		local boots = new("Item"):Item("Rarity: Rare\nName\nRough Greaves\n{tags:speed}30% increased Movement Speed")
+		build.itemsTab:AddItem(boots)
+		build.itemsTab:EquipItemInSet(boots, build.itemsTab.activeItemSetId)
+		-- Corruption enchants count as well
+		local belt = new("Item"):Item("Rarity: Rare\nName\nRawhide Belt\nImplicits: 1\n{enchant}{tags:defences,energy_shield}20% increased maximum Energy Shield\nCorrupted")
+		build.itemsTab:AddItem(belt)
+		build.itemsTab:EquipItemInSet(belt, build.itemsTab.activeItemSetId)
+		runCallback("OnFrame")
+		assert.are.equals(1, build.calcsTab.mainEnv.modDB:GetMultiplier("AffinityItemspeed"))
+		assert.are.equals(1, build.calcsTab.mainEnv.modDB:GetMultiplier("AffinityItemenergy_shield"))
+	end)
+
+	it("counts Kalandra's Touch as the ring it reflects", function()
+		local speedRing = "Rarity: Rare\nName\nIron Ring\n{tags:speed}10% increased Cast Speed\n{tags:cold}+20% to Cold Resistance\nCorrupted"
+		local touch = "Rarity: Unique\nKalandra's Touch\nRing\nReflects opposite Ring\nMirrored"
+		local function equipRings(ring1, ring2)
+			newBuild()
+			for slotName, raw in pairs({ ["Ring 1"] = ring1, ["Ring 2"] = ring2 }) do
+				local item = new("Item"):Item(raw)
+				build.itemsTab:AddItem(item)
+				build.itemsTab.slots[slotName]:SetSelItemId(item.id)
+			end
+			build.buildFlag = true
+			runCallback("OnFrame")
+			return build.calcsTab.mainEnv.modDB
+		end
+
+		for _, rings in ipairs({ { speedRing, touch }, { touch, speedRing } }) do
+			local modDB = equipRings(rings[1], rings[2])
+			assert.are.equals(2, modDB:GetMultiplier("AffinityItemspeed"))
+			assert.are.equals(2, modDB:GetMultiplier("ColdResistModItem"))
+			assert.are.equals(2, modDB:GetMultiplier("CorruptedItem"))
+			assert.are.equals(0, modDB:GetMultiplier("NonCorruptedItem"))
+			-- Its rarity and mod source remain its own
+			assert.are.equals(1, modDB:GetMultiplier("UniqueItem"))
+			assert.are.equals(1, modDB:GetMultiplier("RareItem"))
+			local sources = { }
+			for _, row in ipairs(modDB:Tabulate("INC", { flags = ModFlag.Cast }, "Speed")) do
+				sources[row.mod.source] = row.value
+			end
+			local count = 0
+			for _, value in pairs(sources) do
+				assert.are.equals(10, value)
+				count = count + 1
+			end
+			assert.are.equals(2, count)
+		end
+
+		-- With nothing to reflect, it is just one uncorrupted item
+		local modDB = equipRings(touch, nil)
+		assert.are.equals(0, modDB:GetMultiplier("AffinityItemspeed"))
+		assert.are.equals(1, modDB:GetMultiplier("NonCorruptedItem"))
+		modDB = equipRings(touch, touch)
+		assert.are.equals(2, modDB:GetMultiplier("NonCorruptedItem"))
+	end)
+
 	it("multi-line rune mod", function()
 		-- Thruldana is Bow-only as well
 		local item = new("Item"):Item([[
@@ -1228,14 +1352,21 @@ describe("TestItemParse", function()
 			{enchant}{rune}Targets can be affected by +2 of your Poisons at the same time
 		]])
 		item:BuildAndParseRaw()
-		
+
 		assert.are.equals(2, #item.sockets)
 		assert.are.equals(2, #item.runeModLines)
-		
+
 	end)
 
 	it("loads Darkness Enthroned with two augment sockets", function()
-		local item = new("Item"):Item(data.uniques.belt[6])
+		local item
+		for _, rawUnique in ipairs(data.uniques.belt) do
+			if rawUnique:match("^Darkness Enthroned") then
+				item = new("Item"):Item(rawUnique)
+				break
+			end
+		end
+		assert.is_not_nil(item)
 
 		assert.are.equals("Darkness Enthroned, Fine Belt", item.name)
 		assert.are.equals(2, item.itemSocketCount)
@@ -1313,7 +1444,7 @@ describe("TestItemParse", function()
 			Item Level: 86
 			--------
 			+83 to Spirit (rune)
-			Idols socketed in this item gain the benefits of their Bonded modifiers (rune)
+			Other Idols socketed in this item gain the benefits of their Bonded modifiers (rune)
 			-1 to Spirit per 2 Levels (rune)
 			Bonded: +8% to Quality of all Skills (rune)
 			--------
@@ -1400,9 +1531,49 @@ describe("TestItemParse", function()
 		]])
 
 		assert.are.same({ "Soul Core of Ticaba" }, item.runes)
+		assert.are.equals(-100, item.runeModLines[1].modList[1].value.mod.value)
 		item:BuildAndParseRaw()
 		assert.are.same({ "Soul Core of Ticaba", "None", "None", "None", "None", "None" }, item.runes)
 		assert.are.equals("Hits against you have 100% reduced Critical Damage Bonus", item.runeModLines[1].line)
+		assert.are.equals(-100, item.runeModLines[1].modList[1].value.mod.value)
+
+		build.itemsTab:AddItem(item)
+		build.configTab.input.enemyCritChance = 100
+		build.configTab.input.enemyCritDamage = 50
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.are.equals(1, build.calcsTab.mainOutput.EnemyCritEffect)
+	end)
+
+	it("does not duplicate a Soul Core effect when the additional type is already the item's type", function()
+		local item = new("Item"):Item([[
+			Test Shield
+			Hardwood Targe
+			Sockets: S
+			Rune: Soul Core of Ticaba
+			This item gains bonuses from Socketed Soul Cores as though it was also a Shield
+		]])
+
+		assert.are.equals("Hits against you have 50% reduced Critical Damage Bonus", item.runeModLines[1].line)
+		item:BuildAndParseRaw()
+		assert.are.equals("Hits against you have 50% reduced Critical Damage Bonus", item.runeModLines[1].line)
+	end)
+
+	it("updates Atziri's Soul Core bonuses when the variant changes", function()
+		local item = new("Item"):Item(data.uniques.body[1])
+		item.runes = { "Soul Core of Ticaba" }
+		item.variantGroupSelections[1] = 4 -- Shield
+		item:BuildModList()
+		item:UpdateRunes()
+		item:BuildAndParseRaw()
+		assert.are.equals("Hits against you have 100% reduced Critical Damage Bonus", item.runeModLines[1].line)
+
+		item.variantGroupSelections[1] = 1 -- Helmet
+		item:BuildModList()
+		item:UpdateRunes()
+		item:BuildAndParseRaw()
+		assert.are.equals("Hits against you have 50% reduced Critical Damage Bonus", item.runeModLines[1].line)
 	end)
 
 	it("infers pasted Soul Core lines with socketed Soul Core effect", function()
@@ -1462,7 +1633,6 @@ describe("TestAdvancedItemParse #item", function()
 		assert.are.equals("Adds 8 to 13 Cold damage to Attacks", item.explicitModLines[1].line)
 	end)
 
-	-- GGG scales each mod line separately here, but PoB scales them both together, so this parsing is a bit wonky
 	it("parses multi-line mod", function()
 		local item = new("Item"):Item(raw([[
 			{ Prefix Modifier "Bishop's" (Tier: 3) — Life, Defences }
@@ -1470,11 +1640,14 @@ describe("TestAdvancedItemParse #item", function()
 			+31(26-32) to maximum Life
 		]], "Ancestral Tiara"))
 		assert.are.equals("LocalIncreasedEnergyShieldAndLife4", item.prefixes[1].modId)
-		assert.are.equals(0, item.prefixes[1].range)
+		-- Each line of the mod rolls separately
+		assert.are.same({ 0, 0.833333 }, item.prefixes[1].range)
 		assert.are.equals(0.833333, item.explicitModLines[2].range)
+		item:Craft()
+		assert.are.equals("+31 to maximum Life", item.explicitModLines[2].line)
 	end)
 
-	it("resets linePrefix", function() 
+	it("resets linePrefix", function()
 		local item = new("Item"):Item(raw([[
 			{ Prefix Modifier "Warlock's" (Tier: 4) — Mana, Damage, Caster }
 			32(30-37)% increased Spell Damage
@@ -1485,7 +1658,7 @@ describe("TestAdvancedItemParse #item", function()
 		assert.are_not.equals("mana", item.explicitModLines[3].modTags[1])
 	end)
 
-	it("resets linePostfix", function() 
+	it("resets linePostfix", function()
 		local item = new("Item"):Item(raw([[
 			{ Corruption Enhancement — Mana }
 			24(20-30)% increased Mana Regeneration Rate
@@ -1495,7 +1668,7 @@ describe("TestAdvancedItemParse #item", function()
 		assert.falsy(item.explicitModLines[1].enchant)
 	end)
 
-	it("parses vaaled catalyst", function() 
+	it("parses vaaled catalyst", function()
 		local item = new("Item"):Item(raw([[
 			Quality (Attribute Modifiers): +19% (augmented)
 			{ Unique Modifier — Attribute  — 19% Increased }
@@ -1508,7 +1681,7 @@ describe("TestAdvancedItemParse #item", function()
 		assert.are.equals(19, item.catalystQuality)
 	end)
 
-	it("parses vaaled catalyst within range", function() 
+	it("parses vaaled catalyst within range", function()
 		local item = new("Item"):Item(raw([[
 			Quality (Attribute Modifiers): +19% (augmented)
 			{ Unique Modifier — Attribute  — 19% Increased }
@@ -1574,7 +1747,7 @@ describe("TestAdvancedItemParse #item", function()
 			+8(6-10)% to Fire Resistance
 		]]))
 		assert.are.equals(8, item.enchantModLines[1].modList[1].value)
-		assert.are.equals("energyshield", item.enchantModLines[1].modTags[1])
+		assert.are.equals("energy_shield", item.enchantModLines[1].modTags[1])
 	end)
 
 	it("parses junk", function()
@@ -2076,7 +2249,7 @@ describe("TestAdvancedItemParse #item", function()
 
 		it("The Unborn Lich scales its desecrated mods #f", function()
 			local raw
-			for _, itemStr in ipairs(data.uniques.staff) do
+			for _, itemStr in ipairs(data.uniques.quarterstaff) do
 				if itemStr:find("Unborn Lich") then
 					raw = itemStr
 					break
@@ -2191,6 +2364,7 @@ describe("TestAdvancedItemParse #item", function()
 				assert.is_false(hasLineAnywhere(item, "Darkness howls"))
 				assert.is_false(hasLineAnywhere(item, "The moon listens"))
 				assert.are.equals("Grants Skill: Level 19 Discipline", item.implicitModLines[1].line)
+				assert.are.equals("Grants Skill: Level 19 Azmerian Wolf", item.implicitModLines[2].line)
 			end
 		end)
 

@@ -66,6 +66,9 @@ describe("Build display stats", function()
 	end)
 
 	it("identifies a modifier missing its source in the sidebar", function()
+		build.configTab.input.customMods = "+100 to Spirit"
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
 		local line = getSidebarLine("Total Spirit")
 		assert.is_not_nil(line)
 		build.calcsTab.mainEnv.player.modDB:NewMod("Spirit", "BASE", 12)
@@ -139,7 +142,7 @@ describe("Build display stats", function()
 
 		local actor = build.calcsTab.mainEnv.player
 		assert.is_true(actor.mainSkill.activeEffect.statSet.skillFlags.bothWeaponAttack)
-		assert.matches("Simultaneous hits from each weapon", table.concat(actor.breakdown.Speed, "\n"), nil, true)
+		assert.matches("Alternating both weapons", table.concat(actor.breakdown.Speed, "\n"), nil, true)
 		assert.matches("Both weapons", table.concat(actor.breakdown.PreEffectiveCritChance, "\n"), nil, true)
 		assert.matches("Both weapons", table.concat(actor.breakdown.CritChance, "\n"), nil, true)
 		assert.not_matches("Crit confirmation roll", table.concat(actor.breakdown.PreEffectiveCritChance, "\n"), nil, true)

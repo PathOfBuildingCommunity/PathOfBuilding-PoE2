@@ -3,7 +3,7 @@
 -- Dexterity support gems
 -- Skill data (c) Grinding Gear Games
 --
-			return function(skills, mod, flag, skill)
+return function(skills, mod, flag, skill)
 ---@cast mod SkillModFunction
 skills["SupportAdhesiveGrenadesPlayer"] = {
 	name = "Adhesive Grenades I",
@@ -22,11 +22,6 @@ skills["SupportAdhesiveGrenadesPlayer"] = {
 			label = "Adhesive Grenades I",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
-			statMap = {
-				["support_sticky_grenade_damage_+%_final"] = {
-					mod("Damage", "MORE", nil),
-				},
-			},
 			baseFlags = {
 			},
 			stats = {
@@ -56,8 +51,11 @@ skills["SupportAdhesiveGrenadesPlayerTwo"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
-				["support_sticky_grenade_damage_+%_final"] = {
-					mod("Damage", "MORE", nil),
+				["grenade_hit_damage_+%_final_per_500_ms_stopped_up_to_cap"] = {
+					mod("Damage", "MORE", nil, ModFlag.Hit, 0, { type = "Multiplier", var = "GrenadeStationarySeconds", limitVar = "GrenadeStationaryMaxHitDamage", limitTotal = true } ),
+				},
+				["grenade_hit_damage_+%_final_per_500_ms_stopped_cap"] = {
+					mod("Multiplier:GrenadeStationaryMaxHitDamage", "BASE", nil),
 				},
 			},
 			baseFlags = {
@@ -378,7 +376,7 @@ skills["SupportArakaalisLustPlayer"] = {
 				["support_debilitate_hit_damage_+%_final_per_poison_stack"] = {
 					mod("Damage", "MORE", nil, ModFlag.Hit, 0, { type = "Multiplier", actor = "enemy", var = "PoisonStacks", limitVar = "ArakaaliMaxHitDamage", limitTotal = true } ),
 				},
-				["support_debilitate_hit_damage_max_poison_stacks"] = {
+				["support_debilitate_hit_damage_+%_final_max"] = {
 					mod("Multiplier:ArakaaliMaxHitDamage", "BASE", nil),
 				},
 			},
@@ -675,7 +673,7 @@ skills["PlagueBurstPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "plague_burst",
 			baseFlags = {
-				area = true,
+				area = true, -- is_area_damage stat
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 18 },
@@ -814,10 +812,10 @@ skills["TriggeredCaltropsPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_caltrops",
 			baseFlags = {
-				attack = true,
-				projectile = true,
-				duration = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				duration = true, -- duration stat with Duration type
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
 			},
 			constantStats = {
 				{ "base_number_of_projectiles", 1 },
@@ -898,8 +896,8 @@ skills["SupportChainPlayer"] = {
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
-				["support_chain_hit_damage_+%_final"] = {
-					mod("Damage", "MORE", nil, ModFlag.Hit),
+				["support_chain_hit_damage_+%_final_after_chaining"] = {
+					mod("Damage", "MORE", nil, ModFlag.Hit, 0, { type = "StatThreshold", stat = "Chain", threshold = 1 } ),
 				},
 			},
 			baseFlags = {
@@ -934,8 +932,8 @@ skills["SupportChainPlayerTwo"] = {
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
-				["support_chain_hit_damage_+%_final"] = {
-					mod("Damage", "MORE", nil, ModFlag.Hit),
+				["support_chain_hit_damage_+%_final_after_chaining"] = {
+					mod("Damage", "MORE", nil, ModFlag.Hit, 0, { type = "StatThreshold", stat = "Chain", threshold = 1 } ),
 				},
 			},
 			baseFlags = {
@@ -970,8 +968,8 @@ skills["SupportChainPlayerThree"] = {
 			incrementalEffectiveness = 0.092720001935959,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
-				["support_chain_hit_damage_+%_final"] = {
-					mod("Damage", "MORE", nil, ModFlag.Hit),
+				["support_chain_hit_damage_+%_final_after_chaining"] = {
+					mod("Damage", "MORE", nil, ModFlag.Hit, 0, { type = "StatThreshold", stat = "Chain", threshold = 1 } ),
 				},
 			},
 			baseFlags = {
@@ -1135,7 +1133,7 @@ skills["TriggeredChargedMarkPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_charged_mark",
 			baseFlags = {
-				duration = true,
+				duration = true, -- duration stat with Duration type
 			},
 			constantStats = {
 				{ "chance_to_trigger_shocked_ground_on_mark_activated_%", 100 },
@@ -1616,7 +1614,7 @@ skills["SupportCullingStrikePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
-				["support_culling_strike_vs_rare_or_unique_enemy"] = {
+				["culling_strike_vs_rare_or_unique_enemy"] = {
 					mod("CanCull", "FLAG", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "RareOrUnique" }),
 				},
 			},
@@ -1649,7 +1647,7 @@ skills["SupportCullingStrikePlayerTwo"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
-				["support_culling_strike_vs_rare_or_unique_enemy"] = {
+				["culling_strike_vs_rare_or_unique_enemy"] = {
 					mod("CanCull", "FLAG", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "RareOrUnique" }),
 				},
 			},
@@ -1751,6 +1749,37 @@ skills["SupportDazePlayer"] = {
 			baseFlags = {
 			},
 			stats = {
+			},
+			levels = {
+				[1] = { actorLevel = 1, },
+			},
+		},
+	}
+}
+skills["SupportDazedBreakPlayer"] = {
+	name = "Break Posture",
+	description = "Supports Attacks that Hit, causing them to Daze targets when they fully Break Armour.",
+	color = 2,
+	support = true,
+	requireSkillTypes = { SkillType.Attack, SkillType.Hit, SkillType.AND, },
+	addSkillTypes = { },
+	excludeSkillTypes = { },
+	gemFamily = { "BreakPosture",},
+	levels = {
+		[1] = { levelRequirement = 0, },
+	},
+	statSets = {
+		[1] = {
+			label = "Break Posture",
+			incrementalEffectiveness = 0.054999999701977,
+			statDescriptionScope = "gem_stat_descriptions",
+			baseFlags = {
+			},
+			constantStats = {
+				{ "support_daze_break_duration_ms", 8000 },
+			},
+			stats = {
+				"support_apply_daze_on_armour_break",
 			},
 			levels = {
 				[1] = { actorLevel = 1, },
@@ -1923,9 +1952,6 @@ skills["SupportDelayedReactionPlayer"] = {
 			statMap = {
 				["support_sunblast_hazard_hazard_damage_+%_final"] = {
 					mod("Damage", "MORE", nil),
-				},
-				["support_sunblast_hazard_hazard_duration_+%_final"] = {
-					mod("Duration", "MORE", nil),
 				},
 			},
 			baseFlags = {
@@ -2171,8 +2197,8 @@ skills["TriggeredLightningDetonateDeadPlayer"] = {
 				},
 			},
 			baseFlags = {
-				area = true,
-				hit = true,
+				area = true, -- is_area_damage stat, Area type on a non-Hit spell, curse or offering
+				hit = true, -- area damage with a spell/secondary hit context but no hit type
 			},
 			baseMods = {
 				skill("explodeCorpse", true),
@@ -2399,9 +2425,8 @@ skills["TriggeredSupportFrozenSpiteIceFragmentPlayer"] = {
 				},
 			},
 			baseFlags = {
-				hit = true,
-				area = true,
-				projectile = true,
+				area = true, -- is_area_damage stat
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
 			},
 			baseMods = {
 				skill("explodeCorpse", true),
@@ -2660,10 +2685,8 @@ skills["SupportChargeInhibitionPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
-				["support_inhibitor_damage_+%_final_per_charge_type_or_infusion_type"] = {
-					mod("Damage", "MORE", nil, 0, 0, { type = "MultiplierThreshold", var = "FrenzyCharge", threshold = 1 }),
-					mod("Damage", "MORE", nil, 0, 0, { type = "MultiplierThreshold", var = "PowerCharge", threshold = 1 }),
-					mod("Damage", "MORE", nil, 0, 0, { type = "MultiplierThreshold", var = "EnduranceCharge", threshold = 1 }),
+				["support_charge_inhibitor_damage_+%_final_if_you_have_charge"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "MultiplierThreshold", varList = { "FrenzyCharge", "PowerCharge", "EnduranceCharge" }, threshold = 1 }),
 				},
 			},
 			baseFlags = {
@@ -2704,6 +2727,9 @@ skills["SupportInnervatePlayer"] = {
 				},
 				["support_innervate_buff_base_duration_ms"] = {
 					-- Display Only
+				},
+				["support_innervate_chance_to_shock_+%_final"] = {
+					mod("EnemyShockChance", "MORE", nil),
 				},
 			},
 			baseFlags = {
@@ -4071,8 +4097,8 @@ skills["TriggeredPoisonSporesPustulePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "poison_spore_support",
 			baseFlags = {
-				attack = true,
-				area = true,
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			constantStats = {
 				{ "skill_specific_stat_description_mode", 1 },
@@ -4367,6 +4393,9 @@ skills["SupportProjectileDecelerationPlayer"] = {
 				["support_slower_projectiles_projectile_speed_+%_final"] = {
 					mod("ProjectileSpeed", "MORE", nil),
 				},
+				["support_deceleration_projectile_damage_+%_final"] = {
+					mod("Damage", "MORE", ModFlag.Projectile),
+				},
 			},
 			baseFlags = {
 			},
@@ -4402,6 +4431,9 @@ skills["SupportProjectileDecelerationPlayerTwo"] = {
 			statMap = {
 				["support_slower_projectiles_projectile_speed_+%_final"] = {
 					mod("ProjectileSpeed", "MORE", nil),
+				},
+				["support_deceleration_projectile_damage_+%_final"] = {
+					mod("Damage", "MORE", ModFlag.Projectile),
 				},
 			},
 			baseFlags = {
@@ -4528,7 +4560,7 @@ skills["SupportPursuitPlayerTwo"] = {
 }
 skills["SupportPursuitPlayerThree"] = {
 	name = "Pursuit III",
-	description = "Supports Melee Attacks that Hit. Supported Skills deal more Melee damage if you have struck with a Projectile Attack Hit in the last two seconds, but cannot themselves deal Projectile damage.",
+	description = "Supports Melee Attacks that Hit. Supported Skills deal more Melee damage if you have struck with a Projectile Attack Hit in the last four seconds, but cannot themselves deal Projectile damage.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.Melee, SkillType.Hit, SkillType.AND, },
@@ -4544,7 +4576,7 @@ skills["SupportPursuitPlayerThree"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
-				["support_advancing_assault_melee_damage_+%_final_if_projectile_attack_damage_hit_in_past_2_seconds"] = {
+				["support_advancing_assault_melee_damage_+%_final_if_projectile_attack_damage_hit_in_past_4_seconds"] = {
 					mod("Damage", "MORE", nil, ModFlag.Melee, 0, { type = "Condition", var = "HitProjectileRecently" } ),
 				},
 				["support_advancing_assault_projectile_damage_+%_final"] = {
@@ -4884,7 +4916,7 @@ skills["SupportRetreatPlayerThree"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "gem_stat_descriptions",
 			statMap = {
-				["support_retreating_assault_projectile_damage_+%_final_if_melee_hit_in_past_2_seconds"] = {
+				["support_retreating_assault_projectile_damage_+%_final_if_melee_hit_in_past_4_seconds"] = {
 					mod("Damage", "MORE", nil, ModFlag.Projectile, 0, { type = "Condition", var = "HitMeleeRecently" } ),
 				},
 				["support_retreating_assault_melee_damage_+%_final"] = {
@@ -5349,7 +5381,7 @@ skills["SupportStreamlinedRoundsPlayer"] = {
 	excludeSkillTypes = { },
 	gemFamily = { "StreamlinedRounds",},
 	levels = {
-		[1] = { levelRequirement = 0, manaMultiplier = 20, },
+		[1] = { levelRequirement = 0, },
 	},
 	statSets = {
 		[1] = {
@@ -5408,6 +5440,9 @@ skills["SupportSwiftAfflictionPlayer"] = {
 				["support_rapid_decay_damage_over_time_+%_final"] = {
 					mod("Damage", "MORE", nil, ModFlag.Dot),
 				},
+				["support_swift_affliction_damaging_ailment_effect_+%_final"] = {
+					mod("AilmentMagnitude", "MORE", nil, 0, bit.bor(KeywordFlag.Poison, KeywordFlag.Bleed, KeywordFlag.Ignite)),
+				},
 			},
 			baseFlags = {
 			},
@@ -5444,6 +5479,9 @@ skills["SupportSwiftAfflictionPlayerTwo"] = {
 			statMap = {
 				["support_rapid_decay_damage_over_time_+%_final"] = {
 					mod("Damage", "MORE", nil, ModFlag.Dot),
+				},
+				["support_swift_affliction_damaging_ailment_effect_+%_final"] = {
+					mod("AilmentMagnitude", "MORE", nil, 0, bit.bor(KeywordFlag.Poison, KeywordFlag.Bleed, KeywordFlag.Ignite)),
 				},
 			},
 			baseFlags = {
@@ -5863,9 +5901,6 @@ skills["SupportWindowOfOpportunityPlayerTwo"] = {
 				["support_window_of_opportunity_perfect_timing_damage_+%_final"] = {
 					mod("Damage", "MORE", nil, 0, 0, { type = "Condition", var = "PerfectTiming" }),
 				},
-				["gain_%_of_evasion_as_deflection_rating_on_perfect_timing_for_8_seconds"] = {
-					mod("EvasionGainAsDeflection", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff", effectName = "Window of Opportunity II" }),
-				},
 			},
 			baseFlags = {
 			},
@@ -5955,8 +5990,8 @@ skills["TriggeredBladePillarOnHitPlayer"] = {
 		["One Hand Axe"] = true,
 		["One Hand Mace"] = true,
 		["One Hand Sword"] = true,
+		["Quarterstaff"] = true,
 		["Spear"] = true,
-		["Staff"] = true,
 		["Talisman"] = true,
 		["Two Hand Axe"] = true,
 		["Two Hand Mace"] = true,
@@ -6015,12 +6050,16 @@ skills["TriggeredBladePillarOnHitPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_blade_pillar_statset_0",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				duration = true, -- duration stat with Duration type
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 8000 },
 				{ "base_secondary_skill_effect_duration", 4000 },
 				{ "active_skill_base_area_of_effect_radius", 10 },
-				{ "base_maximum_number_of_blade_pillars_allowed", 10 },
+				{ "base_maximum_number_of_blade_pillars_allowed", 12 },
 			},
 			stats = {
 				"is_area_damage",
@@ -6077,11 +6116,13 @@ skills["TriggeredBladePillarOnHitPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_blade_pillar_statset_1",
 			baseFlags = {
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				duration = true, -- duration stat with Duration type
 			},
 			constantStats = {
 				{ "base_skill_effect_duration", 8000 },
 				{ "base_secondary_skill_effect_duration", 4000 },
-				{ "base_maximum_number_of_blade_pillars_allowed", 10 },
+				{ "base_maximum_number_of_blade_pillars_allowed", 12 },
 				{ "blade_pillar_number_of_beams_to_create", 3 },
 				{ "active_skill_base_area_of_effect_radius", 35 },
 				{ "active_skill_base_physical_damage_%_to_convert_to_lightning", 100 },
@@ -6315,6 +6356,8 @@ skills["CloudOfVipersAttackPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "cloud_of_vipers",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
 			},
 			constantStats = {
 				{ "cloud_of_vipers_maximum_number_of_vipers_allowed", 2 },
@@ -6432,6 +6475,8 @@ skills["CloudOfVipersSpellPlayer"] = {
 			damageIncrementalEffectiveness = 0.0096000004559755,
 			statDescriptionScope = "cloud_of_vipers",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				spell = true, -- Spell type, support-granted non-attack with SpellHit context
 			},
 			constantStats = {
 				{ "cloud_of_vipers_maximum_number_of_vipers_allowed", 2 },
@@ -6678,13 +6723,16 @@ skills["TriggeredSupportDismemberPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "ballistic_flesh_chunks",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 15 },
 				{ "base_skill_detonation_time", 1500 },
 				{ "base_number_of_projectiles", 1 },
 				{ "skill_fragment_min_firing_distance", 1 },
-				{ "skill_fragment_max_firing_distance", 35 },
+				{ "skill_fragment_max_firing_distance", 25 },
 				{ "skill_fragment_auto_aim_roll_fudge", 2 },
 				{ "unique_monster_additional_flesh_chunk_projectiles", 3 },
 				{ "rare_monster_additional_flesh_chunk_projectiles", 2 },
@@ -6920,6 +6968,9 @@ skills["TriggeredExplosiveRetreatPlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "cluster_trap",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				projectile = true, -- base_is_projectile stat on a hit/projectile skill
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 15 },
@@ -7021,7 +7072,7 @@ skills["SupportFrenzyOnDismemberPlayer"] = {
 }
 skills["SupportGalvanisingBladesPlayer"] = {
 	name = "Galvanising Blades I",
-	description = "Supports Buried Blade skills, causing you and Allies to gain damage from neaby supported  Buried Blades.",
+	description = "Supports Buried Blade skills, causing you and Allies to gain damage from nearby supported  Buried Blades.",
 	color = 2,
 	support = true,
 	requireSkillTypes = { SkillType.CreatesBuriedBlades, SkillType.BuriedBlade, },
@@ -7204,6 +7255,9 @@ skills["TriggeredImpalingBladePlayer"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_impaling_blade",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 40 },
@@ -7347,6 +7401,9 @@ skills["TriggeredImpalingBladePlayerTwo"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_impaling_blade",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 40 },
@@ -7491,6 +7548,9 @@ skills["TriggeredImpalingBladePlayerThree"] = {
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "triggered_impaling_blade",
 			baseFlags = {
+				area = true, -- is_area_damage stat
+				attack = true, -- Attack type without Spell or NonWeaponAttack
+				melee = true, -- melee attack type or stat, and not a projectile
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 45 },
@@ -7581,10 +7641,10 @@ skills["SupportLightningInhibitionPlayer"] = {
 }
 skills["SupportMultiTrapPlayer"] = {
 	name = "Multitrap",
-	description = "Supports Trap Skills, making them throw an additional Trap but deal less damage. Each Trap thrown spends a Cooldown use.",
+	description = "Supports Trap Skills, making them throw additional Traps but have one less Cooldown use. This can cause the Skill to become unusable if it has no Cooldown uses.",
 	color = 2,
 	support = true,
-	requireSkillTypes = { SkillType.ThrowsTrap, },
+	requireSkillTypes = { SkillType.ThrowsTrap, SkillType.TriggeredByTrap, },
 	addSkillTypes = { },
 	excludeSkillTypes = { },
 	gemFamily = { "Multitrap",},
@@ -7599,8 +7659,9 @@ skills["SupportMultiTrapPlayer"] = {
 			baseFlags = {
 			},
 			constantStats = {
-				{ "base_number_of_additional_traps_to_attempt_to_throw", 1 },
-				{ "support_clustertrap_damage_+%_final", -30 },
+				{ "base_number_of_additional_traps_to_attempt_to_throw", 2 },
+				{ "base_added_cooldown_count", -1 },
+				{ "support_multithrow_damage_+%_final", -20 },
 			},
 			stats = {
 			},
@@ -8176,4 +8237,4 @@ skills["SupportWindBladesPlayer"] = {
 		},
 	}
 }
-			end
+end

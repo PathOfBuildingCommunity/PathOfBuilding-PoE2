@@ -22,7 +22,11 @@ local tradeCategoryNames = {
 	["Gloves"] = { "Gloves: Armour", "Gloves: Armour/Energy Shield", "Gloves: Armour/Evasion", "Gloves: Armour/Evasion/Energy Shield", "Gloves: Energy Shield", "Gloves: Evasion", "Gloves: Evasion/Energy Shield" },
 	["Boots"] = { "Boots", "Boots: Armour", "Boots: Armour/Energy Shield", "Boots: Armour/Evasion", "Boots: Armour/Evasion/Energy Shield", "Boots: Energy Shield", "Boots: Evasion", "Boots: Evasion/Energy Shield" },
 	["Quiver"] = { "Quiver" },
-	["Shield"] = { "Shield", "Shield: Armour", "Shield: Armour/Energy Shield", "Shield: Armour/Evasion", "Shield: Evasion" },
+	["Shield"] = { "Targe", "Targe: Armour/Evasion", "Tower Shield", "Tower Shield: Armour", "Crest Shield", "Crest Shield: Armour/Energy Shield", "Buckler", "Buckler: Evasion" },
+	["Targe"] = { "Targe", "Targe: Armour/Evasion" },
+	["TowerShield"] = { "Tower Shield", "Tower Shield: Armour" },
+	["CrestShield"] = { "Crest Shield", "Crest Shield: Armour/Energy Shield" },
+	["Buckler"] = { "Buckler", "Buckler: Evasion" },
 	["Focus"] = { "Focus" },
 	["1HWeapon"] = { "Wand", "Sceptre" },
 	["2HWeapon"] = { "Staff" },
@@ -35,7 +39,7 @@ local tradeCategoryNames = {
 	["Claw"] = { "Claw" },
 	["Talisman"] = { "Talisman" },
 	["Staff"] = { "Staff" },
-	["Quarterstaff"] = { "Staff: Warstaff" },
+	["Quarterstaff"] = { "Quarterstaff" },
 	["Bow"] = { "Bow" },
 	["Crossbow"] = { "Crossbow"},
 	["2HAxe"] = { "Two Hand Axe" },
@@ -107,6 +111,7 @@ local function getStatEntries(modType)
 		["Rune"] = "rune",
 		["HeartOfTheWell"] = "explicit",
 		["AgainstTheDarkness"] = "explicit",
+		["PaleSovereignsDemand"] = "explicit",
 		["pseudo"] = "pseudo",
 		["Enchant"] = "enchant",
 	}
@@ -229,6 +234,14 @@ function TradeQueryGeneratorClass:ProcessMod(mod, itemCategoriesMask, itemCatego
 		-- still get parsed correctly if we combine them, and that makes it
 		-- simpler to process them
 		local modLine = table.concat(modLines, " ")
+		-- Mods whose value is shown as a name have a trade stat for each name, e.g. explicit.stat_264262054|1 for "Legacy of Amethyst"
+		local lookupOptions = itemLib.getLookupOptions(modLine)
+		if lookupOptions then
+			for _, option in ipairs(lookupOptions) do
+				self:ProcessMod({ type = mod.type, weightKey = mod.weightKey, weightVal = mod.weightVal, tradeHashes = { [tradeHash .. "|" .. option.index] = { option.line } } }, itemCategoriesMask, itemCategoriesOverride)
+			end
+			goto nextModLine
+		end
 		if modLine:find("Grants Level") or modLine:find("inflict Decay") then -- skip mods that grant skills / decay, as they will often be overwhelmingly powerful but don't actually fit into the build
 			goto nextModLine
 		end
@@ -260,11 +273,19 @@ function TradeQueryGeneratorClass:ProcessMod(mod, itemCategoriesMask, itemCatego
 			for _, v in ipairs(getStatEntries(modType) or {}) do
 				-- prefix removed
 				local ids = v.id:gsub(".+..stat_", "").."|"
-				-- split by non-integer
-				for id in ids:gmatch("%d+") do
-					if tradeHashStr == id then
+				if tradeHashStr:find("|", 1, true) then
+					-- an option of a stat must match exactly
+					if ids == tradeHashStr .. "|" then
 						entry = v
 						goto finish
+					end
+				else
+					-- split by non-integer
+					for id in ids:gmatch("%d+") do
+						if tradeHashStr == id then
+							entry = v
+							goto finish
+						end
 					end
 				end
 			end
@@ -393,6 +414,7 @@ function TradeQueryGeneratorClass:InitMods()
 		return
 	end
 
+	ConPrintf("Regenerating QueryMods.lua")
 	-- Download stats JSON from GGG API. Do not use launch:DownloadPage here as it is async, and QueryMods.lua must use the freshly downloaded stats.
 	local tradeStats = ""
 	local easy = curl.easy()
@@ -439,6 +461,7 @@ function TradeQueryGeneratorClass:BuildModData(queryModFilePath)
 		["Rune"] = { },
 		["HeartOfTheWell"] = { },
 		["AgainstTheDarkness"] = { },
+		["PaleSovereignsDemand"] = { },
 	}
 
 	-- create mask for regular mods
@@ -449,6 +472,7 @@ function TradeQueryGeneratorClass:BuildModData(queryModFilePath)
 
 	self:GenerateModData(data.itemMods.Item, regularItemMask)
 	self:GenerateModData(data.itemMods.Desecrated, regularItemMask)
+	self:GenerateModData(data.itemMods.Bloodmarked, regularItemMask)
 	self:GenerateModData(data.itemMods.Corruption, regularItemMask)
 	self:GenerateModData(data.itemMods.Jewel, { ["BaseJewel"] = true, ["AnyJewel"] = true, ["RadiusJewel"] = true })
 	self:GenerateModData(data.itemMods.Flask, { ["LifeFlask"] = true, ["ManaFlask"] = true })
@@ -532,6 +556,14 @@ function TradeQueryGeneratorClass:BuildModData(queryModFilePath)
 	end
 	self:GenerateModData(darknessMods, { ["RadiusJewel"] = true, ["AnyJewel"] = true }, { ["AnyJewel"] = "AnyJewel" })
 
+	-- pale sovereign's demand affinities. the trade ids end with "|[affinity index]"
+	for _, entry in ipairs(getStatEntries("PaleSovereignsDemand") or {}) do
+		local affinity = entry.text:match("^Grants (.+ Affinity)$")
+		if affinity and data.affinities[affinity:lower()] then
+			self.modData.PaleSovereignsDemand[entry.id] = { tradeMod = entry, specialCaseData = { }, AnyJewel = { min = 1, max = 1 } }
+		end
+	end
+
 	-- implicit mods
 	for baseName, entry in pairsSortByKey(data.itemBases) do
 		if entry.implicit ~= nil and entry.type ~= "Transcendent Limb" then
@@ -604,7 +636,7 @@ function TradeQueryGeneratorClass:BuildModData(queryModFilePath)
 				if runeCategories[slotType] then
 					self:ProcessMod(mod, regularItemMask, runeCategories[slotType])
 				elseif slotType == "armour" then
-					self:ProcessMod(mod, regularItemMask, { ["Shield"] = true, ["Chest"] = true, ["Helmet"] = true, ["Gloves"] = true, ["Boots"] = true, ["Focus"] = true })
+					self:ProcessMod(mod, regularItemMask, { ["Shield"] = true, ["Targe"] = true, ["TowerShield"] = true, ["CrestShield"] = true, ["Buckler"] = true, ["Chest"] = true, ["Helmet"] = true, ["Gloves"] = true, ["Boots"] = true, ["Focus"] = true })
 				elseif slotType == "caster" then
 					self:ProcessMod(mod, regularItemMask, { ["Wand"] = true, ["Staff"] = true })
 				else
@@ -612,8 +644,7 @@ function TradeQueryGeneratorClass:BuildModData(queryModFilePath)
 					local matchedCategories = {}
 					for category, categoryOptions in pairs(tradeCategoryNames) do
 						for _, opt in ipairs(categoryOptions) do
-							-- warstaves have inconsistent naming and need special handling
-							if opt:lower() == slotType or ((opt == "Staff: Warstaff") and (slotType == "warstaff")) then
+							if opt:lower() == slotType then
 								matchedCategories[category] = true
 							end
 						end
@@ -783,6 +814,8 @@ end
 
 local currencyTable = {
 	{ name = "Exalted Orb Equivalent", id = nil },
+	{ name = "Exalted, Chaos, or Divine", id = "exalted_chaos_divine" },
+	{ name = "Exalted or Divine Orbs", id = "exalted_divine" },
 	{ name = "Exalted Orb", id = "exalted" },
 	{ name = "Chaos Orb", id = "chaos" },
 	{ name = "Divine Orb", id = "divine" },
@@ -843,6 +876,18 @@ function TradeQueryGeneratorClass:StartQuery(slot, options)
 					type = "Time-Lost Diamond"
 				},
 				AgainstTheDarkness = true
+			}
+			itemCategory = "AnyJewel"
+			itemCategoryQueryStr = "jewel"
+		end
+		if options.special.itemName == "Pale Sovereign's Demand" then
+			special = {
+				queryFilters = {},
+				queryExtra = {
+					name = options.special.itemName,
+					type = "Diamond"
+				},
+				PaleSovereignsDemand = true
 			}
 			itemCategory = "AnyJewel"
 			itemCategoryQueryStr = "jewel"
@@ -919,6 +964,10 @@ function TradeQueryGeneratorClass:ExecuteQuery()
 		if self.calcContext.options.includeCorrupted then
 			self:GenerateModWeights(self.modData["Corrupted"])
 		end
+		return
+	end
+	if self.calcContext.special.PaleSovereignsDemand then
+		self:GenerateModWeights(self.modData.PaleSovereignsDemand)
 		return
 	end
 
@@ -1021,8 +1070,6 @@ function TradeQueryGeneratorClass:FinishQuery()
 	local weightGroup = queryTable.stats[1]
 	local andGroup = queryTable.stats[2]
 	local notGroup = queryTable.stats[3]
-	-- the trade site has a maximum complexity of 200 for each query. our baseline is 54 for the weighted sum group, 4 for the rarity filter plus category, and 4 for the and group
-	local complexityBudget = 200 - 54 - 4 - 4
 
 	local pseudoMap = {
 		-- pseudo stats are disabled for PoE2 due to the trade site counting augment mods in them,
@@ -1075,22 +1122,18 @@ function TradeQueryGeneratorClass:FinishQuery()
 	end
 
 	for k, v in pairs(self.calcContext.special.queryExtra or {}) do
-		complexityBudget = complexityBudget - 2
 		queryTable[k] = v
 	end
 
 	-- and filters specified by the user
 	for _, entry in ipairs(requiredMods) do
-		complexityBudget = complexityBudget - 4
 		t_insert(andGroup.filters, { id = entry.tradeId, value = { min = entry.value } })
 	end
 	for _, entry in ipairs(blockedMods) do
-		complexityBudget = complexityBudget - 4
 		t_insert(notGroup.filters, { id = entry.tradeId, value = { min = entry.value } })
 	end
 	local options = self.calcContext.options
 	if not options.includeMirrored then
-		complexityBudget = complexityBudget - 3
 		queryTable.filters.misc_filters = {
 			disabled = false,
 			filters = {
@@ -1099,8 +1142,8 @@ function TradeQueryGeneratorClass:FinishQuery()
 		}
 	end
 
-	if options.maxPrice and options.maxPrice > 0 then
-		complexityBudget = complexityBudget - 3
+	local maxPrice = options.maxPrice and options.maxPrice > 0 and options.maxPrice or nil
+	if maxPrice or options.maxPriceType then
 		queryTable.filters.trade_filters = {
 			filters = {
 				price = {
@@ -1112,11 +1155,9 @@ function TradeQueryGeneratorClass:FinishQuery()
 	end
 
 	if options.account then
-		complexityBudget = complexityBudget - 3
 		queryTable.filters.trade_filters.filters.account = { input = options.account }
 	end
 	if options.maxLevel and options.maxLevel > 0 then
-		complexityBudget = complexityBudget - 3
 		queryTable.filters.req_filters = {
 			disabled = false,
 			filters = {
@@ -1128,7 +1169,6 @@ function TradeQueryGeneratorClass:FinishQuery()
 	end
 
 	if options.sockets and options.sockets > 0 then
-		complexityBudget = complexityBudget - 3
 		queryTable.filters.equipment_filters = {
 			disabled = false,
 			filters = {
@@ -1138,13 +1178,18 @@ function TradeQueryGeneratorClass:FinishQuery()
 			}
 		}
 	end
+	if options.minWard and options.minWard > 0 then
+		queryTable.filters.equipment_filters = queryTable.filters.equipment_filters or { disabled = false, filters = {} }
+		queryTable.filters.equipment_filters.filters.ward = { min = options.minWard }
+	end
 
+	-- fill the remaining complexity with weights, leaving room for the exact search price filter
+	local complexityBudget = tradeHelpers.maxQueryComplexity - tradeHelpers.getQueryComplexity(queryTable) - 5
 	for _, entry in ipairs(statFilters) do
-		-- leave some room for the exact search account name and price query
-		if complexityBudget < 8 then
+		if complexityBudget < tradeHelpers.filterComplexity then
 			break
 		end
-		complexityBudget = complexityBudget - 4
+		complexityBudget = complexityBudget - tradeHelpers.filterComplexity
 		t_insert(weightGroup.filters, entry)
 	end
 	local errMsg = nil
@@ -1160,9 +1205,32 @@ function TradeQueryGeneratorClass:FinishQuery()
 	main:ClosePopup()
 end
 
+-- The query options are only remembered while searching for the same item. The behaviours used
+-- on results are not reset here, as a previous search might still be waiting for its results
+function TradeQueryGeneratorClass:ResetLastOptions()
+	self.lastIncludeCorrupted = nil
+	self.lastIncludeMirrored = nil
+	self.lastAugmentBehaviourIdx = nil
+	self.lastAnointBehaviourIdx = nil
+	self.lastJewelType = nil
+	self.lastMaxPrice = nil
+	self.lastMaxPriceTypeIndex = nil
+	self.lastMaxLevel = nil
+	self.lastMinWard = nil
+	self.lastSockets = nil
+	self.lastRequiredMods = nil
+	self.lastBlockedMods = nil
+end
+
 function TradeQueryGeneratorClass:RequestQuery(slot, context, statWeights, callback)
 	self.requesterCallback = callback
 	self.requesterContext = context
+
+	local itemKey = s_format("%s:%s:%s", context.slotTbl.slotName, slot and slot.slotName or "", slot and slot.selItemId or "")
+	if self.lastItemKey ~= itemKey then
+		self.lastItemKey = itemKey
+		self:ResetLastOptions()
+	end
 
 	local controls = { }
 	local options = { }
@@ -1190,7 +1258,7 @@ function TradeQueryGeneratorClass:RequestQuery(slot, context, statWeights, callb
 	updateLastAnchor(controls.includeMirrored)
 
 	-- there are also some exceptions like the darkness enthroned belt, but runes on these are not yet working pob
-	local isAugmentableSlot = slot and (slot.slotName:find("Weapon 1") or slot.slotName:find("Weapon 2") or slot.slotName:find("Helmet") or slot.slotName:find("Body Armour") or slot.slotName:find("Gloves") or slot.slotName:find("Boots"))
+	local isAugmentableSlot = slot and not isJewelSlot and (slot.slotName:find("Weapon 1") or slot.slotName:find("Weapon 2") or slot.slotName:find("Helmet") or slot.slotName:find("Body Armour") or slot.slotName:find("Gloves") or slot.slotName:find("Boots"))
 	if isAugmentableSlot then
 		local augmentTooltip = [[Controls how augments are used in the search.
 
@@ -1208,7 +1276,7 @@ Remove: augments are completely ignored, and removed from items.]]
 		updateLastAnchor(controls.augmentBehaviour)
 	end
 
-	local isAmulet = slot and (slot.slotName:find("Amulet"))
+	local isAmulet = slot and slot.slotName == "Amulet"
 	if isAmulet then
 		local augmentTooltip = [[Controls how anoints are used in the search.
 
@@ -1230,7 +1298,7 @@ Remove: anoints are completely ignored, and removed from items.]]
 		options.special = { itemName = context.slotTbl.slotName }
 	end
 
-	if context.slotTbl.slotName == "Megalomaniac" or context.slotTbl.slotName == "Heart of the Well" or context.slotTbl.slotName == "Against the Darkness" then
+	if context.slotTbl.slotName == "Megalomaniac" or context.slotTbl.slotName == "Heart of the Well" or context.slotTbl.slotName == "Against the Darkness" or context.slotTbl.slotName == "Pale Sovereign's Demand" then
 		local activeSocketList = { }
 		for nodeId, jewelSlot in pairs(self.itemsTab.sockets) do
 			if not jewelSlot.inactive and not self.itemsTab.build.spec.nodes[nodeId].containJewelSocket then
@@ -1270,7 +1338,7 @@ Remove: anoints are completely ignored, and removed from items.]]
 	end
 	controls.maxPrice = new("EditControl"):EditControl({ "TOPLEFT", lastItemAnchor, "BOTTOMLEFT" }, { 0, 5, 70, 18 }, nil, nil, "%D")
 	controls.maxPrice.buf = self.lastMaxPrice and tostring(self.lastMaxPrice) or ""
-	controls.maxPriceType = new("DropDownControl"):DropDownControl({ "LEFT", controls.maxPrice, "RIGHT" }, { 5, 0, 150, 18 }, currencyDropdownNames, nil, "The trade site will filter out listings with other currencies,\nif anything other than \"Exalted Orb Equivalent\" is chosen and a maximum is specified.")
+	controls.maxPriceType = new("DropDownControl"):DropDownControl({ "LEFT", controls.maxPrice, "RIGHT" }, { 5, 0, 165, 18 }, currencyDropdownNames, nil, "The trade site will filter out listings with other currencies,\nif anything other than \"Exalted Orb Equivalent\" is chosen.")
 	controls.maxPriceType.selIndex = self.lastMaxPriceTypeIndex or 1
 	controls.maxPriceLabel = new("LabelControl"):LabelControl({ "RIGHT", controls.maxPrice, "LEFT" }, { -5, 0, 0, 16 }, "^7Max Price:")
 	updateLastAnchor(controls.maxPrice)
@@ -1279,6 +1347,18 @@ Remove: anoints are completely ignored, and removed from items.]]
 	controls.maxLevel.buf = self.lastMaxLevel and tostring(self.lastMaxLevel) or ""
 	controls.maxLevelLabel = new("LabelControl"):LabelControl({ "RIGHT", controls.maxLevel, "LEFT" }, { -5, 0, 0, 16 }, "Max Level:")
 	updateLastAnchor(controls.maxLevel)
+
+	local slotName = slot and slot.slotName or ""
+	local existingItem = slot and self.itemsTab.items[slot.selItemId]
+	local category = slot and tradeHelpers.getTradeCategory(slotName, existingItem)
+	if slotName == "Helmet" or slotName == "Body Armour" or slotName == "Gloves" or slotName == "Boots"
+		or category == "armour.focus" or (existingItem and existingItem.base.tags.shield) then
+		controls.minWard = new("EditControl"):EditControl({ "TOPLEFT", lastItemAnchor, "BOTTOMLEFT" }, { 0, 5, 100, 18 }, nil, nil, "%D")
+		controls.minWard.buf = self.lastMinWard and tostring(self.lastMinWard) or ""
+		controls.minWard.tooltipText = "Minimum Runic Ward on the item, including local modifiers and maximum quality."
+		controls.minWardLabel = new("LabelControl"):LabelControl({ "RIGHT", controls.minWard, "LEFT" }, { -5, 0, 0, 16 }, "Min Runic Ward:")
+		updateLastAnchor(controls.minWard)
+	end
 
 	-- basic filtering by slot for sockets Megalomaniac does not have slot and Sockets use "Jewel nodeId"
 	if slot and not isJewelSlot and not slot.slotName:find("Flask") and not slot.slotName:find("Belt") and not slot.slotName:find("Ring") and not slot.slotName:find("Amulet") and not slot.slotName:find("Charm") then
@@ -1335,12 +1415,16 @@ Remove: anoints are completely ignored, and removed from items.]]
 			self.lastAugmentBehaviour = controls.augmentBehaviour:GetSelValue()
 			-- whether weights should be generated
 			options.includeRunes = controls.augmentBehaviour:GetSelValue() == "Keep"
+		else
+			self.lastAugmentBehaviour = nil
 		end
 		if controls.anointBehaviour then
 			-- remember setting
 			self.lastAnointBehaviourIdx = controls.anointBehaviour.selIndex
 			-- used by TradeQuery to change anoints accordingly
 			self.lastAnointBehaviour = controls.anointBehaviour:GetSelValue()
+		else
+			self.lastAnointBehaviour = nil
 		end
 		if controls.jewelType then
 			self.lastJewelType = controls.jewelType.selIndex
@@ -1360,6 +1444,10 @@ Remove: anoints are completely ignored, and removed from items.]]
 			options.maxLevel = tonumber(controls.maxLevel.buf)
 			self.lastMaxLevel = options.maxLevel
 		end
+		if controls.minWard then
+			options.minWard = tonumber(controls.minWard.buf)
+			self.lastMinWard = options.minWard
+		end
 		if controls.sockets and controls.sockets.buf then
 			options.sockets = tonumber(controls.sockets.buf)
 			self.lastSockets = options.sockets
@@ -1370,6 +1458,8 @@ Remove: anoints are completely ignored, and removed from items.]]
 		if #notMods > 0 then
 			options.blockedMods = copyTable(notMods)
 		end
+		self.lastRequiredMods = copyTable(selectedMods)
+		self.lastBlockedMods = copyTable(notMods)
 		options.statWeights = statWeights
 
 		self:StartQuery(slot, options)
@@ -1456,10 +1546,13 @@ Remove: anoints are completely ignored, and removed from items.]]
 	-- stats fit in the weighted sum, and this means a static popup size is ok
 	local maxSelectors = 5
 	-- set mod selector dropdown labels, adjust width, and possibly change the mod list
-	local function setModSelectors(controls, modList, prefix, selectedList)
-		-- reset selections
+	local function setModSelectors(controls, modList, prefix, selectedList, lastSelectedList)
+		-- reset selections to the last used ones, if any
 		if modList then
 			wipeTable(selectedList)
+			for i, mod in ipairs(lastSelectedList or { }) do
+				selectedList[i] = copyTable(mod)
+			end
 		end
 		for i = 1, maxSelectors do
 			local mod = selectedList[i]
@@ -1480,8 +1573,10 @@ Remove: anoints are completely ignored, and removed from items.]]
 		end
 	end
 	function setAllModSelectors()
-		setModSelectors(controls, getModList("^7+ Add Required Stat"), "modSelector", selectedMods)
-		setModSelectors(controls, getModList("^7+ Add Blocked Stat"), "modNotSelector", notMods)
+		-- base and radius jewels have different mods
+		local canRestore = not controls.jewelType or controls.jewelType.selIndex == self.lastJewelType
+		setModSelectors(controls, getModList("^7+ Add Required Stat"), "modSelector", selectedMods, canRestore and self.lastRequiredMods)
+		setModSelectors(controls, getModList("^7+ Add Blocked Stat"), "modNotSelector", notMods, canRestore and self.lastBlockedMods)
 	end
 
 	local function createDropdownRow(selectedList, prefix, i)

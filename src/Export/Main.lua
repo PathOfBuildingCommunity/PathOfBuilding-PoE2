@@ -121,14 +121,10 @@ function main:Init()
 				else
 					printf("Unknown directive '%s'", spec)
 				end
+			elseif line == "" then
+				out:write("\n")
 			else
-				if line:match("^%-%-") or line:match("^local") or line == "" then
-					out:write(line, "\n")
-				elseif line:match("^legacy") then
-					out:write("\t"..line, ",\n")
-				else
-					out:write("\t\t\t"..line, "\n")
-				end
+				out:write(string.rep("\t", state.indent or 0), line, "\n")
 			end
 		end
 		out:close()
@@ -390,6 +386,9 @@ function main:LoadDatSource(value)
 	local reExportState = self.reExportGGPKData
 	self.reExportGGPKData = true
 	self.datSource = value
+	self.treeCacheExtract = nil
+	self.skillAssetCacheExtract = nil
+	self.assetCacheExtract = nil
 	local out = io.open(self.datSource.spec..(self.datSource.spec:match("%.lua$") and "" or ".lua"), "w")
 	out:write('return ')
 	writeLuaTable(out, self.datSpecs, 1)

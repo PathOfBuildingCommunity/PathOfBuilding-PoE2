@@ -331,6 +331,15 @@ return {
 				["type"] = "enchant",
 			},
 		},
+		["10048"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|10048",
+				["text"] = "Allocates Greatsword",
+				["type"] = "enchant",
+			},
+		},
 		["10169"] = {
 			["specialCaseData"] = {
 			},
@@ -544,6 +553,15 @@ return {
 			["tradeMod"] = {
 				["id"] = "enchant.stat_2954116742|11526",
 				["text"] = "Allocates Sniper",
+				["type"] = "enchant",
+			},
+		},
+		["1155"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|1155",
+				["text"] = "Allocates Devastation",
 				["type"] = "enchant",
 			},
 		},
@@ -835,6 +853,15 @@ return {
 				["type"] = "enchant",
 			},
 		},
+		["1403"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|1403",
+				["text"] = "Allocates Mechanical Genius",
+				["type"] = "enchant",
+			},
+		},
 		["1420"] = {
 			["specialCaseData"] = {
 			},
@@ -868,6 +895,15 @@ return {
 			["tradeMod"] = {
 				["id"] = "enchant.stat_2954116742|14294",
 				["text"] = "Allocates Sacrificial Blood",
+				["type"] = "enchant",
+			},
+		},
+		["143"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|143",
+				["text"] = "Allocates Blackfire Brew",
 				["type"] = "enchant",
 			},
 		},
@@ -907,12 +943,30 @@ return {
 				["type"] = "enchant",
 			},
 		},
+		["14559"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|14559",
+				["text"] = "Allocates Prospero's Due",
+				["type"] = "enchant",
+			},
+		},
 		["14602"] = {
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
 				["id"] = "enchant.stat_2954116742|14602",
 				["text"] = "Allocates Specialised Shots",
+				["type"] = "enchant",
+			},
+		},
+		["1466"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|1466",
+				["text"] = "Allocates Clawed Hammer",
 				["type"] = "enchant",
 			},
 		},
@@ -940,6 +994,15 @@ return {
 			["tradeMod"] = {
 				["id"] = "enchant.stat_2954116742|14799",
 				["text"] = "Allocates Necrolyte",
+				["type"] = "enchant",
+			},
+		},
+		["14865"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|14865",
+				["text"] = "Allocates Grandstanding",
 				["type"] = "enchant",
 			},
 		},
@@ -1006,12 +1069,30 @@ return {
 				["type"] = "enchant",
 			},
 		},
+		["15287"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|15287",
+				["text"] = "Allocates Might of the Ossuary",
+				["type"] = "enchant",
+			},
+		},
 		["15374"] = {
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
 				["id"] = "enchant.stat_2954116742|15374",
 				["text"] = "Allocates Hale Heart",
+				["type"] = "enchant",
+			},
+		},
+		["15435"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|15435",
+				["text"] = "Allocates Perpetual Motion",
 				["type"] = "enchant",
 			},
 		},
@@ -1060,6 +1141,15 @@ return {
 				["type"] = "enchant",
 			},
 		},
+		["15740"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|15740",
+				["text"] = "Allocates Conjurer's Cocktail",
+				["type"] = "enchant",
+			},
+		},
 		["15825"] = {
 			["specialCaseData"] = {
 			},
@@ -1075,6 +1165,15 @@ return {
 			["tradeMod"] = {
 				["id"] = "enchant.stat_2954116742|15829",
 				["text"] = "Allocates Siphon",
+				["type"] = "enchant",
+			},
+		},
+		["1594"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|1594",
+				["text"] = "Allocates Spring Forest",
 				["type"] = "enchant",
 			},
 		},
@@ -1141,6 +1240,15 @@ return {
 				["type"] = "enchant",
 			},
 		},
+		["16395"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|16395",
+				["text"] = "Allocates Harmony of Elements",
+				["type"] = "enchant",
+			},
+		},
 		["16466"] = {
 			["specialCaseData"] = {
 			},
@@ -1186,12 +1294,30 @@ return {
 				["type"] = "enchant",
 			},
 		},
+		["16820"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|16820",
+				["text"] = "Allocates Heart of the Brave",
+				["type"] = "enchant",
+			},
+		},
 		["16940"] = {
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
 				["id"] = "enchant.stat_2954116742|16940",
 				["text"] = "Allocates Arcane Nature",
+				["type"] = "enchant",
+			},
+		},
+		["16981"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|16981",
+				["text"] = "Allocates For Justice",
 				["type"] = "enchant",
 			},
 		},
@@ -1402,6 +1528,15 @@ return {
 				["type"] = "enchant",
 			},
 		},
+		["18357"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|18357",
+				["text"] = "Allocates Torturer's Thrill",
+				["type"] = "enchant",
+			},
+		},
 		["18397"] = {
 			["specialCaseData"] = {
 			},
@@ -1492,6 +1627,15 @@ return {
 				["type"] = "enchant",
 			},
 		},
+		["19195"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|19195",
+				["text"] = "Allocates Grounded Chalice",
+				["type"] = "enchant",
+			},
+		},
 		["19206"] = {
 			["specialCaseData"] = {
 			},
@@ -1525,6 +1669,15 @@ return {
 			["tradeMod"] = {
 				["id"] = "enchant.stat_2954116742|19337",
 				["text"] = "Allocates Precision Salvo",
+				["type"] = "enchant",
+			},
+		},
+		["19391"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|19391",
+				["text"] = "Allocates Sweeping Flame",
 				["type"] = "enchant",
 			},
 		},
@@ -1708,6 +1861,15 @@ return {
 				["type"] = "enchant",
 			},
 		},
+		["20827"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|20827",
+				["text"] = "Allocates Full Counter",
+				["type"] = "enchant",
+			},
+		},
 		["20916"] = {
 			["specialCaseData"] = {
 			},
@@ -1831,6 +1993,33 @@ return {
 			["tradeMod"] = {
 				["id"] = "enchant.stat_2954116742|21784",
 				["text"] = "Allocates Pack Encouragement",
+				["type"] = "enchant",
+			},
+		},
+		["21816"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|21816",
+				["text"] = "Allocates Blade Capacitor",
+				["type"] = "enchant",
+			},
+		},
+		["21877"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|21877",
+				["text"] = "Allocates Whispers from the Dark",
+				["type"] = "enchant",
+			},
+		},
+		["2226"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|2226",
+				["text"] = "Allocates Apostle of Decay",
 				["type"] = "enchant",
 			},
 		},
@@ -1996,6 +2185,15 @@ return {
 				["type"] = "enchant",
 			},
 		},
+		["23685"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|23685",
+				["text"] = "Allocates Emergency Cork",
+				["type"] = "enchant",
+			},
+		},
 		["23736"] = {
 			["specialCaseData"] = {
 			},
@@ -2119,6 +2317,15 @@ return {
 			["tradeMod"] = {
 				["id"] = "enchant.stat_2954116742|24344",
 				["text"] = "Allocates Viridi's Will",
+				["type"] = "enchant",
+			},
+		},
+		["24387"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|24387",
+				["text"] = "Allocates Dekhara Swiftness",
 				["type"] = "enchant",
 			},
 		},
@@ -2311,6 +2518,15 @@ return {
 				["type"] = "enchant",
 			},
 		},
+		["25823"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|25823",
+				["text"] = "Allocates Rongokurai's Grace",
+				["type"] = "enchant",
+			},
+		},
 		["25971"] = {
 			["specialCaseData"] = {
 			},
@@ -2362,6 +2578,15 @@ return {
 			["tradeMod"] = {
 				["id"] = "enchant.stat_2954116742|26214",
 				["text"] = "Allocates Dominion",
+				["type"] = "enchant",
+			},
+		},
+		["26278"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|26278",
+				["text"] = "Allocates Giants Bellow",
 				["type"] = "enchant",
 			},
 		},
@@ -2532,7 +2757,7 @@ return {
 			},
 			["tradeMod"] = {
 				["id"] = "enchant.stat_2954116742|27417",
-				["text"] = "Allocates Prospero's Pact",
+				["text"] = "Allocates Explosives Expert",
 				["type"] = "enchant",
 			},
 		},
@@ -2653,12 +2878,30 @@ return {
 				["type"] = "enchant",
 			},
 		},
+		["28195"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|28195",
+				["text"] = "Allocates Potent Port",
+				["type"] = "enchant",
+			},
+		},
 		["28267"] = {
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
 				["id"] = "enchant.stat_2954116742|28267",
 				["text"] = "Allocates Desensitisation",
+				["type"] = "enchant",
+			},
+		},
+		["28272"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|28272",
+				["text"] = "Allocates Autumn Forest",
 				["type"] = "enchant",
 			},
 		},
@@ -2824,6 +3067,24 @@ return {
 				["type"] = "enchant",
 			},
 		},
+		["2967"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|2967",
+				["text"] = "Allocates Eternal Agony",
+				["type"] = "enchant",
+			},
+		},
+		["29726"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|29726",
+				["text"] = "Allocates Catalytic Trigger",
+				["type"] = "enchant",
+			},
+		},
 		["29762"] = {
 			["specialCaseData"] = {
 			},
@@ -2839,6 +3100,15 @@ return {
 			["tradeMod"] = {
 				["id"] = "enchant.stat_2954116742|29800",
 				["text"] = "Allocates Shocking Limit",
+				["type"] = "enchant",
+			},
+		},
+		["29875"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|29875",
+				["text"] = "Allocates Fortified Flask",
 				["type"] = "enchant",
 			},
 		},
@@ -3004,6 +3274,15 @@ return {
 				["type"] = "enchant",
 			},
 		},
+		["31356"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|31356",
+				["text"] = "Allocates Avalanche",
+				["type"] = "enchant",
+			},
+		},
 		["31364"] = {
 			["specialCaseData"] = {
 			},
@@ -3046,6 +3325,15 @@ return {
 			["tradeMod"] = {
 				["id"] = "enchant.stat_2954116742|31745",
 				["text"] = "Allocates Lockdown",
+				["type"] = "enchant",
+			},
+		},
+		["31755"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|31755",
+				["text"] = "Allocates Vivisection",
 				["type"] = "enchant",
 			},
 		},
@@ -3100,6 +3388,15 @@ return {
 			["tradeMod"] = {
 				["id"] = "enchant.stat_2954116742|32071",
 				["text"] = "Allocates Primal Growth",
+				["type"] = "enchant",
+			},
+		},
+		["32094"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|32094",
+				["text"] = "Allocates Congelation",
 				["type"] = "enchant",
 			},
 		},
@@ -3253,6 +3550,15 @@ return {
 			["tradeMod"] = {
 				["id"] = "enchant.stat_2954116742|32976",
 				["text"] = "Allocates Gem Enthusiast",
+				["type"] = "enchant",
+			},
+		},
+		["32979"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|32979",
+				["text"] = "Allocates Blademaster",
 				["type"] = "enchant",
 			},
 		},
@@ -3571,12 +3877,30 @@ return {
 				["type"] = "enchant",
 			},
 		},
+		["35220"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|35220",
+				["text"] = "Allocates Ruination",
+				["type"] = "enchant",
+			},
+		},
 		["35324"] = {
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
 				["id"] = "enchant.stat_2954116742|35324",
 				["text"] = "Allocates Burnout",
+				["type"] = "enchant",
+			},
+		},
+		["35356"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|35356",
+				["text"] = "Allocates Conjurer's Catalyst",
 				["type"] = "enchant",
 			},
 		},
@@ -3730,6 +4054,15 @@ return {
 			["tradeMod"] = {
 				["id"] = "enchant.stat_2954116742|35966",
 				["text"] = "Allocates Heart Tissue",
+				["type"] = "enchant",
+			},
+		},
+		["3608"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|3608",
+				["text"] = "Allocates Battle Dance",
 				["type"] = "enchant",
 			},
 		},
@@ -4399,6 +4732,15 @@ return {
 				["type"] = "enchant",
 			},
 		},
+		["40926"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|40926",
+				["text"] = "Allocates Despoliation",
+				["type"] = "enchant",
+			},
+		},
 		["40985"] = {
 			["specialCaseData"] = {
 			},
@@ -4450,6 +4792,15 @@ return {
 			["tradeMod"] = {
 				["id"] = "enchant.stat_2954116742|41580",
 				["text"] = "Allocates Maiming Strike",
+				["type"] = "enchant",
+			},
+		},
+		["41601"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|41601",
+				["text"] = "Allocates Festering Wounds",
 				["type"] = "enchant",
 			},
 		},
@@ -4747,6 +5098,15 @@ return {
 			["tradeMod"] = {
 				["id"] = "enchant.stat_2954116742|4331",
 				["text"] = "Allocates Guided Hand",
+				["type"] = "enchant",
+			},
+		},
+		["43370"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|43370",
+				["text"] = "Allocates Champion of Sarn",
 				["type"] = "enchant",
 			},
 		},
@@ -5398,6 +5758,15 @@ return {
 				["type"] = "enchant",
 			},
 		},
+		["47490"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|47490",
+				["text"] = "Allocates For Honour",
+				["type"] = "enchant",
+			},
+		},
 		["47514"] = {
 			["specialCaseData"] = {
 			},
@@ -5416,6 +5785,15 @@ return {
 				["type"] = "enchant",
 			},
 		},
+		["47569"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|47569",
+				["text"] = "Allocates A Debt to Darkness",
+				["type"] = "enchant",
+			},
+		},
 		["47635"] = {
 			["specialCaseData"] = {
 			},
@@ -5431,6 +5809,15 @@ return {
 			["tradeMod"] = {
 				["id"] = "enchant.stat_2954116742|47853",
 				["text"] = "Allocates Bond of the Mamba",
+				["type"] = "enchant",
+			},
+		},
+		["47994"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|47994",
+				["text"] = "Allocates Careful Planning",
 				["type"] = "enchant",
 			},
 		},
@@ -5605,6 +5992,15 @@ return {
 				["type"] = "enchant",
 			},
 		},
+		["4914"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|4914",
+				["text"] = "Allocates Deep Chalice",
+				["type"] = "enchant",
+			},
+		},
 		["49214"] = {
 			["specialCaseData"] = {
 			},
@@ -5629,6 +6025,15 @@ return {
 			["tradeMod"] = {
 				["id"] = "enchant.stat_2954116742|49356",
 				["text"] = "Allocates First Principle of the Hollow",
+				["type"] = "enchant",
+			},
+		},
+		["49467"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|49467",
+				["text"] = "Allocates Vampiric Embrace",
 				["type"] = "enchant",
 			},
 		},
@@ -5674,6 +6079,15 @@ return {
 			["tradeMod"] = {
 				["id"] = "enchant.stat_2954116742|49740",
 				["text"] = "Allocates Shattered Crystal",
+				["type"] = "enchant",
+			},
+		},
+		["49770"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|49770",
+				["text"] = "Allocates Blade Transistor",
 				["type"] = "enchant",
 			},
 		},
@@ -5728,6 +6142,15 @@ return {
 			["tradeMod"] = {
 				["id"] = "enchant.stat_2954116742|50253",
 				["text"] = "Allocates Aftershocks",
+				["type"] = "enchant",
+			},
+		},
+		["50362"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|50362",
+				["text"] = "Allocates Spring Well",
 				["type"] = "enchant",
 			},
 		},
@@ -6163,6 +6586,15 @@ return {
 				["type"] = "enchant",
 			},
 		},
+		["52977"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|52977",
+				["text"] = "Allocates Excruciation",
+				["type"] = "enchant",
+			},
+		},
 		["53030"] = {
 			["specialCaseData"] = {
 			},
@@ -6226,6 +6658,15 @@ return {
 				["type"] = "enchant",
 			},
 		},
+		["53287"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|53287",
+				["text"] = "Allocates Engineering Enigma",
+				["type"] = "enchant",
+			},
+		},
 		["53294"] = {
 			["specialCaseData"] = {
 			},
@@ -6280,6 +6721,15 @@ return {
 				["type"] = "enchant",
 			},
 		},
+		["53600"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|53600",
+				["text"] = "Allocates Throne of Blades",
+				["type"] = "enchant",
+			},
+		},
 		["53607"] = {
 			["specialCaseData"] = {
 			},
@@ -6304,6 +6754,15 @@ return {
 			["tradeMod"] = {
 				["id"] = "enchant.stat_2954116742|53823",
 				["text"] = "Allocates Towering Shield",
+				["type"] = "enchant",
+			},
+		},
+		["53835"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|53835",
+				["text"] = "Allocates Lunaris' Despair",
 				["type"] = "enchant",
 			},
 		},
@@ -6460,6 +6919,15 @@ return {
 				["type"] = "enchant",
 			},
 		},
+		["55114"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|55114",
+				["text"] = "Allocates Specialty Sapper",
+				["type"] = "enchant",
+			},
+		},
 		["55131"] = {
 			["specialCaseData"] = {
 			},
@@ -6511,6 +6979,15 @@ return {
 			["tradeMod"] = {
 				["id"] = "enchant.stat_2954116742|55375",
 				["text"] = "Allocates Licking Wounds",
+				["type"] = "enchant",
+			},
+		},
+		["55449"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|55449",
+				["text"] = "Allocates Stopping Power",
 				["type"] = "enchant",
 			},
 		},
@@ -6592,6 +7069,15 @@ return {
 			["tradeMod"] = {
 				["id"] = "enchant.stat_2954116742|55958",
 				["text"] = "Allocates Sanguinic Corruption",
+				["type"] = "enchant",
+			},
+		},
+		["55982"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|55982",
+				["text"] = "Allocates Necrosectomy",
 				["type"] = "enchant",
 			},
 		},
@@ -6802,6 +7288,15 @@ return {
 				["type"] = "enchant",
 			},
 		},
+		["56959"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|56959",
+				["text"] = "Allocates Groundbreaking",
+				["type"] = "enchant",
+			},
+		},
 		["56988"] = {
 			["specialCaseData"] = {
 			},
@@ -6901,6 +7396,15 @@ return {
 				["type"] = "enchant",
 			},
 		},
+		["57538"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|57538",
+				["text"] = "Allocates Blighted Barbs",
+				["type"] = "enchant",
+			},
+		},
 		["57617"] = {
 			["specialCaseData"] = {
 			},
@@ -6916,6 +7420,15 @@ return {
 			["tradeMod"] = {
 				["id"] = "enchant.stat_2954116742|57785",
 				["text"] = "Allocates Trained Turrets",
+				["type"] = "enchant",
+			},
+		},
+		["5780"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|5780",
+				["text"] = "Allocates Forager",
 				["type"] = "enchant",
 			},
 		},
@@ -7261,6 +7774,15 @@ return {
 				["type"] = "enchant",
 			},
 		},
+		["60955"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|60955",
+				["text"] = "Allocates Kaom's Roar",
+				["type"] = "enchant",
+			},
+		},
 		["60992"] = {
 			["specialCaseData"] = {
 			},
@@ -7294,6 +7816,15 @@ return {
 			["tradeMod"] = {
 				["id"] = "enchant.stat_2954116742|61112",
 				["text"] = "Allocates Roll and Strike",
+				["type"] = "enchant",
+			},
+		},
+		["61197"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|61197",
+				["text"] = "Allocates Sanguine Rite",
 				["type"] = "enchant",
 			},
 		},
@@ -7558,12 +8089,30 @@ return {
 				["type"] = "enchant",
 			},
 		},
+		["63086"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|63086",
+				["text"] = "Allocates Strike Fast",
+				["type"] = "enchant",
+			},
+		},
 		["63255"] = {
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
 				["id"] = "enchant.stat_2954116742|63255",
 				["text"] = "Allocates Savagery",
+				["type"] = "enchant",
+			},
+		},
+		["63365"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|63365",
+				["text"] = "Allocates Lasting Anguish",
 				["type"] = "enchant",
 			},
 		},
@@ -7648,6 +8197,15 @@ return {
 				["type"] = "enchant",
 			},
 		},
+		["64037"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|64037",
+				["text"] = "Allocates Infinite Incantation",
+				["type"] = "enchant",
+			},
+		},
 		["64050"] = {
 			["specialCaseData"] = {
 			},
@@ -7672,6 +8230,24 @@ return {
 			["tradeMod"] = {
 				["id"] = "enchant.stat_2954116742|64240",
 				["text"] = "Allocates Battle Fever",
+				["type"] = "enchant",
+			},
+		},
+		["64321"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|64321",
+				["text"] = "Allocates Stomped",
+				["type"] = "enchant",
+			},
+		},
+		["64326"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|64326",
+				["text"] = "Allocates Danger Close",
 				["type"] = "enchant",
 			},
 		},
@@ -7726,6 +8302,15 @@ return {
 			["tradeMod"] = {
 				["id"] = "enchant.stat_2954116742|64659",
 				["text"] = "Allocates Lasting Boons",
+				["type"] = "enchant",
+			},
+		},
+		["6475"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|6475",
+				["text"] = "Allocates Vial of Blood",
 				["type"] = "enchant",
 			},
 		},
@@ -7846,12 +8431,30 @@ return {
 				["type"] = "enchant",
 			},
 		},
+		["665"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|665",
+				["text"] = "Allocates Rivers of Blood",
+				["type"] = "enchant",
+			},
+		},
 		["6655"] = {
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
 				["id"] = "enchant.stat_2954116742|6655",
 				["text"] = "Allocates Aggravation",
+				["type"] = "enchant",
+			},
+		},
+		["6681"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|6681",
+				["text"] = "Allocates Ancestral Blockade",
 				["type"] = "enchant",
 			},
 		},
@@ -7987,6 +8590,15 @@ return {
 			["tradeMod"] = {
 				["id"] = "enchant.stat_2954116742|7668",
 				["text"] = "Allocates Crushing Fear",
+				["type"] = "enchant",
+			},
+		},
+		["7706"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|7706",
+				["text"] = "Allocates Crypt Acolyte",
 				["type"] = "enchant",
 			},
 		},
@@ -8305,6 +8917,15 @@ return {
 				["type"] = "enchant",
 			},
 		},
+		["9609"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "enchant.stat_2954116742|9609",
+				["text"] = "Allocates Prospero's Pact",
+				["type"] = "enchant",
+			},
+		},
 		["9652"] = {
 			["specialCaseData"] = {
 			},
@@ -8467,6 +9088,10 @@ return {
 				["max"] = 21.5,
 				["min"] = 14.5,
 			},
+			["Trap"] = {
+				["max"] = 21.5,
+				["min"] = 14.5,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -8522,6 +9147,10 @@ return {
 				["max"] = 25,
 				["min"] = 15,
 			},
+			["TowerShield"] = {
+				["max"] = 25,
+				["min"] = 15,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -8545,6 +9174,10 @@ return {
 		},
 		["124859000"] = {
 			["Boots"] = {
+				["max"] = 25,
+				["min"] = 15,
+			},
+			["Buckler"] = {
 				["max"] = 25,
 				["min"] = 15,
 			},
@@ -8573,11 +9206,27 @@ return {
 			},
 		},
 		["1315743832"] = {
+			["Buckler"] = {
+				["max"] = 50,
+				["min"] = 40,
+			},
 			["Chest"] = {
 				["max"] = 50,
 				["min"] = 40,
 			},
+			["CrestShield"] = {
+				["max"] = 50,
+				["min"] = 40,
+			},
 			["Shield"] = {
+				["max"] = 50,
+				["min"] = 40,
+			},
+			["Targe"] = {
+				["max"] = 50,
+				["min"] = 40,
+			},
+			["TowerShield"] = {
 				["max"] = 50,
 				["min"] = 40,
 			},
@@ -8723,6 +9372,10 @@ return {
 				["min"] = 15,
 			},
 			["Talisman"] = {
+				["max"] = 25,
+				["min"] = 15,
+			},
+			["Trap"] = {
 				["max"] = 25,
 				["min"] = 15,
 			},
@@ -9111,6 +9764,10 @@ return {
 				["max"] = 8,
 				["min"] = 6,
 			},
+			["Trap"] = {
+				["max"] = 8,
+				["min"] = 6,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -9133,7 +9790,23 @@ return {
 			},
 		},
 		["2122183138"] = {
+			["Buckler"] = {
+				["max"] = 15,
+				["min"] = 10,
+			},
+			["CrestShield"] = {
+				["max"] = 15,
+				["min"] = 10,
+			},
 			["Shield"] = {
+				["max"] = 15,
+				["min"] = 10,
+			},
+			["Targe"] = {
+				["max"] = 15,
+				["min"] = 10,
+			},
+			["TowerShield"] = {
 				["max"] = 15,
 				["min"] = 10,
 			},
@@ -9258,6 +9931,10 @@ return {
 				["max"] = 20.5,
 				["min"] = 13.5,
 			},
+			["Trap"] = {
+				["max"] = 20.5,
+				["min"] = 13.5,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -9372,6 +10049,10 @@ return {
 				["max"] = 25,
 				["min"] = 15,
 			},
+			["Targe"] = {
+				["max"] = 25,
+				["min"] = 15,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -9381,7 +10062,23 @@ return {
 			},
 		},
 		["2481353198"] = {
+			["Buckler"] = {
+				["max"] = 15,
+				["min"] = 10,
+			},
+			["CrestShield"] = {
+				["max"] = 15,
+				["min"] = 10,
+			},
 			["Shield"] = {
+				["max"] = 15,
+				["min"] = 10,
+			},
+			["Targe"] = {
+				["max"] = 15,
+				["min"] = 10,
+			},
+			["TowerShield"] = {
 				["max"] = 15,
 				["min"] = 10,
 			},
@@ -9494,6 +10191,10 @@ return {
 				["min"] = 5,
 			},
 			["Talisman"] = {
+				["max"] = 10,
+				["min"] = 5,
+			},
+			["Trap"] = {
 				["max"] = 10,
 				["min"] = 5,
 			},
@@ -9864,6 +10565,10 @@ return {
 				["max"] = 25,
 				["min"] = 15,
 			},
+			["CrestShield"] = {
+				["max"] = 25,
+				["min"] = 15,
+			},
 			["Gloves"] = {
 				["max"] = 25,
 				["min"] = 15,
@@ -9946,6 +10651,10 @@ return {
 				["min"] = 15,
 			},
 			["Talisman"] = {
+				["max"] = 32,
+				["min"] = 21,
+			},
+			["Trap"] = {
 				["max"] = 32,
 				["min"] = 21,
 			},
@@ -10101,11 +10810,19 @@ return {
 				["max"] = -10,
 				["min"] = -20,
 			},
+			["Buckler"] = {
+				["max"] = -10,
+				["min"] = -20,
+			},
 			["Chest"] = {
 				["max"] = -10,
 				["min"] = -20,
 			},
 			["Claw"] = {
+				["max"] = -10,
+				["min"] = -20,
+			},
+			["CrestShield"] = {
 				["max"] = -10,
 				["min"] = -20,
 			},
@@ -10154,6 +10871,18 @@ return {
 				["min"] = -20,
 			},
 			["Talisman"] = {
+				["max"] = -10,
+				["min"] = -20,
+			},
+			["Targe"] = {
+				["max"] = -10,
+				["min"] = -20,
+			},
+			["TowerShield"] = {
+				["max"] = -10,
+				["min"] = -20,
+			},
+			["Trap"] = {
 				["max"] = -10,
 				["min"] = -20,
 			},
@@ -10310,6 +11039,10 @@ return {
 				["min"] = 20,
 			},
 			["Talisman"] = {
+				["max"] = 50,
+				["min"] = 40,
+			},
+			["Trap"] = {
 				["max"] = 50,
 				["min"] = 40,
 			},
@@ -10647,7 +11380,23 @@ return {
 			},
 		},
 		["480796730"] = {
+			["Buckler"] = {
+				["max"] = 3,
+				["min"] = 3,
+			},
+			["CrestShield"] = {
+				["max"] = 3,
+				["min"] = 3,
+			},
 			["Shield"] = {
+				["max"] = 3,
+				["min"] = 3,
+			},
+			["Targe"] = {
+				["max"] = 3,
+				["min"] = 3,
+			},
+			["TowerShield"] = {
 				["max"] = 3,
 				["min"] = 3,
 			},
@@ -10834,6 +11583,10 @@ return {
 				["max"] = 25.5,
 				["min"] = 17,
 			},
+			["Trap"] = {
+				["max"] = 25.5,
+				["min"] = 17,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -10889,7 +11642,23 @@ return {
 			},
 		},
 		["762600725"] = {
+			["Buckler"] = {
+				["max"] = 25,
+				["min"] = 20,
+			},
+			["CrestShield"] = {
+				["max"] = 25,
+				["min"] = 20,
+			},
 			["Shield"] = {
+				["max"] = 25,
+				["min"] = 20,
+			},
+			["Targe"] = {
+				["max"] = 25,
+				["min"] = 20,
+			},
+			["TowerShield"] = {
 				["max"] = 25,
 				["min"] = 20,
 			},
@@ -11119,13 +11888,37 @@ return {
 				["max"] = 30,
 				["min"] = 12,
 			},
+			["Buckler"] = {
+				["max"] = 30,
+				["min"] = 20,
+			},
 			["Chest"] = {
 				["max"] = 12,
 				["min"] = 8,
 			},
+			["CrestShield"] = {
+				["max"] = 30,
+				["min"] = 20,
+			},
+			["Focus"] = {
+				["max"] = 30,
+				["min"] = 20,
+			},
 			["Ring"] = {
 				["max"] = 12,
 				["min"] = 8,
+			},
+			["Shield"] = {
+				["max"] = 30,
+				["min"] = 20,
+			},
+			["Targe"] = {
+				["max"] = 30,
+				["min"] = 20,
+			},
+			["TowerShield"] = {
+				["max"] = 30,
+				["min"] = 20,
 			},
 			["specialCaseData"] = {
 			},
@@ -11153,6 +11946,14 @@ return {
 			},
 		},
 		["1010044143"] = {
+			["2HWeapon"] = {
+				["max"] = 2,
+				["min"] = 1,
+			},
+			["Trap"] = {
+				["max"] = 2,
+				["min"] = 1,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -11171,7 +11972,23 @@ return {
 				["max"] = 1,
 				["min"] = 1,
 			},
+			["Buckler"] = {
+				["max"] = 3,
+				["min"] = 1,
+			},
+			["CrestShield"] = {
+				["max"] = 3,
+				["min"] = 1,
+			},
 			["Shield"] = {
+				["max"] = 3,
+				["min"] = 1,
+			},
+			["Targe"] = {
+				["max"] = 3,
+				["min"] = 1,
+			},
+			["TowerShield"] = {
 				["max"] = 3,
 				["min"] = 1,
 			},
@@ -11183,6 +12000,31 @@ return {
 				["type"] = "explicit",
 			},
 			["usePositiveSign"] = true,
+		},
+		["101185621"] = {
+			["1HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Staff"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Wand"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_101185621",
+				["text"] = "Trigger Accelerated Growth when you Drench an enemy",
+				["type"] = "explicit",
+			},
 		},
 		["1014398896"] = {
 			["Belt"] = {
@@ -11286,6 +12128,15 @@ return {
 			},
 			["usePositiveSign"] = true,
 		},
+		["1027907703"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1027907703",
+				["text"] = "Empowered Spells are Corrupting",
+				["type"] = "explicit",
+			},
+		},
 		["1028592286"] = {
 			["specialCaseData"] = {
 			},
@@ -11383,6 +12234,10 @@ return {
 				["min"] = 2,
 			},
 			["Talisman"] = {
+				["max"] = 143.5,
+				["min"] = 3,
+			},
+			["Trap"] = {
 				["max"] = 143.5,
 				["min"] = 3,
 			},
@@ -11565,6 +12420,10 @@ return {
 				["max"] = 110,
 				["min"] = 6,
 			},
+			["TowerShield"] = {
+				["max"] = 110,
+				["min"] = 6,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -11591,6 +12450,10 @@ return {
 			},
 		},
 		["1079292660"] = {
+			["CrestShield"] = {
+				["max"] = 50,
+				["min"] = 40,
+			},
 			["Shield"] = {
 				["max"] = 50,
 				["min"] = 40,
@@ -11634,6 +12497,19 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_1087531620",
 				["text"] = "Notable Passive Skills in Radius also grant #% increased Freeze Buildup",
+				["type"] = "explicit",
+			},
+		},
+		["1094683419"] = {
+			["Amulet"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1094683419",
+				["text"] = "Skills which can be boosted by Elemental Ground Surfaces can also be Boosted by Blood Ground",
 				["type"] = "explicit",
 			},
 		},
@@ -12067,6 +12943,19 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["1228337241"] = {
+			["Chest"] = {
+				["max"] = 10,
+				["min"] = 5,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1228337241",
+				["text"] = "Gain #% of maximum Life as Extra maximum Energy Shield",
+				["type"] = "explicit",
+			},
+		},
 		["1228682002"] = {
 			["1HMace"] = {
 				["max"] = 50,
@@ -12175,6 +13064,10 @@ return {
 		["124859000"] = {
 			["Boots"] = {
 				["max"] = 100,
+				["min"] = 6,
+			},
+			["Buckler"] = {
+				["max"] = 110,
 				["min"] = 6,
 			},
 			["Chest"] = {
@@ -12329,6 +13222,10 @@ return {
 				["max"] = 15,
 				["min"] = 5,
 			},
+			["Trap"] = {
+				["max"] = 15,
+				["min"] = 5,
+			},
 			["Wand"] = {
 				["max"] = 15,
 				["min"] = 5,
@@ -12415,7 +13312,23 @@ return {
 			},
 		},
 		["1301765461"] = {
+			["Buckler"] = {
+				["max"] = 3,
+				["min"] = 1,
+			},
+			["CrestShield"] = {
+				["max"] = 3,
+				["min"] = 1,
+			},
 			["Shield"] = {
+				["max"] = 3,
+				["min"] = 1,
+			},
+			["Targe"] = {
+				["max"] = 3,
+				["min"] = 1,
+			},
+			["TowerShield"] = {
 				["max"] = 3,
 				["min"] = 1,
 			},
@@ -12720,6 +13633,14 @@ return {
 			},
 		},
 		["1365966703"] = {
+			["2HWeapon"] = {
+				["max"] = 35,
+				["min"] = 25,
+			},
+			["Trap"] = {
+				["max"] = 35,
+				["min"] = 25,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -12822,6 +13743,10 @@ return {
 				["max"] = 45,
 				["min"] = 2,
 			},
+			["Trap"] = {
+				["max"] = 45,
+				["min"] = 2,
+			},
 			["Wand"] = {
 				["max"] = 45,
 				["min"] = 2,
@@ -12840,6 +13765,19 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_1373860425",
 				["text"] = "#% increased Spell Damage with Spells that cost Life",
+				["type"] = "explicit",
+			},
+		},
+		["1374233449"] = {
+			["Belt"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1374233449",
+				["text"] = "Trigger Blood Nova when you use a Life Flask",
 				["type"] = "explicit",
 			},
 		},
@@ -12902,6 +13840,10 @@ return {
 				["max"] = 64,
 				["min"] = 40,
 			},
+			["Trap"] = {
+				["max"] = 64,
+				["min"] = 40,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -12911,6 +13853,14 @@ return {
 			},
 		},
 		["138409382"] = {
+			["2HWeapon"] = {
+				["max"] = 25,
+				["min"] = 15,
+			},
+			["Trap"] = {
+				["max"] = 25,
+				["min"] = 15,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -13095,6 +14045,23 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["1427421137"] = {
+			["Chest"] = {
+				["max"] = -25,
+				["min"] = -15,
+			},
+			["Ring"] = {
+				["max"] = -25,
+				["min"] = -15,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1427421137",
+				["text"] = "Enemies in your Storms have #% to all Elemental Resistances",
+				["type"] = "explicit",
+			},
+		},
 		["1432756708"] = {
 			["AnyJewel"] = {
 				["max"] = 2,
@@ -13141,6 +14108,20 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["1435748744"] = {
+			["Helmet"] = {
+				["max"] = 30,
+				["min"] = 50,
+			},
+			["invertOnNegative"] = true,
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1435748744",
+				["text"] = "Curse Skills have #% increased Skill Effect Duration",
+				["type"] = "explicit",
+			},
+		},
 		["1441232665"] = {
 			["AnyJewel"] = {
 				["max"] = 2,
@@ -13155,6 +14136,23 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_1441232665",
 				["text"] = "Small Passive Skills in Radius also grant #% increased Damage with Daggers",
+				["type"] = "explicit",
+			},
+		},
+		["1441405520"] = {
+			["1HWeapon"] = {
+				["max"] = 25,
+				["min"] = 15,
+			},
+			["Dagger"] = {
+				["max"] = 25,
+				["min"] = 15,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1441405520",
+				["text"] = "Dagger Skills have #% chance to double number of Projectiles fired",
 				["type"] = "explicit",
 			},
 		},
@@ -13180,11 +14178,23 @@ return {
 				["max"] = 3,
 				["min"] = 2,
 			},
+			["CrestShield"] = {
+				["max"] = 20,
+				["min"] = 10,
+			},
 			["Helmet"] = {
 				["max"] = 20,
 				["min"] = 10,
 			},
 			["Shield"] = {
+				["max"] = 20,
+				["min"] = 10,
+			},
+			["Targe"] = {
+				["max"] = 20,
+				["min"] = 10,
+			},
+			["TowerShield"] = {
 				["max"] = 20,
 				["min"] = 10,
 			},
@@ -13223,6 +14233,19 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_1459321413",
 				["text"] = "#% increased Bleeding Duration",
+				["type"] = "explicit",
+			},
+		},
+		["1471804875"] = {
+			["Focus"] = {
+				["max"] = 25,
+				["min"] = 20,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1471804875",
+				["text"] = "#% more Spell Damage while wielding a Melee Weapon",
 				["type"] = "explicit",
 			},
 		},
@@ -13422,6 +14445,10 @@ return {
 				["max"] = 179,
 				["min"] = 15,
 			},
+			["Trap"] = {
+				["max"] = 179,
+				["min"] = 15,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -13456,6 +14483,23 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["1516616862"] = {
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Talisman"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1516616862",
+				["text"] = "Walking Calamity remains active in Werewolf and Wyvern Forms",
+				["type"] = "explicit",
+			},
+		},
 		["1518586897"] = {
 			["1HWeapon"] = {
 				["max"] = 5,
@@ -13470,6 +14514,19 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_1518586897",
 				["text"] = "#% increased Cast Speed for each different Non-Instant Spell you've Cast Recently",
+				["type"] = "explicit",
+			},
+		},
+		["1523029617"] = {
+			["Belt"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1523029617",
+				["text"] = "Grants Skill: Purity of Fire",
 				["type"] = "explicit",
 			},
 		},
@@ -13503,7 +14560,15 @@ return {
 				["max"] = 15,
 				["min"] = 9,
 			},
+			["Buckler"] = {
+				["max"] = 15,
+				["min"] = 9,
+			},
 			["Chest"] = {
+				["max"] = 15,
+				["min"] = 9,
+			},
+			["CrestShield"] = {
 				["max"] = 15,
 				["min"] = 9,
 			},
@@ -13524,6 +14589,14 @@ return {
 				["min"] = 9,
 			},
 			["Shield"] = {
+				["max"] = 15,
+				["min"] = 9,
+			},
+			["Targe"] = {
+				["max"] = 15,
+				["min"] = 9,
+			},
+			["TowerShield"] = {
 				["max"] = 15,
 				["min"] = 9,
 			},
@@ -13599,6 +14672,35 @@ return {
 				["type"] = "explicit",
 			},
 			["usePositiveSign"] = true,
+		},
+		["1549421412"] = {
+			["1HSword"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["1HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["2HSword"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Talisman"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1549421412",
+				["text"] = "Trigger Flesh Chunks on kill",
+				["type"] = "explicit",
+			},
 		},
 		["1552666713"] = {
 			["specialCaseData"] = {
@@ -13748,6 +14850,10 @@ return {
 			["BaseJewel"] = {
 				["max"] = 9,
 				["min"] = 6,
+			},
+			["Gloves"] = {
+				["max"] = 50,
+				["min"] = 40,
 			},
 			["specialCaseData"] = {
 			},
@@ -13917,6 +15023,19 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["1610325947"] = {
+			["Amulet"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1610325947",
+				["text"] = "Grants Skill: Spellslinger",
+				["type"] = "explicit",
+			},
+		},
 		["1615901249"] = {
 			["Ring"] = {
 				["max"] = 35,
@@ -13939,8 +15058,29 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["1631992509"] = {
+			["Chest"] = {
+				["max"] = 12,
+				["min"] = 10,
+			},
+			["Ring"] = {
+				["max"] = 12,
+				["min"] = 10,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1631992509",
+				["text"] = "#% increased Skill Speed while in Storm Skills you use yourself",
+				["type"] = "explicit",
+			},
+		},
 		["1658498488"] = {
 			["Boots"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Chest"] = {
 				["max"] = 1,
 				["min"] = 1,
 			},
@@ -13990,7 +15130,15 @@ return {
 				["max"] = 45,
 				["min"] = 6,
 			},
+			["Buckler"] = {
+				["max"] = 45,
+				["min"] = 6,
+			},
 			["Chest"] = {
+				["max"] = 45,
+				["min"] = 6,
+			},
+			["CrestShield"] = {
 				["max"] = 45,
 				["min"] = 6,
 			},
@@ -14014,6 +15162,14 @@ return {
 				["max"] = 45,
 				["min"] = 6,
 			},
+			["Targe"] = {
+				["max"] = 45,
+				["min"] = 6,
+			},
+			["TowerShield"] = {
+				["max"] = 45,
+				["min"] = 6,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -14034,7 +15190,19 @@ return {
 			["usePositiveSign"] = true,
 		},
 		["1689748350"] = {
+			["CrestShield"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
 			["Shield"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Targe"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["TowerShield"] = {
 				["max"] = 1,
 				["min"] = 1,
 			},
@@ -14323,6 +15491,10 @@ return {
 				["min"] = 15,
 			},
 			["Talisman"] = {
+				["max"] = 25,
+				["min"] = 15,
+			},
+			["Trap"] = {
 				["max"] = 25,
 				["min"] = 15,
 			},
@@ -14640,6 +15812,28 @@ return {
 				["text"] = "Allies in your Presence deal #% increased Damage",
 				["type"] = "explicit",
 			},
+		},
+		["1799735797"] = {
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Quarterstaff"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Trap"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1799735797",
+				["text"] = "Freeze you inflict can be Consumed # times before being removed",
+				["type"] = "explicit",
+			},
+			["usePositiveSign"] = true,
 		},
 		["1800303440"] = {
 			["AnyJewel"] = {
@@ -15070,6 +16264,10 @@ return {
 				["max"] = 25,
 				["min"] = 20,
 			},
+			["Trap"] = {
+				["max"] = 25,
+				["min"] = 20,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -15146,6 +16344,32 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["1926991362"] = {
+			["Amulet"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1926991362",
+				["text"] = "Warcries inflict Blind",
+				["type"] = "explicit",
+			},
+		},
+		["1927418181"] = {
+			["Amulet"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1927418181",
+				["text"] = "Grants Skill: Sigil of Power",
+				["type"] = "explicit",
+			},
+		},
 		["1936645603"] = {
 			["specialCaseData"] = {
 			},
@@ -15217,6 +16441,10 @@ return {
 				["min"] = 2.5,
 			},
 			["Talisman"] = {
+				["max"] = 68.5,
+				["min"] = 3.5,
+			},
+			["Trap"] = {
 				["max"] = 68.5,
 				["min"] = 3.5,
 			},
@@ -15332,7 +16560,23 @@ return {
 			},
 		},
 		["1978899297"] = {
+			["Buckler"] = {
+				["max"] = 2,
+				["min"] = 1,
+			},
+			["CrestShield"] = {
+				["max"] = 2,
+				["min"] = 1,
+			},
 			["Shield"] = {
+				["max"] = 2,
+				["min"] = 1,
+			},
+			["Targe"] = {
+				["max"] = 2,
+				["min"] = 1,
+			},
+			["TowerShield"] = {
 				["max"] = 2,
 				["min"] = 1,
 			},
@@ -15426,10 +16670,6 @@ return {
 			["Helmet"] = {
 				["max"] = 100,
 				["min"] = 6,
-			},
-			["Shield"] = {
-				["max"] = 110,
-				["min"] = 101,
 			},
 			["specialCaseData"] = {
 			},
@@ -15610,6 +16850,14 @@ return {
 			},
 		},
 		["2069915863"] = {
+			["2HWeapon"] = {
+				["max"] = 40,
+				["min"] = 30,
+			},
+			["Trap"] = {
+				["max"] = 40,
+				["min"] = 30,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -15698,6 +16946,31 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["2083919829"] = {
+			["1HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Staff"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Wand"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2083919829",
+				["text"] = "Trigger Elemental Discharge when you Consume Ignite",
+				["type"] = "explicit",
+			},
+		},
 		["2087242495"] = {
 			["AnyJewel"] = {
 				["max"] = 4,
@@ -15712,6 +16985,23 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_2087242495",
 				["text"] = "Notable Passive Skills in Radius also grant Sand Disks have #% increased Area of Effect",
+				["type"] = "explicit",
+			},
+		},
+		["2092597503"] = {
+			["2HSword"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2092597503",
+				["text"] = "Your Sand Disks are Vampiric",
 				["type"] = "explicit",
 			},
 		},
@@ -15778,6 +17068,10 @@ return {
 			},
 			["Talisman"] = {
 				["max"] = 28,
+				["min"] = 5,
+			},
+			["Trap"] = {
+				["max"] = 19,
 				["min"] = 5,
 			},
 			["specialCaseData"] = {
@@ -15950,7 +17244,23 @@ return {
 			},
 		},
 		["2122183138"] = {
+			["Buckler"] = {
+				["max"] = 12,
+				["min"] = 6,
+			},
+			["CrestShield"] = {
+				["max"] = 12,
+				["min"] = 6,
+			},
 			["Shield"] = {
+				["max"] = 12,
+				["min"] = 6,
+			},
+			["Targe"] = {
+				["max"] = 12,
+				["min"] = 6,
+			},
+			["TowerShield"] = {
 				["max"] = 12,
 				["min"] = 6,
 			},
@@ -16028,6 +17338,20 @@ return {
 			},
 			["usePositiveSign"] = true,
 		},
+		["2148999925"] = {
+			["Amulet"] = {
+				["max"] = 3,
+				["min"] = 2,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2148999925",
+				["text"] = "# to Level of all Warcry Skill Gems",
+				["type"] = "explicit",
+			},
+			["usePositiveSign"] = true,
+		},
 		["2149603090"] = {
 			["AnyJewel"] = {
 				["max"] = 3,
@@ -16080,6 +17404,10 @@ return {
 			},
 		},
 		["2158964500"] = {
+			["2HWeapon"] = {
+				["max"] = 50,
+				["min"] = 25,
+			},
 			["AnyJewel"] = {
 				["max"] = 10,
 				["min"] = 6,
@@ -16087,6 +17415,10 @@ return {
 			["BaseJewel"] = {
 				["max"] = 10,
 				["min"] = 6,
+			},
+			["Trap"] = {
+				["max"] = 50,
+				["min"] = 25,
 			},
 			["specialCaseData"] = {
 			},
@@ -16279,7 +17611,7 @@ return {
 			},
 			["Chest"] = {
 				["max"] = 40,
-				["min"] = 8,
+				["min"] = 12,
 			},
 			["Quarterstaff"] = {
 				["max"] = 99,
@@ -16287,7 +17619,7 @@ return {
 			},
 			["Ring"] = {
 				["max"] = 40,
-				["min"] = 8,
+				["min"] = 12,
 			},
 			["specialCaseData"] = {
 			},
@@ -16398,21 +17730,22 @@ return {
 		},
 		["227374493"] = {
 			["1HSword"] = {
-				["max"] = 22,
-				["min"] = 14,
+				["max"] = -14,
+				["min"] = -22,
 			},
 			["1HWeapon"] = {
-				["max"] = 22,
-				["min"] = 14,
+				["max"] = -14,
+				["min"] = -22,
 			},
 			["2HSword"] = {
-				["max"] = 30,
-				["min"] = 20,
+				["max"] = -20,
+				["min"] = -30,
 			},
 			["2HWeapon"] = {
-				["max"] = 30,
-				["min"] = 20,
+				["max"] = -20,
+				["min"] = -30,
 			},
+			["invertOnNegative"] = true,
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -16420,6 +17753,32 @@ return {
 				["text"] = "#% increased Movement Speed Penalty while Readied",
 				["type"] = "explicit",
 			},
+		},
+		["2293903600"] = {
+			["1HSword"] = {
+				["max"] = 3,
+				["min"] = 1,
+			},
+			["1HWeapon"] = {
+				["max"] = 3,
+				["min"] = 1,
+			},
+			["2HSword"] = {
+				["max"] = 4,
+				["min"] = 2,
+			},
+			["2HWeapon"] = {
+				["max"] = 4,
+				["min"] = 2,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2293903600",
+				["text"] = "# to Buried Blade Limit",
+				["type"] = "explicit",
+			},
+			["usePositiveSign"] = true,
 		},
 		["2300185227"] = {
 			["Amulet"] = {
@@ -16434,7 +17793,15 @@ return {
 				["max"] = 15,
 				["min"] = 9,
 			},
+			["Buckler"] = {
+				["max"] = 15,
+				["min"] = 9,
+			},
 			["Chest"] = {
+				["max"] = 15,
+				["min"] = 9,
+			},
+			["CrestShield"] = {
 				["max"] = 15,
 				["min"] = 9,
 			},
@@ -16455,6 +17822,14 @@ return {
 				["min"] = 9,
 			},
 			["Shield"] = {
+				["max"] = 15,
+				["min"] = 9,
+			},
+			["Targe"] = {
+				["max"] = 15,
+				["min"] = 9,
+			},
+			["TowerShield"] = {
 				["max"] = 15,
 				["min"] = 9,
 			},
@@ -16734,6 +18109,10 @@ return {
 				["max"] = 27,
 				["min"] = 16,
 			},
+			["CrestShield"] = {
+				["max"] = 27,
+				["min"] = 16,
+			},
 			["Focus"] = {
 				["max"] = 27,
 				["min"] = 16,
@@ -16757,6 +18136,24 @@ return {
 				["text"] = "#% increased Energy Shield Recharge Rate",
 				["type"] = "explicit",
 			},
+		},
+		["2340699696"] = {
+			["1HWeapon"] = {
+				["max"] = 0.3,
+				["min"] = 0.1,
+			},
+			["Dagger"] = {
+				["max"] = 0.3,
+				["min"] = 0.1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2340699696",
+				["text"] = "# metres to Melee Strike Range with Daggers",
+				["type"] = "explicit",
+			},
+			["usePositiveSign"] = true,
 		},
 		["234296660"] = {
 			["1HWeapon"] = {
@@ -16809,6 +18206,19 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_2347036682",
 				["text"] = "Allies in your Presence deal # to # added Attack Cold Damage",
+				["type"] = "explicit",
+			},
+		},
+		["2352969338"] = {
+			["Amulet"] = {
+				["max"] = 30,
+				["min"] = 30,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2352969338",
+				["text"] = "Opening Blows Leech #% of Physical Attack Damage as Life",
 				["type"] = "explicit",
 			},
 		},
@@ -16973,6 +18383,10 @@ return {
 				["max"] = 66,
 				["min"] = 10,
 			},
+			["Trap"] = {
+				["max"] = 66,
+				["min"] = 10,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -17046,6 +18460,10 @@ return {
 				["max"] = 25,
 				["min"] = 15,
 			},
+			["Trap"] = {
+				["max"] = 25,
+				["min"] = 15,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -17107,9 +18525,17 @@ return {
 			},
 		},
 		["239953100"] = {
+			["2HWeapon"] = {
+				["max"] = 5,
+				["min"] = 2,
+			},
 			["Amulet"] = {
 				["max"] = 3,
 				["min"] = 1,
+			},
+			["Trap"] = {
+				["max"] = 5,
+				["min"] = 2,
 			},
 			["specialCaseData"] = {
 			},
@@ -17249,6 +18675,10 @@ return {
 				["min"] = 6,
 			},
 			["Shield"] = {
+				["max"] = 110,
+				["min"] = 6,
+			},
+			["Targe"] = {
 				["max"] = 110,
 				["min"] = 6,
 			},
@@ -17441,6 +18871,10 @@ return {
 				["max"] = 20,
 				["min"] = 15,
 			},
+			["Trap"] = {
+				["max"] = 20,
+				["min"] = 15,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -17450,7 +18884,23 @@ return {
 			},
 		},
 		["2481353198"] = {
+			["Buckler"] = {
+				["max"] = 30,
+				["min"] = 15,
+			},
+			["CrestShield"] = {
+				["max"] = 30,
+				["min"] = 15,
+			},
 			["Shield"] = {
+				["max"] = 30,
+				["min"] = 15,
+			},
+			["Targe"] = {
+				["max"] = 30,
+				["min"] = 15,
+			},
+			["TowerShield"] = {
 				["max"] = 30,
 				["min"] = 15,
 			},
@@ -17654,6 +19104,23 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["2523260499"] = {
+			["2HWeapon"] = {
+				["max"] = 25,
+				["min"] = 15,
+			},
+			["Crossbow"] = {
+				["max"] = 25,
+				["min"] = 15,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2523260499",
+				["text"] = "#% chance to double Projectiles of Merging Skills",
+				["type"] = "explicit",
+			},
+		},
 		["2523933828"] = {
 			["AnyJewel"] = {
 				["max"] = 30,
@@ -17693,6 +19160,23 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_2527686725",
 				["text"] = "#% increased Magnitude of Shock you inflict",
+				["type"] = "explicit",
+			},
+		},
+		["2530234429"] = {
+			["1HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Dagger"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2530234429",
+				["text"] = "Ambushing Hits are Corrupting",
 				["type"] = "explicit",
 			},
 		},
@@ -17948,6 +19432,14 @@ return {
 			},
 		},
 		["2587176568"] = {
+			["Chest"] = {
+				["max"] = 10,
+				["min"] = 5,
+			},
+			["Ring"] = {
+				["max"] = 10,
+				["min"] = 5,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -18119,6 +19611,188 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["264262054|1"] = {
+			["Belt"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_264262054|1",
+				["text"] = "Legacy of Amethyst",
+				["type"] = "explicit",
+			},
+		},
+		["264262054|10"] = {
+			["Belt"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_264262054|10",
+				["text"] = "Legacy of Sapphire",
+				["type"] = "explicit",
+			},
+		},
+		["264262054|11"] = {
+			["Belt"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_264262054|11",
+				["text"] = "Legacy of Silver",
+				["type"] = "explicit",
+			},
+		},
+		["264262054|12"] = {
+			["Belt"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_264262054|12",
+				["text"] = "Legacy of Stibnite",
+				["type"] = "explicit",
+			},
+		},
+		["264262054|13"] = {
+			["Belt"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_264262054|13",
+				["text"] = "Legacy of Sulphur",
+				["type"] = "explicit",
+			},
+		},
+		["264262054|14"] = {
+			["Belt"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_264262054|14",
+				["text"] = "Legacy of Topaz",
+				["type"] = "explicit",
+			},
+		},
+		["264262054|2"] = {
+			["Belt"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_264262054|2",
+				["text"] = "Legacy of Basalt",
+				["type"] = "explicit",
+			},
+		},
+		["264262054|3"] = {
+			["Belt"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_264262054|3",
+				["text"] = "Legacy of Bismuth",
+				["type"] = "explicit",
+			},
+		},
+		["264262054|4"] = {
+			["Belt"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_264262054|4",
+				["text"] = "Legacy of Diamond",
+				["type"] = "explicit",
+			},
+		},
+		["264262054|5"] = {
+			["Belt"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_264262054|5",
+				["text"] = "Legacy of Gold",
+				["type"] = "explicit",
+			},
+		},
+		["264262054|6"] = {
+			["Belt"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_264262054|6",
+				["text"] = "Legacy of Granite",
+				["type"] = "explicit",
+			},
+		},
+		["264262054|7"] = {
+			["Belt"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_264262054|7",
+				["text"] = "Legacy of Jade",
+				["type"] = "explicit",
+			},
+		},
+		["264262054|8"] = {
+			["Belt"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_264262054|8",
+				["text"] = "Legacy of Quicksilver",
+				["type"] = "explicit",
+			},
+		},
+		["264262054|9"] = {
+			["Belt"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_264262054|9",
+				["text"] = "Legacy of Ruby",
+				["type"] = "explicit",
+			},
+		},
 		["2653231923"] = {
 			["Chest"] = {
 				["max"] = 26,
@@ -18241,6 +19915,23 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["2692607668"] = {
+			["1HWeapon"] = {
+				["max"] = 30,
+				["min"] = 20,
+			},
+			["Sceptre"] = {
+				["max"] = 30,
+				["min"] = 20,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2692607668",
+				["text"] = "#% increased Effect of Puppet Master",
+				["type"] = "explicit",
+			},
+		},
 		["2694482655"] = {
 			["1HAxe"] = {
 				["max"] = 25,
@@ -18303,6 +19994,10 @@ return {
 				["min"] = 10,
 			},
 			["Talisman"] = {
+				["max"] = 25,
+				["min"] = 10,
+			},
+			["Trap"] = {
 				["max"] = 25,
 				["min"] = 10,
 			},
@@ -18379,6 +20074,15 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["2707870225"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2707870225",
+				["text"] = "Attacks Gain #% of Damage as Extra Physical Damage",
+				["type"] = "explicit",
+			},
+		},
 		["2709367754"] = {
 			["2HWeapon"] = {
 				["max"] = 6,
@@ -18418,6 +20122,19 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_2709646369",
 				["text"] = "Notable Passive Skills in Radius also grant #% of Damage is taken from Mana before Life",
+				["type"] = "explicit",
+			},
+		},
+		["2712223935"] = {
+			["Chest"] = {
+				["max"] = 100,
+				["min"] = 100,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2712223935",
+				["text"] = "#% reduced Armour Break taken",
 				["type"] = "explicit",
 			},
 		},
@@ -18521,6 +20238,19 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["2733471571"] = {
+			["Chest"] = {
+				["max"] = 15,
+				["min"] = 10,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2733471571",
+				["text"] = "#% of Evasion Rating also grants Elemental Damage reduction",
+				["type"] = "explicit",
+			},
+		},
 		["2745872050"] = {
 			["AnyJewel"] = {
 				["max"] = 6,
@@ -18606,6 +20336,19 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_2749595652",
 				["text"] = "#% chance for Skills to retain 40% of Glory on use",
+				["type"] = "explicit",
+			},
+		},
+		["2759282717"] = {
+			["Belt"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2759282717",
+				["text"] = "Grants Skill: Purity of Ice",
 				["type"] = "explicit",
 			},
 		},
@@ -18856,6 +20599,31 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["2852392113"] = {
+			["1HMace"] = {
+				["max"] = 2,
+				["min"] = 1,
+			},
+			["1HWeapon"] = {
+				["max"] = 2,
+				["min"] = 1,
+			},
+			["2HMace"] = {
+				["max"] = 2,
+				["min"] = 1,
+			},
+			["2HWeapon"] = {
+				["max"] = 2,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2852392113",
+				["text"] = "Impales # time on Hit with Slam Skills",
+				["type"] = "explicit",
+			},
+		},
 		["2854751904"] = {
 			["1HWeapon"] = {
 				["max"] = 37.5,
@@ -18933,6 +20701,14 @@ return {
 			},
 		},
 		["2880337602"] = {
+			["2HWeapon"] = {
+				["max"] = 20,
+				["min"] = 10,
+			},
+			["Trap"] = {
+				["max"] = 20,
+				["min"] = 10,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -18955,11 +20731,27 @@ return {
 				["max"] = 185.5,
 				["min"] = 2,
 			},
+			["Buckler"] = {
+				["max"] = 185.5,
+				["min"] = 2,
+			},
 			["Chest"] = {
 				["max"] = 185.5,
 				["min"] = 2,
 			},
+			["CrestShield"] = {
+				["max"] = 185.5,
+				["min"] = 2,
+			},
 			["Shield"] = {
+				["max"] = 185.5,
+				["min"] = 2,
+			},
+			["Targe"] = {
+				["max"] = 185.5,
+				["min"] = 2,
+			},
+			["TowerShield"] = {
 				["max"] = 185.5,
 				["min"] = 2,
 			},
@@ -19081,6 +20873,10 @@ return {
 			},
 		},
 		["2896115339"] = {
+			["CrestShield"] = {
+				["max"] = 20,
+				["min"] = 10,
+			},
 			["Helmet"] = {
 				["max"] = 20,
 				["min"] = 10,
@@ -19114,6 +20910,10 @@ return {
 			},
 			["Chest"] = {
 				["max"] = 16,
+				["min"] = 3,
+			},
+			["CrestShield"] = {
+				["max"] = 18,
 				["min"] = 3,
 			},
 			["Ring"] = {
@@ -19242,7 +21042,15 @@ return {
 				["max"] = 27,
 				["min"] = 4,
 			},
+			["Buckler"] = {
+				["max"] = 27,
+				["min"] = 4,
+			},
 			["Chest"] = {
+				["max"] = 27,
+				["min"] = 4,
+			},
+			["CrestShield"] = {
 				["max"] = 27,
 				["min"] = 4,
 			},
@@ -19263,6 +21071,14 @@ return {
 				["min"] = 4,
 			},
 			["Shield"] = {
+				["max"] = 27,
+				["min"] = 4,
+			},
+			["Targe"] = {
+				["max"] = 27,
+				["min"] = 4,
+			},
+			["TowerShield"] = {
 				["max"] = 27,
 				["min"] = 4,
 			},
@@ -19335,6 +21151,19 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_2942439603",
 				["text"] = "Skills have #% chance to not remove Charges but still count as consuming them",
+				["type"] = "explicit",
+			},
+		},
+		["2951841104"] = {
+			["Helmet"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2951841104",
+				["text"] = "Shrine Buffs you gain become Vampiric Shrine Buffs",
 				["type"] = "explicit",
 			},
 		},
@@ -19467,8 +21296,8 @@ return {
 		},
 		["2974417149"] = {
 			["Amulet"] = {
-				["max"] = 45,
-				["min"] = 9,
+				["max"] = 48,
+				["min"] = 14,
 			},
 			["AnyJewel"] = {
 				["max"] = 12,
@@ -19511,6 +21340,19 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["2976823491"] = {
+			["Gloves"] = {
+				["max"] = 6,
+				["min"] = 6,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2976823491",
+				["text"] = "Inflict Haunted for # second on Blinding an enemy",
+				["type"] = "explicit",
+			},
+		},
 		["2991045011"] = {
 			["2HWeapon"] = {
 				["max"] = 6,
@@ -19525,6 +21367,19 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_2991045011",
 				["text"] = "Recover #% of Maximum Mana when you expend at least 10 Combo",
+				["type"] = "explicit",
+			},
+		},
+		["2996445420"] = {
+			["Gloves"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2996445420",
+				["text"] = "Critical Strikes have Culling Strike",
 				["type"] = "explicit",
 			},
 		},
@@ -19728,6 +21583,10 @@ return {
 				["max"] = 23,
 				["min"] = 8,
 			},
+			["Buckler"] = {
+				["max"] = 26,
+				["min"] = 8,
+			},
 			["Chest"] = {
 				["max"] = 26,
 				["min"] = 8,
@@ -19741,6 +21600,10 @@ return {
 				["min"] = 8,
 			},
 			["Shield"] = {
+				["max"] = 26,
+				["min"] = 8,
+			},
+			["Targe"] = {
 				["max"] = 26,
 				["min"] = 8,
 			},
@@ -19977,6 +21840,19 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["309313137"] = {
+			["Chest"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_309313137",
+				["text"] = "Grants Skill: Heart of Ice",
+				["type"] = "explicit",
+			},
+		},
 		["310246444"] = {
 			["specialCaseData"] = {
 			},
@@ -20060,6 +21936,35 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_3113764475",
 				["text"] = "Notable Passive Skills in Radius also grant #% increased Skill Effect Duration",
+				["type"] = "explicit",
+			},
+		},
+		["3114348029"] = {
+			["1HMace"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["1HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["2HMace"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Talisman"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3114348029",
+				["text"] = "Spend an Endurance Charge if able when you Slam to Trigger Crater",
 				["type"] = "explicit",
 			},
 		},
@@ -20201,6 +22106,14 @@ return {
 			},
 		},
 		["3146310524"] = {
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Quarterstaff"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -20386,6 +22299,23 @@ return {
 			},
 			["usePositiveSign"] = true,
 		},
+		["3182919012"] = {
+			["2HWeapon"] = {
+				["max"] = 25,
+				["min"] = 15,
+			},
+			["Bow"] = {
+				["max"] = 25,
+				["min"] = 15,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3182919012",
+				["text"] = "Repeatable Attacks have #% chance to Repeat an additional time",
+				["type"] = "explicit",
+			},
+		},
 		["318953428"] = {
 			["specialCaseData"] = {
 			},
@@ -20515,6 +22445,19 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["3201613524"] = {
+			["Chest"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3201613524",
+				["text"] = "Grants Skill: Withering Presence",
+				["type"] = "explicit",
+			},
+		},
 		["3206904707"] = {
 			["1HAxe"] = {
 				["max"] = 20,
@@ -20592,6 +22535,19 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["3215540405"] = {
+			["Belt"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3215540405",
+				["text"] = "Grants Skill: Purity of Lightning",
+				["type"] = "explicit",
+			},
+		},
 		["3217704906"] = {
 			["Focus"] = {
 				["max"] = 21,
@@ -20606,7 +22562,19 @@ return {
 			},
 		},
 		["321970274"] = {
+			["CrestShield"] = {
+				["max"] = 40,
+				["min"] = 30,
+			},
 			["Shield"] = {
+				["max"] = 40,
+				["min"] = 30,
+			},
+			["Targe"] = {
+				["max"] = 40,
+				["min"] = 30,
+			},
+			["TowerShield"] = {
 				["max"] = 40,
 				["min"] = 30,
 			},
@@ -20803,6 +22771,10 @@ return {
 				["max"] = 33,
 				["min"] = 5,
 			},
+			["Buckler"] = {
+				["max"] = 33,
+				["min"] = 5,
+			},
 			["Chest"] = {
 				["max"] = 33,
 				["min"] = 5,
@@ -20844,6 +22816,14 @@ return {
 				["min"] = 5,
 			},
 			["Spear"] = {
+				["max"] = 33,
+				["min"] = 5,
+			},
+			["Targe"] = {
+				["max"] = 33,
+				["min"] = 5,
+			},
+			["Trap"] = {
 				["max"] = 33,
 				["min"] = 5,
 			},
@@ -20980,6 +22960,10 @@ return {
 				["max"] = 33,
 				["min"] = 5,
 			},
+			["CrestShield"] = {
+				["max"] = 33,
+				["min"] = 5,
+			},
 			["Dagger"] = {
 				["max"] = 33,
 				["min"] = 5,
@@ -21024,6 +23008,10 @@ return {
 				["max"] = 33,
 				["min"] = 5,
 			},
+			["Trap"] = {
+				["max"] = 33,
+				["min"] = 5,
+			},
 			["Wand"] = {
 				["max"] = 33,
 				["min"] = 5,
@@ -21052,7 +23040,7 @@ return {
 			},
 			["Chest"] = {
 				["max"] = 40,
-				["min"] = 8,
+				["min"] = 12,
 			},
 			["Quarterstaff"] = {
 				["max"] = 99,
@@ -21060,7 +23048,7 @@ return {
 			},
 			["Ring"] = {
 				["max"] = 40,
-				["min"] = 8,
+				["min"] = 12,
 			},
 			["specialCaseData"] = {
 			},
@@ -21104,9 +23092,17 @@ return {
 				["max"] = 159,
 				["min"] = 10,
 			},
+			["Buckler"] = {
+				["max"] = 199,
+				["min"] = 10,
+			},
 			["Chest"] = {
 				["max"] = 250,
 				["min"] = 7,
+			},
+			["CrestShield"] = {
+				["max"] = 199,
+				["min"] = 10,
 			},
 			["Gloves"] = {
 				["max"] = 159,
@@ -21121,6 +23117,14 @@ return {
 				["min"] = 10,
 			},
 			["Shield"] = {
+				["max"] = 199,
+				["min"] = 10,
+			},
+			["Targe"] = {
+				["max"] = 199,
+				["min"] = 10,
+			},
+			["TowerShield"] = {
 				["max"] = 199,
 				["min"] = 10,
 			},
@@ -21216,6 +23220,10 @@ return {
 				["min"] = 6,
 			},
 			["Chest"] = {
+				["max"] = 110,
+				["min"] = 6,
+			},
+			["CrestShield"] = {
 				["max"] = 110,
 				["min"] = 6,
 			},
@@ -21364,6 +23372,10 @@ return {
 				["max"] = 173,
 				["min"] = 3.5,
 			},
+			["Trap"] = {
+				["max"] = 173,
+				["min"] = 3.5,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -21378,6 +23390,19 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_3342989455",
 				["text"] = "#% of Physical Damage from Hits taken as Fire Damage",
+				["type"] = "explicit",
+			},
+		},
+		["3348123876"] = {
+			["Chest"] = {
+				["max"] = 20,
+				["min"] = 15,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3348123876",
+				["text"] = "#% of Elemental Damage taken Recouped as Life",
 				["type"] = "explicit",
 			},
 		},
@@ -21446,6 +23471,10 @@ return {
 				["max"] = 15,
 				["min"] = 8,
 			},
+			["Trap"] = {
+				["max"] = 15,
+				["min"] = 8,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -21472,6 +23501,10 @@ return {
 				["max"] = 50,
 				["min"] = 14,
 			},
+			["CrestShield"] = {
+				["max"] = 50,
+				["min"] = 14,
+			},
 			["Gloves"] = {
 				["max"] = 43,
 				["min"] = 14,
@@ -21481,6 +23514,14 @@ return {
 				["min"] = 14,
 			},
 			["Shield"] = {
+				["max"] = 50,
+				["min"] = 14,
+			},
+			["Targe"] = {
+				["max"] = 50,
+				["min"] = 14,
+			},
+			["TowerShield"] = {
 				["max"] = 50,
 				["min"] = 14,
 			},
@@ -21502,6 +23543,19 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["3371943724"] = {
+			["Boots"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3371943724",
+				["text"] = "Trigger Decompose every 1.2 metres travelled",
+				["type"] = "explicit",
+			},
+		},
 		["3372524247"] = {
 			["Amulet"] = {
 				["max"] = 45,
@@ -21515,7 +23569,15 @@ return {
 				["max"] = 45,
 				["min"] = 6,
 			},
+			["Buckler"] = {
+				["max"] = 45,
+				["min"] = 6,
+			},
 			["Chest"] = {
+				["max"] = 45,
+				["min"] = 6,
+			},
+			["CrestShield"] = {
 				["max"] = 45,
 				["min"] = 6,
 			},
@@ -21536,6 +23598,14 @@ return {
 				["min"] = 6,
 			},
 			["Shield"] = {
+				["max"] = 45,
+				["min"] = 6,
+			},
+			["Targe"] = {
+				["max"] = 45,
+				["min"] = 6,
+			},
+			["TowerShield"] = {
 				["max"] = 45,
 				["min"] = 6,
 			},
@@ -21623,6 +23693,10 @@ return {
 				["max"] = 30,
 				["min"] = 20,
 			},
+			["2HWeapon"] = {
+				["max"] = 5,
+				["min"] = 3,
+			},
 			["AnyJewel"] = {
 				["max"] = 2,
 				["min"] = 1,
@@ -21634,6 +23708,10 @@ return {
 			["Dagger"] = {
 				["max"] = 30,
 				["min"] = 20,
+			},
+			["Trap"] = {
+				["max"] = 5,
+				["min"] = 3,
 			},
 			["specialCaseData"] = {
 			},
@@ -21704,9 +23782,17 @@ return {
 				["max"] = 17,
 				["min"] = 13,
 			},
+			["Buckler"] = {
+				["max"] = 17,
+				["min"] = 13,
+			},
 			["Chest"] = {
 				["max"] = 31,
 				["min"] = 3,
+			},
+			["CrestShield"] = {
+				["max"] = 17,
+				["min"] = 13,
 			},
 			["Focus"] = {
 				["max"] = 17,
@@ -21725,6 +23811,14 @@ return {
 				["min"] = 13,
 			},
 			["Shield"] = {
+				["max"] = 17,
+				["min"] = 13,
+			},
+			["Targe"] = {
+				["max"] = 17,
+				["min"] = 13,
+			},
+			["TowerShield"] = {
 				["max"] = 17,
 				["min"] = 13,
 			},
@@ -21849,6 +23943,10 @@ return {
 				["max"] = 25,
 				["min"] = 15,
 			},
+			["Trap"] = {
+				["max"] = 25,
+				["min"] = 15,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -21893,7 +23991,15 @@ return {
 				["max"] = 15,
 				["min"] = 10,
 			},
+			["Buckler"] = {
+				["max"] = 35,
+				["min"] = 25,
+			},
 			["Shield"] = {
+				["max"] = 35,
+				["min"] = 25,
+			},
+			["Targe"] = {
 				["max"] = 35,
 				["min"] = 25,
 			},
@@ -21906,11 +24012,27 @@ return {
 			},
 		},
 		["3407849389"] = {
+			["Buckler"] = {
+				["max"] = 35,
+				["min"] = 25,
+			},
 			["Chest"] = {
 				["max"] = 35,
 				["min"] = 25,
 			},
+			["CrestShield"] = {
+				["max"] = 35,
+				["min"] = 25,
+			},
 			["Shield"] = {
+				["max"] = 35,
+				["min"] = 25,
+			},
+			["Targe"] = {
+				["max"] = 35,
+				["min"] = 25,
+			},
+			["TowerShield"] = {
 				["max"] = 35,
 				["min"] = 25,
 			},
@@ -21970,6 +24092,10 @@ return {
 			},
 		},
 		["3417757416"] = {
+			["2HWeapon"] = {
+				["max"] = 38,
+				["min"] = 15,
+			},
 			["AnyJewel"] = {
 				["max"] = 10,
 				["min"] = 6,
@@ -21977,6 +24103,10 @@ return {
 			["BaseJewel"] = {
 				["max"] = 10,
 				["min"] = 6,
+			},
+			["Trap"] = {
+				["max"] = 38,
+				["min"] = 15,
 			},
 			["specialCaseData"] = {
 			},
@@ -22000,6 +24130,23 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_3419203492",
 				["text"] = "Notable Passive Skills in Radius also grant #% increased Energy Shield from Equipped Focus",
+				["type"] = "explicit",
+			},
+		},
+		["3419511257"] = {
+			["Chest"] = {
+				["max"] = 25,
+				["min"] = 10,
+			},
+			["Ring"] = {
+				["max"] = 25,
+				["min"] = 10,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3419511257",
+				["text"] = "Break #% of Armour on Heavy Stunning an Enemy",
 				["type"] = "explicit",
 			},
 		},
@@ -22063,9 +24210,17 @@ return {
 				["max"] = 17,
 				["min"] = 13,
 			},
+			["Buckler"] = {
+				["max"] = 17,
+				["min"] = 13,
+			},
 			["Chest"] = {
 				["max"] = 31,
 				["min"] = 3,
+			},
+			["CrestShield"] = {
+				["max"] = 17,
+				["min"] = 13,
 			},
 			["Focus"] = {
 				["max"] = 17,
@@ -22087,6 +24242,14 @@ return {
 				["max"] = 17,
 				["min"] = 13,
 			},
+			["Targe"] = {
+				["max"] = 17,
+				["min"] = 13,
+			},
+			["TowerShield"] = {
+				["max"] = 17,
+				["min"] = 13,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -22102,6 +24265,23 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_3471443885",
 				["text"] = "#% of Damage taken from Deflected Hits Recouped as Life",
+				["type"] = "explicit",
+			},
+		},
+		["3471964705"] = {
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Talisman"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3471964705",
+				["text"] = "Lunar Blessing remains active in Bear and Wyvern Forms",
 				["type"] = "explicit",
 			},
 		},
@@ -22161,6 +24341,10 @@ return {
 				["max"] = 310,
 				["min"] = 3,
 			},
+			["CrestShield"] = {
+				["max"] = 149,
+				["min"] = 9,
+			},
 			["Gloves"] = {
 				["max"] = 190,
 				["min"] = 9,
@@ -22172,6 +24356,14 @@ return {
 			["Shield"] = {
 				["max"] = 277,
 				["min"] = 9,
+			},
+			["Targe"] = {
+				["max"] = 149,
+				["min"] = 9,
+			},
+			["TowerShield"] = {
+				["max"] = 277,
+				["min"] = 16,
 			},
 			["specialCaseData"] = {
 			},
@@ -22282,6 +24474,19 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["3510243006"] = {
+			["Boots"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3510243006",
+				["text"] = "Immune to Chill",
+				["type"] = "explicit",
+			},
+		},
 		["3513818125"] = {
 			["AnyJewel"] = {
 				["max"] = 3,
@@ -22377,6 +24582,14 @@ return {
 			},
 		},
 		["3518449420"] = {
+			["2HWeapon"] = {
+				["max"] = 30,
+				["min"] = 20,
+			},
+			["Bow"] = {
+				["max"] = 30,
+				["min"] = 20,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -22567,6 +24780,35 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["3566888924"] = {
+			["1HSword"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["1HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["2HSword"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Dagger"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3566888924",
+				["text"] = "Trigger Impaling Blade when you Heavy Stun an enemy",
+				["type"] = "explicit",
+			},
+		},
 		["3574578302"] = {
 			["1HAxe"] = {
 				["max"] = 20,
@@ -22731,6 +24973,23 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_359357545",
 				["text"] = "Enemies Hindered by you take #% increased Physical Damage",
+				["type"] = "explicit",
+			},
+		},
+		["3595175826"] = {
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Crossbow"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3595175826",
+				["text"] = "The final bolt of Crossbow Attacks inflicts Bleeding on Hit",
 				["type"] = "explicit",
 			},
 		},
@@ -22908,11 +25167,19 @@ return {
 				["max"] = -15,
 				["min"] = -35,
 			},
+			["Buckler"] = {
+				["max"] = -15,
+				["min"] = -35,
+			},
 			["Chest"] = {
 				["max"] = -15,
 				["min"] = -35,
 			},
 			["Claw"] = {
+				["max"] = -15,
+				["min"] = -35,
+			},
+			["CrestShield"] = {
 				["max"] = -15,
 				["min"] = -35,
 			},
@@ -22961,6 +25228,18 @@ return {
 				["min"] = -35,
 			},
 			["Talisman"] = {
+				["max"] = -15,
+				["min"] = -35,
+			},
+			["Targe"] = {
+				["max"] = -15,
+				["min"] = -35,
+			},
+			["TowerShield"] = {
+				["max"] = -15,
+				["min"] = -35,
+			},
+			["Trap"] = {
 				["max"] = -15,
 				["min"] = -35,
 			},
@@ -23093,6 +25372,51 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["3675300253"] = {
+			["1HMace"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["1HSword"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["1HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["2HMace"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["2HSword"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Quarterstaff"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Spear"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Talisman"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3675300253",
+				["text"] = "Strikes deal Splash Damage",
+				["type"] = "explicit",
+			},
+		},
 		["3676141501"] = {
 			["AnyJewel"] = {
 				["max"] = 1,
@@ -23102,7 +25426,23 @@ return {
 				["max"] = 1,
 				["min"] = 1,
 			},
+			["Buckler"] = {
+				["max"] = 3,
+				["min"] = 1,
+			},
+			["CrestShield"] = {
+				["max"] = 3,
+				["min"] = 1,
+			},
 			["Shield"] = {
+				["max"] = 3,
+				["min"] = 1,
+			},
+			["Targe"] = {
+				["max"] = 3,
+				["min"] = 1,
+			},
+			["TowerShield"] = {
 				["max"] = 3,
 				["min"] = 1,
 			},
@@ -23129,7 +25469,19 @@ return {
 			},
 		},
 		["3694078435"] = {
+			["CrestShield"] = {
+				["max"] = 0,
+				["min"] = 0,
+			},
 			["Shield"] = {
+				["max"] = 0,
+				["min"] = 0,
+			},
+			["Targe"] = {
+				["max"] = 0,
+				["min"] = 0,
+			},
+			["TowerShield"] = {
 				["max"] = 0,
 				["min"] = 0,
 			},
@@ -23226,6 +25578,10 @@ return {
 				["max"] = 84,
 				["min"] = 4,
 			},
+			["Trap"] = {
+				["max"] = 84,
+				["min"] = 4,
+			},
 			["Wand"] = {
 				["max"] = 84,
 				["min"] = 4,
@@ -23252,6 +25608,27 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_3700202631",
 				["text"] = "Small Passive Skills in Radius also grant #% increased amount of Mana Leeched",
+				["type"] = "explicit",
+			},
+		},
+		["3710790978"] = {
+			["1HWeapon"] = {
+				["max"] = 55,
+				["min"] = 45,
+			},
+			["Focus"] = {
+				["max"] = 25,
+				["min"] = 17,
+			},
+			["Wand"] = {
+				["max"] = 55,
+				["min"] = 45,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3710790978",
+				["text"] = "Invocated Spells deal #% more Damage",
 				["type"] = "explicit",
 			},
 		},
@@ -23303,6 +25680,15 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_3725547027",
 				["text"] = "Shades have #% increased maximum Life",
+				["type"] = "explicit",
+			},
+		},
+		["3731939127"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3731939127",
+				["text"] = "Critical Hits with this weapon are Corrupting",
 				["type"] = "explicit",
 			},
 		},
@@ -23410,6 +25796,10 @@ return {
 				["max"] = 8,
 				["min"] = 4,
 			},
+			["TowerShield"] = {
+				["max"] = 8,
+				["min"] = 4,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -23499,9 +25889,17 @@ return {
 				["max"] = 17,
 				["min"] = 13,
 			},
+			["Buckler"] = {
+				["max"] = 17,
+				["min"] = 13,
+			},
 			["Chest"] = {
 				["max"] = 31,
 				["min"] = 3,
+			},
+			["CrestShield"] = {
+				["max"] = 17,
+				["min"] = 13,
 			},
 			["Focus"] = {
 				["max"] = 17,
@@ -23520,6 +25918,14 @@ return {
 				["min"] = 13,
 			},
 			["Shield"] = {
+				["max"] = 17,
+				["min"] = 13,
+			},
+			["Targe"] = {
+				["max"] = 17,
+				["min"] = 13,
+			},
+			["TowerShield"] = {
 				["max"] = 17,
 				["min"] = 13,
 			},
@@ -23560,6 +25966,20 @@ return {
 				["text"] = "#% increased Ignite Magnitude",
 				["type"] = "explicit",
 			},
+		},
+		["3793216008"] = {
+			["Gloves"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3793216008",
+				["text"] = "Pinned you inflict on Rare or Unique targets can be Consumed # time before being removed",
+				["type"] = "explicit",
+			},
+			["usePositiveSign"] = true,
 		},
 		["3811191316"] = {
 			["AnyJewel"] = {
@@ -23626,6 +26046,19 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_3824372849",
 				["text"] = "#% increased Curse Duration",
+				["type"] = "explicit",
+			},
+		},
+		["3834562438"] = {
+			["Amulet"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3834562438",
+				["text"] = "Gain # Darkness on Hit with Chaos Skills",
 				["type"] = "explicit",
 			},
 		},
@@ -23705,13 +26138,33 @@ return {
 			},
 		},
 		["3855016469"] = {
+			["Buckler"] = {
+				["max"] = 100,
+				["min"] = 75,
+			},
 			["Chest"] = {
 				["max"] = 99,
 				["min"] = 10,
 			},
+			["CrestShield"] = {
+				["max"] = 100,
+				["min"] = 75,
+			},
+			["Focus"] = {
+				["max"] = 100,
+				["min"] = 75,
+			},
 			["Shield"] = {
-				["max"] = 54,
+				["max"] = 100,
 				["min"] = 21,
+			},
+			["Targe"] = {
+				["max"] = 100,
+				["min"] = 21,
+			},
+			["TowerShield"] = {
+				["max"] = 100,
+				["min"] = 75,
 			},
 			["specialCaseData"] = {
 			},
@@ -23876,6 +26329,10 @@ return {
 				["max"] = 139,
 				["min"] = 34,
 			},
+			["Trap"] = {
+				["max"] = 139,
+				["min"] = 34,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -23891,6 +26348,19 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_3885405204",
 				["text"] = "Bow Attacks fire # additional Arrows",
+				["type"] = "explicit",
+			},
+		},
+		["3885501357"] = {
+			["Belt"] = {
+				["max"] = 20,
+				["min"] = 15,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3885501357",
+				["text"] = "#% increased bonuses gained from right Equipped Ring",
 				["type"] = "explicit",
 			},
 		},
@@ -24073,6 +26543,19 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["3945050822"] = {
+			["Boots"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3945050822",
+				["text"] = "Grants Skill: Decompose",
+				["type"] = "explicit",
+			},
+		},
 		["3946450303"] = {
 			["specialCaseData"] = {
 			},
@@ -24108,6 +26591,15 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["3954735777"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3954735777",
+				["text"] = "#% chance to Poison on Hit with Attacks",
+				["type"] = "explicit",
+			},
+		},
 		["3962278098"] = {
 			["2HWeapon"] = {
 				["max"] = 99,
@@ -24123,7 +26615,7 @@ return {
 			},
 			["Chest"] = {
 				["max"] = 40,
-				["min"] = 8,
+				["min"] = 12,
 			},
 			["Quarterstaff"] = {
 				["max"] = 99,
@@ -24131,7 +26623,7 @@ return {
 			},
 			["Ring"] = {
 				["max"] = 40,
-				["min"] = 8,
+				["min"] = 12,
 			},
 			["specialCaseData"] = {
 			},
@@ -24142,11 +26634,23 @@ return {
 			},
 		},
 		["3972229254"] = {
+			["CrestShield"] = {
+				["max"] = 31,
+				["min"] = 23,
+			},
 			["Helmet"] = {
 				["max"] = 31,
 				["min"] = 23,
 			},
 			["Shield"] = {
+				["max"] = 31,
+				["min"] = 23,
+			},
+			["Targe"] = {
+				["max"] = 31,
+				["min"] = 23,
+			},
+			["TowerShield"] = {
 				["max"] = 31,
 				["min"] = 23,
 			},
@@ -24262,11 +26766,19 @@ return {
 			},
 		},
 		["4001105802"] = {
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Trap"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
 				["id"] = "explicit.stat_4001105802",
-				["text"] = "Skills which Throw Traps have +# Cooldown Use",
+				["text"] = "Skills which Throw Traps have +# Cooldown use",
 				["type"] = "explicit",
 			},
 			["usePositiveSign"] = true,
@@ -24334,10 +26846,6 @@ return {
 			["Helmet"] = {
 				["max"] = 100,
 				["min"] = 6,
-			},
-			["Shield"] = {
-				["max"] = 110,
-				["min"] = 101,
 			},
 			["specialCaseData"] = {
 			},
@@ -24514,6 +27022,10 @@ return {
 				["max"] = 96,
 				["min"] = 2,
 			},
+			["CrestShield"] = {
+				["max"] = 42,
+				["min"] = 5,
+			},
 			["Focus"] = {
 				["max"] = 90,
 				["min"] = 10,
@@ -24613,6 +27125,10 @@ return {
 				["max"] = 33,
 				["min"] = 5,
 			},
+			["CrestShield"] = {
+				["max"] = 33,
+				["min"] = 5,
+			},
 			["Crossbow"] = {
 				["max"] = 33,
 				["min"] = 5,
@@ -24646,6 +27162,14 @@ return {
 				["min"] = 5,
 			},
 			["Talisman"] = {
+				["max"] = 33,
+				["min"] = 5,
+			},
+			["Targe"] = {
+				["max"] = 33,
+				["min"] = 5,
+			},
+			["TowerShield"] = {
 				["max"] = 33,
 				["min"] = 5,
 			},
@@ -24692,6 +27216,23 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_4081947835",
 				["text"] = "Projectiles have #% chance to Chain an additional time from terrain",
+				["type"] = "explicit",
+			},
+		},
+		["4084872391"] = {
+			["2HSword"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_4084872391",
+				["text"] = "Trigger Blood Pool when your Sand Disks expire",
 				["type"] = "explicit",
 			},
 		},
@@ -24756,7 +27297,23 @@ return {
 				["max"] = 1,
 				["min"] = 1,
 			},
+			["Buckler"] = {
+				["max"] = 3,
+				["min"] = 1,
+			},
+			["CrestShield"] = {
+				["max"] = 3,
+				["min"] = 1,
+			},
 			["Shield"] = {
+				["max"] = 3,
+				["min"] = 1,
+			},
+			["Targe"] = {
+				["max"] = 3,
+				["min"] = 1,
+			},
+			["TowerShield"] = {
 				["max"] = 3,
 				["min"] = 1,
 			},
@@ -24798,6 +27355,56 @@ return {
 				["type"] = "explicit",
 			},
 			["usePositiveSign"] = true,
+		},
+		["4097332380"] = {
+			["1HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Dagger"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_4097332380",
+				["text"] = "Trigger Engulf In Darkness on Hit with Chaos Skills",
+				["type"] = "explicit",
+			},
+		},
+		["4101210464"] = {
+			["1HMace"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["1HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["2HMace"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Quarterstaff"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Talisman"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_4101210464",
+				["text"] = "Trigger Skittering Stone on Slam",
+				["type"] = "explicit",
+			},
 		},
 		["4101445926"] = {
 			["Focus"] = {
@@ -24850,6 +27457,14 @@ return {
 			},
 		},
 		["4122972282"] = {
+			["2HWeapon"] = {
+				["max"] = 30,
+				["min"] = 20,
+			},
+			["Trap"] = {
+				["max"] = 30,
+				["min"] = 20,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -24992,6 +27607,19 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["4154227677"] = {
+			["Amulet"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_4154227677",
+				["text"] = "Grants Skill: Unleash",
+				["type"] = "explicit",
+			},
+		},
 		["4159248054"] = {
 			["1HMace"] = {
 				["max"] = 25,
@@ -25047,6 +27675,35 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_4162678661",
 				["text"] = "Small Passive Skills in Radius also grant Mark Skills have #% increased Skill Effect Duration",
+				["type"] = "explicit",
+			},
+		},
+		["4172329735"] = {
+			["1HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Crossbow"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Quarterstaff"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Spear"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_4172329735",
+				["text"] = "Trigger Ice Fragments when you Hit a Frozen enemy",
 				["type"] = "explicit",
 			},
 		},
@@ -25123,7 +27780,15 @@ return {
 				["max"] = 45,
 				["min"] = 6,
 			},
+			["Buckler"] = {
+				["max"] = 45,
+				["min"] = 6,
+			},
 			["Chest"] = {
+				["max"] = 45,
+				["min"] = 6,
+			},
+			["CrestShield"] = {
 				["max"] = 45,
 				["min"] = 6,
 			},
@@ -25147,6 +27812,14 @@ return {
 				["max"] = 45,
 				["min"] = 6,
 			},
+			["Targe"] = {
+				["max"] = 45,
+				["min"] = 6,
+			},
+			["TowerShield"] = {
+				["max"] = 45,
+				["min"] = 6,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -25155,6 +27828,15 @@ return {
 				["type"] = "explicit",
 			},
 			["usePositiveSign"] = true,
+		},
+		["4224337800"] = {
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_4224337800",
+				["text"] = "Life Leech effects are not removed when Unreserved Life is Filled",
+				["type"] = "explicit",
+			},
 		},
 		["4225700219"] = {
 			["specialCaseData"] = {
@@ -25365,12 +28047,41 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["4264461288"] = {
+			["Helmet"] = {
+				["max"] = 5,
+				["min"] = 3,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_4264461288",
+				["text"] = "Skills generate # Glory when you Warcry",
+				["type"] = "explicit",
+			},
+		},
 		["4270096386"] = {
+			["Buckler"] = {
+				["max"] = -17,
+				["min"] = -25,
+			},
 			["Chest"] = {
 				["max"] = -17,
 				["min"] = -25,
 			},
+			["CrestShield"] = {
+				["max"] = -17,
+				["min"] = -25,
+			},
 			["Shield"] = {
+				["max"] = -17,
+				["min"] = -25,
+			},
+			["Targe"] = {
+				["max"] = -17,
+				["min"] = -25,
+			},
+			["TowerShield"] = {
 				["max"] = -17,
 				["min"] = -25,
 			},
@@ -25380,6 +28091,23 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_4270096386",
 				["text"] = "Hits have #% increased Critical Hit Chance against you",
+				["type"] = "explicit",
+			},
+		},
+		["4272554393"] = {
+			["1HWeapon"] = {
+				["max"] = 35,
+				["min"] = 25,
+			},
+			["Spear"] = {
+				["max"] = 35,
+				["min"] = 25,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_4272554393",
+				["text"] = "Inflicts Corrupted Blood equal to #% of Physical Hit Damage",
 				["type"] = "explicit",
 			},
 		},
@@ -25439,6 +28167,40 @@ return {
 				["text"] = "Banner Skills have #% increased Area of Effect",
 				["type"] = "explicit",
 			},
+		},
+		["429867172"] = {
+			["Buckler"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["CrestShield"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Focus"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Shield"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Targe"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["TowerShield"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_429867172",
+				["text"] = "# to maximum number of Summoned Totems",
+				["type"] = "explicit",
+			},
+			["usePositiveSign"] = true,
 		},
 		["434750362"] = {
 			["specialCaseData"] = {
@@ -25594,11 +28356,27 @@ return {
 				["max"] = 24,
 				["min"] = 10,
 			},
+			["Buckler"] = {
+				["max"] = 20,
+				["min"] = 10,
+			},
 			["Chest"] = {
 				["max"] = 20,
 				["min"] = 10,
 			},
+			["CrestShield"] = {
+				["max"] = 20,
+				["min"] = 10,
+			},
 			["Shield"] = {
+				["max"] = 20,
+				["min"] = 10,
+			},
+			["Targe"] = {
+				["max"] = 20,
+				["min"] = 10,
+			},
+			["TowerShield"] = {
 				["max"] = 20,
 				["min"] = 10,
 			},
@@ -25665,8 +28443,24 @@ return {
 			},
 		},
 		["480796730"] = {
+			["Buckler"] = {
+				["max"] = 4,
+				["min"] = 1,
+			},
+			["CrestShield"] = {
+				["max"] = 4,
+				["min"] = 1,
+			},
 			["Shield"] = {
-				["max"] = 2,
+				["max"] = 4,
+				["min"] = 1,
+			},
+			["Targe"] = {
+				["max"] = 4,
+				["min"] = 1,
+			},
+			["TowerShield"] = {
+				["max"] = 4,
 				["min"] = 1,
 			},
 			["specialCaseData"] = {
@@ -25739,6 +28533,19 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_504915064",
 				["text"] = "Notable Passive Skills in Radius also grant #% increased Armour Break Duration",
+				["type"] = "explicit",
+			},
+		},
+		["513747733"] = {
+			["Belt"] = {
+				["max"] = 20,
+				["min"] = 15,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_513747733",
+				["text"] = "#% increased bonuses gained from left Equipped Ring",
 				["type"] = "explicit",
 			},
 		},
@@ -25842,6 +28649,10 @@ return {
 				["max"] = 176,
 				["min"] = 6,
 			},
+			["Buckler"] = {
+				["max"] = 261,
+				["min"] = 11,
+			},
 			["Chest"] = {
 				["max"] = 300,
 				["min"] = 2,
@@ -25856,6 +28667,10 @@ return {
 			},
 			["Shield"] = {
 				["max"] = 261,
+				["min"] = 6,
+			},
+			["Targe"] = {
+				["max"] = 141,
 				["min"] = 6,
 			},
 			["specialCaseData"] = {
@@ -25940,6 +28755,10 @@ return {
 				["max"] = 10,
 				["min"] = 5,
 			},
+			["Trap"] = {
+				["max"] = 10,
+				["min"] = 5,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -25999,7 +28818,15 @@ return {
 				["max"] = 15,
 				["min"] = 9,
 			},
+			["Buckler"] = {
+				["max"] = 15,
+				["min"] = 9,
+			},
 			["Chest"] = {
+				["max"] = 15,
+				["min"] = 9,
+			},
+			["CrestShield"] = {
 				["max"] = 15,
 				["min"] = 9,
 			},
@@ -26020,6 +28847,14 @@ return {
 				["min"] = 9,
 			},
 			["Shield"] = {
+				["max"] = 15,
+				["min"] = 9,
+			},
+			["Targe"] = {
+				["max"] = 15,
+				["min"] = 9,
+			},
+			["TowerShield"] = {
 				["max"] = 15,
 				["min"] = 9,
 			},
@@ -26093,6 +28928,20 @@ return {
 				["text"] = "Recover # Runic Ward when a Charm is used",
 				["type"] = "explicit",
 			},
+		},
+		["554899692"] = {
+			["Belt"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_554899692",
+				["text"] = "# Charm Slot (Global)",
+				["type"] = "explicit",
+			},
+			["usePositiveSign"] = true,
 		},
 		["555706343"] = {
 			["Ring"] = {
@@ -26172,6 +29021,10 @@ return {
 				["max"] = 9.9,
 				["min"] = 6,
 			},
+			["Trap"] = {
+				["max"] = 9.9,
+				["min"] = 6,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -26198,7 +29051,23 @@ return {
 			},
 		},
 		["569299859"] = {
+			["Buckler"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["CrestShield"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
 			["Shield"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Targe"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["TowerShield"] = {
 				["max"] = 1,
 				["min"] = 1,
 			},
@@ -26301,6 +29170,35 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["608798325"] = {
+			["1HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Quarterstaff"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Spear"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Talisman"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_608798325",
+				["text"] = "Spend a Power Charge if able when you Hit an enemy to Trigger Moonbeams",
+				["type"] = "explicit",
+			},
+		},
 		["61644361"] = {
 			["AnyJewel"] = {
 				["max"] = 12,
@@ -26386,6 +29284,24 @@ return {
 				["text"] = "Removes #% of Life Recovered from Mana when used",
 				["type"] = "explicit",
 			},
+		},
+		["653358410"] = {
+			["Chest"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Ring"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_653358410",
+				["text"] = "# to Level of all Wind Skill Gems",
+				["type"] = "explicit",
+			},
+			["usePositiveSign"] = true,
 		},
 		["654207792"] = {
 			["AnyJewel"] = {
@@ -26532,6 +29448,10 @@ return {
 				["max"] = 8.9,
 				["min"] = 5,
 			},
+			["Trap"] = {
+				["max"] = 8.9,
+				["min"] = 5,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -26546,6 +29466,23 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_674553446",
 				["text"] = "Adds # to # Chaos Damage to Attacks",
+				["type"] = "explicit",
+			},
+		},
+		["678416802"] = {
+			["1HWeapon"] = {
+				["max"] = 3,
+				["min"] = 3,
+			},
+			["Sceptre"] = {
+				["max"] = 3,
+				["min"] = 3,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_678416802",
+				["text"] = "Allies in your Presence Regenerate # Rage per second if you have gained Rage Recently",
 				["type"] = "explicit",
 			},
 		},
@@ -26671,6 +29608,10 @@ return {
 			},
 			["Talisman"] = {
 				["max"] = 550,
+				["min"] = 10,
+			},
+			["Trap"] = {
+				["max"] = 650,
 				["min"] = 10,
 			},
 			["specialCaseData"] = {
@@ -26815,6 +29756,10 @@ return {
 				["max"] = 179.5,
 				["min"] = 3.5,
 			},
+			["Trap"] = {
+				["max"] = 179.5,
+				["min"] = 3.5,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -26938,11 +29883,11 @@ return {
 			},
 			["Chest"] = {
 				["max"] = 40,
-				["min"] = 8,
+				["min"] = 12,
 			},
 			["Ring"] = {
 				["max"] = 40,
-				["min"] = 8,
+				["min"] = 12,
 			},
 			["specialCaseData"] = {
 			},
@@ -27055,6 +30000,31 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_770672621",
 				["text"] = "Minions have #% increased maximum Life",
+				["type"] = "explicit",
+			},
+		},
+		["784771706"] = {
+			["1HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Bow"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Dagger"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_784771706",
+				["text"] = "Trigger Toxic Pustule when you Poison an enemy",
 				["type"] = "explicit",
 			},
 		},
@@ -27294,7 +30264,15 @@ return {
 			},
 		},
 		["818877178"] = {
+			["Buckler"] = {
+				["max"] = 30,
+				["min"] = 20,
+			},
 			["Shield"] = {
+				["max"] = 30,
+				["min"] = 20,
+			},
+			["Targe"] = {
 				["max"] = 30,
 				["min"] = 20,
 			},
@@ -27368,6 +30346,10 @@ return {
 				["min"] = 2,
 			},
 			["Talisman"] = {
+				["max"] = 5,
+				["min"] = 2,
+			},
+			["Trap"] = {
 				["max"] = 5,
 				["min"] = 2,
 			},
@@ -27551,6 +30533,10 @@ return {
 				["max"] = 25,
 				["min"] = 15,
 			},
+			["2HWeapon"] = {
+				["max"] = 30,
+				["min"] = 20,
+			},
 			["AnyJewel"] = {
 				["max"] = 12,
 				["min"] = 8,
@@ -27563,11 +30549,40 @@ return {
 				["max"] = 25,
 				["min"] = 15,
 			},
+			["Trap"] = {
+				["max"] = 30,
+				["min"] = 20,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
 				["id"] = "explicit.stat_859094198",
 				["text"] = "#% increased Impale Magnitude",
+				["type"] = "explicit",
+			},
+		},
+		["860496443"] = {
+			["1HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Staff"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Wand"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_860496443",
+				["text"] = "Physical Spell Hits inflict Bleeding",
 				["type"] = "explicit",
 			},
 		},
@@ -27605,8 +30620,33 @@ return {
 				["type"] = "explicit",
 			},
 		},
+		["876831634"] = {
+			["Boots"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_876831634",
+				["text"] = "Cannot be Frozen",
+				["type"] = "explicit",
+			},
+		},
 		["886088880"] = {
+			["CrestShield"] = {
+				["max"] = 40,
+				["min"] = 30,
+			},
 			["Shield"] = {
+				["max"] = 40,
+				["min"] = 30,
+			},
+			["Targe"] = {
+				["max"] = 40,
+				["min"] = 30,
+			},
+			["TowerShield"] = {
 				["max"] = 40,
 				["min"] = 30,
 			},
@@ -27674,11 +30714,27 @@ return {
 				["max"] = 352,
 				["min"] = 6,
 			},
+			["Buckler"] = {
+				["max"] = 304,
+				["min"] = 6,
+			},
 			["Chest"] = {
 				["max"] = 304,
 				["min"] = 6,
 			},
+			["CrestShield"] = {
+				["max"] = 304,
+				["min"] = 6,
+			},
 			["Shield"] = {
+				["max"] = 304,
+				["min"] = 6,
+			},
+			["Targe"] = {
+				["max"] = 304,
+				["min"] = 6,
+			},
+			["TowerShield"] = {
 				["max"] = 304,
 				["min"] = 6,
 			},
@@ -27926,6 +30982,19 @@ return {
 			["tradeMod"] = {
 				["id"] = "explicit.stat_967627487",
 				["text"] = "#% increased Damage over Time",
+				["type"] = "explicit",
+			},
+		},
+		["969061981"] = {
+			["Amulet"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_969061981",
+				["text"] = "Grants Skill: Impurity",
 				["type"] = "explicit",
 			},
 		},
@@ -29115,24 +32184,6 @@ return {
 				["type"] = "implicit",
 			},
 		},
-		["1156833964"] = {
-			["1HSword"] = {
-				["max"] = 1,
-				["min"] = 1,
-			},
-			["1HWeapon"] = {
-				["max"] = 1,
-				["min"] = 1,
-			},
-			["specialCaseData"] = {
-			},
-			["tradeMod"] = {
-				["id"] = "implicit.stat_1156833964",
-				["text"] = "Parried Debuff lasts for an additional # second",
-				["type"] = "implicit",
-			},
-			["usePositiveSign"] = true,
-		},
 		["116621037"] = {
 			["Chest"] = {
 				["max"] = 1,
@@ -29533,19 +32584,6 @@ return {
 				["type"] = "implicit",
 			},
 		},
-		["1568848828"] = {
-			["Shield"] = {
-				["max"] = 25,
-				["min"] = 15,
-			},
-			["specialCaseData"] = {
-			},
-			["tradeMod"] = {
-				["id"] = "implicit.stat_1568848828",
-				["text"] = "Recover # Runic Ward when you Block",
-				["type"] = "implicit",
-			},
-		},
 		["1570770415"] = {
 			["Belt"] = {
 				["max"] = 15,
@@ -29569,6 +32607,23 @@ return {
 			["tradeMod"] = {
 				["id"] = "implicit.stat_1573130764",
 				["text"] = "Adds # to # Fire damage to Attacks",
+				["type"] = "implicit",
+			},
+		},
+		["1574531783"] = {
+			["2HAxe"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "implicit.stat_1574531783",
+				["text"] = "Culling Strike (Local)",
 				["type"] = "implicit",
 			},
 		},
@@ -30285,14 +33340,6 @@ return {
 			},
 		},
 		["2443492284"] = {
-			["1HSword"] = {
-				["max"] = 25,
-				["min"] = 15,
-			},
-			["1HWeapon"] = {
-				["max"] = 25,
-				["min"] = 15,
-			},
 			["2HWeapon"] = {
 				["max"] = 40,
 				["min"] = 30,
@@ -30327,6 +33374,19 @@ return {
 			},
 			["usePositiveSign"] = true,
 		},
+		["2480498143"] = {
+			["Amulet"] = {
+				["max"] = 25,
+				["min"] = 15,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "implicit.stat_2480498143",
+				["text"] = "#% of Skill Mana Costs Converted to Life Costs",
+				["type"] = "implicit",
+			},
+		},
 		["2487305362"] = {
 			["Quiver"] = {
 				["max"] = 25,
@@ -30337,6 +33397,23 @@ return {
 			["tradeMod"] = {
 				["id"] = "implicit.stat_2487305362",
 				["text"] = "#% increased Magnitude of Poison you inflict",
+				["type"] = "implicit",
+			},
+		},
+		["2515915065"] = {
+			["2HSword"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "implicit.stat_2515915065",
+				["text"] = "Fangs of Agnar inflicts Bleeding",
 				["type"] = "implicit",
 			},
 		},
@@ -30690,10 +33767,6 @@ return {
 				["max"] = 13,
 				["min"] = 7,
 			},
-			["Shield"] = {
-				["max"] = 19,
-				["min"] = 11,
-			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -30995,6 +34068,23 @@ return {
 				["type"] = "implicit",
 			},
 		},
+		["3324146951"] = {
+			["2HSword"] = {
+				["max"] = 35,
+				["min"] = 25,
+			},
+			["2HWeapon"] = {
+				["max"] = 35,
+				["min"] = 25,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "implicit.stat_3324146951",
+				["text"] = "Your Sand Disks deal #% more Damage against Frozen enemies",
+				["type"] = "implicit",
+			},
+		},
 		["3325883026"] = {
 			["Amulet"] = {
 				["max"] = 4,
@@ -31086,23 +34176,6 @@ return {
 				["type"] = "implicit",
 			},
 			["usePositiveSign"] = true,
-		},
-		["3397399321"] = {
-			["1HSword"] = {
-				["max"] = 1.5,
-				["min"] = 1.5,
-			},
-			["1HWeapon"] = {
-				["max"] = 1.5,
-				["min"] = 1.5,
-			},
-			["specialCaseData"] = {
-			},
-			["tradeMod"] = {
-				["id"] = "implicit.stat_3397399321",
-				["text"] = "Gains # to # Added Chaos damage per Rage",
-				["type"] = "implicit",
-			},
 		},
 		["3398402065"] = {
 			["2HWeapon"] = {
@@ -31237,24 +34310,6 @@ return {
 			["tradeMod"] = {
 				["id"] = "implicit.stat_3585532255",
 				["text"] = "#% increased Charm Charges gained",
-				["type"] = "implicit",
-			},
-		},
-		["3596849253"] = {
-			["1HSword"] = {
-				["max"] = -25,
-				["min"] = -25,
-			},
-			["1HWeapon"] = {
-				["max"] = -25,
-				["min"] = -25,
-			},
-			["invertOnNegative"] = true,
-			["specialCaseData"] = {
-			},
-			["tradeMod"] = {
-				["id"] = "implicit.stat_3596849253",
-				["text"] = "Ready Stance has #% more Movement Speed Penalty",
 				["type"] = "implicit",
 			},
 		},
@@ -31400,6 +34455,19 @@ return {
 				["type"] = "implicit",
 			},
 		},
+		["3722723498"] = {
+			["Belt"] = {
+				["max"] = 150,
+				["min"] = 100,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "implicit.stat_3722723498",
+				["text"] = "Ammunition Skills load #% increased number of Bolts",
+				["type"] = "implicit",
+			},
+		},
 		["3776010149"] = {
 			["2HSword"] = {
 				["max"] = 1,
@@ -31474,14 +34542,6 @@ return {
 			},
 		},
 		["3917489142"] = {
-			["1HSword"] = {
-				["max"] = 20,
-				["min"] = 15,
-			},
-			["1HWeapon"] = {
-				["max"] = 20,
-				["min"] = 15,
-			},
 			["Amulet"] = {
 				["max"] = 20,
 				["min"] = 12,
@@ -31495,23 +34555,6 @@ return {
 			["tradeMod"] = {
 				["id"] = "implicit.stat_3917489142",
 				["text"] = "#% increased Rarity of Items found",
-				["type"] = "implicit",
-			},
-		},
-		["3950762415"] = {
-			["1HSword"] = {
-				["max"] = 6,
-				["min"] = 6,
-			},
-			["1HWeapon"] = {
-				["max"] = 6,
-				["min"] = 6,
-			},
-			["specialCaseData"] = {
-			},
-			["tradeMod"] = {
-				["id"] = "implicit.stat_3950762415",
-				["text"] = "Your Strikes are Vampirically Boosted once every # seconds",
 				["type"] = "implicit",
 			},
 		},
@@ -31621,28 +34664,7 @@ return {
 				["type"] = "implicit",
 			},
 		},
-		["4196525409"] = {
-			["1HSword"] = {
-				["max"] = 12,
-				["min"] = 10,
-			},
-			["1HWeapon"] = {
-				["max"] = 12,
-				["min"] = 10,
-			},
-			["specialCaseData"] = {
-			},
-			["tradeMod"] = {
-				["id"] = "implicit.stat_4196525409",
-				["text"] = "Rallies for #% of Weapon Damage",
-				["type"] = "implicit",
-			},
-		},
 		["4220027924"] = {
-			["Amulet"] = {
-				["max"] = 25,
-				["min"] = 10,
-			},
 			["Chest"] = {
 				["max"] = 25,
 				["min"] = 20,
@@ -31722,10 +34744,6 @@ return {
 				["max"] = 10,
 				["min"] = 5,
 			},
-			["Shield"] = {
-				["max"] = 25,
-				["min"] = 15,
-			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -31800,10 +34818,6 @@ return {
 		},
 		["548198834"] = {
 			["1HMace"] = {
-				["max"] = 25,
-				["min"] = 25,
-			},
-			["1HSword"] = {
 				["max"] = 25,
 				["min"] = 25,
 			},
@@ -31991,6 +35005,23 @@ return {
 			},
 			["usePositiveSign"] = true,
 		},
+		["727004782"] = {
+			["2HSword"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "implicit.stat_727004782",
+				["text"] = "Cold Damage also Contributes to Bleeding Magnitude",
+				["type"] = "implicit",
+			},
+		},
 		["731781020"] = {
 			["Belt"] = {
 				["max"] = 1,
@@ -32090,6 +35121,23 @@ return {
 				["type"] = "implicit",
 			},
 		},
+		["818877178"] = {
+			["2HSword"] = {
+				["max"] = 20,
+				["min"] = 10,
+			},
+			["2HWeapon"] = {
+				["max"] = 20,
+				["min"] = 10,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "implicit.stat_818877178",
+				["text"] = "#% increased Parried Debuff Magnitude",
+				["type"] = "implicit",
+			},
+		},
 		["821241191"] = {
 			["Belt"] = {
 				["max"] = 40,
@@ -32121,6 +35169,10 @@ return {
 			},
 		},
 		["836936635"] = {
+			["Amulet"] = {
+				["max"] = 3,
+				["min"] = 1.5,
+			},
 			["Chest"] = {
 				["max"] = 2.5,
 				["min"] = 1.5,
@@ -32177,25 +35229,11 @@ return {
 				["type"] = "implicit",
 			},
 		},
-		["962347445"] = {
-			["1HSword"] = {
-				["max"] = 1,
-				["min"] = 1,
-			},
-			["1HWeapon"] = {
-				["max"] = 1,
-				["min"] = 1,
-			},
-			["specialCaseData"] = {
-			},
-			["tradeMod"] = {
-				["id"] = "implicit.stat_962347445",
-				["text"] = "# to maximum Sockets",
-				["type"] = "implicit",
-			},
-			["usePositiveSign"] = true,
-		},
 		["983749596"] = {
+			["Amulet"] = {
+				["max"] = 7,
+				["min"] = 5,
+			},
 			["Ring"] = {
 				["max"] = 6,
 				["min"] = 4,
@@ -32206,6 +35244,1269 @@ return {
 				["id"] = "implicit.stat_983749596",
 				["text"] = "#% increased maximum Life",
 				["type"] = "implicit",
+			},
+		},
+	},
+	["PaleSovereignsDemand"] = {
+		["explicit.stat_1867001943|1"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1867001943|1",
+				["text"] = "Grants Lesser Molten Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_1867001943|10"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1867001943|10",
+				["text"] = "Grants Lesser Elusion Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_1867001943|11"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1867001943|11",
+				["text"] = "Grants Lesser Aegis Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_1867001943|12"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1867001943|12",
+				["text"] = "Grants Lesser Menace Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_1867001943|13"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1867001943|13",
+				["text"] = "Grants Lesser Agility Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_1867001943|14"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1867001943|14",
+				["text"] = "Grants Lesser Influence Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_1867001943|15"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1867001943|15",
+				["text"] = "Grants Lesser Assault Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_1867001943|16"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1867001943|16",
+				["text"] = "Grants Lesser Arcana Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_1867001943|17"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1867001943|17",
+				["text"] = "Grants Lesser Defiance Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_1867001943|18"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1867001943|18",
+				["text"] = "Grants Lesser Wasting Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_1867001943|19"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1867001943|19",
+				["text"] = "Grants Lesser Bewitchment Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_1867001943|2"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1867001943|2",
+				["text"] = "Grants Lesser Glacial Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_1867001943|3"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1867001943|3",
+				["text"] = "Grants Lesser Fulmination Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_1867001943|4"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1867001943|4",
+				["text"] = "Grants Lesser Entropy Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_1867001943|5"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1867001943|5",
+				["text"] = "Grants Lesser Impact Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_1867001943|6"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1867001943|6",
+				["text"] = "Grants Lesser Leadership Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_1867001943|7"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1867001943|7",
+				["text"] = "Grants Lesser Vitae Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_1867001943|8"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1867001943|8",
+				["text"] = "Grants Lesser Anima Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_1867001943|9"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_1867001943|9",
+				["text"] = "Grants Lesser Resilience Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_2541588780|1"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2541588780|1",
+				["text"] = "Grants Greater Molten Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_2541588780|10"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2541588780|10",
+				["text"] = "Grants Greater Elusion Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_2541588780|11"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2541588780|11",
+				["text"] = "Grants Greater Aegis Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_2541588780|12"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2541588780|12",
+				["text"] = "Grants Greater Menace Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_2541588780|13"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2541588780|13",
+				["text"] = "Grants Greater Agility Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_2541588780|14"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2541588780|14",
+				["text"] = "Grants Greater Influence Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_2541588780|15"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2541588780|15",
+				["text"] = "Grants Greater Assault Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_2541588780|16"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2541588780|16",
+				["text"] = "Grants Greater Arcana Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_2541588780|17"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2541588780|17",
+				["text"] = "Grants Greater Defiance Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_2541588780|18"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2541588780|18",
+				["text"] = "Grants Greater Wasting Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_2541588780|19"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2541588780|19",
+				["text"] = "Grants Greater Bewitchment Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_2541588780|2"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2541588780|2",
+				["text"] = "Grants Greater Glacial Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_2541588780|3"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2541588780|3",
+				["text"] = "Grants Greater Fulmination Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_2541588780|4"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2541588780|4",
+				["text"] = "Grants Greater Entropy Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_2541588780|5"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2541588780|5",
+				["text"] = "Grants Greater Impact Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_2541588780|6"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2541588780|6",
+				["text"] = "Grants Greater Leadership Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_2541588780|7"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2541588780|7",
+				["text"] = "Grants Greater Vitae Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_2541588780|8"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2541588780|8",
+				["text"] = "Grants Greater Anima Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_2541588780|9"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_2541588780|9",
+				["text"] = "Grants Greater Resilience Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|1"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|1",
+				["text"] = "Grants Moderate Molten Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|10"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|10",
+				["text"] = "Grants Moderate Entropy Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|11"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|11",
+				["text"] = "Grants Moderate Viscera Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|12"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|12",
+				["text"] = "Grants Moderate Lancing Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|13"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|13",
+				["text"] = "Grants Moderate Subdual Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|14"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|14",
+				["text"] = "Grants Moderate Crushing Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|15"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|15",
+				["text"] = "Grants Moderate Osteomancy Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|16"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|16",
+				["text"] = "Grants Moderate Root Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|17"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|17",
+				["text"] = "Grants Moderate Leadership Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|18"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|18",
+				["text"] = "Grants Moderate Horde Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|19"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|19",
+				["text"] = "Grants Moderate Bond Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|2"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|2",
+				["text"] = "Grants Moderate Scorching Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|20"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|20",
+				["text"] = "Grants Moderate Adjuration Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|21"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|21",
+				["text"] = "Grants Moderate Vitae Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|22"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|22",
+				["text"] = "Grants Moderate Thirst Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|23"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|23",
+				["text"] = "Grants Moderate Hunger Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|24"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|24",
+				["text"] = "Grants Moderate Sanguimancy Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|25"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|25",
+				["text"] = "Grants Moderate Anima Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|26"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|26",
+				["text"] = "Grants Moderate Welling Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|27"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|27",
+				["text"] = "Grants Moderate Satiety Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|28"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|28",
+				["text"] = "Grants Moderate Resilience Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|29"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|29",
+				["text"] = "Grants Moderate Elusion Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|3"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|3",
+				["text"] = "Grants Moderate Infernal Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|30"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|30",
+				["text"] = "Grants Moderate Aegis Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|31"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|31",
+				["text"] = "Grants Moderate Initiative Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|32"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|32",
+				["text"] = "Grants Moderate Marksman Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|33"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|33",
+				["text"] = "Grants Moderate Reaper Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|34"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|34",
+				["text"] = "Grants Moderate Skulking Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|35"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|35",
+				["text"] = "Grants Moderate Agility Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|36"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|36",
+				["text"] = "Grants Moderate Tumble Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|37"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|37",
+				["text"] = "Grants Moderate Alacrity Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|38"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|38",
+				["text"] = "Grants Moderate Influence Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|39"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|39",
+				["text"] = "Grants Moderate Vigour Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|4"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|4",
+				["text"] = "Grants Moderate Glacial Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|40"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|40",
+				["text"] = "Grants Moderate Morale Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|41"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|41",
+				["text"] = "Grants Moderate Enhancement Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|42"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|42",
+				["text"] = "Grants Moderate Bastion Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|43"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|43",
+				["text"] = "Grants Moderate Berserk Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|44"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|44",
+				["text"] = "Grants Moderate Flow Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|45"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|45",
+				["text"] = "Grants Moderate Boast Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|46"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|46",
+				["text"] = "Grants Moderate Monument Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|47"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|47",
+				["text"] = "Grants Moderate Siege Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|48"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|48",
+				["text"] = "Grants Moderate Slinger Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|49"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|49",
+				["text"] = "Grants Moderate Idolatry Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|5"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|5",
+				["text"] = "Grants Moderate Arctic Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|50"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|50",
+				["text"] = "Grants Moderate Principle Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|51"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|51",
+				["text"] = "Grants Moderate Dispersion Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|52"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|52",
+				["text"] = "Grants Moderate Insulation Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|53"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|53",
+				["text"] = "Grants Moderate Conduction Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|54"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|54",
+				["text"] = "Grants Moderate Order Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|55"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|55",
+				["text"] = "Grants Moderate Virulence Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|56"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|56",
+				["text"] = "Grants Moderate Anemia Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|57"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|57",
+				["text"] = "Grants Moderate Bewitchment Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|58"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|58",
+				["text"] = "Grants Moderate Ruination Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|59"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|59",
+				["text"] = "Grants Moderate Liturgy Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|6"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|6",
+				["text"] = "Grants Moderate Gelid Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|7"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|7",
+				["text"] = "Grants Moderate Fulmination Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|8"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|8",
+				["text"] = "Grants Moderate Static Affinity",
+				["type"] = "explicit",
+			},
+		},
+		["explicit.stat_3850797892|9"] = {
+			["AnyJewel"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "explicit.stat_3850797892|9",
+				["text"] = "Grants Moderate Charged Affinity",
+				["type"] = "explicit",
 			},
 		},
 	},
@@ -32468,7 +36769,15 @@ return {
 				["max"] = 50,
 				["min"] = 20,
 			},
+			["Buckler"] = {
+				["max"] = 50,
+				["min"] = 20,
+			},
 			["Chest"] = {
+				["max"] = 50,
+				["min"] = 20,
+			},
+			["CrestShield"] = {
 				["max"] = 50,
 				["min"] = 20,
 			},
@@ -32491,6 +36800,14 @@ return {
 			["Staff"] = {
 				["max"] = 90,
 				["min"] = 45,
+			},
+			["Targe"] = {
+				["max"] = 50,
+				["min"] = 20,
+			},
+			["TowerShield"] = {
+				["max"] = 50,
+				["min"] = 20,
 			},
 			["Wand"] = {
 				["max"] = 90,
@@ -32748,6 +37065,24 @@ return {
 				["type"] = "augment",
 			},
 		},
+		["1156833964"] = {
+			["1HSword"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["1HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "rune.stat_1156833964",
+				["text"] = "Parried Debuff lasts for an additional # second",
+				["type"] = "augment",
+			},
+			["usePositiveSign"] = true,
+		},
 		["1181501418"] = {
 			["1HWeapon"] = {
 				["max"] = -10,
@@ -32804,6 +37139,19 @@ return {
 				["type"] = "augment",
 			},
 			["usePositiveSign"] = true,
+		},
+		["1207517985"] = {
+			["Helmet"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "rune.stat_1207517985",
+				["text"] = "Use a Random Charm when you Deflect a Hit",
+				["type"] = "augment",
+			},
 		},
 		["1228682002"] = {
 			["1HAxe"] = {
@@ -32899,7 +37247,15 @@ return {
 				["max"] = 8,
 				["min"] = 8,
 			},
+			["Buckler"] = {
+				["max"] = 8,
+				["min"] = 8,
+			},
 			["Chest"] = {
+				["max"] = 8,
+				["min"] = 8,
+			},
+			["CrestShield"] = {
 				["max"] = 8,
 				["min"] = 8,
 			},
@@ -32916,6 +37272,14 @@ return {
 				["min"] = 8,
 			},
 			["Shield"] = {
+				["max"] = 8,
+				["min"] = 8,
+			},
+			["Targe"] = {
+				["max"] = 8,
+				["min"] = 8,
+			},
+			["TowerShield"] = {
 				["max"] = 8,
 				["min"] = 8,
 			},
@@ -33130,6 +37494,23 @@ return {
 				["type"] = "augment",
 			},
 			["usePositiveSign"] = true,
+		},
+		["138409382"] = {
+			["2HWeapon"] = {
+				["max"] = 15,
+				["min"] = 15,
+			},
+			["Trap"] = {
+				["max"] = 15,
+				["min"] = 15,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "rune.stat_138409382",
+				["text"] = "Traps have #% Surpassing Chance to Rearm",
+				["type"] = "augment",
+			},
 		},
 		["1392112423"] = {
 			["Helmet"] = {
@@ -33405,6 +37786,23 @@ return {
 				["type"] = "augment",
 			},
 		},
+		["1482170859"] = {
+			["1HSword"] = {
+				["max"] = 75,
+				["min"] = 75,
+			},
+			["1HWeapon"] = {
+				["max"] = 75,
+				["min"] = 75,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "rune.stat_1482170859",
+				["text"] = "#% increased Damage while on Low Mana",
+				["type"] = "augment",
+			},
+		},
 		["1496740334"] = {
 			["1HAxe"] = {
 				["max"] = 40,
@@ -33446,11 +37844,19 @@ return {
 				["max"] = 40,
 				["min"] = 40,
 			},
+			["Buckler"] = {
+				["max"] = 40,
+				["min"] = 40,
+			},
 			["Chest"] = {
 				["max"] = 40,
 				["min"] = 40,
 			},
 			["Claw"] = {
+				["max"] = 40,
+				["min"] = 40,
+			},
+			["CrestShield"] = {
 				["max"] = 40,
 				["min"] = 40,
 			},
@@ -33494,6 +37900,14 @@ return {
 				["max"] = 40,
 				["min"] = 40,
 			},
+			["Targe"] = {
+				["max"] = 40,
+				["min"] = 40,
+			},
+			["TowerShield"] = {
+				["max"] = 40,
+				["min"] = 40,
+			},
 			["Trap"] = {
 				["max"] = 40,
 				["min"] = 40,
@@ -33503,6 +37917,23 @@ return {
 			["tradeMod"] = {
 				["id"] = "rune.stat_1496740334",
 				["text"] = "Convert #% of Requirements to Dexterity",
+				["type"] = "augment",
+			},
+		},
+		["1513447578"] = {
+			["1HSword"] = {
+				["max"] = 75,
+				["min"] = 75,
+			},
+			["1HWeapon"] = {
+				["max"] = 75,
+				["min"] = 75,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "rune.stat_1513447578",
+				["text"] = "#% increased Damage while on Low Life",
 				["type"] = "augment",
 			},
 		},
@@ -33621,11 +38052,19 @@ return {
 				["max"] = 40,
 				["min"] = 40,
 			},
+			["Buckler"] = {
+				["max"] = 40,
+				["min"] = 40,
+			},
 			["Chest"] = {
 				["max"] = 40,
 				["min"] = 40,
 			},
 			["Claw"] = {
+				["max"] = 40,
+				["min"] = 40,
+			},
+			["CrestShield"] = {
 				["max"] = 40,
 				["min"] = 40,
 			},
@@ -33666,6 +38105,14 @@ return {
 				["min"] = 40,
 			},
 			["Talisman"] = {
+				["max"] = 40,
+				["min"] = 40,
+			},
+			["Targe"] = {
+				["max"] = 40,
+				["min"] = 40,
+			},
+			["TowerShield"] = {
 				["max"] = 40,
 				["min"] = 40,
 			},
@@ -33831,7 +38278,15 @@ return {
 				["max"] = 22,
 				["min"] = 10,
 			},
+			["Buckler"] = {
+				["max"] = 22,
+				["min"] = 10,
+			},
 			["Chest"] = {
+				["max"] = 22,
+				["min"] = 10,
+			},
+			["CrestShield"] = {
 				["max"] = 22,
 				["min"] = 10,
 			},
@@ -33848,6 +38303,14 @@ return {
 				["min"] = 10,
 			},
 			["Shield"] = {
+				["max"] = 22,
+				["min"] = 10,
+			},
+			["Targe"] = {
+				["max"] = 22,
+				["min"] = 10,
+			},
+			["TowerShield"] = {
 				["max"] = 22,
 				["min"] = 10,
 			},
@@ -33946,7 +38409,23 @@ return {
 			},
 		},
 		["1678831767"] = {
+			["Buckler"] = {
+				["max"] = 15,
+				["min"] = 15,
+			},
+			["CrestShield"] = {
+				["max"] = 15,
+				["min"] = 15,
+			},
 			["Shield"] = {
+				["max"] = 15,
+				["min"] = 15,
+			},
+			["Targe"] = {
+				["max"] = 15,
+				["min"] = 15,
+			},
+			["TowerShield"] = {
 				["max"] = 15,
 				["min"] = 15,
 			},
@@ -34269,7 +38748,15 @@ return {
 				["max"] = 140,
 				["min"] = 50,
 			},
+			["Buckler"] = {
+				["max"] = 140,
+				["min"] = 50,
+			},
 			["Chest"] = {
+				["max"] = 140,
+				["min"] = 50,
+			},
+			["CrestShield"] = {
 				["max"] = 140,
 				["min"] = 50,
 			},
@@ -34286,6 +38773,14 @@ return {
 				["min"] = 50,
 			},
 			["Shield"] = {
+				["max"] = 140,
+				["min"] = 50,
+			},
+			["Targe"] = {
+				["max"] = 140,
+				["min"] = 50,
+			},
+			["TowerShield"] = {
 				["max"] = 140,
 				["min"] = 50,
 			},
@@ -34495,6 +38990,19 @@ return {
 				["type"] = "augment",
 			},
 		},
+		["1931730620"] = {
+			["Boots"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "rune.stat_1931730620",
+				["text"] = "Drop Blood Ground while moving, dealing 25% of your maximum Life per second as Physical Damage",
+				["type"] = "augment",
+			},
+		},
 		["1936645603"] = {
 			["2HWeapon"] = {
 				["max"] = 30,
@@ -34657,11 +39165,19 @@ return {
 				["max"] = 1,
 				["min"] = 1,
 			},
+			["Buckler"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
 			["Chest"] = {
 				["max"] = 1,
 				["min"] = 1,
 			},
 			["Claw"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["CrestShield"] = {
 				["max"] = 1,
 				["min"] = 1,
 			},
@@ -34709,6 +39225,14 @@ return {
 				["max"] = 1,
 				["min"] = 1,
 			},
+			["Targe"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["TowerShield"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
 			["Trap"] = {
 				["max"] = 1,
 				["min"] = 1,
@@ -34730,7 +39254,15 @@ return {
 				["max"] = 20,
 				["min"] = 20,
 			},
+			["Buckler"] = {
+				["max"] = 20,
+				["min"] = 20,
+			},
 			["Chest"] = {
+				["max"] = 20,
+				["min"] = 20,
+			},
+			["CrestShield"] = {
 				["max"] = 20,
 				["min"] = 20,
 			},
@@ -34747,6 +39279,14 @@ return {
 				["min"] = 20,
 			},
 			["Shield"] = {
+				["max"] = 20,
+				["min"] = 20,
+			},
+			["Targe"] = {
+				["max"] = 20,
+				["min"] = 20,
+			},
+			["TowerShield"] = {
 				["max"] = 20,
 				["min"] = 20,
 			},
@@ -35436,6 +39976,23 @@ return {
 			},
 			["usePositiveSign"] = true,
 		},
+		["2158964500"] = {
+			["1HWeapon"] = {
+				["max"] = 30,
+				["min"] = 30,
+			},
+			["Dagger"] = {
+				["max"] = 30,
+				["min"] = 30,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "rune.stat_2158964500",
+				["text"] = "#% Surpassing chance to extract an additional Impale",
+				["type"] = "augment",
+			},
+		},
 		["2191621386"] = {
 			["Chest"] = {
 				["max"] = 75,
@@ -35571,6 +40128,23 @@ return {
 				["type"] = "augment",
 			},
 		},
+		["2244366478"] = {
+			["1HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Dagger"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "rune.stat_2244366478",
+				["text"] = "Treat Cold Damage as though it was Physical for determining Impale Magnitude",
+				["type"] = "augment",
+			},
+		},
 		["2247017114"] = {
 			["Helmet"] = {
 				["max"] = 1,
@@ -35594,6 +40168,32 @@ return {
 			["tradeMod"] = {
 				["id"] = "rune.stat_2250533757",
 				["text"] = "#% increased Movement Speed",
+				["type"] = "augment",
+			},
+		},
+		["227374493"] = {
+			["1HSword"] = {
+				["max"] = -20,
+				["min"] = -20,
+			},
+			["1HWeapon"] = {
+				["max"] = -20,
+				["min"] = -20,
+			},
+			["2HSword"] = {
+				["max"] = -20,
+				["min"] = -20,
+			},
+			["2HWeapon"] = {
+				["max"] = -20,
+				["min"] = -20,
+			},
+			["invertOnNegative"] = true,
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "rune.stat_227374493",
+				["text"] = "#% increased Movement Speed Penalty while Readied",
 				["type"] = "augment",
 			},
 		},
@@ -35809,7 +40409,15 @@ return {
 				["max"] = 20,
 				["min"] = 8,
 			},
+			["Buckler"] = {
+				["max"] = 20,
+				["min"] = 8,
+			},
 			["Chest"] = {
+				["max"] = 20,
+				["min"] = 8,
+			},
+			["CrestShield"] = {
 				["max"] = 20,
 				["min"] = 8,
 			},
@@ -35826,6 +40434,14 @@ return {
 				["min"] = 8,
 			},
 			["Shield"] = {
+				["max"] = 20,
+				["min"] = 8,
+			},
+			["Targe"] = {
+				["max"] = 20,
+				["min"] = 8,
+			},
+			["TowerShield"] = {
 				["max"] = 20,
 				["min"] = 8,
 			},
@@ -36089,7 +40705,15 @@ return {
 				["max"] = 20,
 				["min"] = 8,
 			},
+			["Buckler"] = {
+				["max"] = 20,
+				["min"] = 8,
+			},
 			["Chest"] = {
+				["max"] = 20,
+				["min"] = 8,
+			},
+			["CrestShield"] = {
 				["max"] = 20,
 				["min"] = 8,
 			},
@@ -36106,6 +40730,14 @@ return {
 				["min"] = 8,
 			},
 			["Shield"] = {
+				["max"] = 20,
+				["min"] = 8,
+			},
+			["Targe"] = {
+				["max"] = 20,
+				["min"] = 8,
+			},
+			["TowerShield"] = {
 				["max"] = 20,
 				["min"] = 8,
 			},
@@ -36234,7 +40866,23 @@ return {
 			},
 		},
 		["2481353198"] = {
+			["Buckler"] = {
+				["max"] = 15,
+				["min"] = 15,
+			},
+			["CrestShield"] = {
+				["max"] = 15,
+				["min"] = 15,
+			},
 			["Shield"] = {
+				["max"] = 15,
+				["min"] = 15,
+			},
+			["Targe"] = {
+				["max"] = 15,
+				["min"] = 15,
+			},
+			["TowerShield"] = {
 				["max"] = 15,
 				["min"] = 15,
 			},
@@ -36606,7 +41254,23 @@ return {
 			},
 		},
 		["2621116283"] = {
+			["Buckler"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["CrestShield"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
 			["Shield"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Targe"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["TowerShield"] = {
 				["max"] = 1,
 				["min"] = 1,
 			},
@@ -36653,7 +41317,15 @@ return {
 				["max"] = 15,
 				["min"] = 15,
 			},
+			["Buckler"] = {
+				["max"] = 15,
+				["min"] = 15,
+			},
 			["Chest"] = {
+				["max"] = 15,
+				["min"] = 15,
+			},
+			["CrestShield"] = {
 				["max"] = 15,
 				["min"] = 15,
 			},
@@ -36670,6 +41342,14 @@ return {
 				["min"] = 15,
 			},
 			["Shield"] = {
+				["max"] = 15,
+				["min"] = 15,
+			},
+			["Targe"] = {
+				["max"] = 15,
+				["min"] = 15,
+			},
+			["TowerShield"] = {
 				["max"] = 15,
 				["min"] = 15,
 			},
@@ -37080,7 +41760,23 @@ return {
 			},
 		},
 		["2838678452"] = {
+			["Buckler"] = {
+				["max"] = 4,
+				["min"] = 4,
+			},
+			["CrestShield"] = {
+				["max"] = 4,
+				["min"] = 4,
+			},
 			["Shield"] = {
+				["max"] = 4,
+				["min"] = 4,
+			},
+			["Targe"] = {
+				["max"] = 4,
+				["min"] = 4,
+			},
+			["TowerShield"] = {
 				["max"] = 4,
 				["min"] = 4,
 			},
@@ -37111,7 +41807,23 @@ return {
 			},
 		},
 		["2875218423"] = {
+			["Buckler"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["CrestShield"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
 			["Shield"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Targe"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["TowerShield"] = {
 				["max"] = 1,
 				["min"] = 1,
 			},
@@ -37141,8 +41853,16 @@ return {
 				["max"] = 41.5,
 				["min"] = 7.5,
 			},
+			["Buckler"] = {
+				["max"] = 41.5,
+				["min"] = 7.5,
+			},
 			["Chest"] = {
 				["max"] = 140,
+				["min"] = 7.5,
+			},
+			["CrestShield"] = {
+				["max"] = 41.5,
 				["min"] = 7.5,
 			},
 			["Focus"] = {
@@ -37158,6 +41878,14 @@ return {
 				["min"] = 7.5,
 			},
 			["Shield"] = {
+				["max"] = 41.5,
+				["min"] = 7.5,
+			},
+			["Targe"] = {
+				["max"] = 41.5,
+				["min"] = 7.5,
+			},
+			["TowerShield"] = {
 				["max"] = 41.5,
 				["min"] = 7.5,
 			},
@@ -37288,6 +42016,10 @@ return {
 				["max"] = -20,
 				["min"] = -20,
 			},
+			["Buckler"] = {
+				["max"] = 6,
+				["min"] = 6,
+			},
 			["Chest"] = {
 				["max"] = 20,
 				["min"] = 6,
@@ -37295,6 +42027,10 @@ return {
 			["Claw"] = {
 				["max"] = -20,
 				["min"] = -20,
+			},
+			["CrestShield"] = {
+				["max"] = 6,
+				["min"] = 6,
 			},
 			["Crossbow"] = {
 				["max"] = -20,
@@ -37340,6 +42076,14 @@ return {
 				["max"] = -20,
 				["min"] = -20,
 			},
+			["Targe"] = {
+				["max"] = 6,
+				["min"] = 6,
+			},
+			["TowerShield"] = {
+				["max"] = 6,
+				["min"] = 6,
+			},
 			["Trap"] = {
 				["max"] = -20,
 				["min"] = -20,
@@ -37358,7 +42102,23 @@ return {
 			["usePositiveSign"] = true,
 		},
 		["2905515354"] = {
+			["Buckler"] = {
+				["max"] = 20,
+				["min"] = 20,
+			},
+			["CrestShield"] = {
+				["max"] = 20,
+				["min"] = 20,
+			},
 			["Shield"] = {
+				["max"] = 20,
+				["min"] = 20,
+			},
+			["Targe"] = {
+				["max"] = 20,
+				["min"] = 20,
+			},
+			["TowerShield"] = {
 				["max"] = 20,
 				["min"] = 20,
 			},
@@ -37513,11 +42273,19 @@ return {
 				["max"] = 40,
 				["min"] = 40,
 			},
+			["Buckler"] = {
+				["max"] = 40,
+				["min"] = 40,
+			},
 			["Chest"] = {
 				["max"] = 40,
 				["min"] = 40,
 			},
 			["Claw"] = {
+				["max"] = 40,
+				["min"] = 40,
+			},
+			["CrestShield"] = {
 				["max"] = 40,
 				["min"] = 40,
 			},
@@ -37558,6 +42326,14 @@ return {
 				["min"] = 40,
 			},
 			["Talisman"] = {
+				["max"] = 40,
+				["min"] = 40,
+			},
+			["Targe"] = {
+				["max"] = 40,
+				["min"] = 40,
+			},
+			["TowerShield"] = {
 				["max"] = 40,
 				["min"] = 40,
 			},
@@ -37663,7 +42439,15 @@ return {
 				["max"] = 13,
 				["min"] = 13,
 			},
+			["Buckler"] = {
+				["max"] = 13,
+				["min"] = 13,
+			},
 			["Chest"] = {
+				["max"] = 13,
+				["min"] = 13,
+			},
+			["CrestShield"] = {
 				["max"] = 13,
 				["min"] = 13,
 			},
@@ -37680,6 +42464,14 @@ return {
 				["min"] = 13,
 			},
 			["Shield"] = {
+				["max"] = 13,
+				["min"] = 13,
+			},
+			["Targe"] = {
+				["max"] = 13,
+				["min"] = 13,
+			},
+			["TowerShield"] = {
 				["max"] = 13,
 				["min"] = 13,
 			},
@@ -37719,7 +42511,23 @@ return {
 			},
 		},
 		["2957287092"] = {
+			["Buckler"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["CrestShield"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
 			["Shield"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Targe"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["TowerShield"] = {
 				["max"] = 1,
 				["min"] = 1,
 			},
@@ -37812,9 +42620,21 @@ return {
 			},
 		},
 		["3033371881"] = {
+			["Buckler"] = {
+				["max"] = 20,
+				["min"] = 20,
+			},
 			["Chest"] = {
 				["max"] = 30,
 				["min"] = 30,
+			},
+			["Shield"] = {
+				["max"] = 20,
+				["min"] = 20,
+			},
+			["Targe"] = {
+				["max"] = 20,
+				["min"] = 20,
 			},
 			["specialCaseData"] = {
 			},
@@ -37932,7 +42752,23 @@ return {
 			},
 		},
 		["3087034595"] = {
+			["Buckler"] = {
+				["max"] = 15,
+				["min"] = 15,
+			},
+			["CrestShield"] = {
+				["max"] = 15,
+				["min"] = 15,
+			},
 			["Shield"] = {
+				["max"] = 15,
+				["min"] = 15,
+			},
+			["Targe"] = {
+				["max"] = 15,
+				["min"] = 15,
+			},
+			["TowerShield"] = {
 				["max"] = 15,
 				["min"] = 15,
 			},
@@ -38279,7 +43115,23 @@ return {
 			},
 		},
 		["3203854378"] = {
+			["Buckler"] = {
+				["max"] = 8,
+				["min"] = 8,
+			},
+			["CrestShield"] = {
+				["max"] = 8,
+				["min"] = 8,
+			},
 			["Shield"] = {
+				["max"] = 8,
+				["min"] = 8,
+			},
+			["Targe"] = {
+				["max"] = 8,
+				["min"] = 8,
+			},
+			["TowerShield"] = {
 				["max"] = 8,
 				["min"] = 8,
 			},
@@ -38332,11 +43184,19 @@ return {
 				["max"] = 15,
 				["min"] = 6,
 			},
+			["Buckler"] = {
+				["max"] = 15,
+				["min"] = 6,
+			},
 			["Chest"] = {
 				["max"] = 15,
 				["min"] = 6,
 			},
 			["Claw"] = {
+				["max"] = 15,
+				["min"] = 6,
+			},
+			["CrestShield"] = {
 				["max"] = 15,
 				["min"] = 6,
 			},
@@ -38381,6 +43241,14 @@ return {
 				["min"] = 6,
 			},
 			["Talisman"] = {
+				["max"] = 15,
+				["min"] = 6,
+			},
+			["Targe"] = {
+				["max"] = 15,
+				["min"] = 6,
+			},
+			["TowerShield"] = {
 				["max"] = 15,
 				["min"] = 6,
 			},
@@ -38566,11 +43434,19 @@ return {
 				["max"] = 15,
 				["min"] = 6,
 			},
+			["Buckler"] = {
+				["max"] = 15,
+				["min"] = 6,
+			},
 			["Chest"] = {
 				["max"] = 15,
 				["min"] = 6,
 			},
 			["Claw"] = {
+				["max"] = 15,
+				["min"] = 6,
+			},
+			["CrestShield"] = {
 				["max"] = 15,
 				["min"] = 6,
 			},
@@ -38615,6 +43491,14 @@ return {
 				["min"] = 6,
 			},
 			["Talisman"] = {
+				["max"] = 15,
+				["min"] = 6,
+			},
+			["Targe"] = {
+				["max"] = 15,
+				["min"] = 6,
+			},
+			["TowerShield"] = {
 				["max"] = 15,
 				["min"] = 6,
 			},
@@ -38689,6 +43573,10 @@ return {
 				["max"] = 80,
 				["min"] = 80,
 			},
+			["Buckler"] = {
+				["max"] = 90,
+				["min"] = 30,
+			},
 			["Chest"] = {
 				["max"] = 90,
 				["min"] = 30,
@@ -38696,6 +43584,10 @@ return {
 			["Claw"] = {
 				["max"] = 80,
 				["min"] = 80,
+			},
+			["CrestShield"] = {
+				["max"] = 90,
+				["min"] = 30,
 			},
 			["Crossbow"] = {
 				["max"] = 80,
@@ -38740,6 +43632,14 @@ return {
 			["Talisman"] = {
 				["max"] = 80,
 				["min"] = 80,
+			},
+			["Targe"] = {
+				["max"] = 90,
+				["min"] = 30,
+			},
+			["TowerShield"] = {
+				["max"] = 90,
+				["min"] = 30,
 			},
 			["Trap"] = {
 				["max"] = 80,
@@ -38900,6 +43800,18 @@ return {
 				["max"] = 50,
 				["min"] = 50,
 			},
+			["CrestShield"] = {
+				["max"] = 25,
+				["min"] = 25,
+			},
+			["Shield"] = {
+				["max"] = 25,
+				["min"] = 25,
+			},
+			["TowerShield"] = {
+				["max"] = 25,
+				["min"] = 25,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
@@ -38914,7 +43826,15 @@ return {
 				["max"] = 22,
 				["min"] = 10,
 			},
+			["Buckler"] = {
+				["max"] = 22,
+				["min"] = 10,
+			},
 			["Chest"] = {
+				["max"] = 22,
+				["min"] = 10,
+			},
+			["CrestShield"] = {
 				["max"] = 22,
 				["min"] = 10,
 			},
@@ -38931,6 +43851,14 @@ return {
 				["min"] = 10,
 			},
 			["Shield"] = {
+				["max"] = 22,
+				["min"] = 10,
+			},
+			["Targe"] = {
+				["max"] = 22,
+				["min"] = 10,
+			},
+			["TowerShield"] = {
 				["max"] = 22,
 				["min"] = 10,
 			},
@@ -39068,7 +43996,23 @@ return {
 			},
 		},
 		["3430033313"] = {
+			["Buckler"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["CrestShield"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
 			["Shield"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Targe"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["TowerShield"] = {
 				["max"] = 1,
 				["min"] = 1,
 			},
@@ -39223,7 +44167,15 @@ return {
 				["max"] = 20,
 				["min"] = 14,
 			},
+			["Buckler"] = {
+				["max"] = 20,
+				["min"] = 14,
+			},
 			["Chest"] = {
+				["max"] = 20,
+				["min"] = 14,
+			},
+			["CrestShield"] = {
 				["max"] = 20,
 				["min"] = 14,
 			},
@@ -39240,6 +44192,14 @@ return {
 				["min"] = 14,
 			},
 			["Shield"] = {
+				["max"] = 20,
+				["min"] = 14,
+			},
+			["Targe"] = {
+				["max"] = 20,
+				["min"] = 14,
+			},
+			["TowerShield"] = {
 				["max"] = 20,
 				["min"] = 14,
 			},
@@ -39604,7 +44564,23 @@ return {
 			},
 		},
 		["3686997387"] = {
+			["Buckler"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["CrestShield"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
 			["Shield"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Targe"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["TowerShield"] = {
 				["max"] = 1,
 				["min"] = 1,
 			},
@@ -39690,6 +44666,35 @@ return {
 			["tradeMod"] = {
 				["id"] = "rune.stat_3695891184",
 				["text"] = "Gain # Life per enemy killed",
+				["type"] = "augment",
+			},
+		},
+		["3703496511"] = {
+			["Buckler"] = {
+				["max"] = 8,
+				["min"] = 8,
+			},
+			["CrestShield"] = {
+				["max"] = 8,
+				["min"] = 8,
+			},
+			["Shield"] = {
+				["max"] = 8,
+				["min"] = 8,
+			},
+			["Targe"] = {
+				["max"] = 8,
+				["min"] = 8,
+			},
+			["TowerShield"] = {
+				["max"] = 8,
+				["min"] = 8,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "rune.stat_3703496511",
+				["text"] = "Intimidate Enemies on Block for # second",
 				["type"] = "augment",
 			},
 		},
@@ -39881,7 +44886,15 @@ return {
 				["max"] = 10,
 				["min"] = 10,
 			},
+			["Buckler"] = {
+				["max"] = 10,
+				["min"] = 10,
+			},
 			["Chest"] = {
+				["max"] = 10,
+				["min"] = 10,
+			},
+			["CrestShield"] = {
 				["max"] = 10,
 				["min"] = 10,
 			},
@@ -39898,6 +44911,14 @@ return {
 				["min"] = 10,
 			},
 			["Shield"] = {
+				["max"] = 10,
+				["min"] = 10,
+			},
+			["Targe"] = {
+				["max"] = 10,
+				["min"] = 10,
+			},
+			["TowerShield"] = {
 				["max"] = 10,
 				["min"] = 10,
 			},
@@ -39965,6 +44986,23 @@ return {
 			},
 			["usePositiveSign"] = true,
 		},
+		["3848047105"] = {
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Crossbow"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "rune.stat_3848047105",
+				["text"] = "Physical Damage from Hits also Contributes to Shock Chance",
+				["type"] = "augment",
+			},
+		},
 		["3850614073"] = {
 			["1HWeapon"] = {
 				["max"] = 12,
@@ -39984,11 +45022,27 @@ return {
 			["usePositiveSign"] = true,
 		},
 		["3855016469"] = {
+			["Buckler"] = {
+				["max"] = 50,
+				["min"] = 50,
+			},
 			["Chest"] = {
 				["max"] = 50,
 				["min"] = 50,
 			},
+			["CrestShield"] = {
+				["max"] = 50,
+				["min"] = 50,
+			},
 			["Shield"] = {
+				["max"] = 50,
+				["min"] = 50,
+			},
+			["Targe"] = {
+				["max"] = 50,
+				["min"] = 50,
+			},
+			["TowerShield"] = {
 				["max"] = 50,
 				["min"] = 50,
 			},
@@ -40473,11 +45527,19 @@ return {
 				["max"] = 15,
 				["min"] = 6,
 			},
+			["Buckler"] = {
+				["max"] = 15,
+				["min"] = 6,
+			},
 			["Chest"] = {
 				["max"] = 15,
 				["min"] = 6,
 			},
 			["Claw"] = {
+				["max"] = 15,
+				["min"] = 6,
+			},
+			["CrestShield"] = {
 				["max"] = 15,
 				["min"] = 6,
 			},
@@ -40522,6 +45584,14 @@ return {
 				["min"] = 6,
 			},
 			["Talisman"] = {
+				["max"] = 15,
+				["min"] = 6,
+			},
+			["Targe"] = {
+				["max"] = 15,
+				["min"] = 6,
+			},
+			["TowerShield"] = {
 				["max"] = 15,
 				["min"] = 6,
 			},
@@ -40637,6 +45707,19 @@ return {
 				["type"] = "augment",
 			},
 		},
+		["420762674"] = {
+			["Chest"] = {
+				["max"] = 2,
+				["min"] = 2,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "rune.stat_420762674",
+				["text"] = "Allies in your Presence Regenerate Mana equal to #% of your maximum Mana per second",
+				["type"] = "augment",
+			},
+		},
 		["4217453078"] = {
 			["Chest"] = {
 				["max"] = 15,
@@ -40655,7 +45738,15 @@ return {
 				["max"] = 22,
 				["min"] = 10,
 			},
+			["Buckler"] = {
+				["max"] = 22,
+				["min"] = 10,
+			},
 			["Chest"] = {
+				["max"] = 22,
+				["min"] = 10,
+			},
+			["CrestShield"] = {
 				["max"] = 22,
 				["min"] = 10,
 			},
@@ -40672,6 +45763,14 @@ return {
 				["min"] = 10,
 			},
 			["Shield"] = {
+				["max"] = 22,
+				["min"] = 10,
+			},
+			["Targe"] = {
+				["max"] = 22,
+				["min"] = 10,
+			},
+			["TowerShield"] = {
 				["max"] = 22,
 				["min"] = 10,
 			},
@@ -40786,6 +45885,36 @@ return {
 				["type"] = "augment",
 			},
 		},
+		["4253454700"] = {
+			["Buckler"] = {
+				["max"] = 5,
+				["min"] = 5,
+			},
+			["CrestShield"] = {
+				["max"] = 5,
+				["min"] = 5,
+			},
+			["Shield"] = {
+				["max"] = 5,
+				["min"] = 5,
+			},
+			["Targe"] = {
+				["max"] = 5,
+				["min"] = 5,
+			},
+			["TowerShield"] = {
+				["max"] = 5,
+				["min"] = 5,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "rune.stat_4253454700",
+				["text"] = "#% Chance to Block",
+				["type"] = "augment",
+			},
+			["usePositiveSign"] = true,
+		},
 		["4258409981"] = {
 			["Helmet"] = {
 				["max"] = 4,
@@ -40813,7 +45942,23 @@ return {
 			},
 		},
 		["44972811"] = {
+			["Buckler"] = {
+				["max"] = 50,
+				["min"] = 50,
+			},
+			["CrestShield"] = {
+				["max"] = 50,
+				["min"] = 50,
+			},
 			["Shield"] = {
+				["max"] = 50,
+				["min"] = 50,
+			},
+			["Targe"] = {
+				["max"] = 50,
+				["min"] = 50,
+			},
+			["TowerShield"] = {
 				["max"] = 50,
 				["min"] = 50,
 			},
@@ -41804,11 +46949,19 @@ return {
 				["max"] = 1,
 				["min"] = 1,
 			},
+			["Buckler"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
 			["Chest"] = {
 				["max"] = 1,
 				["min"] = 1,
 			},
 			["Claw"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["CrestShield"] = {
 				["max"] = 1,
 				["min"] = 1,
 			},
@@ -41853,6 +47006,14 @@ return {
 				["min"] = 1,
 			},
 			["Talisman"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Targe"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["TowerShield"] = {
 				["max"] = 1,
 				["min"] = 1,
 			},
@@ -42018,7 +47179,15 @@ return {
 				["max"] = 50.5,
 				["min"] = 50.5,
 			},
+			["Buckler"] = {
+				["max"] = 50.5,
+				["min"] = 50.5,
+			},
 			["Chest"] = {
+				["max"] = 50.5,
+				["min"] = 50.5,
+			},
+			["CrestShield"] = {
 				["max"] = 50.5,
 				["min"] = 50.5,
 			},
@@ -42035,6 +47204,14 @@ return {
 				["min"] = 50.5,
 			},
 			["Shield"] = {
+				["max"] = 50.5,
+				["min"] = 50.5,
+			},
+			["Targe"] = {
+				["max"] = 50.5,
+				["min"] = 50.5,
+			},
+			["TowerShield"] = {
 				["max"] = 50.5,
 				["min"] = 50.5,
 			},
@@ -42098,7 +47275,15 @@ return {
 				["max"] = 30,
 				["min"] = 15,
 			},
+			["Buckler"] = {
+				["max"] = 30,
+				["min"] = 15,
+			},
 			["Chest"] = {
+				["max"] = 30,
+				["min"] = 15,
+			},
+			["CrestShield"] = {
 				["max"] = 30,
 				["min"] = 15,
 			},
@@ -42115,6 +47300,14 @@ return {
 				["min"] = 15,
 			},
 			["Shield"] = {
+				["max"] = 30,
+				["min"] = 15,
+			},
+			["Targe"] = {
+				["max"] = 30,
+				["min"] = 15,
+			},
+			["TowerShield"] = {
 				["max"] = 30,
 				["min"] = 15,
 			},
@@ -42226,7 +47419,15 @@ return {
 				["max"] = 21,
 				["min"] = 12,
 			},
+			["Buckler"] = {
+				["max"] = 21,
+				["min"] = 12,
+			},
 			["Chest"] = {
+				["max"] = 21,
+				["min"] = 12,
+			},
+			["CrestShield"] = {
 				["max"] = 21,
 				["min"] = 12,
 			},
@@ -42249,6 +47450,14 @@ return {
 			["Staff"] = {
 				["max"] = 35,
 				["min"] = 20,
+			},
+			["Targe"] = {
+				["max"] = 21,
+				["min"] = 12,
+			},
+			["TowerShield"] = {
+				["max"] = 21,
+				["min"] = 12,
 			},
 			["Wand"] = {
 				["max"] = 35,
@@ -42439,12 +47648,41 @@ return {
 			},
 			["usePositiveSign"] = true,
 		},
+		["818877178"] = {
+			["Buckler"] = {
+				["max"] = 50,
+				["min"] = 30,
+			},
+			["Shield"] = {
+				["max"] = 50,
+				["min"] = 30,
+			},
+			["Targe"] = {
+				["max"] = 30,
+				["min"] = 30,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "rune.stat_818877178",
+				["text"] = "#% increased Parried Debuff Magnitude",
+				["type"] = "augment",
+			},
+		},
 		["830161081"] = {
 			["Boots"] = {
 				["max"] = 20,
 				["min"] = 20,
 			},
+			["Buckler"] = {
+				["max"] = 20,
+				["min"] = 20,
+			},
 			["Chest"] = {
+				["max"] = 20,
+				["min"] = 20,
+			},
+			["CrestShield"] = {
 				["max"] = 20,
 				["min"] = 20,
 			},
@@ -42461,6 +47699,14 @@ return {
 				["min"] = 20,
 			},
 			["Shield"] = {
+				["max"] = 20,
+				["min"] = 20,
+			},
+			["Targe"] = {
+				["max"] = 20,
+				["min"] = 20,
+			},
+			["TowerShield"] = {
 				["max"] = 20,
 				["min"] = 20,
 			},
@@ -42477,8 +47723,16 @@ return {
 				["max"] = 0.5,
 				["min"] = 0.35,
 			},
+			["Buckler"] = {
+				["max"] = 0.5,
+				["min"] = 0.35,
+			},
 			["Chest"] = {
 				["max"] = 1.5,
+				["min"] = 0.35,
+			},
+			["CrestShield"] = {
+				["max"] = 0.5,
 				["min"] = 0.35,
 			},
 			["Focus"] = {
@@ -42497,11 +47751,49 @@ return {
 				["max"] = 0.5,
 				["min"] = 0.35,
 			},
+			["Targe"] = {
+				["max"] = 0.5,
+				["min"] = 0.35,
+			},
+			["TowerShield"] = {
+				["max"] = 0.5,
+				["min"] = 0.35,
+			},
 			["specialCaseData"] = {
 			},
 			["tradeMod"] = {
 				["id"] = "rune.stat_836936635",
 				["text"] = "Regenerate #% of maximum Life per second",
+				["type"] = "augment",
+			},
+		},
+		["839061788"] = {
+			["Chest"] = {
+				["max"] = 2,
+				["min"] = 2,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "rune.stat_839061788",
+				["text"] = "Allies in your Presence Regenerate Life equal to #% of your maximum Life per second",
+				["type"] = "augment",
+			},
+		},
+		["876831634"] = {
+			["2HSword"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["2HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "rune.stat_876831634",
+				["text"] = "Cannot be Frozen",
 				["type"] = "augment",
 			},
 		},
@@ -42523,7 +47815,15 @@ return {
 				["max"] = 10,
 				["min"] = 10,
 			},
+			["Buckler"] = {
+				["max"] = 10,
+				["min"] = 10,
+			},
 			["Chest"] = {
+				["max"] = 10,
+				["min"] = 10,
+			},
+			["CrestShield"] = {
 				["max"] = 10,
 				["min"] = 10,
 			},
@@ -42540,6 +47840,14 @@ return {
 				["min"] = 10,
 			},
 			["Shield"] = {
+				["max"] = 10,
+				["min"] = 10,
+			},
+			["Targe"] = {
+				["max"] = 10,
+				["min"] = 10,
+			},
+			["TowerShield"] = {
 				["max"] = 10,
 				["min"] = 10,
 			},
@@ -42759,6 +48067,23 @@ return {
 				["type"] = "augment",
 			},
 		},
+		["973826230"] = {
+			["1HWeapon"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["Dagger"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "rune.stat_973826230",
+				["text"] = "Hits Daze enemies that are on full life",
+				["type"] = "augment",
+			},
+		},
 		["983749596"] = {
 			["Chest"] = {
 				["max"] = 5,
@@ -42785,6 +48110,19 @@ return {
 				["type"] = "augment",
 			},
 		},
+		["990861711"] = {
+			["Chest"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "rune.stat_990861711",
+				["text"] = "Every Rage also grants # Life Regeneration per second",
+				["type"] = "augment",
+			},
+		},
 		["995044379"] = {
 			["Helmet"] = {
 				["max"] = 1,
@@ -42798,6 +48136,19 @@ return {
 				["type"] = "augment",
 			},
 			["usePositiveSign"] = true,
+		},
+		["998711981"] = {
+			["Helmet"] = {
+				["max"] = 1,
+				["min"] = 1,
+			},
+			["specialCaseData"] = {
+			},
+			["tradeMod"] = {
+				["id"] = "rune.stat_998711981",
+				["text"] = "Runic Influx",
+				["type"] = "augment",
+			},
 		},
 	},
 }

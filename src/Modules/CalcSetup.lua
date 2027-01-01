@@ -40,6 +40,7 @@ function calcs.initModDB(env, modDB)
 	modDB:NewMod("FrenzyChargesMax", "BASE", data.characterConstants["max_frenzy_charges"], "Base")
 	modDB:NewMod("EnduranceChargesMax", "BASE", data.characterConstants["max_endurance_charges"], "Base")
 	modDB:NewMod("MaximumRage", "BASE", data.gameConstants["BaseMaximumRage"], "Base")
+	modDB:NewMod("MaximumSatiated", "BASE", data.gameConstants["SatiationBaseMaximumStacks"], "Base")
 	modDB:NewMod("SiphoningChargesMax", "BASE", 0, "Base")
 	modDB:NewMod("ChallengerChargesMax", "BASE", 0, "Base")
 	modDB:NewMod("BlitzChargesMax", "BASE", 0, "Base")
@@ -67,7 +68,7 @@ function calcs.initModDB(env, modDB)
 	modDB:NewMod("MovementSpeed", "INC", -30, "Base", { type = "Condition", var = "Maimed" })
 	modDB:NewMod("Evasion", "INC", -15, "Base", { type = "Condition", var = "Maimed" })
 	modDB:NewMod("MovementSpeed", "INC", -30, "Base", { type = "Condition", var = "Hindered" })
-	modDB:NewMod("AilmentThreshold", "BASE", 50, "Base", { type = "PercentStat", stat = "Life", percent = 1 })
+	modDB:NewMod("AilmentThreshold", "BASE", 50, "Base", { type = "PercentStat", stat = "LifeBeforeChaosInoculation", percent = 1 })
 	modDB:NewMod("PoiseThreshold", "BASE", 50, "Base", { type = "PercentStat", stat = "Life", percent = 1 })
 	modDB:NewMod("DamageTaken", "INC", 10, "Base", { type = "Condition", var = "Intimidated"})
 	modDB:NewMod("DamageTaken", "INC", 10, "Base", { type = "Condition", var = "Intimidated", neg = true}, { type = "Condition", var = "Party:Intimidated"})
@@ -76,9 +77,10 @@ function calcs.initModDB(env, modDB)
 	modDB:NewMod("DamageTaken", "INC", 10, "Base", ModFlag.Spell, { type = "Condition", var = "Unnerved"})
 	modDB:NewMod("DamageTaken", "INC", 10, "Base", ModFlag.Spell, { type = "Condition", var = "Unnerved", neg = true}, { type = "Condition", var = "Party:Unnerved"})
 	modDB:NewMod("Damage", "MORE", -10, "Base", { type = "Condition", var = "Debilitated"})
+	modDB:NewMod("SelfIgniteChance", "INC", data.gameConstants["CoveredInAshFlammabilityOnSelfToApply"], "Covered in Ash", { type = "Condition", var = "CoveredInAsh" })
 	modDB:NewMod("DamageGainAsRandom", "BASE", 2, "Faerie Fire", { type = "Multiplier", var = "FaerieFireStack", limit = 10, actor = "enemy" })
 	modDB:NewMod("Condition:Burning", "FLAG", true, "Base", { type = "IgnoreCond" }, { type = "Condition", var = "Ignited" })
-	modDB:NewMod("Condition:Poisoned", "FLAG", true, "Base", { type = "IgnoreCond" }, { type = "MultiplierThreshold", var = "PoisonStack", threshold = 1 })
+	modDB:NewMod("Condition:Poisoned", "FLAG", true, "Base", { type = "IgnoreCond" }, { type = "MultiplierThreshold", var = "PoisonStacks", threshold = 1 })
 	modDB:NewMod("ShockBase", "BASE", data.gameConstants["BaseShockMagnitude"], "Base", { type = "ActorCondition", actor = "enemy", var = "Shocked" })
 	modDB:NewMod("ChillBase", "BASE", 30, "Base", { type = "ActorCondition", actor = "enemy", var = "Chilled" })
 	modDB:NewMod("Blind", "FLAG", true, "Base", { type = "Condition", var = "Blinded" })
@@ -366,39 +368,39 @@ function calcs.buildModListForNode(env, node, reuse, incSmallPassiveSkill, inclu
 			for _, modCriteria in ipairs(mod) do
 				if modCriteria.type == "Condition" and modCriteria.var and modCriteria.var:match("^WeaponSet") then
 					if tonumber(modCriteria.var:match("(%d)")) == env.weaponSet then
-						localSmallIncEffect = mod.value
+						localSmallIncEffect = localSmallIncEffect + mod.value
 					end
 					hasWSCondition = true
 				end
 			end
 			if not hasWSCondition then
-				localSmallIncEffect = mod.value
+				localSmallIncEffect = localSmallIncEffect + mod.value
 			end
 		end
 		if mod.name == "JewelNotablePassiveSkillEffect" then
 			for _, modCriteria in ipairs(mod) do
 				if modCriteria.type == "Condition" and modCriteria.var and modCriteria.var:match("^WeaponSet") then
 					if tonumber(modCriteria.var:match("(%d)")) == env.weaponSet then
-						localNotableIncEffect = mod.value
+						localNotableIncEffect = localNotableIncEffect + mod.value
 					end
 					hasWSCondition = true
 				end
 			end
 			if not hasWSCondition then
-				localNotableIncEffect = mod.value
+				localNotableIncEffect = localNotableIncEffect + mod.value
 			end
 		end
 	end
 
 	-- Apply Inc Node scaling from Hulking Form
-	if (incSmallPassiveSkill + localSmallIncEffect) > 0 and node.type == "Normal" and not node.isAttribute and not node.ascendancyName then
+	if (incSmallPassiveSkill + localSmallIncEffect) ~= 0 and node.type == "Normal" and not node.isQuestReward and not node.isAttribute and not node.ascendancyName then
 		local scale = 1 + (incSmallPassiveSkill + localSmallIncEffect) / 100
 		local scaledList = new("ModList"):ModList()
 		scaledList:ScaleAddList(modList, scale)
 		modList = scaledList
 	end
 
-	if localNotableIncEffect > 0 and node.type == "Notable" and not node.isAttribute and not node.ascendancyName then
+	if localNotableIncEffect > 0 and node.type == "Notable" and not node.isQuestReward and not node.isAttribute and not node.ascendancyName then
 		local scale = 1 + localNotableIncEffect / 100
 		local scaledList = new("ModList"):ModList()
 		scaledList:ScaleAddList(modList, scale)
@@ -461,6 +463,9 @@ function calcs.buildModListForNodeList(env, nodeList, finishJewels, includeKeyst
 end
 
 function wipeEnv(env, accelerate)
+	-- Reused skills skip the weapon setup that enables Hollow Palm Technique.
+	local hollowPalm = accelerate.skills and env.modDB.conditions.HollowPalm
+
 	-- Always wipe the below as we will be pushing in the modifiers,
 	-- multipliers and conditions for player and enemy DBs via `parent`
 	-- extensions of those DBs later which allow us to do a table-pointer
@@ -475,6 +480,10 @@ function wipeEnv(env, accelerate)
 		wipeTable(env.minion.modDB.mods)
 		wipeTable(env.minion.modDB.conditions)
 		wipeTable(env.minion.modDB.multipliers)
+	end
+
+	if hollowPalm then
+		env.modDB.conditions.HollowPalm = true
 	end
 
 	if accelerate.everything then
@@ -505,6 +514,7 @@ function wipeEnv(env, accelerate)
 		wipeTable(env.grantedSkillsItems)
 		wipeTable(env.flasks)
 		wipeTable(env.charms)
+		wipeTable(env.equippedCharms)
 
 		-- Special / Unique Items that have their own ModDB()
 		if env.talismanModList then
@@ -544,23 +554,39 @@ local function getGemModList(env, groupCfg, socketColor, socketNum)
 	return env.modDB:Tabulate("LIST", gemCfg, "GemProperty")
 end
 
+local skillTypeForKeyword = { }
+for name, skillType in pairs(SkillType) do
+	skillTypeForKeyword[name:lower()] = skillType
+end
+
+local function effectIsType(effect, keyword)
+	if effect.gemData then
+		return calcLib.gemIsType(effect, keyword, true)
+	end
+	-- Skills granted without a gem (e.g. by item mods) have no gem tags, so their skill types decide
+	local skillTypes = effect.grantedEffect.skillTypes
+	return keyword == "all" or keyword == "grants_active_skill"
+		or (keyword == "elemental" and (skillTypes[SkillType.Fire] or skillTypes[SkillType.Cold] or skillTypes[SkillType.Lightning]))
+		or (skillTypeForKeyword[keyword] and skillTypes[skillTypeForKeyword[keyword]])
+end
+
 local function applyGemMods(effect, modList)
 	for _, mod in ipairs(modList) do
 		local match = true
 		local value = mod.value
 		if value.keywordList then
 			for _, keyword in ipairs(value.keywordList) do
-				if not calcLib.gemIsType(effect, keyword, true) then
+				if not effectIsType(effect, keyword) then
 					match = false
 					break
 				end
 			end
-		elseif not calcLib.gemIsType(effect, value.keyword, true) then
+		elseif not effectIsType(effect, value.keyword) then
 			match = false
 		end
 		if value.gemRequirements then
 			for req, val in pairs(value.gemRequirements) do
-				match = match and effect.gemData[req] > val
+				match = match and effect.gemData and effect.gemData[req] > val
 			end
 		end
 		if match then
@@ -584,7 +610,7 @@ local function addBestSupport(supportEffect, appliedSupportList, mode)
 	local add = true
 	for index, otherSupport in ipairs(appliedSupportList) do
 		-- Check if there's another better support already present
-		if supportEffect.grantedEffect == otherSupport.grantedEffect then
+		if supportEffect.grantedEffect.id == otherSupport.grantedEffect.id then
 			add = false
 			if supportEffect.level > otherSupport.level or (supportEffect.level == otherSupport.level and supportEffect.quality > otherSupport.quality) then
 				if mode == "MAIN" then
@@ -705,17 +731,6 @@ local defaultAttackSlots = {
 	{ "Weapon 1 Set 3", "Weapon 2 Set 3" },
 }
 
-local function getCharacterMeleeSkillClass(item)
-	if item and item.base then
-		if item.base.tags.buckler then
-			return "Buckler"
-		elseif item.base.weapon then
-			return item.base.subType or item.base.type
-		end
-	end
-	return "Unarmed"
-end
-
 -- True if one of the item's active implicit or explicit modifiers grants the given resistance
 -- (for "per Equipped Item with a <Type> Resistance Modifier"); "all Elemental Resistances" counts for each element
 local function itemHasResistModifier(item, resist)
@@ -816,13 +831,16 @@ local function getGrantedSkillGroupKey(source, slot, skillId)
 end
 
 local grantedSkillGroupStateFields = { "label", "enabled", "includeInFullDPS", "groupCount", "set1", "set2", "set3", "mainActiveSkill", "mainActiveSkillCalcs" }
-local function cacheGrantedSkillGroupState(build, group)
+local function isGrantedSkillGroupCustomized(build, group)
 	local sourceSlot = (group.sourceItem or group.source == "Default Attack") and group.slot and build.itemsTab.slots[group.slot]
-	local customized = #group.gemList > 1 or group.label and group.label:match("%S") or group.enabled == false
-		or group.includeInFullDPS or group.groupCount and group.groupCount ~= 1
+	return #group.gemList > 1 or group.label and group.label:match("%S") or group.enabled == false
+		or group.includeInFullDPS or group.groupCount ~= nil
 		or not (sourceSlot and sourceSlot.weaponSet) and (group.set1 == false or group.set2 == false or group.set3 == false)
 		or group.mainActiveSkill and group.mainActiveSkill ~= 1 or group.mainActiveSkillCalcs and group.mainActiveSkillCalcs ~= 1
-	if not customized then
+end
+
+local function cacheGrantedSkillGroupState(build, group)
+	if not isGrantedSkillGroupCustomized(build, group) then
 		return
 	end
 	local state = { gemList = { } }
@@ -921,6 +939,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 		env.itemWarnings = { }
 		env.flasks = { }
 		env.charms = { }
+		env.equippedCharms = { }
 
 		-- tree based
 		env.grantedPassives = { }
@@ -995,13 +1014,13 @@ function calcs.initEnv(build, mode, override, specEnv)
 		modDB:NewMod("TotemChaosResist", "BASE", 20, "Base")
 		modDB:NewMod("MaximumFortification", "BASE", data.characterConstants["base_max_fortification"], "Base")
 		modDB:NewMod("MaximumValour", "BASE", 50, "Base")
-		modDB:NewMod("SoulEaterMax", "BASE", 45, "Base")
+		modDB:NewMod("SoulEaterMax", "BASE", 50, "Base")
 		modDB:NewMod("Multiplier:IntensityLimit", "BASE", 3, "Base")
 		modDB:NewMod("Multiplier:DemonFlameMaximum", "BASE", 10, "Base")
-		modDB:NewMod("Damage", "INC", data.characterConstants["damage_+%_per_10_rampage_stacks"], "Base", { type = "Multiplier", var = "Rampage", limit = data.characterConstants["max_rampage_stacks"] / 20, div = 20 })
-		modDB:NewMod("MovementSpeed", "INC", data.characterConstants["movement_velocity_+%_per_10_rampage_stacks"], "Base", { type = "Multiplier", var = "Rampage", limit = data.characterConstants["max_rampage_stacks"] / 20, div = 20 })
-		modDB:NewMod("Speed", "INC", 5, "Base", ModFlag.Attack, { type = "Multiplier", var = "SoulEater"})
-		modDB:NewMod("Speed", "INC", 5, "Base", ModFlag.Cast, { type = "Multiplier", var = "SoulEater" })
+		modDB:NewMod("Speed", "INC", 1, "Base", ModFlag.Attack, { type = "Multiplier", var = "SoulEater"})
+		modDB:NewMod("Speed", "INC", 1, "Base", ModFlag.Cast, { type = "Multiplier", var = "SoulEater" })
+		modDB:NewMod("WarcrySpeed", "INC", 1, "Base", 0, KeywordFlag.Warcry, { type = "Multiplier", var = "SoulEater" })
+		modDB:NewMod("TotemPlacementSpeed", "INC", 1, "Base", { type = "Multiplier", var = "SoulEater" })
 		modDB:NewMod("ActiveTrapLimit", "BASE", data.characterConstants["base_number_of_traps_allowed"] or data.characterConstants["TrapBaseLimit"] or 0, "Base")
 		modDB:NewMod("ActiveMineLimit", "BASE", data.characterConstants["base_number_of_remote_mines_allowed"] or 0, "Base")
 		modDB:NewMod("MineThrowCount", "BASE", 1, "Base")
@@ -1029,7 +1048,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 		modDB:NewMod("Speed", "INC", 2, "Base", ModFlag.Attack, { type = "Multiplier", var = "Tailwind", limit = 10 })
 		modDB:NewMod("Speed", "INC", 2, "Base", ModFlag.Cast, { type = "Multiplier", var = "Tailwind", limit = 10 })
 		modDB:NewMod("MovementSpeed", "INC", 1, "Base", { type = "Multiplier", var = "Tailwind", limit = 10 })
-		modDB:NewMod("DeflectEffect", "INC", 1, "Base", { type = "Multiplier", var = "Tailwind", limit = 10 })
+		modDB:NewMod("DeflectEffect", "BASE", 1, "Base", { type = "Multiplier", var = "Tailwind", limit = 10 })
 		modDB:NewMod("Evasion", "INC", 10, "Base", { type = "Multiplier", var = "Tailwind", limit = 10 })
 		modDB:NewMod("SkillSlots", "BASE", 9, "Base")
 		modDB:NewMod("MaxLineageCount", "BASE", 1, "Base")
@@ -1038,6 +1057,11 @@ function calcs.initEnv(build, mode, override, specEnv)
 		modDB:NewMod("AncestralBoostAreaOfEffect", "INC", 25, "Base", 0, 0, { type = "Multiplier", var = "AncestralBoostEffect" }, { type = "SkillType", skillType = SkillType.Slam }, { type = "Condition", var = "AncestrallyBoosted" })
 		modDB:NewMod("AdditionalStrikeTarget", "BASE", 2, "Base", 0, 0, { type = "Multiplier", var = "AncestralBoostEffect" }, { type = "SkillType", skillType = SkillType.Slam, neg = true }, { type = "Condition", var = "AncestrallyBoosted" })
 		modDB:NewMod("Condition:Empowered", "FLAG", 1, "Base", { type = "Condition", var = "AncestrallyBoosted" })
+		-- A boost is a condition, so two sources of Lunaris Boost do not stack.
+		modDB:NewMod("PhysicalDamageConvertToCold", "BASE", data.gameConstants["LunarisBoostPhysicalDamagePercentToConvertToCold"], "Lunaris Boost", { type = "Condition", var = "LunarisBoosted" })
+		modDB:NewMod("EnemyFreezeBuildup", "INC", data.gameConstants["LunarisBoostFreezeBuildupPluspercent"], "Lunaris Boost", { type = "Condition", var = "LunarisBoosted" })
+		modDB:NewMod("Condition:Empowered", "FLAG", true, "Lunaris Boost", { type = "Condition", var = "LunarisBoosted" })
+		modDB:NewMod("MaxEmpoweredUptimeRatio", "FLAG", true, "Lunaris Boost", { type = "Condition", var = "LunarisBoosted" })
 
 
 		-- Initialise enemy modifier database
@@ -1067,11 +1091,13 @@ function calcs.initEnv(build, mode, override, specEnv)
 		end
 	end
 
-	local allocatedNotableCount = env.spec.allocatedNotableCount
-	local allocatedSmithBodyArmourNodeCount = env.spec.allocatedSmithBodyArmourNodeCount
-	local allocatedMasteryCount = env.spec.allocatedMasteryCount
-	local allocatedMasteryTypeCount = env.spec.allocatedMasteryTypeCount
-	local allocatedMasteryTypes = copyTable(env.spec.allocatedMasteryTypes)
+	-- Accelerated Full DPS passes keep env.allocNodes and must use the same adjusted counts.
+	local counts = accelerate.nodeAlloc and env.nodeCounts or env.spec
+	local allocatedNotableCount = counts.allocatedNotableCount
+	local allocatedSmithBodyArmourNodeCount = counts.allocatedSmithBodyArmourNodeCount
+	local allocatedMasteryCount = counts.allocatedMasteryCount
+	local allocatedMasteryTypeCount = counts.allocatedMasteryTypeCount
+	local allocatedMasteryTypes = counts.allocatedMasteryTypes
 
 	-- Resolve the weapon set from the selected skill. Groups assigned to both sets
 	-- intentionally follow the set currently selected on the Items tab.
@@ -1099,6 +1125,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 		-- Build list of passive nodes
 		local nodes
 		if override.addNodes or override.removeNodes then
+			allocatedMasteryTypes = copyTable(allocatedMasteryTypes)
 			nodes = { }
 			if override.addNodes then
 				for node in pairs(override.addNodes) do
@@ -1146,7 +1173,15 @@ function calcs.initEnv(build, mode, override, specEnv)
 					end
 				end
 			end
+			env.nodeCounts = {
+				allocatedNotableCount = allocatedNotableCount,
+				allocatedSmithBodyArmourNodeCount = allocatedSmithBodyArmourNodeCount,
+				allocatedMasteryCount = allocatedMasteryCount,
+				allocatedMasteryTypeCount = allocatedMasteryTypeCount,
+				allocatedMasteryTypes = allocatedMasteryTypes,
+			}
 		else
+			env.nodeCounts = nil
 			nodes = copyTable(env.spec.allocNodes, true)
 		end
 		env.allocNodes = nodes
@@ -1268,7 +1303,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 			end
 			-- if we are replacing the main hand weapon, we should unequip the off hand weapon if it's not allowed
 			local overrideTwoHand = override.repItem and override.repItem.base.type and not (env.data.weaponTypeInfo[override.repItem.base.type] or {}).oneHand
-			if overrideTwoHand and override.repSlotName and override.repSlotName:match("^Weapon 1") and slotName:match("^Weapon 2") then
+			if overrideTwoHand and override.repSlotName == defaultAttackSlots[env.weaponSet][1] and slotName:match("^Weapon 2") then
 				local allowLordOfTheWilds = lordOfTheWilds and override.repItem.base.type == "Talisman" and item and item.base.type == "Sceptre" and item.rarity ~= "UNIQUE" and item.rarity ~= "RELIC"
 				local allowInstrumentsOfPower = instrumentsOfPower and override.repItem.base.type == "Staff" and item and item.base.type == "Focus"
 				local allowGiantsBlood = giantsBlood and item and item.type ~= "Quiver" and (override.repItem.base.type == "Two Hand Sword" or override.repItem.base.type == "Two Hand Axe" or override.repItem.base.type == "Two Hand Mace")
@@ -1287,6 +1322,10 @@ function calcs.initEnv(build, mode, override, specEnv)
 					grantedSkill.nameSpec = skillData and skillData.name or nil
 					grantedSkill.sourceItem = item
 					grantedSkill.slotName = slotName
+					if skill.legacySkillId then
+						grantedSkill.legacySource = skill.source
+						grantedSkill.legacySlot = slotName
+					end
 					t_insert(env.grantedSkillsItems, grantedSkill)
 				end
 			end
@@ -1459,6 +1498,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 		end
 
 		env.itemSlotIndex = { }
+		local charmEmpowerments = {}
 		for _, slot in pairs(build.itemsTab.orderedSlots) do
 			local slotName = slot.slotName
 			local item = items[slotName]
@@ -1485,8 +1525,14 @@ function calcs.initEnv(build, mode, override, specEnv)
 				env.itemModDB.multipliers[item.base.subType..slotName:gsub(" ", "").."MaxCharges"] = item.flaskData.chargesMax
 				item = nil
 			elseif item and item.type == "Charm" then
+				env.equippedCharms[item] = true
 				if slot.active then
 					env.charms[item] = true
+				end
+				local isUnique = item.rarity == "UNIQUE" or item.rarity == "RELIC"
+				local charmEmpowermentKey = isUnique and item.title or item.baseName
+				if charmEmpowermentKey then
+					charmEmpowerments[charmEmpowermentKey:lower()] = charmEmpowermentKey
 				end
 				item = nil
 			end
@@ -1500,6 +1546,8 @@ function calcs.initEnv(build, mode, override, specEnv)
 					item = nil
 				else
 					scale = parentItem.socketedJewelEffectModifier
+					local socketedVar = item.baseName:gsub(" ", "") .. "SocketedIn" .. slot.parentSlot.slotName
+					env.itemModDB.multipliers[socketedVar] = (env.itemModDB.multipliers[socketedVar] or 0) + 1
 				end
 			end
 			if slot.nodeId and item and item.type == "Jewel" and item.jewelData and item.jewelData.jewelIncEffectFromClassStart and not (node and node.sinister) then
@@ -1519,8 +1567,22 @@ function calcs.initEnv(build, mode, override, specEnv)
 
 			if item then
 				env.player.itemList[slotName] = item
+				-- Kalandra's Touch gets its modifiers and corruption from the ring it reflects, but is still counted as its own item
+				local effectiveItem = item
+				if item.name:match("Kalandra's Touch") then
+					local otherRing = items[(slotName == "Ring 1" and "Ring 2") or (slotName == "Ring 2" and "Ring 1")]
+					if otherRing and not otherRing.name:match("Kalandra's Touch") then
+						effectiveItem = otherRing
+					end
+				end
 				-- Merge mods for this item
-				local srcList = item:GetActiveModListForSlotNum(slot.slotNum, canUseBonded)
+				local srcList = effectiveItem:GetActiveModListForSlotNum(slot.slotNum, canUseBonded)
+				if effectiveItem ~= item then
+					srcList = copyTable(srcList)
+					for _, mod in ipairs(srcList) do
+						modLib.setSource(mod, item.modSource)
+					end
+				end
 				local corruptedJewelEffect = slot.nodeId and getCorruptedJewelEffect(env, item, node) or 0
 
 				-- Remove Spirit Base if CannotGainSpiritFromEquipment flag is true
@@ -1695,43 +1757,6 @@ function calcs.initEnv(build, mode, override, specEnv)
 						combinedList:MergeMod(mod, true)
 					end
 					env.itemModDB:AddList(combinedList)
-				elseif item.name:match("Kalandra's Touch") then
-					-- Reset mult counters since they don't work for kalandra
-					if item["corrupted"] then
-						env.itemModDB.multipliers["CorruptedItem"] = (env.itemModDB.multipliers["CorruptedItem"] or 0) - 1
-					else
-						env.itemModDB.multipliers["NonCorruptedItem"] = (env.itemModDB.multipliers["NonCorruptedItem"] or 0) + 1
-					end
-					local otherRing = items[(slotName == "Ring 1" and "Ring 2") or (slotName == "Ring 2" and "Ring 1")]
-					if otherRing and not otherRing.name:match("Kalandra's Touch") then
-						for _, mod in ipairs(otherRing.modList or otherRing.slotModList[slot.slotNum] or {}) do
-							-- Filter out SocketedIn type mods
-							for _, tag in ipairs(mod) do
-								if tag.type == "SocketedIn" then
-									goto skip_mod
-								end
-							end
-
-							local modCopy = copyTable(mod)
-							modLib.setSource(modCopy, item.modSource)
-							env.itemModDB:ScaleAddMod(modCopy, scale)
-
-							::skip_mod::
-						end
-						-- Adjust multipliers based on other ring
-						if item["corrupted"] then
-							env.itemModDB.multipliers["CorruptedItem"] = (env.itemModDB.multipliers["CorruptedItem"] or 0) + 1
-						else
-							env.itemModDB.multipliers["NonCorruptedItem"] = (env.itemModDB.multipliers["NonCorruptedItem"] or 0) - 1
-						end
-					end
-
-					-- Only ExtraSkill implicit mods work (none should but this is likely an in game bug)
-					for _, mod in ipairs(srcList) do
-						if mod.name == "ExtraSkill" then
-							env.itemModDB:ScaleAddMod(mod, scale)
-						end
-					end
 				elseif corruptedJewelEffect ~= 0 then
 					scale = scale + corruptedJewelEffect
 					local combinedList = new("ModList"):ModList()
@@ -1747,10 +1772,10 @@ function calcs.initEnv(build, mode, override, specEnv)
 					env.itemModDB.conditions[item.title:gsub(" ", "")] = item.classRestriction
 				end
 				if item.charmLimit then
-					env.modDB:NewMod("CharmLimit", "BASE", item.charmLimit, item.modSource)
+					env.itemModDB:NewMod("CharmLimit", "BASE", item.charmLimit, item.modSource)
 				end
 				if item.spiritValue and not nodesModsList:Flag(nil, "CannotGainSpiritFromEquipment") then
-					env.modDB:NewMod("Spirit", "BASE", item.spiritValue, item.modSource)
+					env.itemModDB:NewMod("Spirit", "BASE", item.spiritValue, item.modSource)
 				end
 				if item.type ~= "Jewel" and item.type ~= "Flask" and item.type ~= "Charm" then
 					-- Update item counts
@@ -1766,16 +1791,52 @@ function calcs.initEnv(build, mode, override, specEnv)
 					end
 					env.itemModDB.multipliers[key] = (env.itemModDB.multipliers[key] or 0) + 1
 					env.itemModDB.conditions[key .. "In" .. slotName] = true
-					if item["corrupted"] then
+					if effectiveItem.corrupted then
 						env.itemModDB.multipliers["CorruptedItem"] = (env.itemModDB.multipliers["CorruptedItem"] or 0) + 1
 					else
 						env.itemModDB.multipliers["NonCorruptedItem"] = (env.itemModDB.multipliers["NonCorruptedItem"] or 0) + 1
 					end
 
 					env.itemModDB.multipliers[item.type:gsub(" ", ""):gsub(".+Handed", "").."Item"] = (env.itemModDB.multipliers[item.type:gsub(" ", ""):gsub(".+Handed", "").."Item"] or 0) + 1
+					-- Affinities count each item once per tag
+					local itemTags = { }
+					for _, modLines in ipairs({ effectiveItem.enchantModLines, effectiveItem.implicitModLines, effectiveItem.explicitModLines }) do
+						for _, modLine in ipairs(modLines) do
+							if effectiveItem:CheckModLineVariant(modLine) then
+								for _, tag in ipairs(modLine.modTags or { }) do
+									itemTags[tag] = true
+								end
+							end
+						end
+					end
+					for tag in pairs(itemTags) do
+						env.itemModDB.multipliers["AffinityItem"..tag] = (env.itemModDB.multipliers["AffinityItem"..tag] or 0) + 1
+					end
 					for _, resist in ipairs({ "Fire", "Cold", "Lightning", "Chaos" }) do
-						if itemHasResistModifier(item, resist) then
+						if itemHasResistModifier(effectiveItem, resist) then
 							env.itemModDB.multipliers[resist .. "ResistModItem"] = (env.itemModDB.multipliers[resist .. "ResistModItem"] or 0) + 1
+						end
+					end
+				end
+			end
+		end
+		env.charmEmpowerments = charmEmpowerments
+		-- Empowerments are attributed to the thing giving the flag
+		local wildwoodSource
+		for _, modStore in ipairs({ env.itemModDB, env.modDB, nodesModsList }) do
+			local flagSource = modStore:Tabulate("FLAG", nil, "WildwoodEmpowermentsFromCharms")[1]
+			if flagSource then
+				wildwoodSource = flagSource.mod.source
+				break
+			end
+		end
+		if wildwoodSource then
+			for name in pairs(charmEmpowerments) do
+				for _, line in ipairs(data.charmEmpowerments[name] or {}) do
+					local modList, extra = modLib.parseMod(line)
+					if modList and not extra then
+						for _, mod in ipairs(modList) do
+							env.itemModDB:AddMod(modLib.setSource(mod, wildwoodSource))
 						end
 					end
 				end
@@ -1795,7 +1856,6 @@ function calcs.initEnv(build, mode, override, specEnv)
 				env.charms[override.toggleCharm] = true
 			end
 		end
-
 		local augmentLimits = { }
 		for augmentName, count in pairs(augmentCounts) do
 			local dbAugment = data.itemMods.Runes[augmentName] or {}
@@ -1855,7 +1915,8 @@ function calcs.initEnv(build, mode, override, specEnv)
 	env.modDB:AddList(calcs.buildModListForNodeList(env, env.allocNodes, true))
 
 	if not override or (override and not override.extraJewelFuncs) then
-		override = override or {}
+		-- Copy so that the caller's table does not keep this environment alive through the actor
+		override = copyTable(override or {}, true)
 		override.extraJewelFuncs = new("ModList"):ModList()
 		override.extraJewelFuncs.actor = env.player
 		for _, mod in ipairs(env.modDB:Tabulate("LIST", nil, "ExtraJewelFunc")) do
@@ -1875,7 +1936,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 			modDB:ScaleAddMod(modCopy, quiverEffectMod)
 		end
 	end
-	
+
 	if env.player.itemList["Amulet"] and env.player.itemList["Amulet"].type == "Amulet" then
 		local amuletEffectMod = env.modDB:Sum("INC", nil, "EffectOfBonusesFromAmulet") / 100
 		local modList = env.player.itemList["Amulet"]:GetActiveModListForSlotNum(nil, canUseBonded)
@@ -1912,14 +1973,23 @@ function calcs.initEnv(build, mode, override, specEnv)
 				local slots = defaultAttackSlots[set]
 				local mainItem = build.itemsTab.items[build.itemsTab.slots[slots[1]].selItemId]
 				local offItem = build.itemsTab.items[build.itemsTab.slots[slots[2]].selItemId]
-				local skillsForMainHand = data.characterMeleeSkills[getCharacterMeleeSkillClass(mainItem)]
-				local defaultGems = skillsForMainHand and skillsForMainHand[getCharacterMeleeSkillClass(offItem)]
-				for _, gemData in ipairs(defaultGems or { }) do
-					if gemData then
-						t_insert(env.grantedSkills, {
-							skillId = gemData.grantedEffectId, nameSpec = gemData.name, slotName = slots[1], source = "Default Attack",
-							level = getGrantedSkillLevel(gemData, gemData.naturalMaxLevel, build.characterLevel),
-						})
+				local mainSkills, offSkills, mainDisplay, offDisplay = itemLib.getDefaultSkills(mainItem, offItem)
+				for hand, slot in ipairs(slots) do
+					local gems = hand == 1 and mainSkills or offSkills
+					for _, gemData in ipairs(gems) do
+						if gemData then
+							-- Dual-wield Parry belonged to the off-hand item, even though the pair grants it in slot 1.
+							local fromOffHand = offDisplay and offDisplay.gem == gemData
+							local legacyItem = fromOffHand and offItem or mainDisplay and mainDisplay.gem == gemData and mainItem
+							t_insert(env.grantedSkills, {
+								skillId = gemData.grantedEffectId, nameSpec = gemData.name, slotName = slot, source = "Default Attack",
+								-- Older builds keyed implicit grants by item and parsed every Parry as the two-handed variant.
+								legacySource = legacyItem and legacyItem.modSource,
+								legacySlot = fromOffHand and slots[2] or slot,
+								legacySkillId = gemData.name == "Parry" and "ParrySwordTwoHandPlayer" or nil,
+								level = getGrantedSkillLevel(gemData, gemData.naturalMaxLevel, build.characterLevel),
+							})
+						end
 					end
 				end
 			end
@@ -1949,8 +2019,11 @@ function calcs.initEnv(build, mode, override, specEnv)
 				local group, legacyGroup
 				for _, socketGroup in pairs(build.skillsTab.socketGroupList) do
 					local gemInstance = socketGroup.gemList[1]
-					if gemInstance and gemInstance.skillId == grantedSkill.skillId then
-						if socketGroup.source == grantedSkill.source and socketGroup.slot == grantedSkill.slotName then
+					if gemInstance and grantedSkill.legacySource and socketGroup.source == grantedSkill.legacySource and socketGroup.slot == grantedSkill.legacySlot
+						and (grantedSkill.legacySkillId and gemInstance.skillId == grantedSkill.legacySkillId or grantedSkill.source == "Default Attack" and gemInstance.skillId == grantedSkill.skillId) then
+						legacyGroup = legacyGroup or socketGroup
+					elseif gemInstance and gemInstance.skillId == grantedSkill.skillId then
+						if socketGroup.slot == grantedSkill.slotName and socketGroup.source == grantedSkill.source then
 							group = socketGroup
 						elseif not legacyGroup and not markList[socketGroup] and not socketGroup.source
 							and (grantedSkill.source ~= "Default Attack" or build.skillsTab:IsSocketGroupInAllWeaponSets(socketGroup)
@@ -1962,13 +2035,17 @@ function calcs.initEnv(build, mode, override, specEnv)
 							end
 							local grantedEffect = gemInstance.grantedEffect or gemInstance.gemData and gemInstance.gemData.grantedEffect
 							if matchingLevel and grantedEffect and (grantedSkill.sourceItem and grantedEffect.fromItem or grantedSkill.sourceNode and grantedEffect.fromTree
-								or grantedSkill.source == "Default Attack" and grantedEffect.fromItem) then
+								or grantedSkill.source == "Default Attack") then
 								legacyGroup = socketGroup
 							end
 						end
 					end
 				end
 				if group and legacyGroup then
+					-- Older dual-wield builds could contain both the item grant and the paired default.
+					if legacyGroup.source and isGrantedSkillGroupCustomized(build, group) then
+						group, legacyGroup = legacyGroup, group
+					end
 					-- Keep the user's group, including its settings and any other active gems.
 					for index = 2, #group.gemList do
 						if not socketGroupHasGem(legacyGroup, group.gemList[index]) then
@@ -1986,6 +2063,12 @@ function calcs.initEnv(build, mode, override, specEnv)
 				end
 				if not group then
 					local removedKey = getGrantedSkillGroupKey(grantedSkill.source, grantedSkill.slotName, grantedSkill.skillId)
+					if grantedSkill.legacySource and not removedSocketGroupList[removedKey] then
+						removedKey = getGrantedSkillGroupKey(grantedSkill.legacySource, grantedSkill.legacySlot, grantedSkill.skillId)
+						if grantedSkill.legacySkillId and not removedSocketGroupList[removedKey] then
+							removedKey = getGrantedSkillGroupKey(grantedSkill.legacySource, grantedSkill.legacySlot, grantedSkill.legacySkillId)
+						end
+					end
 					local cachedState = removedSocketGroupList[removedKey]
 					if cachedState then
 						removedSocketGroupList[removedKey] = nil
@@ -1998,6 +2081,14 @@ function calcs.initEnv(build, mode, override, specEnv)
 				if not group then
 					-- Create a new group for this skill
 					group = { label = "", enabled = true, gemList = { }, source = grantedSkill.source, slot = grantedSkill.slotName }
+					local effect = data.skills[grantedSkill.skillId]
+					if effect and effect.skillTypes[SkillType.MultipleReservation] then
+						local stats = calcLib.buildSkillInstanceStats({ level = grantedSkill.level, quality = 0 }, effect, effect.statSets[1])
+						-- Start with the requested number of minions without reserving extra Spirit.
+						if stats.skill_desired_initial_amount and stats.first_X_minions_have_0_base_spirit_reservation then
+							group.groupCount = m_min(stats.skill_desired_initial_amount, stats.first_X_minions_have_0_base_spirit_reservation)
+						end
+					end
 					t_insert(build.skillsTab.socketGroupList, group)
 					markList[group] = true
 				end
@@ -2017,7 +2108,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 				activeGemInstance.skillId = grantedSkill.skillId
 				activeGemInstance.gemId = nil
 				activeGemInstance.level = grantedSkill.level
-				activeGemInstance.quality = 0
+				activeGemInstance.quality = grantedSkill.sourceItem and grantedSkill.sourceItem.quality or 0
 				activeGemInstance.enabled = true
 				activeGemInstance.count = 1
 				activeGemInstance.corrupted = false
@@ -2028,11 +2119,14 @@ function calcs.initEnv(build, mode, override, specEnv)
 				group.noSupports = grantedSkill.noSupports
 				activeGemInstance.noReservation = grantedSkill.noReservation
 				activeGemInstance.triggered = grantedSkill.triggered
+				activeGemInstance.useDefaultCurseStats = grantedSkill.useDefaultCurseStats
 				activeGemInstance.triggerChance = grantedSkill.triggerChance
 				group.gemList[1] = activeGemInstance
-				if grantedSkill.sourceItem and grantedSkill.slotName and legacySupportGroups and legacySupportGroups[grantedSkill.slotName] then
+				-- Equipment defaults can inherit supports from a different slot, such as off-hand Parry.
+				local supportSlot = grantedSkill.sourceItem and grantedSkill.slotName or grantedSkill.legacySource and grantedSkill.legacySlot
+				if supportSlot and legacySupportGroups and legacySupportGroups[supportSlot] then
 					migratedLegacyGroups = migratedLegacyGroups or { }
-					migrateLegacySlotSupports(group, legacySupportGroups[grantedSkill.slotName], migratedLegacyGroups)
+					migrateLegacySlotSupports(group, legacySupportGroups[supportSlot], migratedLegacyGroups)
 				end
 				build.skillsTab:ProcessSocketGroup(group)
 			end
@@ -2195,7 +2289,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 						env.player.weaponData2 = copyTable(env.data.unarmedWeaponData[env.classId])
 						for i = 1, 2 do
 							env.player["weaponData" .. tostring(i)].asThoughUsing = env.player["weaponData" .. tostring(i)].asThoughUsing or { }
-							env.player["weaponData" .. tostring(i)].asThoughUsing["Staff"] = true
+							env.player["weaponData" .. tostring(i)].asThoughUsing["Quarterstaff"] = true
 						end
 						env.player.modDB.conditions["HollowPalm"] = true -- Had to add condition here because it was otherwise not recognized correctly when "DisableSkill" is processed
 						break
@@ -2229,6 +2323,12 @@ function calcs.initEnv(build, mode, override, specEnv)
 		local supportLists = { }
 		local groupCfgList = { }
 		local processedSockets = {}
+		-- granted effects normally refer to the global tables in data.skills,
+		-- which means that modifying them will do so permanently until the
+		-- client is restarted. this avoids that by mapping from the original
+		-- table to a modified table.
+		---@type table<table, table>
+		local fromItemReplacements = {}
 		-- Process support gems adding them to applicable support lists
 		for index, group in ipairs(build.skillsTab.socketGroupList) do
 			group.usingSkillSet = build.skillsTab:GetSocketGroupWeaponSet(group)
@@ -2275,8 +2375,13 @@ function calcs.initEnv(build, mode, override, specEnv)
 						if grantedEffect and not grantedEffect.support then
 							grantedEffect = env.data.skills["Support"..value.skillId]
 						end
-						grantedEffect.fromItem = true
 						if grantedEffect then
+							if not fromItemReplacements[grantedEffect] then
+								local taggedGrantedEffect = copyTable(grantedEffect, true)
+								taggedGrantedEffect.fromItem = true
+								fromItemReplacements[grantedEffect] = taggedGrantedEffect
+							end
+							grantedEffect = fromItemReplacements[grantedEffect]
 							for _, targetList in ipairs(targetListList) do
 								t_insert(targetList, {
 									grantedEffect = grantedEffect,
@@ -2367,9 +2472,9 @@ function calcs.initEnv(build, mode, override, specEnv)
 									activeEffect.level = m_max(activeEffect.level + activeEffect.corruptLevel, 1)
 								end
 								if env.mode == "CALCS" then
-									activeEffect.statSetCalcs = { index = gemInstance.statSetCalcs and gemInstance.statSetCalcs[grantedEffect.id] or 1}
+									activeEffect.statSetCalcs = { index = calcs.resolveStatSetIndex(grantedEffect, gemInstance.statSetCalcs, grantedEffect.id) }
 								else
-									activeEffect.statSet = { index = gemInstance.statSet and gemInstance.statSet[grantedEffect.id] or 1}
+									activeEffect.statSet = { index = calcs.resolveStatSetIndex(grantedEffect, gemInstance.statSet, grantedEffect.id) }
 								end
 								if gemInstance.gemData then
 									local playerItems = env.player.itemList
@@ -2383,6 +2488,9 @@ function calcs.initEnv(build, mode, override, specEnv)
 										groupCfg.dexterityGems = (groupCfg.dexterityGems or 0) + (gemInstance.gemData.tags.dexterity and 1 or 0)
 										groupCfg.strengthGems = (groupCfg.strengthGems or 0) + (gemInstance.gemData.tags.strength and 1 or 0)
 									end
+								elseif group.sourceItem and #grantedEffect.levels > 1 then
+									-- Item skills without a gem still gain levels from global modifiers; single-level skills have no other level to use
+									applyGemMods(activeEffect, propertyModList)
 								end
 								if env.mode == "MAIN" then
 									gemInstance.displayEffect = activeEffect
@@ -2656,6 +2764,7 @@ function calcs.initEnv(build, mode, override, specEnv)
 			activeSkill.skillData.CritChance = skillData.CritChance
 			activeSkill.skillData.attackTime = skillData.attackTime
 			activeSkill.skillData.attackSpeedMultiplier = skillData.attackSpeedMultiplier
+			activeSkill.skillData.additionalAttackTime = skillData.additionalAttackTime
 			activeSkill.skillData.soulPreventionDuration = skillData.soulPreventionDuration
 			activeSkill.skillData.totemLevel = skillData.totemLevel
 			activeSkill.skillData.damageEffectiveness = skillData.damageEffectiveness
