@@ -52,21 +52,11 @@ return function(skills, mod, flag, skill)
 
 #skill SupportArmourDemolisherPlayer
 #set SupportArmourDemolisherPlayer
-statMap = {
-	["support_increased_armour_break_armour_break_amount_+%_final"] = {
-		mod("ArmourBreakEffect", "MORE", nil),
-	},
-},
 #mods
 #skillEnd
 
 #skill SupportArmourDemolisherPlayerTwo
 #set SupportArmourDemolisherPlayerTwo
-statMap = {
-	["support_increased_armour_break_armour_break_amount_+%_final"] = {
-		mod("ArmourBreakEffect", "MORE", nil),
-	},
-},
 #mods
 #skillEnd
 

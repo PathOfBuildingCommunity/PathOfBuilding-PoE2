@@ -3305,6 +3305,9 @@ return function(mod, flag, skill)
 ["armour_break_fire_damage_%_dealt_as_armour_break"] = {
 	flag("Condition:CanArmourBreak", { type = "GlobalEffect", effectType = "Buff", effectName = "ArmourBreak" }),
 },
+["support_increased_armour_break_armour_break_amount_+%_final"] = {
+	mod("ArmourBreakPerHit", "MORE", nil),
+},
 --
 -- Spectre or Minion-specific stats
 --
