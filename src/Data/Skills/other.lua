@@ -5644,7 +5644,7 @@ skills["AmazonTriggerElementalSurgePlayer"] = {
 				[4] = { baseMultiplier = 0.79, actorLevel = 10.307999610901, },
 				[5] = { baseMultiplier = 0.86, actorLevel = 14.074999809265, },
 				[6] = { baseMultiplier = 0.93, actorLevel = 18.068000793457, },
-				[7] = { actorLevel = 22.287000656128, },
+				[7] = { baseMultiplier = 1, actorLevel = 22.287000656128, },
 				[8] = { baseMultiplier = 1.06, actorLevel = 26.732000350952, },
 				[9] = { baseMultiplier = 1.12, actorLevel = 31.40299987793, },
 				[10] = { baseMultiplier = 1.19, actorLevel = 36.299999237061, },
@@ -5707,7 +5707,7 @@ skills["AmazonTriggerElementalSurgePlayer"] = {
 				[4] = { baseMultiplier = 0.79, actorLevel = 10.307999610901, },
 				[5] = { baseMultiplier = 0.86, actorLevel = 14.074999809265, },
 				[6] = { baseMultiplier = 0.93, actorLevel = 18.068000793457, },
-				[7] = { actorLevel = 22.287000656128, },
+				[7] = { baseMultiplier = 1, actorLevel = 22.287000656128, },
 				[8] = { baseMultiplier = 1.06, actorLevel = 26.732000350952, },
 				[9] = { baseMultiplier = 1.12, actorLevel = 31.40299987793, },
 				[10] = { baseMultiplier = 1.19, actorLevel = 36.299999237061, },
@@ -10315,8 +10315,8 @@ skills["LeylinesPlayer"] = {
 					mod("WardDegen", "BASE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" }, { type = "Condition", var = "OnLeyline" }),
 					div = 60,
 				},
-				["skill_leylines_spell_damage_+%_final"] = {
-					mod("Damage", "MORE", nil, ModFlag.Spell, 0, { type = "GlobalEffect", effectType = "Buff" }, { type = "Condition", var = "OnLeyline" }),
+				["skill_leylines_damage_+%_final"] = {
+					mod("Damage", "MORE", nil, 0, 0, { type = "GlobalEffect", effectType = "Buff" }, { type = "Condition", var = "OnLeyline" }),
 				},
 			},
 			baseFlags = {
@@ -26731,6 +26731,9 @@ skills["SupportEnduringLegacyReservationPlayer"] = {
 				},
 			},
 			baseFlags = {
+			},
+			baseMods = {
+				flag("Condition:BannerPlanted"),
 			},
 			stats = {
 				"enduring_legacy_banner_area_of_effect_+%_final",

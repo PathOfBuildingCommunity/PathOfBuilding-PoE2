@@ -471,7 +471,7 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 				-- a skill to which this specific support instance was applied.
 				for _, supportEffect in ipairs(skill.effectList) do
 					if supportEffect.grantedEffect.support and supportEffect.srcInstance == activeEffect.srcInstance then
-						supportGrantedInheritedLevel = m_max(effect.level - (effect.corruptLevel or 0), 1)
+						supportGrantedInheritedLevel = m_max((effect.uncappedLevel or effect.level) - (effect.corruptLevel or 0), 1)
 						activeEffect.level = supportGrantedInheritedLevel
 						activeSkill.skillData.inheritsGemLevel = true
 						break
@@ -866,6 +866,7 @@ function calcs.buildActiveSkillModList(env, activeSkill)
 	end
 
 	-- Add active gem modifiers
+	activeEffect.uncappedLevel = activeEffect.level
 	activeEffect.actorLevel = activeSkill.actor.minionData and activeSkill.actor.level
 	calcs.mergeSkillInstanceMods(env, skillModList, activeEffect, activeStatSet, skillModList:List(activeSkill.skillCfg, "ExtraSkillStat"))
 	local grantedEffectLevel = copyTable(activeGrantedEffect.levels[activeEffect.level])

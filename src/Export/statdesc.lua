@@ -422,7 +422,7 @@ function describeStats(stats)
 				end
 			end):gsub("%%%%","%%")
 			local order = descriptor.order
-			for line in (statDesc.."\\n"):gmatch("([^\\]+)\\n") do
+			for line in statDesc:gsub("\\n", "\n"):gmatch("[^\n]+") do
 				table.insert(out, sanitiseText(line))
 				table.insert(orders, order)
 				order = order + 0.1

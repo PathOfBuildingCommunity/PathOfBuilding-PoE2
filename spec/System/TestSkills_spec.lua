@@ -1186,6 +1186,55 @@ describe("TestSkills", function()
 		assert.True(build.calcsTab.mainOutput.CorruptedBlood == 2 * corruptedBloodWithMonsterPower)
 	end)
 
+	it("forwards SummonsTotem supports to UsedByTotem skills without leaking onto minion proxies", function()
+		local function hasSupport(activeSkill, supportId)
+			for _, effect in ipairs(activeSkill.effectList) do
+				if effect.grantedEffect.id == supportId then
+					return true
+				end
+			end
+			return false
+		end
+
+		local function findActiveSkill(skillId)
+			for _, activeSkill in ipairs(build.calcsTab.mainEnv.player.activeSkillList) do
+				if activeSkill.activeEffect.grantedEffect.id == skillId then
+					return activeSkill
+				end
+			end
+		end
+
+		-- Built-in totem projectile skill (Dark Effigy) should receive SummonsTotem supports.
+		newBuild()
+		build.skillsTab:PasteSocketGroup("Dark Effigy 20/0  1\nReinforced Totems I 1/0  1\nHardy Totems I 1/0  1")
+		build.mainSocketGroup = 1
+		runCallback("OnFrame")
+		local effigyProjectile = findActiveSkill("DarkEffigyProjectilePlayer")
+		assert.is_not_nil(effigyProjectile)
+		assert.is_true(hasSupport(effigyProjectile, "SupportReinforcedTotemsPlayer"))
+		assert.is_true(hasSupport(effigyProjectile, "SupportHardyTotemsPlayer"))
+
+		-- Spell Totem supported spell should also receive SummonsTotem supports.
+		newBuild()
+		build.skillsTab:PasteSocketGroup("Spell Totem 20/0  1\nSpark 20/0  1\nReinforced Totems I 1/0  1")
+		build.mainSocketGroup = 1
+		runCallback("OnFrame")
+		local totemSpark = findActiveSkill("SparkPlayer")
+		assert.is_not_nil(totemSpark)
+		assert.is_true(hasSupport(totemSpark, "SupportReinforcedTotemsPlayer"))
+
+		-- Negative control: Dead Ringer adds UsedByTotem, so Totem-only supports must not apply to its spell.
+		newBuild()
+		build.skillsTab:PasteSocketGroup("Dead Ringer 20/0  1\nSpark 20/0  1\nReinforced Totems I 1/0  1\nUrgent Totems I 1/0  1")
+		build.mainSocketGroup = 1
+		runCallback("OnFrame")
+		local proxySpark = findActiveSkill("SparkPlayer")
+		assert.is_not_nil(proxySpark)
+		assert.is_true(proxySpark.skillTypes[SkillType.SupportedByDeadRinger])
+		assert.is_false(hasSupport(proxySpark, "SupportReinforcedTotemsPlayer"))
+		assert.is_false(hasSupport(proxySpark, "SupportUrgentTotemsPlayer"))
+	end)
+
 	it("support-granted active skills inherit the linked active skill level", function()
 		local function getCorruptedBlood(socketGroupText)
 			newBuild()
@@ -2171,6 +2220,18 @@ describe("TestSkills", function()
 		assert.are.equals("Saved shield", group.label)
 		assert.are.equals("ShieldBlockPlayer", group.gemList[1].skillId)
 		assert.are.equals("Minion Pact I", group.gemList[2].nameSpec)
+	end)
+
+	it("applies item quality to skills granted by items", function()
+		local item = new("Item"):Item("New Item\nShrine Sceptre (Purity of Cold)\nQuality: 20\nImplicits: 1\nGrants Skill: Level 1 Purity of Ice")
+		build.itemsTab:AddItem(item, true)
+		build.itemsTab.slots["Weapon 1"]:SetSelItemId(item.id)
+		recalculate()
+
+		local grantedGroup = findGrantedGroup("sourceItem", item)
+		assert.is_not_nil(grantedGroup)
+		assert.are.equals("Purity of Ice", grantedGroup.gemList[1].nameSpec)
+		assert.are.equals(20, grantedGroup.gemList[1].quality)
 	end)
 
 	it("keeps both sets' default attacks and treats a quiver as unarmed", function()
@@ -3202,54 +3263,5 @@ Elemental Weakness 20/0  1]])
 				assert.are.near(baseHit * 2, spellHit, 0.01)
 			end
 		end
-	end)
-
-	it("forwards SummonsTotem supports to UsedByTotem skills without leaking onto minion proxies", function()
-		local function hasSupport(activeSkill, supportId)
-			for _, effect in ipairs(activeSkill.effectList) do
-				if effect.grantedEffect.id == supportId then
-					return true
-				end
-			end
-			return false
-		end
-
-		local function findActiveSkill(skillId)
-			for _, activeSkill in ipairs(build.calcsTab.mainEnv.player.activeSkillList) do
-				if activeSkill.activeEffect.grantedEffect.id == skillId then
-					return activeSkill
-				end
-			end
-		end
-
-		-- Built-in totem projectile skill (Dark Effigy) should receive SummonsTotem supports.
-		newBuild()
-		build.skillsTab:PasteSocketGroup("Dark Effigy 20/0  1\nReinforced Totems I 1/0  1\nHardy Totems I 1/0  1")
-		build.mainSocketGroup = 1
-		runCallback("OnFrame")
-		local effigyProjectile = findActiveSkill("DarkEffigyProjectilePlayer")
-		assert.is_not_nil(effigyProjectile)
-		assert.is_true(hasSupport(effigyProjectile, "SupportReinforcedTotemsPlayer"))
-		assert.is_true(hasSupport(effigyProjectile, "SupportHardyTotemsPlayer"))
-
-		-- Spell Totem supported spell should also receive SummonsTotem supports.
-		newBuild()
-		build.skillsTab:PasteSocketGroup("Spell Totem 20/0  1\nSpark 20/0  1\nReinforced Totems I 1/0  1")
-		build.mainSocketGroup = 1
-		runCallback("OnFrame")
-		local totemSpark = findActiveSkill("SparkPlayer")
-		assert.is_not_nil(totemSpark)
-		assert.is_true(hasSupport(totemSpark, "SupportReinforcedTotemsPlayer"))
-
-		-- Negative control: Dead Ringer adds UsedByTotem, so Totem-only supports must not apply to its spell.
-		newBuild()
-		build.skillsTab:PasteSocketGroup("Dead Ringer 20/0  1\nSpark 20/0  1\nReinforced Totems I 1/0  1\nUrgent Totems I 1/0  1")
-		build.mainSocketGroup = 1
-		runCallback("OnFrame")
-		local proxySpark = findActiveSkill("SparkPlayer")
-		assert.is_not_nil(proxySpark)
-		assert.is_true(proxySpark.skillTypes[SkillType.SupportedByDeadRinger])
-		assert.is_false(hasSupport(proxySpark, "SupportReinforcedTotemsPlayer"))
-		assert.is_false(hasSupport(proxySpark, "SupportUrgentTotemsPlayer"))
 	end)
 end)
