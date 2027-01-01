@@ -962,8 +962,6 @@ Metadata/Monsters/BitterGuy/BitterGuyChild1Surge_                               
 Metadata/Monsters/BitterGuy/BitterGuyChild2Surge                                          		----		Torcall, Sobbing Child
 Metadata/Monsters/Urchins/MeleeUrchin1                                                    		----		Vile Imp
 Metadata/Monsters/Skeletons/FungalSkeletonUnarmed                                         		----		Fungal Rattler
-Metadata/Monsters/Werewolves/Conquerors/WerewolfProwlerLANDMARK                           		----		Ulvang, the Frost Claw
-Metadata/Monsters/Werewolves/Conquerors/WerewolfProwlerLANDMARKMinion                     		----		Frost Werewolf
 Metadata/Monsters/BoneStalker/TombStalker1Tencent_                                        		----		Bone Stalker
 Metadata/Monsters/Zombies/Farmer/FarmerZombieSkinny                                       		----		Risen Farmhand
 Metadata/Monsters/RisenArbalestSanctumTrial                                               		----		Risen Arbalest
@@ -1035,31 +1033,17 @@ Metadata/Monsters/DemonFemaleRangeRemake/DemonicSpikeThrower                    
 Metadata/Monsters/DemonFemaleRangeRemake/DemonicSpikeThrowerBossMinion                    		----		Bound Flayed
 Metadata/Monsters/Dominatrix/Dominatrix                                                   		----		Twisted Mistress
 Metadata/Monsters/Dominatrix/DominatrixBlueflame                                          		----		Madam Valora
-Metadata/Monsters/GimpDogman/GimpDogman                                                   		----		Subservant
-Metadata/Monsters/GimpDogman/GimpDogmanBossMinion                                         		----		Subservant
 Metadata/Monsters/MamaMonster/Mama                                                        		----		Callous Mother
 Metadata/Monsters/MamaMonster/MamaBaby                                                    		----		Malevolent Newborn
 Metadata/Monsters/CasterIncense/IncenseCaster                                             		----		Fleshbound Pair
 Metadata/Monsters/CasterIncense/IncenseCasterBossMinion                                   		----		Fleshbound Pair
 Metadata/Monsters/SlaveRider/Male/SlaveRiderMale                                          		----		Flesh Servant
-Metadata/Monsters/GladiatorPitbullRemake/GladiatorPitbull                                 		----		Pit Hound
-Metadata/Monsters/GladiatorPitbullRemake/GladiatorPitbullRARE                             		----		Eridon, Champion of Sand
-Metadata/Monsters/GladiatorsUndead/GladiatorUndead01/GladiatorHorn__                      		----		Flamehorn Gladiator
-Metadata/Monsters/GladiatorsUndead/GladiatorUndead02/GladiatorBolos_                      		----		Faceless Gladiator
-Metadata/Monsters/GladiatorsUndead/GladiatorUndead03/GladiatorSpear                       		----		Faceless Gladiator
-Metadata/Monsters/OrgeMinotaurBoss/GladiatorMinotaur                                      		----		Rageful Minotaur
-Metadata/Monsters/OrgeMinotaurBoss/GladiatorMinotaurRARE                                  		----		Barok, Champion of Blood
 Metadata/Monsters/TwilightOrderExecratus/ExecratusSpearwoman/ExecratusSpear               		----		Execratus Poleaxe
 Metadata/Monsters/TwilightOrder/TwilightOrderTenderizerTwin/TwilightOrderTenderizerTwinSIEGE		----		Execratus Twilight Thug
 Metadata/Monsters/DwarvenPipeCaster/DwarvenPipeBossSmokeClone                             		----		Hallucination
 Metadata/Monsters/DwarvenPipeCaster/SlaveRiderMinion                                      		----		The Receptacle
 Metadata/Monsters/DwarvenPipeCaster/DominatrixMinion                                      		----		Matron of Pain
 Metadata/Monsters/CerberusCreature/CerberusCreature                                       		----		Ravenous Cerberus
-Metadata/Monsters/FarudinMiniboss/FarudinCorpseStriderEmergeLANDMARK_                     		----		Strider of Lelag Leng
-Metadata/Monsters/DrudgeMiners/DrudgeBedrockBlasterMinecart_                              		----		Forsaken Miner
-Metadata/Monsters/DrudgeMiners/DrudgePickaxeMiner                                         		----		Forsaken Miner
-Metadata/Monsters/DrudgeMiners/DrudgeMinerHammer                                          		----		Forsaken Miner
-Metadata/Monsters/VaseMonster/VaseMonsterUndercroft                                       		----		Urnwalker
 Metadata/Monsters/UndeadMarakethPriest/UndeadMarakethPriestSanctumTrial                   		----		Risen Tale-woman
 Metadata/Monsters/LeagueDelirium/DeliriumDemonFireSword_                                  		----		Manifested Demon
 Metadata/Monsters/LeagueDelirium/DeliriumDemonLightningElectricFlail                      		----		Manifested Demon
@@ -1068,13 +1052,9 @@ Metadata/Monsters/LeagueDelirium/DeliriumDemonUniqueColdIceSpear                
 Metadata/Monsters/LeagueDelirium/DeliriumDemonUniqueFireSword                             		----		Manifested Demon
 Metadata/Monsters/LeagueDelirium/DeliriumDemonUniqueLightningElectricFlail                		----		Manifested Demon
 Metadata/Monsters/LeagueDelirium/DeliriumDemonUniquePhysicalPizzaSlam                     		----		Manifested Demon
-Metadata/Monsters/Breach/BreachOverseerBoss/BreachBossSpider                              		----		It That Crawls
 Metadata/Monsters/LeagueRitual/DryadFaction/FungalZombie/DruidicFungusZombieTreeHollowSpectre		----		Treant Foulspawn
-Metadata/Monsters/EtchedBeetles/MediumEtchedBeetleSummon                                  		----		Volatile Scarab
 Metadata/Monsters/TormentedSpirits/Stag/SpiritStag                                        		----		Stag Spirit
 Metadata/Monsters/Goblins/Beast/FireBeastBoss/FireBeastBossMinion1                        		----		Vornas, the Fell Flame
-Metadata/Monsters/GemlingPetMiniboss/GemlingBossMinion2                                   		----		Siro, the Tortured Beast
-Metadata/Monsters/GemlingPetMiniboss/GemlingBossMinion                                    		----		Netor, the Gem-Crusted
 Metadata/Monsters/SlumsNun/SlumsNunLandmark                                               		----		Constance, Disgraced Nun
 Metadata/Monsters/Pirates/Oriath/PirateBarrel                                             		----		Rotting Demolitionist
 Metadata/Monsters/Pirates/Oriath/PirateCannonRARE                                         		----		Admiral Korvan, the Festering
@@ -1119,7 +1099,6 @@ Metadata/Monsters/CountesHands/CountessHands1                                   
 Metadata/Monsters/CountesHands/CountessHands2                                             		----		Hands of the Forsaken
 Metadata/Monsters/CountesHands/CountessHands3_                                            		----		Hands of the Forsaken
 Metadata/Monsters/MartyrStatue/MartyrStatue                                               		----		Martyr of Mercy
-Metadata/Monsters/JadeWomanCaster/JadeWomanHalberd                                        		----		Preserved Warmaster
 Metadata/Monsters/Overmind/FleshOvermind                                                  		----		Tangible Impulse
 Metadata/Monsters/BigMouth/FleshMaw                                                       		----		Boneflesh Ravager
 Metadata/Monsters/LargeScorpionDemon/ScorpionDemon                                        		----		Spinemaw Terror
@@ -1128,7 +1107,6 @@ Metadata/Monsters/BlackGuardCleric/SinWorshipper                                
 Metadata/Monsters/StatueSculptor/StatueSculptor                                           		----		Gnaeus, the Fell Sculptor
 Metadata/Monsters/BarrelHermitSpider/BarrelHermitSpider                                   		----		Cask Crawler
 Metadata/Monsters/LeagueConquerors/Catapult/Catapult                                      		----		Catapult
-Metadata/Monsters/BoneCultists/OgTheMangler/OgTheManglerLandmarkRare                      		----		Og, The Mangler
 Metadata/Monsters/CorruptedNeedleback/BeastNeedleback                                     		----		Malignant Ridgeshell
 Metadata/Monsters/EdgeOfCorruptionTadpole/BeastTadpole                                    		----		Persistent Hunger
 Metadata/Monsters/EyeSpawner/BeastEyeMonster                                              		----		Emergent Scrutiny

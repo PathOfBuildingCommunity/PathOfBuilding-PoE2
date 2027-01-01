@@ -3760,6 +3760,47 @@ minions["Metadata/Monsters/Mutewind/MutewindWomanDualDaggerGrim"] = {
 	},
 }
 
+minions["Metadata/Monsters/FarudinMiniboss/FarudinCorpseStriderEmergeLANDMARK_"] = {
+	name = "Strider of Lelag Leng",
+	monsterTags = { "fast_movement", "humanoid", "not_dex", "not_int", "red_blood", "SpearMetal_onhit_audio", "undead", "zombie", },
+	life = 2.2,
+	baseDamageIgnoresAttackSpeed = true,
+	armour = 0.4,
+	fireResist = 0,
+	coldResist = 0,
+	lightningResist = 0,
+	chaosResist = 0,
+	companionFireResist = 0,
+	companionColdResist = 0,
+	companionLightningResist = 0,
+	companionChaosResist = 0,
+	damage = 2.2,
+	damageSpread = 0.2,
+	attackTime = 1.5,
+	attackRange = 14,
+	accuracy = 1,
+	critChance = 5,
+	baseMovementSpeed = 48,
+	spectreReservation = 90,
+	companionReservation = 44.4,
+	monsterCategory = "Undead",
+	spawnLocation = {
+	},
+	skillList = {
+		"MeleeAtAnimationSpeed",
+		"EAAAbyssCorpseStrideSlams",
+		"GACorpseStrideSlams",
+		"GACorpseStrideSlamsPB",
+		"GTCorpseStriderLighting",
+		"GSCorpseStriderLighting",
+	},
+	modList = {
+		-- has_quadruped_head_control_while_turning [has_quadruped_head_control_while_turning = 1]
+		-- quadruped_head_turn_duration_ms [quadruped_head_turn_duration_ms = 200]
+		mod("StunDuration", "OVERRIDE", 4.133, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 4133]
+	},
+}
+
 -- Filthy First-born
 minions["Metadata/Monsters/Cenobite/CenobiteBloater/CenobiteBloater"] = {
 	name = "Filthy First-born",
@@ -4543,6 +4584,44 @@ minions["Metadata/Monsters/BoneCultists/BoneCultists_Shield/BoneCultistShield"] 
 		mod("BlockChance", "BASE", 100, 0, 0), -- MonsterBlock100 [monster_base_block_% = 100]
 		mod("BlockChanceMax", "BASE", 25, 0, 0), -- MonsterBlock100 [additional_maximum_block_% = 25]
 		mod("StunDuration", "OVERRIDE", 3.083, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 3083]
+	},
+}
+
+minions["Metadata/Monsters/BoneCultists/OgTheMangler/OgTheManglerLandmarkRare"] = {
+	name = "Og, The Mangler",
+	monsterTags = { "humanoid", "Mace1HStone_onhit_audio", "not_dex", "not_int", "red_blood", "very_slow_movement", },
+	life = 2,
+	baseDamageIgnoresAttackSpeed = true,
+	armour = 0.4,
+	fireResist = 0,
+	coldResist = 0,
+	lightningResist = 0,
+	chaosResist = 0,
+	companionFireResist = 0,
+	companionColdResist = 0,
+	companionLightningResist = 0,
+	companionChaosResist = 0,
+	damage = 2,
+	damageSpread = 0.2,
+	attackTime = 1.5,
+	attackRange = 14,
+	accuracy = 1,
+	critChance = 5,
+	baseMovementSpeed = 16,
+	spectreReservation = 84,
+	companionReservation = 42.3,
+	monsterCategory = "Humanoid",
+	spawnLocation = {
+	},
+	skillList = {
+		"MeleeAtAnimationSpeed",
+		"GSOgTheBonewallFlameJets",
+		"CGEOgTheBonewallFlameChargeGround",
+		"TCOgTheBonewallFlameCharge",
+		"GAOgTheManglerChargeSlam",
+	},
+	modList = {
+		-- set_corpse_cannot_be_destroyed [set_corpse_cannot_be_destroyed = 1]
 	},
 }
 
@@ -18694,7 +18773,7 @@ minions["Metadata/Monsters/DrudgeMiners/DrudgeBedrockBlaster"] = {
 	},
 }
 
-minions["----"] = {
+minions["Metadata/Monsters/DrudgeMiners/DrudgeBedrockBlasterMinecart_"] = {
 	name = "Forsaken Miner",
 	monsterTags = { "allows_additional_projectiles", "allows_inc_aoe", "fire_affinity", "humanoid", "medium_movement", "monster_barely_moves", "ranged", "red_blood", "Unarmed_onhit_audio", "undead", "zombie", },
 	life = 1,
@@ -18727,15 +18806,13 @@ minions["----"] = {
 		"GSDrudgeMinerExplodeCart",
 		"EASDrudgeMinerCartJump",
 		"GADrudgeMinerCartDamage",
-		"Forsaken",
-		"Miner",
 	},
 	modList = {
 		mod("StunDuration", "OVERRIDE", 3.75, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 3750]
 	},
 }
 
-minions["----"] = {
+minions["Metadata/Monsters/DrudgeMiners/DrudgePickaxeMiner"] = {
 	name = "Forsaken Miner",
 	monsterTags = { "Axe1HMetal_onhit_audio", "fast_movement", "humanoid", "melee", "physical_affinity", "red_blood", "undead", "zombie", },
 	life = 1,
@@ -18767,15 +18844,13 @@ minions["----"] = {
 	skillList = {
 		"MeleeAtAnimationSpeed",
 		"MASExtraAttackDistance6",
-		"Forsaken",
-		"Miner",
 	},
 	modList = {
 		mod("StunDuration", "OVERRIDE", 2.4, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 2400]
 	},
 }
 
-minions["----"] = {
+minions["Metadata/Monsters/DrudgeMiners/DrudgeMinerHammer"] = {
 	name = "Forsaken Miner",
 	monsterTags = { "fast_movement", "humanoid", "melee", "MonsterBlunt_onhit_audio", "physical_affinity", "red_blood", "undead", "zombie", },
 	life = 1,
@@ -18806,8 +18881,6 @@ minions["----"] = {
 	},
 	skillList = {
 		"MeleeAtAnimationSpeed",
-		"Forsaken",
-		"Miner",
 	},
 	modList = {
 		mod("StunDuration", "OVERRIDE", 2.4, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 2400]
@@ -18979,6 +19052,47 @@ minions["Metadata/Monsters/VaseMonster/VaseMonsterSpectre"] = {
 	},
 	modList = {
 		mod("StunDuration", "OVERRIDE", 2.923, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 2923]
+	},
+}
+
+minions["Metadata/Monsters/VaseMonster/VaseMonsterUndercroft"] = {
+	name = "Urnwalker",
+	monsterTags = { "construct", "melee", "not_dex", "not_int", "physical_affinity", "ranged", "red_blood", "Unarmed_onhit_audio", "undead", "very_slow_movement", },
+	life = 1.7,
+	baseDamageIgnoresAttackSpeed = true,
+	armour = 0.35,
+	fireResist = 0,
+	coldResist = 30,
+	lightningResist = 0,
+	chaosResist = 0,
+	companionFireResist = 0,
+	companionColdResist = 30,
+	companionLightningResist = 0,
+	companionChaosResist = 0,
+	damage = 1.7,
+	damageSpread = 0.2,
+	attackTime = 1.5,
+	attackRange = 11,
+	accuracy = 1,
+	critChance = 5,
+	baseMovementSpeed = 11,
+	spectreReservation = 71,
+	companionReservation = 39,
+	monsterCategory = "Construct",
+	spawnLocation = {
+		"Found in Maps",
+		"Trial of the Sekhemas (Floor 2)",
+		"Trial of the Sekhemas (Floor 3)",
+		"Trial of the Sekhemas (Floor 4)",
+	},
+	skillList = {
+		"MeleeAtAnimationSpeed",
+		"EASVaseMonsterUndercroftSummonSwarm",
+		"MMSVaseMonsterUndercroftSummonSwarm",
+		"MDVaseMonsterUndercroftSummonSwarm",
+	},
+	modList = {
+		mod("StunDuration", "OVERRIDE", 2.933, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 2933]
 	},
 }
 
@@ -19716,6 +19830,43 @@ minions["Metadata/Monsters/Breach/BreachElitePaleElite2"] = {
 		-- set_is_breach_monster [set_is_breach_monster = 1]
 		-- set_monster_beyond_portal_chance_+%_final [set_monster_beyond_portal_chance_+%_final = -50]
 		mod("StunDuration", "OVERRIDE", 2.9, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 2900]
+	},
+}
+
+minions["Metadata/Monsters/Breach/BreachOverseerBoss/BreachBossSpider"] = {
+	name = "It That Crawls",
+	monsterTags = { "demon", "fast_movement", "insect", "melee", "not_int", "not_str", "physical_affinity", "red_blood", "SpearMetal_onhit_audio", "very_fast_movement", },
+	life = 1,
+	baseDamageIgnoresAttackSpeed = true,
+	evasion = 0.25,
+	fireResist = 0,
+	coldResist = 0,
+	lightningResist = 0,
+	chaosResist = 0,
+	companionFireResist = 0,
+	companionColdResist = 0,
+	companionLightningResist = 0,
+	companionChaosResist = 0,
+	damage = 1,
+	damageSpread = 0.2,
+	attackTime = 1.5,
+	attackRange = 6,
+	accuracy = 1,
+	critChance = 5,
+	baseMovementSpeed = 49,
+	spectreReservation = 32,
+	companionReservation = 30,
+	monsterCategory = "Demon",
+	spawnLocation = {
+		"Twisted Domain",
+	},
+	skillList = {
+		"MeleeAtAnimationSpeedComboTEMP",
+		"MPWBreachBossSpiderWeb",
+		"MAASBreachBossSpiderLeapAttack",
+	},
+	modList = {
+		mod("StunDuration", "OVERRIDE", 4.1, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 4100]
 	},
 }
 
@@ -23301,6 +23452,45 @@ minions["Metadata/Monsters/KaruiJadeSpearSpirit/KaruiJadeSpiritMale"] = {
 	},
 	modList = {
 		mod("StunDuration", "OVERRIDE", 2.333, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 2333]
+	},
+}
+
+minions["Metadata/Monsters/JadeWomanCaster/JadeWomanHalberd"] = {
+	name = "Preserved Warmaster",
+	monsterTags = { "human", "humanoid", "karui", "medium_movement", "not_dex", "not_int", "Sword2H_onhit_audio", },
+	life = 2.75,
+	baseDamageIgnoresAttackSpeed = true,
+	armour = 0.5,
+	fireResist = 0,
+	coldResist = 0,
+	lightningResist = 0,
+	chaosResist = 0,
+	companionFireResist = 0,
+	companionColdResist = 0,
+	companionLightningResist = 0,
+	companionChaosResist = 0,
+	damage = 2.75,
+	damageSpread = 0.2,
+	attackTime = 1.5,
+	attackRange = 11,
+	accuracy = 1,
+	critChance = 5,
+	baseMovementSpeed = 32,
+	spectreReservation = 106,
+	companionReservation = 49.5,
+	monsterCategory = "Humanoid",
+	spawnLocation = {
+		"Morukoa Castle",
+		"Tavakai's Dream (Act 6)",
+		"Found in Maps",
+	},
+	skillList = {
+		"MeleeAtAnimationSpeed",
+		"GAJadeWomanHalberdStab",
+		"GAJadeWomanFlipSlam",
+	},
+	modList = {
+		mod("StunDuration", "OVERRIDE", 2.2, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 2200]
 	},
 }
 
@@ -28340,6 +28530,304 @@ minions["Metadata/Monsters/GoatmanGladiators/GoatmanGladiatorRARE"] = {
 	},
 }
 
+minions["Metadata/Monsters/GladiatorPitbullRemake/GladiatorPitbull"] = {
+	name = "Pit Hound",
+	monsterTags = { "beast", "fast_movement", "gladiator", "humanoid", "not_dex", "not_int", "red_blood", "Unarmed_onhit_audio", "zombie", },
+	life = 1.3,
+	baseDamageIgnoresAttackSpeed = true,
+	armour = 0.3,
+	fireResist = 0,
+	coldResist = 0,
+	lightningResist = 0,
+	chaosResist = 0,
+	companionFireResist = 0,
+	companionColdResist = 0,
+	companionLightningResist = 0,
+	companionChaosResist = 0,
+	damage = 1.3,
+	damageSpread = 0.2,
+	attackTime = 1.5,
+	attackRange = 17,
+	accuracy = 1,
+	critChance = 5,
+	baseMovementSpeed = 38,
+	spectreReservation = 48,
+	companionReservation = 34.2,
+	monsterCategory = "Beast",
+	spawnLocation = {
+		"Amphitheatre (Map)",
+		"Circuit (Map)",
+		"The Grand Arena (Act 5)",
+		"Found in Maps",
+	},
+	skillList = {
+		"MeleeAtAnimationSpeed",
+		"TCGladiatorPitbull",
+		"GAGladiatorPitbullComboSlam",
+		"GladiatorPitbullHeadbutt",
+		"GladiatorPitbullComboAttack",
+		"EASGladiatorPitbullSandToss",
+		"EGGladiatorPitbullSandToss",
+		"GAGladiatorPitbullLungeSlam",
+		"GAGladiatorPitbullSandToss",
+		"GAPitbullDashDamage",
+	},
+	modList = {
+		mod("StunDuration", "OVERRIDE", 2.5, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 2500]
+	},
+}
+
+minions["Metadata/Monsters/GladiatorPitbullRemake/GladiatorPitbullRARE"] = {
+	name = "Eridon, Champion of Sand",
+	monsterTags = { "beast", "fast_movement", "gladiator", "humanoid", "not_dex", "not_int", "red_blood", "Slice1HMetal_onhit_audio", "zombie", },
+	life = 1.5,
+	baseDamageIgnoresAttackSpeed = true,
+	armour = 0.7,
+	fireResist = 0,
+	coldResist = 0,
+	lightningResist = 0,
+	chaosResist = 0,
+	companionFireResist = 0,
+	companionColdResist = 0,
+	companionLightningResist = 0,
+	companionChaosResist = 0,
+	damage = 1.5,
+	damageSpread = 0.2,
+	attackTime = 1.5,
+	attackRange = 18,
+	accuracy = 1,
+	critChance = 5,
+	baseMovementSpeed = 38,
+	spectreReservation = 58,
+	companionReservation = 36.6,
+	monsterCategory = "Beast",
+	spawnLocation = {
+	},
+	skillList = {
+		"MeleeAtAnimationSpeed",
+		"TCGladiatorPitbull",
+		"GAGladiatorPitbullComboSlam",
+		"GladiatorPitbullHeadbutt",
+		"GladiatorPitbullComboAttack",
+		"EASGladiatorPitbullSandToss",
+		"EGGladiatorPitbullSandToss",
+		"GAGladiatorPitbullLungeSlam",
+		"GAGladiatorPitbullSandToss",
+		"GAPitbullDashDamage",
+	},
+	modList = {
+		-- set_corpse_cannot_be_destroyed [set_corpse_cannot_be_destroyed = 1]
+		mod("StunDuration", "OVERRIDE", 2.5, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 2500]
+		-- set_ignore_actor_scale_from_stats [set_ignore_actor_scale_from_stats = 1]
+	},
+}
+
+minions["Metadata/Monsters/GladiatorsUndead/GladiatorUndead01/GladiatorHorn__"] = {
+	name = "Flamehorn Gladiator",
+	monsterTags = { "gladiator", "humanoid", "medium_movement", "not_int", "StaffWood_onhit_audio", "zombie", },
+	life = 1,
+	baseDamageIgnoresAttackSpeed = true,
+	armour = 0.25,
+	evasion = 0.2,
+	fireResist = 0,
+	coldResist = 0,
+	lightningResist = 0,
+	chaosResist = 0,
+	companionFireResist = 0,
+	companionColdResist = 0,
+	companionLightningResist = 0,
+	companionChaosResist = 0,
+	damage = 1,
+	damageSpread = 0.2,
+	attackTime = 1.5,
+	attackRange = 9,
+	accuracy = 1,
+	critChance = 5,
+	baseMovementSpeed = 34,
+	spectreReservation = 32,
+	companionReservation = 30,
+	monsterCategory = "Humanoid",
+	spawnLocation = {
+		"The Grand Arena (Act 5)",
+		"Found in Maps",
+	},
+	skillList = {
+		"EGGladiatorFireBuffAllies",
+		"MeleeAtAnimationSpeed",
+		"GSGladiatorFireHorn",
+		"EASGladiatorHornBlow",
+		"EGGladiatorFireBuffAllies",
+		"MAASUndeadGladiatorFireHorn",
+	},
+	modList = {
+		mod("StunDuration", "OVERRIDE", 3.333, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 3333]
+	},
+}
+
+minions["Metadata/Monsters/GladiatorsUndead/GladiatorUndead02/GladiatorBolos_"] = {
+	name = "Faceless Gladiator",
+	monsterTags = { "FlailMetal_onhit_audio", "gladiator", "humanoid", "not_dex", "not_int", "slow_movement", "zombie", },
+	life = 1,
+	baseDamageIgnoresAttackSpeed = true,
+	armour = 0.4,
+	fireResist = 0,
+	coldResist = 0,
+	lightningResist = 0,
+	chaosResist = 0,
+	companionFireResist = 0,
+	companionColdResist = 0,
+	companionLightningResist = 0,
+	companionChaosResist = 0,
+	damage = 1.05,
+	damageSpread = 0.2,
+	attackTime = 1.5,
+	attackRange = 10,
+	accuracy = 1,
+	critChance = 5,
+	baseMovementSpeed = 25,
+	spectreReservation = 32,
+	companionReservation = 30,
+	monsterCategory = "Humanoid",
+	spawnLocation = {
+		"The Grand Arena (Act 5)",
+		"Found in Maps",
+	},
+	skillList = {
+		"MeleeAtAnimationSpeed",
+		"MPWGladiatorBoloThrowDagger",
+	},
+	modList = {
+		mod("StunDuration", "OVERRIDE", 3, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 3000]
+	},
+}
+
+minions["Metadata/Monsters/GladiatorsUndead/GladiatorUndead03/GladiatorSpear"] = {
+	name = "Faceless Gladiator",
+	monsterTags = { "gladiator", "humanoid", "medium_movement", "not_int", "SpearMetal_onhit_audio", "zombie", },
+	life = 1,
+	baseDamageIgnoresAttackSpeed = true,
+	armour = 0.25,
+	evasion = 0.2,
+	fireResist = 0,
+	coldResist = 0,
+	lightningResist = 0,
+	chaosResist = 0,
+	companionFireResist = 0,
+	companionColdResist = 0,
+	companionLightningResist = 0,
+	companionChaosResist = 0,
+	damage = 1,
+	damageSpread = 0.2,
+	attackTime = 1.5,
+	attackRange = 14,
+	accuracy = 1,
+	critChance = 6,
+	baseMovementSpeed = 35,
+	spectreReservation = 32,
+	companionReservation = 30,
+	monsterCategory = "Humanoid",
+	spawnLocation = {
+		"The Grand Arena (Act 5)",
+		"Found in Maps",
+	},
+	skillList = {
+		"MASExtraAttackDistance9",
+		"MeleeAtAnimationSpeedComboTEMP",
+	},
+	modList = {
+		mod("StunDuration", "OVERRIDE", 3, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 3000]
+	},
+}
+
+minions["Metadata/Monsters/OrgeMinotaurBoss/GladiatorMinotaur"] = {
+	name = "Rageful Minotaur",
+	monsterTags = { "beast", "gladiator", "human", "humanoid", "Mace2HMetal_onhit_audio", "not_dex", "not_int", "red_blood", "very_slow_movement", },
+	life = 2,
+	baseDamageIgnoresAttackSpeed = true,
+	armour = 0.75,
+	fireResist = 0,
+	coldResist = 0,
+	lightningResist = 0,
+	chaosResist = 0,
+	companionFireResist = 0,
+	companionColdResist = 0,
+	companionLightningResist = 0,
+	companionChaosResist = 0,
+	damage = 2,
+	damageSpread = 0.2,
+	attackTime = 1.5,
+	attackRange = 16,
+	accuracy = 1,
+	critChance = 5,
+	weaponType1 = "One Hand Mace",
+	weaponType2 = "One Hand Mace",
+	baseMovementSpeed = 17,
+	spectreReservation = 84,
+	companionReservation = 42.3,
+	monsterCategory = "Beast",
+	spawnLocation = {
+		"The Grand Arena (Act 5)",
+		"Found in Maps",
+	},
+	skillList = {
+		"MeleeAtAnimationSpeed",
+		"EAAGladiatorMinotaurTearEarth",
+		"GAGladiatorMinotaurTearEarthOne",
+		"GAGladiatorMinotaurTearEarthTwo",
+		"GAGladiatorMinotaurTearEarthCircle",
+		"GAGladiatorMinotaurLeapSlam",
+		"DTTMinotaurGladiatorLeapSlam",
+		"MeleeAtAnimationSpeedComboTEMP",
+	},
+	modList = {
+		mod("StunDuration", "OVERRIDE", 2.6, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 2600]
+	},
+}
+
+minions["Metadata/Monsters/OrgeMinotaurBoss/GladiatorMinotaurRARE"] = {
+	name = "Barok, Champion of Blood",
+	monsterTags = { "beast", "gladiator", "human", "humanoid", "Mace2HMetal_onhit_audio", "not_dex", "not_int", "red_blood", "very_slow_movement", },
+	life = 2,
+	baseDamageIgnoresAttackSpeed = true,
+	armour = 0.8,
+	fireResist = 0,
+	coldResist = 0,
+	lightningResist = 0,
+	chaosResist = 0,
+	companionFireResist = 0,
+	companionColdResist = 0,
+	companionLightningResist = 0,
+	companionChaosResist = 0,
+	damage = 1.5,
+	damageSpread = 0.2,
+	attackTime = 1.5,
+	attackRange = 20,
+	accuracy = 1,
+	critChance = 5,
+	weaponType1 = "One Hand Mace",
+	weaponType2 = "One Hand Mace",
+	baseMovementSpeed = 18,
+	spectreReservation = 84,
+	companionReservation = 42.3,
+	monsterCategory = "Beast",
+	spawnLocation = {
+	},
+	skillList = {
+		"MeleeAtAnimationSpeed",
+		"EAAGladiatorMinotaurTearEarthRare",
+		"GAGladiatorMinotaurLeapSlam",
+		"DTTMinotaurGladiatorLeapSlam",
+		"MeleeAtAnimationSpeedComboTEMP",
+		"GAMinotaurRareDonutSlam",
+		"GAMinotaurRareDonutInner",
+	},
+	modList = {
+		-- set_corpse_cannot_be_destroyed [set_corpse_cannot_be_destroyed = 1]
+		mod("StunDuration", "OVERRIDE", 2.6, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 2600]
+		-- set_ignore_actor_scale_from_stats [set_ignore_actor_scale_from_stats = 1]
+	},
+}
+
 -- Gemling
 minions["Metadata/Monsters/TheScientist2/Scientist2_"] = {
 	name = "Gemling Militant",
@@ -29317,6 +29805,295 @@ minions["Metadata/Monsters/ScarecrowBeast/Runemarked/ScarecrowBeastRunemarked"] 
 	},
 	modList = {
 		mod("StunDuration", "OVERRIDE", 3.066, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 3066]
+	},
+}
+
+minions["Metadata/Monsters/GemlingPetMiniboss/GemlingBossMinion2"] = {
+	name = "Siro, the Tortured Beast",
+	monsterTags = { "beast", "medium_movement", "not_dex", "not_int", "red_blood", "reptile_beast", "Unarmed_onhit_audio", },
+	life = 3,
+	baseDamageIgnoresAttackSpeed = true,
+	armour = 0.6,
+	fireResist = 30,
+	coldResist = 0,
+	lightningResist = 0,
+	chaosResist = 0,
+	companionFireResist = 30,
+	companionColdResist = 0,
+	companionLightningResist = 0,
+	companionChaosResist = 0,
+	damage = 2.23,
+	damageSpread = 0.2,
+	attackTime = 1.5,
+	attackRange = 30,
+	accuracy = 1,
+	critChance = 5,
+	baseMovementSpeed = 32,
+	spectreReservation = 99,
+	companionReservation = 47.4,
+	monsterCategory = "Beast",
+	spawnLocation = {
+	},
+	skillList = {
+		"MeleeAtAnimationSpeedBoss",
+		"GAGemlingBossEmpoweringWarcry",
+		"MDGemlingBossWhirlingBladeEmpowered",
+		"MDGemlingBossWhirlingBlade",
+		"TCGemlingBossBloodHunt",
+		"TCGemlingBossBloodHuntEmpowered",
+		"GemlingBossGemBlastCombo",
+		"GemlingBossGemBlastComboEmpowered",
+		"GPGemlingBossPorcupineNova",
+		"GPGemlingBossPorcupineNovaEmpowered",
+		"MPWGemlingBossPorcupineSkyFall",
+		"GAGemlingBossSlipAttackLeft",
+		"GAGemlingBossSlipAttackRight",
+		"GAGemlingBossGemBlastSlam",
+		"GSGemlingBossGemBlast",
+		"GAWhirlingBladeTickDamage",
+		"GAWhirlingBladeTickDamage2",
+		"CGEGemlingBossBloodTrail",
+		"GSGemlingBossGemBreath",
+		"GSGemlingBossBloodPool",
+		"GPGemlingBossWhirlingBladeEmpoweredNova",
+		"TCGemlingBossBloodHuntEmpoweredBounce",
+		"TCGemlingBossBloodHuntEmpoweredCrash",
+		"GSGemlingBossPorcupineSkyFallImpact",
+		"GAWhirlingBladeTickDamageWide",
+		"GAGemlingBossMeleeSlam",
+	},
+	modList = {
+		mod("BleedChance", "BASE", 34, 1, 0), -- MonsterBleedOnHitChance [bleed_on_hit_with_attacks_% = 34]
+		-- GemlingBossRageWhenHit [gain_x_rage_when_hit = 1]
+		-- GemlingBossLifeLeechAgainstBleedingEnemies [base_life_leech_from_physical_attack_damage_permyriad_vs_bleeding_enemies = 25000]
+		-- set_corpse_cannot_be_destroyed [set_corpse_cannot_be_destroyed = 1]
+		mod("StunDuration", "OVERRIDE", 4, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 4000]
+		-- set_use_boss_incremental_stats [set_use_boss_incremental_stats = 1]
+		-- set_movement_velocity_cap [set_movement_velocity_cap = 250]
+		-- has_quadruped_head_control_while_turning [has_quadruped_head_control_while_turning = 1]
+		-- quadruped_head_turn_duration_ms [quadruped_head_turn_duration_ms = 200]
+	},
+}
+
+minions["Metadata/Monsters/GemlingPetMiniboss/GemlingBossMinion"] = {
+	name = "Netor, the Gem-Crusted",
+	monsterTags = { "beast", "medium_movement", "not_dex", "not_int", "red_blood", "reptile_beast", "Unarmed_onhit_audio", },
+	life = 3,
+	baseDamageIgnoresAttackSpeed = true,
+	armour = 0.6,
+	fireResist = 30,
+	coldResist = 0,
+	lightningResist = 0,
+	chaosResist = 0,
+	companionFireResist = 30,
+	companionColdResist = 0,
+	companionLightningResist = 0,
+	companionChaosResist = 0,
+	damage = 2.23,
+	damageSpread = 0.2,
+	attackTime = 1.5,
+	attackRange = 30,
+	accuracy = 1,
+	critChance = 5,
+	baseMovementSpeed = 32,
+	spectreReservation = 99,
+	companionReservation = 47.4,
+	monsterCategory = "Beast",
+	spawnLocation = {
+	},
+	skillList = {
+		"MeleeAtAnimationSpeedBoss",
+		"GAGemlingBossEmpoweringWarcry",
+		"MDGemlingBossWhirlingBladeEmpowered",
+		"MDGemlingBossWhirlingBlade",
+		"TCGemlingBossBloodHunt",
+		"TCGemlingBossBloodHuntEmpowered",
+		"GemlingBossGemBlastCombo",
+		"GemlingBossGemBlastComboEmpowered",
+		"GPGemlingBossPorcupineNova",
+		"GPGemlingBossPorcupineNovaEmpowered",
+		"MPWGemlingBossPorcupineSkyFall",
+		"GAGemlingBossSlipAttackLeft",
+		"GAGemlingBossSlipAttackRight",
+		"GAGemlingBossGemBlastSlam",
+		"GSGemlingBossGemBlast",
+		"GAWhirlingBladeTickDamage",
+		"GAWhirlingBladeTickDamage2",
+		"CGEGemlingBossBloodTrail",
+		"GSGemlingBossGemBreath",
+		"GSGemlingBossBloodPool",
+		"GPGemlingBossWhirlingBladeEmpoweredNova",
+		"TCGemlingBossBloodHuntEmpoweredBounce",
+		"TCGemlingBossBloodHuntEmpoweredCrash",
+		"GSGemlingBossPorcupineSkyFallImpact",
+		"GAWhirlingBladeTickDamageWide",
+		"GAGemlingBossMeleeSlam",
+	},
+	modList = {
+		mod("BleedChance", "BASE", 34, 1, 0), -- MonsterBleedOnHitChance [bleed_on_hit_with_attacks_% = 34]
+		-- GemlingBossRageWhenHit [gain_x_rage_when_hit = 1]
+		-- GemlingBossLifeLeechAgainstBleedingEnemies [base_life_leech_from_physical_attack_damage_permyriad_vs_bleeding_enemies = 25000]
+		-- set_corpse_cannot_be_destroyed [set_corpse_cannot_be_destroyed = 1]
+		mod("StunDuration", "OVERRIDE", 4, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 4000]
+		-- set_use_boss_incremental_stats [set_use_boss_incremental_stats = 1]
+		-- set_movement_velocity_cap [set_movement_velocity_cap = 250]
+		-- has_quadruped_head_control_while_turning [has_quadruped_head_control_while_turning = 1]
+		-- quadruped_head_turn_duration_ms [quadruped_head_turn_duration_ms = 200]
+	},
+}
+
+minions["Metadata/Monsters/GimpDogman/GimpDogman"] = {
+	name = "Subservant",
+	monsterTags = { "human", "humanoid", "red_blood", "Unarmed_onhit_audio", "very_slow_movement", },
+	extraFlags = {
+		recommendedSpectre = true,
+	},
+	life = 1,
+	baseDamageIgnoresAttackSpeed = true,
+	fireResist = 0,
+	coldResist = 0,
+	lightningResist = 0,
+	chaosResist = 0,
+	companionFireResist = 0,
+	companionColdResist = 0,
+	companionLightningResist = 0,
+	companionChaosResist = 0,
+	damage = 1,
+	damageSpread = 0.2,
+	attackTime = 1.5,
+	attackRange = 11,
+	accuracy = 1,
+	critChance = 5,
+	baseMovementSpeed = 11,
+	spectreReservation = 32,
+	companionReservation = 30,
+	monsterCategory = "Humanoid",
+	spawnLocation = {
+		"Cabaret (Map)",
+		"Den of Pleasure (Act 5)",
+		"Found in Maps",
+	},
+	skillList = {
+		"MeleeAtAnimationSpeed",
+		"DATTGimpDogmanLeapSlam",
+	},
+	modList = {
+		mod("StunDuration", "OVERRIDE", 2.7, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 2700]
+	},
+}
+
+minions["Metadata/Monsters/GimpDogman/GimpDogmanBossMinion"] = {
+	name = "Subservant",
+	monsterTags = { "human", "humanoid", "red_blood", "Unarmed_onhit_audio", "very_slow_movement", },
+	extraFlags = {
+		recommendedSpectre = true,
+	},
+	life = 1,
+	baseDamageIgnoresAttackSpeed = true,
+	fireResist = 0,
+	coldResist = 0,
+	lightningResist = 0,
+	chaosResist = 0,
+	companionFireResist = 0,
+	companionColdResist = 0,
+	companionLightningResist = 0,
+	companionChaosResist = 0,
+	damage = 1,
+	damageSpread = 0.2,
+	attackTime = 1.5,
+	attackRange = 11,
+	accuracy = 1,
+	critChance = 5,
+	baseMovementSpeed = 11,
+	spectreReservation = 32,
+	companionReservation = 30,
+	monsterCategory = "Humanoid",
+	spawnLocation = {
+		"Cabaret (Map)",
+		"Den of Pleasure (Act 5)",
+		"Found in Maps",
+	},
+	skillList = {
+		"MeleeAtAnimationSpeed",
+		"DATTGimpDogmanLeapSlam",
+		"DwarvenBossMinionWalkEmerge",
+	},
+	modList = {
+		mod("StunDuration", "OVERRIDE", 2.7, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 2700]
+	},
+}
+
+minions["Metadata/Monsters/Werewolves/Conquerors/WerewolfProwlerLANDMARK"] = {
+	name = "Ulvang, the Frost Claw",
+	monsterTags = { "beast", "Beast_onhit_audio", "mammal_beast", "medium_movement", "melee", "not_int", "not_str", "physical_affinity", "red_blood", },
+	life = 2,
+	baseDamageIgnoresAttackSpeed = true,
+	evasion = 0.4,
+	fireResist = -30,
+	coldResist = 0,
+	lightningResist = 0,
+	chaosResist = 0,
+	companionFireResist = -30,
+	companionColdResist = 0,
+	companionLightningResist = 0,
+	companionChaosResist = 0,
+	damage = 2.2,
+	damageSpread = 0.2,
+	attackTime = 2.25,
+	attackRange = 12,
+	accuracy = 1,
+	critChance = 5,
+	baseMovementSpeed = 37,
+	spectreReservation = 84,
+	companionReservation = 42.3,
+	monsterCategory = "Beast",
+	spawnLocation = {
+	},
+	skillList = {
+		"MeleeAtAnimationSpeed",
+		"WerewolfProwlerHowlEAS",
+		"MeleeAtAnimationSpeed2",
+		"SSMWerewolfProwlerConquerorsSummonWolves",
+		"GTWerewolfConquerorsSummonWolves",
+	},
+	modList = {
+		mod("StunDuration", "OVERRIDE", 2.25, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 2250]
+	},
+}
+
+minions["Metadata/Monsters/Werewolves/Conquerors/WerewolfProwlerLANDMARKMinion"] = {
+	name = "Frost Werewolf",
+	monsterTags = { "beast", "Beast_onhit_audio", "fast_movement", "mammal_beast", "medium_movement", "not_int", "not_str", "red_blood", },
+	life = 1.05,
+	baseDamageIgnoresAttackSpeed = true,
+	evasion = 0.45,
+	fireResist = -30,
+	coldResist = 0,
+	lightningResist = 0,
+	chaosResist = 0,
+	companionFireResist = -30,
+	companionColdResist = 0,
+	companionLightningResist = 0,
+	companionChaosResist = 0,
+	damage = 1.05,
+	damageSpread = 0.2,
+	attackTime = 1.5,
+	attackRange = 8,
+	accuracy = 1,
+	critChance = 5,
+	baseMovementSpeed = 37,
+	spectreReservation = 35,
+	companionReservation = 30.6,
+	monsterCategory = "Beast",
+	spawnLocation = {
+	},
+	skillList = {
+		"MeleeAtAnimationSpeed",
+		"GSBaronWolfSummonDeathExplode",
+		"MAASBaronEndgameBasic",
+	},
+	modList = {
+		mod("StunDuration", "OVERRIDE", 2.633, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 2633]
 	},
 }
 
@@ -31506,6 +32283,42 @@ minions["Metadata/Monsters/EtchedBeetles/SmallEtchedBeetleBeast"] = {
 	},
 	modList = {
 		mod("StunDuration", "OVERRIDE", 2, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 2000]
+	},
+}
+
+minions["Metadata/Monsters/EtchedBeetles/MediumEtchedBeetleSummon"] = {
+	name = "Volatile Scarab",
+	monsterTags = { "allows_inc_aoe", "beast", "fast_movement", "insect", "lightning_affinity", "melee", "sand_blood", "Sword2H_onhit_audio", },
+	life = 1.5,
+	baseDamageIgnoresAttackSpeed = true,
+	fireResist = 0,
+	coldResist = -30,
+	lightningResist = 0,
+	chaosResist = 0,
+	companionFireResist = 0,
+	companionColdResist = -30,
+	companionLightningResist = 0,
+	companionChaosResist = 0,
+	damage = 1.5,
+	damageSpread = 0.2,
+	attackTime = 1.5,
+	attackRange = 8,
+	accuracy = 1,
+	critChance = 5,
+	baseMovementSpeed = 47,
+	spectreReservation = 58,
+	companionReservation = 36.6,
+	monsterCategory = "Beast",
+	spawnLocation = {
+	},
+	skillList = {
+		"MeleeAtAnimationSpeed",
+		"GSVolatileScarabExplode",
+		"CGEVolatileScarabExplode",
+	},
+	modList = {
+		-- MonsterInherentStealthDetectionRangeMinus80 [monster_inherent_stealth_detection_radius_+%_final = -80]
+		mod("StunDuration", "OVERRIDE", 2.466, 0, 0), -- set_base_heavy_stun_duration_ms [set_base_heavy_stun_duration_ms = 2466]
 	},
 }
 

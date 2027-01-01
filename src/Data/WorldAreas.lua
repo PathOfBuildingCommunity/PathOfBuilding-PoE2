@@ -3496,6 +3496,7 @@ worldAreas["G5_4"] = {
 	isMap = false,
 	isHideout = false,
 	monsterVarieties = {
+		"Subservant",
 	},
 	bossVarieties = {
 		"Armando, the Showman",
@@ -3539,6 +3540,10 @@ worldAreas["G5_6"] = {
 		"Bleating Crusher",
 		"Bleating Gladiator",
 		"Bleating Smasher",
+		"Faceless Gladiator",
+		"Flamehorn Gladiator",
+		"Pit Hound",
+		"Rageful Minotaur",
 	},
 	bossVarieties = {
 		"Thrax, Cyclops of Trarthus",
@@ -3856,6 +3861,7 @@ worldAreas["G6_4"] = {
 		"Guardian Lizard",
 		"Jade Spearwoman",
 		"Jade Warrior",
+		"Preserved Warmaster",
 		"Unbound Ancestor",
 	},
 	bossVarieties = {
@@ -5654,6 +5660,7 @@ worldAreas["MapAmphitheatre"] = {
 	isMap = true,
 	isHideout = false,
 	monsterVarieties = {
+		"Pit Hound",
 	},
 	bossVarieties = {
 		"Incarnation of Death",
@@ -6197,6 +6204,7 @@ worldAreas["MapCabaret"] = {
 	isMap = true,
 	isHideout = false,
 	monsterVarieties = {
+		"Subservant",
 	},
 	bossVarieties = {
 		"Valentino, the Bohemian",
@@ -6247,6 +6255,7 @@ worldAreas["MapCircuit"] = {
 	isMap = true,
 	isHideout = false,
 	monsterVarieties = {
+		"Pit Hound",
 	},
 	bossVarieties = {
 		"Netor, the Gem-Crusted",
@@ -9091,6 +9100,7 @@ worldAreas["Conquerors_Castle_Karui"] = {
 		"Guardian Lizard",
 		"Jade Spearwoman",
 		"Jade Warrior",
+		"Preserved Warmaster",
 		"Spearfisher",
 		"Tasalio Trawler",
 	},
