@@ -11,6 +11,33 @@ function GetVirtualScreenSize()
 	return 1920, 1080
 end
 
+-- Inflate through the bundled zlib (or the system one), so that compressed data such as timeless jewel LUTs can be read
+do
+	local ffi = require("ffi")
+	ffi.cdef("int uncompress(uint8_t *dest, unsigned long *destLen, const uint8_t *source, unsigned long sourceLen);")
+	for _, name in ipairs({ "../runtime/zlib1.dll", "z", "libz.so.1" }) do
+		local loaded, zlib = pcall(ffi.load, name)
+		if loaded then
+			function Inflate(data)
+				local size = ffi.new("unsigned long[1]")
+				local capacity = #data * 4
+				while true do
+					local out = ffi.new("uint8_t[?]", capacity)
+					size[0] = capacity
+					local result = zlib.uncompress(out, size, data, #data)
+					if result == 0 then
+						return ffi.string(out, size[0])
+					elseif result ~= -5 then -- Z_BUF_ERROR: the output did not fit
+						return nil, "zlib error " .. result
+					end
+					capacity = capacity * 2
+				end
+			end
+
+			break
+		end
+	end
+end
 -- Callbacks
 __callbackTable__ = { }
 

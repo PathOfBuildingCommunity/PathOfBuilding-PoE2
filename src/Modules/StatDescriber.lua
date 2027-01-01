@@ -337,7 +337,7 @@ return function(stats, scopeName, quality)
 					return s_format("(%"..fmt..v.fmt.."-%"..fmt..v.fmt..")", v.min, v.max)
 				end
 			end):gsub("%%%%","%%")
-			for line in (statDesc.."\\n"):gmatch("([^\\]+)\\n") do
+			for line in statDesc:gsub("\\n", "\n"):gmatch("[^\n]+") do
 				t_insert(out, line)
 				lineMap[line] = stat
 			end
