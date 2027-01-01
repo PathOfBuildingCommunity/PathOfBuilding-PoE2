@@ -120,6 +120,12 @@ return function(mod, flag, skill)
 ["spell_maximum_base_cold_damage_per_removable_frenzy_charge"] = {
 	skill("ColdMax", nil, { type = "Multiplier", var = "RemovableFrenzyCharge" }),
 },
+["skill_charged_sword_buff_minimum_physical_damage"] = {
+	mod("PhysicalMin", "BASE", nil, bit.bor(ModFlag.Attack, ModFlag.Sword), 0, { type = "Multiplier", var = "RemovableFrenzyCharge", scalar = "ConsumedFrenzyChargeEffect" }, { type = "Condition", var = "CannotConsumeCharges", neg = true }, { type = "GlobalEffect", effectType = "Buff", effectName = "Slicing Winds", effectCond = "UseFrenzyCharges" }),
+},
+["skill_charged_sword_buff_maximum_physical_damage"] = {
+	mod("PhysicalMax", "BASE", nil, bit.bor(ModFlag.Attack, ModFlag.Sword), 0, { type = "Multiplier", var = "RemovableFrenzyCharge", scalar = "ConsumedFrenzyChargeEffect" }, { type = "Condition", var = "CannotConsumeCharges", neg = true }, { type = "GlobalEffect", effectType = "Buff", effectName = "Slicing Winds", effectCond = "UseFrenzyCharges" }),
+},
 ["spell_minimum_base_cold_damage_+_per_10_intelligence"] = {
 	skill("ColdMin", nil, { type = "PerStat", stat = "Int", div = 10 }),
 },
