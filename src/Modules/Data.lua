@@ -252,7 +252,7 @@ data.misc = { -- magic numbers
 	ServerTickTime = 0.033,
 	ServerTickRate = 1 / 0.033,
 	AccuracyPerDexBase = 6,
-	LowPoolThreshold = 0.35,
+	LowPoolThreshold = data.gameConstants["DefaultLowStatusThresholdPercent"] / 100,
 	TemporalChainsEffectCap = 75,
 	BuffExpirationSlowCap = 0.25,
 	DamageReductionCap = data.characterConstants["maximum_physical_damage_reduction_%"],
@@ -287,7 +287,7 @@ data.misc = { -- magic numbers
 	IgnitePercentBase = data.gameConstants["IgniteHitDamagePercentPerMinute"] / 60 / 100,
 	IgniteDurationBase = data.gameConstants["BaseIgniteDuration"],
 	ImpaleStoredDamageBase = 0.1,
-	TrapTriggerRadiusBase = 10,
+	TrapTriggerRadiusBase = data.gameConstants["TrapBaseDetectionRadius"],
 	MineDetonationRadiusBase = 60,
 	MineAuraRadiusBase = 35,
 	SurroundedRadiusBase = 30,
@@ -298,6 +298,7 @@ data.misc = { -- magic numbers
 	MinStunChanceNeeded = data.gameConstants["LightStunMinimumChancePlayer"],
 	StunBaseMult = 200,
 	StunBaseDuration = data.characterConstants["stun_base_duration_override_ms"] / 1000,
+	EnemyStunBaseDuration = data.monsterConstants["stun_base_duration_override_ms"] / 1000,
 	MinionBaseStunDuration = (data.monsterConstants["stun_base_duration_override_ms"] + data.playerMinionIntrinsicStats["stun_base_duration_override_ms"]) / 1000,
 	MeleeStunMult = data.monsterConstants["melee_hit_damage_stun_multiplier_+%_final_from_ot"] / 100,
 	PhysicalStunMult = data.monsterConstants["physical_hit_damage_stun_multiplier_+%_final_from_ot"] / 100,
@@ -321,7 +322,7 @@ data.misc = { -- magic numbers
 	-- more iterations would reduce the cases where max hit would result in overkill damage or leave some life.
 	maxHitSmoothingPasses = 8,
 	-- maximum increase for stat weights, only used in trader for now.
-	maxStatIncrease = 2, -- 100% increased
+	maxStatIncrease = 10, -- 1000% increased
 	-- PvP scaling used for hogm
 	PvpElemental1 = 0.55,
 	PvpElemental2 = 150,
@@ -780,6 +781,22 @@ do
 		end
 	end
 end
+
+-- Timeless jewels, keyed by their alternate tree version
+data.timelessJewelTypes = {
+	[6] = "Heroic Tragedy",
+	[7] = "Undying Hate",
+}
+data.timelessJewelSeedMin = {
+	[6] = 100,
+	[7] = 79,
+}
+data.timelessJewelSeedMax = {
+	[6] = 8000,
+	[7] = 30977,
+}
+data.timelessJewelTradeIDs = LoadModule("Data/TimelessJewelData/LegionTradeIds")
+data.readLUT, data.readLUTPool = LoadModule("Modules/DataLegionLookUpTableHelper")
 
 data.essences = LoadModule("Data/Essence")
 data.affinities = LoadModule("Data/Affinities")
