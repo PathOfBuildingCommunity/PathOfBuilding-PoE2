@@ -1,5 +1,95 @@
 return {
 	assets={
+		AbyssAlternateTreeLineConnectorActive={
+			[1]="AbyssAlternateTree_orbit_intermediateactive0.png"
+		},
+		AbyssAlternateTreeLineConnectorIntermediate={
+			[1]="AbyssAlternateTree_orbit_intermediate0.png"
+		},
+		AbyssAlternateTreeLineConnectorNormal={
+			[1]="AbyssAlternateTree_orbit_normal0.png"
+		},
+		AbyssAlternateTreeOrbit1Active={
+			[1]="AbyssAlternateTree_orbit_intermediateactive9.png"
+		},
+		AbyssAlternateTreeOrbit1Intermediate={
+			[1]="AbyssAlternateTree_orbit_intermediate9.png"
+		},
+		AbyssAlternateTreeOrbit1Normal={
+			[1]="AbyssAlternateTree_orbit_normal9.png"
+		},
+		AbyssAlternateTreeOrbit2Active={
+			[1]="AbyssAlternateTree_orbit_intermediateactive8.png"
+		},
+		AbyssAlternateTreeOrbit2Intermediate={
+			[1]="AbyssAlternateTree_orbit_intermediate8.png"
+		},
+		AbyssAlternateTreeOrbit2Normal={
+			[1]="AbyssAlternateTree_orbit_normal8.png"
+		},
+		AbyssAlternateTreeOrbit3Active={
+			[1]="AbyssAlternateTree_orbit_intermediateactive6.png"
+		},
+		AbyssAlternateTreeOrbit3Intermediate={
+			[1]="AbyssAlternateTree_orbit_intermediate6.png"
+		},
+		AbyssAlternateTreeOrbit3Normal={
+			[1]="AbyssAlternateTree_orbit_normal6.png"
+		},
+		AbyssAlternateTreeOrbit4Active={
+			[1]="AbyssAlternateTree_orbit_intermediateactive5.png"
+		},
+		AbyssAlternateTreeOrbit4Intermediate={
+			[1]="AbyssAlternateTree_orbit_intermediate5.png"
+		},
+		AbyssAlternateTreeOrbit4Normal={
+			[1]="AbyssAlternateTree_orbit_normal5.png"
+		},
+		AbyssAlternateTreeOrbit5Active={
+			[1]="AbyssAlternateTree_orbit_intermediateactive4.png"
+		},
+		AbyssAlternateTreeOrbit5Intermediate={
+			[1]="AbyssAlternateTree_orbit_intermediate4.png"
+		},
+		AbyssAlternateTreeOrbit5Normal={
+			[1]="AbyssAlternateTree_orbit_normal4.png"
+		},
+		AbyssAlternateTreeOrbit6Active={
+			[1]="AbyssAlternateTree_orbit_intermediateactive3.png"
+		},
+		AbyssAlternateTreeOrbit6Intermediate={
+			[1]="AbyssAlternateTree_orbit_intermediate3.png"
+		},
+		AbyssAlternateTreeOrbit6Normal={
+			[1]="AbyssAlternateTree_orbit_normal3.png"
+		},
+		AbyssAlternateTreeOrbit7Active={
+			[1]="AbyssAlternateTree_orbit_intermediateactive7.png"
+		},
+		AbyssAlternateTreeOrbit7Intermediate={
+			[1]="AbyssAlternateTree_orbit_intermediate7.png"
+		},
+		AbyssAlternateTreeOrbit7Normal={
+			[1]="AbyssAlternateTree_orbit_normal7.png"
+		},
+		AbyssAlternateTreeOrbit8Active={
+			[1]="AbyssAlternateTree_orbit_intermediateactive2.png"
+		},
+		AbyssAlternateTreeOrbit8Intermediate={
+			[1]="AbyssAlternateTree_orbit_intermediate2.png"
+		},
+		AbyssAlternateTreeOrbit8Normal={
+			[1]="AbyssAlternateTree_orbit_normal2.png"
+		},
+		AbyssAlternateTreeOrbit9Active={
+			[1]="AbyssAlternateTree_orbit_intermediateactive1.png"
+		},
+		AbyssAlternateTreeOrbit9Intermediate={
+			[1]="AbyssAlternateTree_orbit_intermediate1.png"
+		},
+		AbyssAlternateTreeOrbit9Normal={
+			[1]="AbyssAlternateTree_orbit_normal1.png"
+		},
 		CharacterAscendancyLineConnectorActive={
 			[1]="CharacterAscendancy_orbit_intermediateactive0.png"
 		},
@@ -1885,91 +1975,133 @@ return {
 			}
 		},
 		["group-background_112_112_BC7.dds.zst"]={
-			PSSkillFrame={
-				[1]=0,
-				[2]=0,
-				[3]=102,
-				[4]=102,
-				[5]=6
-			},
-			PSSkillFrameActive={
-				[1]=0,
-				[2]=0,
-				[3]=102,
-				[4]=102,
-				[5]=4
-			},
-			PSSkillFrameHighlighted={
-				[1]=0,
-				[2]=0,
-				[3]=102,
-				[4]=102,
-				[5]=5
-			},
-			["art/textures/interface/2d/2dart/uiimages/ingame/oraclepassiveskillscreenpassiveframeactive.dds"]={
+			AbyssNormalFrameAllocated={
 				[1]=0,
 				[2]=0,
 				[3]=102,
 				[4]=102,
 				[5]=1
 			},
-			["art/textures/interface/2d/2dart/uiimages/ingame/oraclepassiveskillscreenpassiveframecanallocate.dds"]={
+			AbyssNormalFrameCanAllocate={
 				[1]=0,
 				[2]=0,
 				[3]=102,
 				[4]=102,
 				[5]=2
 			},
-			["art/textures/interface/2d/2dart/uiimages/ingame/oraclepassiveskillscreenpassiveframenormal.dds"]={
+			AbyssNormalFrameUnallocated={
 				[1]=0,
 				[2]=0,
 				[3]=102,
 				[4]=102,
 				[5]=3
+			},
+			PSSkillFrame={
+				[1]=0,
+				[2]=0,
+				[3]=102,
+				[4]=102,
+				[5]=9
+			},
+			PSSkillFrameActive={
+				[1]=0,
+				[2]=0,
+				[3]=102,
+				[4]=102,
+				[5]=7
+			},
+			PSSkillFrameHighlighted={
+				[1]=0,
+				[2]=0,
+				[3]=102,
+				[4]=102,
+				[5]=8
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/oraclepassiveskillscreenpassiveframeactive.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=102,
+				[4]=102,
+				[5]=4
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/oraclepassiveskillscreenpassiveframecanallocate.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=102,
+				[4]=102,
+				[5]=5
+			},
+			["art/textures/interface/2d/2dart/uiimages/ingame/oraclepassiveskillscreenpassiveframenormal.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=102,
+				[4]=102,
+				[5]=6
 			}
 		},
 		["group-background_160_164_BC7.dds.zst"]={
+			AbyssNotableFrameAllocated={
+				[1]=0,
+				[2]=0,
+				[3]=151,
+				[4]=152,
+				[5]=4
+			},
+			AbyssNotableFrameCanAllocate={
+				[1]=0,
+				[2]=0,
+				[3]=151,
+				[4]=152,
+				[5]=5
+			},
+			AbyssNotableFrameUnallocated={
+				[1]=0,
+				[2]=0,
+				[3]=151,
+				[4]=152,
+				[5]=6
+			},
 			JewelFrameAllocated={
 				[1]=0,
 				[2]=0,
 				[3]=151,
 				[4]=152,
-				[5]=16
+				[5]=19
 			},
 			JewelFrameCanAllocate={
 				[1]=0,
 				[2]=0,
 				[3]=151,
 				[4]=152,
-				[5]=17
+				[5]=20
 			},
 			JewelFrameUnallocated={
 				[1]=0,
 				[2]=0,
 				[3]=151,
 				[4]=152,
-				[5]=18
+				[5]=21
 			},
 			NotableFrameAllocated={
 				[1]=0,
 				[2]=0,
 				[3]=151,
 				[4]=152,
-				[5]=13
+				[5]=16
 			},
 			NotableFrameCanAllocate={
 				[1]=0,
 				[2]=0,
 				[3]=151,
 				[4]=152,
-				[5]=14
+				[5]=17
 			},
 			NotableFrameUnallocated={
 				[1]=0,
 				[2]=0,
 				[3]=151,
 				[4]=152,
-				[5]=15
+				[5]=18
 			},
 			["art/textures/interface/2d/2dart/uiimages/ingame/abyss/abysslichpassiveskillscreenjewelsocketactive.dds"]={
 				[1]=0,
@@ -1997,63 +2129,63 @@ return {
 				[2]=0,
 				[3]=151,
 				[4]=152,
-				[5]=4
+				[5]=7
 			},
 			["art/textures/interface/2d/2dart/uiimages/ingame/deliriumpassiveskillscreenjewelsocketcanallocate.dds"]={
 				[1]=0,
 				[2]=0,
 				[3]=151,
 				[4]=152,
-				[5]=5
+				[5]=8
 			},
 			["art/textures/interface/2d/2dart/uiimages/ingame/deliriumpassiveskillscreenjewelsocketnormal.dds"]={
 				[1]=0,
 				[2]=0,
 				[3]=151,
 				[4]=152,
-				[5]=6
+				[5]=9
 			},
 			["art/textures/interface/2d/2dart/uiimages/ingame/lichpassiveskillscreenjewelsocketactive.dds"]={
 				[1]=0,
 				[2]=0,
 				[3]=151,
 				[4]=152,
-				[5]=7
+				[5]=10
 			},
 			["art/textures/interface/2d/2dart/uiimages/ingame/lichpassiveskillscreenjewelsocketcanallocate.dds"]={
 				[1]=0,
 				[2]=0,
 				[3]=151,
 				[4]=152,
-				[5]=8
+				[5]=11
 			},
 			["art/textures/interface/2d/2dart/uiimages/ingame/lichpassiveskillscreenjewelsocketnormal.dds"]={
 				[1]=0,
 				[2]=0,
 				[3]=151,
 				[4]=152,
-				[5]=9
+				[5]=12
 			},
 			["art/textures/interface/2d/2dart/uiimages/ingame/oraclepassiveskillscreennotableframeactive.dds"]={
 				[1]=0,
 				[2]=0,
 				[3]=151,
 				[4]=152,
-				[5]=10
+				[5]=13
 			},
 			["art/textures/interface/2d/2dart/uiimages/ingame/oraclepassiveskillscreennotableframecanallocate.dds"]={
 				[1]=0,
 				[2]=0,
 				[3]=151,
 				[4]=152,
-				[5]=11
+				[5]=14
 			},
 			["art/textures/interface/2d/2dart/uiimages/ingame/oraclepassiveskillscreennotableframenormal.dds"]={
 				[1]=0,
 				[2]=0,
 				[3]=151,
 				[4]=152,
-				[5]=12
+				[5]=15
 			}
 		},
 		["group-background_164_164_BC7.dds.zst"]={
@@ -3250,26 +3382,47 @@ return {
 			}
 		},
 		["group-background_228_232_BC7.dds.zst"]={
-			KeystoneFrameAllocated={
+			AbyssKeystoneFrameAllocated={
 				[1]=0,
 				[2]=0,
 				[3]=217,
 				[4]=221,
 				[5]=1
 			},
-			KeystoneFrameCanAllocate={
+			AbyssKeystoneFrameCanAllocate={
 				[1]=0,
 				[2]=0,
 				[3]=217,
 				[4]=221,
 				[5]=2
 			},
-			KeystoneFrameUnallocated={
+			AbyssKeystoneFrameUnallocated={
 				[1]=0,
 				[2]=0,
 				[3]=217,
 				[4]=221,
 				[5]=3
+			},
+			KeystoneFrameAllocated={
+				[1]=0,
+				[2]=0,
+				[3]=217,
+				[4]=221,
+				[5]=4
+			},
+			KeystoneFrameCanAllocate={
+				[1]=0,
+				[2]=0,
+				[3]=217,
+				[4]=221,
+				[5]=5
+			},
+			KeystoneFrameUnallocated={
+				[1]=0,
+				[2]=0,
+				[3]=217,
+				[4]=221,
+				[5]=6
 			}
 		},
 		["group-background_368_368_BC7.dds.zst"]={
@@ -3489,44 +3642,47 @@ return {
 		},
 		["legion_128_128_BC1.dds.zst"]={
 			["Art/2DArt/SkillIcons/passives/AbyssDexNotable.dds"]=1,
-			["Art/2DArt/SkillIcons/passives/AbyssIntNotable.dds"]=2,
-			["Art/2DArt/SkillIcons/passives/AbyssStrNotable.dds"]=3,
-			["Art/2DArt/SkillIcons/passives/AmanamusDefiance.dds"]=4,
-			["Art/2DArt/SkillIcons/passives/CorruptedDefences.dds"]=5,
-			["Art/2DArt/SkillIcons/passives/DevotionNotable.dds"]=6,
-			["Art/2DArt/SkillIcons/passives/DivineFlesh.dds"]=7,
-			["Art/2DArt/SkillIcons/passives/EternalEmpireDefensiveNotable.dds"]=8,
-			["Art/2DArt/SkillIcons/passives/EternalEmpireOffensiveNotable.dds"]=9,
-			["Art/2DArt/SkillIcons/passives/EternalYouth.dds"]=10,
-			["Art/2DArt/SkillIcons/passives/FocusedRage.dds"]=11,
-			["Art/2DArt/SkillIcons/passives/GlancingBlows.dds"]=12,
-			["Art/2DArt/SkillIcons/passives/InnerConviction.dds"]=13,
-			["Art/2DArt/SkillIcons/passives/KalguuranDexKeystone.dds"]=14,
-			["Art/2DArt/SkillIcons/passives/KalguuranDexNotable.dds"]=15,
-			["Art/2DArt/SkillIcons/passives/KalguuranIntKeystone.dds"]=16,
-			["Art/2DArt/SkillIcons/passives/KalguuranIntNotable.dds"]=17,
-			["Art/2DArt/SkillIcons/passives/KalguuranStrKeystone.dds"]=18,
-			["Art/2DArt/SkillIcons/passives/KalguuranStrNotable.dds"]=19,
-			["Art/2DArt/SkillIcons/passives/KulemaksSovereignty.dds"]=20,
-			["Art/2DArt/SkillIcons/passives/KurgasAmbition.dds"]=21,
-			["Art/2DArt/SkillIcons/passives/MiracleMaker.dds"]=22,
-			["Art/2DArt/SkillIcons/passives/OasisKeystone.dds"]=23,
-			["Art/2DArt/SkillIcons/passives/PowerOfPurpose.dds"]=24,
-			["Art/2DArt/SkillIcons/passives/SharpandBrittle.dds"]=25,
-			["Art/2DArt/SkillIcons/passives/SoulTetherKeystone.dds"]=26,
-			["Art/2DArt/SkillIcons/passives/StrengthOfBlood.dds"]=27,
-			["Art/2DArt/SkillIcons/passives/SupremeDecadence.dds"]=28,
-			["Art/2DArt/SkillIcons/passives/SupremeEgo.dds"]=29,
-			["Art/2DArt/SkillIcons/passives/SupremeGrandstand.dds"]=30,
-			["Art/2DArt/SkillIcons/passives/SupremeProdigy.dds"]=31,
-			["Art/2DArt/SkillIcons/passives/TecrodsBrutality.dds"]=32,
-			["Art/2DArt/SkillIcons/passives/TemperedByWar.dds"]=33,
-			["Art/2DArt/SkillIcons/passives/TheBlindMonk.dds"]=34,
-			["Art/2DArt/SkillIcons/passives/TranscendenceKeystone.dds"]=35,
-			["Art/2DArt/SkillIcons/passives/UlamansVision.dds"]=36,
-			["Art/2DArt/SkillIcons/passives/VaalNotableDefensive.dds"]=37,
-			["Art/2DArt/SkillIcons/passives/VaalNotableOffensive.dds"]=38,
-			["Art/2DArt/SkillIcons/passives/WindDancer.dds"]=39
+			["Art/2DArt/SkillIcons/passives/AbyssDexNotableConverted.dds"]=2,
+			["Art/2DArt/SkillIcons/passives/AbyssIntNotable.dds"]=3,
+			["Art/2DArt/SkillIcons/passives/AbyssIntNotableConverted.dds"]=4,
+			["Art/2DArt/SkillIcons/passives/AbyssStrNotable.dds"]=5,
+			["Art/2DArt/SkillIcons/passives/AbyssStrNotableConverted.dds"]=6,
+			["Art/2DArt/SkillIcons/passives/AmanamusDefiance.dds"]=7,
+			["Art/2DArt/SkillIcons/passives/CorruptedDefences.dds"]=8,
+			["Art/2DArt/SkillIcons/passives/DevotionNotable.dds"]=9,
+			["Art/2DArt/SkillIcons/passives/DivineFlesh.dds"]=10,
+			["Art/2DArt/SkillIcons/passives/EternalEmpireDefensiveNotable.dds"]=11,
+			["Art/2DArt/SkillIcons/passives/EternalEmpireOffensiveNotable.dds"]=12,
+			["Art/2DArt/SkillIcons/passives/EternalYouth.dds"]=13,
+			["Art/2DArt/SkillIcons/passives/FocusedRage.dds"]=14,
+			["Art/2DArt/SkillIcons/passives/GlancingBlows.dds"]=15,
+			["Art/2DArt/SkillIcons/passives/InnerConviction.dds"]=16,
+			["Art/2DArt/SkillIcons/passives/KalguuranDexKeystone.dds"]=17,
+			["Art/2DArt/SkillIcons/passives/KalguuranDexNotable.dds"]=18,
+			["Art/2DArt/SkillIcons/passives/KalguuranIntKeystone.dds"]=19,
+			["Art/2DArt/SkillIcons/passives/KalguuranIntNotable.dds"]=20,
+			["Art/2DArt/SkillIcons/passives/KalguuranStrKeystone.dds"]=21,
+			["Art/2DArt/SkillIcons/passives/KalguuranStrNotable.dds"]=22,
+			["Art/2DArt/SkillIcons/passives/KulemaksSovereignty.dds"]=23,
+			["Art/2DArt/SkillIcons/passives/KurgasAmbition.dds"]=24,
+			["Art/2DArt/SkillIcons/passives/MiracleMaker.dds"]=25,
+			["Art/2DArt/SkillIcons/passives/OasisKeystone.dds"]=26,
+			["Art/2DArt/SkillIcons/passives/PowerOfPurpose.dds"]=27,
+			["Art/2DArt/SkillIcons/passives/SharpandBrittle.dds"]=28,
+			["Art/2DArt/SkillIcons/passives/SoulTetherKeystone.dds"]=29,
+			["Art/2DArt/SkillIcons/passives/StrengthOfBlood.dds"]=30,
+			["Art/2DArt/SkillIcons/passives/SupremeDecadence.dds"]=31,
+			["Art/2DArt/SkillIcons/passives/SupremeEgo.dds"]=32,
+			["Art/2DArt/SkillIcons/passives/SupremeGrandstand.dds"]=33,
+			["Art/2DArt/SkillIcons/passives/SupremeProdigy.dds"]=34,
+			["Art/2DArt/SkillIcons/passives/TecrodsBrutality.dds"]=35,
+			["Art/2DArt/SkillIcons/passives/TemperedByWar.dds"]=36,
+			["Art/2DArt/SkillIcons/passives/TheBlindMonk.dds"]=37,
+			["Art/2DArt/SkillIcons/passives/TranscendenceKeystone.dds"]=38,
+			["Art/2DArt/SkillIcons/passives/UlamansVision.dds"]=39,
+			["Art/2DArt/SkillIcons/passives/VaalNotableDefensive.dds"]=40,
+			["Art/2DArt/SkillIcons/passives/VaalNotableOffensive.dds"]=41,
+			["Art/2DArt/SkillIcons/passives/WindDancer.dds"]=42
 		},
 		["legion_572_572_BC7.dds.zst"]={
 			["art/textures/interface/2d/2dart/uiimages/ingame/passiveskillscreeneternalempirejewelcircle1.dds"]={
@@ -3614,12 +3770,30 @@ return {
 				[5]=12
 			}
 		},
+		["legion_580_576_BC7.dds.zst"]={
+			["art/textures/interface/2d/2dart/uiimages/ingame/abyss/abyssactivepatternnotable.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=571,
+				[4]=565,
+				[5]=1
+			}
+		},
 		["legion_64_64_BC1.dds.zst"]={
 			["Art/2DArt/SkillIcons/passives/AbyssJewelNode.dds"]=1,
 			["Art/2DArt/SkillIcons/passives/DevotionNode.dds"]=2,
 			["Art/2DArt/SkillIcons/passives/EternalEmpireBlank.dds"]=3,
 			["Art/2DArt/SkillIcons/passives/VaalDefensive.dds"]=4,
 			["Art/2DArt/SkillIcons/passives/VaalOffensive.dds"]=5
+		},
+		["legion_784_776_BC7.dds.zst"]={
+			["art/textures/interface/2d/2dart/uiimages/ingame/abyss/abyssactivepatternkeystone.dds"]={
+				[1]=0,
+				[2]=0,
+				[3]=774,
+				[4]=766,
+				[5]=1
+			}
 		},
 		["mastery-active-effect_784_776_BC7.dds.zst"]={
 			["Art/2DArt/UIImages/InGame/PassiveMastery/MasteryBackgroundGraphic/MasteryAccuracyPattern"]={
