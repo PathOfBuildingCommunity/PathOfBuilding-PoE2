@@ -126,7 +126,7 @@ function ImportTabClass:ImportTab(build)
 		return self.charImportMode == "SELECTCHAR"
 	end
 	self.controls.charImportItemsClearSkills = new("CheckBoxControl"):CheckBoxControl({ "LEFT", self.controls.charImportItems, "RIGHT" }, { 85, 0, 18 }, "Delete skills:", nil, "Delete all existing skills when importing.", true)
-	self.controls.charImportItemsClearItems = new("CheckBoxControl"):CheckBoxControl({ "LEFT", self.controls.charImportItems, "RIGHT" }, { 220, 0, 18 }, "Delete equipment:", nil, "Delete all equipped items when importing.", true)
+	self.controls.charImportItemsClearItems = new("CheckBoxControl"):CheckBoxControl({ "LEFT", self.controls.charImportItems, "RIGHT" }, { 220, 0, 18 }, "Delete equipment:", nil, "Delete all equipped items when importing.\nItems that other item sets use are kept.", true)
 	self.controls.charImportItemsIgnoreWeaponSwap = new("CheckBoxControl"):CheckBoxControl({ "LEFT", self.controls.charImportItems, "RIGHT" }, { 380, 0, 18 }, "Ignore weapon swap:", nil, "Ignore items and skills in weapon swap.", false)
 
 	-- Build import/export
@@ -996,13 +996,10 @@ function ImportTabClass:ImportPassiveTreeAndJewels(charData)
 		
 		if changeAttributeIndex > 0 then
 			self.build.spec:SwitchAttributeNode(id, changeAttributeIndex)
-			local node = self.build.spec.nodes[id]
-
-			if node then
-				self.build.spec:ReplaceNode(node, self.build.spec.hashOverrides[id])
-			end
 		end
 	end
+	-- Applies the overrides before timeless jewel conquests add to them
+	self.build.spec:BuildAllDependsAndPaths()
 
 	self.build.spec:AddUndoState()
 	self:ImportQuestRewardConfig(charPassiveData.quest_stats)
@@ -1118,12 +1115,31 @@ local function applySocketGroupReimportState(socketGroup, state)
 	end
 end
 
+local function isItemInInactiveSet(itemsTab, itemId)
+	for itemSetId, itemSet in pairs(itemsTab.itemSets) do
+		if itemSetId ~= itemsTab.activeItemSetId then
+			for slotName, slot in pairs(itemsTab.slots) do
+				if not slot.nodeId and itemSet[slotName].selItemId == itemId then
+					return true
+				end
+			end
+		end
+	end
+	return false
+end
+
 function ImportTabClass:ImportItemsAndSkills(charData)
 	local charItemData = charData.equipment
 	if self.controls.charImportItemsClearItems.state then
 		for _, slot in pairs(self.build.itemsTab.slots) do
 			if slot.selItemId ~= 0 and not slot.nodeId then
-				self.build.itemsTab:DeleteItem(self.build.itemsTab.items[slot.selItemId])
+				if isItemInInactiveSet(self.build.itemsTab, slot.selItemId) then
+					-- Another item set still uses this item, so only unequip it here
+					slot:SetSelItemId(0)
+					self.build.buildFlag = true
+				else
+					self.build.itemsTab:DeleteItem(self.build.itemsTab.items[slot.selItemId])
+				end
 			end
 		end
 		for _, slotName in ipairs(self.build.itemsTab.runeSlotOrder) do

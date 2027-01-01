@@ -386,6 +386,9 @@ function main:LoadDatSource(value)
 	local reExportState = self.reExportGGPKData
 	self.reExportGGPKData = true
 	self.datSource = value
+	self.treeCacheExtract = nil
+	self.skillAssetCacheExtract = nil
+	self.assetCacheExtract = nil
 	local out = io.open(self.datSource.spec..(self.datSource.spec:match("%.lua$") and "" or ".lua"), "w")
 	out:write('return ')
 	writeLuaTable(out, self.datSpecs, 1)

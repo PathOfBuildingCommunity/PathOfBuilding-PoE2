@@ -821,6 +821,17 @@ local function doActorMisc(env, actor)
 			end
 			modDB.multipliers["BuffOnSelf"] = (modDB.multipliers["BuffOnSelf"] or 0) + 1
 		end
+		if modDB:Flag(nil, "Condition:CanGainSatiated") then
+			-- Satiated has max 10 stacks with nothing to change that for now.
+			local maxSatiatedStacks = modDB:Sum("BASE", skillCfg, "MaximumSatiated") * calcLib.mod(modDB, nil, "MaximumSatiated")
+			local satiatedMaxLifeGain = data.gameConstants.SatiationBaseMaximumLifePlusPercentPerStack
+			local satiatedPhysDamage = data.gameConstants.SatiationBasePercentDamageGainedAsPhysPerStack
+			modDB:NewMod("Life", "INC", satiatedMaxLifeGain, "Satiated", { type = "Multiplier", var = "SatiatedStack", limit = maxSatiatedStacks })
+			modDB:NewMod("DamageGainAsPhysical", "BASE", satiatedPhysDamage, "Satiated", { type = "Multiplier", var = "SatiatedStack", limit = maxSatiatedStacks })
+			if modDB:Sum("BASE", nil, "Multiplier:SatiatedStack") >= maxSatiatedStacks then
+				modDB:NewMod("Condition:HaveMaximumSatiated", "FLAG", true, "")
+			end
+		end
 		if modDB:Flag(nil, "Onslaught") then
 			local effect
 			--Loop detects if a Silver flask is used to grant Onslaught. If statement adds flask effect to calculation if one is being used
@@ -1028,8 +1039,8 @@ local function doActorMisc(env, actor)
 			if stacks == maxStacks then
 				modDB:NewMod("Condition:HaveMaximumRage", "FLAG", true, "")
 			end
-			output.InherentRageLossDelay = 2 + modDB:Sum("BASE", nil, "InherentRageLossDelay")
-			output.InherentRageLoss = (not modDB:Flag(nil, "InherentRageLossIsPrevented")) and 10 * (1 + modDB:Sum("INC", nil, "InherentRageLoss") / 100) or 0
+			output.InherentRageLossDelay = data.gameConstants.BaseRageLossDelayMs / 1000 + modDB:Sum("BASE", nil, "InherentRageLossDelay")
+			output.InherentRageLoss = (not modDB:Flag(nil, "InherentRageLossIsPrevented")) and data.gameConstants.BaseRageLossPerMinute / 60 * (1 + modDB:Sum("INC", nil, "InherentRageLoss") / 100) or 0
 		end
 		if (env.configInput.multiplierManaBurnStacks or 0) > 0 then
 			local maxManaBurn = modDB:Sum("BASE", nil, "MaxManaBurnStacks")
@@ -1044,10 +1055,6 @@ local function doActorMisc(env, actor)
 			else
 				modDB:NewMod("Multiplier:EffectiveManaBurnStacks", "BASE", manaBurnStacks, "Config")
 			end
-		end
-		if modDB:Sum("BASE", nil, "CoveredInAshEffect") > 0 then
-			local effect = modDB:Sum("BASE", nil, "CoveredInAshEffect")
-			enemyDB:NewMod("FireDamageTaken", "INC", m_min(effect, 20), "Covered in Ash")
 		end
 		if modDB:Sum("BASE", nil, "CoveredInFrostEffect") > 0 then
 			local effect = modDB:Sum("BASE", nil, "CoveredInFrostEffect")
@@ -2558,8 +2565,9 @@ function calcs.perform(env, skipEHP)
 			elseif buff.type == "Aura" then
 				if env.mode_buffs then
 					-- Check for extra modifiers to apply to aura skills
+					-- Uses the skill's list as conditions such as BannerPlanted can be local to the skill
 					local extraAuraModList = { }
-					for _, value in ipairs(modDB:List(skillCfg, "ExtraAuraEffect")) do
+					for _, value in ipairs(skillModList:List(skillCfg, "ExtraAuraEffect")) do
 						local add = true
 						for _, mod in ipairs(extraAuraModList) do
 							if modLib.compareModParams(mod, value.mod) then
