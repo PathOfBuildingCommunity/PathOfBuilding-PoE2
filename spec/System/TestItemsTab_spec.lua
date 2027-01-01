@@ -65,6 +65,33 @@ describe("TestItemsTab", function()
 		end
 	end)
 
+	it("computes EmptyCharms before applying per-empty-charm CharmEffect modifiers", function()
+		local itemsTab = build.itemsTab
+		local baseFireResist = build.calcsTab.mainOutput.FireResist
+		local belt = new("Item"):Item("Rarity: Normal\nRawhide Belt\nImplicits: 1\nHas 3 Charm Slots")
+		itemsTab:AddItem(belt)
+		local rubyCharm = new("Item"):Item("Rarity: Normal\nRuby Charm")
+		itemsTab:AddItem(rubyCharm)
+		itemsTab.slots["Charm 1"].controls.activate.changeFunc(true)
+		build.configTab.input.customMods = "100% increased Effect of Charms for each of your empty Charm slots"
+		build.configTab:BuildModList()
+		build.buildFlag = true
+		runCallback("OnFrame")
+
+		assert.are.equal(3, build.calcsTab.mainOutput.CharmLimit)
+		assert.are.equal(2, build.calcsTab.mainOutput.EmptyCharms)
+		-- 25% base Fire Resistance * (1 + 2 * 100%) = 75%
+		assert.are.equal(75, build.calcsTab.mainOutput.FireResist - baseFireResist)
+
+		-- Filling the remaining two slots drops EmptyCharms to 0 and restores base 25% Fire Resistance.
+		itemsTab:AddItem(new("Item"):Item("Rarity: Normal\nThawing Charm"))
+		itemsTab:AddItem(new("Item"):Item("Rarity: Normal\nStaunching Charm"))
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.are.equal(0, build.calcsTab.mainOutput.EmptyCharms)
+		assert.are.equal(25, build.calcsTab.mainOutput.FireResist - baseFireResist)
+	end)
+
 	it("colours complete multiline rune modifiers without joining normal and Bonded lines", function()
 		local firstLine = { line = "Increases and Reductions to Spell Damage also", bonded = false }
 		local continuation = { line = " apply to Attacks", bonded = false }
@@ -183,6 +210,51 @@ Sockets: S S
 			item:BuildModList()
 			return calculate({ repSlotName = slot, repItem = item }).Dex - calculate({ repSlotName = slot }).Dex
 		end
+
+		it("keeps saved affixes visible but prevents adding another roll from the same family", function()
+			tab:CreateDisplayItemFromRaw([[Rarity: RARE
+Test Amulet
+Crimson Amulet
+Crafted: true
+Suffix: GlobalSpellGemsLevel3
+Suffix: GlobalProjectileSkillGemLevel3
+]], true)
+			local first, second = controls.displayItemAffix4, controls.displayItemAffix5
+			local spell, projectile = "GlobalSpellGemsLevel3", "GlobalProjectileSkillGemLevel3"
+			assert.are.equal(first.selIndex, affixIndex(first, spell))
+			assert.are.equal(second.selIndex, affixIndex(second, projectile))
+
+			second:SetSel(1) -- None
+			assert.is_nil(affixIndex(second, projectile))
+			assert.is_not_nil(affixIndex(second, "Strength1"))
+			assert.is_not_nil(affixIndex(first, projectile))
+
+			first:SetSel(1)
+			assert.is_not_nil(affixIndex(second, projectile))
+		end)
+
+		it("excludes shared families between corruption slots independently of normal affixes", function()
+			tab:CreateDisplayItemFromRaw("Rarity: RARE\nTest Staff\nGelid Staff\nCrafted: true\n", true)
+			selectAffix(controls.displayItemAffix1, "GlobalSpellGemsLevelTwoHandWeaponPrefix1")
+			controls.displayItemCorrupt.onClick()
+			local popup = main.popups[1].controls
+			local function indexFor(control, mod)
+				for i, entry in ipairs(control.list) do
+					if entry.mod == mod then
+						return i
+					end
+				end
+			end
+			local mods = data.itemMods.Corruption
+			local cold, chaos = mods.CorruptionGlobalColdSpellGemsLevel1, mods.CorruptionGlobalChaosSpellGemsLevel1
+			popup.enchant1:SetSel(indexFor(popup.enchant1, cold))
+			assert.is_nil(indexFor(popup.enchant2, chaos))
+			assert.is_not_nil(indexFor(popup.enchant2, mods.CorruptionIncreasedCastSpeed1))
+			popup.enchant1:SetSel(1)
+			popup.enchant2:SetSel(indexFor(popup.enchant2, chaos))
+			assert.is_nil(indexFor(popup.enchant1, cold))
+			main:ClosePopup()
+		end)
 
 		local function cannonWithFourthSuffix()
 			local item = preview()

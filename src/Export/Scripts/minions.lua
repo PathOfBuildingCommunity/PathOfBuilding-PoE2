@@ -111,6 +111,7 @@ local directiveTable = { }
 -- #monster <MonsterId> [<Name>] [<ExtraSkills>]
 directiveTable.monster = function(state, args, out)
 	state.varietyId = nil
+	state.isSpectre = false
 	state.name = nil
 	state.limit = nil
 	state.extraFlags = state.extraFlags or { }
@@ -317,9 +318,17 @@ directiveTable.emit = function(state, args, out)
 		out:write('\tlimit = "', state.limit, '",\n')
 	end
 	out:write('\tbaseMovementSpeed = ', monsterVariety.MovementSpeed, ',\n')
-	if monsterVariety.ExperienceMultiplier then
-		out:write('\tspectreReservation = ', math.floor(((monsterVariety.ExperienceMultiplier/100) ^ 0.75) * 50), ',\n')
-		out:write('\tcompanionReservation = ', (math.floor(math.sqrt(monsterVariety.ExperienceMultiplier / 100) * 100) / 100 * 30), ',\n')
+	local experienceMultiplier = monsterVariety.ExperienceMultiplier
+	if experienceMultiplier then
+		local reservation = 50 * (experienceMultiplier / 100) ^ 0.75
+		if state.isSpectre then
+			-- Bind Spectre's 35% reduction at 100% experience falls to 0% at 180%.
+			-- Round the reduction down to a whole percent before rounding the Spirit cost.
+			local reduction = math.floor(35 * math.min(1, math.max(0, (180 - experienceMultiplier) / 80)))
+			reservation = reservation * (1 - reduction / 100)
+		end
+		out:write('\tspectreReservation = ', math.floor(reservation), ',\n')
+		out:write('\tcompanionReservation = ', (math.floor(math.sqrt(experienceMultiplier / 100) * 100) / 100 * 30), ',\n')
 	end
 	if monsterVariety.MonsterCategory then
 		out:write('\tmonsterCategory = "', (monsterVariety.MonsterCategory.Type), '",\n')
@@ -384,6 +393,7 @@ end
 -- #spectre <MonsterId> [<Name>]
 directiveTable.spectre = function(state, args, out)
 	directiveTable.monster(state, args, out)
+	state.isSpectre = true
 end
 
 for _, name in pairs({"Spectres","Minions"}) do
