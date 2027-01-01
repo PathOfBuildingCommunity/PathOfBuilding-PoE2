@@ -753,6 +753,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 		treeCenter.width = class.background['bg'].width
 		treeCenter.height = class.background['bg'].height
 		self:DrawAsset(treeCenter, scrX, scrY, scale)
+		self:DrawAscendancyText(spec.curAscendClass, scrX, scrY, scale, 1)
 	end
 
 	-- draw ascendancies
@@ -776,6 +777,7 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 				SetDrawColor(0.5, 0.5, 0.5)
 			end
 			self:DrawAsset(bg, scrX, scrY, scale)
+			self:DrawAscendancyText(ascendancy, scrX, scrY, scale, name == spec.curAscendClassBaseName and 1 or 0.5)
 		end
 	end
 
@@ -1560,6 +1562,42 @@ function PassiveTreeViewClass:Draw(build, viewPort, inputEvents)
 			end
 		end
 	end
+end
+
+function PassiveTreeViewClass:DrawAscendancyText(ascendancy, scrX, scrY, scale, brightness)
+	local rect = ascendancy.flavourTextRect
+	local baseHeight = 73
+	local lineHeight = baseHeight * scale
+	if not rect or lineHeight < 8 then
+		return
+	end
+	if not ascendancy.flavourTextLines then
+		ascendancy.flavourTextLines = { }
+		local maxWidth = rect.width * 1.027
+		for paragraph in ascendancy.flavourText:gmatch("[^\n]+") do
+			local line
+			for word in paragraph:gmatch("%S+") do
+				local joined = line and line .. " " .. word or word
+				if line and DrawStringWidth(56, "FONTIN ITALIC", joined) > maxWidth then
+					t_insert(ascendancy.flavourTextLines, line)
+					line = word
+				else
+					line = joined
+				end
+			end
+			t_insert(ascendancy.flavourTextLines, line)
+		end
+	end
+
+	local lines = ascendancy.flavourTextLines
+	local colour = ascendancy.flavourTextColour
+	local textX = scrX + rect.x * 2 * scale
+	local textY = scrY + rect.y * 2 * scale - #lines * lineHeight / 2
+	SetDrawColor(colour[1] / 255 * brightness, colour[2] / 255 * brightness, colour[3] / 255 * brightness)
+	for i, line in ipairs(lines) do
+		DrawString(textX, textY + (i - 1) * lineHeight, "CENTER_X", lineHeight, "FONTIN ITALIC", line)
+	end
+	SetDrawColor(1, 1, 1)
 end
 
 -- Draws the given asset at the given position

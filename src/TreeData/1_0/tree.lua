@@ -373,6 +373,18 @@ return {
 						x=15587.658034869,
 						y=1637.5235949291
 					},
+					flavourText="A woman can change the world with a single well-placed arrow.",
+					flavourTextColour={
+						[1]=206,
+						[2]=205,
+						[3]=255
+					},
+					flavourTextRect={
+						height=500,
+						width=1000,
+						x=0,
+						y=-600
+					},
 					id="Deadeye",
 					internalId="Ranger1",
 					name="Deadeye"
@@ -385,6 +397,18 @@ return {
 						width=1500,
 						x=14906.57000849,
 						y=4842.5961134435
+					},
+					flavourText="There are venoms and virtues aplenty in the wilds, if you know where to look.",
+					flavourTextColour={
+						[1]=159,
+						[2]=234,
+						[3]=178
+					},
+					flavourTextRect={
+						height=500,
+						width=1000,
+						x=0,
+						y=-600
 					},
 					id="Pathfinder",
 					internalId="Ranger3",
@@ -424,6 +448,18 @@ return {
 						x=13573.993343082,
 						y=7836.0239444461
 					},
+					flavourText="You became a weapon of war so that others could live in peace.",
+					flavourTextColour={
+						[1]=220,
+						[2]=245,
+						[3]=203
+					},
+					flavourTextRect={
+						height=500,
+						width=1000,
+						x=0,
+						y=-550
+					},
 					id="Amazon",
 					internalId="Huntress1",
 					name="Amazon"
@@ -437,6 +473,18 @@ return {
 						x=11648.168033334,
 						y=10486.979927662
 					},
+					flavourText="You were chosen by the Sacred Wisps to enact the Spirit's will.",
+					flavourTextColour={
+						[1]=238,
+						[2]=146,
+						[3]=102
+					},
+					flavourTextRect={
+						height=500,
+						width=1000,
+						x=0,
+						y=-550
+					},
 					id="Spirit Walker",
 					internalId="Huntress2",
 					name="Spirit Walker"
@@ -449,6 +497,18 @@ return {
 						width=1500,
 						x=9213.2618864175,
 						y=12679.604565926
+					},
+					flavourText="Corruption cost you your home, but taught you so much more...",
+					flavourTextColour={
+						[1]=240,
+						[2]=229,
+						[3]=255
+					},
+					flavourTextRect={
+						height=500,
+						width=1000,
+						x=0,
+						y=-550
 					},
 					id="Ritualist",
 					internalId="Huntress3",
@@ -488,6 +548,18 @@ return {
 						x=-11652.717775837,
 						y=10481.924201817
 					},
+					flavourText="Incredible might has always laid buried within you. Now is the time to rise.",
+					flavourTextColour={
+						[1]=246,
+						[2]=184,
+						[3]=138
+					},
+					flavourTextRect={
+						height=500,
+						width=1000,
+						x=0,
+						y=-600
+					},
 					id="Titan",
 					internalId="Warrior1",
 					name="Titan"
@@ -501,6 +573,18 @@ return {
 						x=-13577.392518287,
 						y=7830.1327536845
 					},
+					flavourText="Your home has been threatened. A good man must be roused to war.",
+					flavourTextColour={
+						[1]=221,
+						[2]=193,
+						[3]=163
+					},
+					flavourTextRect={
+						height=500,
+						width=1000,
+						x=0,
+						y=-600
+					},
 					id="Warbringer",
 					internalId="Warrior2",
 					name="Warbringer"
@@ -513,6 +597,18 @@ return {
 						width=1500,
 						x=-14908.67005613,
 						y=4836.1269310702
+					},
+					flavourText="You hunger for power, and by force of arms, you will take it.",
+					flavourTextColour={
+						[1]=120,
+						[2]=179,
+						[3]=173
+					},
+					flavourTextRect={
+						height=500,
+						width=700,
+						x=150,
+						y=-550
 					},
 					id="Smith of Kitava",
 					internalId="Warrior3",
@@ -552,6 +648,18 @@ return {
 						x=6393.9508500346,
 						y=14309.925194189
 					},
+					flavourText="You've travelled far and wide to hone your craft: in your hands, all the world is a weapon.",
+					flavourTextColour={
+						[1]=150,
+						[2]=175,
+						[3]=200
+					},
+					flavourTextRect={
+						height=500,
+						width=530,
+						x=-260,
+						y=-500
+					},
 					id="Master at Arms",
 					internalId="Duelist1",
 					name="Master at Arms"
@@ -564,6 +672,18 @@ return {
 						width=1500,
 						x=3279.0269405716,
 						y=15326.596127613
+					},
+					flavourText="You will deliver the righteous justice this cruel world did not afford you.",
+					flavourTextColour={
+						[1]=239,
+						[2]=191,
+						[3]=4
+					},
+					flavourTextRect={
+						height=500,
+						width=700,
+						x=450,
+						y=-190
 					},
 					id="Knight",
 					internalId="Duelist2",
@@ -603,6 +723,18 @@ return {
 						x=20.793819288705,
 						y=15673.421265092
 					},
+					flavourText="Countless wars have left you with skills somewhat resembling a decent officer...",
+					flavourTextColour={
+						[1]=240,
+						[2]=230,
+						[3]=174
+					},
+					flavourTextRect={
+						height=500,
+						width=1000,
+						x=0,
+						y=-600
+					},
 					id="Tactician",
 					internalId="Mercenary1",
 					name="Tactician"
@@ -616,6 +748,18 @@ return {
 						x=-3238.3480916769,
 						y=15335.242683867
 					},
+					flavourText="There's something very wrong with this world... and you're going to fix it.",
+					flavourTextColour={
+						[1]=189,
+						[2]=233,
+						[3]=225
+					},
+					flavourTextRect={
+						height=500,
+						width=1000,
+						x=0,
+						y=-600
+					},
 					id="Witchhunter",
 					internalId="Mercenary2",
 					name="Witchhunter"
@@ -628,6 +772,18 @@ return {
 						width=1500,
 						x=-6355.9586517181,
 						y=14326.840410698
+					},
+					flavourText="The more you embrace virtue gems, the more power they offer...",
+					flavourTextColour={
+						[1]=224,
+						[2]=221,
+						[3]=179
+					},
+					flavourTextRect={
+						height=500,
+						width=1000,
+						x=0,
+						y=-600
 					},
 					id="Gemling Legionnaire",
 					internalId="Mercenary3",
@@ -667,6 +823,18 @@ return {
 						x=-14279.892762072,
 						y=-6460.7452542017
 					},
+					flavourText="There are many paths to achieve your goals... and you see them all.",
+					flavourTextColour={
+						[1]=199,
+						[2]=213,
+						[3]=255
+					},
+					flavourTextRect={
+						height=500,
+						width=800,
+						x=0,
+						y=530
+					},
 					id="Oracle",
 					internalId="Druid1",
 					name="Oracle"
@@ -679,6 +847,18 @@ return {
 						width=1500,
 						x=-12624.578374213,
 						y=-9288.5191182083
+					},
+					flavourText="Wraeclast has suffered for too long.\nYou are vengeance incarnate.",
+					flavourTextColour={
+						[1]=255,
+						[2]=175,
+						[3]=168
+					},
+					flavourTextRect={
+						height=500,
+						width=1000,
+						x=0,
+						y=-600
 					},
 					id="Shaman",
 					internalId="Druid2",
@@ -718,6 +898,18 @@ return {
 						x=-9212.6139802052,
 						y=-12680.075322634
 					},
+					flavourText="You seek power at any cost... and there is no price too high to pay.",
+					flavourTextColour={
+						[1]=255,
+						[2]=165,
+						[3]=126
+					},
+					flavourTextRect={
+						height=500,
+						width=1000,
+						x=0,
+						y=400
+					},
 					id="Infernalist",
 					internalId="Witch1",
 					name="Infernalist"
@@ -730,6 +922,18 @@ return {
 						width=1500,
 						x=-6374.960361199,
 						y=-14318.395403435
+					},
+					flavourText="Your search for power took you on a journey inwards.",
+					flavourTextColour={
+						[1]=234,
+						[2]=213,
+						[3]=159
+					},
+					flavourTextRect={
+						height=500,
+						width=1000,
+						x=0,
+						y=400
 					},
 					id="Blood Mage",
 					internalId="Witch2",
@@ -744,6 +948,18 @@ return {
 						x=-3258.6903839546,
 						y=-15330.932897821
 					},
+					flavourText="Death is your domain, your flesh merely a material to be mastered.",
+					flavourTextColour={
+						[1]=214,
+						[2]=229,
+						[3]=254
+					},
+					flavourTextRect={
+						height=500,
+						width=1000,
+						x=0,
+						y=400
+					},
 					id="Lich",
 					internalId="Witch3",
 					name="Lich",
@@ -757,6 +973,18 @@ return {
 						width=1500,
 						x=-3258.6903839546,
 						y=-15330.932897821
+					},
+					flavourText="The Well of Souls is yours to command.",
+					flavourTextColour={
+						[1]=214,
+						[2]=229,
+						[3]=254
+					},
+					flavourTextRect={
+						height=500,
+						width=1000,
+						x=0,
+						y=400
 					},
 					id="Abyssal Lich",
 					internalId="Witch3b",
@@ -797,6 +1025,18 @@ return {
 						x=9.5972110380754e-13,
 						y=-15673.435058594
 					},
+					flavourText="The rumble of thunder heralds your approach. Woe to those that draw your ire.",
+					flavourTextColour={
+						[1]=227,
+						[2]=191,
+						[3]=255
+					},
+					flavourTextRect={
+						height=500,
+						width=1000,
+						x=0,
+						y=400
+					},
 					id="Stormweaver",
 					internalId="Sorceress1",
 					name="Stormweaver"
@@ -810,6 +1050,18 @@ return {
 						x=3258.6903839546,
 						y=-15330.932897821
 					},
+					flavourText="The tapestry of time is yours to weave; an element you alone may master.",
+					flavourTextColour={
+						[1]=191,
+						[2]=209,
+						[3]=255
+					},
+					flavourTextRect={
+						height=500,
+						width=800,
+						x=0,
+						y=550
+					},
 					id="Chronomancer",
 					internalId="Sorceress2",
 					name="Chronomancer"
@@ -822,6 +1074,18 @@ return {
 						width=1500,
 						x=6374.960361199,
 						y=-14318.395403435
+					},
+					flavourText="By your command, they will earn redemption...one duty at a time.",
+					flavourTextColour={
+						[1]=154,
+						[2]=195,
+						[3]=201
+					},
+					flavourTextRect={
+						height=500,
+						width=700,
+						x=0,
+						y=650
 					},
 					id="Disciple of Varashta",
 					internalId="Sorceress3",
@@ -861,6 +1125,18 @@ return {
 						x=9247.3910893689,
 						y=-12654.735262984
 					},
+					flavourText="The Silent Brotherhood taught \nyou the fine art of murder. \nProspero shall have the \nsouls you owe.",
+					flavourTextColour={
+						[1]=114,
+						[2]=129,
+						[3]=141
+					},
+					flavourTextRect={
+						height=500,
+						width=700,
+						x=-150,
+						y=400
+					},
 					id="Assassin",
 					internalId="Shadow1",
 					name="Assassin"
@@ -873,6 +1149,18 @@ return {
 						width=1500,
 						x=11676.380812492,
 						y=-10455.558218366
+					},
+					flavourText="Wraeclast holds many secrets, begging to be stolen.",
+					flavourTextColour={
+						[1]=114,
+						[2]=129,
+						[3]=141
+					},
+					flavourTextRect={
+						height=500,
+						width=700,
+						x=-120,
+						y=200
 					},
 					id="Infiltrator",
 					internalId="Shadow2",
@@ -912,6 +1200,18 @@ return {
 						x=13595.056664617,
 						y=-7799.4231082699
 					},
+					flavourText="They made you a human weapon... but that strength has set you free.",
+					flavourTextColour={
+						[1]=115,
+						[2]=181,
+						[3]=245
+					},
+					flavourTextRect={
+						height=700,
+						width=1000,
+						x=0,
+						y=600
+					},
 					id="Martial Artist",
 					internalId="Monk1",
 					name="Martial Artist"
@@ -925,6 +1225,18 @@ return {
 						x=14919.563304179,
 						y=-4802.4157825583
 					},
+					flavourText="True strength lies within. One must only focus... and believe.",
+					flavourTextColour={
+						[1]=199,
+						[2]=184,
+						[3]=238
+					},
+					flavourTextRect={
+						height=500,
+						width=1000,
+						x=0,
+						y=400
+					},
 					id="Invoker",
 					internalId="Monk2",
 					name="Invoker"
@@ -937,6 +1249,18 @@ return {
 						width=1500,
 						x=15592.01343534,
 						y=-1595.5198426012
+					},
+					flavourText="The truth of your faith threatens to break your very soul... but in that struggle lies power beyond belief.",
+					flavourTextColour={
+						[1]=255,
+						[2]=211,
+						[3]=220
+					},
+					flavourTextRect={
+						height=500,
+						width=1000,
+						x=0,
+						y=400
 					},
 					id="Acolyte of Chayula",
 					internalId="Monk3",

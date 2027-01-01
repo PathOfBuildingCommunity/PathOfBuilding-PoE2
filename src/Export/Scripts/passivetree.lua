@@ -594,11 +594,22 @@ for i, classId in ipairs(psg.passives) do
 			if ascendency.Replace then
 				ascedancyReplacements[ascendency.Replace.Name] = ascendency.Name
 			end
+			local flavourColour = { }
+			for value in ascendency.FlavourColour:gmatch("%d+") do
+				table.insert(flavourColour, tonumber(value))
+			end
+			local flavourRect = { }
+			for value in ascendency.FlavourRect:gmatch("-?%d+") do
+				table.insert(flavourRect, tonumber(value))
+			end
 			table.insert(classDef.ascendancies, {
 				["id"] = ascendency.Name,
 				["name"] = ascendency.Name,
 				["internalId"] = ascendency.Id,
 				["replace"] = ascendency.Replace and ascendency.Replace.Name or nil,
+				["flavourText"] = ascendency.Flavour:gsub('\r', ''),
+				["flavourTextColour"] = flavourColour,
+				["flavourTextRect"] = { x = flavourRect[1], y = flavourRect[2], width = flavourRect[3], height = flavourRect[4] },
 				["background"] = {
 					image = "Classes" .. ascendency.Name,
 					section = "AscendancyBackground",
