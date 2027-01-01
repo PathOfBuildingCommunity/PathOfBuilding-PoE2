@@ -1289,10 +1289,10 @@ return function(mod, flag, skill)
 	mod("PhysicalDamageGainAsLightning", "BASE", nil),
 },
 ["active_skill_base_physical_damage_%_to_gain_as_cold"] = {
-	mod("PhysicalDamageGainAsCold", "BASE", nil),
+	mod("SkillPhysicalDamageGainAsCold", "BASE", nil),
 },
 ["active_skill_base_physical_damage_%_to_gain_as_fire"] = {
-	mod("PhysicalDamageGainAsFire", "BASE", nil),
+	mod("SkillPhysicalDamageGainAsFire", "BASE", nil),
 },
 ["physical_damage_%_to_add_as_cold"] = {
 	mod("PhysicalDamageGainAsCold", "BASE", nil),
@@ -1319,13 +1319,13 @@ return function(mod, flag, skill)
 	mod("LightningDamageGainAsChaos", "BASE", nil),
 },
 ["active_skill_base_all_damage_%_to_gain_as_physical"] = {
-	mod("DamageGainAsPhysical", "BASE", nil),
+	mod("SkillDamageGainAsPhysical", "BASE", nil),
 },
 ["non_skill_base_all_damage_%_to_gain_as_physical"] = {
 	mod("DamageGainAsPhysical", "BASE", nil),
 },
 ["active_skill_base_all_damage_%_to_gain_as_lightning"] = {
-	mod("DamageGainAsLightning", "BASE", nil),
+	mod("SkillDamageGainAsLightning", "BASE", nil),
 },
 ["non_skill_base_all_damage_%_to_gain_as_lightning"] = {
 	mod("DamageGainAsLightning", "BASE", nil),
@@ -1334,19 +1334,19 @@ return function(mod, flag, skill)
 	mod("DamageGainAsLightning", "BASE", nil, ModFlag.Spell, 0, { type = "GlobalEffect", effectType = "Buff" }, { type = "StatThreshold", stat = "ManaCost", threshold = 1 }),
 },
 ["active_skill_base_all_damage_%_to_gain_as_cold"] = {
-	mod("DamageGainAsCold", "BASE", nil),
+	mod("SkillDamageGainAsCold", "BASE", nil),
 },
 ["non_skill_base_all_damage_%_to_gain_as_cold"] = {
 	mod("DamageGainAsCold", "BASE", nil),
 },
 ["active_skill_base_all_damage_%_to_gain_as_fire"] = {
-	mod("DamageGainAsFire", "BASE", nil),
+	mod("SkillDamageGainAsFire", "BASE", nil),
 },
 ["non_skill_base_all_damage_%_to_gain_as_fire"] = {
 	mod("DamageGainAsFire", "BASE", nil),
 },
 ["active_skill_base_all_damage_%_to_gain_as_chaos"] = {
-	mod("DamageGainAsChaos", "BASE", nil),
+	mod("SkillDamageGainAsChaos", "BASE", nil),
 },
 ["non_skill_base_all_damage_%_to_gain_as_chaos"] = {
 	mod("DamageGainAsChaos", "BASE", nil),
@@ -1385,9 +1385,9 @@ return function(mod, flag, skill)
 	mod("PhysicalDamageConvertToChaos", "BASE", nil),
 },
 ["windstorm_gain_all_damage_%_as_corresponding_element_if_empowered"] = {
-	mod("DamageGainAsFire", "BASE", nil, 0, 0, { type = "Condition", var = "WhirlwindBuffFire" }),
-	mod("DamageGainAsCold", "BASE", nil, 0, 0, { type = "Condition", var = "WhirlwindBuffCold" }),
-	mod("DamageGainAsLightning", "BASE", nil, 0, 0, { type = "Condition", var = "WhirlwindBuffLightning" }),
+	mod("SkillDamageGainAsFire", "BASE", nil, 0, 0, { type = "Condition", var = "WhirlwindBuffFire" }),
+	mod("SkillDamageGainAsCold", "BASE", nil, 0, 0, { type = "Condition", var = "WhirlwindBuffCold" }),
+	mod("SkillDamageGainAsLightning", "BASE", nil, 0, 0, { type = "Condition", var = "WhirlwindBuffLightning" }),
 },
 -- Active Skill Physical
 ["active_skill_base_physical_damage_%_to_convert_to_lightning"] = {
