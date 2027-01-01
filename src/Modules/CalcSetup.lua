@@ -2178,6 +2178,8 @@ function calcs.initEnv(build, mode, override, specEnv)
 							explodeSource = explodeSource,
 						}
 					end
+					activeGemInstance.fromItem = explodeSource.modSource ~= nil
+					activeGemInstance.fromTree = explodeSource.modSource == nil
 					t_insert(group.gemList, activeGemInstance)
 				end
 				markList[group] = true
