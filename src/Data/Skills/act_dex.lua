@@ -8365,6 +8365,9 @@ skills["StormLancePlayer"] = {
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				projectile = true, -- base_is_projectile stat on a hit/projectile skill
 			},
+			baseMods = {
+				mod("ShockBase", "BASE", data.nonDamagingAilment["Shock"].default, 0, 0, { type = "ActorCondition", actor = "enemy", var = "OnShockedGround" }),
+			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -50 },
 				{ "movement_speed_acceleration_+%_per_second_while_performing_action", 160 },
@@ -8447,6 +8450,9 @@ skills["StormLancePlayer"] = {
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				duration = true, -- duration stat with Duration type
 				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+			},
+			baseMods = {
+				mod("ShockBase", "BASE", data.nonDamagingAilment["Shock"].default, 0, 0, { type = "ActorCondition", actor = "enemy", var = "OnShockedGround" }),
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -50 },
@@ -8533,6 +8539,9 @@ skills["StormLancePlayer"] = {
 				duration = true, -- duration stat with Duration type
 				projectile = true, -- base_is_projectile stat on a hit/projectile skill
 			},
+			baseMods = {
+				mod("ShockBase", "BASE", data.nonDamagingAilment["Shock"].default, 0, 0, { type = "ActorCondition", actor = "enemy", var = "OnShockedGround" }),
+			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -50 },
 				{ "movement_speed_acceleration_+%_per_second_while_performing_action", 160 },
@@ -8610,6 +8619,9 @@ skills["StormLancePlayer"] = {
 			baseFlags = {
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				projectile = true, -- base_is_projectile stat on a hit/projectile skill
+			},
+			baseMods = {
+				mod("ShockBase", "BASE", data.nonDamagingAilment["Shock"].default, 0, 0, { type = "ActorCondition", actor = "enemy", var = "OnShockedGround" }),
 			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -50 },

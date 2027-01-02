@@ -20600,6 +20600,9 @@ skills["VividStampedePlayer"] = {
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				duration = true, -- duration stat with Duration type
 			},
+			baseMods = {
+				mod("ShockBase", "BASE", data.nonDamagingAilment["Shock"].default, 0, 0, { type = "ActorCondition", actor = "enemy", var = "OnShockedGround" }),
+			},
 			constantStats = {
 				{ "active_skill_base_physical_damage_%_to_convert_to_lightning", 60 },
 				{ "vivid_stag_cascade_number_of_damaging_areas", 4 },
@@ -43575,6 +43578,9 @@ skills["TriggeredThunderousImpactPlayer"] = {
 				area = true, -- is_area_damage stat
 				duration = true, -- duration stat with Duration type
 				nonWeaponAttack = true, -- Attack + NonWeaponAttack types
+			},
+			baseMods = {
+				mod("ShockBase", "BASE", data.nonDamagingAilment["Shock"].default, 0, 0, { type = "ActorCondition", actor = "enemy", var = "OnShockedGround" }),
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 22 },

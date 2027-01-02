@@ -796,15 +796,19 @@ preDamageFunc = function(activeSkill, output)
 end,
 #set GatheringStormPlayer
 #flags auto
+#baseMod mod("ShockBase", "BASE", data.nonDamagingAilment["Shock"].default, 0, 0, { type = "ActorCondition", actor = "enemy", var = "OnShockedGround" })
 #mods
 #set GatheringStormPerfectPlayer
 #flags auto
+#baseMod mod("ShockBase", "BASE", data.nonDamagingAilment["Shock"].default, 0, 0, { type = "ActorCondition", actor = "enemy", var = "OnShockedGround" })
 #mods
 #set GatheringStormExplodePlayer
 #flags auto duration
+#baseMod mod("ShockBase", "BASE", data.nonDamagingAilment["Shock"].default, 0, 0, { type = "ActorCondition", actor = "enemy", var = "OnShockedGround" })
 #mods
 #set GatheringStormExplodeBetterPlayer
 #flags auto
+#baseMod mod("ShockBase", "BASE", data.nonDamagingAilment["Shock"].default, 0, 0, { type = "ActorCondition", actor = "enemy", var = "OnShockedGround" })
 #mods
 #skillEnd
 
@@ -1046,6 +1050,7 @@ statMap = {
 #skill LightningWarpPlayer
 #set LightningWarpPlayer
 #flags auto
+#baseMod mod("ShockBase", "BASE", data.nonDamagingAilment["Shock"].default, 0, 0, { type = "ActorCondition", actor = "enemy", var = "OnShockedGround" })
 #mods
 #skillEnd
 

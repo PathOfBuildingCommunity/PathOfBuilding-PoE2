@@ -588,6 +588,7 @@ statMap = {
 #skill StormLancePlayer
 #set StormLancePlayer
 #flags auto -duration
+#baseMod mod("ShockBase", "BASE", data.nonDamagingAilment["Shock"].default, 0, 0, { type = "ActorCondition", actor = "enemy", var = "OnShockedGround" })
 #mods
 #set StormLanceInfusedPlayer
 #flags auto
@@ -597,6 +598,7 @@ statMap = {
 		div = 1000,
 	},
 },
+#baseMod mod("ShockBase", "BASE", data.nonDamagingAilment["Shock"].default, 0, 0, { type = "ActorCondition", actor = "enemy", var = "OnShockedGround" })
 #mods
 #set StormLanceBeamPlayer
 #flags auto
@@ -606,9 +608,11 @@ statMap = {
 		div = 1000,
 	},
 },
+#baseMod mod("ShockBase", "BASE", data.nonDamagingAilment["Shock"].default, 0, 0, { type = "ActorCondition", actor = "enemy", var = "OnShockedGround" })
 #mods
 #set StormLanceDetonatedBeamPlayer
 #flags auto -duration
+#baseMod mod("ShockBase", "BASE", data.nonDamagingAilment["Shock"].default, 0, 0, { type = "ActorCondition", actor = "enemy", var = "OnShockedGround" })
 #mods
 #skillEnd
 

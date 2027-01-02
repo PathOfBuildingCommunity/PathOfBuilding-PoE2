@@ -1571,6 +1571,18 @@ return function(mod, flag, skill)
 	mod("EnemyIgniteChance", "BASE", nil),
 	value = 100,
 },
+["chance_to_trigger_shocked_ground_on_mark_activated_%"] = {
+	mod("ShockBase", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "OnShockedGround" }),
+	value = data.nonDamagingAilment["Shock"].default,
+},
+["support_shocking_leap_create_shocked_ground_on_leap"] = {
+	mod("ShockBase", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "OnShockedGround" }),
+	value = data.nonDamagingAilment["Shock"].default,
+},
+["thunderous_leap_%_chance_for_shocked_ground_when_detonating"] = {
+	mod("ShockBase", "BASE", nil, 0, 0, { type = "ActorCondition", actor = "enemy", var = "OnShockedGround" }),
+	value = data.nonDamagingAilment["Shock"].default,
+},
 ["display_fake_attack_hit_chill"] = {
 	fakeHitAilment = "Chill",
 },

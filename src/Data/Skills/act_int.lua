@@ -11054,6 +11054,9 @@ skills["GatheringStormPlayer"] = {
 				channelRelease = true, -- non-sustained channel with a release hit
 				melee = true, -- melee attack type or stat, and not a projectile
 			},
+			baseMods = {
+				mod("ShockBase", "BASE", data.nonDamagingAilment["Shock"].default, 0, 0, { type = "ActorCondition", actor = "enemy", var = "OnShockedGround" }),
+			},
 			constantStats = {
 				{ "active_skill_override_turn_duration_ms", 360 },
 				{ "perfect_strike_timing_window_base_ms", 400 },
@@ -11125,6 +11128,9 @@ skills["GatheringStormPlayer"] = {
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				channelRelease = true, -- non-sustained channel with a release hit
 				melee = true, -- melee attack type or stat, and not a projectile
+			},
+			baseMods = {
+				mod("ShockBase", "BASE", data.nonDamagingAilment["Shock"].default, 0, 0, { type = "ActorCondition", actor = "enemy", var = "OnShockedGround" }),
 			},
 			constantStats = {
 				{ "active_skill_override_turn_duration_ms", 360 },
@@ -11202,6 +11208,9 @@ skills["GatheringStormPlayer"] = {
 				duration = true,
 				melee = true, -- melee attack type or stat, and not a projectile
 			},
+			baseMods = {
+				mod("ShockBase", "BASE", data.nonDamagingAilment["Shock"].default, 0, 0, { type = "ActorCondition", actor = "enemy", var = "OnShockedGround" }),
+			},
 			constantStats = {
 				{ "active_skill_override_turn_duration_ms", 360 },
 				{ "perfect_strike_timing_window_base_ms", 400 },
@@ -11276,6 +11285,9 @@ skills["GatheringStormPlayer"] = {
 				channelRelease = true, -- non-sustained channel with a release hit
 				duration = true, -- duration stat with Duration type
 				melee = true, -- melee attack type or stat, and not a projectile
+			},
+			baseMods = {
+				mod("ShockBase", "BASE", data.nonDamagingAilment["Shock"].default, 0, 0, { type = "ActorCondition", actor = "enemy", var = "OnShockedGround" }),
 			},
 			constantStats = {
 				{ "active_skill_override_turn_duration_ms", 360 },
@@ -14963,6 +14975,9 @@ skills["LightningWarpPlayer"] = {
 				area = true, -- is_area_damage stat
 				duration = true, -- duration stat with Duration type
 				spell = true, -- Spell type
+			},
+			baseMods = {
+				mod("ShockBase", "BASE", data.nonDamagingAilment["Shock"].default, 0, 0, { type = "ActorCondition", actor = "enemy", var = "OnShockedGround" }),
 			},
 			constantStats = {
 				{ "active_skill_base_area_of_effect_radius", 30 },
