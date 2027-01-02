@@ -41,6 +41,19 @@ Version: Current
 All Damage from Hits with this Weapon Contributes to Freeze Buildup
 Culling Strike against Frozen Enemies
 ]],[[
+Goldshaper
+Construct Hammer
+Implicits: 1
+25% chance for Slam Skills to create Jagged Ground
+{tags:physical_damage,damage,physical,attack}(125-150)% increased Physical Damage
+{tags:physical_damage,damage,physical}Attacks Gain (10-20)% of Damage as Extra Physical Damage
+{tags:elemental_damage,damage,elemental,fire,attack}Attacks Gain (10-20)% of Damage as Extra Fire Damage
+{tags:defences,armour}+300 to Armour
+{tags:elemental_resistance,fire_resistance,elemental,fire,resistance}+(30-40)% to Fire Resistance
+Causes (40-50)% increased Stun Buildup
+Inflicts Molten Gold on Hit if you have Heavy Stunned a target in the past 10 seconds
+{tags:elemental,fire,ailment}You are Unaffected by Ignite
+]],[[
 Marohi Erqi
 Totemic Greatclub
 LevelReq: 60
