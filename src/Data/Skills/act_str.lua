@@ -22228,6 +22228,9 @@ skills["BladeConduitPlayer"] = {
 				attack = true, -- Attack type without Spell or NonWeaponAttack
 				duration = true, -- duration stat with Duration type
 			},
+			baseMods = {
+				mod("ShockBase", "BASE", data.nonDamagingAilment["Shock"].default, 0, 0, { type = "ActorCondition", actor = "enemy", var = "OnShockedGround" }),
+			},
 			constantStats = {
 				{ "movement_speed_+%_final_while_performing_action", -50 },
 				{ "movement_speed_acceleration_+%_per_second_while_performing_action", 160 },

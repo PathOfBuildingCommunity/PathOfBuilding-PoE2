@@ -479,6 +479,9 @@ skills["DeathStormSkeletonStormMageMinion"] = {
 				hit = true, -- area damage with a spell/secondary hit context but no hit type
 				spell = true, -- Spell type
 			},
+			baseMods = {
+				mod("ShockBase", "BASE", data.nonDamagingAilment["Shock"].default, 0, 0, { type = "ActorCondition", actor = "enemy", var = "OnShockedGround" }),
+			},
 			constantStats = {
 				{ "ground_lightning_art_variation", 1003 },
 				{ "active_skill_base_area_of_effect_radius", 20 },

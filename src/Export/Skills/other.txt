@@ -1445,6 +1445,7 @@ statMap = {
 #skill VividStampedePlayer
 #set VividStampedePlayer
 #flags auto
+#baseMod mod("ShockBase", "BASE", data.nonDamagingAilment["Shock"].default, 0, 0, { type = "ActorCondition", actor = "enemy", var = "OnShockedGround" })
 #mods
 #skillEnd
 
@@ -2838,6 +2839,7 @@ infoMessage = "Maximum DPS against one enemy in the storm",
 #skill TriggeredThunderousImpactPlayer
 #set TriggeredThunderousImpactPlayer
 #flags auto
+#baseMod mod("ShockBase", "BASE", data.nonDamagingAilment["Shock"].default, 0, 0, { type = "ActorCondition", actor = "enemy", var = "OnShockedGround" })
 #mods
 #skillEnd
 

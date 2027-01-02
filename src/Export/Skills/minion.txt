@@ -65,6 +65,7 @@ return function(skills, mod, flag, skill)
 #skill DeathStormSkeletonStormMageMinion
 #set DeathStormSkeletonStormMageMinion
 #flags auto -duration
+#baseMod mod("ShockBase", "BASE", data.nonDamagingAilment["Shock"].default, 0, 0, { type = "ActorCondition", actor = "enemy", var = "OnShockedGround" })
 #mods
 #skillEnd
 
