@@ -63,5 +63,14 @@ UniqueIncreasedPhysicalDamageReductionRatingPercent2
 UniqueLocalIncreasedAttackSpeed25
 UniqueStrength45
 UniqueAncestralBoostEveryXAttacksWhileShapeshifted1
+]],[[
+Zalatl's Ire
+Condemned Talisman
+UniqueStormhuntSkill1
+UniqueLocalAddedLightningDamage14
+UniqueLocalIncreasedAttackSpeed46
+UniqueLightningDamageCanElectrocute2
+UniqueTreatElectrocutedEnemiesAsFrozen1
+UniqueWerewolfSkillColdDamageConvertedToLightning1
 ]],
 }

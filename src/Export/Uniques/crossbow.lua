@@ -29,6 +29,15 @@ UniqueLocalCriticalStrikeChance7
 UniqueColdFireSurgeOnReload
 UniqueReloadSpeed2
 ]],[[
+Gatecrasher
+Sturdy Crossbow
+UniqueKineticOverloadSkill1
+UniqueLocalAddedPhysicalDamage32
+UniqueLocalReloadSpeed2
+UniqueAdditionalAmmo1
+UniqueAdditionalBlockChance1
+UniquePhysicalDamageCanShock1
+]],[[
 The Last Lament
 Desolate Crossbow
 Version: Pre 1.0.0

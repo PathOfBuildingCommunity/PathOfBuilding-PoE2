@@ -41,6 +41,17 @@ Version: Current
 UniqueLocalAllDamageCanFreeze1
 UniqueLocalCullingStrikeFrozenEnemies1
 ]],[[
+Goldshaper
+Construct Hammer
+UniqueLocalIncreasedPhysicalDamagePercent28
+UniqueAttackGainAsPhysical1
+UniqueAttackGainAsFire1
+UniqueGlobalFlatPhysicalDamageReductionRating1
+UniqueFireResist36
+UniqueLocalStunDamageIncrease4
+UniqueGoldBuffOnStun1
+UniqueUnaffectedByIgnite1
+]],[[
 Marohi Erqi
 Totemic Greatclub
 LevelReq: 60

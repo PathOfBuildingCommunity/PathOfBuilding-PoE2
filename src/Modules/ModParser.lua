@@ -26,6 +26,13 @@ local function combineToUpper(str, sepPattern)
 	return outStr
 end
 
+-- Converts a buildup name like "heavy stun" or "electrocution" to the ailment name used in flags, e.g. "HeavyStun" or "Electrocute"
+---@param buildup string
+---@return string
+local function buildupToAilment(buildup)
+	return (combineToUpper(buildup):gsub("^Electrocution$", "Electrocute"))
+end
+
 -- Table to map "status" like "Bleeding" to correct effect like "BleedImmune"
 local statusToEffectMap = {
 	["bleeding"] = "Bleed",
@@ -2768,6 +2775,8 @@ local specialModList = {
 	end,
 	["(%a+) spells convert (%d+)%% of (%a+) damage to (%a+) damage"] = function (_, spellType, num, fromType, toType) return { mod(firstToUpper(fromType) .. "DamageConvertTo" .. firstToUpper(toType), "BASE", num, { type = "SkillType", skillType = SkillType.Spell }, { type = "SkillType", skillType = SkillType[firstToUpper(spellType)] }) } end, -- Blackflame Covenant
 	["(%a+) skills convert (%d+)%% of (%a+) damage to (%a+) damage"] = function (_, skillType, num, fromType, toType) return { mod(firstToUpper(fromType) .. "DamageConvertTo" .. firstToUpper(toType), "BASE", num, { type = "SkillType", skillType = SkillType[firstToUpper(skillType)] }) } end, -- Fury of the King
+	 -- Zalatl's Ire
+	["(%d+)%% of damage with werewolf and ice fragment skills converted to (%a+) damage"] = function(num, _, toType) return { mod("DamageConvertTo" .. firstToUpper(toType), "BASE", num, { type = "SkillType", skillTypeList = { SkillType.Wolf, SkillType.IceFragment } }) } end,
 	["(%a+) damage from (%a+) spells contributes to flammability and ignite magnitudes"] = function(_, sourceType, spellType) return { flag(firstToUpper(sourceType) .. "CanIgnite", { type = "SkillType", skillType = SkillType.Spell }, { type = "SkillType", skillType = SkillType[firstToUpper(spellType)] })} end,
 	["ignite inflicted with (%a+) spells deals chaos damage instead of fire damage"] = function (_, spellType) return {
 		flag("IgniteToChaos", { type = "SkillType", skillType = SkillType.Spell },{ type = "SkillType", skillType = SkillType[firstToUpper(spellType)]}),
@@ -4055,13 +4064,13 @@ local specialModList = {
 		flag("ChaosCanChill", { type = "Condition", var = "UsingMace" })
 	},
 	["(%a+) damage from hits ?a?l?s?o? contributes to (%a+%s*%a*) buildup"] = function(_, damage, ailment)return {
-		flag(firstToUpper(damage) .. "Can" .. ailment:gsub("^%l", string.upper):gsub(" %l", string.upper):gsub(" ", ""))
+		flag(firstToUpper(damage) .. "Can" .. buildupToAilment(ailment))
 	} end,
 	["all damage with this weapon causes (%a+%s*%a*) buildup"] = function(_, ailment)return {
-		flag("Can" .. ailment:gsub("^%l", string.upper):gsub(" %l", string.upper):gsub(" ", ""), { type = "Condition", var = "{Hand}Attack" })
+		flag("Can" .. buildupToAilment(ailment), { type = "Condition", var = "{Hand}Attack" })
 	} end,
 	["all damage from hits with this weapon contributes to (%a+%s*%a*) buildup"] = function(_, ailment)return {
-		flag("Can" .. ailment:gsub("^%l", string.upper):gsub(" %l", string.upper):gsub(" ", ""), { type = "Condition", var = "{Hand}Attack" })
+		flag("Can" .. buildupToAilment(ailment), { type = "Condition", var = "{Hand}Attack" })
 	} end,
 	["(%a+) damage is pinning"] = function(_, damage)return {
 		flag(firstToUpper(damage) .. "CanPin")
@@ -4092,7 +4101,7 @@ local specialModList = {
 	["your cold damage cannot chill"] = { flag("ColdCannotChill") },
 	["your lightning damage can freeze but not shock"] = { flag("LightningCanFreeze"), flag("LightningCannotShock") },
 	["your chaos damage can shock"] = { flag("ChaosCanShock") },
-	["chaos damage from hits also contributes to shock chance"] = { flag("ChaosCanShock") },
+	["(%a+) damage from hits also contributes to shock chance"] = function(_, type) return { flag(firstToUpper(type) .. "CanShock") } end,
 	["your chaos damage can chill"] = { flag("ChaosCanChill") },
 	["your chaos damage can ignite"] = { flag("ChaosCanIgnite") },
 	["chaos damage can ignite, chill and shock"] = { flag("ChaosCanIgnite"), flag("ChaosCanChill"), flag("ChaosCanShock") },
@@ -4802,6 +4811,7 @@ local specialModList = {
 	["every second, inflicts critical weakness on enemies in your presence for %d+ seconds?"] = { flag("ApplyCriticalWeakness") },
 	["applies critical weakness to enemies every ([%d%.]+) seconds?"] = { flag("ApplyCriticalWeakness") },
 	["inflicts critical weakness on hit"] = { flag("ApplyCriticalWeakness") },
+	["inflicts molten gold on hit if you[' ]h?a?ve heavy stunned a target in the past 10 seconds"] = { flag("InflictMoltenGold") },
 	["apply (%d+) critical weakness to enemies when consuming a mark on them"] = { flag("ApplyCriticalWeakness") },
 	["critical hits with spells apply (%d+) stacks? of critical weakness"] = { flag("ApplyCriticalWeakness") },
 	["modifiers to minimum endurance charges instead apply to minimum brutal charges"] = { flag("MinimumEnduranceChargesEqualsMinimumBrutalCharges") },
@@ -5579,7 +5589,7 @@ local specialModList = {
 	["unaffected by curses while affected by zealotry"] = { mod("CurseEffectOnSelf", "MORE", -100, { type = "Condition", var = "AffectedByZealotry" }, { type = "GlobalEffect", effectType = "Global", unscalable = true }) },
 	["immun[ei]t?y? to curses while you have at least (%d+) rage"] = function(num) return { flag("CurseImmune", { type = "MultiplierThreshold", var = "Rage", threshold = num }) } end,
 	["you cannot be cursed with silence"] = { flag("SilenceImmune") },
-	["unaffected by ignite"] = { mod("SelfIgniteEffect", "MORE", -100) },
+	["y?o?u? ?a?r?e? ?unaffected by ignite"] = { mod("SelfIgniteEffect", "MORE", -100) },
 	["unaffected by chill"] = { mod("SelfChillEffect", "MORE", -100) },
 	["unaffected by bleeding"] = { mod("SelfBleedEffect", "MORE", -100) },
 	["unaffected by chill while leeching mana"] = { mod("SelfChillEffect", "MORE", -100, { type = "Condition", var = "LeechingMana" }) },
