@@ -2981,6 +2981,29 @@ describe("TestSkills", function()
 		assert.are.equals(2.45, round(build.calcsTab.calcsOutput.InfernalEmpoweredCount, 2))
 	end)
 
+	it("Whispers of the Damned empowers Attacks with extra Chaos damage", function()
+		build.itemsTab:CreateDisplayItemFromRaw([[
+			New Item
+			Shortbow
+			Quality: 0
+		]])
+		build.itemsTab:AddDisplayItem()
+
+		build.skillsTab:PasteSocketGroup("Lightning Arrow 20/0  1")
+		build.skillsTab:PasteSocketGroup("Whispers of the Damned 20/0  1")
+		build.skillsTab.socketGroupList[2].enabled = false
+		build.configTab.input.multiplierWarcryPower = 20
+		build.configTab:BuildModList()
+		runCallback("OnFrame")
+		local baseDamage = build.calcsTab.mainOutput.AverageDamage
+
+		build.skillsTab.socketGroupList[2].enabled = true
+		build.buildFlag = true
+		runCallback("OnFrame")
+		assert.are.equals(2, build.calcsTab.mainOutput.WhispersEmpoweredCount)
+		assert.True(build.calcsTab.mainOutput.AverageDamage > baseDamage)
+	end)
+
 	it("Test Combined Ancestral Boosts - Ancestral Empowerment and Fist of War", function()
 		build.itemsTab:CreateDisplayItemFromRaw([[
 			New Item

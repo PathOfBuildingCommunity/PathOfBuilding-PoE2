@@ -1660,6 +1660,9 @@ function calcs.perform(env, skipEHP)
 			if activeSkill.activeEffect.grantedEffect.name == "Infernal Cry" and not modDB:Flag(nil, "InfernalActive") then
 				env.player.modDB:NewMod("InfernalExtraFireDamage", "BASE", activeSkill.skillModList:Sum("BASE", env.player.mainSkill.skillCfg, "InfernalExtraFireDamageMultiplier"))
 				modDB:NewMod("InfernalActive", "FLAG", true) -- Prevents effect from applying multiple times
+			elseif activeSkill.activeEffect.grantedEffect.name == "Whispers of the Damned" and not modDB:Flag(nil, "WhispersActive") then
+				env.player.modDB:NewMod("WhispersExtraChaosDamage", "BASE", activeSkill.skillModList:Sum("BASE", env.player.mainSkill.skillCfg, "WhispersExtraChaosDamageMultiplier"))
+				modDB:NewMod("WhispersActive", "FLAG", true) -- Prevents effect from applying multiple times
 			end
 		end
 		if activeSkill.skillData.triggeredOnDeath and not skillFlags.minion then

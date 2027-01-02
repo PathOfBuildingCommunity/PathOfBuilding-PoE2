@@ -32507,10 +32507,18 @@ skills["WhispersOfTheDamnedPlayer"] = {
 			label = "Whispers of the Damned",
 			incrementalEffectiveness = 0.054999999701977,
 			statDescriptionScope = "whispers_of_the_damned",
+			statMap = {
+				["dark_whispers_cry_gain_all_damage_%_as_chaos"] = {
+					mod("WhispersExtraChaosDamageMultiplier", "BASE", nil),
+				},
+			},
 			baseFlags = {
 				area = true, -- Area type on a warcry
 				duration = true, -- duration stat with Duration type
 				warcry = true, -- Warcry + Nova types
+			},
+			baseMods = {
+				flag("UsesWarcryPower", { type = "GlobalEffect", effectType = "Warcry" }),
 			},
 			constantStats = {
 				{ "dark_whispers_cry_share_%_damage", 25 },
