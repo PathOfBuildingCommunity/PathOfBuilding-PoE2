@@ -2085,6 +2085,12 @@ statMap = {
 #skill WhispersOfTheDamnedPlayer
 #set WhispersOfTheDamnedPlayer
 #flags auto
+statMap = {
+	["dark_whispers_cry_gain_all_damage_%_as_chaos"] = {
+		mod("WhispersExtraChaosDamageMultiplier", "BASE", nil),
+	},
+},
+#baseMod flag("UsesWarcryPower", { type = "GlobalEffect", effectType = "Warcry" })
 #mods
 #skillEnd
 
