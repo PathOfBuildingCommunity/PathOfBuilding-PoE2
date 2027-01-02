@@ -31,6 +31,16 @@ Grants Skill: Level (1-20) Gemini Surge
 {tags:elemental,fire,cold}When you Reload, triggers Gemini Surge to alternately
 {tags:elemental,fire,cold}gain (2-6) Cold Surges or (2-6) Fire Surges
 ]],[[
+Gatecrasher
+Sturdy Crossbow
+Implicits: 1
+Grants Skill: Level (1-20) Kinetic Overload
+{tags:physical_damage,damage,physical,attack}Adds 1 to (41-52) Physical Damage
+{tags:attack,speed}(7-14)% increased Reload speed
+{tags:attack}Loads an additional bolt
+{tags:block}+25% to Block chance
+{tags:elemental,lightning,ailment}Physical Damage from Hits also Contributes to Shock Chance
+]],[[
 The Last Lament
 Desolate Crossbow
 Version: Pre 1.0.0

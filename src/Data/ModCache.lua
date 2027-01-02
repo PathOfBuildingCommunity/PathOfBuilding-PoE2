@@ -2504,6 +2504,7 @@ c["14% increased Freeze Duration on Enemies"]={{[1]={flags=0,keywordFlags=0,name
 c["14% increased Lightning Damage"]={{[1]={flags=0,keywordFlags=0,name="LightningDamage",type="INC",value=14}},nil}
 c["14% increased Mana Cost Efficiency"]={{[1]={flags=0,keywordFlags=0,name="ManaCostEfficiency",type="INC",value=14}},nil}
 c["14% increased Mana Regeneration Rate"]={{[1]={flags=0,keywordFlags=0,name="ManaRegen",type="INC",value=14}},nil}
+c["14% increased Reload speed"]={{[1]={flags=1,keywordFlags=0,name="ReloadSpeed",type="INC",value=14}},nil}
 c["14% increased Shock Duration"]={{[1]={flags=0,keywordFlags=0,name="EnemyShockDuration",type="INC",value=14}},nil}
 c["14% increased Spell Damage per Power Charge"]={{[1]={[1]={type="Multiplier",var="PowerCharge"},flags=2,keywordFlags=0,name="Damage",type="INC",value=14}},nil}
 c["14% increased Spirit"]={{[1]={flags=0,keywordFlags=0,name="Spirit",type="INC",value=14}},nil}
@@ -3716,6 +3717,7 @@ c["25% chance for Projectiles to Pierce Enemies within 3m distance of you"]={{[1
 c["25% chance for Remnants you pick up to count as picking up an additional Remnant"]={{}," for Remnants you pick up to count as picking up an additional Remnant "}
 c["25% chance for Skills to retain 40% of Glory on use"]={{}," for Skills to retain 40% of Glory on use "}
 c["25% chance for Slam Skills to create Jagged Ground"]={{}," for Slam Skills to create Jagged Ground "}
+c["25% chance for Slam Skills to create Jagged Ground 150% increased Physical Damage"]={{[1]={flags=0,keywordFlags=0,name="PhysicalDamage",type="BASE",value=25}}," for Slam Skills to create Jagged Ground 150% increased  "}
 c["25% chance for Slam Skills to create Jagged Ground 172% increased Physical Damage"]={{[1]={flags=0,keywordFlags=0,name="PhysicalDamage",type="BASE",value=25}}," for Slam Skills to create Jagged Ground 172% increased  "}
 c["25% chance for Slam Skills to create Jagged Ground Adds 53 to 86 Fire Damage"]={{[1]={flags=0,keywordFlags=0,name="FireDamage",type="BASE",value=25}}," for Slam Skills to create Jagged Ground Adds 53 to 86  "}
 c["25% chance for Thorns to Retaliate against Non-Melee Hits if you have at least 200 Tribute"]={{}," for Thorns to Retaliate against Non- Hits  "}
@@ -4999,9 +5001,9 @@ c["45 to 90 added Physical Thorns damage per Runic Plate"]={{[1]={flags=32,keywo
 c["45% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill"]={{},"% Surpassing Chance to gain a Puppet Master stack whenever you use a Command Skill "}
 c["45% Surpassing chance to extract an additional Impale"]={{},"% Surpassing chance to extract an additional Impale "}
 c["45% additional Physical Damage Reduction during Effect"]={{[1]={[1]={type="Condition",var="UsingFlask"},flags=0,keywordFlags=0,name="PhysicalDamageReduction",type="BASE",value=45}},nil}
+end)();(function()
 c["45% chance to Blind Enemies on Critical Hit"]={{}," to Blind Enemies "}
 c["45% chance to build an additional Combo on Hit"]={{}," to build an additional Combo  "}
-end)();(function()
 c["45% faster start of Energy Shield Recharge"]={{[1]={flags=0,keywordFlags=0,name="EnergyShieldRechargeFaster",type="INC",value=45}},nil}
 c["45% increased Archon Buff duration"]={{[1]={flags=0,keywordFlags=0,name="Duration",type="INC",value=45}}," Archon Buff  "}
 c["45% increased Area Damage"]={{[1]={flags=512,keywordFlags=0,name="Damage",type="INC",value=45}},nil}
@@ -6265,6 +6267,7 @@ c["Adds 1 to 47 Physical Damage"]={{[1]={flags=0,keywordFlags=0,name="PhysicalMi
 c["Adds 1 to 5 Lightning Damage to Attacks with this Weapon per 10 Intelligence"]={{[1]={[1]={type="Condition",var="{Hand}Attack"},[2]={neg=true,skillType=166,type="SkillType"},[3]={div=10,stat="Int",type="PerStat"},flags=8192,keywordFlags=65536,name="LightningMin",type="BASE",value=1},[2]={[1]={type="Condition",var="{Hand}Attack"},[2]={neg=true,skillType=166,type="SkillType"},[3]={div=10,stat="Int",type="PerStat"},flags=8192,keywordFlags=65536,name="LightningMax",type="BASE",value=5}},nil}
 c["Adds 1 to 50 Lightning damage to Attacks"]={{[1]={flags=0,keywordFlags=65536,name="LightningMin",type="BASE",value=1},[2]={flags=0,keywordFlags=65536,name="LightningMax",type="BASE",value=50}},nil}
 c["Adds 1 to 500 Lightning Damage"]={{[1]={flags=0,keywordFlags=0,name="LightningMin",type="BASE",value=1},[2]={flags=0,keywordFlags=0,name="LightningMax",type="BASE",value=500}},nil}
+c["Adds 1 to 52 Physical Damage"]={{[1]={flags=0,keywordFlags=0,name="PhysicalMin",type="BASE",value=1},[2]={flags=0,keywordFlags=0,name="PhysicalMax",type="BASE",value=52}},nil}
 c["Adds 1 to 53 Lightning Damage"]={{[1]={flags=0,keywordFlags=0,name="LightningMin",type="BASE",value=1},[2]={flags=0,keywordFlags=0,name="LightningMax",type="BASE",value=53}},nil}
 c["Adds 1 to 54 Lightning Damage"]={{[1]={flags=0,keywordFlags=0,name="LightningMin",type="BASE",value=1},[2]={flags=0,keywordFlags=0,name="LightningMax",type="BASE",value=54}},nil}
 c["Adds 1 to 59 Chaos damage"]={{[1]={flags=0,keywordFlags=0,name="ChaosMin",type="BASE",value=1},[2]={flags=0,keywordFlags=0,name="ChaosMax",type="BASE",value=59}},nil}
@@ -7775,6 +7778,8 @@ c["Attacks Gain 15% of Damage as Extra Physical Damage"]={{[1]={flags=1,keywordF
 c["Attacks Gain 15% of Physical Damage as extra Chaos Damage"]={{[1]={flags=1,keywordFlags=0,name="PhysicalDamageGainAsChaos",type="BASE",value=15}},nil}
 c["Attacks Gain 15% of damage as Extra damage of a random Element"]={{[1]={flags=1,keywordFlags=0,name="DamageGainAsRandom",type="BASE",value=15}},nil}
 c["Attacks Gain 19% of Damage as Extra Lightning Damage"]={{[1]={flags=1,keywordFlags=0,name="DamageGainAsLightning",type="BASE",value=19}},nil}
+c["Attacks Gain 20% of Damage as Extra Fire Damage"]={{[1]={flags=1,keywordFlags=0,name="DamageGainAsFire",type="BASE",value=20}},nil}
+c["Attacks Gain 20% of Damage as Extra Physical Damage"]={{[1]={flags=1,keywordFlags=0,name="DamageGainAsPhysical",type="BASE",value=20}},nil}
 c["Attacks Gain 20% of Damage as extra Chaos Damage"]={{[1]={flags=1,keywordFlags=0,name="DamageGainAsChaos",type="BASE",value=20}},nil}
 c["Attacks Gain 20% of Physical Damage as extra Chaos Damage"]={{[1]={flags=1,keywordFlags=0,name="PhysicalDamageGainAsChaos",type="BASE",value=20}},nil}
 c["Attacks Gain 25% of damage as Extra damage of a random Element"]={{[1]={flags=1,keywordFlags=0,name="DamageGainAsRandom",type="BASE",value=25}},nil}
@@ -9703,6 +9708,7 @@ c["Grants Skill: Level 11 Icestorm"]={{[1]={flags=0,keywordFlags=0,name="ExtraSk
 c["Grants Skill: Level 11 Idle Hands"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="IdleHandsPlayer"}}},nil}
 c["Grants Skill: Level 11 Impurity"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="ImpurityPlayer"}}},nil}
 c["Grants Skill: Level 11 Infernal Step"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="InfernalStepPlayer"}}},nil}
+c["Grants Skill: Level 11 Kinetic Overload"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="KineticOverloadPlayer"}}},nil}
 c["Grants Skill: Level 11 Life Remnants"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="LifeRemnantsPlayer"}}},nil}
 c["Grants Skill: Level 11 Lightless Stalker"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="LightlessStalkerPlayer"}}},nil}
 c["Grants Skill: Level 11 Lightning Bolt"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=11,skillId="LightningBoltPlayer"}}},nil}
@@ -9839,6 +9845,7 @@ c["Grants Skill: Level 20 Icestorm"]={{[1]={flags=0,keywordFlags=0,name="ExtraSk
 c["Grants Skill: Level 20 Idle Hands"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="IdleHandsPlayer"}}},nil}
 c["Grants Skill: Level 20 Impurity"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="ImpurityPlayer"}}},nil}
 c["Grants Skill: Level 20 Infernal Step"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="InfernalStepPlayer"}}},nil}
+c["Grants Skill: Level 20 Kinetic Overload"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="KineticOverloadPlayer"}}},nil}
 c["Grants Skill: Level 20 Life Remnants"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="LifeRemnantsPlayer"}}},nil}
 c["Grants Skill: Level 20 Lightless Stalker"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="LightlessStalkerPlayer"}}},nil}
 c["Grants Skill: Level 20 Lightning Bolt"]={{[1]={flags=0,keywordFlags=0,name="ExtraSkill",type="LIST",value={level=20,skillId="LightningBoltPlayer"}}},nil}
@@ -9996,6 +10003,7 @@ c["Has +1 to maximum Runic Ward per 2 player levels"]={{[1]={flags=0,keywordFlag
 c["Has +2 Charm Slot"]={{[1]={flags=0,keywordFlags=0,name="CharmLimit",type="BASE",value=2}},nil}
 c["Has +2 Charm Slots"]={{[1]={flags=0,keywordFlags=0,name="CharmLimit",type="BASE",value=2}},nil}
 c["Has +2 to Evasion Rating per 2 player levels"]={{[1]={flags=0,keywordFlags=0,name="EvasionPerLevel",type="BASE",value=1}},nil}
+end)();(function()
 c["Has +3 to Evasion Rating per 2 player levels"]={{[1]={flags=0,keywordFlags=0,name="EvasionPerLevel",type="BASE",value=1.5}},nil}
 c["Has +3 to maximum Energy Shield per 2 player levels"]={{[1]={flags=0,keywordFlags=0,name="EnergyShieldPerLevel",type="BASE",value=1.5}},nil}
 c["Has 1 Charm Slot"]={{[1]={flags=0,keywordFlags=0,name="CharmLimit",type="BASE",value=1}},nil}
@@ -10003,7 +10011,6 @@ c["Has 2 Charm Slot"]={{[1]={flags=0,keywordFlags=0,name="CharmLimit",type="BASE
 c["Has 3 Charm Slot"]={{[1]={flags=0,keywordFlags=0,name="CharmLimit",type="BASE",value=3}},nil}
 c["Has 3 Sockets"]={{[1]={flags=0,keywordFlags=0,name="SocketCount",type="BASE",value=3}},nil}
 c["Has 4 Augment Sockets"]={{[1]={flags=0,keywordFlags=0,name="SocketCount",type="BASE",value=4}},nil}
-end)();(function()
 c["Has 8 to 12 Physical damage, +3 to +4 per Boss's Face Broken"]={{[1]={flags=0,keywordFlags=0,name="FacebreakerPhysicalMin",type="BASE",value=8},[2]={flags=0,keywordFlags=0,name="FacebreakerPhysicalMax",type="BASE",value=12},[3]={[1]={type="Multiplier",var="BossFaceBroken"},flags=0,keywordFlags=0,name="FacebreakerPhysicalMin",type="BASE",value=3},[4]={[1]={type="Multiplier",var="BossFaceBroken"},flags=0,keywordFlags=0,name="FacebreakerPhysicalMax",type="BASE",value=4}},nil}
 c["Has 9 to 14 Fire damage, +3 to +5 per Boss's Face Broken"]={{[1]={flags=0,keywordFlags=0,name="FacebreakerFireMin",type="BASE",value=9},[2]={flags=0,keywordFlags=0,name="FacebreakerFireMax",type="BASE",value=14},[3]={[1]={type="Multiplier",var="BossFaceBroken"},flags=0,keywordFlags=0,name="FacebreakerFireMin",type="BASE",value=3},[4]={[1]={type="Multiplier",var="BossFaceBroken"},flags=0,keywordFlags=0,name="FacebreakerFireMax",type="BASE",value=5}},nil}
 c["Has Consumed 1 Gem"]={nil,"Has Consumed 1 Gem "}
@@ -10258,6 +10265,7 @@ c["Inflicts Bleeding on Hit 5 to 10 Physical Thorns damage"]={{[1]={flags=4,keyw
 c["Inflicts Corrupted Blood equal to 30% of Physical Hit Damage"]={nil,"Inflicts Corrupted Blood equal to 30% of Physical Hit Damage "}
 c["Inflicts Elemental Exposure when this Weapon Fully Breaks Armour"]={nil,"Inflicts Elemental Exposure when this Weapon Fully Breaks Armour "}
 c["Inflicts Molten Gold on Hit if you have Heavy Stunned a target in the past 10 seconds"]={nil,"Inflicts Molten Gold on Hit if you have Heavy Stunned a target in the past 10 seconds "}
+c["Inflicts Molten Gold on Hit if you have Heavy Stunned a target in the past 10 seconds You are Unaffected by Ignite"]={nil,"Inflicts Molten Gold on Hit if you have Heavy Stunned a target in the past 10 seconds You are Unaffected by Ignite "}
 c["Inflicts Runefather's Challenge on enemies 6 metres in front of you when Raised, no more than once every 2 seconds"]={nil,"Inflicts Runefather's Challenge on enemies 6 metres in front of you when Raised, no more than once every 2 seconds "}
 c["Inflicts Runefather's Challenge on enemies 6 metres in front of you when Raised, no more than once every 2 seconds Gain 1 Runefather's Boast per Power of targets affected by Runefather's Challenge you kill"]={nil,"Inflicts Runefather's Challenge on enemies 6 metres in front of you when Raised, no more than once every 2 seconds Gain 1 Runefather's Boast per Power of targets affected by Runefather's Challenge you kill "}
 c["Inflicts a random Curse on you when your Totems die, ignoring Curse limit"]={nil,"Inflicts a random Curse on you when your Totems die, ignoring Curse limit "}
@@ -10964,7 +10972,7 @@ c["Petrified during Effect"]={nil,"Petrified during Effect "}
 c["Phasing"]={{[1]={flags=0,keywordFlags=0,name="Condition:Phasing",type="FLAG",value=true}},nil}
 c["Physical Damage Reduction from Armour is based on your combined Armour and Evasion Rating"]={{[1]={flags=0,keywordFlags=0,name="EvasionAppliesToPhysicalDamageTaken",type="BASE",value=100}},nil}
 c["Physical Damage from Hits also Contributes to Chill Magnitude"]={nil,"Physical Damage from Hits also Contributes to Chill Magnitude "}
-c["Physical Damage from Hits also Contributes to Shock Chance"]={nil,"Physical Damage from Hits also Contributes to Shock Chance "}
+c["Physical Damage from Hits also Contributes to Shock Chance"]={{[1]={flags=0,keywordFlags=0,name="PhysicalCanShock",type="FLAG",value=true}},nil}
 c["Physical Damage is Pinning"]={{[1]={flags=0,keywordFlags=0,name="PhysicalCanPin",type="FLAG",value=true}},nil}
 c["Physical Damage of Enemies Hitting you is Unlucky"]={nil,"Physical Damage of Enemies Hitting you is Unlucky "}
 c["Physical Damage of Enemies Hitting you is Unlucky Convert All Armour to Evasion Rating"]={nil,"Physical Damage of Enemies Hitting you is Unlucky Convert All Armour to Evasion Rating "}
@@ -12221,7 +12229,7 @@ c["You are Immune to Bleeding"]={{[1]={flags=0,keywordFlags=0,name="BleedImmune"
 c["You are Sand-Ingrained"]={nil,"Sand-Ingrained "}
 c["You are Unaffected by Chill while Dodge Rolling"]={nil,"Unaffected by Chill  "}
 c["You are Unaffected by Curses"]={nil,"Unaffected by Curses "}
-c["You are Unaffected by Ignite"]={nil,"Unaffected by Ignite "}
+c["You are Unaffected by Ignite"]={{[1]={flags=0,keywordFlags=0,name="SelfIgniteEffect",type="MORE",value=-100}},nil}
 c["You are Unaffected by Ignite or Shock if Maximum Life and Maximum Mana are within 500"]={nil,"Unaffected by Ignite or Shock if Maximum Life and Maximum Mana are within 500 "}
 c["You are Unaffected by Poison"]={nil,"Unaffected by Poison "}
 c["You are Unaffected by Shock"]={nil,"Unaffected by Shock "}

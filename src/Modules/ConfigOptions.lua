@@ -1936,11 +1936,6 @@ Huge sets the radius to 11.
 	{ var = "enemyCriticalWeaknessStacks", type = "countAllowZero", label = "Critical Weakness stacks:", ifOption = "conditionEnemyCriticalWeakness", tooltip = "Each stack adds +1% to Total Critical Hit Chance against the enemy, up to 10 stacks.", defaultPlaceholderState = 10, apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("SelfCritChance", "BASE", m_max(m_min(val, 10), 0), "Critical Weakness", { type = "Condition", var = "ApplyCriticalWeakness" })
 	end },
-	{ var = "conditionEnemyMoltenGold", type = "check", label = "Is the enemy affected by Molten Gold?", ifFlag = "InflictMoltenGold", tooltip = keywordText("MoltenGold"), apply = function(val, modList, enemyModList)
-		for _, damageType in ipairs({ "Physical", "Lightning", "Cold" }) do
-			enemyModList:NewMod(damageType.."DamageFromHitsTakenAsFire", "BASE", 50, "Molten Gold", { type = "Condition", var = "Effective" })
-		end
-	end },
 	{ var = "conditionEnemyCoveredInAsh", type = "check", label = "Is the enemy covered in Ash?", tooltip = keywordText("CoverInAsh"), apply = function(val, modList, enemyModList)
 		enemyModList:NewMod("Condition:CoveredInAsh", "FLAG", true, "Config", { type = "Condition", var = "Effective" })
 	end },
